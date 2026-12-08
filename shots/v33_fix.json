@@ -1,0 +1,33 @@
+[
+ {
+  "name": "V33_ezrat_nashim_aerial",
+  "loc": [
+   95.0,
+   -12.0,
+   42.0
+  ],
+  "target": [
+   25.0,
+   80.0,
+   10.0
+  ],
+  "lens": 20,
+  "frame": 8641
+ },
+ {
+  "name": "V33_parochot_north_opening_inner",
+  "loc": [
+   -180.0,
+   53.6,
+   25.5
+  ],
+  "target": [
+   -170.0,
+   53.4,
+   25.0
+  ],
+  "lens": 20,
+  "frame": 10801,
+  "exposure": -0.2
+ }
+]
