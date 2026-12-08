@@ -74,7 +74,9 @@ if 'kohen_A' in bpy.data.collections:
         zs=[(o.matrix_world@Vector(c)).z for o in bpy.data.collections[cn].all_objects if o.type=='MESH' for c in o.bound_box]
         chk('kohen figure height %s (3.5 amot)'%cn,max(zs)-min(zs),3.5,'user decision 7.12 23:25; Eruvin 48a')
     ks=[o for o in bpy.data.objects if o.name.startswith('kohen_') and o.type=='EMPTY']
-    bad=[o.name for o in ks if o.location.x<-108.4]; fails+=bool(bad); print(('FAIL' if bad else 'PASS'),'no kohen inside ulam/heichal (morning: no kohanim working in heichal)',bad,'| checker r12')
+    # v41: רק בתוך תחום האולם/ההיכל (גם ב-y, לפי רצפת האולם ‎-4.5..94.5) – כתות האבוקות עומדות בעזרה, צפונית לבניין (תמיד א,ג)
+    _uf=bb('ulamFloor__m_ffffff_0.00_0.70_tex') if bpy.data.objects.get('ulamFloor__m_ffffff_0.00_0.70_tex') else ([0,-4.5,0],[0,94.5,0])
+    bad=[o.name for o in ks if o.location.x<-108.4 and _uf[0][1]-0.01<=o.location.y<=_uf[1][1]+0.01]; fails+=bool(bad); print(('FAIL' if bad else 'PASS'),'no kohen inside ulam/heichal (morning: no kohanim working in heichal)',bad,'| checker r12')
     up=[o for o in ks if 'kevesh_up' in o.name]; dn=[o for o in ks if 'kevesh_down' in o.name]
     ok=all(o.location.x>-71 for o in up) and all(o.location.x<-71 for o in dn); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'kevesh: ascend on the east (right), descend on the west','| Mishnah Zevachim 6,3')
@@ -487,4 +489,23 @@ if bpy.data.objects.get('heichal_pishpash_N'):
     print(('PASS' if ok else 'FAIL'),'heichal gate has two wickets, one north one south, smaller than the gate, passable by a 3.5-amah kohen, on the gate floor','| Middot 4,2; Tamid 3,7; size = model assumption')
     ok=n1[1]>=55+6 and s2[1]<=35-6; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'wickets open in front of the side chambers (beyond the 6-amah heichal walls)',round(n1[1],2),round(s2[1],2),'| Middot 4,2; 4,7')
+# --- v41 (T-272): two groups of kohanim with torches (Tamid 1,3); T-235: coal heap 3 tefachim from the kevesh (Tamid 1,4; M142) ---
+if bpy.data.collections.get('kohen_avuka'):
+    _k=[o for o in bpy.data.objects if o.name.startswith('kohen_kita_')]
+    _E=[o for o in _k if o.name.startswith('kohen_kita_E')]; _W=[o for o in _k if o.name.startswith('kohen_kita_W')]
+    ok=len(_E)>=2 and len(_W)>=2 and all(math.cos(o.rotation_euler[2]-math.pi/2)>0.95 for o in _E) and all(math.cos(o.rotation_euler[2]+math.pi/2)>0.95 for o in _W); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'two groups of kohanim: east group faces east, west group faces west',len(_E),'+',len(_W),'| Tamid 1,3')
+    _ca=bpy.data.collections['kohen_avuka']
+    _bz=[ (o.matrix_world@Vector(c)).z for o in _ca.objects if o.type=='MESH' and not o.name.startswith('avuka') for c in o.bound_box]
+    _hk=max(_bz)-min(_bz)
+    ok=abs(_hk-3.5)<0.25 and any(o.name.startswith('avuka_flame') for o in _ca.objects) and any(o.type=='LIGHT' for o in _ca.objects); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'torch-bearing kohen: height ~3.5 amot (Michael), torch with flame and light',round(_hk,2),'| Tamid 1,3 "avukot shel or"')
+    _md=bpy.data.objects.get('moked_door_azara'); _mdy=bb('moked_door_azara')[0][1] if _md else 103.2
+    ok=all(_mdy-8<o.location.y<_mdy and abs(o.location.z-16.0)<0.05 for o in _k); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'groups stand on the azara floor just outside the beit hamoked wicket','| Tamid 1,3; Middot 1,7')
+if bpy.data.objects.get('makom_hadeshen_gechalim'):
+    _h1,_h2=bb('makom_hadeshen_gechalim'); _k1,_k2=bb('kevesh__m_ffffff_0.00_1.00_tex')
+    _gap=_h1[0]-_k2[0]
+    ok=abs(_gap-0.5)<0.02 and _k1[1]<=(_h1[1]+_h2[1])/2<=_k2[1] and abs(_h1[2]-16.0)<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'coal heap east of the kevesh, 3 tefachim (0.5 amah) from it, on the floor',round(_gap,3),'| Tamid 1,4; M142')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

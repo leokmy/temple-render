@@ -58,7 +58,7 @@ for ins in dg.object_instances:
     if ins.is_instance and ins.parent and ins.parent.name in FIG and ins.object.type == 'MESH':
         inst_index.setdefault(ins.object.name, []).append((ins.matrix_world.translation.copy(), ins.parent.name))
         on = ins.object.name
-        if not on.startswith(('t164_', 't166_', 'log')):
+        if not on.startswith(('t164_', 't166_', 'log', 'avuka_')):
             FIGALL.setdefault(ins.parent.name, []).extend(ins.matrix_world @ Vector(c) for c in ins.object.bound_box)
         if on.startswith(('body_', 'ketonet_skirt')):
             me = ins.object.data; M = ins.matrix_world.copy(); step = max(1, len(me.vertices) // 400)

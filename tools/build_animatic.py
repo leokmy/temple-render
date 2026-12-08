@@ -16,6 +16,11 @@ ap.add_argument('--lut', default='work/temple_film.cube'); ap.add_argument('--ti
 # T-221 (v39): --timeline data/avoda_timeline.json – משך כל תחנה = film_end-film_start של ציר הזמן (לפחות --min-seg), במקום --seg קבוע
 ap.add_argument('--timeline'); ap.add_argument('--no-text', action='store_true')  # בלי כותרות – כשגופן BA Vilna אינו במכולה (החלטת מיכאל: כותרות רק ב-BA Vilna)
 ap.add_argument('--min-seg', type=float, default=3.0)
+# T-231 (v41): --vtt player/narration_tamid_v1.he.vtt – כתוביות הקריינות: גרסה צרובה (--out, BA Vilna, ריווח 0.2) וגרסה עם מסלול
+# כתוביות רך mov_text (<out>_soft.mp4); כרטיס התחנה עובר לראש הפריים. הזמנים ב-VTT יחסיים לתחילת התחנה הראשונה – מוזזים בכרטיס הפתיחה.
+ap.add_argument('--vtt'); ap.add_argument('--reuse', action='store_true'); ap.add_argument('--vtt-offset', type=float)
+# T-272: --insert <פריים>:<תחנה> – פריים לתחנה שבלי דימוי (למשל שתי הכתות, תחנה 3) – מוצג בחלון הכתובית שלה מעל השוט המארח
+ap.add_argument('--insert', action='append', default=[]); ap.add_argument('--plan')
 ap.add_argument('--subtitle', default='סדר העבודה – התחנות הראשונות, לפי מסכת תמיד'); ap.add_argument('--model', default='v38')
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
@@ -29,7 +34,7 @@ TOK = re.compile(r'[A-Za-z0-9]+(?:[.,:][0-9]+)*|.')
 MIRROR = str.maketrans('()', ')(')
 LUT = A.lut if A.lut and os.path.exists(A.lut) else None
 
-def text_img(lines, path, bottom=True):
+def text_img(lines, path, bottom=True, top=False, band_alpha=90):
     """lines: (טקסט, גודל, אלפא, ריווח) – כל אות לחוד מימין לשמאל, ריווח 0.2 em (החלטת מיכאל)."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); out = []
     if A.no_text: im.save(path); return
@@ -42,18 +47,20 @@ def text_img(lines, path, bottom=True):
             size -= 1
         out.append((toks, f, size, alpha, ws, tk))
     tot = sum(o[2] * 1.45 for o in out)
-    y0 = H - 50 - tot if bottom else (H - tot) / 2
+    y0 = 40 if top else (H - 50 - tot if bottom else (H - tot) / 2)
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    if bottom:  # רצועה כהה עדינה מאחורי הכותרת
-        band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle([0, int(y0 - 22), W, H], fill=(0, 0, 0, 90))
+    if bottom or top:  # רצועה כהה עדינה מאחורי הכותרת
+        band = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(band).rectangle([0, 0, W, int(y0 + tot + 18)] if top else [0, int(y0 - 22), W, H], fill=(0, 0, 0, band_alpha))
         sh = Image.alpha_composite(sh, band.filter(ImageFilter.GaussianBlur(18))); ds = ImageDraw.Draw(sh)
     for txt, f, size, alpha, ws, tk in out:
-        tw = sum(ws) + tk * (len(txt) - 1); x = (W - 60) if bottom else (W + tw) / 2
+        tw = sum(ws) + tk * (len(txt) - 1); x = (W - 60) if (top or (bottom and not CENTER[0])) else (W + tw) / 2
         for ch, wd in zip(txt, ws):
             x -= wd; ds.text((x + 2, y0 + 2), ch, font=f, fill=(0, 0, 0, int(200 * alpha / 255))); d.text((x, y0), ch, font=f, fill=(245, 236, 214, alpha)); x -= tk
         y0 += size * 1.45
     sh = sh.filter(ImageFilter.GaussianBlur(2)); Image.alpha_composite(sh, im).save(path)
 
+CENTER = [False]
 def run(c): subprocess.run(c, check=True)
 def wrap(s, n=70):
     if len(s) <= n: return [s]
@@ -82,14 +89,19 @@ for k, s in enumerate(st, 1):
     n = int(seg * FPS)
     used += [os.path.basename(a), os.path.basename(b)]
     tamid = [x for x in s['src'] if x.startswith('תמיד')] or s['src'][:1]
-    lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(s['what'])] + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
-    text_img(lines, O + '/t%02d.png' % k)
+    if A.vtt:   # עם קריינות – כרטיס מקוצר בראש הפריים; התיאור נשמע בקול ונכתב למטה
+        text_img([('%d. %s' % (s['n'], s['title']), 28, 240, 0.2), (' · '.join(tamid), 16, 200, 0.2)], O + '/t%02d.png' % k, top=True, band_alpha=70)
+    else:
+        lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(s['what'])] + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
+        text_img(lines, O + '/t%02d.png' % k)
     lut = f"lut3d=file='{LUT}'," if LUT else ''
     z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={W*2}:{H*2},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
     fc = ';'.join([z(0, 'A', 1.0, 0.06, -20), z(1, 'B', 1.03, 0.04, 20),
                    f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.40)/0.30)))+B*min(1,max(0,(N/{n}-0.40)/0.30))'[v]",
                    f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
     out = O + '/s%02d.mp4' % k
+    if A.reuse and os.path.exists(out) and os.path.getsize(out) > 1000:   # מכונה איטית – קטע שכבר נבנה בהרצה קודמת
+        segs.append((out, seg)); continue
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-loop', '1', '-i', a, '-loop', '1', '-i', b, '-loop', '1', '-i', O + '/t%02d.png' % k,
          '-filter_complex', fc, '-t', str(seg), '-r', str(FPS), out])
     segs.append((out, seg))
@@ -98,7 +110,67 @@ ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][
 for i in range(1, len(segs)):
     off = t - XF; fc.append(f'[{prev}][{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]'); prev = f'x{i}'; t = off + segs[i][1]
 fc.append(f'[{prev}]fade=out:st={t-0.6:.3f}:d=0.6,format=yuv420p[vo]')
-run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24',
-     '-movflags', '+faststart', A.out])
-print('OK', A.out, os.path.getsize(A.out), 'bytes, %.1fs' % t, 'stations', len(segs) - 1, 'font', os.path.basename(FONT), 'lut', bool(LUT))
-json.dump(dict(used=used, font=os.path.basename(FONT), lut=bool(LUT), duration=round(t, 2)), open(O + '/manifest.json', 'w'), ensure_ascii=False)
+OFF = A.vtt_offset if A.vtt_offset is not None else segs[0][1] - XF   # תחילת התחנה הראשונה בסרטון
+
+def parse_vtt(path):
+    def sec(x):
+        h, m, r = x.split(':'); return int(h) * 3600 + int(m) * 60 + float(r)
+    cues, blk = [], open(path, encoding='utf-8').read().replace('\r', '').split('\n\n')
+    for b in blk:
+        ls = [l for l in b.split('\n') if l.strip()]
+        i = next((j for j, l in enumerate(ls) if '-->' in l), None)
+        if i is None: continue
+        a, b2 = ls[i].split('-->'); cues.append((sec(a.strip()), sec(b2.split()[0]), ' '.join(ls[i + 1:])))
+    return cues
+
+# T-272: פריימים לתחנות בלי דימוי – בחלון הכתובית שלהן (מתוך data/tamid_film_plan.json overlays)
+inserts = []
+if A.insert:
+    P = json.load(open(A.plan or 'data/tamid_film_plan.json', encoding='utf-8'))
+    for spec in A.insert:
+        img, stn = spec.rsplit(':', 1)
+        ov = next(o for o in P['overlays'] if o['station_n'] == int(stn))
+        inserts.append((img, ov['at'] + OFF, ov['at'] + ov['dur'] + OFF, ov))
+        text_img([('%d. %s' % (ov['station_n'], ov['title']), 28, 240, 0.2), (' · '.join(ov['refs']), 16, 200, 0.2)], O + '/ins%s.png' % stn, top=bool(A.vtt), band_alpha=70)
+over_in, over_fc, n_in = [], [], len(segs)
+cur = 'vo'
+for j, (img, t0, t1, ov) in enumerate(inserts):
+    d = t1 - t0; n = int(d * FPS); lut = f"lut3d=file='{LUT}'," if LUT else ''
+    over_in += ['-loop', '1', '-t', '%.3f' % d, '-i', img, '-loop', '1', '-t', '%.3f' % d, '-i', O + '/ins%d.png' % ov['station_n']]
+    a, b = n_in, n_in + 1; n_in += 2
+    over_fc.append(f"[{a}]{lut}scale={W*2}:{H*2},zoompan=z='1.0+0.05*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},format=yuva420p,"
+                   f"fade=in:st=0:d=0.5:alpha=1,fade=out:st={d-0.5:.3f}:d=0.5:alpha=1,setpts=PTS+{t0:.3f}/TB[i{j}]")
+    over_fc.append(f"[{b}]format=rgba,fade=in:st=0.3:d=0.4:alpha=1,fade=out:st={d-0.6:.3f}:d=0.4:alpha=1,setpts=PTS+{t0:.3f}/TB[it{j}]")
+    over_fc.append(f"[{cur}][i{j}]overlay=eof_action=pass[o{j}a];[o{j}a][it{j}]overlay=eof_action=pass[o{j}]"); cur = f'o{j}'
+fc += over_fc
+clean = os.path.splitext(A.out)[0] + '_clean.mp4' if A.vtt else A.out
+fc[-1] = fc[-1]  # noqa
+run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, *over_in, '-filter_complex', ';'.join(fc), '-map', f'[{cur}]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24',
+     '-movflags', '+faststart', clean])
+subs = []
+if A.vtt:
+    cues = parse_vtt(A.vtt)
+    sv = os.path.splitext(A.out)[0] + '.he.vtt'
+    ts = lambda x: '%02d:%02d:%06.3f' % (x // 3600, (x % 3600) // 60, x % 60)
+    with open(sv, 'w', encoding='utf-8') as f:
+        f.write('WEBVTT\n\n')
+        for i, (a, b, txt) in enumerate(cues, 1): f.write('%d\n%s --> %s\n%s\n\n' % (i, ts(a + OFF), ts(b + OFF), txt))
+    soft = os.path.splitext(A.out)[0] + '_soft.mp4'
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', clean, '-i', sv, '-map', '0:v', '-map', '1:s', '-c:v', 'copy', '-c:s', 'mov_text',
+         '-metadata:s:s:0', 'language=heb', '-metadata:s:s:0', 'title=קריינות', '-movflags', '+faststart', soft])
+    # צריבה: תמונת PNG לכל כתובית (BA Vilna, ריווח 0.2), מוצגת בחלון הזמן שלה
+    CENTER[0] = True
+    ci, cf, prev2 = [], [], '0:v'
+    for i, (a, b, txt) in enumerate(cues, 1):
+        pth = O + '/cue%02d.png' % i
+        lines = [(l, 30, 250, 0.2) for l in wrap(txt, 58)]
+        text_img(lines, pth, bottom=True, band_alpha=110)
+        ci += ['-i', pth]
+        cf.append(f"[{prev2}][{i}:v]overlay=enable='between(t,{a + OFF:.3f},{b + OFF:.3f})'[c{i}]"); prev2 = f'c{i}'
+    cf[-1] = cf[-1].rsplit('[', 1)[0] + ',format=yuv420p[cv]'
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', clean, *ci, '-filter_complex', ';'.join(cf), '-map', '[cv]', '-c:v', 'libx264', '-preset', 'medium',
+         '-crf', '25', '-movflags', '+faststart', A.out])
+    subs = [sv, soft]
+print('OK', A.out, os.path.getsize(A.out), 'bytes, %.1fs' % t, 'stations', len(segs) - 1, 'font', os.path.basename(FONT), 'lut', bool(LUT), 'subs', subs, 'inserts', len(inserts))
+json.dump(dict(used=used, font=os.path.basename(FONT), lut=bool(LUT), duration=round(t, 2), vtt=A.vtt, vtt_offset=OFF, inserts=[i[0] for i in inserts]),
+          open(O + '/manifest.json', 'w'), ensure_ascii=False)
