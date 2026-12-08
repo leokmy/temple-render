@@ -1,0 +1,20 @@
+[
+ {
+  "file": "T190_kiyor_close_v31.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 120.7,
+  "clipped": 0.03,
+  "crushed": 6.49,
+  "std": 58.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 6.5%"
+  ],
+  "ok": true
+ }
+]
