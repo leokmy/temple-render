@@ -2,13 +2,12 @@
  "tool": "narration_sync",
  "narration": "data/narration_tamid_v1.json",
  "plan": "data/tamid_film_plan.json",
- "model": "v38",
+ "model": "v40",
  "wps": 2.3,
  "summary": {
-  "PASS": 98,
-  "INFO": 3,
-  "WARN": 3,
-  "FAIL": 9
+  "PASS": 206,
+  "INFO": 6,
+  "WARN": 1
  },
  "schedule": [
   {
@@ -39,7 +38,7 @@
    "end": 12.12,
    "window": [
     7.64,
-    13.92
+    18.59
    ],
    "shot": "TF_02_payis1_a",
    "scene_time": "night",
@@ -57,13 +56,13 @@
    "end": 17.69,
    "window": [
     7.64,
-    13.92
+    18.59
    ],
-   "shot": "TF_04_kiyor1_a",
+   "shot": "TF_02_payis1_b",
    "scene_time": "night",
    "source": "תמיד א,ב; יומא א,ח",
    "entry_id": "payis",
-   "lag": 3.77
+   "lag": 0
   },
   {
    "station": 3,
@@ -71,17 +70,17 @@
    "sentence": 1,
    "text": "שתי כתות יוצאות באבוקות של אור סביב העזרה, ונפגשות: שלום, הכל שלום.",
    "words": 12,
-   "start": 18.04,
-   "end": 23.26,
+   "start": 18.29,
+   "end": 23.51,
    "window": [
-    13.92,
-    16.21
+    18.59,
+    24.11
    ],
-   "shot": "TF_05_trumat_hadeshen_a",
+   "shot": "TF_04_kiyor1_a",
    "scene_time": "night",
    "source": "תמיד א,ג",
    "entry_id": null,
-   "lag": 7.05
+   "lag": 0
   },
   {
    "station": 4,
@@ -89,17 +88,17 @@
    "sentence": 1,
    "text": "למי שזכה אומרים: הזהר שמא תגע בכלי עד שתקדש ידיך ורגליך מן הכיור.",
    "words": 13,
-   "start": 23.61,
-   "end": 29.26,
+   "start": 23.86,
+   "end": 29.51,
    "window": [
-    13.92,
-    19.0
+    18.59,
+    30.41
    ],
-   "shot": "TF_06_makom_hadeshen_a",
+   "shot": "TF_04_kiyor1_b",
    "scene_time": "night",
    "source": "תמיד א,ד",
    "entry_id": "kiddush_yadayim_veraglayim",
-   "lag": 10.26
+   "lag": 0
   },
   {
    "station": 5,
@@ -107,17 +106,17 @@
    "sentence": 1,
    "text": "הוא עולה לראש המזבח, חותה במחתה מן הגחלים הפנימיות, ויורד.",
    "words": 10,
-   "start": 29.61,
-   "end": 33.96,
+   "start": 30.11,
+   "end": 34.46,
    "window": [
-    19.0,
-    25.28
+    30.41,
+    36.69
    ],
-   "shot": "TF_07_maarachot_a",
+   "shot": "TF_05_trumat_hadeshen_a",
    "scene_time": "night",
    "source": "תמיד א,ד; ויקרא ו,ג",
    "entry_id": "trumat_hadeshen",
-   "lag": 8.68
+   "lag": 0
   },
   {
    "station": 6,
@@ -125,17 +124,17 @@
    "sentence": 1,
    "text": "את הגחלים הוא צובר על הרצפה, רחוק מן הכבש שלושה טפחים.",
    "words": 11,
-   "start": 34.31,
-   "end": 39.09,
+   "start": 36.39,
+   "end": 41.17,
    "window": [
-    25.28,
-    31.56
+    36.69,
+    42.97
    ],
-   "shot": "TF_07_maarachot_b",
+   "shot": "TF_06_makom_hadeshen_a",
    "scene_time": "night",
    "source": "תמיד א,ד",
    "entry_id": "trumat_hadeshen",
-   "lag": 7.53
+   "lag": 0
   },
   {
    "station": 7,
@@ -143,17 +142,17 @@
    "sentence": 1,
    "text": "אחיו מעלים את האפר אל התפוח, מסדרים את המערכה הגדולה, ומעצי תאנה יפים – מערכה שנייה לקטורת.",
    "words": 16,
-   "start": 39.44,
-   "end": 46.4,
+   "start": 42.67,
+   "end": 49.63,
    "window": [
-    31.56,
-    40.25
+    42.97,
+    51.66
    ],
-   "shot": "TF_08_payis2_a",
+   "shot": "TF_07_maarachot_a",
    "scene_time": "night",
    "source": "תמיד ב,ב; ב,ד; ב,ה",
    "entry_id": "maarachot",
-   "lag": 6.15
+   "lag": 0
   },
   {
    "station": 8,
@@ -161,17 +160,17 @@
    "sentence": 1,
    "text": "אמר להם הממונה: בואו והפיסו – מי שוחט, מי מדשן את המזבח הפנימי, מי מדשן את המנורה.",
    "words": 16,
-   "start": 46.75,
-   "end": 53.7,
+   "start": 51.36,
+   "end": 58.32,
    "window": [
-    40.25,
-    46.53
+    51.66,
+    59.22
    ],
-   "shot": "TF_10_tlaim_b",
-   "scene_time": "dawn",
+   "shot": "TF_08_payis2_a",
+   "scene_time": "night",
    "source": "תמיד ג,א",
    "entry_id": "payis",
-   "lag": 7.17
+   "lag": 0
   },
   {
    "station": 9,
@@ -179,22 +178,202 @@
    "sentence": 1,
    "text": "אמר להם הממונה: צאו וראו אם הגיע זמן השחיטה. הרואה אומר: ברקאי. מתיא בן שמואל אומר: האיר פני כל המזרח עד שבחברון? – הן.",
    "words": 23,
-   "start": 54.05,
-   "end": 64.05,
+   "start": 58.92,
+   "end": 68.92,
    "window": [
-    46.53,
-    49.53
+    59.22,
+    69.52
+   ],
+   "shot": "TF_10_tlaim_a",
+   "scene_time": "dawn",
+   "source": "תמיד ג,ב",
+   "entry_id": "zman_hatamid",
+   "lag": 0
+  },
+  {
+   "station": 10,
+   "key": "tlaim",
+   "sentence": 1,
+   "text": "מלשכת הכלים מוציאים כלי כסף וכלי זהב, ומשקים את התמיד בכוס של זהב.",
+   "words": 13,
+   "start": 69.27,
+   "end": 74.92,
+   "window": [
+    59.22,
+    77.91
+   ],
+   "shot": "TF_10_tlaim_b",
+   "scene_time": "dawn",
+   "source": "תמיד ג,ד",
+   "entry_id": "beit_hamoked",
+   "lag": 0
+  },
+  {
+   "station": 10,
+   "key": "tlaim",
+   "sentence": 2,
+   "text": "ומבקרים אותו לאור האבוקות.",
+   "words": 4,
+   "start": 75.27,
+   "end": 77.01,
+   "window": [
+    59.22,
+    77.91
+   ],
+   "shot": "TF_10_tlaim_b",
+   "scene_time": "dawn",
+   "source": "תמיד ג,ד",
+   "entry_id": "beit_hamoked",
+   "lag": 0
+  },
+  {
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 1,
+   "text": "הזוכים בדישון המזבח הפנימי ובמנורה מקדימים, ושני מפתחות בידם.",
+   "words": 9,
+   "start": 77.61,
+   "end": 81.52,
+   "window": [
+    77.91,
+    92.25
+   ],
+   "shot": "TF_11_shaar_heichal_a",
+   "scene_time": "morning",
+   "source": "תמיד ג,ו",
+   "entry_id": "shaar_haheichal",
+   "lag": 0
+  },
+  {
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 2,
+   "text": "נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
+   "words": 11,
+   "start": 81.87,
+   "end": 86.66,
+   "window": [
+    77.91,
+    92.25
+   ],
+   "shot": "TF_11_shaar_heichal_a",
+   "scene_time": "morning",
+   "source": "תמיד ג,ז; מידות ד,ב",
+   "entry_id": "shaar_haheichal",
+   "lag": 0
+  },
+  {
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 3,
+   "text": "ולא היה השוחט שוחט עד ששומע קול השער הגדול שנפתח.",
+   "words": 10,
+   "start": 87.01,
+   "end": 91.35,
+   "window": [
+    77.91,
+    92.25
    ],
    "shot": "TF_11_shaar_heichal_b",
    "scene_time": "morning",
-   "source": "תמיד ג,ב",
-   "entry_id": "payis",
-   "lag": 14.52
+   "source": "תמיד ג,ז",
+   "entry_id": "shaar_haheichal",
+   "lag": 0
+  },
+  {
+   "station": 12,
+   "key": "dishun_pnimi",
+   "sentence": 1,
+   "text": "מי שזכה בדישון המזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
+   "words": 11,
+   "start": 91.95,
+   "end": 96.73,
+   "window": [
+    92.25,
+    97.63
+   ],
+   "shot": "TF_12_dishun_pnimi_a",
+   "scene_time": "interior",
+   "source": "תמיד ג,ט",
+   "entry_id": "mizbach_hazahav",
+   "lag": 0
+  },
+  {
+   "station": 13,
+   "key": "hatava5",
+   "sentence": 1,
+   "text": "ומי שזכה במנורה עומד על האבן שלפניה ומטיב חמישה נרות.",
+   "words": 10,
+   "start": 97.33,
+   "end": 101.68,
+   "window": [
+    97.63,
+    103.09
+   ],
+   "shot": "TF_13_hatava5_a",
+   "scene_time": "interior",
+   "source": "תמיד ג,ט; יומא לג,א (אביי)",
+   "entry_id": "menorah",
+   "lag": 0
+  },
+  {
+   "station": 14,
+   "key": "shechita",
+   "sentence": 1,
+   "text": "של שחר היה נשחט על קרן צפונית מערבית, על טבעת שנייה.",
+   "words": 11,
+   "start": 102.79,
+   "end": 107.57,
+   "window": [
+    103.09,
+    108.47
+   ],
+   "shot": "TF_14_shechita_a",
+   "scene_time": "morning",
+   "source": "תמיד ד,א",
+   "entry_id": "beit_hamitbechayim",
+   "lag": 0
+  },
+  {
+   "station": 15,
+   "key": "zrika",
+   "sentence": 1,
+   "text": "ואחריה – הזריקה, כמצוותה.",
+   "words": 3,
+   "start": 108.17,
+   "end": 109.47,
+   "window": [
+    108.47,
+    111.47
+   ],
+   "shot": "TF_16_evarim_kevesh_a",
+   "scene_time": "morning",
+   "source": "תמיד ד,א; יומא לג,א (אביי)",
+   "entry_id": null,
+   "lag": 0
+  },
+  {
+   "station": 16,
+   "key": "evarim_kevesh",
+   "sentence": 1,
+   "text": "מפשיטים ומנתחים, ונותנים את האיברים מחצי הכבש ולמטה במערבו, ומולחים אותם.",
+   "words": 11,
+   "start": 109.82,
+   "end": 114.61,
+   "window": [
+    108.47,
+    115.51
+   ],
+   "shot": "TF_16_evarim_kevesh_b",
+   "scene_time": "morning",
+   "source": "תמיד ד,ב; תמיד ד,ג",
+   "entry_id": "kevesh",
+   "lag": 0
   }
  ],
  "suggested_timing": {
   "total_now": 150.0,
-  "total_suggested": 150.0,
+  "total_suggested": 149.98,
   "over": 0,
   "stations": [
    {
@@ -208,7 +387,7 @@
    {
     "station": 2,
     "key": "payis1",
-    "film_seconds_now": 6.28,
+    "film_seconds_now": 10.95,
     "film_seconds_suggested": 10.95,
     "narrated": true,
     "narration_seconds": 10.95
@@ -216,7 +395,7 @@
    {
     "station": 4,
     "key": "kiyor1",
-    "film_seconds_now": 5.08,
+    "film_seconds_now": 11.82,
     "film_seconds_suggested": 11.82,
     "narrated": true,
     "narration_seconds": 11.82
@@ -248,7 +427,7 @@
    {
     "station": 8,
     "key": "payis2",
-    "film_seconds_now": 6.28,
+    "film_seconds_now": 7.56,
     "film_seconds_suggested": 7.56,
     "narrated": true,
     "narration_seconds": 7.56
@@ -256,135 +435,135 @@
    {
     "station": 10,
     "key": "tlaim",
-    "film_seconds_now": 7.15,
-    "film_seconds_suggested": 10.6,
+    "film_seconds_now": 18.69,
+    "film_seconds_suggested": 18.69,
     "narrated": true,
-    "narration_seconds": 10.6
+    "narration_seconds": 18.69
    },
    {
     "station": 11,
     "key": "shaar_heichal",
-    "film_seconds_now": 6.28,
-    "film_seconds_suggested": 5.25,
-    "narrated": false,
-    "narration_seconds": 0
+    "film_seconds_now": 14.34,
+    "film_seconds_suggested": 14.34,
+    "narrated": true,
+    "narration_seconds": 14.34
    },
    {
     "station": 12,
     "key": "dishun_pnimi",
-    "film_seconds_now": 5.94,
-    "film_seconds_suggested": 5.02,
-    "narrated": false,
-    "narration_seconds": 0
+    "film_seconds_now": 5.38,
+    "film_seconds_suggested": 5.38,
+    "narrated": true,
+    "narration_seconds": 5.38
    },
    {
     "station": 13,
     "key": "hatava5",
-    "film_seconds_now": 6.59,
+    "film_seconds_now": 5.46,
     "film_seconds_suggested": 5.46,
-    "narrated": false,
-    "narration_seconds": 0
+    "narrated": true,
+    "narration_seconds": 4.95
    },
    {
     "station": 14,
     "key": "shechita",
-    "film_seconds_now": 5.54,
-    "film_seconds_suggested": 4.74,
-    "narrated": false,
-    "narration_seconds": 0
+    "film_seconds_now": 5.38,
+    "film_seconds_suggested": 5.38,
+    "narrated": true,
+    "narration_seconds": 5.38
    },
    {
     "station": 16,
     "key": "evarim_kevesh",
-    "film_seconds_now": 8.69,
-    "film_seconds_suggested": 6.9,
-    "narrated": false,
-    "narration_seconds": 0
+    "film_seconds_now": 7.04,
+    "film_seconds_suggested": 7.04,
+    "narrated": true,
+    "narration_seconds": 7.04
    },
    {
     "station": 17,
     "key": "kriat_shema",
-    "film_seconds_now": 8.68,
-    "film_seconds_suggested": 6.89,
+    "film_seconds_now": 3.76,
+    "film_seconds_suggested": 3.76,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 18,
     "key": "machta",
-    "film_seconds_now": 6.28,
-    "film_seconds_suggested": 5.25,
+    "film_seconds_now": 3.44,
+    "film_seconds_suggested": 3.44,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 19,
     "key": "magrefa",
-    "film_seconds_now": 5.54,
-    "film_seconds_suggested": 4.74,
+    "film_seconds_now": 3.34,
+    "film_seconds_suggested": 3.34,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 20,
     "key": "maalot",
-    "film_seconds_now": 5.08,
-    "film_seconds_suggested": 4.43,
+    "film_seconds_now": 3.28,
+    "film_seconds_suggested": 3.28,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 21,
     "key": "hatava2",
-    "film_seconds_now": 5.54,
-    "film_seconds_suggested": 4.74,
+    "film_seconds_now": 3.34,
+    "film_seconds_suggested": 3.34,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 22,
     "key": "ketoret",
-    "film_seconds_now": 6.28,
-    "film_seconds_suggested": 5.25,
+    "film_seconds_now": 3.44,
+    "film_seconds_suggested": 3.44,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 23,
     "key": "birkat_kohanim",
-    "film_seconds_now": 5.55,
-    "film_seconds_suggested": 4.75,
+    "film_seconds_now": 3.34,
+    "film_seconds_suggested": 3.34,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 24,
     "key": "evarim_mizbeach",
-    "film_seconds_now": 7.15,
-    "film_seconds_suggested": 5.85,
+    "film_seconds_now": 3.56,
+    "film_seconds_suggested": 3.56,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 25,
     "key": "nesachim",
-    "film_seconds_now": 5.54,
-    "film_seconds_suggested": 4.74,
+    "film_seconds_now": 3.34,
+    "film_seconds_suggested": 3.34,
     "narrated": false,
     "narration_seconds": 0
    },
    {
     "station": 26,
     "key": "shir",
-    "film_seconds_now": 7.64,
-    "film_seconds_suggested": 6.18,
+    "film_seconds_now": 3.62,
+    "film_seconds_suggested": 3.62,
     "narrated": false,
     "narration_seconds": 0
    }
   ],
   "recheck_summary": {
-   "PASS": 109,
-   "INFO": 3,
+   "PASS": 206,
+   "INFO": 6,
    "WARN": 1
   },
   "recheck_problems": [],
@@ -561,23 +740,197 @@
     "end": 68.92,
     "window": [
      59.22,
-     69.82
+     69.87
     ],
     "shot": "TF_10_tlaim_a",
     "scene_time": "dawn",
     "source": "תמיד ג,ב",
-    "entry_id": "payis",
+    "entry_id": "zman_hatamid",
+    "lag": 0
+   },
+   {
+    "station": 10,
+    "key": "tlaim",
+    "sentence": 1,
+    "text": "מלשכת הכלים מוציאים כלי כסף וכלי זהב, ומשקים את התמיד בכוס של זהב.",
+    "words": 13,
+    "start": 69.27,
+    "end": 74.92,
+    "window": [
+     59.22,
+     77.91
+    ],
+    "shot": "TF_10_tlaim_b",
+    "scene_time": "dawn",
+    "source": "תמיד ג,ד",
+    "entry_id": "beit_hamoked",
+    "lag": 0
+   },
+   {
+    "station": 10,
+    "key": "tlaim",
+    "sentence": 2,
+    "text": "ומבקרים אותו לאור האבוקות.",
+    "words": 4,
+    "start": 75.27,
+    "end": 77.01,
+    "window": [
+     59.22,
+     77.91
+    ],
+    "shot": "TF_10_tlaim_b",
+    "scene_time": "dawn",
+    "source": "תמיד ג,ד",
+    "entry_id": "beit_hamoked",
+    "lag": 0
+   },
+   {
+    "station": 11,
+    "key": "shaar_heichal",
+    "sentence": 1,
+    "text": "הזוכים בדישון המזבח הפנימי ובמנורה מקדימים, ושני מפתחות בידם.",
+    "words": 9,
+    "start": 77.61,
+    "end": 81.52,
+    "window": [
+     77.91,
+     92.25
+    ],
+    "shot": "TF_11_shaar_heichal_a",
+    "scene_time": "morning",
+    "source": "תמיד ג,ו",
+    "entry_id": "shaar_haheichal",
+    "lag": 0
+   },
+   {
+    "station": 11,
+    "key": "shaar_heichal",
+    "sentence": 2,
+    "text": "נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
+    "words": 11,
+    "start": 81.87,
+    "end": 86.66,
+    "window": [
+     77.91,
+     92.25
+    ],
+    "shot": "TF_11_shaar_heichal_a",
+    "scene_time": "morning",
+    "source": "תמיד ג,ז; מידות ד,ב",
+    "entry_id": "shaar_haheichal",
+    "lag": 0
+   },
+   {
+    "station": 11,
+    "key": "shaar_heichal",
+    "sentence": 3,
+    "text": "ולא היה השוחט שוחט עד ששומע קול השער הגדול שנפתח.",
+    "words": 10,
+    "start": 87.01,
+    "end": 91.35,
+    "window": [
+     77.91,
+     92.25
+    ],
+    "shot": "TF_11_shaar_heichal_b",
+    "scene_time": "morning",
+    "source": "תמיד ג,ז",
+    "entry_id": "shaar_haheichal",
+    "lag": 0
+   },
+   {
+    "station": 12,
+    "key": "dishun_pnimi",
+    "sentence": 1,
+    "text": "מי שזכה בדישון המזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
+    "words": 11,
+    "start": 91.95,
+    "end": 96.73,
+    "window": [
+     92.25,
+     97.63
+    ],
+    "shot": "TF_12_dishun_pnimi_a",
+    "scene_time": "interior",
+    "source": "תמיד ג,ט",
+    "entry_id": "mizbach_hazahav",
+    "lag": 0
+   },
+   {
+    "station": 13,
+    "key": "hatava5",
+    "sentence": 1,
+    "text": "ומי שזכה במנורה עומד על האבן שלפניה ומטיב חמישה נרות.",
+    "words": 10,
+    "start": 97.33,
+    "end": 101.68,
+    "window": [
+     97.63,
+     103.09
+    ],
+    "shot": "TF_13_hatava5_a",
+    "scene_time": "interior",
+    "source": "תמיד ג,ט; יומא לג,א (אביי)",
+    "entry_id": "menorah",
+    "lag": 0
+   },
+   {
+    "station": 14,
+    "key": "shechita",
+    "sentence": 1,
+    "text": "של שחר היה נשחט על קרן צפונית מערבית, על טבעת שנייה.",
+    "words": 11,
+    "start": 102.79,
+    "end": 107.57,
+    "window": [
+     103.09,
+     108.47
+    ],
+    "shot": "TF_14_shechita_a",
+    "scene_time": "morning",
+    "source": "תמיד ד,א",
+    "entry_id": "beit_hamitbechayim",
+    "lag": 0
+   },
+   {
+    "station": 15,
+    "key": "zrika",
+    "sentence": 1,
+    "text": "ואחריה – הזריקה, כמצוותה.",
+    "words": 3,
+    "start": 108.17,
+    "end": 109.47,
+    "window": [
+     108.47,
+     111.47
+    ],
+    "shot": "TF_16_evarim_kevesh_a",
+    "scene_time": "morning",
+    "source": "תמיד ד,א; יומא לג,א (אביי)",
+    "entry_id": null,
+    "lag": 0
+   },
+   {
+    "station": 16,
+    "key": "evarim_kevesh",
+    "sentence": 1,
+    "text": "מפשיטים ומנתחים, ונותנים את האיברים מחצי הכבש ולמטה במערבו, ומולחים אותם.",
+    "words": 11,
+    "start": 109.82,
+    "end": 114.61,
+    "window": [
+     108.47,
+     115.51
+    ],
+    "shot": "TF_16_evarim_kevesh_b",
+    "scene_time": "morning",
+    "source": "תמיד ד,ב; תמיד ד,ג",
+    "entry_id": "kevesh",
     "lag": 0
    }
   ]
  },
  "stations_without_narration": [
-  10,
-  11,
-  12,
-  13,
-  14,
-  16,
   17,
   18,
   19,

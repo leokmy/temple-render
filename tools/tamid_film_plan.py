@@ -42,6 +42,20 @@ TEXT_CARDS = {
 }
 
 
+
+# T-231: אורך הקריינות לכל תחנה (מפתח avoda_path) – לכתוביות שבלי דימוי
+def _narr_secs(path=os.path.join(ROOT, 'data', 'narration_tamid_v1.json'), wps=2.3, gap=0.35):
+    try:
+        from narration_sync import sentences, words
+        S = sentences(json.load(open(path, encoding='utf-8')))
+    except Exception:
+        return {}
+    out = {}
+    for x in S:
+        out[x['key']] = out.get(x['key'], -gap) + len(words(x['text'])) / wps + gap
+    return {k: round(v, 2) for k, v in out.items()}
+NARR_SECS = _narr_secs()
+
 def load(p): return json.load(open(p, encoding='utf-8'))
 
 
@@ -290,7 +304,12 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
                        narration_draft=st['what'], figure=p.get('figure'))
             if verified is not None: row['verified'] = verified
             if pending and s0['name'].endswith('_a'):
-                for ov in pending: ov.update(over_shot=s0['name'], at=row['start'], dur=round(min(3.0, 0.45 * (f1 - f0)) / len(pending), 2))
+                for ov in pending:
+                    # T-231: כתובית בלי דימוי נשארת על המסך כאורך הקריינות שלה (data/narration_tamid_v1.json, 2.3 מילים לשנייה),
+                    # ולא פחות מ-3 ש' לחלקה; כל הכתוביות יחד – עד 90% מזמן התחנה שמתחתיה.
+                    base_d = min(3.0, 0.45 * (f1 - f0)) / len(pending)
+                    talk = NARR_SECS.get(ov['station_key'], 0.0)
+                    ov.update(over_shot=s0['name'], at=row['start'], dur=round(min(max(base_d, talk + 0.3), 0.9 * (f1 - f0) / len(pending)), 2))
                 for i, ov in enumerate(pending): ov['at'] = round(row['start'] + i * ov['dur'], 2)
                 pending = []
             rows.append(row)

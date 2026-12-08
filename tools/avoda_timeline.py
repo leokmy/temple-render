@@ -15,6 +15,7 @@
 #      SVG+PNG של ציר הזמן (BA Vilna אם מותקן מקומית – פרטי, לא במאגר).
 # שימוש: python3 -I tools/avoda_timeline.py [--path data/avoda_path.json] [--json data/avoda_timeline.json]
 #                                          [--out work/drawings/avoda_timeline] [--film-seconds 150]
+#                                          [--film-timing data/narration_schedule_tamid_v1.json]  (T-231: זמני מסך לפי הקריינות)
 # לשון המקורות לא אומתה (ספריא חסומה מן המכולה) – התיאורים במילים שלנו.
 import os, sys, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +68,20 @@ tot = sum(wts.values()) or 1.0
 n_on = sum(1 for v in wts.values() if v)
 MINS = 3.0
 secs = {k: (MINS + (FILM - MINS * n_on) * v / tot) if v else 0.0 for k, v in wts.items()}
+# T-231: זמני מסך מוצעים מסנכרון הקריינות (data/narration_schedule_tamid_v1.json → suggested_timing) גוברים על החישוב.
+# --film-timing <קובץ>: לכל תחנה מוצגת שיש לה film_seconds_suggested – הזמן המוצע; האורך הכולל נשמר (מנורמל ליעד).
+FT = argv_get(a, '--film-timing', None)
+FILM_TIMING_SRC = None
+if FT:
+    _sg = json.load(open(FT, encoding='utf-8')).get('suggested_timing', {})
+    _sug = {r['key']: float(r['film_seconds_suggested']) for r in _sg.get('stations', []) if r.get('film_seconds_suggested')}
+    for k in list(secs):
+        if secs[k] and k in _sug:
+            secs[k] = _sug[k]
+    _tot = sum(secs.values()) or 1.0
+    if abs(_tot - FILM) > 0.05:
+        secs = {k: v * FILM / _tot for k, v in secs.items()}
+    FILM_TIMING_SRC = os.path.relpath(os.path.abspath(FT), ROOT)
 fs, F = 0.0, {}
 for s in ST:
     F[s['key']] = (round(fs, 2), round(fs + secs[s['key']], 2)); fs += secs[s['key']]
@@ -108,7 +123,7 @@ for s in ST:
 for an in ANCHORS:
     an['minute'] = (T0 if an['at'] == 'trumat_hadeshen' else 0.0 if an['at'] == 'barkai' else T['shaar_heichal'][1] if an['at'] == 'shaar_heichal_end' else None)
 rep = dict(tool='avoda_timeline', task='T-252', model=model_version(), title='ציר הזמן של תמיד של שחר – משוער',
-           units='דקות מעלות השחר ("האיר פני כל המזרח" = 0); film_* בשניות', film_seconds=FILM, wait_before_dawn=WAIT_DAWN,
+           units='דקות מעלות השחר ("האיר פני כל המזרח" = 0); film_* בשניות', film_seconds=FILM, film_timing_source=FILM_TIMING_SRC, wait_before_dawn=WAIT_DAWN,
            lashon='לשון המשנה אומתה מול מקור פתוח רק במה שמסומן "אומת" (data/lashon_verified.json, עם קישור); השאר – לא אומת. המשכים – הערכת מודל לסרט ולסיור, לא הלכה.',
            no_blood=AP.get('no_blood'), anchors=ANCHORS, stations=out_st, summary=C.summary(), checks=C.items)
 

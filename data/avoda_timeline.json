@@ -1,10 +1,11 @@
 {
  "tool": "avoda_timeline",
  "task": "T-252",
- "model": "v38",
+ "model": "v40",
  "title": "ציר הזמן של תמיד של שחר – משוער",
  "units": "דקות מעלות השחר (\"האיר פני כל המזרח\" = 0); film_* בשניות",
  "film_seconds": 150.0,
+ "film_timing_source": "data/narration_schedule_tamid_v1.json",
  "wait_before_dawn": 10,
  "lashon": "לשון המשנה אומתה מול מקור פתוח רק במה שמסומן \"אומת\" (data/lashon_verified.json, עם קישור); השאר – לא אומת. המשכים – הערכת מודל לסרט ולסיור, לא הלכה.",
  "no_blood": "תחנת \"זריקה\" – טקסט בלבד, בלי מצלמה ובלי דימוי (החלטת מיכאל)",
@@ -112,7 +113,7 @@
    "basis": "השכמה וטבילה לפני בוא הממונה",
    "film_start": 0.0,
    "film_end": 7.64,
-   "lashon": "אומת: תמיד א,א, תמיד א,ב | לא אומת: מידות א,ח (בית המוקד)",
+   "lashon": "אומת: תמיד א,א, תמיד א,ב, מידות א,ח",
    "lashon_src": [
     {
      "ref": "תמיד א,א",
@@ -123,6 +124,11 @@
      "ref": "תמיד א,ב",
      "quote": "וכי באיזו שעה הממונה בא? לא כל העתים שוות, פעמים שהוא בא מקריאת הגבר, או סמוך לו מלפניו או מלאחריו",
      "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%90_%D7%91"
+    },
+    {
+     "ref": "מידות א,ח",
+     "quote": "בית המוקד כיפה, ובית גדול היה, מוקף רובדין של אבן",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%97"
     }
    ]
   },
@@ -146,7 +152,7 @@
    "estimate": true,
    "basis": "פייס אחד",
    "film_start": 7.64,
-   "film_end": 13.92,
+   "film_end": 18.59,
    "lashon": "אומת: תמיד א,ב | לא אומת: יומא ב,א–ב, יומא כה,א (לשכת הגזית), רמב\"ם תמידין ומוספין ד (הפייסות; מספר ההלכה – לא אומת)",
    "lashon_src": [
     {
@@ -172,8 +178,8 @@
    "end_min": -42,
    "estimate": true,
    "basis": "הקפת העזרה באבוקות",
-   "film_start": 13.92,
-   "film_end": 13.92,
+   "film_start": 18.59,
+   "film_end": 18.59,
    "lashon": "אומת: תמיד א,ג",
    "lashon_src": [
     {
@@ -201,8 +207,8 @@
    "end_min": -40,
    "estimate": true,
    "basis": "קידוש ידיים ורגליים",
-   "film_start": 13.92,
-   "film_end": 19.0,
+   "film_start": 18.59,
+   "film_end": 30.41,
    "lashon": "אומת: תמיד א,ד | לא אומת: שמות ל,יט, זבחים יט,ב",
    "lashon_src": [
     {
@@ -230,8 +236,8 @@
    "end_min": -35,
    "estimate": true,
    "basis": "חתייה במחתה, ירידה והנחה",
-   "film_start": 19.0,
-   "film_end": 25.28,
+   "film_start": 30.41,
+   "film_end": 36.69,
    "lashon": "אומת: תמיד א,ד | לא אומת: ויקרא ו,ג, רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)",
    "lashon_src": [
     {
@@ -258,8 +264,8 @@
    "end_min": -30,
    "estimate": true,
    "basis": "צבירת הדשן וגחלים",
-   "film_start": 25.28,
-   "film_end": 31.56,
+   "film_start": 36.69,
+   "film_end": 42.97,
    "lashon": "אומת: תמיד א,ד | לא אומת: רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)",
    "lashon_src": [
     {
@@ -287,8 +293,8 @@
    "end_min": -15,
    "estimate": true,
    "basis": "סידור שלוש מערכות",
-   "film_start": 31.56,
-   "film_end": 40.25,
+   "film_start": 42.97,
+   "film_end": 51.66,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -310,8 +316,8 @@
    "end_min": -10,
    "estimate": true,
    "basis": "פייס של שלושה עשר",
-   "film_start": 40.25,
-   "film_end": 46.53,
+   "film_start": 51.66,
+   "film_end": 59.22,
    "lashon": "אומת: תמיד ג,א | לא אומת: יומא כה,א, רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)",
    "lashon_src": [
     {
@@ -338,8 +344,8 @@
    "end_min": 0.0,
    "estimate": true,
    "basis": "עוגן – רגע ולא משך",
-   "film_start": 46.53,
-   "film_end": 46.53,
+   "film_start": 59.22,
+   "film_end": 59.22,
    "lashon": "אומת: תמיד ג,ב | לא אומת: יומא כח,א",
    "lashon_src": [
     {
@@ -366,8 +372,8 @@
    "end_min": 8.0,
    "estimate": true,
    "basis": "השקאת הטלה מכוס זהב ובדיקתו",
-   "film_start": 46.53,
-   "film_end": 53.68,
+   "film_start": 59.22,
+   "film_end": 77.91,
    "lashon": "אומת: מידות א,ו | לא אומת: תמיד ג,ג–ד",
    "lashon_src": [
     {
@@ -393,8 +399,8 @@
    "end_min": 13.0,
    "estimate": true,
    "basis": "פתיחת שני הפשפשים והשער",
-   "film_start": 53.68,
-   "film_end": 59.96,
+   "film_start": 77.91,
+   "film_end": 92.25,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -415,10 +421,16 @@
    "end_min": 17.0,
    "estimate": true,
    "basis": "דישון מזבח הזהב",
-   "film_start": 59.96,
-   "film_end": 65.9,
-   "lashon": "לא אומת",
-   "lashon_src": []
+   "film_start": 92.25,
+   "film_end": 97.63,
+   "lashon": "אומת: תמיד ג,ט | לא אומת: יומא לג,א (אביי)",
+   "lashon_src": [
+    {
+     "ref": "תמיד ג,ט",
+     "quote": "מי שזכה בדישון המזבח הפנימי",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ]
   },
   {
    "n": 13,
@@ -439,10 +451,16 @@
    "end_min": 23.0,
    "estimate": true,
    "basis": "הטבת חמש נרות",
-   "film_start": 65.9,
-   "film_end": 72.49,
-   "lashon": "לא אומת",
-   "lashon_src": []
+   "film_start": 97.63,
+   "film_end": 103.09,
+   "lashon": "אומת: תמיד ג,ט | לא אומת: יומא לג,א (אביי), יומא יד,ב–טו,א, רמב\"ם תמידין ומוספין ג (מספר ההלכה – לא אומת)",
+   "lashon_src": [
+    {
+     "ref": "תמיד ג,ט",
+     "quote": "מי שזכה בדישון המזבח הפנימי",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ]
   },
   {
    "n": 14,
@@ -461,10 +479,16 @@
    "end_min": 26.0,
    "estimate": true,
    "basis": "שחיטה",
-   "film_start": 72.49,
-   "film_end": 78.03,
-   "lashon": "לא אומת",
-   "lashon_src": []
+   "film_start": 103.09,
+   "film_end": 108.47,
+   "lashon": "אומת: תמיד ד,א | לא אומת: רמב\"ם תמידין ומוספין א (מספר ההלכה – לא אומת)",
+   "lashon_src": [
+    {
+     "ref": "תמיד ד,א",
+     "quote": "לא היו כופתין את הטלה, אלא מעקדין אותו",
+     "url": "https://www.mishnah.org/?p=2634"
+    }
+   ]
   },
   {
    "n": 15,
@@ -483,10 +507,16 @@
    "end_min": 28.0,
    "estimate": true,
    "basis": "טקסט בלבד – לא מוצג",
-   "film_start": 78.03,
-   "film_end": 78.03,
-   "lashon": "לא אומת",
-   "lashon_src": []
+   "film_start": 108.47,
+   "film_end": 108.47,
+   "lashon": "אומת: תמיד ד,א | לא אומת: יומא לג,א (אביי: דם התמיד)",
+   "lashon_src": [
+    {
+     "ref": "תמיד ד,א",
+     "quote": "לא היו כופתין את הטלה, אלא מעקדין אותו",
+     "url": "https://www.mishnah.org/?p=2634"
+    }
+   ]
   },
   {
    "n": 16,
@@ -504,8 +534,8 @@
    "end_min": 43.0,
    "estimate": true,
    "basis": "הפשט ונתוח, הולכת האברים לכבש",
-   "film_start": 78.03,
-   "film_end": 86.72,
+   "film_start": 108.47,
+   "film_end": 115.51,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -527,8 +557,8 @@
    "end_min": 58.0,
    "estimate": true,
    "basis": "ברכה, עשרת הדברות, שמע, פייסות",
-   "film_start": 86.72,
-   "film_end": 95.4,
+   "film_start": 115.51,
+   "film_end": 119.27,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -548,8 +578,8 @@
    "end_min": 63.0,
    "estimate": true,
    "basis": "חתיית גחלים מן המערכה השנייה",
-   "film_start": 95.4,
-   "film_end": 101.68,
+   "film_start": 119.27,
+   "film_end": 122.71,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -570,10 +600,16 @@
    "end_min": 66.0,
    "estimate": true,
    "basis": "זריקת המגריפה",
-   "film_start": 101.68,
-   "film_end": 107.22,
-   "lashon": "לא אומת",
-   "lashon_src": []
+   "film_start": 122.71,
+   "film_end": 126.05,
+   "lashon": "אומת: תמיד ג,ח | לא אומת: תמיד ה,ו",
+   "lashon_src": [
+    {
+     "ref": "תמיד ג,ח",
+     "quote": "מיריחו היו שומעין - קול שער הגדול שנפתח",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ]
   },
   {
    "n": 20,
@@ -591,8 +627,8 @@
    "end_min": 68.0,
    "estimate": true,
    "basis": "עליה במעלות",
-   "film_start": 107.22,
-   "film_end": 112.3,
+   "film_start": 126.05,
+   "film_end": 129.33,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -613,8 +649,8 @@
    "end_min": 71.0,
    "estimate": true,
    "basis": "הטבת שתי נרות",
-   "film_start": 112.3,
-   "film_end": 117.84,
+   "film_start": 129.33,
+   "film_end": 132.67,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -637,8 +673,8 @@
    "end_min": 76.0,
    "estimate": true,
    "basis": "הקטרה והשתחוויה",
-   "film_start": 117.84,
-   "film_end": 124.12,
+   "film_start": 132.67,
+   "film_end": 136.11,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -659,8 +695,8 @@
    "end_min": 79.0,
    "estimate": true,
    "basis": "ברכת כהנים",
-   "film_start": 124.12,
-   "film_end": 129.67,
+   "film_start": 136.11,
+   "film_end": 139.45,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -682,8 +718,8 @@
    "end_min": 87.0,
    "estimate": true,
    "basis": "העלאת האברים, המנחה והחביתין",
-   "film_start": 129.67,
-   "film_end": 136.82,
+   "film_start": 139.45,
+   "film_end": 143.01,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -705,8 +741,8 @@
    "end_min": 90.0,
    "estimate": true,
    "basis": "ניסוך",
-   "film_start": 136.82,
-   "film_end": 142.36,
+   "film_start": 143.01,
+   "film_end": 146.35,
    "lashon": "לא אומת",
    "lashon_src": []
   },
@@ -728,8 +764,8 @@
    "end_min": 100.0,
    "estimate": true,
    "basis": "שיר של יום בחצוצרות",
-   "film_start": 142.36,
-   "film_end": 150.0,
+   "film_start": 146.35,
+   "film_end": 149.97,
    "lashon": "לא אומת",
    "lashon_src": []
   }
@@ -806,7 +842,7 @@
    "id": "B8",
    "name": "סכום זמני הסרט = היעד",
    "status": "PASS",
-   "detail": "150.00 / 150 ש׳",
+   "detail": "149.97 / 150 ש׳",
    "measure_id": null,
    "source": "tools/avoda_timeline.py",
    "note": ""
