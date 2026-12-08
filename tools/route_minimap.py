@@ -196,12 +196,35 @@ def down_kevesh(st):  # מן המזבח אל הקרקע – בחצי המערב�
     x, y = st['pos'][:2]; foot = (K_WEST, KY0 - 1.5)
     if y <= KY1: return [(x, y), (K_WEST, y)], foot
     return [(x, y), (K_WEST, YB[0][1] + 2.5), (K_WEST, KY1)], foot
+# T-302: זבחים ו,ג – "חוץ מן העולה לשלשה דברים… שהיו עולין וחוזרין על עקביהן": ניסוך המים, נסכי היין ועולת העוף כשרבתה
+#   במזרח. הנסכים בקרן מערבית דרומית (סוכה ד,ט) – עולה בכבש וחוזר על עקביו באותו צד, בלי סיבוב המזבח. איזה חצי של הכבש –
+#   אינו מפורש במשנה; במודל: החצי המערבי, הקרוב לקרן מערבית דרומית (הנחת מודל, לא אומת).
+HEELS = {'nesachim', 'nisuch_hamayim'}
+def up_heels(st):   # עלייה בחצי המערבי עד הקרן – היפוך מדויק של הירידה (down_kevesh)
+    pts, foot = down_kevesh(st); return foot, list(reversed(pts))
 def into(st): x, y = st['pos'][:2]; return GATE_OUT, [(ULAM_E - 0.5, AXIS_Y), (HX1 + 0.5, AXIS_Y) if x < HX1 else (x, AXIS_Y), (x, y)] if x < HX1 else [(ULAM_E - 0.5, AXIS_Y), (x, AXIS_Y), (x, y)]
 def outof(st): x, y = st['pos'][:2]; return [(x, y), (x, AXIS_Y), (HX1 + 0.5, AXIS_Y), (ULAM_E - 0.5, AXIS_Y)] if x < HX1 else [(x, y), (x, AXIS_Y), (ULAM_E - 0.5, AXIS_Y)], GATE_OUT
 
 def leg(p, q):
     """מסלול מתחנה p לתחנה q: רשימת קטעים (נקודות, סוג)."""
     kp, kq = kind(p), kind(q)
+    if kq == 'altar' and q.get('key') in HEELS:               # T-302: אל הנסכים – לא על גג המזבח מן התחנה הקודמת, אלא עלייה נפרדת
+        segs = []
+        if kp == 'altar': pts, g0 = down_kevesh(p); segs.append((pts + [g0], 'kevesh_down'))
+        elif kp == 'inside': pts, g0 = outof(p); segs.append((pts, 'inside'))
+        else: g0 = snap(*p['pos'][:2])
+        g1, tail = up_heels(q)
+        if math.hypot(g0[0] - g1[0], g0[1] - g1[1]) > 1e-6:
+            gp = astar(snap(*g0), snap(*g1)) or [g0, g1]; segs.append(([g0] + gp[1:-1] + [g1], 'ground'))
+        segs.append(([g1] + tail, 'kevesh_up_heels')); return segs
+    if kp == 'altar' and p.get('key') in HEELS:               # T-302: חוזר על עקביו – יורד באותו חצי שעלה בו
+        pts, g0 = down_kevesh(p); segs = [(pts + [g0], 'kevesh_down_heels')]
+        if kq == 'altar': g1, tail = up_kevesh(q); tail_kind = 'kevesh_up'
+        elif kq == 'inside': g1, tail = into(q); tail_kind = 'inside'
+        else: g1, tail, tail_kind = snap(*q['pos'][:2]), [], None
+        gp = astar(snap(*g0), snap(*g1)) or [g0, g1]; segs.append(([g0] + gp[1:-1] + [g1], 'ground'))
+        if tail: segs.append(([g1] + tail, tail_kind))
+        return segs
     if kp == kq and kp in ('inside', 'altar'):
         return [([tuple(p['pos'][:2]), tuple(q['pos'][:2])], kp)]
     segs = []
@@ -217,6 +240,7 @@ def leg(p, q):
     if tail: segs.append(([g1] + tail, tail_kind))
     return segs
 
+CUT_L, CUT_MIN = 150.0, 2.5    # T-303: מעל 150 אמה (בית המוקד ← לשכת הגזית, 200) – מעבר-חתך במקום ריצה; משך המעבר לפחות 2.5 ש'
 SHOWN = [n for n in sorted(STN) if STN[n].get('pos') and STN[n].get('show', True) and n in WIN and WIN[n][1] > WIN[n][0]]
 TRACK = []
 prev = None
@@ -230,11 +254,13 @@ for n in SHOWN:
     L = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(poly, poly[1:]))
     need = 0.0 if not poly else max(0.8, L / 45.0)               # קצב הליכה במפה: 45 אמה לשנייה (מואץ)
     walk = min(need, 0.5 * (w1 - w0))
+    cut = L > CUT_L                                              # T-303: הליכה ארוכה – מעבר-חתך: הקו נמתח, הסמן נעלם ומופיע ביעד
+    if cut: need = 0.0; walk = min(0.5 * (w1 - w0), max(CUT_MIN, walk))
     TRACK.append(dict(n=n, key=s['key'], title=s['title'], src=s['src'], zone=s.get('zone'), kind=kind(s), pos=[round(v, 2) for v in s['pos'][:2]],
                       start=round(w0, 2), end=round(w1, 2), walk_end=round(w0 + walk, 2), walk_need=round(need, 2), length=round(L, 1),
                       legs=[dict(kind=k, pts=[[round(x, 2), round(y, 2)] for x, y in pts]) for pts, k in segs], poly=poly,
                       minute=(WIN[n][2][0].get('minute') or [None])[0], scene_time=WIN[n][2][0].get('scene_time'),
-                      marker='place' if kind(s) == 'inside' else 'kohen'))
+                      marker='place' if kind(s) == 'inside' else 'kohen', transition='cut' if cut else 'walk'))
     prev = s
 TEXT_ONLY = [dict(n=o['station_n'], key=o['station_key'], title=o['title'], at=o['at'], dur=o['dur'], refs=o['refs']) for o in PL.get('overlays', [])]
 
@@ -253,7 +279,9 @@ def state(t):
     for tr in TRACK:
         if tr['start'] <= t + 1e-6: cur = tr
     if t >= cur['walk_end'] or not cur['poly']: return cur, tuple(cur['pos']), 1.0
-    f = ease((t - cur['start']) / max(cur['walk_end'] - cur['start'], 1e-6)); return cur, along(cur['poly'], f), f
+    f = ease((t - cur['start']) / max(cur['walk_end'] - cur['start'], 1e-6))
+    if cur.get('transition') == 'cut': return cur, (cur['poly'][0] if f < 0.5 else cur['poly'][-1]), f
+    return cur, along(cur['poly'], f), f
 
 # ---------------------------------------------------------------- בדיקות
 CH = []
@@ -277,8 +305,9 @@ kv = []
 for tr in TRACK:
     for l in tr['legs']:
         if l['kind'] == 'kevesh_up' and any(abs(p[0] - K_EAST) > 0.01 for p in l['pts'][:2]): kv.append('%d: עלייה שלא בחצי המזרחי' % tr['n'])
-        if l['kind'] == 'kevesh_down' and any(abs(p[0] - K_WEST) > 0.01 for p in l['pts'][-2:]): kv.append('%d: ירידה שלא בחצי המערבי' % tr['n'])
-    if tr['kind'] == 'altar' and TRACK.index(tr) > 0 and TRACK[TRACK.index(tr) - 1]['kind'] != 'altar' and not any(l['kind'] == 'kevesh_up' for l in tr['legs']):
+        if l['kind'] in ('kevesh_down', 'kevesh_down_heels') and any(abs(p[0] - K_WEST) > 0.01 for p in l['pts'][-2:]): kv.append('%d: ירידה שלא בחצי המערבי' % tr['n'])
+        if l['kind'] == 'kevesh_up_heels' and tr['key'] not in HEELS: kv.append('%d: עלייה "על עקביו" שלא לנסכים' % tr['n'])
+    if tr['kind'] == 'altar' and TRACK.index(tr) > 0 and TRACK[TRACK.index(tr) - 1]['kind'] != 'altar' and not any(l['kind'] in ('kevesh_up', 'kevesh_up_heels') for l in tr['legs']):
         kv.append('%d: עלייה למזבח שלא דרך הכבש' % tr['n'])
 chk('R4', 'עלייה למזבח רק בכבש – בימין (מזרח), וירידה בשמאל (מערב)', 'FAIL' if kv else 'PASS', '; '.join(kv) or
     'עלייה x=%.1f, ירידה x=%.1f (הכבש %.0f–%.0f)' % (K_EAST, K_WEST, KX0, KX1), 'שמות כ,כג; מידות ג,ג; M037 זבחים ו,ג')
@@ -293,6 +322,21 @@ chk('R5', 'ההליכה על הרצפה אינה חוצה את המזבח, הכ�
 z = [o for o in TEXT_ONLY if o['key'] == 'zrika']; zr = [tr for tr in TRACK if tr['key'] == 'zrika']
 chk('R6', 'הזריקה – בלי סמן, בלי מסלול ובלי זמן במפה', 'FAIL' if zr else 'PASS',
     'תחנות טקסט בלבד: %s' % ', '.join('%d %s' % (o['n'], o['key']) for o in TEXT_ONLY), 'החלטת מיכאל (אין דם); תמיד ד,א')
+hv = []
+for k, tr in enumerate(TRACK):
+    if tr['key'] not in HEELS: continue
+    up = [l for l in tr['legs'] if l['kind'] == 'kevesh_up_heels']
+    nx = TRACK[k + 1] if k + 1 < len(TRACK) else None
+    dn = [l for l in (nx['legs'] if nx else []) if l['kind'] == 'kevesh_down_heels']
+    if not up: hv.append('%d: אין עלייה נפרדת בכבש (הולך על גג המזבח מן התחנה הקודמת)' % tr['n']); continue
+    if any(l['kind'] == 'altar' for l in tr['legs']): hv.append('%d: הליכה על גג המזבח (סיבוב)' % tr['n'])
+    if nx and not dn: hv.append('%d: הירידה אחריו אינה "על עקביו"' % tr['n'])
+    elif dn and [tuple(p) for p in dn[0]['pts'][:len(up[0]['pts'])]] != [tuple(p) for p in reversed(up[0]['pts'])]: hv.append('%d: הירידה אינה היפוך העלייה (צד אחר)' % tr['n'])
+chk('R11', 'נסכים – עולה וחוזר על עקביו באותו צד, בלי סיבוב המזבח', 'FAIL' if hv else 'PASS', '; '.join(hv) or
+    'תחנות %s: עלייה וירידה באותו מסלול, x=%.1f (החצי המערבי – הנחת מודל)' % ([tr['n'] for tr in TRACK if tr['key'] in HEELS], K_WEST), 'זבחים ו,ג; סוכה ד,ט')
+cu = [tr for tr in TRACK if tr.get('transition') == 'cut']
+chk('R12', 'הליכה ארוכה (מעל %.0f אמה) – מעבר-חתך, לא ריצה' % CUT_L, 'PASS',
+    ', '.join('%d (%.0f אמה, מעבר %.1f ש\')' % (tr['n'], tr['length'], tr['walk_end'] - tr['start']) for tr in cu) or 'אין', 'T-303')
 late = [tr['n'] for tr in TRACK if tr['walk_need'] > 0.5 * (tr['end'] - tr['start']) + 1e-6]
 chk('R7', 'הסמן מגיע לכל תחנה בחצי הראשון של החלון שלה (45 אמה/ש\')', 'WARN' if late else 'PASS',
     ('חלון קצר להליכה – הסמן מואץ: %s' % ', '.join('%d (%.0f אמה ב-%.1f ש\')' % (tr['n'], tr['length'], tr['walk_end'] - tr['start']) for tr in TRACK if tr['n'] in late)) if late else 'הליכה ארוכה ביותר %.1f ש\' (%s)' % max((tr['walk_end'] - tr['start'], tr['key']) for tr in TRACK))
@@ -426,7 +470,14 @@ def frame(t):
     gold, ink = (176, 128, 30, 255), (52, 40, 28, 255)
     for tr in done:
         if len(tr['poly']) > 1: d.line([P(*p) for p in tr['poly']], fill=(176, 128, 30, 150), width=2 * SS, joint='curve')
-    if len(cur['poly']) > 1:
+    if len(cur['poly']) > 1 and cur.get('transition') == 'cut' and f < 1.0:   # T-303: מעבר-חתך – קו מקווקו נמתח, בלי סמן רץ
+        part = [along(cur['poly'], k / 120.0 * f) for k in range(121)]
+        for k in range(0, 120, 2): d.line([P(*part[k]), P(*part[k + 1])], fill=gold, width=3 * SS)
+        lbl = '‹ %.0f אמה ›' % cur['length']; mx, my = P(*along(cur['poly'], 0.5))
+        fL = F(BODYB, 12 * SS); wl = d.textlength(lbl, font=fL, direction='rtl')
+        d.rounded_rectangle([mx - wl / 2 - 5 * SS, my - 9 * SS, mx + wl / 2 + 5 * SS, my + 9 * SS], 5 * SS, fill=(52, 40, 28, 200))
+        d.text((mx - wl / 2, my - 8 * SS), lbl, font=fL, fill=(246, 240, 226, 255), direction='rtl')
+    elif len(cur['poly']) > 1:
         seg = [cur['poly'][0]]; L = 0
         part = [along(cur['poly'], k / 60.0 * f) for k in range(61)]
         d.line([P(*p) for p in part], fill=gold, width=3 * SS, joint='curve')
@@ -435,7 +486,9 @@ def frame(t):
     # הסמן
     x, y = P(*pos)
     pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi * 0.8)
-    if cur['marker'] == 'place':                              # בהיכל – מקום בלבד, בלי דמות
+    if cur.get('transition') == 'cut' and f < 1.0 and abs(f - 0.5) < 0.38:
+        pass                                                   # T-303: באמצע המעבר – בלי סמן (נעלם במוצא, מופיע ביעד)
+    elif cur['marker'] == 'place':                              # בהיכל – מקום בלבד, בלי דמות
         rr = (7 + 2 * pulse) * SS; d.regular_polygon((x, y, rr), 4, rotation=45, outline=(150, 100, 10, 255), width=2 * SS)
         rr2 = 2.2 * SS; d.ellipse([x - rr2, y - rr2, x + rr2, y + rr2], fill=(150, 100, 10, 255))
     else:

@@ -41,4 +41,10 @@ for r in pl['rows']:
 case('חלון קצר מדי להליכה מן הגזית לבית המוקד', 'R7', 'WARN', plan=pl, code=0)
 p = copy.deepcopy(PATH0); s12, s13 = st(p, 12), st(p, 13); s12['n'], s13['n'] = 13, 12
 case('סדר תחנות שבור', 'R1', 'FAIL', path=p, code=1)
+# T-302: הנסכים – עולה וחוזר על עקביו (זבחים ו,ג)
+case('ריצה נקייה – נסכים על עקביו', 'R11', 'PASS', code=0)
+p = copy.deepcopy(PATH0); st(p, 25)['zone'] = 'azara'
+case('הנסכים בלי עלייה נפרדת בכבש', 'R11', 'FAIL', path=p, code=1)
+# T-303: הליכה ארוכה – מעבר-חתך
+case('ריצה נקייה – מעבר-חתך לבית המוקד ← לשכת הגזית', 'R12', 'PASS', code=0)
 print('%d/%d' % (sum(cases), len(cases))); sys.exit(0 if all(cases) else 1)

@@ -75,6 +75,13 @@ text_img([(A.title, 60, 255, 0.2), (A.subtitle, 26, 220, 0.2), ('אנימטיק 
 run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=3', '-loop', '1', '-i', O + '/t_intro.png',
      '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '3', '-r', str(FPS), O + '/s00.mp4'])
 segs.append((O + '/s00.mp4', 3.0))
+# T-300: --insert <פריים>:<n> לתחנה מוצגת (לא כתובית) – מחליף את פריימי התחנה (הראשון → a, השני → b), למשל שוט הפייס T-283 בתחנה 2
+_PLAN_OV = {o['station_n'] for o in json.load(open(A.plan or 'data/tamid_film_plan.json', encoding='utf-8')).get('overlays', [])} if A.insert else set()
+REPL = {}
+for spec in list(A.insert):
+    img, stn = spec.rsplit(':', 1)
+    if int(stn) not in _PLAN_OV and any(x['n'] == int(stn) for x in st):
+        REPL.setdefault(int(stn), []).append(img); A.insert.remove(spec)
 TLD = {t['key']: t for t in json.load(open(A.timeline, encoding='utf-8'))['stations']} if A.timeline else {}
 used = []
 for k, s in enumerate(st, 1):
@@ -85,6 +92,7 @@ for k, s in enumerate(st, 1):
     if not os.path.exists(a): a, b = b, a
     if not os.path.exists(a): print('חסר פריים לתחנה', s['n'], base); continue
     if not os.path.exists(b): b = a
+    if s['n'] in REPL: a = REPL[s['n']][0]; b = (REPL[s['n']] + [a])[1]; print('תחנה %d – פריימים חלופיים:' % s['n'], os.path.basename(a), os.path.basename(b))
     seg = max(A.min_seg, TLD[s['key']]['film_end'] - TLD[s['key']]['film_start'] + XF) if s['key'] in TLD else A.seg
     n = int(seg * FPS)
     used += [os.path.basename(a), os.path.basename(b)]

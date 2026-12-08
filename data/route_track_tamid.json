@@ -1,9 +1,9 @@
 {
  "tool": "route_minimap",
  "title": "מסלול הכהן – תמיד של שחר (מפה מונפשת)",
- "model": "v40",
- "timing": "plan",
- "film_seconds": 150.0,
+ "model": "v42",
+ "timing": "suggested",
+ "film_seconds": 177.43999999999994,
  "units": "אמות; x מזרח +, y צפון +; זמנים בשניות הסרט",
  "bounds": [
   -232.0,
@@ -36,7 +36,8 @@
    "legs": [],
    "minute": -67,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 2,
@@ -55,9 +56,9 @@
     -14.37
    ],
    "start": 7.64,
-   "end": 13.92,
-   "walk_end": 10.78,
-   "walk_need": 4.45,
+   "end": 18.59,
+   "walk_end": 12.09,
+   "walk_need": 0.0,
    "length": 200.1,
    "legs": [
     {
@@ -84,7 +85,8 @@
    ],
    "minute": -57,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "cut"
   },
   {
    "n": 4,
@@ -101,9 +103,9 @@
     -94.77,
     11.0
    ],
-   "start": 13.92,
-   "end": 19.0,
-   "walk_end": 15.43,
+   "start": 18.59,
+   "end": 30.41,
+   "walk_end": 20.1,
    "walk_need": 1.51,
    "length": 68.2,
    "legs": [
@@ -127,7 +129,8 @@
    ],
    "minute": -42,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 5,
@@ -144,9 +147,9 @@
     -73.0,
     30.0
    ],
-   "start": 19.0,
-   "end": 25.28,
-   "walk_end": 20.85,
+   "start": 30.41,
+   "end": 36.69,
+   "walk_end": 32.26,
    "walk_need": 1.85,
    "length": 83.4,
    "legs": [
@@ -191,7 +194,8 @@
    ],
    "minute": -40,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 6,
@@ -207,9 +211,9 @@
     -62.5,
     0.0
    ],
-   "start": 25.28,
-   "end": 31.56,
-   "walk_end": 26.76,
+   "start": 36.69,
+   "end": 42.97,
+   "walk_end": 38.17,
    "walk_need": 1.48,
    "length": 66.7,
    "legs": [
@@ -258,7 +262,8 @@
    ],
    "minute": -35,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 7,
@@ -275,9 +280,9 @@
     -75.0,
     39.0
    ],
-   "start": 31.56,
-   "end": 40.25,
-   "walk_end": 33.1,
+   "start": 42.97,
+   "end": 51.66,
+   "walk_end": 44.51,
    "walk_need": 1.54,
    "length": 69.3,
    "legs": [
@@ -326,7 +331,8 @@
    ],
    "minute": -30,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 8,
@@ -343,9 +349,9 @@
     -36.0,
     -14.37
    ],
-   "start": 40.25,
-   "end": 46.53,
-   "walk_end": 42.25,
+   "start": 51.66,
+   "end": 59.22,
+   "walk_end": 53.66,
    "walk_need": 2.0,
    "length": 89.8,
    "legs": [
@@ -386,7 +392,8 @@
    ],
    "minute": -15,
    "scene_time": "night",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 10,
@@ -402,10 +409,10 @@
     -178.0,
     100.5
    ],
-   "start": 46.53,
-   "end": 53.68,
-   "walk_end": 50.11,
-   "walk_need": 4.64,
+   "start": 59.22,
+   "end": 77.91,
+   "walk_end": 63.86,
+   "walk_need": 0.0,
    "length": 208.8,
    "legs": [
     {
@@ -432,7 +439,8 @@
    ],
    "minute": 0.0,
    "scene_time": "dawn",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "cut"
   },
   {
    "n": 11,
@@ -447,9 +455,9 @@
     -127.0,
     45.0
    ],
-   "start": 53.68,
-   "end": 59.96,
-   "walk_end": 56.82,
+   "start": 77.91,
+   "end": 92.69,
+   "walk_end": 81.05,
    "walk_need": 3.14,
    "length": 141.1,
    "legs": [
@@ -498,7 +506,8 @@
    ],
    "minute": 8.0,
    "scene_time": "morning",
-   "marker": "place"
+   "marker": "place",
+   "transition": "walk"
   },
   {
    "n": 12,
@@ -514,9 +523,9 @@
     -154.58,
     45.0
    ],
-   "start": 59.96,
-   "end": 65.9,
-   "walk_end": 60.76,
+   "start": 92.69,
+   "end": 98.07,
+   "walk_end": 93.49,
    "walk_need": 0.8,
    "length": 27.6,
    "legs": [
@@ -536,7 +545,8 @@
    ],
    "minute": 13.0,
    "scene_time": "interior",
-   "marker": "place"
+   "marker": "place",
+   "transition": "walk"
   },
   {
    "n": 13,
@@ -554,9 +564,9 @@
     -158.65,
     37.5
    ],
-   "start": 65.9,
-   "end": 72.49,
-   "walk_end": 66.7,
+   "start": 98.07,
+   "end": 103.53,
+   "walk_end": 98.87,
    "walk_need": 0.8,
    "length": 8.5,
    "legs": [
@@ -576,7 +586,8 @@
    ],
    "minute": 17.0,
    "scene_time": "interior",
-   "marker": "place"
+   "marker": "place",
+   "transition": "walk"
   },
   {
    "n": 14,
@@ -592,9 +603,9 @@
     -80.55,
     65.95
    ],
-   "start": 72.49,
-   "end": 78.03,
-   "walk_end": 74.55,
+   "start": 103.53,
+   "end": 108.91,
+   "walk_end": 105.59,
    "walk_need": 2.06,
    "length": 92.8,
    "legs": [
@@ -635,7 +646,8 @@
    ],
    "minute": 23.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 16,
@@ -650,9 +662,9 @@
     -75.5,
     -2.0
    ],
-   "start": 78.03,
-   "end": 86.72,
-   "walk_end": 80.5,
+   "start": 108.91,
+   "end": 115.95,
+   "walk_end": 111.38,
    "walk_need": 2.47,
    "length": 111.1,
    "legs": [
@@ -705,7 +717,8 @@
    ],
    "minute": 28.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 17,
@@ -722,9 +735,9 @@
     -41.0,
     -14.37
    ],
-   "start": 86.72,
-   "end": 95.4,
-   "walk_end": 87.71,
+   "start": 115.95,
+   "end": 124.73,
+   "walk_end": 116.94,
    "walk_need": 0.99,
    "length": 44.4,
    "legs": [
@@ -761,7 +774,8 @@
    ],
    "minute": 43.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 18,
@@ -776,9 +790,9 @@
     -65.0,
     42.0
    ],
-   "start": 95.4,
-   "end": 101.68,
-   "walk_end": 97.18,
+   "start": 124.73,
+   "end": 130.55,
+   "walk_end": 126.51,
    "walk_need": 1.78,
    "length": 80.0,
    "legs": [
@@ -819,7 +833,8 @@
    ],
    "minute": 58.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 19,
@@ -835,9 +850,9 @@
     -90.0,
     38.0
    ],
-   "start": 101.68,
-   "end": 107.22,
-   "walk_end": 104.16,
+   "start": 130.55,
+   "end": 136.37,
+   "walk_end": 133.03,
    "walk_need": 2.48,
    "length": 111.5,
    "legs": [
@@ -890,7 +905,8 @@
    ],
    "minute": 63.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 20,
@@ -905,9 +921,9 @@
     -98.5,
     39.0
    ],
-   "start": 107.22,
-   "end": 112.3,
-   "walk_end": 108.02,
+   "start": 136.37,
+   "end": 140.01,
+   "walk_end": 137.17,
    "walk_need": 0.8,
    "length": 8.6,
    "legs": [
@@ -927,7 +943,8 @@
    ],
    "minute": 66.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 21,
@@ -943,9 +960,9 @@
     -158.65,
     38.5
    ],
-   "start": 112.3,
-   "end": 117.84,
-   "walk_end": 113.7,
+   "start": 140.01,
+   "end": 146.7,
+   "walk_end": 141.41,
    "walk_need": 1.4,
    "length": 63.0,
    "legs": [
@@ -986,7 +1003,8 @@
    ],
    "minute": 68.0,
    "scene_time": "interior",
-   "marker": "place"
+   "marker": "place",
+   "transition": "walk"
   },
   {
    "n": 22,
@@ -1004,9 +1022,9 @@
     -155.08,
     44.0
    ],
-   "start": 117.84,
-   "end": 124.12,
-   "walk_end": 118.64,
+   "start": 146.7,
+   "end": 151.65,
+   "walk_end": 147.5,
    "walk_need": 0.8,
    "length": 6.6,
    "legs": [
@@ -1026,7 +1044,8 @@
    ],
    "minute": 71.0,
    "scene_time": "interior",
-   "marker": "place"
+   "marker": "place",
+   "transition": "walk"
   },
   {
    "n": 23,
@@ -1042,9 +1061,9 @@
     -91.0,
     49.0
    ],
-   "start": 124.12,
-   "end": 129.67,
-   "walk_end": 125.58,
+   "start": 151.65,
+   "end": 158.77,
+   "walk_end": 153.11,
    "walk_need": 1.46,
    "length": 65.9,
    "legs": [
@@ -1085,7 +1104,8 @@
    ],
    "minute": 76.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 24,
@@ -1102,9 +1122,9 @@
     -77.0,
     44.0
    ],
-   "start": 129.67,
-   "end": 136.82,
-   "walk_end": 132.61,
+   "start": 158.77,
+   "end": 163.28,
+   "walk_end": 161.02,
    "walk_need": 2.94,
    "length": 132.4,
    "legs": [
@@ -1157,7 +1177,8 @@
    ],
    "minute": 79.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 25,
@@ -1174,18 +1195,47 @@
     -83.17,
     23.83
    ],
-   "start": 136.82,
-   "end": 142.36,
-   "walk_end": 137.62,
-   "walk_need": 0.8,
-   "length": 21.1,
+   "start": 163.28,
+   "end": 169.1,
+   "walk_end": 165.45,
+   "walk_need": 2.17,
+   "length": 97.9,
    "legs": [
     {
-     "kind": "altar",
+     "kind": "kevesh_down",
      "pts": [
       [
        -77.0,
        44.0
+      ],
+      [
+       -75.0,
+       22.5
+      ],
+      [
+       -75.0,
+       21.64
+      ],
+      [
+       -75.0,
+       -11.5
+      ]
+     ]
+    },
+    {
+     "kind": "kevesh_up_heels",
+     "pts": [
+      [
+       -75.0,
+       -11.5
+      ],
+      [
+       -75.0,
+       21.64
+      ],
+      [
+       -75.0,
+       22.5
       ],
       [
        -83.17,
@@ -1196,7 +1246,8 @@
    ],
    "minute": 87.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   },
   {
    "n": 26,
@@ -1213,14 +1264,14 @@
     -45.0,
     39.0
    ],
-   "start": 142.36,
-   "end": 150.0,
-   "walk_end": 144.78,
+   "start": 169.1,
+   "end": 177.44,
+   "walk_end": 171.52,
    "walk_need": 2.42,
    "length": 108.9,
    "legs": [
     {
-     "kind": "kevesh_down",
+     "kind": "kevesh_down_heels",
      "pts": [
       [
        -83.17,
@@ -1264,7 +1315,8 @@
    ],
    "minute": 90.0,
    "scene_time": "morning",
-   "marker": "kohen"
+   "marker": "kohen",
+   "transition": "walk"
   }
  ],
  "text_only": [
@@ -1272,8 +1324,8 @@
    "n": 3,
    "key": "kitot",
    "title": "שתי כתות באבוקות סביב העזרה",
-   "at": 13.92,
-   "dur": 2.29,
+   "at": 18.59,
+   "dur": 5.52,
    "refs": [
     "תמיד א,ג"
    ]
@@ -1282,8 +1334,8 @@
    "n": 9,
    "key": "barkai",
    "title": "\"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
-   "at": 46.53,
-   "dur": 3.0,
+   "at": 59.22,
+   "dur": 10.3,
    "refs": [
     "תמיד ג,ב",
     "יומא כח,א"
@@ -1293,7 +1345,7 @@
    "n": 15,
    "key": "zrika",
    "title": "זריקה – ציון טקסטואלי בלבד, לא מוצג",
-   "at": 78.03,
+   "at": 108.91,
    "dur": 3.0,
    "refs": [
     "תמיד ד,א",
@@ -1302,8 +1354,8 @@
   }
  ],
  "summary": {
-  "PASS": 7,
-  "WARN": 2,
+  "PASS": 10,
+  "WARN": 1,
   "INFO": 1
  }
 }
