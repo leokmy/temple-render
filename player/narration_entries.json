@@ -628,5 +628,75 @@
   "entry_id": "zman_hatamid",
   "source": "תמיד ג,ב",
   "cue": "ברקאי"
+ },
+ {
+  "scene": "תמיד-10",
+  "sentence": 1,
+  "entry_id": "beit_hamoked",
+  "source": "תמיד ג,ד",
+  "cue": "לשכת הכלים – כוס של זהב"
+ },
+ {
+  "scene": "תמיד-10",
+  "sentence": 2,
+  "entry_id": "beit_hamoked",
+  "source": "תמיד ג,ד",
+  "cue": "מבקרים לאור האבוקות"
+ },
+ {
+  "scene": "תמיד-11",
+  "sentence": 1,
+  "entry_id": "heichal",
+  "source": "תמיד ג,ו",
+  "cue": "שני מפתחות"
+ },
+ {
+  "scene": "תמיד-11",
+  "sentence": 2,
+  "entry_id": "shaar_haheichal",
+  "source": "תמיד ג,ז; מידות ד,ב",
+  "cue": "הפשפש הצפוני – השער הגדול"
+ },
+ {
+  "scene": "תמיד-11",
+  "sentence": 3,
+  "entry_id": "shaar_haheichal",
+  "source": "תמיד ג,ז",
+  "cue": "קול השער"
+ },
+ {
+  "scene": "תמיד-12",
+  "sentence": 1,
+  "entry_id": "mizbach_hazahav",
+  "source": "תמיד ג,ט",
+  "cue": "הטני"
+ },
+ {
+  "scene": "תמיד-13",
+  "sentence": 1,
+  "entry_id": "menorah",
+  "source": "תמיד ג,ט; יומא לג,א (אביי)",
+  "cue": "הטבת חמישה נרות"
+ },
+ {
+  "scene": "תמיד-14",
+  "sentence": 1,
+  "entry_id": "beit_hamitbechayim",
+  "source": "תמיד ד,א",
+  "cue": "קרן צפונית מערבית"
+ },
+ {
+  "scene": "תמיד-15",
+  "sentence": 1,
+  "entry_id": null,
+  "source": "תמיד ד,א; יומא לג,א (אביי)",
+  "cue": "ציון במילים בלבד"
+ },
+ {
+  "scene": "תמיד-16",
+  "sentence": 1,
+  "entry_id": "kevesh",
+  "source": "תמיד ד,ב; תמיד ד,ג",
+  "cue": "האברים על הכבש"
  }
 ]

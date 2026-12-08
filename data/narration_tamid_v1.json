@@ -3,8 +3,8 @@
  "version": 1,
  "date": "2026-12-08",
  "by": "סוכן מקורות וקריינות (סבב 8.12 לילה ו)",
- "scope": "נוסח קריינות לאנימטיק \"תמיד של שחר\" (shots/t266_tamid_animatic_v38.json; data/avoda_path.json) – תחנות 1–8 (T-285) וסצנת ברקאי (T-225)",
- "rules": "כל משפט עם מקור; לשון המשנה – בעברית שלנו, צמודה ללשון המקור שאומתה (data/lashon_verified.json). אין דם: \"מי זורק\" הושמט מן הפייס השני. תחנה 3 (הכתות) אינה באנימטיק – קריינות על מעבר 2→4.",
+ "scope": "נוסח קריינות לאנימטיק \"תמיד של שחר\" (shots/t266_tamid_animatic_v38.json; data/avoda_path.json) – תחנות 1–8 (T-285), סצנת ברקאי – תחנה 9 (T-225), ותחנות 10–16 (T-282, סבב 8.12 לילה ז)",
+ "rules": "כל משפט עם מקור; לשון המשנה – בעברית שלנו, צמודה ללשון המקור שאומתה (data/lashon_verified.json). אין דם: \"מי זורק\" הושמט מן הפייס השני. תחנה 3 (הכתות) אינה באנימטיק – קריינות על מעבר 2→4. תחנה 15 (זריקה): ציון במילה אחת בלבד, בלי תיאור (החלטת מיכאל). \"חמישה נרות\" – לפי סדר אביי (יומא לג,א); המשנה אינה מונה כאן.",
  "t285_words": 117,
  "t225_words": 24,
  "stations": [
@@ -194,6 +194,206 @@
    ],
    "entry_id": "payis",
    "cue": "הפייס השני"
+  },
+  {
+   "task": "T-282",
+   "station": 10,
+   "key": "tlaim",
+   "sentence": 1,
+   "text": "מלשכת הכלים מוציאים כלי כסף וכלי זהב, ומשקים את התמיד בכוס של זהב.",
+   "words": 13,
+   "source": "תמיד ג,ד",
+   "sources": [
+    {
+     "ref": "תמיד ג,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ],
+   "entry_id": "beit_hamoked",
+   "cue": "לשכת הכלים – כוס של זהב"
+  },
+  {
+   "task": "T-282",
+   "station": 10,
+   "key": "tlaim",
+   "sentence": 2,
+   "text": "ומבקרים אותו לאור האבוקות.",
+   "words": 4,
+   "source": "תמיד ג,ד",
+   "sources": [
+    {
+     "ref": "תמיד ג,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ],
+   "entry_id": "beit_hamoked",
+   "cue": "מבקרים לאור האבוקות"
+  },
+  {
+   "task": "T-282",
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 1,
+   "text": "הזוכים בדישון המזבח הפנימי ובמנורה מקדימים, ושני מפתחות בידם.",
+   "words": 9,
+   "source": "תמיד ג,ו",
+   "sources": [
+    {
+     "ref": "תמיד ג,ו",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ],
+   "entry_id": "heichal",
+   "cue": "שני מפתחות"
+  },
+  {
+   "task": "T-282",
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 2,
+   "text": "נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
+   "words": 11,
+   "source": "תמיד ג,ז; מידות ד,ב",
+   "sources": [
+    {
+     "ref": "תמיד ג,ז",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    },
+    {
+     "ref": "מידות ד,ב",
+     "lashon": "אומת",
+     "url": "https://mishnah.org/?p=2674"
+    }
+   ],
+   "entry_id": "heichal",
+   "cue": "הפשפש הצפוני – השער הגדול"
+  },
+  {
+   "task": "T-282",
+   "station": 11,
+   "key": "shaar_heichal",
+   "sentence": 3,
+   "text": "ולא היה השוחט שוחט עד ששומע קול השער הגדול שנפתח.",
+   "words": 10,
+   "source": "תמיד ג,ז",
+   "sources": [
+    {
+     "ref": "תמיד ג,ז",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ],
+   "entry_id": "heichal",
+   "cue": "קול השער"
+  },
+  {
+   "task": "T-282",
+   "station": 12,
+   "key": "dishun_pnimi",
+   "sentence": 1,
+   "text": "מי שזכה בדישון המזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
+   "words": 11,
+   "source": "תמיד ג,ט",
+   "sources": [
+    {
+     "ref": "תמיד ג,ט",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    }
+   ],
+   "entry_id": "mizbach_hazahav",
+   "cue": "הטני"
+  },
+  {
+   "task": "T-282",
+   "station": 13,
+   "key": "hatava5",
+   "sentence": 1,
+   "text": "ומי שזכה במנורה עומד על האבן שלפניה ומטיב חמישה נרות.",
+   "words": 10,
+   "source": "תמיד ג,ט; יומא לג,א (אביי)",
+   "sources": [
+    {
+     "ref": "תמיד ג,ט",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    },
+    {
+     "ref": "יומא לג,א (אביי)",
+     "lashon": "לא אומת",
+     "url": null
+    }
+   ],
+   "entry_id": "menorah",
+   "cue": "הטבת חמישה נרות"
+  },
+  {
+   "task": "T-282",
+   "station": 14,
+   "key": "shechita",
+   "sentence": 1,
+   "text": "של שחר היה נשחט על קרן צפונית מערבית, על טבעת שנייה.",
+   "words": 11,
+   "source": "תמיד ד,א",
+   "sources": [
+    {
+     "ref": "תמיד ד,א",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2634"
+    }
+   ],
+   "entry_id": "beit_hamitbechayim",
+   "cue": "קרן צפונית מערבית"
+  },
+  {
+   "task": "T-282",
+   "station": 15,
+   "key": "zrika",
+   "sentence": 1,
+   "text": "ואחריה – הזריקה, כמצוותה.",
+   "words": 3,
+   "source": "תמיד ד,א; יומא לג,א (אביי)",
+   "sources": [
+    {
+     "ref": "תמיד ד,א",
+     "lashon": "לא אומת",
+     "url": null
+    },
+    {
+     "ref": "יומא לג,א (אביי)",
+     "lashon": "לא אומת",
+     "url": null
+    }
+   ],
+   "entry_id": null,
+   "cue": "ציון במילים בלבד"
+  },
+  {
+   "task": "T-282",
+   "station": 16,
+   "key": "evarim_kevesh",
+   "sentence": 1,
+   "text": "מפשיטים ומנתחים, ונותנים את האיברים מחצי הכבש ולמטה במערבו, ומולחים אותם.",
+   "words": 11,
+   "source": "תמיד ד,ב; תמיד ד,ג",
+   "sources": [
+    {
+     "ref": "תמיד ד,ב",
+     "lashon": "לא אומת",
+     "url": null
+    },
+    {
+     "ref": "תמיד ד,ג",
+     "lashon": "אומת",
+     "url": "https://he.chabad.org/library/article_cdo/aid/5465094"
+    }
+   ],
+   "entry_id": "kevesh",
+   "cue": "האברים על הכבש"
   }
  ],
  "barkai": {
@@ -213,5 +413,7 @@
   ],
   "entry_id": "payis",
   "cue": "ברקאי"
- }
+ },
+ "t282_words": 93,
+ "date_t282": "2026-12-08 (לילה ז)"
 }
