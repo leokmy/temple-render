@@ -35,9 +35,13 @@ for st in TL:
     for tag, cam in (('a', a), ('b', b)):
         s = dict(name='T221_%02d_%s_%s' % (n, st['key'], tag), **cam)
         if st['key'] in INTERIOR: s.update(frame=10801, exposure=-2.0)
-        elif night: s['scene_time'] = 'night'; s['T229'] = 'לפני עלות השחר – לאור המערכה (תמיד א,ד)'
+        elif night:
+            # ריצה 48150194958: 'night' (+2) נראה כמו יום ושרף את ראש המזבח (05a, 07a – 3–4% שרופים). חשיפה +0.8, ובראש המזבח 0.0
+            s['exposure'] = 0.0 if st['key'] in ('trumat_hadeshen', 'maarachot') else 0.8; s['frame'] = 1
+            s['T229'] = 'לפני עלות השחר – לאור המערכה (תמיד א,ד)'
         elif st['key'] in ('tlaim', 'shaar_heichal'): s['scene_time'] = 'dawn'
         else: s['scene_time'] = 'morning'
+        if st['key'] == 'kriat_shema': s['exposure'] = -3.0   # ריצה 48150194958: 'morning' ‎-4 חשוך מדי (34) – הפנים מול לשכת הגזית בצל
         if ap.get('fire_ok'): s['fire_ok'] = True
         s['film'] = [st['film_start'], st['film_end']]
         out.append(s)
@@ -47,7 +51,9 @@ out += [dict(name='T224_roof_east', loc=[-108, 85, 120.5], target=[200, 45, 90],
         dict(name='T224_roof_hebron', loc=[-108, 2, 120.5], target=[200, -150, 90], lens=24, frame=1, exposure=1.0,
              note='"עד שבחברון" – מבט מזרחה-דרומה; חברון עצמה אינה בנויה במודל')]
 # T-228: הפשפש הקטן מבית המוקד לעזרה – ביום ובלילה
-out += [dict(name='T228_pishpash_noon', loc=[-160.0, 86.0, 20.5], target=[-170.0, 103.5, 19.0], lens=30, scene_time='noon'),
-        dict(name='T228_pishpash_night', loc=[-160.0, 86.0, 20.5], target=[-170.0, 103.5, 19.0], lens=30, scene_time='night')]
+out += [dict(name='T228_pishpash_noon', loc=[-160.0, 86.0, 20.5], target=[-170.0, 103.5, 19.0], lens=30, frame=10801, exposure=-2.8),   # ‎-4 – חשוך מדי (32), ריצה 48150194958
+        dict(name='T228_pishpash_night', loc=[-160.0, 86.0, 20.5], target=[-170.0, 103.5, 19.0], lens=30, frame=1, exposure=0.8)]
+FIX = [x for x in out if 'exposure' in x and not x['name'].startswith('T224') and x.get('frame') != 10801 or x['name'] in ('T228_pishpash_noon',)]
+json.dump(FIX, open(os.path.join(R, 'shots/t221_fix_v39.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(out, open(os.path.join(R, 'shots/t221_seq_v39.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('shots', len(out))
