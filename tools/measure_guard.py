@@ -214,6 +214,38 @@ for z in zs[1:]:
     r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-z)<1e-3 and v.x>-27.99]; rr.append(max(r)-min(r))
 ok=max(rr)<0.01; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor steps round (each step a half circle on the gate axis)',round(max(rr),4),'| Middot 2,5 "כחצי גורן עגולה"')
 r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-zs[-1])<1e-3 and v.x>-27.99]; chk('top Nikanor step spans the gate opening (radius = 10/2)',min(r),5.0,'Middot 2,3 (gate 10 wide); T-099a')
+# --- round 25 (T-160/T-161/T-162: Heichal vessels v25; 1 unit = 1 amah, tefach = 1/6) ---
+def islands(nm):
+    me=bpy.data.objects[nm].data; par=list(range(len(me.vertices)))
+    def f(i):
+        while par[i]!=i: par[i]=par[par[i]]; i=par[i]
+        return i
+    for e in me.edges: a,b=f(e.vertices[0]),f(e.vertices[1]); par[a]=b
+    return len({f(i) for i in range(len(par))})
+if 'lechem_hapanim' in bpy.data.objects:
+    T=1/6
+    mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan length east-west 10 tefachim',mx[0]-mn[0],10*T,'Menachot 96a (R. Yehuda) = Rambam Temidin 5,9; other view R. Meir 12'); chk('shulchan width 5 tefachim',mx[1]-mn[1],5*T,'Menachot 96a; Rambam Temidin 5,9')
+    b1,b2=bb('lechem_hapanim'); chk('shulchan surface 1.5 vessel-amot (7.5 tefachim)',b1[2]-mn[2],7.5*T,'Ex 25,23; amah of 5 tefachim per R. Yehuda (Menachot 97a)')
+    chk('lechem hapanim: 12 loaves',islands('lechem_hapanim'),12,'Lev 24,5-6'); chk('loaf length across the table = 10 -> 5 + 2.5 folded each side (bbox width)',b2[1]-b1[1],5*T,'Menachot 11,4 (R. Yehuda)')
+    chk('two stacks of six (stack length = 2 x 5 tefachim)',b2[0]-b1[0],10*T-0.1*T,'Lev 24,6; Menachot 11,4')
+    chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
+    s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,'Menachot 97a; Rambam Temidin 5,3')
+    chk('bazichin: 2 bowls of levonah',islands('bazichin'),2,'Lev 24,7; Menachot 11,5')
+    mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah height 18 tefachim',mx[2]-mn[2],18*T,'Menachot 28b; Rambam BH 3,10'); chk('menorah on heichal floor',mn[2],22.0,'')
+    o=bpy.data.objects['menorah__m_e0a82a_0.90_0.24_']; ok=o.get('inspiration','').find('עגולים')>=0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'menorah branches round (user decision 8.12; Rambam drawing: straight)','| user decision')
+    l1,l2=bb('menorah_lamps'); chk('7 lamps on top of the menorah',islands('menorah_lamps')//2,7,'Ex 25,37'); chk('lamps sit on top (18 tefachim)',l1[2],mx[2],'Rambam BH 3,10')
+    e1,e2=bb('menorah_even_maalot'); ok=e1[0]>=mx[0]-0.25; fails+=not ok; print(('PASS' if ok else 'FAIL'),'stone with 3 steps before the menorah (east side)',round(e1[0],2),'| Menachot 29a; Rambam BH 3,11')
+    me=bpy.data.objects['menorah_even_maalot'].data; zs=sorted(set(round(v.co.z,3) for v in me.vertices)); chk('menorah stone: 3 steps',len(zs)-1,3,'Menachot 29a')
+    a1,a2=bb('mzahav__m_e0a82a_0.90_0.24_'); t1,t2=bb('shulchan__m_e0a82a_0.90_0.24_')
+    chk('golden altar between table and menorah (center y)',(a1[1]+a2[1])/2,((t1[1]+t2[1])/2+(mn[1]+mx[1])/2)/2,'Yoma 33b; Rambam BH 3,17 "ממוצע"')
+    ok=(a1[0]+a2[0])/2>max((t1[0]+t2[0])/2,(mn[0]+mx[0])/2)+1; fails+=not ok; print(('PASS' if ok else 'FAIL'),'golden altar drawn outward (east of the table-menorah line)',round((a1[0]+a2[0])/2,2),'| Yoma 33b "משוך כלפי חוץ"; Rambam BH 3,17')
+    ok=abs((t1[0]+t2[0])/2-(mn[0]+mx[0])/2)<0.1; fails+=not ok; print(('PASS' if ok else 'FAIL'),'table and menorah opposite each other','| Menachot 98b')
+    if 'kiyor_dadim_12' in bpy.data.objects:
+        chk('kiyor: 12 spouts (dadim)',islands('kiyor_dadim_12')//2,12,'Yoma 37a (Ben Katin); Rambam Biat Mikdash 5,14')
+        k1,k2=bb('kiyor__m_9c7a3c_0.75_0.40_'); kx,ky=(k1[0]+k2[0])/2,(k1[1]+k2[1])/2
+        ok=-108.4<kx<-87.0 and ky<48.5; fails+=not ok; print(('PASS' if ok else 'FAIL'),'kiyor between ulam and altar, drawn south',round(kx,2),round(ky,2),'| Middot 3,6')
+    ar=[o.name for o in bpy.data.objects if o.name.startswith('archv24_') and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')

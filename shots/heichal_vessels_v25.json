@@ -1,0 +1,145 @@
+[
+ {
+  "name": "HV01_wide_all_three",
+  "loc": [
+   -146.5,
+   45.0,
+   25.9
+  ],
+  "target": [
+   -161.0,
+   45.0,
+   23.5
+  ],
+  "lens": 22,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV02_wide_high",
+  "loc": [
+   -139.0,
+   53.0,
+   30.5
+  ],
+  "target": [
+   -159.5,
+   43.5,
+   22.6
+  ],
+  "lens": 22,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV03_shulchan",
+  "loc": [
+   -157.4,
+   49.3,
+   25.0
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.2
+  ],
+  "lens": 30,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV04_shulchan_side",
+  "loc": [
+   -161.0,
+   47.6,
+   25.2
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.3
+  ],
+  "lens": 26,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV05_menorah",
+  "loc": [
+   -155.5,
+   39.0,
+   26.9
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   23.9
+  ],
+  "lens": 32,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV06_menorah_lamps",
+  "loc": [
+   -158.6,
+   40.0,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   25.0
+  ],
+  "lens": 35,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV07_mizbach_zahav",
+  "loc": [
+   -153.4,
+   47.2,
+   24.3
+  ],
+  "target": [
+   -157.0,
+   45.0,
+   23.1
+  ],
+  "lens": 32,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV08_from_parochet",
+  "loc": [
+   -170.2,
+   45.0,
+   27.4
+  ],
+  "target": [
+   -152.0,
+   45.0,
+   22.6
+  ],
+  "lens": 16,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "HV09_kiyor_dadim",
+  "loc": [
+   -93.0,
+   17.8,
+   20.3
+  ],
+  "target": [
+   -100.0,
+   11.0,
+   18.4
+  ],
+  "lens": 30,
+  "frame": 8641
+ }
+]
