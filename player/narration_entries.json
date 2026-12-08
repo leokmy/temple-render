@@ -464,7 +464,7 @@
  {
   "scene": "11א",
   "sentence": 1,
-  "entry_id": "heichal",
+  "entry_id": "shaar_haheichal",
   "source": "תמיד ג,ז",
   "cue": "פתיחת השער הגדול"
  },
@@ -625,7 +625,7 @@
  {
   "scene": "תמיד-9",
   "sentence": 1,
-  "entry_id": "payis",
+  "entry_id": "zman_hatamid",
   "source": "תמיד ג,ב",
   "cue": "ברקאי"
  }

@@ -8,7 +8,9 @@
    "n": 1,
    "title": "בית המוקד – לינת הכהנים וטבילה",
    "entry": "beit_hamoked",
-   "also": []
+   "also": [
+    "kriat_hagever"
+   ]
   },
   "payis1": {
    "n": 2,
@@ -16,7 +18,8 @@
    "entry": "payis",
    "also": [
     "beit_hamoked",
-    "lishkat_hagazit"
+    "lishkat_hagazit",
+    "kriat_hagever"
    ]
   },
   "kitot": {
@@ -39,7 +42,8 @@
    "entry": "trumat_hadeshen",
    "also": [
     "beit_hamoked",
-    "esh_hamaaracha"
+    "esh_hamaaracha",
+    "kriat_hagever"
    ]
   },
   "makom_hadeshen": {
@@ -66,7 +70,7 @@
   "barkai": {
    "n": 9,
    "title": "\"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
-   "entry": null,
+   "entry": "zman_hatamid",
    "also": []
   },
   "tlaim": {
@@ -78,8 +82,10 @@
   "shaar_heichal": {
    "n": 11,
    "title": "פתיחת שער ההיכל",
-   "entry": "heichal",
-   "also": []
+   "entry": "shaar_haheichal",
+   "also": [
+    "heichal"
+   ]
   },
   "dishun_pnimi": {
    "n": 12,
@@ -99,7 +105,9 @@
    "n": 14,
    "title": "שחיטת התמיד בבית המטבחיים",
    "entry": "beit_hamitbechayim",
-   "also": []
+   "also": [
+    "shaar_haheichal"
+   ]
   },
   "zrika": {
    "n": 15,
