@@ -1,0 +1,20 @@
+[
+ {
+  "file": "T272_kitot_night_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 136.7,
+  "clipped": 0.3,
+  "crushed": 6.99,
+  "std": 48.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 7.0%"
+  ],
+  "ok": true
+ }
+]
