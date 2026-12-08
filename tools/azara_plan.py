@@ -47,7 +47,8 @@ C.measure('A4', 'קרנות המזבח – גובה קרן', sub(Z1('kranot'), Z
           note='%s במודל; M031: 5 טפחים. קשור ל-M030 (10 כולל) ול"אמה בת חמשה טפחים" ליסוד, לסובב ולקרנות (כלים יז,י; מנחות צז,ב) – להכרעת הבודק ההלכתי' % tef(sub(Z1('kranot'), Z0('kranot')) or 0))
 # הכבש
 C.measure('A5', 'הכבש – רוחב', sub(X1('kevesh'), X0('kevesh')), CAT.v('M033'), TOL, 'M033', CAT.src('M033'))
-C.measure('A6', 'הכבש – אורך', sub(Y1('kevesh'), Y0('kevesh')), CAT.v('M034'), TOL, 'M034', CAT.src('M034'))
+C.measure('A6', 'הכבש – אורך', sub(Y1('kevesh'), Y0('kevesh')), 30 + 10 / 6.0 - 0.03, TOL, 'M034', CAT.src('M034'),
+          note='v35: 32 במשנה; לרמב"ם 30 על הארץ + 10 טפחים מעל היסוד והסובב, פחות אויר מעט (ב,יג–יד; זבחים סב:) = 31.637')
 C.measure('A7', 'הכבש – גובה', sub(Z1('kevesh'), Z0('kevesh')), CAT.v('M036'), TOL, 'M036', CAT.src('M036'))
 # מזרח-מערב (מידות ה,א)
 ulam_e = X1('ulam'); maal_w = X0('maalot')

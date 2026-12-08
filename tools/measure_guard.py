@@ -26,7 +26,7 @@ chk('altar base footprint 32',mx[0]-mn[0],32,'Middot 3,1')
 o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
 chk('yesod reaches east only at NE (min y of east part)',min(v.y for v in vs if v.x>-56.5),AY+14,'Middot 3,1 ("ואוכל במזרח אמה אחת")')
 chk('yesod reaches south only at SW (max x of south part)',max(v.x for v in vs if v.y<AY-14.9),-85.0,'Middot 3,1 ("ואוכל בדרום אמה אחת")')
-mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh width',mx[0]-mn[0],16,'Middot 3,3'); chk('kevesh length (to upper body, minus hair)',mx[1]-mn[1],31.97,'Middot 3,3; Rambam BH 2,13-14 (avir me\'at)')
+mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh width',mx[0]-mn[0],16,'Middot 3,3'); chk('kevesh length (to upper body, minus hair)',mx[1]-mn[1],31.637,'Middot 3,3; Rambam BH 2,13-14 (avir me\'at); v35: 30 + 10 tefachim - hair')
 mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah from south wall',(mn[1]+mx[1])/2-35,2.5,'Yoma 33b (Menachot 98b)')
 mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan from north wall',55-(mn[1]+mx[1])/2,2.5,'Yoma 33b (Menachot 98b)')
 mn,mx=bb('soreg__m_ffffff_0.00_0.90_tex'); chk('soreg height (10 tefachim)',mx[2]-mn[2],10/6,'Middot 2,3')
@@ -368,6 +368,8 @@ if 'archive_v33' in bpy.data.collections:
     _top=[v for v in _w if abs(v.z-_ztop)<1e-3]; _low=[v for v in _w if abs(v.z-_zlow)<1e-3]
     chk('yesod after its inset of 5 tefachim: 30 amot 2 tefachim',max(v.x for v in _low)-min(v.x for v in _low),30+2/6,'Rambam BH 2,7 (M128); Mishnah: 30 (M022)')
     chk('sovev after its inset of 5 tefachim: 28 amot 4 tefachim',max(v.x for v in _top)-min(v.x for v in _top),28+4/6,'Rambam BH 2,7 (M128); Mishnah: 28 (M027)')
+    _gap=min(v.y for v in _top)-v2[1]; ok=0.0<_gap<=0.1; fails+=not ok   # v35: the kevesh must not enter the upper altar body
+    print(('PASS' if ok else 'FAIL'),'avir me\'at between the kevesh head and the upper altar body (0<gap<=0.1)',round(_gap,3),'| Rambam BH 2,13-14; Zevachim 62b')
     chk('sovev N-S the same',max(v.y for v in _top)-min(v.y for v in _top),28+4/6,'Rambam BH 2,7 (M128)')
     k1,k2=bb('kranot__m_ffffff_0.00_1.00_tex'); chk('makom hama\'arachah 24 amot 4 tefachim (inside karnot 1 + hiluch 1)',(k2[0]-k1[0])-4,24+4/6,'Rambam BH 2,7 "24 amah and 4 tefachim" (M128); Mishnah: 24 (M029)')
     chk('karnot flush with the top edge',k2[0]-k1[0],max(v.x for v in _top)-min(v.x for v in _top),'Middot 3,1')

@@ -15,7 +15,7 @@ DEFAULT = os.path.join(ROOT, 'data', 'measures.json')
 
 BIND = [
     # --- התוויות של T-136 (אותן מידות, עכשיו מהקטלוג) ---
-    {"id": "M034", "obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "y", "tol": 0.1, "model_want": 31.97,
+    {"id": "M034", "obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "y", "tol": 0.1, "model_want": 31.637,
      "text": "אורך הכבש {v} אמה", "expect": 32},   # הערת M034: 32 פחות "אויר מעט היה מפסיק" (רמב"ם ב,יג-יד)
     {"id": "M033", "obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "x", "tol": 0.05, "text": "רוחב הכבש {v} אמה", "expect": 16},
     {"id": "M036", "obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "z", "tol": 0.05, "text": "גובה הכבש 9 אמות פחות שישית", "expect": 9 - 1 / 6},
