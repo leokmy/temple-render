@@ -250,6 +250,18 @@ if 'lechem_hapanim' in bpy.data.objects:
         k1,k2=bb('kiyor__m_9c7a3c_0.75_0.40_'); kx,ky=(k1[0]+k2[0])/2,(k1[1]+k2[1])/2
         ok=-108.4<kx<-87.0 and ky<48.5; fails+=not ok; print(('PASS' if ok else 'FAIL'),'kiyor between ulam and altar, drawn south',round(kx,2),round(ky,2),'| Middot 3,6')
     ar=[o.name for o in bpy.data.objects if o.name.startswith(('archv24_','archv25_')) and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
+# --- round v27 (T-164: klei sharet in the kohanim's hands; no new measures - shape only) ---
+if 't164_machta_zahav' in bpy.data.objects:
+    H={'kohen_machta':'t164_machta_zahav','kohen_ketoret':'t164_kaf_ubazach_ketoret','kohen_levona':'t164_bazich_levona','kohen_mizrak':'t164_mizrak_reik'}
+    holders={c:[e.name for e in bpy.data.collections['kohanim'].objects if e.instance_collection and e.instance_collection.name==c] for c in H}
+    for c,v in H.items():
+        ok=v in bpy.data.collections[c].objects and not any(o.name.startswith('log') for o in bpy.data.collections[c].objects) and len(holders[c])>=1; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'T-164 kohen holds',v,'(no logs)',holders[c],'| Tamid 5,5; 6,2-3; Menachot 11,7; Pesachim 5,5')
+    ok=len(holders['kohen_levona'])==2; fails+=not ok; print(('PASS' if ok else 'FAIL'),'two kohanim, one bazich of levonah each',holders['kohen_levona'],'| Menachot 11,7 "ושנים בידם שני בזיכין"')
+    bad=[m.name for m in bpy.data.materials if m.users and any(k in m.name.lower() for k in ('blood','dam_','_dam'))]; ok=not bad; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no blood material anywhere (mizrak empty)',bad,'| user decision: no blood')
+    for c in H:
+        mn,mx=bb([o.name for o in bpy.data.collections[c].objects if o.name.startswith('migbaat_kohen')][0]); chk('kohen with '+c+' height 3.5 amot',mx[2],3.5,'user decision (3.5 amot)')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
