@@ -13,6 +13,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--frames'); ap.add_argument('--stations'); ap.add_argument('--out'); ap.add_argument('--prefix', default='T266')
 ap.add_argument('--n', type=int, default=10); ap.add_argument('--seg', type=float, default=3.6); ap.add_argument('--fonts', default='work/fonts')
 ap.add_argument('--lut', default='work/temple_film.cube'); ap.add_argument('--title', default='תמיד של שחר')
+# T-221 (v39): --timeline data/avoda_timeline.json – משך כל תחנה = film_end-film_start של ציר הזמן (לפחות --min-seg), במקום --seg קבוע
+ap.add_argument('--timeline'); ap.add_argument('--min-seg', type=float, default=3.0)
+ap.add_argument('--subtitle', default='סדר העבודה – התחנות הראשונות, לפי מסכת תמיד'); ap.add_argument('--model', default='v38')
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
 O = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(O, exist_ok=True)
@@ -59,11 +62,12 @@ D = json.load(open(A.stations, encoding='utf-8'))
 st = [s for s in D['stations'] if s.get('show')][:A.n]
 segs = []
 # כרטיס פתיחה
-text_img([(A.title, 60, 255, 0.2), ('סדר העבודה – התחנות הראשונות, לפי מסכת תמיד', 26, 220, 0.2), ('אנימטיק – מודל v38', 20, 180, 0.2)], O + '/t_intro.png', bottom=False)
+text_img([(A.title, 60, 255, 0.2), (A.subtitle, 26, 220, 0.2), ('אנימטיק – מודל ' + A.model, 20, 180, 0.2)], O + '/t_intro.png', bottom=False)
 run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=3', '-loop', '1', '-i', O + '/t_intro.png',
      '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '3', '-r', str(FPS), O + '/s00.mp4'])
 segs.append((O + '/s00.mp4', 3.0))
-n = int(A.seg * FPS); used = []
+TLD = {t['key']: t for t in json.load(open(A.timeline, encoding='utf-8'))['stations']} if A.timeline else {}
+used = []
 for k, s in enumerate(st, 1):
     base = '%s_%02d_%s' % (A.prefix, s['n'], s['key'])
     g = sorted(glob.glob(os.path.join(A.frames, '%s_%02d_*_a.jpg' % (A.prefix, s['n']))))   # המפתח בשם הקובץ יכול להיות מקוצר (kiyor/kiyor1)
@@ -72,6 +76,8 @@ for k, s in enumerate(st, 1):
     if not os.path.exists(a): a, b = b, a
     if not os.path.exists(a): print('חסר פריים לתחנה', s['n'], base); continue
     if not os.path.exists(b): b = a
+    seg = max(A.min_seg, TLD[s['key']]['film_end'] - TLD[s['key']]['film_start'] + XF) if s['key'] in TLD else A.seg
+    n = int(seg * FPS)
     used += [os.path.basename(a), os.path.basename(b)]
     tamid = [x for x in s['src'] if x.startswith('תמיד')] or s['src'][:1]
     lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(s['what'])] + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
@@ -80,11 +86,11 @@ for k, s in enumerate(st, 1):
     z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={W*2}:{H*2},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
     fc = ';'.join([z(0, 'A', 1.0, 0.06, -20), z(1, 'B', 1.03, 0.04, 20),
                    f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.40)/0.30)))+B*min(1,max(0,(N/{n}-0.40)/0.30))'[v]",
-                   f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={A.seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
+                   f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
     out = O + '/s%02d.mp4' % k
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-loop', '1', '-i', a, '-loop', '1', '-i', b, '-loop', '1', '-i', O + '/t%02d.png' % k,
-         '-filter_complex', fc, '-t', str(A.seg), '-r', str(FPS), out])
-    segs.append((out, A.seg))
+         '-filter_complex', fc, '-t', str(seg), '-r', str(FPS), out])
+    segs.append((out, seg))
 # שרשור עם xfade
 ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][1]
 for i in range(1, len(segs)):
