@@ -277,6 +277,32 @@ if 't164_machta_zahav' in bpy.data.objects:
 if 'city_archive_v27_towers' in bpy.data.objects:
     a=bpy.data.objects['city_archive_v27_towers']; ok=a.hide_render and all(c.hide_render for c in a.users_collection) and 'T-099c' in bpy.data.objects['city__m_ffffff_0.00_0.95_']; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-099c modern towers archived (not rendered), city lowered','| T-099c background only')
+# --- v30 (T-166: the duchan and the Levites' song; M103-M108, M111-M112) ---
+if 'duchan_leviim_v30' in bpy.data.collections:
+    D=bpy.data.collections['duchan_leviim_v30'].objects
+    def on_duchan(e): return -46.6<=e.location.x<=-44.0 and 14.5<=e.location.z<=16.01
+    def ins(e): return [o for o in e.instance_collection.objects if o.get('instrument')]
+    lv=[e for e in D if e.get('role')=='levi_shar' and on_duchan(e)]
+    chk('Levites standing on the duchan (min 12)',min(len(lv),12),12,'Arakhin 2,6; Rambam Klei HaMikdash 3,3 (M104)')
+    cnt={}
+    for e in D:
+        for o in ins(e): cnt[o['instrument']]=cnt.get(o['instrument'],0)+1
+    chk('kinorot (min 9)',min(cnt.get('kinor',0),9),9,'Arakhin 2,5 (M105)')
+    nv=cnt.get('nevel',0); ok=2<=nv<=6; fails+=not ok; print(('PASS' if ok else 'FAIL'),'nevalim (min 2, max 6)',nv,'| Arakhin 2,3 (M106)')
+    chk('tziltzal: exactly one',cnt.get('tziltzal',0),1,'Arakhin 2,5 "והצלצל לבד" (M107)'); chk('silver trumpets: 2',cnt.get('chatzotzra',0),2,'Num 10,2; Arakhin 2,5; Tamid 7,3 (M103)')
+    ok=cnt.get('chalil',0)==0; fails+=not ok; print(('PASS' if ok else 'FAIL'),'no chalil on an ordinary day','| Arakhin 2,3 (M108)')
+    for cn in ('levi_shar','levi_kinor','levi_nevel','levi_tziltzal'):
+        co=bpy.data.collections[cn]; zs=[(o.matrix_world@Vector(c)).z for o in co.objects if o.type=='MESH' and not o.get('instrument') for c in o.bound_box]
+        for e in [e for e in D if e.instance_collection==co]:
+            chk('Levi figure height %s (3.5 amot, like the kohanim)'%e.name,(max(zs)-min(zs))*e.scale.z,3.5,'user decision (M111)')
+        bad=[o.name for o in co.objects if o.name.startswith(('migbaat','avnet')) or any(s.material and s.material.name=='kohen_linen' for s in o.material_slots)]
+        ok=not bad; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Levi %s wears no priestly garments (no migbaat/avnet/kohen linen)'%cn,bad,'| Levites are not kohanim (T-166)')
+    tz=[e for e in D if any(o.get('instrument')=='tziltzal' for o in ins(e))][0]
+    ch=[e for e in D if e.get('role')=='kohen_chatzotzra']
+    ok=len(ch)==2 and all(abs(e.location.x-tz.location.x)<0.6 and 0.6<abs(e.location.y-tz.location.y)<2.0 for e in ch) and (ch[0].location.y-tz.location.y)*(ch[1].location.y-tz.location.y)<0
+    fails+=not ok; print(('PASS' if ok else 'FAIL'),'two kohanim with trumpets beside Ben Arza, one on each side',[e.name for e in ch],'| Tamid 7,3 (M112)')
+    for e in ch:
+        ok=any(o.name.startswith('migbaat') for o in e.instance_collection.objects); fails+=not ok; print(('PASS' if ok else 'FAIL'),'trumpeter is a kohen in priestly garments',e.name,'| Num 10,8 "ובני אהרן הכהנים יתקעו"')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')

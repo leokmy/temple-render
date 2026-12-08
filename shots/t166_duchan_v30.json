@@ -1,0 +1,7 @@
+[
+ {"name":"T166_duchan_wide_v30","loc":[-35.0,30.0,17.8],"target":[-45.5,44.5,17.6],"lens":28,"frame":8641},
+ {"name":"T166_leviim_close_v30","loc":[-39.8,38.2,17.4],"target":[-45.6,42.0,17.6],"lens":32,"frame":8641},
+ {"name":"T166_chatzotzrot_v30","loc":[-40.0,46.6,18.2],"target":[-45.3,45.0,17.9],"lens":32,"frame":8641},
+ {"name":"T166_duchan_from_west_v30","loc":[-53.0,28.0,22.5],"target":[-45.5,45.0,17.2],"lens":28,"frame":8641},
+ {"name":"T190_kiyor_v30","loc":[-76.0,-8.0,26.0],"target":[-98.0,18.0,18.5],"lens":26,"frame":8641}
+]

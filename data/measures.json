@@ -1026,7 +1026,7 @@
   "axis_or_kind": "מינימום (ביום חול); מקסימום 120 ברמב\"ם",
   "source": "במדבר י,ב; ערכין ב,ה",
   "rambam": "כלי המקדש ג,ד",
-  "guard_check": null,
+  "guard_check": "measure_guard v30: silver trumpets: 2",
   "note": "משנה: 'מוסיפין עד לעולם'; הכרעה: רמב\"ם עד 120"
  },
  {
@@ -1036,7 +1036,7 @@
   "axis_or_kind": "מינימום",
   "source": "ערכין ב,ו",
   "rambam": "כלי המקדש ג,ג",
-  "guard_check": null,
+  "guard_check": "measure_guard v30: Levites standing on the duchan (min 12)",
   "note": "עיקר השירה בפה"
  },
  {
@@ -1046,7 +1046,7 @@
   "axis_or_kind": "מינימום (אין מקסימום)",
   "source": "ערכין ב,ה",
   "rambam": "כלי המקדש ג,ד",
-  "guard_check": null,
+  "guard_check": "measure_guard v30: kinorot (min 9)",
   "note": null
  },
  {
@@ -1054,10 +1054,10 @@
   "component": "נבלים",
   "value_amot": 2,
   "axis_or_kind": "מינימום (מקסימום 6)",
-  "source": "ערכין ב,ה",
+  "source": "ערכין ב,ג",
   "rambam": "כלי המקדש ג,ד",
-  "guard_check": null,
-  "note": null
+  "guard_check": "measure_guard v30: nevalim (min 2, max 6)",
+  "note": "v30: המקור תוקן מ-ב,ה ל-ב,ג – \"אין פוחתין משני נבלים\" (אומת בוויקיטקסט, data/sources_map.json)"
  },
  {
   "id": "M107",
@@ -1066,7 +1066,7 @@
   "axis_or_kind": "מספר",
   "source": "ערכין ב,ה",
   "rambam": "כלי המקדש ג,ד",
-  "guard_check": null,
+  "guard_check": "measure_guard v30: tziltzal: exactly one",
   "note": null
  },
  {
@@ -1076,7 +1076,7 @@
   "axis_or_kind": "ביום רגיל 0; 2–12 רק ב-12 ימים בשנה; אבוב של קנה",
   "source": "ערכין ב,ג",
   "rambam": "כלי המקדש ג,ד; ג,ו",
-  "guard_check": null,
+  "guard_check": "measure_guard v30: no chalil on an ordinary day",
   "note": null
  },
  {
@@ -1098,5 +1098,25 @@
   "rambam": "עבודת יום הכיפורים ב,ה",
   "guard_check": null,
   "note": "'מוסיפין מערכה כדי להדר המזבח ולעטרו'; בשאר ימים 3"
+ },
+ {
+  "id": "M111",
+  "component": "לויים על הדוכן — גובה הדמות",
+  "value_amot": 3.5,
+  "axis_or_kind": "גובה דמות (כמו הכהנים)",
+  "source": "החלטת מיכאל (כהנים 3.5 אמות; עירובין מח,א – קומת אדם כ-3 אמות, לא אומת) – הוחלה על הלויים ב-T-166",
+  "rambam": null,
+  "guard_check": "measure_guard v30: Levi figure height (3.5 amot)",
+  "note": "הלויים בבגד לבן פשוט – אינם לובשים בגדי כהונה; בלי מגבעת, ולכן הדמות מוגדלת אחיד ל-3.5"
+ },
+ {
+  "id": "M112",
+  "component": "שני כהנים בחצוצרות — מקומם בשעת השיר",
+  "value_amot": 2,
+  "axis_or_kind": "מספר ומיקום: אחד מימין בן ארזא ואחד משמאלו",
+  "source": "תמיד ז,ג",
+  "rambam": "תמידין ומוספין ו (סדר הניסוך והשיר – לא אומת מול נוסח)",
+  "guard_check": "measure_guard v30: two kohanim with trumpets beside Ben Arza",
+  "note": "קודם עמדו על שולחן החלבים ותקעו והריעו ותקעו, ואז 'באו ועמדו אצל בן ארזא, אחד מימינו ואחד משמאלו'. מקום בן ארזא אינו מפורש – במודל על המעלה העליונה של הדוכן, באמצע (הכרעת מודל)"
  }
 ]
