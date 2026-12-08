@@ -145,8 +145,9 @@ if m:
     print(('PASS' if ok else 'FAIL'),'Nikanor bronze texture hue yellowish (28-48 deg, not red copper)',round(h,1),'| Yoma 38a "nechushtan metzahevet" (checker r16)')
 # --- round 18 additions (T-081: low emitting flames, checker r17 hold; Yoma 21b "like a dog" - to verify) ---
 if 'fire__flames_T081' in bpy.data.objects:
-    mn,mx=bb('fire__flames_T081'); ok=mx[2]-25.55<=2.3; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'flames low: top of flames <= 2.3 amot above altar top (wood pile ~0.9 + flame)',round(mx[2]-25.55,2),'| Yoma 21b (checker r17)')
+    _top=bb('mizbeach__m_ffffff_0.00_1.00_tex')[1][2]+0.55   # v33: relative to the altar top (was the constant 25.55 = 25+0.55)
+    mn,mx=bb('fire__flames_T081'); ok=mx[2]-_top<=2.3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'flames low: top of flames <= 2.3 amot above altar top (wood pile ~0.9 + flame)',round(mx[2]-_top,2),'| Yoma 21b (checker r17)')
     fo=bpy.data.objects['fire__flames_T081']; hmax=max(max(fo.data.vertices[i].co.z for i in p.vertices)-min(fo.data.vertices[i].co.z for i in p.vertices) for p in fo.data.polygons); ok=hmax<=1.5; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'each flame <= 1.5 amot tall ("crouching")',round(hmax,2),'| Yoma 21b (to verify)')
     ok=mn[0]>=-83.0 and mx[0]<=-59.0 and mn[1]>=36.5 and mx[1]<=60.5; fails+=not ok
@@ -325,6 +326,30 @@ if 'parochet_inner_fold' in bpy.data.objects:
     ok=(e1[0]+e2[0])/2<-182.0 and e1[0]>=-192.0; fails+=not ok; print(('PASS' if ok else 'FAIL'),'even hashtiya in the western part of the dvir (M114)',round((e1[0]+e2[0])/2,2),'| Rambam BH 4,1 "במערבו" - wording not verified')
     i1,i2=bb('parochet_inner'); f1,f2=bb('parochet_inner_fold'); ok=i2[1]<54.5 and f2[1]>i2[1]-0.5 and f1[0]<i1[0]; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'inner curtain pinned open at the north, fold toward the dvir (M060)',round(i2[1],2),'| Yoma 5,1 "והפנימית מן הצפון"')
+# --- v33 (T-202): the altar per Rambam BH 2,5-8 - 58 tefachim (yesod 5, sovev 30, to the top 18, keren 5); M030, M031 ---
+_k=bpy.data.objects.get('kranot__m_ffffff_0.00_1.00_tex')
+if _k is not None and 'gizuztra_deck' in bpy.data.objects:
+    T6=1/6.0; k1,k2=bb(_k.name); y1,y2=bb('yesod__m_ffffff_0.00_1.00_tex'); m1,m2=bb('mizbeach__m_ffffff_0.00_1.00_tex'); v1,v2=bb('kevesh__m_ffffff_0.00_1.00_tex')
+    chk('altar keren height 5 tefachim (M031)',k2[2]-k1[2],5*T6,'Rambam BH 2,8; Middot 3,1')
+    chk('altar total height 58 tefachim to the top of the karnot (M030)',k2[2]-y1[2],58*T6,'Rambam BH 2,5-6 "10 amot", some of 5 tefachim = 58')
+    chk('yesod height 5 tefachim',y2[2]-y1[2],5*T6,'Rambam BH 2,7; Menachot 97a (amah of 5)')
+    _mz=bpy.data.objects['mizbeach__m_ffffff_0.00_1.00_tex']; _zs=sorted(set(round((_mz.matrix_world@v.co).z,4) for v in _mz.data.vertices))
+    chk('sovev top 35 tefachim above the floor (yesod 5 + 30)',_zs[1]-y1[2],35*T6,'Rambam BH 2,7')
+    chk('altar top = kevesh top (53 tefachim)',m2[2]-v2[2],0.0,'Rambam BH 2,13 "9 amot less a sixth"')
+    for cx,cy in ((k1[0],k1[1]),(k2[0]-1,k1[1]),(k1[0],k2[1]-1),(k2[0]-1,k2[1]-1)):
+        vs=[_k.matrix_world@v.co for v in _k.data.vertices]; c=[v for v in vs if cx-1e-3<=v.x<=cx+1+1e-3 and cy-1e-3<=v.y<=cy+1+1e-3]
+        ok=len(c)>=8; fails+=not ok; print(('PASS' if ok else 'FAIL'),'keren 1x1 amah at corner',round(cx,1),round(cy,1),'| Middot 3,1 "makom hakranot amah mizeh"')
+    s1,s2=bb('sikra__m_b3141c_0.00_0.60_'); chk('chut hasikra in the middle of 58 tefachim (29 from the floor)',(s1[2]+s2[2])/2-y1[2],29*T6,'Middot 3,1; Rambam BH 2,9 (other view: 5 equal amot)')
+    # --- T-208: Ezrat Nashim (Middot 2,5) ---
+    e1,e2=bb('en__m_ffffff_0.00_0.70_tex'); chk('Ezrat Nashim 135 east-west (M008)',e2[0]-e1[0],135,'Middot 2,5'); chk('Ezrat Nashim 135 north-south (M008)',e2[1]-e1[1],135,'Middot 2,5')
+    for nm,cx,cy in (('nezirim',1,-1),('etzim',1,1),('metzoraim',-1,1),('shmanya',-1,-1)):
+        a1,a2=bb(nm+'__m_ffffff_0.00_0.90_tex'); chk('lishka %s 40x40'%nm,max(a2[0]-a1[0],a2[1]-a1[1]),40,'Middot 2,5')
+        ok=abs((a2[0] if cx>0 else a1[0])-(e2[0] if cx>0 else e1[0]))<0.01 and abs((a2[1] if cy>0 else a1[1])-(e2[1] if cy>0 else e1[1]))<0.01; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'lishka %s in its corner'%nm,'| Middot 2,5')
+        _o=bpy.data.objects[nm+'__m_ffffff_0.00_0.90_tex']; roof=[p for p in _o.data.polygons if p.normal.z>0.9 and min(max(_o.data.vertices[i].co[j] for i in p.vertices)-min(_o.data.vertices[i].co[j] for i in p.vertices) for j in (0,1))>5.0]   # a face wider than a wall top in both directions = roof; ok=not roof; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'lishka %s not roofed'%nm,len(roof),'| Middot 2,5 "ולא היו מקורות"')
+    g1,g2=bb('gizuztra_deck'); ok=e1[0]<=g1[0] and g2[0]<=e2[0] and e1[1]<=g1[1] and g2[1]<=e2[1] and g1[2]>e2[2]+2; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'gizuztra inside Ezrat Nashim, raised above the floor',round(g1[2],2),'| Middot 2,5; Sukkah 51b')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')

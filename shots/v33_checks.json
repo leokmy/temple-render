@@ -1,0 +1,350 @@
+[
+ {
+  "name": "V33_keren_sikra_SE",
+  "loc": [
+   -47.0,
+   26.0,
+   21.2
+  ],
+  "target": [
+   -57.2,
+   35.0,
+   23.0
+  ],
+  "lens": 32,
+  "frame": 8641
+ },
+ {
+  "name": "V33_keren_top_walkway",
+  "loc": [
+   -61.0,
+   39.5,
+   27.0
+  ],
+  "target": [
+   -57.5,
+   35.0,
+   25.1
+  ],
+  "lens": 24,
+  "frame": 8641
+ },
+ {
+  "name": "V33_ezrat_nashim_aerial",
+  "loc": [
+   110.0,
+   -70.0,
+   70.0
+  ],
+  "target": [
+   45.0,
+   40.0,
+   10.0
+  ],
+  "lens": 24,
+  "frame": 8641
+ },
+ {
+  "name": "V33_ezrat_nashim_gizuztra",
+  "loc": [
+   30.0,
+   70.0,
+   8.5
+  ],
+  "target": [
+   75.0,
+   112.0,
+   18.5
+  ],
+  "lens": 22,
+  "frame": 8641
+ },
+ {
+  "name": "V33_parochot_traksin",
+  "loc": [
+   -171.5,
+   35.3,
+   25.2
+  ],
+  "target": [
+   -171.5,
+   55.0,
+   25.8
+  ],
+  "lens": 12,
+  "frame": 10801,
+  "exposure": -1.0
+ },
+ {
+  "name": "V33_parochot_south_opening_outer",
+  "loc": [
+   -162.0,
+   36.6,
+   25.5
+  ],
+  "target": [
+   -172.0,
+   36.4,
+   25.0
+  ],
+  "lens": 20,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "V33_parochot_north_opening_inner",
+  "loc": [
+   -180.0,
+   53.6,
+   25.5
+  ],
+  "target": [
+   -170.0,
+   53.4,
+   25.0
+  ],
+  "lens": 20,
+  "frame": 10801,
+  "exposure": -1.0
+ },
+ {
+  "name": "T101_S04_move_000",
+  "marker": "S04_nikanor",
+  "at": 0.0
+ },
+ {
+  "name": "T101_S04_move_001",
+  "marker": "S04_nikanor",
+  "at": 0.0413
+ },
+ {
+  "name": "T101_S04_move_002",
+  "marker": "S04_nikanor",
+  "at": 0.0826
+ },
+ {
+  "name": "T101_S04_move_003",
+  "marker": "S04_nikanor",
+  "at": 0.1239
+ },
+ {
+  "name": "T101_S04_move_004",
+  "marker": "S04_nikanor",
+  "at": 0.1652
+ },
+ {
+  "name": "T101_S04_move_005",
+  "marker": "S04_nikanor",
+  "at": 0.2065
+ },
+ {
+  "name": "T101_S04_move_006",
+  "marker": "S04_nikanor",
+  "at": 0.2478
+ },
+ {
+  "name": "T101_S04_move_007",
+  "marker": "S04_nikanor",
+  "at": 0.2891
+ },
+ {
+  "name": "T101_S04_move_008",
+  "marker": "S04_nikanor",
+  "at": 0.3304
+ },
+ {
+  "name": "T101_S04_move_009",
+  "marker": "S04_nikanor",
+  "at": 0.3717
+ },
+ {
+  "name": "T101_S04_move_010",
+  "marker": "S04_nikanor",
+  "at": 0.413
+ },
+ {
+  "name": "T101_S04_move_011",
+  "marker": "S04_nikanor",
+  "at": 0.4543
+ },
+ {
+  "name": "T101_S04_move_012",
+  "marker": "S04_nikanor",
+  "at": 0.4957
+ },
+ {
+  "name": "T101_S04_move_013",
+  "marker": "S04_nikanor",
+  "at": 0.537
+ },
+ {
+  "name": "T101_S04_move_014",
+  "marker": "S04_nikanor",
+  "at": 0.5783
+ },
+ {
+  "name": "T101_S04_move_015",
+  "marker": "S04_nikanor",
+  "at": 0.6196
+ },
+ {
+  "name": "T101_S04_move_016",
+  "marker": "S04_nikanor",
+  "at": 0.6609
+ },
+ {
+  "name": "T101_S04_move_017",
+  "marker": "S04_nikanor",
+  "at": 0.7022
+ },
+ {
+  "name": "T101_S04_move_018",
+  "marker": "S04_nikanor",
+  "at": 0.7435
+ },
+ {
+  "name": "T101_S04_move_019",
+  "marker": "S04_nikanor",
+  "at": 0.7848
+ },
+ {
+  "name": "T101_S04_move_020",
+  "marker": "S04_nikanor",
+  "at": 0.8261
+ },
+ {
+  "name": "T101_S04_move_021",
+  "marker": "S04_nikanor",
+  "at": 0.8674
+ },
+ {
+  "name": "T101_S04_move_022",
+  "marker": "S04_nikanor",
+  "at": 0.9087
+ },
+ {
+  "name": "T101_S04_move_023",
+  "marker": "S04_nikanor",
+  "at": 0.95
+ },
+ {
+  "name": "T101_S08_move_000",
+  "marker": "S08_ulam_facade",
+  "at": 0.0
+ },
+ {
+  "name": "T101_S08_move_001",
+  "marker": "S08_ulam_facade",
+  "at": 0.0413
+ },
+ {
+  "name": "T101_S08_move_002",
+  "marker": "S08_ulam_facade",
+  "at": 0.0826
+ },
+ {
+  "name": "T101_S08_move_003",
+  "marker": "S08_ulam_facade",
+  "at": 0.1239
+ },
+ {
+  "name": "T101_S08_move_004",
+  "marker": "S08_ulam_facade",
+  "at": 0.1652
+ },
+ {
+  "name": "T101_S08_move_005",
+  "marker": "S08_ulam_facade",
+  "at": 0.2065
+ },
+ {
+  "name": "T101_S08_move_006",
+  "marker": "S08_ulam_facade",
+  "at": 0.2478
+ },
+ {
+  "name": "T101_S08_move_007",
+  "marker": "S08_ulam_facade",
+  "at": 0.2891
+ },
+ {
+  "name": "T101_S08_move_008",
+  "marker": "S08_ulam_facade",
+  "at": 0.3304
+ },
+ {
+  "name": "T101_S08_move_009",
+  "marker": "S08_ulam_facade",
+  "at": 0.3717
+ },
+ {
+  "name": "T101_S08_move_010",
+  "marker": "S08_ulam_facade",
+  "at": 0.413
+ },
+ {
+  "name": "T101_S08_move_011",
+  "marker": "S08_ulam_facade",
+  "at": 0.4543
+ },
+ {
+  "name": "T101_S08_move_012",
+  "marker": "S08_ulam_facade",
+  "at": 0.4957
+ },
+ {
+  "name": "T101_S08_move_013",
+  "marker": "S08_ulam_facade",
+  "at": 0.537
+ },
+ {
+  "name": "T101_S08_move_014",
+  "marker": "S08_ulam_facade",
+  "at": 0.5783
+ },
+ {
+  "name": "T101_S08_move_015",
+  "marker": "S08_ulam_facade",
+  "at": 0.6196
+ },
+ {
+  "name": "T101_S08_move_016",
+  "marker": "S08_ulam_facade",
+  "at": 0.6609
+ },
+ {
+  "name": "T101_S08_move_017",
+  "marker": "S08_ulam_facade",
+  "at": 0.7022
+ },
+ {
+  "name": "T101_S08_move_018",
+  "marker": "S08_ulam_facade",
+  "at": 0.7435
+ },
+ {
+  "name": "T101_S08_move_019",
+  "marker": "S08_ulam_facade",
+  "at": 0.7848
+ },
+ {
+  "name": "T101_S08_move_020",
+  "marker": "S08_ulam_facade",
+  "at": 0.8261
+ },
+ {
+  "name": "T101_S08_move_021",
+  "marker": "S08_ulam_facade",
+  "at": 0.8674
+ },
+ {
+  "name": "T101_S08_move_022",
+  "marker": "S08_ulam_facade",
+  "at": 0.9087
+ },
+ {
+  "name": "T101_S08_move_023",
+  "marker": "S08_ulam_facade",
+  "at": 0.95
+ }
+]
