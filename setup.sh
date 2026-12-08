@@ -45,6 +45,6 @@ fi
 
 # 5. בדיקת מידות – חובה לפני כל רינדור
 python3 -I "$REPO/tools/measure_guard.py" "$WORK/model.blend" > "$WORK/measure_guard.log" 2>&1 || {
-  echo "measure_guard: יש כשלים – ראה $WORK/measure_guard.log"; grep FAIL "$WORK/measure_guard.log" | head; tail -15 "$WORK/measure_guard.log"; exit 1; }
+  echo "measure_guard: יש כשלים – ראה $WORK/measure_guard.log"; tail -30 "$WORK/measure_guard.log" || true; exit 1; }
 echo "measure_guard: $(grep -c ^PASS "$WORK/measure_guard.log") בדיקות עברו"
 echo "מוכן תוך $(( $(date +%s) - T0 )) שניות. מודל: $WORK/model.blend  מרקמים: $WORK/tex"
