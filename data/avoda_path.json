@@ -1,7 +1,7 @@
 {
  "tool": "avoda_path",
  "task": "T-219",
- "model": "v36",
+ "model": "v38",
  "title": "מסלול סדר העבודה – תמיד של שחר",
  "lashon": "לשון המקורות לא אומתה (ספריא חסומה מן המכולה); התיאורים במילים שלנו. t_rel – מיקום יחסי בסדר בלבד, לא משך זמן.",
  "order_source": "תמיד א–ז; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו",
@@ -41,10 +41,10 @@
    "lashon": "לא אומת",
    "pos": [
     -170.0,
-    131.0,
-    2.5
+    100.5,
+    16.0
    ],
-   "floor_obj": "chel__m_ffffff_0.00_0.90_tex",
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
    "shot": "AP01_moked"
   },
   {
@@ -264,10 +264,10 @@
    "lashon": "לא אומת",
    "pos": [
     -178.0,
-    131.0,
-    2.5
+    100.5,
+    16.0
    ],
-   "floor_obj": "chel__m_ffffff_0.00_0.90_tex",
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
    "shot": "AP10_tlaim"
   },
   {
@@ -683,7 +683,7 @@
    "shot": "AP26_shir"
   }
  ],
- "shots_file": "shots/avoda_path.json",
+ "shots_file": "../../../tmp/claude-0/ap_shots_new.json",
  "summary": {
   "PASS": 49,
   "INFO": 3
@@ -693,7 +693,7 @@
    "id": "L01",
    "name": "1. בית המוקד – לינת הכהנים וטבילה",
    "status": "PASS",
-   "detail": "(-170, 131, 2.5) על chel__m_ffffff_0.00_0.90_tex",
+   "detail": "(-170, 100.5, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
    "measure_id": null,
    "source": "תמיד א,א; תמיד א,ב; מידות א,ח (בית המוקד)",
    "note": ""
@@ -774,7 +774,7 @@
    "id": "L10",
    "name": "10. לשכת הטלאים ולשכת הכלים – הוצאת הטלה והכלים",
    "status": "PASS",
-   "detail": "(-178, 131, 2.5) על chel__m_ffffff_0.00_0.90_tex",
+   "detail": "(-178, 100.5, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
    "measure_id": null,
    "source": "תמיד ג,ג–ד; מידות א,ו (לשכות בית המוקד)",
    "note": ""
