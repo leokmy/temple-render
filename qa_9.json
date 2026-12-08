@@ -1,0 +1,66 @@
+[
+ {
+  "file": "T101_S04_move_002.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 163.2,
+  "clipped": 0.0,
+  "crushed": 1.05,
+  "std": 42.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S04_move_014.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 170.2,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 35.3,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_002.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 157.6,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 48.7,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_014.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 163.9,
+  "clipped": 0.01,
+  "crushed": 0.0,
+  "std": 50.1,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

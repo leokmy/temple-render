@@ -1,0 +1,82 @@
+[
+ {
+  "file": "T101_S04_move_005.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 167.2,
+  "clipped": 0.0,
+  "crushed": 1.24,
+  "std": 39.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S04_move_017.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 160.4,
+  "clipped": 0.0,
+  "crushed": 0.11,
+  "std": 43.1,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_005.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 155.8,
+  "clipped": 0.0,
+  "crushed": 0.24,
+  "std": 50.9,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_017.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.3,
+  "clipped": 0.02,
+  "crushed": 0.0,
+  "std": 43.1,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V33_keren_sikra_SE.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 54.4,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

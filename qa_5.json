@@ -1,0 +1,82 @@
+[
+ {
+  "file": "T101_S04_move_010.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 169.3,
+  "clipped": 0.0,
+  "crushed": 2.05,
+  "std": 38.6,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S04_move_022.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.5,
+  "clipped": 0.0,
+  "crushed": 0.25,
+  "std": 54.4,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_010.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 150.5,
+  "clipped": 0.0,
+  "crushed": 0.14,
+  "std": 56.0,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_022.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.5,
+  "clipped": 0.04,
+  "crushed": 0.0,
+  "std": 45.7,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V33_parochot_south_opening_outer.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 71.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.6,
+  "levels": 31,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "file": "T101_S04_move_006.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 168.7,
+  "clipped": 0.0,
+  "crushed": 1.36,
+  "std": 38.2,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S04_move_018.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 154.2,
+  "clipped": 0.0,
+  "crushed": 0.13,
+  "std": 46.1,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_006.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 155.4,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 51.4,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T101_S08_move_018.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.6,
+  "clipped": 0.03,
+  "crushed": 0.0,
+  "std": 43.6,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V33_keren_top_walkway.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.2,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 23.9,
+  "levels": 32,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
