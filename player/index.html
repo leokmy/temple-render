@@ -33,7 +33,8 @@ header p{margin:0;color:var(--mute)}
 .card{position:absolute;z-index:3;width:min(340px,86%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .card h3{margin:0 0 4px;font-size:21px}
 .card .m{color:var(--gold);font-weight:600;font-size:14px;margin:0 0 6px}
-.card p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.card p{margin:0 0 8px;font-size:15px;line-height:1.5;white-space:pre-line}
+.pl{white-space:pre-line}
 .card .src{color:var(--mute);font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 button.b{font:600 15px Assistant,sans-serif;min-height:40px;padding:0 16px;border-radius:4px;border:1px solid var(--gold);background:var(--gold);color:var(--panel);cursor:pointer}
@@ -103,9 +104,9 @@ let H={hotspots:[],entries:{},shots:[]},INFO={},M={},B={},open=null;
 const getJ=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 const fmt=x=>{if(x==null)return'—';const r=Math.round(x*100)/100;const f={0.17:'⅙',0.29:'7 אצבעות',0.33:'⅓',0.5:'½',0.67:'⅔',0.83:'⅚'}[Math.round((r%1)*100)/100];return Number.isInteger(r)?String(r):(f&&f.length<3?(Math.floor(r)||'')+f:String(r))};
 function normBundle(b){if(!b)return{};if(Array.isArray(b))return Object.fromEntries(b.filter(e=>e&&e.id).map(e=>[e.id,e]));if(b.entries)return normBundle(b.entries);return b}
-function E(id){const meta=H.entries[id]||{name:id,measures:[]};return{id,meta,entry:B[id]||null,info:meta.info?INFO[meta.info]:null}}
+function E(id,nm){const meta=H.entries[id]||{name:nm||B[id]?.title||id,measures:[]};return{id,meta,entry:B[id]||null,info:meta.info?INFO[meta.info]:null}}
 function title(o){return o.entry?.title||o.info?.t||o.meta.name}
-function summary(o){const s=o.entry?.summary;if(s)return Array.isArray(s)?s.join(' '):s;const d=o.info?.d||'';return d.length>260?d.slice(0,d.lastIndexOf(' ',250))+'…':d}
+function summary(o){const s=o.entry?.summary;if(s)return Array.isArray(s)?s.join('\n'):s;const d=o.info?.d||'';return d.length>260?d.slice(0,d.lastIndexOf(' ',250))+'…':d}
 function mline(o){if(o.info?.m)return o.info.m;const k=(o.entry?.measures||o.meta.measures||[])[0];const m=M[k];return m?`${m.component}: ${fmt(m.value_amot)} אמות (${m.axis_or_kind})`:''}
 function srcline(o){const c=o.entry?.chain;if(c&&c.length)return c.map(x=>x.ref).filter(Boolean).slice(0,2).join(' · ');return o.info?.s||(M[(o.meta.measures||[])[0]]?.source||'')}
 
@@ -150,18 +151,18 @@ function openPanel(id){
  h+=`<h2>${esc(title(o))}</h2>`;
  const al=e?.aliases;if(al&&al.length)h+=`<div class="al">${esc([].concat(al).join(' · '))}</div>`;
  h+=`<div class="al">${e?`ערך במחלקה העיונית<span class="st">${esc(e.status||'טיוטה')}</span>`:'<span class="st">הערך בהכנה</span>'}</div>`;
- h+=`<h4>תקציר</h4><p>${esc(summary(o))||'—'}</p>`;
+ h+=`<h4>תקציר</h4><p class="pl">${esc(summary(o))||'—'}</p>`;
  if(e?.role)h+=`<h4>תפקיד בעבודה</h4><p>${esc(e.role)}</p>`;
  const mk=e?.measures?.length?e.measures:o.meta.measures||[];const mt=measuresTable(mk);
  if(mt||o.info?.m)h+=`<h4>מבנה ומידות</h4>${o.info?.m&&!e?`<p>${esc(o.info.m)}</p>`:''}${mt}`;
- if(e?.chain?.length)h+=`<h4>השתלשלות הסוגיה</h4><ol class="chain">${e.chain.map(c=>`<li><div class="lv">${esc(c.level)} · ${link(c.ref,c.url||c.link)}</div>${c.quote_short?`<q>${esc(c.quote_short)}</q>`:''}${c.point?`<div class="pt">${esc(c.point)}</div>`:''}</li>`).join('')}</ol>`;
+ if(e?.chain?.length)h+=`<h4>השתלשלות הסוגיה</h4><ol class="chain">${e.chain.map(c=>`<li><div class="lv">${esc(c.level)} · ${link(c.ref,c.url||c.link)}</div>${c.quote_short?`<q>${esc(c.quote_short)}</q>`:''}${c.point?`<div class="pt">${esc(c.point)}</div>`:''}${c.quote_from?`<div class="al">${esc(c.quote_from)}</div>`:''}</li>`).join('')}</ol>`;
  if(e?.disputes?.length)h+=`<h4>מחלוקות</h4>`+e.disputes.map(d=>`<p><b>${esc(d.question)}</b></p><div class="scroll"><table><thead><tr><th>שיטה</th><th>דעה</th><th>מקור</th></tr></thead><tbody>${(d.views||[]).map(w=>`<tr><td>${esc(w.who)}</td><td>${esc(w.view)}</td><td>${esc(w.ref)}</td></tr>`).join('')}</tbody></table></div>${d.model_decision?`<p class="al">הכרעה במודל: ${esc(d.model_decision)}${d.why?' – '+esc(d.why):''}</p>`:''}`).join('');
- if(e?.halachot?.length)h+=`<h4>עניינים הלכתיים</h4><ul class="h">${e.halachot.map(x=>`<li>${x.entry_id&&(B[x.entry_id]||H.entries[x.entry_id])?`<a href="#" data-goto="${esc(x.entry_id)}">${esc(x.title)}</a>`:esc(x.title)}${x.text?` – <span class="al">${esc(x.text)}</span>`:''}</li>`).join('')}</ul>`;
- if(e?.segula)h+=`<h4>סגולה ופנימיות</h4><div class="seg"><b>מדרש / קבלה – בסימון נפרד</b><p>${esc(typeof e.segula==='string'?e.segula:(e.segula.text||''))}</p>${e.segula.ref?`<div class="al">${link(e.segula.ref,e.segula.url)}</div>`:''}</div>`;
+ if(e?.halachot?.length)h+=`<h4>עניינים הלכתיים</h4><ul class="h">${e.halachot.map(x=>`<li>${x.entry_id&&(B[x.entry_id]||H.entries[x.entry_id])?`<a href="#" data-goto="${esc(x.entry_id)}">${esc(x.title)}</a>`:esc(x.title)}${x.text?` – <span class="al">${esc(x.text)}</span>`:''}${x.ref?` <span class="al">(${esc(x.ref)})</span>`:''}</li>`).join('')}</ul>`;
+ if(e?.segula){const g=e.segula,its=typeof g==='string'?[{text:g}]:(g.items||[g]);h+=`<h4>סגולה ופנימיות</h4><div class="seg"><b>${esc(g.label||'מדרש/קבלה')} – בסימון נפרד</b>${its.map(i=>`<p>${esc(i.text||'')}${i.quote_short?`<q style="display:block;font-family:'Frank Ruhl Libre',serif">${esc(i.quote_short)}</q>`:''}<span class="al">${link(i.source_ref||i.ref||'',i.url)}</span></p>`).join('')}</div>`}
  if(!e){h+=`<div class="prep">הערך המלא – השתלשלות הסוגיה, המחלוקות והעניינים ההלכתיים – נכתב במחלקה העיונית ויופיע כאן מאליו.</div>${o.info?.s?`<h4>מקורות</h4><p>${esc(o.info.s)}</p>`:''}`}
- const rel=(e?.related||[]).filter(r=>r!==id);
- if(rel.length)h+=`<h4>נושאים קשורים</h4><div class="chips">${rel.map(r=>`<button class="chip${B[r]?' ready':''}" data-goto="${esc(r)}">${esc(title(E(r)))}</button>`).join('')}</div>`;
- const sc=e?.sources_checked||[];if(sc.length)h+=`<h4>מקורות שנבדקו</h4><ul class="h">${sc.map(s=>typeof s==='string'?`<li>${esc(s)}</li>`:`<li>${link(s.ref||s.title||s.url,s.url||s.link)}</li>`).join('')}</ul>`;
+ const rel=(e?.related||[]).map(r=>typeof r==='string'?{id:r}:r).filter(r=>r.id!==id);
+ if(rel.length)h+=`<h4>נושאים קשורים</h4><div class="chips">${rel.map(r=>(B[r.id]||H.entries[r.id])?`<button class="chip${B[r.id]?' ready':''}" data-goto="${esc(r.id)}">${esc(title(E(r.id,r.title)))}</button>`:`<span class="chip" style="cursor:default;opacity:.7">${esc(r.title||r.id)}<i>${esc(r.status||'מתוכנן')}</i></span>`).join('')}</div>`;
+ const sc=e?.sources_checked||[];if(sc.length)h+=`<h4>מקורות שנבדקו</h4><ul class="h">${sc.map(s=>typeof s==='string'?`<li>${esc(s)}</li>`:`<li>${link(s.ref||s.title||s.url,s.url||s.link)}${s.access?` <span class="al">– ${esc(s.access)}</span>`:''}</li>`).join('')}</ul>`;
  const when=H.hotspots.filter(x=>x.id===id).map(x=>x.t0).filter((t,i,a)=>a.indexOf(t)===i);
  if(when.length)h+=`<h4>בסרט</h4><div class="chips">${when.map(t=>`<button class="chip" data-seek="${t+0.3}" data-close>${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}</button>`).join('')}</div>`;
  h+=`<div class="btns" style="margin-top:22px"><button class="b" data-play>המשך הצפייה</button></div>`;
@@ -170,7 +171,7 @@ function openPanel(id){
 function closePanel(){$('#panel').classList.remove('open');$('#panel').setAttribute('aria-hidden','true');$('#scrim').hidden=true;open=null}
 $('#panel').addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){e.preventDefault();openPanel(g.dataset.goto)}});
 
-function drawChips(){const ids=Object.keys(H.entries);$('#chips').innerHTML=ids.map(id=>`<button class="chip${B[id]?' ready':''}" data-more="${esc(id)}">${esc(title(E(id)))}<i>${H.hotspots.filter(h=>h.id===id).length}</i></button>`).join('')}
+function drawChips(){const ids=[...new Set([...Object.keys(H.entries),...Object.keys(B)])];$('#chips').innerHTML=ids.map(id=>`<button class="chip${B[id]?' ready':''}" data-more="${esc(id)}">${esc(title(E(id)))}<i>${H.hotspots.filter(h=>h.id===id).length}</i></button>`).join('')}
 
 Promise.all([getJ('hotspots.json'),getJ('info.json'),getJ('measures.json'),getJ('entries_bundle.json')]).then(([h,i,m,b])=>{
  if(!h){$('#note').textContent='קובץ הנקודות החמות לא נטען.';return}
