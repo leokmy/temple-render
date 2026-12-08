@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# setup.sh – מכין מכולה חדשה לעבודה על מודל בית המקדש תוך כ-2–3 דקות.
+# שימוש:  bash setup.sh            (מהתיקייה של המאגר)
+# תוצאה:  $WORK/model.blend  (המודל העדכני, פרוס)
+#         $WORK/tex/          (כל המרקמים שהמודל צריך)
+#         python3 -I tools/render_frames.py ...  מוכן לרינדור
+# גופני BA Vilna אינם במאגר (פרטיים): אם צריך כותרות – להוריד מתיקיית "גופנים" בדרייב אל $WORK/fonts.
+set -euo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORK="${WORK:-$REPO/work}"
+T0=$(date +%s)
+mkdir -p "$WORK/tex" "$WORK/fonts" "$WORK/out"
+
+# 1. Blender כמודול פייתון (גרסה נעולה – כל הסקריפטים נכתבו עליה)
+if ! python3 -c "import bpy" >/dev/null 2>&1; then
+  python3 -m pip install -q --break-system-packages bpy==5.3.0 numpy pillow 2>/dev/null \
+  || python3 -m pip install -q bpy==5.3.0 numpy pillow
+fi
+python3 -c "import numpy, PIL" >/dev/null 2>&1 || python3 -m pip install -q --break-system-packages numpy pillow 2>/dev/null || python3 -m pip install -q numpy pillow
+
+# 2. מרקמים: כולם במאגר (Poly Haven CC0 + לוחות Claude/GPT המאושרים)
+cp -n "$REPO"/assets/tex/* "$WORK/tex/" 2>/dev/null || true
+
+# 3. המודל העדכני
+xz -dkc "$REPO/models/temple_current.blend.xz" > "$WORK/model.blend"
+
+# 4. תאימות לסקריפטים הישנים (r0xx.py, trailer*.py) שמצפים ל-/home/claude/proto
+if [ -w /home/claude ] 2>/dev/null || [ "$(id -u)" = 0 ]; then
+  mkdir -p /home/claude/proto/full /home/claude/proto/proto
+  ln -sfn "$WORK/tex" /home/claude/proto/tex
+  ln -sfn "$WORK/tex" /home/claude/proto/proto/tex
+  V=$(python3 - "$REPO/models/VERSION" <<'EOF'
+import sys
+try: print(open(sys.argv[1]).read().strip())
+except Exception: print('current')
+EOF
+)
+  ln -sfn "$WORK/model.blend" "/home/claude/proto/full/T-035_temple_full_claude_${V}.blend"
+fi
+
+# 5. בדיקת מידות – חובה לפני כל רינדור
+python3 -I "$REPO/tools/measure_guard.py" "$WORK/model.blend" > "$WORK/measure_guard.log" 2>&1 || {
+  echo "measure_guard: יש כשלים – ראה $WORK/measure_guard.log"; grep FAIL "$WORK/measure_guard.log" | head; exit 1; }
+echo "measure_guard: $(grep -c ^PASS "$WORK/measure_guard.log") בדיקות עברו"
+echo "מוכן תוך $(( $(date +%s) - T0 )) שניות. מודל: $WORK/model.blend  מרקמים: $WORK/tex"

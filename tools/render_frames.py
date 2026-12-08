@@ -1,0 +1,73 @@
+# render_frames.py – מרנדר רשימת שוטים מהמודל המלא (Cycles, מעבד בלבד).
+# שימוש:
+#   python3 -I tools/render_frames.py --blend work/model.blend --shots shots/test_v23.json --out work/out \
+#          [--tex work/tex] [--w 960 --h 540 --s 8] [--shard 0 --shards 1] [--only NAME,NAME]
+# קובץ השוטים (JSON): רשימה של אובייקטים, כל אחד באחת משתי הצורות:
+#   {"name":"S06_mizbeach_0.4", "marker":"S06_mizbeach", "at":0.4}                 – מצלמת הסצנה בסמן
+#   {"name":"DUCHAN_a", "loc":[x,y,z], "target":[x,y,z], "lens":30, "frame":6000} – מצלמה חופשית
+#   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
+# shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
+import bpy, os, sys, json, time
+from mathutils import Vector
+
+a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+def arg(k, d=None):
+    return a[a.index(k) + 1] if k in a else d
+BLEND = arg('--blend', 'work/model.blend'); SHOTS = arg('--shots'); OUT = arg('--out', 'work/out')
+TEX = arg('--tex', os.path.join(os.path.dirname(os.path.abspath(BLEND)), 'tex'))
+W, H, S = int(arg('--w', 960)), int(arg('--h', 540)), int(arg('--s', 8))
+SHARD, SHARDS = int(arg('--shard', 0)), int(arg('--shards', 1)); ONLY = arg('--only')
+os.makedirs(OUT, exist_ok=True)
+
+bpy.ops.wm.open_mainfile(filepath=os.path.abspath(BLEND))
+# קישור מחדש של כל המרקמים לפי שם הקובץ – המודל נשמר עם נתיבים של מכולה אחרת
+miss = []
+for im in bpy.data.images:
+    if im.packed_file or not im.filepath: continue
+    p = os.path.join(TEX, os.path.basename(bpy.path.abspath(im.filepath)))
+    if os.path.exists(p): im.filepath = p; im.reload()
+    else: miss.append(os.path.basename(im.filepath))
+if miss: print('WARN missing textures:', miss, flush=True)
+
+sc = bpy.context.scene
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.use_denoising = True
+sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.seed = 7; sc.cycles.samples = S
+sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
+sc.render.threads_mode = 'AUTO'
+try: sc.render.use_persistent_data = True   # T-069: אותה סצנה בין פריימים – בלי בנייה מחדש
+except Exception: pass
+
+EXP = {'default': -4.0, 'S09': -2.5, 'FIRE': -3.0}
+def expo(sh):
+    if 'exposure' in sh: return float(sh['exposure'])
+    for p, v in EXP.items():
+        if sh['name'].startswith(p): return v
+    return EXP['default']
+
+marks = sorted([(m.frame, m.name) for m in sc.timeline_markers])
+for mk in sc.timeline_markers: mk.camera = None
+cd = bpy.data.cameras.new('rf_cam'); kc = bpy.data.objects.new('rf_cam', cd); sc.collection.objects.link(kc)
+
+shots = json.load(open(SHOTS, encoding='utf-8'))
+mine = [sh for i, sh in enumerate(shots) if i % SHARDS == SHARD and (not ONLY or sh['name'] in ONLY.split(','))]
+print('shard %d/%d: %d shots' % (SHARD, SHARDS, len(mine)), flush=True)
+for sh in mine:
+    out = os.path.join(OUT, sh['name'] + '.jpg')
+    if os.path.exists(out): continue
+    t = time.time()
+    if 'marker' in sh:
+        f0, f1 = [(m[0], marks[i + 1][0] if i + 1 < len(marks) else sc.frame_end + 1)
+                  for i, m in enumerate(marks) if m[1] == sh['marker']][0]
+        sc.frame_set(f0 + int(float(sh.get('at', 0)) * (f1 - f0 - 1)))
+        sc.camera = bpy.data.objects[sh['marker']]
+    else:
+        sc.frame_set(int(sh.get('frame', sc.frame_current)))
+        kc.location = sh['loc']
+        kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
+        cd.lens = sh.get('lens', 35); sc.camera = kc
+    sc.view_settings.exposure = expo(sh)
+    sc.render.filepath = out
+    bpy.ops.render.render(write_still=True)
+    print('R %s %.1fs' % (sh['name'], time.time() - t), flush=True)
+print('DONE', flush=True)

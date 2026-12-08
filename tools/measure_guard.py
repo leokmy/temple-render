@@ -1,0 +1,207 @@
+# T-044 measure guard: checks a temple_full_vN.blend before rendering. Read-only: never changes the model.
+# Usage: python3 -I measure_guard.py file.blend   -> prints PASS/FAIL lines, exit code 1 on any FAIL.
+# Until GPT's measures.csv (T-043) arrives, the checks are the sourced values already decided in the journal.
+import bpy, sys
+from mathutils import Vector
+f=sys.argv[-1]; bpy.ops.wm.open_mainfile(filepath=f)
+TOL=0.05; fails=0
+def bb(nm):
+    o=bpy.data.objects[nm]; v=[o.matrix_world@Vector(c) for c in o.bound_box]
+    return [min(p[i] for p in v) for i in range(3)],[max(p[i] for p in v) for i in range(3)]
+def chk(label,val,want,src):
+    global fails; ok=abs(val-want)<=TOL; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),label,round(val,3),'want',round(want,3),'|',src)
+# 1) nothing of the temple outside Har HaBayit (500x500, Middot 2,1) except gates/terrain/city/cameras
+for o in bpy.data.objects:
+    if o.type!='MESH' or o.name.startswith(('city','today','ground','part__m_ffffff','part__m_f4f1ea','person','smoke')): continue
+    mn,mx=bb(o.name)
+    if min(mn[0],mn[1])<-251.5 or max(mx[0],mx[1])>251.5: fails+=1; print('FAIL outside_har_habayit',o.name,[round(x,1) for x in mn],[round(x,1) for x in mx])
+# 2) sourced measures
+mn,mx=bb('heichal__m_ffffff_0.00_0.70_tex'); chk('heichal+traksin+dvir length',mx[0]-mn[0],61,'Middot 4,7 (40+1+20)'); chk('heichal width',mx[1]-mn[1],20,'Middot 4,7')
+o1,o2=bb('parochet_outer'); i1,i2=bb('parochet_inner')
+chk('parochet_outer west face = end of 40',o1[0],-171.0,'Middot 4,7'); chk('amah traksin between curtains',o1[0]-i2[0],1.0,'Yoma 5,1; Rambam BH 4,2')
+chk('parochet thickness (tefach)',o2[0]-o1[0],1/6,'Shekalim 8,5'); chk('parochet thickness inner',i2[0]-i1[0],1/6,'Shekalim 8,5')
+mn,mx=bb('yesod__m_ffffff_0.00_1.00_tex'); chk('altar base footprint 32',mx[0]-mn[0],32,'Middot 3,1')
+o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+chk('yesod reaches east only at NE (min y of east part)',min(v.y for v in vs if v.x>-56.5),62.5,'Middot 3,1 ("ואוכל במזרח אמה אחת")')
+chk('yesod reaches south only at SW (max x of south part)',max(v.x for v in vs if v.y<33.6),-85.0,'Middot 3,1 ("ואוכל בדרום אמה אחת")')
+mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh width',mx[0]-mn[0],16,'Middot 3,3'); chk('kevesh length (to upper body, minus hair)',mx[1]-mn[1],31.97,'Middot 3,3; Rambam BH 2,13-14 (avir me\'at)')
+mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah from south wall',(mn[1]+mx[1])/2-35,2.5,'Yoma 33b (Menachot 98b)')
+mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan from north wall',55-(mn[1]+mx[1])/2,2.5,'Yoma 33b (Menachot 98b)')
+mn,mx=bb('soreg__m_ffffff_0.00_0.90_tex'); chk('soreg height (10 tefachim)',mx[2]-mn[2],10/6,'Middot 2,3')
+# --- round 8 additions (checker r7, section 6) ---
+o=bpy.data.objects['hbwall__m_ffffff_0.00_0.90_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+chk('eastern wall top (low; design decision 22)',max(v.z for v in vs if v.x>243.9),22,'Middot 2,4; Yoma 16a (height = design decision, no source measure)')
+chk('other walls top',max(v.z for v in vs if v.x<243.9),26,'model height of the other walls')
+mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); fails+=not((mx[1]-mn[1])>(mx[0]-mn[0])); print(('PASS' if (mx[1]-mn[1])>(mx[0]-mn[0]) else 'FAIL'),'menorah lamps run north-south',round(mx[1]-mn[1],2),'>',round(mx[0]-mn[0],2),'| Rambam BH 3,12')
+for nm in ['menorah__m_e0a82a_0.90_0.24_','shulchan__m_e0a82a_0.90_0.24_','mzahav__m_e0a82a_0.90_0.24_']:
+    mn,mx=bb(nm); ok=(mn[0]+mx[0])/2< -151; fails+=not ok; print(('PASS' if ok else 'FAIL'),'vessel in western half of heichal',nm.split('__')[0],round((mn[0]+mx[0])/2,1),'< -151 | Yoma 33b; Menachot 98b')
+o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+chk('yesod full along north (max y)',max(v.y for v in vs),64.5,'Middot 3,1'); chk('yesod full along west (min x)',min(v.x for v in vs),-87.0,'Middot 3,1')
+mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh on the ground 30',32.5-mn[1],30,'Rambam BH 2,13')
+o=bpy.data.objects['maalotUlam__m_ffffff_0.00_0.70_tex']; mn,mx=bb(o.name); chk('ulam steps depth (12 steps, 3 landings)',mx[0]-mn[0],21,'Middot 3,6'); chk('ulam steps rise total',mx[2]-mn[2],6,'Middot 3,6')
+for nm in ['nikanor_door_N','nikanor_door_S']:
+    d=bpy.data.objects[nm]; ok=d.data.materials[0].name=='corinthian_bronze'; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor door copper',nm,d.data.materials[0].name,'| Yoma 38a; Middot 2,3')
+    mn,mx=bb(nm); chk('Nikanor door on threshold z',mn[2],13.5,'Middot 2,5 (15 steps = 7.5)')
+o=bpy.data.objects['heichal_gold_cladding']; bare=[p for p in o.data.polygons if abs(p.center.x+131.03)<0.01 and p.center.z<39.5 and abs(p.center.y-45)>4.9]
+fails+=bool(bare); print(('FAIL' if bare else 'PASS'),'no gold behind the inner doors | Middot 4,1')
+mn,mx=bb('mzahav__m_e0a82a_0.90_0.24_'); chk('golden altar 1x1',mx[0]-mn[0],1,'Ex 30,2'); chk('golden altar height 2',mx[2]-mn[2],2,'Ex 30,2')
+# --- round 9 additions (T-050: Ezrat Kohanim 2.5 above Ezrat Yisrael; Middot 2,6 per R. Eliezer b. Yaakov = Rambam BH 6,3; Yoma 16a) ---
+mn,mx=bb('ezratIsr__m_ffffff_0.00_0.70_tex'); zi=mx[2]; chk('Ezrat Yisrael floor (top of 15 steps)',zi,13.5,'Middot 2,5')
+mn,mx=bb('ezratKohanim__m_ffffff_0.00_0.70_tex'); chk('Ezrat Kohanim above Ezrat Yisrael',mx[2]-zi,2.5,'Middot 2,6; Rambam BH 6,3 (other view: Tanna Kamma, level)')
+mn,mx=bb('duchan__m_ffffff_0.00_0.70_tex'); chk('maaleh+duchan rise (1 + 3x0.5)',mx[2]-mn[2],2.5,'Middot 2,6')
+mn,mx=bb('yesod__m_ffffff_0.00_1.00_tex'); chk('altar stands on Ezrat Kohanim floor',mn[2],16.0,'Rambam BH 6,3')
+o=bpy.data.objects['maalotUlam__m_ffffff_0.00_0.70_tex']; mn,mx=bb(o.name); chk('ulam steps start on Ezrat Kohanim',mn[2],16.0,'Middot 3,6')
+mn,mx=bb('heichal__m_ffffff_0.00_0.70_tex'); chk('heichal floor = 13.5+2.5+6',mx[2],22.0,'Middot 2,6 + 3,6; Rambam BH 6,3 (T-050)')
+mn,mx=bb('bayit__m_ffffff_0.00_0.60_tex'); chk('house height 100',mx[2]-mn[2],100,'Middot 4,6')
+mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh height 9 less a sixth',mx[2]-mn[2],9-1/6,'Rambam BH 2,13')
+mn,mx=bb('duchan__m_ffffff_0.00_0.70_tex'); m2,x2=bb('ezratIsr__m_ffffff_0.00_0.70_tex'); chk('Ezrat Yisrael 11 (duchan not on it)',x2[0]-max(mx[0],m2[0]),11,'Middot 2,6; 5,1')
+# --- round 10 additions: five malteraot of milat (Middot 3,7; Rambam BH 4,8; checker r10) ---
+if 'malterah_1' in bpy.data.objects:
+    for k in range(5):
+        mn,mx=bb('malterah_%d'%(k+1))
+        chk('malterah %d width'%(k+1),mx[1]-mn[1],22+2*k,'Middot 3,7 ("עודפת על הפתח אמה מזה ואמה מזה")')
+        chk('malterah %d centered on opening axis'%(k+1),(mn[1]+mx[1])/2,45.0,'Middot 3,7')
+        ok=mx[0]<=-108.37; fails+=not ok; print(('PASS' if ok else 'FAIL'),'malterah %d not protruding from facade'%(k+1),round(mx[0],2),'| checker r10 (sunk in the wall)')
+    mn,mx=bb('malterah_1'); chk('lowest malterah on the lintel (floor 22 + opening 40)',mn[2],62.0,'Middot 3,7; 4,7')
+    mn,mx=bb('malterah_5'); chk('top malterah = 30',mx[1]-mn[1],30,'Middot 3,7 ("נמצאת העליונה שלשים")')
+    o1,o2=bb('parochet_outer'); i1,i2=bb('parochet_inner'); chk('inner curtain closed at the south (min y)',i1[1],35.0,'Yoma 5,1'); 
+    ok=o1[1]>35.5; fails+=not ok; print(('PASS' if ok else 'FAIL'),'outer curtain pinned back from the south',round(o1[1],2),'| Yoma 5,1')
+# --- round 13 additions (T-063: kohanim figures 3.5 amot; user decision 7.12 23:25; cf. Eruvin 48a) ---
+if 'kohen_A' in bpy.data.collections:
+    for cn in ('kohen_A','kohen_B'):
+        zs=[(o.matrix_world@Vector(c)).z for o in bpy.data.collections[cn].all_objects if o.type=='MESH' for c in o.bound_box]
+        chk('kohen figure height %s (3.5 amot)'%cn,max(zs)-min(zs),3.5,'user decision 7.12 23:25; Eruvin 48a')
+    ks=[o for o in bpy.data.objects if o.name.startswith('kohen_') and o.type=='EMPTY']
+    bad=[o.name for o in ks if o.location.x<-108.4]; fails+=bool(bad); print(('FAIL' if bad else 'PASS'),'no kohen inside ulam/heichal (morning: no kohanim working in heichal)',bad,'| checker r12')
+    up=[o for o in ks if 'kevesh_up' in o.name]; dn=[o for o in ks if 'kevesh_down' in o.name]
+    ok=all(o.location.x>-71 for o in up) and all(o.location.x<-71 for o in dn); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'kevesh: ascend on the east (right), descend on the west','| Mishnah Zevachim 6,3')
+    for o in [o for o in ks if 'altar_top' in o.name]:
+        ok=-59.0<=o.location.x<=-58.0 or 32.5+3<=o.location.y<=32.5+4 or 64.5-4<=o.location.y<=64.5-3 or -84<=o.location.x<=-83; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'kohen on altar top stands in makom hiluch raglei hakohanim',o.name,round(o.location.x,2),round(o.location.y,2),'| Middot 3,1')
+    for fo in [o for o in bpy.data.objects if o.name.startswith('fire__')]:
+        xs=[(fo.matrix_world@Vector(c)).x for c in fo.bound_box]; ok=max(xs)<=-58.99; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'fire inside the maarachah (east edge <= -59)',round(max(xs),2),'| Middot 3,1')
+    print('INFO kohanim count',len(ks))
+    # --- round 15 additions (T-068: garments; checker r14/r14b) ---
+    for cn in ('kohen_A','kohen_B'):
+        co=bpy.data.collections[cn]; av=[o for o in co.all_objects if o.name.startswith('avnet_') and 'knot' not in o.name]
+        if av:
+            zs=[(av[0].matrix_world@Vector(c)).z for c in av[0].bound_box]; w=max(zs)-min(zs); ok=0.12<=w<=0.16; fails+=not ok
+            print(('PASS' if ok else 'FAIL'),'avnet one band ~3 fingers %s'%cn,round(w,3),'want 0.13-0.15 | Rambam K"M 8,19')
+        wr=[o.name for o in co.all_objects if 'migbaat_wrap' in o.name]; ok=not wr; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),"migba'at is one wound band, no separate rings %s"%cn,wr,'| Rambam K"M 8,2; 8,19')
+        sh=[o.name for o in co.all_objects if o.name.startswith('log') and any(m and m.name=='kohen_skin' for m in o.data.materials)]; ok=not sh; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'logs are wood, not skin material %s'%cn,sh,'| checker r14b')
+        ez=[ (o.matrix_world@Vector(c)).z for o in co.all_objects if o.name.startswith('eye_') for c in o.bound_box]
+        mz=[ (o.matrix_world@Vector(c)).z for o in co.all_objects if o.name.startswith('migbaat') for c in o.bound_box]
+        if ez and mz:
+            ok=min(mz)>max(ez); fails+=not ok
+            print(('PASS' if ok else 'FAIL'),"migba'at above the eyes (not covering them - a mum) %s"%cn,round(min(mz),3),'>',round(max(ez),3),'| checker r15; Lev 21,18')
+        hz=[(o.matrix_world@Vector(c)).z for o in co.all_objects if o.name.startswith('ketonet_skirt') for c in o.bound_box]
+        if hz:
+            ok=min(hz)>=0.05; fails+=not ok
+            print(('PASS' if ok else 'FAIL'),'ketonet hem clear of the floor, above the heel %s'%cn,round(min(hz),3),'| Rambam K"M 8,17; 10,5')
+        sk=[m.name for o in co.all_objects if o.type=='MESH' for m in o.data.materials if m and ('copper' in m.name.lower() or 'nechoshet' in m.name.lower())]; ok=not sk; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'no copper vessel in hand (mizrak, Ex 27,3) %s'%cn,sk,'| checker r14')
+        # --- round 16 additions (T-074: split billets with bark, checker r15 sec.4) ---
+        for o in [o for o in co.all_objects if o.name.startswith('log')]:
+            me=o.data; nb=sum(1 for f in me.polygons if f.material_index==0); ok=nb>=0.5*len(me.polygons) and me.materials[0].name=='log_bark'; fails+=not ok
+            ys=[v.co.y for v in me.vertices]; zs=[v.co.z for v in me.vertices]; sec=min(max(ys)-min(ys),max(zs)-min(zs)); ok2=sec>=0.12; fails+=not ok2
+            print(('PASS' if ok else 'FAIL'),'log has bark on its round side %s'%o.name,nb,'/',len(me.polygons),'| checker r15 4')
+            print(('PASS' if ok2 else 'FAIL'),'log is a billet, not a lath (min section) %s'%o.name,round(sec,3),'>= 0.12 | checker r15 4')
+        hr=[o for o in co.all_objects if o.name.startswith('hair_')]; ok=bool(hr) and len(hr[0].data.polygons)>50; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),"hair under the migba'at (not bald - a mum) %s"%cn,len(hr[0].data.polygons) if hr else 0,'| checker r16; Bechorot 7,2; Ezek 44,20')
+for o in bpy.data.objects:
+    if o.type=='MESH' and o.name.startswith(('mizbeach','kevesh','yesod','kranot','soreg','sovev','maarachah','mizbe')):
+        bad=[m.name for m in o.data.materials if m and m.name.startswith('limestone_')]; ok=not bad; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'no cut-stone texture on altar/kevesh/soreg %s'%o.name,bad,'| Middot 3,4; checker r16')
+# --- round 17 additions (checker r16b notes; T-077) ---
+for cn in ('kohen_A','kohen_B'):
+    co=bpy.data.collections.get(cn)
+    if not co: continue
+    hr=[o for o in co.all_objects if o.name.startswith('hair_')]; bd=[o for o in co.all_objects if o.name.startswith('body_')]
+    if hr and bd:
+        H=[hr[0].matrix_world@v.co for v in hr[0].data.vertices]; top=max(v.z for v in H)
+        L=[v for v in H if v.x<-0.05]; R=[v for v in H if v.x>0.05]
+        ok=bool(L) and bool(R) and min(v.z for v in L)<top-0.25 and min(v.z for v in R)<top-0.25; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'hair reaches down to ear level on both sides (ear to ear) %s'%cn,'| Bechorot 7,2 (checker r16b)')
+o=bpy.data.objects.get('body_kohen_A')
+if o:
+    import numpy as _np
+    sk=[i for i,m in enumerate(o.data.materials) if m.name=='kohen_skin'][0]; vi=set()
+    for f in o.data.polygons:
+        if f.material_index==sk: vi.update(f.vertices)
+    for sgn in (1,-1):
+        Hh=_np.array([o.data.vertices[i].co[:] for i in vi if sgn*o.data.vertices[i].co.x>0.36 and 1.3<o.data.vertices[i].co.z<1.8])
+        c=Hh-Hh.mean(0); n=_np.linalg.svd(c,full_matrices=False)[2][2]; ok=abs(n[0])>0.85; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'kohen A hand %s: palm plane faces the thigh (|normal.x|>0.85)'%('R' if sgn>0 else 'L'),round(float(abs(n[0])),2),'| checker r16b (T-077)')
+m=bpy.data.materials.get('corinthian_bronze')
+if m:
+    import colorsys
+    t=[n for n in m.node_tree.nodes if n.type=='TEX_IMAGE'][0].image; px=list(t.pixels[:]); r=sum(px[0::4])/(len(px)/4); g=sum(px[1::4])/(len(px)/4); b_=sum(px[2::4])/(len(px)/4)
+    h=colorsys.rgb_to_hsv(r,g,b_)[0]*360; ok=28<=h<=48; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'Nikanor bronze texture hue yellowish (28-48 deg, not red copper)',round(h,1),'| Yoma 38a "nechushtan metzahevet" (checker r16)')
+# --- round 18 additions (T-081: low emitting flames, checker r17 hold; Yoma 21b "like a dog" - to verify) ---
+if 'fire__flames_T081' in bpy.data.objects:
+    mn,mx=bb('fire__flames_T081'); ok=mx[2]-25.55<=2.3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'flames low: top of flames <= 2.3 amot above altar top (wood pile ~0.9 + flame)',round(mx[2]-25.55,2),'| Yoma 21b (checker r17)')
+    fo=bpy.data.objects['fire__flames_T081']; hmax=max(max(fo.data.vertices[i].co.z for i in p.vertices)-min(fo.data.vertices[i].co.z for i in p.vertices) for p in fo.data.polygons); ok=hmax<=1.5; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'each flame <= 1.5 amot tall ("crouching")',round(hmax,2),'| Yoma 21b (to verify)')
+    ok=mn[0]>=-83.0 and mx[0]<=-59.0 and mn[1]>=36.5 and mx[1]<=60.5; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'flames inside the top, out of makom hiluch and karnot',[round(v,2) for v in mn[:2]],[round(v,2) for v in mx[:2]],'| Middot 3,1')
+    c=bpy.data.objects.get('part__m_ff8a1e_0.00_0.00_'); ok=(c is None) or all(col.hide_render for col in c.users_collection); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'old white flame cones not rendered','| checker r17')
+# --- round 18b (T-084, checker r18): maarachot per Tamid 2,2-5 ---
+if 'fire__logs_T084' in bpy.data.objects:
+    o=bpy.data.objects['fire__logs_T084']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+    big=[v for v in vs if v.x>-71]; ket=[v for v in vs if v.x<=-71]
+    ok=bool(big) and min(v.x for v in big)>=-70.5; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'big maarachah in the east, inner ends reach the tapuach but not past its middle (x>=-70.5; r20: measured vs real surface below)',round(min(v.x for v in big),2) if big else None,'| Tamid 2,4')
+    ok=bool(ket) and max(v.x for v in ket)<-71 and max(v.y for v in ket)<48.5 and abs((min(v.y for v in ket)+max(v.y for v in ket))/2-(36.5+4))<1.0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'ketoret maarachah at the SW corner, ~4 amot north of it',[round(min(v.x for v in ket),2),round(max(v.y for v in ket),2)] if ket else None,'| Tamid 2,5')
+    ok=all(-83<=v.x<=-59 and 36.5<=v.y<=60.5 for v in vs); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'all logs inside the 24x24 top (not on karnot / makom hiluch)','| Middot 3,1')
+    t=bpy.data.objects.get('tapuach_ash_mound'); ok=t is not None and abs(t.location.x+71)<.3 and abs(t.location.y-48.5)<.3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'tapuach in the middle of the altar top','| Tamid 2,2 (size: design decision)')
+    a=bpy.data.objects['archived_logs_v16'] if 'archived_logs_v16' in bpy.data.objects else None; ok=a is None or all(c.hide_render for c in a.users_collection); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'old NE ketoret pile archived (not rendered)','| checker r18')
+# --- round 20 (T-089, checker r19 s.3): third maarachah, east opening, log contact, ash ---
+if 'fire__logs_T089_kiyum' in bpy.data.objects:
+    o=bpy.data.objects['fire__logs_T089_kiyum']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+    xs=[v.x for v in vs]; ys=[v.y for v in vs]
+    ok=min(xs)>=-81.0 and max(xs)<-71-2.2 and min(ys)>48.5+2.2 and max(ys)<=58.5 and (max(xs)-min(xs))<=3.0 and (max(ys)-min(ys))<=3.0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'third maarachah: NW quadrant, <=3x3, clear of tapuach and of karnot/hiluch',[round(min(xs),2),round(max(xs),2),round(min(ys),2),round(max(ys),2)],'| Rambam Temidin 2,4 (place: design decision)')
+    b=bpy.data.objects['fire__logs_T084']; bv=[b.matrix_world@v.co for v in b.data.vertices]
+    big=[v for v in bv if v.x>-71]; lowz=min(v.z for v in big)
+    gapv=[v for v in big if v.x>-61.9 and 47.85<v.y<49.15]; ok=len(gapv)==0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'east opening in the big maarachah (no log inside x>-61.9, y 47.85-49.15)',len(gapv),'| Tamid 2,4 "vechaziteha mizrachah"')
+    # checker r20: measure against the ACTUAL evaluated tapuach surface, per log row crossing it (not a fixed x)
+    dg=bpy.context.evaluated_depsgraph_get(); tp=bpy.data.objects['tapuach_ash_mound']; te=tp.evaluated_get(dg); tmv=[tp.matrix_world@v.co for v in te.to_mesh().vertices]
+    import bmesh as _bm
+    B=_bm.new(); B.from_mesh(b.data); B.verts.ensure_lookup_table(); seen=set(); gaps=[]
+    for v0 in B.verts:
+        if v0.index in seen: continue
+        isl=[]; st=[v0]; seen.add(v0.index)
+        while st:
+            v=st.pop(); isl.append(v)
+            for e in v.link_edges:
+                w=e.other_vert(v)
+                if w.index not in seen: seen.add(w.index); st.append(w)
+        P=[b.matrix_world@v.co for v in isl]; xs=[q.x for q in P]; ys=[q.y for q in P]; zc=sum(q.z for q in P)/len(P)
+        if min(xs)<-71 or max(xs)-min(xs)<2 or max(ys)-min(ys)>1.2 or zc>lowz+0.6: continue
+        w=[q for q in P if q.x<min(xs)+.08]; yc=sum(q.y for q in w)/len(w)
+        c=[q.x for q in tmv if abs(q.y-yc)<.12 and abs(q.z-zc)<.12]
+        if c: gaps.append(round(min(xs)-max(c),3))
+    B.free()
+    te.to_mesh_clear(); ok=bool(gaps) and len(gaps)>=4 and all(-0.1<=g<=0.1 for g in gaps); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'every bottom-layer log row crossing the tapuach touches its real surface (-0.1<=gap<=0.1)',len(gaps),'rows, max gap',max(gaps) if gaps else None,'| Tamid 2,4')
+    t=bpy.data.objects['tapuach_ash_mound']; ok=t.data.materials[0].name.startswith('ash_T089'); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'tapuach has the ash material','| checker r19 2.5')
+    fo=bpy.data.objects['fire__flames_T081']; ok=all(not(-61.9<(fo.matrix_world@v.co).x and 47.85<(fo.matrix_world@v.co).y<49.15) for v in fo.data.vertices); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no flame cards inside the east opening','| T-089')
+# T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
+ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
+print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
+print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
