@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T12:01:51Z",
+ "generated": "2026-12-08T12:02:06Z",
  "count": 15,
  "model_index": {
   "ketonet_": "bigdei_kohen_hedyot",
@@ -915,7 +915,7 @@
      "component": "נבלים",
      "value_amot": 2,
      "axis_or_kind": "מינימום (מקסימום 6)",
-     "source": "ערכין ב,ה",
+     "source": "ערכין ב,ג",
      "rambam": "כלי המקדש ג,ד"
     },
     {
