@@ -1,0 +1,18 @@
+[
+ {
+  "file": "V39_kk_sovev_SE.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 46.7,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
