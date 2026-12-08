@@ -11,6 +11,11 @@ WORK="${WORK:-$REPO/work}"
 T0=$(date +%s)
 mkdir -p "$WORK/tex" "$WORK/fonts" "$WORK/out"
 
+# 0. ספריות מערכת ש-bpy צריך (במכולות של Claude הן כבר קיימות; ב-GitHub Actions – לא)
+if command -v apt-get >/dev/null && ! ldconfig -p | grep -q libXrender.so.1; then
+  (sudo -n true 2>/dev/null && SUDO=sudo || SUDO=); $SUDO apt-get -qq update >/dev/null && $SUDO apt-get -qq install -y libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null || true
+fi
+
 # 1. Blender כמודול פייתון (גרסה נעולה – כל הסקריפטים נכתבו עליה)
 if ! python3 -c "import bpy" >/dev/null 2>&1; then
   python3 -m pip install -q --break-system-packages bpy==5.3.0 numpy pillow 2>/dev/null \
@@ -40,6 +45,6 @@ fi
 
 # 5. בדיקת מידות – חובה לפני כל רינדור
 python3 -I "$REPO/tools/measure_guard.py" "$WORK/model.blend" > "$WORK/measure_guard.log" 2>&1 || {
-  echo "measure_guard: יש כשלים – ראה $WORK/measure_guard.log"; grep FAIL "$WORK/measure_guard.log" | head; exit 1; }
+  echo "measure_guard: יש כשלים – ראה $WORK/measure_guard.log"; grep FAIL "$WORK/measure_guard.log" | head; tail -15 "$WORK/measure_guard.log"; exit 1; }
 echo "measure_guard: $(grep -c ^PASS "$WORK/measure_guard.log") בדיקות עברו"
 echo "מוכן תוך $(( $(date +%s) - T0 )) שניות. מודל: $WORK/model.blend  מרקמים: $WORK/tex"
