@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T166_duchan_wide_v30.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 93.5,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 52.6,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
