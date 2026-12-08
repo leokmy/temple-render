@@ -363,11 +363,7 @@
   "ama",
   "kiyor",
   "mizbach_hazahav",
-  {
-   "id": "beit_hamitbechayim",
-   "title": "בית המטבחיים והטבעות",
-   "status": "מתוכנן"
-  },
+  "beit_hamitbechayim",
   {
    "id": "azarat_kohanim",
    "title": "עזרת כהנים",
@@ -377,7 +373,8 @@
    "id": "tamid_shel_shachar",
    "title": "תמיד של שחר ודישון",
    "status": "מתוכנן"
-  }
+  },
+  "kranot"
  ],
  "sources_checked": [
   {

@@ -183,11 +183,7 @@
   "mizbach_hazahav",
   "chut_hasikra",
   "kevesh",
-  {
-   "id": "kranot",
-   "title": "קרנות המזבח",
-   "status": "מתוכנן"
-  },
+  "kranot",
   {
    "id": "yesod_hamizbeach",
    "title": "יסוד המזבח",
