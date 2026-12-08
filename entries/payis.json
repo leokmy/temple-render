@@ -208,14 +208,11 @@
   "kevesh",
   "mizbach_hazahav",
   "bigdei_kohen_hedyot",
-  {
-   "id": "tamid_shel_shachar",
-   "title": "תמיד של שחר ודישון",
-   "status": "מתוכנן"
-  },
+  "tamid_shel_shachar",
   "hatavat_hanerot",
   "zman_hatamid",
-  "lishchot_haazara"
+  "lishchot_haazara",
+  "kitot"
  ],
  "sources_checked": [
   {
@@ -260,9 +257,10 @@
   }
  ],
  "status": "טיוטה",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "notes": [
   "השלמה 8.12.2026 ערב (סוכן ד): נוספו שכבות פסוק, ראשונים ופוסקים; קישור לערך hatavat_hanerot. measures ריק בכוונה – אין מידה לפיס.",
-  "T-286 (8.12.2026 לילה, עורך עיוני): הערך \"הפייס\" קיים כבר כ-payis – לא נפתח ערך כפול (hapayis); נוספו כינוי \"הפייס\" וקישורים ל-zman_hatamid ול-lishchot_haazara."
+  "T-286 (8.12.2026 לילה, עורך עיוני): הערך \"הפייס\" קיים כבר כ-payis – לא נפתח ערך כפול (hapayis); נוספו כינוי \"הפייס\" וקישורים ל-zman_hatamid ול-lishchot_haazara.",
+  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\"); נוסף kitot."
  ]
 }

@@ -9,7 +9,11 @@
   "אש מן ההדיוט",
   "עמוד העשן"
  ],
- "model_objects": [],
+ "model_objects": [
+  "smoke_column_T104",
+  "fire__volume_T104_",
+  "fire__ember_bed_T089"
+ ],
  "image": null,
  "summary": "האש שעל המזבח: אש ירדה מן השמים, ובכל זאת מצוה להביא אש מן ההדיוט.\nבמקדש שני האש נמוכה – \"רבוצה\"; במודל הלהבות נמוכות (החלטת עיצוב).\nעמוד העשן עולה ישר, \"ולא נצחה הרוח את עמוד העשן\" – מעשרת הנסים.\nהאש נערכת בשלוש מערכות – ראה ערך המערכות.\nמקור: יומא כא,ב; אבות ה,ה; רמב\"ם תמידין ומוספין ב,א.",
  "measures": [
@@ -223,11 +227,7 @@
   "mizbach_hazahav",
   "kevesh",
   "hatavat_hanerot",
-  {
-   "id": "tamid_shel_shachar",
-   "title": "תמיד של שחר ודישון",
-   "status": "מתוכנן"
-  },
+  "tamid_shel_shachar",
   {
    "id": "lishkat_dir_haetzim",
    "title": "לשכת דיר העצים והמוקד",
@@ -287,9 +287,10 @@
   }
  ],
  "notes": [
-  "model_objects ריק בכוונה: האובייקטים של T-104 (smoke_column_T104, fire__volume_T104_gedolah/ketoret/kiyum) נבנים במודל v37 ועוד אינם במודל הפרוס v36; smoke_column_previs של v36 עובר לארכיון ב-v37. להוסיף אחרי פריסת v37.",
-  "האש עצמה במודל (fire__flames_T081, fire__logs_*) משויכת לערך maarachot."
+  "האש עצמה במודל (fire__flames_T081, fire__logs_*) משויכת לערך maarachot.",
+  "9.12.2026 (סוכן ד): model_objects מולא – smoke_column_T104, fire__volume_T104_ (gedolah/ketoret/kiyum) ו-fire__ember_bed_T089 קיימים במודל v40 (נבדק בקובץ המודל).",
+  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "טיוטה",
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }

@@ -210,11 +210,7 @@
   "beit_hamoked",
   "mizbeach",
   "asara_nisim",
-  {
-   "id": "tamid_shel_shachar",
-   "title": "תמיד של שחר ודישון",
-   "status": "מתוכנן"
-  },
+  "tamid_shel_shachar",
   "kriat_hagever"
  ],
  "sources_checked": [
@@ -266,8 +262,9 @@
  ],
  "notes": [
   "T-223 (8.12.2026 לילה, עורך עיוני). measures ריק בכוונה – אין בקטלוג מידה של זמן; השעות בתקציר במילים ולא בספרות.",
-  "ויקיטקסט וספריא לא נפתחו מן הסבב (WebFetch: url_not_found / חסום); הלשון נלקחה מ-mishnah.org ומ-he.chabad.org."
+  "ויקיטקסט וספריא לא נפתחו מן הסבב (WebFetch: url_not_found / חסום); הלשון נלקחה מ-mishnah.org ומ-he.chabad.org.",
+  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "טיוטה",
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }

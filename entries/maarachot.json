@@ -10,7 +10,6 @@
   "אש תמיד"
  ],
  "model_objects": [
-  "maarachah",
   "fire__flames_T081",
   "fire__logs_T084",
   "fire__logs_T089_kiyum"
@@ -244,11 +243,7 @@
   "mizbach_hazahav",
   "kranot",
   "payis",
-  {
-   "id": "tamid_shel_shachar",
-   "title": "תמיד של שחר ודישון",
-   "status": "מתוכנן"
-  },
+  "tamid_shel_shachar",
   {
    "id": "avodat_yom_hakippurim",
    "title": "עבודת יום הכיפורים",
@@ -310,8 +305,10 @@
  ],
  "notes": [
   "model_objects של האש והמערכה הועברו מן הערך mizbeach לערך זה (לחיצה על האש פותחת את המערכות).",
-  "השלמה 8.12.2026 ערב (סוכן ד): נוספה שכבת \"פוסקים\" (לא נקראו – מסומן), תת-ערך esh_hamaaracha בעניינים ההלכתיים ובקשורים."
+  "השלמה 8.12.2026 ערב (סוכן ד): נוספה שכבת \"פוסקים\" (לא נקראו – מסומן), תת-ערך esh_hamaaracha בעניינים ההלכתיים ובקשורים.",
+  "T-275 (9.12.2026): הוסר \"maarachah\" מ-model_objects – אין אובייקט כזה במודל v40. המערכה מיוצגת בגזרי העצים (fire__logs_T084, fire__logs_T089_kiyum) ובלהבות (fire__flames_T081); נפחי האש ועמוד העשן שויכו לערך esh_hamaaracha.",
+  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "טיוטה",
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }
