@@ -1,0 +1,50 @@
+[
+ {
+  "name": "V32_parochot_north",
+  "loc": [
+   -163.0,
+   40.0,
+   27.0
+  ],
+  "target": [
+   -172.0,
+   52.5,
+   25.0
+  ],
+  "lens": 20,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "V32_dvir_even_diaglight",
+  "loc": [
+   -174.0,
+   53.5,
+   25.5
+  ],
+  "target": [
+   -189.5,
+   45.0,
+   22.1
+  ],
+  "lens": 24,
+  "frame": 10801,
+  "exposure": -2.0
+ },
+ {
+  "name": "V32_shulchan_bazichin",
+  "loc": [
+   -158.6,
+   50.0,
+   25.1
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.4
+  ],
+  "lens": 34,
+  "frame": 10801,
+  "exposure": -2.0
+ }
+]
