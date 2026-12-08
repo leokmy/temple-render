@@ -5,7 +5,7 @@
  "model": "v40",
  "wps": 2.3,
  "summary": {
-  "PASS": 291,
+  "PASS": 292,
   "INFO": 24,
   "WARN": 2,
   "FAIL": 18
@@ -80,7 +80,7 @@
    "shot": "TF_04_kiyor1_a",
    "scene_time": "night",
    "source": "תמיד א,ג",
-   "entry_id": null,
+   "entry_id": "kitot",
    "lag": 0
   },
   {
@@ -779,7 +779,7 @@
    }
   ],
   "recheck_summary": {
-   "PASS": 310,
+   "PASS": 311,
    "INFO": 24,
    "WARN": 1
   },
@@ -854,7 +854,7 @@
     "shot": "TF_04_kiyor1_a",
     "scene_time": "night",
     "source": "תמיד א,ג",
-    "entry_id": null,
+    "entry_id": "kitot",
     "lag": 0
    },
    {
