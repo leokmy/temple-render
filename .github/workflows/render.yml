@@ -1,4 +1,4 @@
-# חוות רינדור חינמית: מרנדרת רשימת שוטים במקביל על עד 20 מחשבים של GitHub Actions,
+# חוות רינדור חינמית: מרנדרת רשימת שוטים במקביל על עד 12 מחשבים (מתוך 20 של החשבון – 8 נשארים לשאר הפעולות) של GitHub Actions,
 # בודקת כל פריים ב-visual_qa.py, ומחזירה את התמונות כ-artifact אחד בשם frames.
 # הפעלה:
 #   (א) ידנית / gh:  gh workflow run render.yml -f shots=shots/trailer_keyframes.json -f shards=20
@@ -11,11 +11,10 @@ on:
       width:   { description: 'רוחב', default: '960' }
       height:  { description: 'גובה', default: '540' }
       samples: { description: 'דגימות', default: '8' }
-      shards:  { description: 'מספר מחשבים במקביל (1–20)', default: '20' }
+      shards:  { description: 'מספר מחשבים במקביל (1–12; משאירים 8 פנויים לפעולות האחרות בחשבון)', default: '12' }
   push:
     paths: ['queue/**.json']
 
-concurrency: { group: render-${{ github.ref }}-${{ github.run_id }}, cancel-in-progress: false }
 
 jobs:
   plan:
@@ -31,12 +30,12 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             SHOTS=$(git diff --name-only HEAD~1 HEAD -- queue | grep '\.json$' | head -1)
-            WANT=20
+            WANT=12
           else
             SHOTS="${{ inputs.shots }}"; WANT="${{ inputs.shards }}"
           fi
           N=$(python3 -c "import json,sys;print(len(json.load(open('$SHOTS'))))")
-          K=$(python3 -c "print(max(1,min(20,int('$WANT'),$N)))")
+          K=$(python3 -c "print(max(1,min(12,int('$WANT'),$N)))")
           echo "shots=$SHOTS" >> $GITHUB_OUTPUT
           echo "shards=$K" >> $GITHUB_OUTPUT
           echo "matrix=$(python3 -c "import json;print(json.dumps(list(range($K))))")" >> $GITHUB_OUTPUT
@@ -48,8 +47,9 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 20
-      matrix: { shard: '${{ fromJSON(needs.plan.outputs.matrix) }}' }
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -65,7 +65,10 @@ jobs:
       - name: בדיקת איכות
         run: python3 tools/visual_qa.py work/out --json work/out/qa_${{ matrix.shard }}.json || echo "::warning::visual_qa מצא פריימים פגומים"
       - uses: actions/upload-artifact@v4
-        with: { name: 'shard-${{ matrix.shard }}', path: work/out/, retention-days: 7 }
+        with:
+          name: shard-${{ matrix.shard }}
+          path: work/out/
+          retention-days: 7
 
   collect:
     needs: [plan, render]
@@ -74,6 +77,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { pattern: 'shard-*', merge-multiple: true, path: frames }
-      - run: ls -la frames | head -50; cat frames/qa_*.json 2>/dev/null | grep -c '"ok": false' || true
+      - name: סיכום
+        run: |
+          ls -la frames | head -50
+          cat frames/qa_*.json 2>/dev/null | grep -c '"ok": false' || true
       - uses: actions/upload-artifact@v4
         with: { name: frames, path: frames/, retention-days: 14 }
