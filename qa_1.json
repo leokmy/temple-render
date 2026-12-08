@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V35_S01_0.5.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 125.5,
+  "clipped": 0.0,
+  "crushed": 0.04,
+  "std": 49.4,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V35_kevesh_head_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 118.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 38.4,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
