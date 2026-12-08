@@ -175,16 +175,8 @@
   "lina",
   "ben_katin",
   "mizbeach",
-  {
-   "id": "ulam",
-   "title": "אולם",
-   "status": "מתוכנן"
-  },
-  {
-   "id": "bigdei_kohen_hedyot",
-   "title": "בגדי כהן הדיוט",
-   "status": "מתוכנן"
-  }
+  "ulam",
+  "bigdei_kohen_hedyot"
  ],
  "sources_checked": [
   {
