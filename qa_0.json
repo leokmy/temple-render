@@ -1,0 +1,18 @@
+[
+ {
+  "file": "V33_ezrat_nashim_aerial.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 111.4,
+  "clipped": 0.0,
+  "crushed": 0.18,
+  "std": 60.4,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
