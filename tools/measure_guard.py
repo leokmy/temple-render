@@ -252,12 +252,23 @@ if 'lechem_hapanim' in bpy.data.objects:
     ar=[o.name for o in bpy.data.objects if o.name.startswith(('archv24_','archv25_')) and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
 # --- round v27 (T-164: klei sharet in the kohanim's hands; no new measures - shape only) ---
 if 't164_machta_zahav' in bpy.data.objects:
-    H={'kohen_machta':'t164_machta_zahav','kohen_ketoret':'t164_kaf_ubazach_ketoret','kohen_levona':'t164_bazich_levona','kohen_mizrak':'t164_mizrak_reik'}
+    H={'kohen_machta':'t164_machta_zahav','kohen_ketoret':'t164_kaf_im_bazach_ketoret' if 't164_kaf_im_bazach_ketoret' in bpy.data.objects else 't164_kaf_ubazach_ketoret','kohen_levona':'t164_bazich_levona','kohen_mizrak':'t164_mizrak_reik'}
     holders={c:[e.name for e in bpy.data.collections['kohanim'].objects if e.instance_collection and e.instance_collection.name==c] for c in H}
     for c,v in H.items():
         ok=v in bpy.data.collections[c].objects and not any(o.name.startswith('log') for o in bpy.data.collections[c].objects) and len(holders[c])>=1; fails+=not ok
         print(('PASS' if ok else 'FAIL'),'T-164 kohen holds',v,'(no logs)',holders[c],'| Tamid 5,5; 6,2-3; Menachot 11,7; Pesachim 5,5')
     ok=len(holders['kohen_levona'])==2; fails+=not ok; print(('PASS' if ok else 'FAIL'),'two kohanim, one bazich of levonah each',holders['kohen_levona'],'| Menachot 11,7 "ושנים בידם שני בזיכין"')
+    if 't164_kaf_im_bazach_ketoret' in bpy.data.objects:
+        k1,k2=bb('t164_kaf_im_bazach_ketoret'); z1,z2=bb('t164_bazach_betoch_hakaf'); c1,c2=bb('t164_bazach_kisui')
+        ok=(k2[0]-k1[0])>(z2[0]-z1[0]) and k1[0]<=z1[0] and z2[0]<=k2[0] and z1[2]>=k1[2] and c1[2]>=z1[2]; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'kaf (large gold vessel, 3 kabin) is outside, bazach inside it, cover on the bazach','| Tamid 5,4 "והבזך היה בתוכו... וכסוי היה לו"; 6,3 "נוטל את הבזך מתוך הכף"')
+        ar=[o.name for o in bpy.data.objects if o.name.startswith('archv27_') and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'v27 inverted kaf/bazach archived, not rendered',ar,'| v29 fix')
+    # Yoma 4,4: daily, coals are taken with a SILVER machta at the outer altar and poured into a gold one -> any machta held near the altar must be silver
+    alt=[e for e in bpy.data.collections['kohanim'].objects if e.instance_collection and e.instance_collection.name=='kohen_machta' and e.location.x>-85]
+    for e in alt:
+        mats=[s.material.name for o in e.instance_collection.objects if 'machta' in o.name for s in o.material_slots if s.material]
+        ok=all('silver' in m or 'kesef' in m for m in mats); fails+=not ok; print(('PASS' if ok else 'FAIL'),'machta by the outer altar is silver',e.name,mats,'| Yoma 4,4 "בכל יום חותה בשל כסף"')
+    if not alt: print('PASS no machta in the azara by the altar (the gold machta is at the ulam, after pouring - Tamid 5,5)','| Yoma 4,4')
     bad=[m.name for m in bpy.data.materials if m.users and any(k in m.name.lower() for k in ('blood','dam_','_dam'))]; ok=not bad; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'no blood material anywhere (mizrak empty)',bad,'| user decision: no blood')
     for c in H:
