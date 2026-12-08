@@ -1,0 +1,36 @@
+[
+ {
+  "file": "HEICHAL_v37_nerot_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 69.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 36.7,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V37_S11_0.8.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 25.1,
+  "clipped": 0.0,
+  "crushed": 1.93,
+  "std": 27.4,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (25)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

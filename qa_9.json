@@ -1,0 +1,34 @@
+[
+ {
+  "file": "SMOKE_v37_noon_column.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.6,
+  "clipped": 0.0,
+  "crushed": 0.73,
+  "std": 54.2,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V37_S06_0.1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 101.8,
+  "clipped": 0.0,
+  "crushed": 0.2,
+  "std": 55.9,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

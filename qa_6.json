@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_v37_smoke_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.9,
+  "clipped": 0.0,
+  "crushed": 0.3,
+  "std": 36.1,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V37_S01_0.2.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.5,
+  "clipped": 0.0,
+  "crushed": 0.13,
+  "std": 51.4,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_v37_maarachah_above.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.1,
+  "clipped": 0.0,
+  "crushed": 0.18,
+  "std": 47.7,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V37_ULAM_full_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 184.6,
+  "clipped": 0.0,
+  "crushed": 0.62,
+  "std": 48.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

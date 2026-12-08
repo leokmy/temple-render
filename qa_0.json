@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_sunset_kevesh_v37.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.6,
+  "clipped": 0.0,
+  "crushed": 0.03,
+  "std": 33.7,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "HEICHAL_v37_morning_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 96.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 42.6,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

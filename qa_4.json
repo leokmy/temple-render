@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_v37_smoke_wide_east.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 80.6,
+  "clipped": 0.0,
+  "crushed": 0.43,
+  "std": 46.9,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "MARBLE_v37_bayit_south.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 135.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 31.3,
+  "levels": 51,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
