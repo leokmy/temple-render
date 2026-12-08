@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+# test_narration_sync.py – בדיקות ל-tools/narration_sync.py (בלי מודל, פחות משנייה).
+# שימוש: python3 -I tools/test_narration_sync.py → "OK n/n" וקוד יציאה 0; כל כשל מודפס וקוד יציאה 1.
+# כל מקרה שלילי מקלקל את הקריינות/התסריט האמיתיים בדרך אחת ובודק שהסעיף המתאים מתריע.
+import os, sys, json, copy
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import narration_sync as NS
+
+L = lambda *p: NS.load(os.path.join(ROOT, *p))
+N0, P0, PATH, LV, M = L('data', 'narration_tamid_v1.json'), L('data', 'tamid_film_plan.json'), L('data', 'avoda_path.json'), \
+    L('data', 'lashon_verified.json'), L('data', 'measures.json')
+E = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'entries')) if f.endswith('.json')}
+ok = fail = 0
+
+
+def statuses(N=None, P=None):
+    c, sched, sug, miss = NS.run(N or N0, P or P0, PATH, LV, M, E)
+    return c, sched, sug
+
+
+def has(c, cid, st, where=None):
+    return any(i['id'] == cid and i['status'] == st and (where is None or (i.get('where') or '').startswith(where)) for i in c.items)
+
+
+def case(name, cond):
+    global ok, fail
+    if cond: ok += 1
+    else: fail += 1; print('FAIL', name)
+
+
+def st(N, key, k=0):   # המשפט ה-k של התחנה key
+    return [s for s in N['stations'] if s['key'] == key][k]
+
+
+# 1. הנתונים האמיתיים: בלי FAIL מלבד תזמון (N8); אחרי זמני המסך המוצעים – אין FAIL ואין WARN של תזמון
+c, sched, sug = statuses()
+case('real: only N8 fails', all(i['id'] == 'N8' for i in c.items if i['status'] == 'FAIL'))
+P2 = NS.retime(P0, NS.station_windows(P0), NS.sentences(N0), sug, NS.WPS)
+c2, _, _ = statuses(P=P2)
+case('retime: no FAIL', not c2.summary().get('FAIL'))
+case('retime: no N8 WARN', not any(i['id'] == 'N8' and i['status'] == 'WARN' for i in c2.items))
+case('retime keeps film length', abs(P2['film_seconds'] - P0['film_seconds']) < 0.05)
+case('retime keeps shot order', [r['shot'] for r in P2['rows']] == [r['shot'] for r in P0['rows']])
+case('3 tefachim (Tamid 1,4) flagged as missing from catalog', has(c, 'N6', 'WARN', 'תחנה 6'))
+case('every sentence scheduled', len(sched) == len(NS.sentences(N0)))
+# 2. קישור "אומת" שגוי
+N = copy.deepcopy(N0); st(N, 'payis2')['sources'][0]['url'] = 'https://example.org/x'
+case('N1 wrong verified url', has(statuses(N)[0], 'N1', 'FAIL', 'תחנה 8'))
+# 3. מראה מקום "אומת" שאינו ב-lashon_verified
+N = copy.deepcopy(N0); st(N, 'payis2')['sources'][0]['ref'] = 'תמיד ז,ד'
+case('N1 verified ref missing', has(statuses(N)[0], 'N1', 'FAIL', 'תחנה 8'))
+# 4. דם בקול
+N = copy.deepcopy(N0); st(N, 'payis2')['text'] = st(N, 'payis2')['text'].replace('מי שוחט,', 'מי שוחט, מי זורק,')
+case('N5 blood word', has(statuses(N)[0], 'N5', 'FAIL', 'תחנה 8'))
+# 5. סדר הפוך
+N = copy.deepcopy(N0); N['stations'][0]['station'] = 5
+case('N4 key/number mismatch', has(statuses(N)[0], 'N4', 'FAIL'))
+# 6. ערך שאינו קיים
+N = copy.deepcopy(N0); st(N, 'moked')['entry_id'] = 'no_such_entry'
+case('N4 missing entry', has(statuses(N)[0], 'N4', 'FAIL', 'תחנה 1'))
+# 7. דיבור ישיר רחוק מן הלשון המאומתת
+N = copy.deepcopy(N0); s = st(N, 'payis2'); s['text'] = s['text'].split(':')[0] + ': לכו ושחקו בחצר עד הערב.'
+case('N2 drift', has(statuses(N)[0], 'N2', 'WARN', 'תחנה 8'))
+# 8. מספר שאינו בקטלוג ואינו בלשון
+val = 17 / 6
+assert not any(isinstance(m.get('value_amot'), (int, float)) and abs(m['value_amot'] - val) < 1e-3 for m in M)
+N = copy.deepcopy(N0); st(N, 'moked')['text'] += ' והחדר שבעה עשר טפחים.'
+case('N6 number not in catalog', has(statuses(N)[0], 'N6', 'FAIL', 'תחנה 1'))
+case('parse "חצי אמה"', abs(NS.parse_numbers('חצי אמה')[0][0] - 0.5) < 1e-9)
+case('parse "שלושים ושתים אמה"', abs(NS.parse_numbers('שלושים ושתים אמה')[0][0] - 32) < 1e-9)
+# 9. "בלילה" מעל שוט בוקר
+P = copy.deepcopy(P0)
+for r in P['rows']:
+    if r['station_n'] == 1: r['scene_time'] = 'morning'
+case('N7 night words over morning shot', has(statuses(P=P)[0], 'N7', 'WARN', 'תחנה 1'))
+# 10. כיסוי
+case('N9 lists unnarrated stations', any(i['id'] == 'N9' and 'shir' in i['detail'] for i in c.items))
+
+print('OK %d/%d' % (ok, ok + fail) if not fail else 'FAILED %d/%d' % (fail, ok + fail))
+sys.exit(1 if fail else 0)

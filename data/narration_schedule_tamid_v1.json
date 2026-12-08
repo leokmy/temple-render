@@ -1,0 +1,593 @@
+{
+ "tool": "narration_sync",
+ "narration": "data/narration_tamid_v1.json",
+ "plan": "data/tamid_film_plan.json",
+ "model": "v38",
+ "wps": 2.3,
+ "summary": {
+  "PASS": 98,
+  "INFO": 3,
+  "WARN": 3,
+  "FAIL": 9
+ },
+ "schedule": [
+  {
+   "station": 1,
+   "key": "moked",
+   "sentence": 1,
+   "text": "בלילה שומרים הכהנים בבית המוקד, וזקני בית אב ישנים שם, ומפתחות העזרה בידם.",
+   "words": 13,
+   "start": 0.0,
+   "end": 5.65,
+   "window": [
+    0.0,
+    7.64
+   ],
+   "shot": "TF_01_moked_a",
+   "scene_time": "night",
+   "source": "תמיד א,א; מידות א,ח",
+   "entry_id": "beit_hamoked",
+   "lag": 0
+  },
+  {
+   "station": 2,
+   "key": "payis1",
+   "sentence": 1,
+   "text": "מי שרוצה לתרום את המזבח משכים וטובל, עד שלא יבוא הממונה.",
+   "words": 11,
+   "start": 7.34,
+   "end": 12.12,
+   "window": [
+    7.64,
+    13.92
+   ],
+   "shot": "TF_02_payis1_a",
+   "scene_time": "night",
+   "source": "תמיד א,ב",
+   "entry_id": "beit_hamoked",
+   "lag": 0
+  },
+  {
+   "station": 2,
+   "key": "payis1",
+   "sentence": 2,
+   "text": "הממונה בא בקריאת הגבר או סמוך לה, ואומר: מי שטבל – יבוא ויפיס.",
+   "words": 12,
+   "start": 12.47,
+   "end": 17.69,
+   "window": [
+    7.64,
+    13.92
+   ],
+   "shot": "TF_04_kiyor1_a",
+   "scene_time": "night",
+   "source": "תמיד א,ב; יומא א,ח",
+   "entry_id": "payis",
+   "lag": 3.77
+  },
+  {
+   "station": 3,
+   "key": "kitot",
+   "sentence": 1,
+   "text": "שתי כתות יוצאות באבוקות של אור סביב העזרה, ונפגשות: שלום, הכל שלום.",
+   "words": 12,
+   "start": 18.04,
+   "end": 23.26,
+   "window": [
+    13.92,
+    16.21
+   ],
+   "shot": "TF_05_trumat_hadeshen_a",
+   "scene_time": "night",
+   "source": "תמיד א,ג",
+   "entry_id": null,
+   "lag": 7.05
+  },
+  {
+   "station": 4,
+   "key": "kiyor1",
+   "sentence": 1,
+   "text": "למי שזכה אומרים: הזהר שמא תגע בכלי עד שתקדש ידיך ורגליך מן הכיור.",
+   "words": 13,
+   "start": 23.61,
+   "end": 29.26,
+   "window": [
+    13.92,
+    19.0
+   ],
+   "shot": "TF_06_makom_hadeshen_a",
+   "scene_time": "night",
+   "source": "תמיד א,ד",
+   "entry_id": "kiddush_yadayim_veraglayim",
+   "lag": 10.26
+  },
+  {
+   "station": 5,
+   "key": "trumat_hadeshen",
+   "sentence": 1,
+   "text": "הוא עולה לראש המזבח, חותה במחתה מן הגחלים הפנימיות, ויורד.",
+   "words": 10,
+   "start": 29.61,
+   "end": 33.96,
+   "window": [
+    19.0,
+    25.28
+   ],
+   "shot": "TF_07_maarachot_a",
+   "scene_time": "night",
+   "source": "תמיד א,ד; ויקרא ו,ג",
+   "entry_id": "trumat_hadeshen",
+   "lag": 8.68
+  },
+  {
+   "station": 6,
+   "key": "makom_hadeshen",
+   "sentence": 1,
+   "text": "את הגחלים הוא צובר על הרצפה, רחוק מן הכבש שלושה טפחים.",
+   "words": 11,
+   "start": 34.31,
+   "end": 39.09,
+   "window": [
+    25.28,
+    31.56
+   ],
+   "shot": "TF_07_maarachot_b",
+   "scene_time": "night",
+   "source": "תמיד א,ד",
+   "entry_id": "trumat_hadeshen",
+   "lag": 7.53
+  },
+  {
+   "station": 7,
+   "key": "maarachot",
+   "sentence": 1,
+   "text": "אחיו מעלים את האפר אל התפוח, מסדרים את המערכה הגדולה, ומעצי תאנה יפים – מערכה שנייה לקטורת.",
+   "words": 16,
+   "start": 39.44,
+   "end": 46.4,
+   "window": [
+    31.56,
+    40.25
+   ],
+   "shot": "TF_08_payis2_a",
+   "scene_time": "night",
+   "source": "תמיד ב,ב; ב,ד; ב,ה",
+   "entry_id": "maarachot",
+   "lag": 6.15
+  },
+  {
+   "station": 8,
+   "key": "payis2",
+   "sentence": 1,
+   "text": "אמר להם הממונה: בואו והפיסו – מי שוחט, מי מדשן את המזבח הפנימי, מי מדשן את המנורה.",
+   "words": 16,
+   "start": 46.75,
+   "end": 53.7,
+   "window": [
+    40.25,
+    46.53
+   ],
+   "shot": "TF_10_tlaim_b",
+   "scene_time": "dawn",
+   "source": "תמיד ג,א",
+   "entry_id": "payis",
+   "lag": 7.17
+  },
+  {
+   "station": 9,
+   "key": "barkai",
+   "sentence": 1,
+   "text": "אמר להם הממונה: צאו וראו אם הגיע זמן השחיטה. הרואה אומר: ברקאי. מתיא בן שמואל אומר: האיר פני כל המזרח עד שבחברון? – הן.",
+   "words": 23,
+   "start": 54.05,
+   "end": 64.05,
+   "window": [
+    46.53,
+    49.53
+   ],
+   "shot": "TF_11_shaar_heichal_b",
+   "scene_time": "morning",
+   "source": "תמיד ג,ב",
+   "entry_id": "payis",
+   "lag": 14.52
+  }
+ ],
+ "suggested_timing": {
+  "total_now": 150.0,
+  "total_suggested": 150.0,
+  "over": 0,
+  "stations": [
+   {
+    "station": 1,
+    "key": "moked",
+    "film_seconds_now": 7.64,
+    "film_seconds_suggested": 7.64,
+    "narrated": true,
+    "narration_seconds": 6.25
+   },
+   {
+    "station": 2,
+    "key": "payis1",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 10.95,
+    "narrated": true,
+    "narration_seconds": 10.95
+   },
+   {
+    "station": 4,
+    "key": "kiyor1",
+    "film_seconds_now": 5.08,
+    "film_seconds_suggested": 11.82,
+    "narrated": true,
+    "narration_seconds": 11.82
+   },
+   {
+    "station": 5,
+    "key": "trumat_hadeshen",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 6.28,
+    "narrated": true,
+    "narration_seconds": 4.95
+   },
+   {
+    "station": 6,
+    "key": "makom_hadeshen",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 6.28,
+    "narrated": true,
+    "narration_seconds": 5.38
+   },
+   {
+    "station": 7,
+    "key": "maarachot",
+    "film_seconds_now": 8.69,
+    "film_seconds_suggested": 8.69,
+    "narrated": true,
+    "narration_seconds": 7.56
+   },
+   {
+    "station": 8,
+    "key": "payis2",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 7.56,
+    "narrated": true,
+    "narration_seconds": 7.56
+   },
+   {
+    "station": 10,
+    "key": "tlaim",
+    "film_seconds_now": 7.15,
+    "film_seconds_suggested": 10.6,
+    "narrated": true,
+    "narration_seconds": 10.6
+   },
+   {
+    "station": 11,
+    "key": "shaar_heichal",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 5.25,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 12,
+    "key": "dishun_pnimi",
+    "film_seconds_now": 5.94,
+    "film_seconds_suggested": 5.02,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 13,
+    "key": "hatava5",
+    "film_seconds_now": 6.59,
+    "film_seconds_suggested": 5.46,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 14,
+    "key": "shechita",
+    "film_seconds_now": 5.54,
+    "film_seconds_suggested": 4.74,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 16,
+    "key": "evarim_kevesh",
+    "film_seconds_now": 8.69,
+    "film_seconds_suggested": 6.9,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 17,
+    "key": "kriat_shema",
+    "film_seconds_now": 8.68,
+    "film_seconds_suggested": 6.89,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 18,
+    "key": "machta",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 5.25,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 19,
+    "key": "magrefa",
+    "film_seconds_now": 5.54,
+    "film_seconds_suggested": 4.74,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 20,
+    "key": "maalot",
+    "film_seconds_now": 5.08,
+    "film_seconds_suggested": 4.43,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 21,
+    "key": "hatava2",
+    "film_seconds_now": 5.54,
+    "film_seconds_suggested": 4.74,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 22,
+    "key": "ketoret",
+    "film_seconds_now": 6.28,
+    "film_seconds_suggested": 5.25,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 23,
+    "key": "birkat_kohanim",
+    "film_seconds_now": 5.55,
+    "film_seconds_suggested": 4.75,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 24,
+    "key": "evarim_mizbeach",
+    "film_seconds_now": 7.15,
+    "film_seconds_suggested": 5.85,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 25,
+    "key": "nesachim",
+    "film_seconds_now": 5.54,
+    "film_seconds_suggested": 4.74,
+    "narrated": false,
+    "narration_seconds": 0
+   },
+   {
+    "station": 26,
+    "key": "shir",
+    "film_seconds_now": 7.64,
+    "film_seconds_suggested": 6.18,
+    "narrated": false,
+    "narration_seconds": 0
+   }
+  ],
+  "recheck_summary": {
+   "PASS": 109,
+   "INFO": 3,
+   "WARN": 1
+  },
+  "recheck_problems": [],
+  "schedule_after_retime": [
+   {
+    "station": 1,
+    "key": "moked",
+    "sentence": 1,
+    "text": "בלילה שומרים הכהנים בבית המוקד, וזקני בית אב ישנים שם, ומפתחות העזרה בידם.",
+    "words": 13,
+    "start": 0.0,
+    "end": 5.65,
+    "window": [
+     0.0,
+     7.64
+    ],
+    "shot": "TF_01_moked_a",
+    "scene_time": "night",
+    "source": "תמיד א,א; מידות א,ח",
+    "entry_id": "beit_hamoked",
+    "lag": 0
+   },
+   {
+    "station": 2,
+    "key": "payis1",
+    "sentence": 1,
+    "text": "מי שרוצה לתרום את המזבח משכים וטובל, עד שלא יבוא הממונה.",
+    "words": 11,
+    "start": 7.34,
+    "end": 12.12,
+    "window": [
+     7.64,
+     18.59
+    ],
+    "shot": "TF_02_payis1_a",
+    "scene_time": "night",
+    "source": "תמיד א,ב",
+    "entry_id": "beit_hamoked",
+    "lag": 0
+   },
+   {
+    "station": 2,
+    "key": "payis1",
+    "sentence": 2,
+    "text": "הממונה בא בקריאת הגבר או סמוך לה, ואומר: מי שטבל – יבוא ויפיס.",
+    "words": 12,
+    "start": 12.47,
+    "end": 17.69,
+    "window": [
+     7.64,
+     18.59
+    ],
+    "shot": "TF_02_payis1_b",
+    "scene_time": "night",
+    "source": "תמיד א,ב; יומא א,ח",
+    "entry_id": "payis",
+    "lag": 0
+   },
+   {
+    "station": 3,
+    "key": "kitot",
+    "sentence": 1,
+    "text": "שתי כתות יוצאות באבוקות של אור סביב העזרה, ונפגשות: שלום, הכל שלום.",
+    "words": 12,
+    "start": 18.29,
+    "end": 23.51,
+    "window": [
+     18.59,
+     24.46
+    ],
+    "shot": "TF_04_kiyor1_a",
+    "scene_time": "night",
+    "source": "תמיד א,ג",
+    "entry_id": null,
+    "lag": 0
+   },
+   {
+    "station": 4,
+    "key": "kiyor1",
+    "sentence": 1,
+    "text": "למי שזכה אומרים: הזהר שמא תגע בכלי עד שתקדש ידיך ורגליך מן הכיור.",
+    "words": 13,
+    "start": 23.86,
+    "end": 29.51,
+    "window": [
+     18.59,
+     30.41
+    ],
+    "shot": "TF_04_kiyor1_b",
+    "scene_time": "night",
+    "source": "תמיד א,ד",
+    "entry_id": "kiddush_yadayim_veraglayim",
+    "lag": 0
+   },
+   {
+    "station": 5,
+    "key": "trumat_hadeshen",
+    "sentence": 1,
+    "text": "הוא עולה לראש המזבח, חותה במחתה מן הגחלים הפנימיות, ויורד.",
+    "words": 10,
+    "start": 30.11,
+    "end": 34.46,
+    "window": [
+     30.41,
+     36.69
+    ],
+    "shot": "TF_05_trumat_hadeshen_a",
+    "scene_time": "night",
+    "source": "תמיד א,ד; ויקרא ו,ג",
+    "entry_id": "trumat_hadeshen",
+    "lag": 0
+   },
+   {
+    "station": 6,
+    "key": "makom_hadeshen",
+    "sentence": 1,
+    "text": "את הגחלים הוא צובר על הרצפה, רחוק מן הכבש שלושה טפחים.",
+    "words": 11,
+    "start": 36.39,
+    "end": 41.17,
+    "window": [
+     36.69,
+     42.97
+    ],
+    "shot": "TF_06_makom_hadeshen_a",
+    "scene_time": "night",
+    "source": "תמיד א,ד",
+    "entry_id": "trumat_hadeshen",
+    "lag": 0
+   },
+   {
+    "station": 7,
+    "key": "maarachot",
+    "sentence": 1,
+    "text": "אחיו מעלים את האפר אל התפוח, מסדרים את המערכה הגדולה, ומעצי תאנה יפים – מערכה שנייה לקטורת.",
+    "words": 16,
+    "start": 42.67,
+    "end": 49.63,
+    "window": [
+     42.97,
+     51.66
+    ],
+    "shot": "TF_07_maarachot_a",
+    "scene_time": "night",
+    "source": "תמיד ב,ב; ב,ד; ב,ה",
+    "entry_id": "maarachot",
+    "lag": 0
+   },
+   {
+    "station": 8,
+    "key": "payis2",
+    "sentence": 1,
+    "text": "אמר להם הממונה: בואו והפיסו – מי שוחט, מי מדשן את המזבח הפנימי, מי מדשן את המנורה.",
+    "words": 16,
+    "start": 51.36,
+    "end": 58.32,
+    "window": [
+     51.66,
+     59.22
+    ],
+    "shot": "TF_08_payis2_a",
+    "scene_time": "night",
+    "source": "תמיד ג,א",
+    "entry_id": "payis",
+    "lag": 0
+   },
+   {
+    "station": 9,
+    "key": "barkai",
+    "sentence": 1,
+    "text": "אמר להם הממונה: צאו וראו אם הגיע זמן השחיטה. הרואה אומר: ברקאי. מתיא בן שמואל אומר: האיר פני כל המזרח עד שבחברון? – הן.",
+    "words": 23,
+    "start": 58.92,
+    "end": 68.92,
+    "window": [
+     59.22,
+     69.82
+    ],
+    "shot": "TF_10_tlaim_a",
+    "scene_time": "dawn",
+    "source": "תמיד ג,ב",
+    "entry_id": "payis",
+    "lag": 0
+   }
+  ]
+ },
+ "stations_without_narration": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "lashon": "לשון הקריינות – כפי שנכתבה בקובץ הקריינות; ההשוואה ללשון המקור רק מול data/lashon_verified.json"
+}

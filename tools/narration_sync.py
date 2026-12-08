@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+# narration_sync.py – סנכרון ובודק קריינות לסרט "תמיד של שחר – מקריאת הגבר לשיר" (הממציא, 8.12.2026, סבב לילה ז).
+# מצליב את נוסח הקריינות (data/narration_tamid_v1.json) עם תסריט הצילום (data/tamid_film_plan.json – זמני המסך של כל שוט
+# והכתוביות שבלי דימוי), עם סדר התחנות (data/avoda_path.json), עם הלשון שאומתה (data/lashon_verified.json), עם קטלוג
+# המידות (data/measures.json) ועם הערכים (entries/). בלי מודל ובלי רינדור – שנייה אחת.
+# בדיקות (FAIL מעכב, WARN להחלטה, INFO לידיעה):
+#   N1  לכל משפט מקור אחד לפחות; "אומת" ⇒ המראה-מקום קיים ב-lashon_verified והקישור זהה לאחד מקישוריו.
+#   N2  ציטוט בתוך הקריינות (אחרי נקודתיים) קרוב ללשון המאומתת: שיעור המילים שנמצאות בה (בלי ניקוד, כתיב מלא/חסר) ≥ 50%.
+#   N3  ספירת המילים (words) נכונה; משפט עד 25 מילים.
+#   N4  סדר: התחנות בסדר n של avoda_path (תמיד א–ז), ומספר התחנה תואם את המפתח; entry_id קיים ב-entries/.
+#   N5  אין דם בקול: "דם/זורק/זריקה" – FAIL מחוץ לתחנת הזריקה (החלטת מיכאל; כלל הקריינות: "מי זורק" הושמט).
+#   N6  כל מספר עם יחידה (אמה/טפח) – זהה למידה ב-data/measures.json; אם אינו בקטלוג אך מופיע בלשון המאומתת – WARN (להוסיף לקטלוג).
+#   N7  אור ושעה: "בלילה/באבוקות" רק על שוט night; "האיר/ברקאי" על dawn ואילך – לפי scene_time של השוט שמתחת לקול.
+#   N8  קצב: קריינות במהירות 2.3 מילים לשנייה (‎--wps), הפסקה 0.35 ש' בין משפטים. משפט שמתחיל אחרי שהתמונה של התחנה שלו
+#       כבר עברה – FAIL; גלישה של יותר מ-1.5 ש' לתחנה הבאה – WARN. צפיפות התחנה (מילים לשנייה בחלון שלה) מעל 3.2 – FAIL.
+#   N9  כיסוי: תחנות שמוצגות בסרט בלי קריינות – INFO (רשימת עבודה לסוכן המקורות).
+# תוצרים: <out>/report.json, <out>/report.html (RTL); ‎--publish כותב גם:
+#   data/narration_schedule_tamid_v1.json – לוח זמנים לכל משפט (התחלה/סוף בסרט, השוט שמתחת), והצעת זמני מסך חדשים לכל תחנה
+#     (מה שהקריינות דורשת; התוספת נלקחת מתחנות בלי קריינות, עד 3 ש' לתחנה מוצגת) – ל-build_animatic ‎--timeline של סוכן א.
+#   player/narration_tamid_v1.he.vtt – רצועת כתוביות של הקריינות (WebVTT, בתחתית המסך).
+# שימוש: python3 -I tools/narration_sync.py [--narration data/narration_tamid_v1.json] [--plan data/tamid_film_plan.json]
+#                                         [--out work/narration_sync] [--wps 2.3] [--publish]
+# קוד יציאה 1 על FAIL.
+import os, sys, json, re, html, argparse
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WPS, GAP, LEAD, SPILL, DENSE_FAIL, MAX_WORDS, MIN_STATION = 2.3, 0.35, 0.3, 1.5, 3.2, 25, 3.0
+NIQ = re.compile('[֑-ׇ]')
+BLOOD = {'דם', 'הדם', 'בדם', 'ודם', 'לדם', 'מדם', 'זורק', 'הזורק', 'זריקה', 'זריקת', 'זרק', 'וזרק'}
+NIGHT_W = {'בלילה', 'לילה', 'באבוקות', 'אבוקות', 'אבוקה'}
+DAWN_W = {'האיר', 'ברקאי', 'השחר', 'בורקי'}
+TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4, 'interior': 2}
+NUMW = {'אחת': 1, 'אחד': 1, 'שתי': 2, 'שתים': 2, 'שתיים': 2, 'שני': 2, 'שנים': 2, 'שניים': 2, 'שלש': 3, 'שלוש': 3, 'שלשה': 3, 'שלושה': 3,
+        'ארבע': 4, 'ארבעה': 4, 'חמש': 5, 'חמשה': 5, 'חמישה': 5, 'שש': 6, 'ששה': 6, 'שישה': 6, 'שבע': 7, 'שבעה': 7, 'שמונה': 8,
+        'תשע': 9, 'תשעה': 9, 'עשר': 10, 'עשרה': 10, 'עשרים': 20, 'שלשים': 30, 'שלושים': 30, 'ארבעים': 40, 'חמשים': 50, 'חמישים': 50,
+        'ששים': 60, 'שישים': 60, 'שבעים': 70, 'שמונים': 80, 'תשעים': 90, 'מאה': 100, 'מאתים': 200, 'חצי': 0.5}
+UNIT = {'אמה': 1.0, 'אמות': 1.0, 'באמה': 1.0, 'טפח': 1 / 6, 'טפחים': 1 / 6, 'אצבע': 1 / 24, 'אצבעות': 1 / 24}
+
+
+def load(p): return json.load(open(p, encoding='utf-8'))
+def _n(x): return re.sub(r'[^\u05D0-\u05EA0-9]', '', NIQ.sub('', x)).translate(str.maketrans('ךםןףץ', 'כמנפצ'))
+BLOOD, NIGHT_W, DAWN_W = ({_n(w) for w in S} for S in (BLOOD, NIGHT_W, DAWN_W))
+NUMW = {_n(k): v for k, v in NUMW.items()}; UNIT = {_n(k): v for k, v in UNIT.items()}
+
+
+def words(t): return [w for w in re.split(r'\s+', t.strip()) if re.search(r'[א-ת0-9]', w)]
+def norm(w): return re.sub(r'[^א-ת0-9]', '', NIQ.sub('', w)).translate(str.maketrans('ךםןףץ', 'כמנפצ'))
+def skel(w):   # שלד: בלי ו/י באמצע המילה (כתיב מלא/חסר) ובלי ה"א הידיעה/ו החיבור בראשה
+    w = norm(w)
+    if len(w) > 3 and w[0] in 'וה': w = w[1:]
+    return w[:1] + w[1:].replace('ו', '').replace('י', '') if w else w
+
+
+class C:
+    def __init__(self): self.items = []
+    def add(self, cid, st, name, detail='', src=None, where=None):
+        self.items.append(dict(id=cid, status=st, name=name, detail=detail, source=src, where=where))
+    def summary(self):
+        s = {}
+        for i in self.items: s[i['status']] = s.get(i['status'], 0) + 1
+        return s
+
+
+def sentences(N):
+    out = [dict(s) for s in N.get('stations', [])]
+    for k, v in N.items():          # משפטים שמורים מחוץ לרשימה (barkai)
+        if isinstance(v, dict) and 'text' in v and 'station' in v: out.append(dict(v))
+    return sorted(out, key=lambda s: (s['station'], s.get('sentence', 1)))
+
+
+def station_windows(plan):
+    """חלון התמונה לכל תחנה: איחוד השוטים שלה; לתחנה בלי דימוי – הכתובית (at, dur) מעל השוט שלה."""
+    W, shot_of = {}, {}
+    for r in plan['rows']:
+        w = W.setdefault(r['station_n'], dict(key=r['station_key'], t0=r['start'], t1=r['end'], kind='shots', shots=[]))
+        w['t0'], w['t1'] = min(w['t0'], r['start']), max(w['t1'], r['end']); w['shots'].append(r['shot'])
+    for o in plan.get('overlays', []):
+        W.setdefault(o['station_n'], dict(key=o['station_key'], t0=o['at'], t1=o['at'] + o['dur'], kind='overlay', shots=[o['over_shot']]))
+    return W
+
+
+def shot_at(plan, t):
+    for r in plan['rows']:
+        if r['start'] - 1e-6 <= t < r['end']: return r
+    return plan['rows'][-1]
+
+
+def parse_numbers(text):
+    """(מספר באמות, הטקסט) לכל צירוף מספר+יחידה: 'שלושה טפחים', 'חצי אמה', '10 אמות', 'אמה' לבדה."""
+    ws = [norm(w) for w in words(text)]; res = []
+    for i, w in enumerate(ws):
+        if w not in UNIT: continue
+        k, val = i - 1, 0.0
+        while k >= 0 and (ws[k] in NUMW or re.fullmatch(r'\d+(\.\d+)?', ws[k]) or (ws[k].startswith('ו') and ws[k][1:] in NUMW)):
+            t = ws[k]; val += float(t) if t[0].isdigit() else NUMW.get(t, NUMW.get(t[1:], 0)); k -= 1
+        if val == 0: val = 1.0      # "אמה" לבדה
+        res.append((val * UNIT[w], re.sub(r'[^\u05D0-\u05EA0-9 ]', '', ' '.join(words(text)[k + 1:i + 1]))))
+    return res
+
+
+def run(N, plan, path, LV, measures, entry_ids, wps=WPS):
+    c = C(); S = sentences(N); W = station_windows(plan)
+    st_by_key = {s['key']: s for s in path['stations']}
+    refs = LV.get('refs', {})
+    mvals = [(m['id'], float(m['value_amot'])) for m in measures if isinstance(m.get('value_amot'), (int, float))]
+    last_n, cursor, sched = 0, 0.0, []
+    for s in S:
+        where = 'תחנה %s.%s (%s)' % (s['station'], s.get('sentence', 1), s['key'])
+        ws = words(s['text'])
+        # N1 מקורות
+        srcs = s.get('sources') or []
+        c.add('N1', 'PASS' if srcs or s.get('source') else 'FAIL', 'יש מקור למשפט', s.get('source') or '—', where=where)
+        quotes = []
+        for so in srcs:
+            if so.get('lashon') == 'אומת':
+                r = refs.get(so['ref'])
+                if not r: c.add('N1', 'FAIL', 'מסומן "אומת" אך אינו ב-lashon_verified: ' + so['ref'], '', so['ref'], where); continue
+                urls = {v for k, v in r.items() if k.startswith('url') and v}
+                c.add('N1', 'PASS' if so.get('url') in urls else 'FAIL', 'קישור הלשון המאומתת: ' + so['ref'],
+                      so.get('url') or 'חסר', so['ref'], where)
+                quotes += [v for k, v in r.items() if k.startswith('quote')]
+            else:
+                c.add('N1', 'INFO', 'לשון לא אומתה: ' + so['ref'], 'לאמת מול מקור פתוח', so['ref'], where)
+        # N2 ציטוט קרוב ללשון המאומתת
+        if ':' in s['text'] and quotes:
+            q = s['text'].split(':', 1)[1]
+            qs = [skel(w) for w in words(q)]; pool = {skel(w) for t in quotes for w in words(t)}
+            hit = sum(1 for w in qs if w in pool) / max(1, len(qs))
+            c.add('N2', 'PASS' if hit >= 0.5 else 'WARN', 'הדיבור הישיר קרוב ללשון המאומתת', '%.0f%% מן המילים בלשון המקור' % (100 * hit),
+                  '; '.join(so['ref'] for so in srcs if so.get('lashon') == 'אומת'), where)
+        # N3 מילים
+        if 'words' in s:
+            raw = len(s['text'].split())   # ספירה גסה (גם "–" נספר) – מקובלת כמו הספירה בלי סימני פיסוק
+            c.add('N3', 'PASS' if s['words'] in (len(ws), raw) else 'WARN', 'ספירת מילים', 'רשום %s, נספר %d (%d עם סימנים)' % (s['words'], len(ws), raw), where=where)
+        c.add('N3', 'PASS' if len(ws) <= MAX_WORDS else 'WARN', 'משפט עד %d מילים' % MAX_WORDS, str(len(ws)), where=where)
+        # N4 סדר ותחנה וערך
+        ps = st_by_key.get(s['key'])
+        c.add('N4', 'PASS' if ps and ps['n'] == s['station'] else 'FAIL', 'מפתח התחנה תואם את מספרה ב-avoda_path',
+              '%s ↔ %s' % (s['key'], ps and ps['n']), 'תמיד א–ז; data/avoda_path.json', where)
+        c.add('N4', 'PASS' if s['station'] >= last_n else 'FAIL', 'סדר הקריינות לפי סדר העבודה', '%s אחרי %s' % (s['station'], last_n),
+              'תמיד א–ז; יומא לג,א', where)
+        last_n = max(last_n, s['station'])
+        if s.get('entry_id'):
+            c.add('N4', 'PASS' if s['entry_id'] in entry_ids else 'FAIL', 'הערך קיים ב-entries/', s['entry_id'], where=where)
+        # N5 אין דם
+        blood = [w for w in ws if norm(w) in BLOOD]
+        if blood:
+            c.add('N5', 'WARN' if s['key'] == 'zrika' else 'FAIL', 'אזכור דם בקריינות', ' '.join(blood), 'החלטת מיכאל: אין דם', where)
+        else:
+            c.add('N5', 'PASS', 'אין אזכור דם בקריינות', '', where=where)
+        # N6 מספרים
+        for val, txt in parse_numbers(s['text']):
+            ids = [i for i, v in mvals if abs(v - val) < 1e-3]
+            inq = all(norm(x) in {norm(w) for t in quotes for w in words(t)} for x in txt.split())
+            if ids: c.add('N6', 'PASS', 'מספר בקריינות תואם מידה בקטלוג: ' + txt, '%.3f אמה = %s' % (val, ','.join(ids[:4])), where=where)
+            elif inq: c.add('N6', 'WARN', 'מספר מן הלשון המאומתת שאינו בקטלוג: ' + txt,
+                            '%.3f אמה – להוסיף ל-data/measures.json ולבדוק במודל' % val, s.get('source'), where)
+            else: c.add('N6', 'FAIL', 'מספר בלי מידה בקטלוג ובלי לשון מאומתת: ' + txt, '%.3f אמה' % val, s.get('source'), where)
+        # N8 תזמון
+        w = W.get(s['station'])
+        if not w:
+            c.add('N8', 'FAIL', 'לתחנה אין זמן מסך בסרט (לא שוט ולא כתובית)', s['key'], where=where); continue
+        dur = len(ws) / wps
+        t0 = max(cursor + (GAP if cursor else 0), w['t0'] - LEAD); t1 = t0 + dur; cursor = t1
+        r = shot_at(plan, (t0 + t1) / 2)
+        sched.append(dict(station=s['station'], key=s['key'], sentence=s.get('sentence', 1), text=s['text'], words=len(ws),
+                          start=round(t0, 2), end=round(t1, 2), window=[round(w['t0'], 2), round(w['t1'], 2)], shot=r['shot'],
+                          scene_time=r.get('scene_time'), source=s.get('source'), entry_id=s.get('entry_id'), lag=round(max(0, t1 - w['t1']), 2)))
+        if t0 >= w['t1']:
+            c.add('N8', 'FAIL', 'הקריינות מאחרת: התמונה של התחנה כבר עברה', 'מתחיל %.1f, התחנה עד %.1f' % (t0, w['t1']), where=where)
+        elif t1 - w['t1'] > SPILL:
+            c.add('N8', 'WARN', 'הקריינות גולשת לתחנה הבאה', '%.1f ש\' אחרי סוף התחנה (%.1f)' % (t1 - w['t1'], w['t1']), where=where)
+        else:
+            c.add('N8', 'PASS', 'הקריינות בתוך התמונה של התחנה', '%.1f–%.1f בחלון %.1f–%.1f' % (t0, t1, w['t0'], w['t1']), where=where)
+        # N7 אור ושעה – לפי השוט שמתחת לאמצע המשפט (בכתובית – השוט שמתחתיה)
+        stime = r.get('scene_time')
+        if w['kind'] == 'overlay':
+            rr = next((x for x in plan['rows'] if x['shot'] == w['shots'][0]), r); stime = rr.get('scene_time')
+        nk = {norm(x) for x in ws}
+        if nk & NIGHT_W:
+            c.add('N7', 'PASS' if stime == 'night' else 'WARN', 'קריינות על לילה/אבוקות מעל שוט לילה', 'scene_time=%s' % stime, 'תמיד א,ג', where)
+        if nk & DAWN_W:
+            c.add('N7', 'PASS' if TIME_ORDER.get(stime, 0) >= 1 else 'WARN', 'קריינות על עלות השחר מעל שוט שחר ואילך',
+                  'scene_time=%s' % stime, 'תמיד ג,ב; יומא כח,א', where)
+    # N8 צפיפות לכל תחנה, והצעת זמני מסך
+    need, have = {}, {}
+    for n, w in W.items(): have[n] = w['t1'] - w['t0']
+    for x in sched: need[x['station']] = need.get(x['station'], 0) + x['words'] / wps + GAP
+    for n in sorted(need):
+        d = (need[n] - GAP) * wps / max(have[n], 1e-6)
+        c.add('N8', 'FAIL' if d > DENSE_FAIL else ('WARN' if d > wps * 1.15 else 'PASS'), 'צפיפות הקריינות בתחנה %d (%s)' % (n, W[n]['key']),
+              '%.1f מילים לשנייה בחלון של %.1f ש\'' % (d, have[n]), where='תחנה %d' % n)
+    # N9 כיסוי
+    shown = [n for n, w in sorted(W.items()) if w['kind'] == 'shots']
+    missing = [n for n in shown if n not in need]
+    c.add('N9', 'INFO', 'תחנות מוצגות בלי קריינות', ', '.join('%d %s' % (n, W[n]['key']) for n in missing) or '—')
+    return c, sched, suggest(plan, W, S, wps), missing
+
+
+def host_of(plan, W, n):
+    """התחנה המוצגת שהקול של תחנה n נשמע מעליה (לכתובית בלי דימוי – התחנה של השוט שמתחתיה)."""
+    if W[n]['kind'] == 'shots': return n
+    return next(r['station_n'] for r in plan['rows'] if r['shot'] == W[n]['shots'][0])
+
+
+TAIL = 0.6
+
+
+def suggest(plan, W, S, wps):
+    """זמני מסך חדשים לתחנות המוצגות: כל תחנה – לפחות אורך הקריינות שנשמעת מעליה (כולל כתובית בלי דימוי שמעליה),
+    הפסקות של GAP ונשימה של TAIL בסוף. התוספת נלקחת יחסית מתחנות בלי קריינות, עד MIN_STATION לתחנה; האורך הכולל נשמר."""
+    rows = [(n, W[n]['key'], W[n]['t1'] - W[n]['t0']) for n in sorted(W) if W[n]['kind'] == 'shots']
+    total = plan.get('film_seconds', sum(h for _, _, h in rows))
+    need = {}
+    for s in S:
+        if s['station'] not in W: continue
+        h = host_of(plan, W, s['station']); need.setdefault(h, -GAP)
+        need[h] += len(words(s['text'])) / wps + GAP
+    new = {n: max(h, need[n] + TAIL) if n in need else h for n, k, h in rows}
+    extra = sum(new.values()) - total
+    donors = [n for n, k, h in rows if n not in need]
+    room = sum(max(0, new[n] - MIN_STATION) for n in donors)
+    take = min(extra, room) if extra > 0 else 0
+    for n in donors:
+        if room > 0: new[n] -= take * max(0, new[n] - MIN_STATION) / room
+    out = [dict(station=n, key=k, film_seconds_now=round(h, 2), film_seconds_suggested=round(new[n], 2), narrated=n in need,
+                narration_seconds=round(need[n] + TAIL, 2) if n in need else 0) for n, k, h in rows]
+    return dict(total_now=round(total, 2), total_suggested=round(sum(new.values()), 2), over=round(max(0, extra - room), 2), stations=out)
+
+
+def retime(plan, W, S, sug, wps):
+    """עותק של התסריט בזמני המסך המוצעים: כל שוט נמתח/מתכווץ באותו יחס של התחנה שלו; כתובית בלי דימוי זזה עם השוט שמתחתיה,
+    ואורכה לפחות כאורך הקריינות שלה (ולא יותר מסוף התחנה)."""
+    f = {s['station']: s['film_seconds_suggested'] / max(s['film_seconds_now'], 1e-6) for s in sug['stations']}
+    P = json.loads(json.dumps(plan)); t, old = 0.0, {}
+    for r in P['rows']:
+        old[r['shot']] = r['start']; d = r['dur'] * f[r['station_n']]
+        r['start'], r['end'], r['dur'] = round(t, 3), round(t + d, 3), round(d, 3); t += d
+    ends = {}
+    for r in P['rows']: ends[r['station_n']] = max(ends.get(r['station_n'], 0), r['end'])
+    for o in P.get('overlays', []):
+        r = next(x for x in P['rows'] if x['shot'] == o['over_shot']); h = r['station_n']
+        talk = sum(len(words(s['text'])) / wps + GAP for s in S if s['station'] == o['station_n'])
+        o['at'] = round(r['start'] + (o['at'] - old[o['over_shot']]) * f[h], 3)
+        o['dur'] = round(min(max(o['dur'] * f[h], talk + LEAD), ends[h] - o['at']), 3)
+    P['film_seconds'] = round(t, 3); P['retimed_by'] = 'narration_sync'
+    return P
+
+
+def vtt(sched):
+    ts = lambda s: '%02d:%02d:%06.3f' % (s // 3600, (s % 3600) // 60, s % 60)
+    out = ['WEBVTT', '', 'NOTE קריינות "תמיד של שחר" – נוצר ב-tools/narration_sync.py מתוך data/narration_tamid_v1.json ו-data/tamid_film_plan.json', '']
+    for i, x in enumerate(sched):
+        out += ['n%02d-%d' % (x['station'], x['sentence']), '%s --> %s line:88%% position:50%% align:center' % (ts(x['start']), ts(x['end'])),
+                x['text'], '']
+    return '\n'.join(out)
+
+
+def report_html(c, sched, sug, meta):
+    e = html.escape; col = {'PASS': '#2a7a3c', 'FAIL': '#b02a1e', 'WARN': '#b0751a', 'INFO': '#5a5a5a'}
+    rows = ''.join('<tr><td style="color:%s"><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        col[i['status']], i['status'], i['id'], e(i.get('where') or ''), e(i['name']), e(i.get('detail') or ''), e(i.get('source') or ''))
+        for i in sorted(c.items, key=lambda i: ['FAIL', 'WARN', 'INFO', 'PASS'].index(i['status'])))
+    sr = ''.join('<tr><td>%s.%s</td><td>%.1f–%.1f</td><td>%.1f–%.1f</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        x['station'], x['sentence'], x['start'], x['end'], x['window'][0], x['window'][1], e(x['shot']), e(x['text']), e(x['source'] or ''))
+        for x in sched)
+    gr = ''.join('<tr><td>%d %s</td><td>%.2f</td><td>%.2f</td><td>%s</td></tr>' % (s['station'], e(s['key']), s['film_seconds_now'],
+                 s['film_seconds_suggested'], 'כן' if s['narrated'] else '') for s in sug['stations'])
+    return ('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>סנכרון קריינות</title><style>body{font-family:sans-serif;'
+            'background:#f6f0e2;color:#34281c;margin:16px}table{border-collapse:collapse;width:100%%;margin:12px 0}td,th{border:1px solid #cbbf9f;'
+            'padding:3px 6px;font-size:13px;vertical-align:top}</style><h1>סנכרון קריינות – תמיד של שחר</h1><p>%s</p>'
+            '<h2>בדיקות</h2><table><tr><th>מצב</th><th>סעיף</th><th>היכן</th><th>בדיקה</th><th>פירוט</th><th>מקור</th></tr>%s</table>'
+            '<h2>לוח הקריינות (%.1f מילים לשנייה)</h2><table><tr><th>משפט</th><th>בסרט</th><th>חלון התחנה</th><th>שוט</th><th>נוסח</th><th>מקור</th></tr>%s</table>'
+            '<h2>הצעת זמני מסך (סך הכול %.1f → %.1f; חסר %.1f)</h2><table><tr><th>תחנה</th><th>עכשיו</th><th>מוצע</th><th>קריינות</th></tr>%s</table></html>') % (
+        e(meta), rows, meta_wps[0], sr, sug['total_now'], sug['total_suggested'], sug['over'], gr)
+
+
+meta_wps = [WPS]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--narration', default=os.path.join(ROOT, 'data', 'narration_tamid_v1.json'))
+    ap.add_argument('--plan', default=os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
+    ap.add_argument('--out', default=os.path.join(ROOT, 'work', 'narration_sync'))
+    ap.add_argument('--wps', type=float, default=WPS)
+    ap.add_argument('--publish', action='store_true')
+    A = ap.parse_args(argv); meta_wps[0] = A.wps
+    N, plan = load(A.narration), load(A.plan)
+    path, LV = load(os.path.join(ROOT, 'data', 'avoda_path.json')), load(os.path.join(ROOT, 'data', 'lashon_verified.json'))
+    measures = load(os.path.join(ROOT, 'data', 'measures.json'))
+    entry_ids = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'entries')) if f.endswith('.json') and f not in ('schema.json', 'bundle.json')}
+    c, sched, sug, missing = run(N, plan, path, LV, measures, entry_ids, A.wps)
+    # בדיקה חוזרת על התסריט בזמני המסך המוצעים
+    P2 = retime(plan, station_windows(plan), sentences(N), sug, A.wps)
+    c2, sched2, _, _ = run(N, P2, path, LV, measures, entry_ids, A.wps)
+    sug['recheck_summary'] = c2.summary(); sug['recheck_problems'] = [i for i in c2.items if i['status'] in ('FAIL', 'WARN') and i['id'] == 'N8']
+    sug['schedule_after_retime'] = sched2
+    os.makedirs(A.out, exist_ok=True)
+    meta = 'קריינות: %s · תסריט: %s (מודל %s) · %s' % (os.path.relpath(A.narration, ROOT), os.path.relpath(A.plan, ROOT), plan.get('model'), c.summary())
+    rep = dict(tool='narration_sync', narration=os.path.relpath(A.narration, ROOT), plan=os.path.relpath(A.plan, ROOT), model=plan.get('model'),
+               wps=A.wps, summary=c.summary(), checks=c.items, schedule=sched, suggested_timing=sug, stations_without_narration=missing,
+               lashon='לשון הקריינות – כפי שנכתבה בקובץ הקריינות; ההשוואה ללשון המקור רק מול data/lashon_verified.json')
+    json.dump(rep, open(os.path.join(A.out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    open(os.path.join(A.out, 'report.html'), 'w', encoding='utf-8').write(report_html(c, sched, sug, meta))
+    open(os.path.join(A.out, 'narration.he.vtt'), 'w', encoding='utf-8').write(vtt(sched))
+    if A.publish:
+        sched_doc = {k: rep[k] for k in ('tool', 'narration', 'plan', 'model', 'wps', 'summary', 'schedule', 'suggested_timing',
+                                          'stations_without_narration', 'lashon')}
+        json.dump(sched_doc, open(os.path.join(ROOT, 'data', 'narration_schedule_tamid_v1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        open(os.path.join(ROOT, 'player', 'narration_tamid_v1.he.vtt'), 'w', encoding='utf-8').write(vtt(sched))
+    for i in c.items:
+        if i['status'] != 'PASS': print('%-5s %s %s | %s | %s %s' % (i['status'], i['id'], i.get('where') or '', i['name'], i.get('detail') or '', i.get('source') or ''))
+    print('summary', c.summary(), '| suggested total %.1f (now %.1f, over %.1f) | after retime: %s' % (
+        sug['total_suggested'], sug['total_now'], sug['over'], sug['recheck_summary']))
+    for i in sug['recheck_problems']: print('  after retime: %s %s | %s | %s' % (i['status'], i.get('where'), i['name'], i['detail']))
+    return 1 if c.summary().get('FAIL') else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
