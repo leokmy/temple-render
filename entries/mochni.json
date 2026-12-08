@@ -1,0 +1,76 @@
+{
+ "id": "mochni",
+ "title": "המוכני",
+ "parent": "kiyor",
+ "aliases": [
+  "מוכני של בן קטין",
+  "מכונה"
+ ],
+ "model_objects": [],
+ "image": null,
+ "summary": "מנגנון שעשה בן קטין לכיור, כדי שמימיו לא ייפסלו בלינה.\nצורתו במודל – החלטת עיצוב; אין לה מידה במקור.\nמקור: יומא ג,י; תמיד ג,ח.",
+ "measures": [
+  "M092",
+  "M102"
+ ],
+ "role": "משקיע את הכיור במים בלילה, ולכן המים אינם \"לנים\" בכלי שרת.",
+ "segula": null,
+ "chain": [
+  {
+   "level": "משנה",
+   "ref": "יומא ג,י",
+   "point": "בן קטין עשה מוכני לכיור, שלא יהיו מימיו נפסלים בלינה.",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.3.10"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ג,ח",
+   "point": "קולו נשמע עד יריחו.",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.8"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא לז,א; זבחים כ,א",
+   "point": "מהו המוכני וכיצד הוא מונע לינה.",
+   "url": "https://www.sefaria.org/Yoma.37a"
+  },
+  {
+   "level": "ראשונים",
+   "ref": "רש\"י יומא לז,א",
+   "point": "גלגל להשקיע את הכיור (לאמת).",
+   "url": "https://www.sefaria.org/Rashi_on_Yoma.37a"
+  },
+  {
+   "level": "הכרעה",
+   "ref": "המודל v26",
+   "point": "גלגל ומסגרת מעל הכיור – לפי מכון המקדש כהשראה; אינו משנה מידה.",
+   "url": null
+  }
+ ],
+ "disputes": [],
+ "halachot": [
+  {
+   "title": "לינה",
+   "entry_id": "lina"
+  }
+ ],
+ "related": [
+  "kiyor",
+  "lina",
+  "ben_katin"
+ ],
+ "sources_checked": [
+  {
+   "ref": "יומא ג,י; לז,א",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.3.10",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  },
+  {
+   "ref": "תמיד ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.8",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  }
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-08"
+}

@@ -1,0 +1,86 @@
+{
+ "id": "ben_katin",
+ "title": "בן קטין ושנים עשר הדדים",
+ "parent": "kiyor",
+ "aliases": [
+  "בן גמלא",
+  "דדי הכיור"
+ ],
+ "model_objects": [
+  "kiyor_dadim_12"
+ ],
+ "image": null,
+ "summary": "בן קטין, כהן גדול בבית השני, עשה לכיור 12 דדים במקום שניים.\nכך יכולים שנים עשר כהנים – אחיו הכהנים בתמיד של שחר – לקדש כאחד.\nהוא נמנה עם הנזכרים לשבח במקדש.\nמקור: יומא ג,י; יומא לז,א; תמיד ג,ח.",
+ "measures": [
+  "M092"
+ ],
+ "role": "מאפשר קידוש של כל הכהנים בתמיד של שחר בבת אחת.",
+ "segula": null,
+ "chain": [
+  {
+   "level": "משנה",
+   "ref": "יומא ג,י",
+   "point": "נזכרים לשבח: בן קטין עשה שנים עשר דדים לכיור.",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.3.10"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא לז,א",
+   "point": "הטעם: שנים עשר כהנים העוסקים בתמיד יקדשו יחד.",
+   "url": "https://www.sefaria.org/Yoma.37a"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ג,ח",
+   "point": "קול המוכני של בן קטין.",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.8"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "ביאת מקדש ה,יד (לפי M092)",
+   "point": "מזכיר את הדדים.",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.14"
+  },
+  {
+   "level": "הכרעה",
+   "ref": "המודל v26; measure_guard",
+   "point": "כיור עם 12 דדים (בדיקה kiyor_dadim_12).",
+   "url": null
+  }
+ ],
+ "disputes": [],
+ "halachot": [
+  {
+   "title": "קידוש ידיים ורגליים",
+   "entry_id": "kiddush_yadayim_veraglayim"
+  }
+ ],
+ "related": [
+  "kiyor",
+  "mochni",
+  {
+   "id": "tamid_shel_shachar",
+   "title": "תמיד של שחר ודישון",
+   "status": "מתוכנן"
+  }
+ ],
+ "sources_checked": [
+  {
+   "ref": "יומא ג,י; לז,א",
+   "url": "https://www.sefaria.org/Yoma.37a",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  },
+  {
+   "ref": "תמיד ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.8",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  },
+  {
+   "ref": "רמב\"ם ביאת מקדש ה,יד",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.14",
+   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+  }
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-08"
+}

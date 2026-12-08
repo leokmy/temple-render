@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leokmy/temple-render/entries/schema.json",
+  "title": "ערך עיוני – המחלקה העיונית (T-176)",
+  "description": "מבנה קובץ ערך לפי 'מחלקה עיונית – תכנית ערכים ומקורות' סעיף 3. הסיור בדפדפן והנגן האינטראקטיבי קוראים מ-entries/bundle.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "summary", "measures", "chain", "related", "sources_checked", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "זהה לשם הקובץ, למשל mizbeach"},
+    "title": {"type": "string", "minLength": 1},
+    "parent": {"type": ["string", "null"], "description": "ערך אב לתת-ערך (למשל ben_katin → kiyor)"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "model_objects": {"type": "array", "items": {"type": "string"}, "description": "שמות אובייקטים במודל (או קידומת שם) שלחיצה עליהם פותחת את הערך"},
+    "image": {"type": ["string", "null"], "description": "נתיב לפריים מהחווה; null עד שיש פריים מאושר"},
+    "summary": {"type": "string", "minLength": 1, "description": "עד 5 שורות (מופרדות ב-\\n): מידות, מקום, תפקיד, מקור אחד. כל מספר זהה ל-data/measures.json"},
+    "measures": {"type": "array", "items": {"type": "string", "pattern": "^M[0-9]{3}$"}},
+    "role": {"type": "string"},
+    "segula": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["label", "items"],
+      "properties": {
+        "label": {"const": "מדרש/קבלה"},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/source_point"}}
+      }
+    },
+    "chain": {
+      "type": "array",
+      "description": "השתלשלות הסוגיה: פסוק ← משנה ← גמרא ← ראשונים ← רמב\"ם ← פוסקים ← הכרעה",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "ref", "point"],
+        "properties": {
+          "level": {"enum": ["פסוק", "משנה", "גמרא", "ראשונים", "רמב\"ם", "פוסקים", "הכרעה"]},
+          "ref": {"type": "string"},
+          "quote_short": {"type": ["string", "null"], "description": "לשון המקור, עד 25 מילים"},
+          "quote_from": {"type": ["string", "null"], "description": "מאיפה נלקחה הלשון בפועל (למשל: ממלכת הזוהר – זוהר רבא; measures.json)"},
+          "point": {"type": "string", "description": "שורה אחת"},
+          "url": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "views", "model_decision", "why"],
+        "properties": {
+          "question": {"type": "string"},
+          "views": {"type": "array", "minItems": 2, "items": {
+            "type": "object", "additionalProperties": false, "required": ["who", "view", "ref"],
+            "properties": {"who": {"type": "string"}, "view": {"type": "string"}, "ref": {"type": "string"}}
+          }},
+          "model_decision": {"type": "string"},
+          "why": {"type": "string"}
+        }
+      }
+    },
+    "halachot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "properties": {
+          "title": {"type": "string"},
+          "entry_id": {"type": "string"},
+          "text": {"type": "string"},
+          "ref": {"type": "string"}
+        },
+        "oneOf": [{"required": ["entry_id"]}, {"required": ["text"]}]
+      }
+    },
+    "related": {
+      "type": "array",
+      "description": "מזהה ערך קיים, או {id, status:'מתוכנן'} לערך שעוד לא נכתב",
+      "items": {"oneOf": [
+        {"type": "string"},
+        {"type": "object", "additionalProperties": false, "required": ["id", "status"],
+         "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "status": {"const": "מתוכנן"}}}
+      ]}
+    },
+    "sources_checked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "url"],
+        "properties": {
+          "ref": {"type": "string"},
+          "url": {"type": ["string", "null"]},
+          "access": {"type": "string", "description": "איך נבדק: 'נבדק במקור' / 'לא נגיש בסבב' וכו'"}
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["טיוטה", "נבדק", "מאושר"]},
+    "updated": {"type": "string"}
+  },
+  "$defs": {
+    "source_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "source_ref"],
+      "properties": {
+        "text": {"type": "string"},
+        "quote_short": {"type": ["string", "null"]},
+        "source_ref": {"type": "string"},
+        "url": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

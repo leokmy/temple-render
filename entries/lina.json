@@ -1,0 +1,61 @@
+{
+ "id": "lina",
+ "title": "לינה בכיור",
+ "parent": "kiyor",
+ "aliases": [
+  "פסול לינה",
+  "מי כיור שלנו"
+ ],
+ "model_objects": [],
+ "image": null,
+ "summary": "מים שנתקדשו בכיור (כלי שרת) ולנו בו – נפסלים לקידוש.\nלכן בכל ערב מורידים את הכיור למים במוכני, או מריקים אותו.\nמקור: יומא ג,י; זבחים כ,א; רמב\"ם ביאת מקדש ה.",
+ "measures": [],
+ "role": "מסביר את המוכני ואת סדר הבוקר בכיור.",
+ "segula": null,
+ "chain": [
+  {
+   "level": "משנה",
+   "ref": "יומא ג,י",
+   "point": "המוכני נעשה \"שלא יהיו מימיו נפסלין בלינה\".",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.3.10"
+  },
+  {
+   "level": "גמרא",
+   "ref": "זבחים כ,א",
+   "point": "דין לינה במי הכיור ופתרונות: שיקוע במים, הרקה.",
+   "url": "https://www.sefaria.org/Zevachim.20a"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "ביאת מקדש ה",
+   "point": "פוסק פסול לינה במי הכיור.",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.1"
+  }
+ ],
+ "disputes": [],
+ "halachot": [],
+ "related": [
+  "kiyor",
+  "mochni",
+  "kiddush_yadayim_veraglayim"
+ ],
+ "sources_checked": [
+  {
+   "ref": "יומא ג,י",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.3.10",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  },
+  {
+   "ref": "זבחים כ,א",
+   "url": "https://www.sefaria.org/Zevachim.20a",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  },
+  {
+   "ref": "רמב\"ם ביאת מקדש ה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.1",
+   "access": "לא נגיש בסבב 8.12.2026 (ספריא חסום בפרוקסי המכולה); הלשון לא צוטטה – לאמת בסבב הבא"
+  }
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-08"
+}

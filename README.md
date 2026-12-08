@@ -11,6 +11,7 @@
 | `tools/visual_qa.py` | בדיקת איכות לכל פריים: בהירות, פיקסלים שרופים ושחורים, פריים ריק, פינות שחורות |
 | `tools/measure_guard.py` | בדיקת המידות ההלכתיות – חובה לפני כל רינדור |
 | `.github/workflows/render.yml` | חוות הרינדור: עד 20 מחשבים במקביל, התמונות חוזרות כ-artifact בשם `frames` |
+| `entries/` | המחלקה העיונית: ערך JSON לכל כלי ומקום (`schema.json`, `bundle.json`); בדיקה ב-`tools/validate_entries.py`, איחוד ב-`tools/build_entries_bundle.py` |
 | `shots/` | רשימות שוטים קבועות; `queue/` – רשימה שנדחפת לכאן מרונדרת אוטומטית |
 
 גופני BA Vilna פרטיים ואינם במאגר.
