@@ -28,6 +28,8 @@ cp -n "$REPO"/assets/tex/* "$WORK/tex/" 2>/dev/null || true
 
 # 3. המודל העדכני
 xz -dkc "$REPO/models/temple_current.blend.xz" > "$WORK/model.blend"
+python3 -I "$REPO/tools/relink_tex.py" "$WORK/model.blend" "$WORK/tex" 2>&1 | grep relinked
+rm -f "$WORK/model.blend1"
 
 # 4. תאימות לסקריפטים הישנים (r0xx.py, trailer*.py) שמצפים ל-/home/claude/proto
 if [ -w /home/claude ] 2>/dev/null || [ "$(id -u)" = 0 ]; then
