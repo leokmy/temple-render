@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# test_route_minimap.py – בדיקות ל-route_minimap.py: ריצה נקייה עוברת, וקלקולים מכוונים נתפסים (הממציא, 9.12.2026).
+# דורש את המטמון work/route_minimap/grid.npz (ריצה אחת עם --blend). שימוש: python3 -I tools/test_route_minimap.py
+import os, sys, json, copy, subprocess, tempfile
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOL = os.path.join(ROOT, 'tools', 'route_minimap.py')
+PATH0 = json.load(open(os.path.join(ROOT, 'data', 'avoda_path.json'), encoding='utf-8'))
+PLAN0 = json.load(open(os.path.join(ROOT, 'data', 'tamid_film_plan.json'), encoding='utf-8'))
+TMP = tempfile.mkdtemp(prefix='rm_test_')
+
+def run(path=None, plan=None, extra=()):
+    pp, pl = os.path.join(TMP, 'path.json'), os.path.join(TMP, 'plan.json')
+    json.dump(path or PATH0, open(pp, 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump(plan or PLAN0, open(pl, 'w', encoding='utf-8'), ensure_ascii=False)
+    r = subprocess.run([sys.executable, '-I', TOOL, '--check', '--path', pp, '--plan', pl, '--out', os.path.join(TMP, 'out')] + list(extra),
+                       capture_output=True, text=True)
+    rep = json.load(open(os.path.join(TMP, 'out', 'report.json'), encoding='utf-8'))
+    return r.returncode, {c['id']: c['status'] for c in rep['checks']}
+
+def st(path, n): return next(s for s in path['stations'] if s['n'] == n)
+cases = []
+def case(name, want_id, want_status, path=None, plan=None, extra=(), code=None):
+    rc, res = run(path, plan, extra); ok = res.get(want_id) == want_status and (code is None or rc == code)
+    cases.append(ok); print('%s  %s → %s=%s (קוד %d)' % ('✓' if ok else '✗', name, want_id, res.get(want_id), rc))
+
+case('ריצה נקייה – בלי FAIL', 'R2', 'PASS', code=0)
+case('ריצה נקייה – זמנים מוצעים: סנכרון קול-מפה', 'R8', 'PASS', extra=('--timing', 'suggested'), code=0)
+p = copy.deepcopy(PATH0); st(p, 12)['pos'] = [-185.0, 45.0, 22.03]
+case('תחנה בקודש הקדשים', 'R2', 'FAIL', path=p, code=1)
+p = copy.deepcopy(PATH0); st(p, 11)['key'] = 'shaar_x'
+case('אין תחנת פתיחת שער – כניסה להיכל אסורה', 'R3', 'FAIL', path=p, code=1)
+p = copy.deepcopy(PATH0); pl = copy.deepcopy(PLAN0)
+z = st(p, 15); z.update(pos=[-71.0, 36.0, 24.83], show=True, key='zrika', zone='altar_top')
+pl['rows'].append(dict(station_n=15, start=78.03, end=78.5, scene_time='morning', minute=[26, 28]))
+case('הזריקה עם סמן וזמן', 'R6', 'FAIL', path=p, plan=pl, code=1)
+pl = copy.deepcopy(PLAN0)
+for r in pl['rows']:
+    if r['station_n'] == 10: r['end'] = r['start'] + 0.6 if r['shot'].endswith('_a') else r['end']
+for r in pl['rows']:
+    if r['station_n'] == 10 and r['shot'].endswith('_b'): r['start'] = r['end'] - 0.6
+case('חלון קצר מדי להליכה מן הגזית לבית המוקד', 'R7', 'WARN', plan=pl, code=0)
+p = copy.deepcopy(PATH0); s12, s13 = st(p, 12), st(p, 13); s12['n'], s13['n'] = 13, 12
+case('סדר תחנות שבור', 'R1', 'FAIL', path=p, code=1)
+print('%d/%d' % (sum(cases), len(cases))); sys.exit(0 if all(cases) else 1)
