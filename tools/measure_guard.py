@@ -465,4 +465,15 @@ if bpy.data.objects.get('moked_lishka_tlaim'):
     _n=sum(1 for o in _g if bb(o.name)[0][1]>100)+1; _s=sum(1 for o in _g if bb(o.name)[1][1]<-20); _e=1 if bpy.data.objects.get('nikanor_door_N') else 0
     ok=(_n,_s,_e)==(3,3,1); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'azara gates north/south/east (incl. beit hamoked)',(_n,_s,_e),'want (3,3,1) | Middot 1,4')
+# --- v39 (T-228): the door from beit hamoked to the azara is a small wicket (Middot 1,7, R' Yehuda); size is a model assumption ---
+if bpy.data.objects.get('moked_door_azara') and bpy.data.objects['moked_door_azara'].get('version')=='v39':
+    a1,a2=bb('moked_door_azara'); b1,b2=bb('moked_door_chel'); _w,_h=a2[0]-a1[0],a2[2]-a1[2]
+    ok=_w<b2[0]-b1[0] and _h<b2[2]-b1[2] and _h>=3.5; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked azara door is a small pishpash, smaller than the chel door, passable by a 3.5-amah kohen',round(_w,2),'x',round(_h,2),'| Middot 1,7 (R\' Yehuda); size = model assumption')
+# --- v39 (T-281): azara gates labelled (Middot 1,4-5) ---
+if bpy.data.objects.get('moked_pishpash_lintel'):
+    _lab={o.get('title_he') for o in bpy.data.objects if o.name.startswith('g-') and not o.hide_render}
+    _want={'שער הניצוץ (בית הניצוץ)','שער הקרבן','שער המים','שער הבכורות','שער הדלק'}
+    ok=_want<=_lab; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'azara gates labelled: nitzotz, korban, mayim, bechorot, delek',len(_want&_lab),'/5 | Middot 1,4-5')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
