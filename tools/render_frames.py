@@ -5,6 +5,10 @@
 # קובץ השוטים (JSON): רשימה של אובייקטים, כל אחד באחת משתי הצורות:
 #   {"name":"S06_mizbeach_0.4", "marker":"S06_mizbeach", "at":0.4}                 – מצלמת הסצנה בסמן
 #   {"name":"DUCHAN_a", "loc":[x,y,z], "target":[x,y,z], "lens":30, "frame":6000} – מצלמה חופשית
+#   שדה רשות "cut": {"z":50, "prefix":["bayit__",...]} – חתך לרינדור בלבד (T-214): עותק זמני של הרשת של כל אובייקט ששמו מתחיל
+#   באחת הקידומות נחתך במישור z (כל מה שמעליו מוסר), ואחרי הרינדור הרשת המקורית חוזרת. הקובץ לא משתנה; האור נכנס מלמעלה.
+#   שדה רשות "hide": ["prefix",...] – מוסתרים לרינדור השוט הזה בלבד (מוחזרים אחריו).
+#   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
 #   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
@@ -67,7 +71,25 @@ for sh in mine:
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cd.lens = sh.get('lens', 35); sc.camera = kc
     sc.view_settings.exposure = expo(sh)
+    cd.clip_start = float(sh.get('clip_start', 0.1))
+    if 'ortho_scale' in sh: cd.type = 'ORTHO'; cd.ortho_scale = float(sh['ortho_scale'])
+    else: cd.type = 'PERSP'
+    swapped = []
+    hidden = [o for o in bpy.data.objects if sh.get('hide') and o.name.startswith(tuple(sh['hide'])) and not o.hide_render]
+    for o in hidden: o.hide_render = True
+    if 'cut' in sh:
+        import bmesh
+        cz = float(sh['cut']['z']); pre = tuple(sh['cut']['prefix'])
+        for o in bpy.data.objects:
+            if o.type != 'MESH' or not o.name.startswith(pre) or o.hide_render: continue
+            bm = bmesh.new(); bm.from_mesh(o.data); inv = o.matrix_world.inverted()
+            co = inv @ Vector((0, 0, cz)); no = (inv.to_3x3().transposed() @ Vector((0, 0, 1))).normalized()
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_outer=True)
+            m = o.data.copy(); bm.to_mesh(m); bm.free(); swapped.append((o, o.data)); o.data = m
+        print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
+    for o, d in swapped: m = o.data; o.data = d; bpy.data.meshes.remove(m)
+    for o in hidden: o.hide_render = False
     print('R %s %.1fs' % (sh['name'], time.time() - t), flush=True)
 print('DONE', flush=True)
