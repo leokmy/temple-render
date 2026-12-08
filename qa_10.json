@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_07_maarachot_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 35.1,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_V38_moked_from_chel_NW.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.7,
+  "clipped": 0.01,
+  "crushed": 0.32,
+  "std": 38.2,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

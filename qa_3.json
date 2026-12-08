@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_02_payis1_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 51.3,
+  "clipped": 0.0,
+  "crushed": 0.18,
+  "std": 27.5,
+  "levels": 49,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_10_tlaim_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 54.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.8,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_04_kiyor_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.5,
+  "clipped": 0.0,
+  "crushed": 2.25,
+  "std": 25.4,
+  "levels": 36,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_11_shaar_heichal_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 138.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 64.7,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

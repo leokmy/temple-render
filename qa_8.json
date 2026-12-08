@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_06_makom_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.3,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 38.5,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_CAL_payis1_night_p1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 58.7,
+  "clipped": 0.0,
+  "crushed": 0.3,
+  "std": 20.1,
+  "levels": 25,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

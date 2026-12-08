@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_07_maarachot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 99.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 36.0,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_V38_moked_azara_noon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 103.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 61.0,
+  "levels": 51,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

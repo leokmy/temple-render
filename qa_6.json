@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_05_trumat_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 28.8,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_12_dishun_pnimi_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 130.5,
+  "clipped": 0.0,
+  "crushed": 0.03,
+  "std": 49.6,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

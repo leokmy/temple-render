@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T266_01_moked_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 75.9,
+  "clipped": 0.0,
+  "crushed": 1.26,
+  "std": 36.2,
+  "levels": 51,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T266_08_payis2_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 42.6,
+  "clipped": 0.0,
+  "crushed": 0.41,
+  "std": 14.5,
+  "levels": 18,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
