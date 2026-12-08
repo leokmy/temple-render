@@ -151,7 +151,16 @@ chain = [('A18', WALL_S, Y0('kevesh'), None), ('A13', Y0('kevesh'), Y1('yesod'),
 for cid, ya, yb, _ in chain:
     if ya is None or yb is None: continue
     c, col = st(cid); val = c.get('measured') if c.get('measured') is not None else (yb - ya)
-    S.dim(*P(xc, ya), *P(xc, yb), f2(val), None, col, side=-1 if cid == 'A18' else 1, size=14, off=8)
+    # T-267: מזהה המידה (או "ה,ב" למידה שאינה בקטלוג) מתחת למספר; A18 – התווית מתחת לקווי המזרח-מערב כדי שלא תתנגש ב-M015
+    S.dim(*P(xc, ya), *P(xc, yb), f2(val), c.get('measure_id') or 'ה,ב', col, side=-1 if cid == 'A18' else 1, size=14, off=8,
+          ly=P(xc, WALL_S + 2.2)[1] if cid == 'A18' else None)
+# T-267: המזבח אחרי ההזזה (v34) – 60.5 מכותל העזרה הצפוני עד כותל המזבח, קו מידה נפרד ממערב למזבח
+c23, col23 = st('A23')
+if c23.get('measured') is not None:
+    xm = X0('yesod') - 1.5
+    S.dim(*P(xm, Y1('yesod')), *P(xm, WALL_N), f2(c23['measured']), 'M123', col23, side=-1, size=17, off=9, ly=P(xm, 106)[1])
+    for i, t in enumerate(['מן הכותל הצפוני', 'עד כותל המזבח', '8+12.5+8+24+8', 'רמב"ם ה,יג–טו']):
+        S.text(*P(xm - 1.2, 99 - i * 2.6), t, 12, COL['blue'] if i == 3 else col23, 'right', 'bold' if i < 2 else 'normal')
 # צפון
 nx, ny = 70, 150
 S.poly([(nx, ny - 24), (nx - 10, ny + 6), (nx + 10, ny + 6)], COL['ink']); S.text(nx, ny + 24, 'צפון', 13, anchor='middle')
@@ -167,7 +176,7 @@ NOTES = ['WARN – מידה ממשנה שאינה עדיין בקטלוג, או 
          'A3–A4: מ-v33 המזבח 58 טפחים לפי הרמב"ם (יסוד 5, סובב 30, עוד 18, קרן 5); ראש המזבח בגובה הכבש (T-202).',
          'A18, A23, A24: מ-v34 המזבח 60.5 מן הכותל הצפוני, 12.5 מן הכבש לכותל הדרומי ומקום הננסין 12.5 (רמב"ם ה,יג–טו; T-212).']
 for i, t in enumerate(NOTES): S.text(PXR - 10, yy + 20 + i * 26, t, 14, COL['grey'], 'right')
-S.text(PXR - 10, 1048, 'גופן: %s · tools/azara_plan.py (T-186)' % ('BA Vilna' if S.vilna else 'גופן מערכת (BA Vilna פרטי – לא במאגר)'), 13, COL['grey'], 'right')
+S.text(PXR - 10, 1048, 'גופן: %s · tools/azara_plan.py (T-186, T-267)' % ('BA Vilna' if S.vilna else 'גופן מערכת (BA Vilna פרטי – לא במאגר)'), 13, COL['grey'], 'right')
 
 png = S.save(OUT + '.svg', OUT + '.png')
 C.printout()

@@ -1,0 +1,704 @@
+{
+ "tool": "avoda_timeline",
+ "task": "T-252",
+ "model": "v37",
+ "title": "ציר הזמן של תמיד של שחר – משוער",
+ "units": "דקות מעלות השחר (\"האיר פני כל המזרח\" = 0); film_* בשניות",
+ "film_seconds": 150.0,
+ "wait_before_dawn": 10,
+ "lashon": "לשון המקורות לא אומתה (ספריא חסומה מן המכולה); המשכים – הערכת מודל לסרט ולסיור, לא הלכה.",
+ "no_blood": "תחנת \"זריקה\" – טקסט בלבד, בלי מצלמה ובלי דימוי (החלטת מיכאל)",
+ "anchors": [
+  {
+   "key": "kriat_hagever",
+   "title": "קריאת הגבר",
+   "note": "זמן תרומת הדשן בכל יום – \"או סמוך לו, בין לפניו בין לאחריו\"",
+   "src": [
+    "יומא א,ח",
+    "תמיד א,ב"
+   ],
+   "at": "trumat_hadeshen",
+   "minute": -40
+  },
+  {
+   "key": "alot",
+   "title": "האיר פני כל המזרח",
+   "note": "ברקאי – מכאן כשר לשחיטת התמיד",
+   "src": [
+    "תמיד ג,ב",
+    "יומא ג,א (כח,א)",
+    "רמב\"ם תמידין ומוספין א (מספר ההלכה – לא אומת)"
+   ],
+   "at": "barkai",
+   "minute": 0.0
+  },
+  {
+   "key": "shaar",
+   "title": "קול השער הגדול",
+   "note": "אין שוחטים עד ששומעים את קול השער שנפתח",
+   "src": [
+    "תמיד ג,ז"
+   ],
+   "at": "shaar_heichal_end",
+   "minute": 13.0
+  },
+  {
+   "key": "arba_shaot",
+   "title": "ארבע שעות",
+   "note": "סוף זמן תמיד של שחר (מחוץ לציר – העבודה מסתיימת הרבה לפניו)",
+   "src": [
+    "עדויות ו,א",
+    "ברכות כו,ב–כז,א"
+   ],
+   "at": null,
+   "minute": null
+  }
+ ],
+ "stations": [
+  {
+   "n": 1,
+   "key": "moked",
+   "title": "בית המוקד – לינת הכהנים וטבילה",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "תמיד א,א",
+    "תמיד א,ב",
+    "מידות א,ח (בית המוקד)"
+   ],
+   "entry": null,
+   "shot": "AP01_moked",
+   "show": true,
+   "text_only": false,
+   "start_min": -67,
+   "end_min": -57,
+   "estimate": true,
+   "basis": "השכמה וטבילה לפני בוא הממונה",
+   "film_start": 0.0,
+   "film_end": 7.64,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 2,
+   "key": "payis1",
+   "title": "הפייס הראשון – תרומת הדשן",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "יומא ב,א–ב",
+    "יומא כה,א (לשכת הגזית)",
+    "תמיד א,ב",
+    "רמב\"ם תמידין ומוספין ד (הפייסות; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "payis",
+   "shot": "AP02_payis1",
+   "show": true,
+   "text_only": false,
+   "start_min": -57,
+   "end_min": -52,
+   "estimate": true,
+   "basis": "פייס אחד",
+   "film_start": 7.64,
+   "film_end": 13.92,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 3,
+   "key": "kitot",
+   "title": "שתי כתות באבוקות סביב העזרה",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "תמיד א,ג"
+   ],
+   "entry": null,
+   "shot": null,
+   "show": false,
+   "text_only": false,
+   "start_min": -52,
+   "end_min": -42,
+   "estimate": true,
+   "basis": "הקפת העזרה באבוקות",
+   "film_start": 13.92,
+   "film_end": 13.92,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 4,
+   "key": "kiyor1",
+   "title": "קידוש ידיים ורגליים מן הכיור",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "תמיד א,ד",
+    "שמות ל,יט",
+    "זבחים יט,ב"
+   ],
+   "entry": "kiddush_yadayim_veraglayim",
+   "shot": "AP04_kiyor1",
+   "show": true,
+   "text_only": false,
+   "start_min": -42,
+   "end_min": -40,
+   "estimate": true,
+   "basis": "קידוש ידיים ורגליים",
+   "film_start": 13.92,
+   "film_end": 19.0,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 5,
+   "key": "trumat_hadeshen",
+   "title": "תרומת הדשן בראש המזבח",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "ויקרא ו,ג",
+    "תמיד א,ד",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "trumat_hadeshen",
+   "shot": "AP05_trumat_hadeshen",
+   "show": true,
+   "text_only": false,
+   "start_min": -40,
+   "end_min": -35,
+   "estimate": true,
+   "basis": "חתייה במחתה, ירידה והנחה",
+   "film_start": 19.0,
+   "film_end": 25.28,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 6,
+   "key": "makom_hadeshen",
+   "title": "צבירת הגחלים במזרח הכבש",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "תמיד א,ד",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "trumat_hadeshen",
+   "shot": "AP06_makom_hadeshen",
+   "show": true,
+   "text_only": false,
+   "start_min": -35,
+   "end_min": -30,
+   "estimate": true,
+   "basis": "צבירת הדשן וגחלים",
+   "film_start": 25.28,
+   "film_end": 31.56,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 7,
+   "key": "maarachot",
+   "title": "התפוח, המערכה הגדולה, מערכה שניה של קטורת ושני גזירי עצים",
+   "phase": "לפני עלות השחר",
+   "src": [
+    "תמיד ב,א–ה",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "maarachot",
+   "shot": "AP07_maarachot",
+   "show": true,
+   "text_only": false,
+   "start_min": -30,
+   "end_min": -15,
+   "estimate": true,
+   "basis": "סידור שלוש מערכות",
+   "film_start": 31.56,
+   "film_end": 40.25,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 8,
+   "key": "payis2",
+   "title": "הפייס השני – שלושה עשר כהנים",
+   "phase": "קודם השחיטה",
+   "src": [
+    "תמיד ג,א",
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "payis",
+   "shot": "AP08_payis2",
+   "show": true,
+   "text_only": false,
+   "start_min": -15,
+   "end_min": -10,
+   "estimate": true,
+   "basis": "פייס של שלושה עשר",
+   "film_start": 40.25,
+   "film_end": 46.53,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 9,
+   "key": "barkai",
+   "title": "\"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
+   "phase": "עלות השחר",
+   "src": [
+    "תמיד ג,ב",
+    "יומא כח,א"
+   ],
+   "entry": null,
+   "shot": null,
+   "show": false,
+   "text_only": false,
+   "start_min": 0.0,
+   "end_min": 0.0,
+   "estimate": true,
+   "basis": "עוגן – רגע ולא משך",
+   "film_start": 46.53,
+   "film_end": 46.53,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 10,
+   "key": "tlaim",
+   "title": "לשכת הטלאים ולשכת הכלים – הוצאת הטלה והכלים",
+   "phase": "עלות השחר",
+   "src": [
+    "תמיד ג,ג–ד",
+    "מידות א,ו (לשכות בית המוקד)"
+   ],
+   "entry": null,
+   "shot": "AP10_tlaim",
+   "show": true,
+   "text_only": false,
+   "start_min": 0.0,
+   "end_min": 8.0,
+   "estimate": true,
+   "basis": "השקאת הטלה מכוס זהב ובדיקתו",
+   "film_start": 46.53,
+   "film_end": 53.68,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 11,
+   "key": "shaar_heichal",
+   "title": "פתיחת שער ההיכל",
+   "phase": "עלות השחר",
+   "src": [
+    "תמיד ג,ו–ז"
+   ],
+   "entry": "heichal",
+   "shot": "AP11_shaar_heichal",
+   "show": true,
+   "text_only": false,
+   "start_min": 8.0,
+   "end_min": 13.0,
+   "estimate": true,
+   "basis": "פתיחת שני הפשפשים והשער",
+   "film_start": 53.68,
+   "film_end": 59.96,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 12,
+   "key": "dishun_pnimi",
+   "title": "דישון מזבח הזהב",
+   "phase": "קודם השחיטה",
+   "src": [
+    "תמיד ג,ט",
+    "יומא לג,א (אביי)"
+   ],
+   "entry": "mizbach_hazahav",
+   "shot": "AP12_dishun_pnimi",
+   "show": true,
+   "text_only": false,
+   "start_min": 13.0,
+   "end_min": 17.0,
+   "estimate": true,
+   "basis": "דישון מזבח הזהב",
+   "film_start": 59.96,
+   "film_end": 65.9,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 13,
+   "key": "hatava5",
+   "title": "הטבת חמש נרות",
+   "phase": "קודם השחיטה",
+   "src": [
+    "יומא לג,א (אביי)",
+    "יומא יד,ב–טו,א",
+    "תמיד ג,ט",
+    "רמב\"ם תמידין ומוספין ג (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "menorah",
+   "shot": "AP13_hatava5",
+   "show": true,
+   "text_only": false,
+   "start_min": 17.0,
+   "end_min": 23.0,
+   "estimate": true,
+   "basis": "הטבת חמש נרות",
+   "film_start": 65.9,
+   "film_end": 72.49,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 14,
+   "key": "shechita",
+   "title": "שחיטת התמיד בבית המטבחיים",
+   "phase": "משהאיר המזרח",
+   "src": [
+    "תמיד ד,א",
+    "רמב\"ם תמידין ומוספין א (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "beit_hamitbechayim",
+   "shot": "AP14_shechita",
+   "show": true,
+   "text_only": false,
+   "start_min": 23.0,
+   "end_min": 26.0,
+   "estimate": true,
+   "basis": "שחיטה",
+   "film_start": 72.49,
+   "film_end": 78.03,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 15,
+   "key": "zrika",
+   "title": "זריקה – ציון טקסטואלי בלבד, לא מוצג",
+   "phase": "משהאיר המזרח",
+   "src": [
+    "תמיד ד,א",
+    "יומא לג,א (אביי: דם התמיד)"
+   ],
+   "entry": null,
+   "shot": null,
+   "show": false,
+   "text_only": true,
+   "start_min": 26.0,
+   "end_min": 28.0,
+   "estimate": true,
+   "basis": "טקסט בלבד – לא מוצג",
+   "film_start": 78.03,
+   "film_end": 78.03,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 16,
+   "key": "evarim_kevesh",
+   "title": "הפשט ונתוח – האברים על הכבש",
+   "phase": "אחר השחיטה",
+   "src": [
+    "תמיד ד,ב–ג"
+   ],
+   "entry": "kevesh",
+   "shot": "AP16_evarim_kevesh",
+   "show": true,
+   "text_only": false,
+   "start_min": 28.0,
+   "end_min": 43.0,
+   "estimate": true,
+   "basis": "הפשט ונתוח, הולכת האברים לכבש",
+   "film_start": 78.03,
+   "film_end": 86.72,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 17,
+   "key": "kriat_shema",
+   "title": "לשכת הגזית – ברכה, עשרת הדברות, קריאת שמע; הפייס השלישי והרביעי",
+   "phase": "אחר השחיטה",
+   "src": [
+    "תמיד ה,א–ב",
+    "יומא כו,א",
+    "רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "lishkat_hagazit",
+   "shot": "AP17_kriat_shema",
+   "show": true,
+   "text_only": false,
+   "start_min": 43.0,
+   "end_min": 58.0,
+   "estimate": true,
+   "basis": "ברכה, עשרת הדברות, שמע, פייסות",
+   "film_start": 86.72,
+   "film_end": 95.4,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 18,
+   "key": "machta",
+   "title": "המחתה – גחלים מן המערכה השנייה",
+   "phase": "קודם הקטורת",
+   "src": [
+    "תמיד ה,ה"
+   ],
+   "entry": "maarachot",
+   "shot": "AP18_machta",
+   "show": true,
+   "text_only": false,
+   "start_min": 58.0,
+   "end_min": 63.0,
+   "estimate": true,
+   "basis": "חתיית גחלים מן המערכה השנייה",
+   "film_start": 95.4,
+   "film_end": 101.68,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 19,
+   "key": "magrefa",
+   "title": "בין האולם ולמזבח – המגריפה",
+   "phase": "קודם הקטורת",
+   "src": [
+    "תמיד ה,ו",
+    "תמיד ג,ח"
+   ],
+   "entry": null,
+   "shot": "AP19_magrefa",
+   "show": true,
+   "text_only": false,
+   "start_min": 63.0,
+   "end_min": 66.0,
+   "estimate": true,
+   "basis": "זריקת המגריפה",
+   "film_start": 101.68,
+   "film_end": 107.22,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 20,
+   "key": "maalot",
+   "title": "עולים במעלות האולם",
+   "phase": "קודם הקטורת",
+   "src": [
+    "תמיד ו,א"
+   ],
+   "entry": "ulam",
+   "shot": "AP20_maalot",
+   "show": true,
+   "text_only": false,
+   "start_min": 66.0,
+   "end_min": 68.0,
+   "estimate": true,
+   "basis": "עליה במעלות",
+   "film_start": 107.22,
+   "film_end": 112.3,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 21,
+   "key": "hatava2",
+   "title": "הטבת שתי נרות",
+   "phase": "קודם הקטורת",
+   "src": [
+    "יומא לג,א (אביי)",
+    "תמיד ו,א"
+   ],
+   "entry": "menorah",
+   "shot": "AP21_hatava2",
+   "show": true,
+   "text_only": false,
+   "start_min": 68.0,
+   "end_min": 71.0,
+   "estimate": true,
+   "basis": "הטבת שתי נרות",
+   "film_start": 112.3,
+   "film_end": 117.84,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 22,
+   "key": "ketoret",
+   "title": "הקטרת הקטורת על מזבח הזהב",
+   "phase": "הקטורת",
+   "src": [
+    "שמות ל,ז",
+    "תמיד ו,ב–ג",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "mizbach_hazahav",
+   "shot": "AP22_ketoret",
+   "show": true,
+   "text_only": false,
+   "start_min": 71.0,
+   "end_min": 76.0,
+   "estimate": true,
+   "basis": "הקטרה והשתחוויה",
+   "film_start": 117.84,
+   "film_end": 124.12,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 23,
+   "key": "birkat_kohanim",
+   "title": "ברכת כהנים על מעלות האולם",
+   "phase": "אחר הקטורת",
+   "src": [
+    "תמיד ז,ב",
+    "סוטה ז,ו"
+   ],
+   "entry": null,
+   "shot": "AP23_birkat_kohanim",
+   "show": true,
+   "text_only": false,
+   "start_min": 76.0,
+   "end_min": 79.0,
+   "estimate": true,
+   "basis": "ברכת כהנים",
+   "film_start": 124.12,
+   "film_end": 129.67,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 24,
+   "key": "evarim_mizbeach",
+   "title": "העלאת האברים, המנחה והחביתין",
+   "phase": "אחר הקטורת",
+   "src": [
+    "תמיד ז,ג",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "mizbeach",
+   "shot": "AP24_evarim_mizbeach",
+   "show": true,
+   "text_only": false,
+   "start_min": 79.0,
+   "end_min": 87.0,
+   "estimate": true,
+   "basis": "העלאת האברים, המנחה והחביתין",
+   "film_start": 129.67,
+   "film_end": 136.82,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 25,
+   "key": "nesachim",
+   "title": "ניסוך היין – קרן מערבית דרומית",
+   "phase": "אחר הקטורת",
+   "src": [
+    "תמיד ז,ג",
+    "סוכה ד,ט (הספלים במערב המזבח)",
+    "יומא לג,א (אביי)"
+   ],
+   "entry": "mizbeach",
+   "shot": "AP25_nesachim",
+   "show": true,
+   "text_only": false,
+   "start_min": 87.0,
+   "end_min": 90.0,
+   "estimate": true,
+   "basis": "ניסוך",
+   "film_start": 136.82,
+   "film_end": 142.36,
+   "lashon": "לא אומת"
+  },
+  {
+   "n": 26,
+   "key": "shir",
+   "title": "שיר הלוים על הדוכן והחצוצרות",
+   "phase": "אחר הקטורת",
+   "src": [
+    "תמיד ז,ג",
+    "תמיד ז,ד (השיר שהיו אומרים)",
+    "ערכין ב,ו"
+   ],
+   "entry": "duchan",
+   "shot": "AP26_shir",
+   "show": true,
+   "text_only": false,
+   "start_min": 90.0,
+   "end_min": 100.0,
+   "estimate": true,
+   "basis": "שיר של יום בחצוצרות",
+   "film_start": 142.36,
+   "film_end": 150.0,
+   "lashon": "לא אומת"
+  }
+ ],
+ "summary": {
+  "PASS": 8,
+  "INFO": 1
+ },
+ "checks": [
+  {
+   "id": "B1",
+   "name": "סדר התחנות זהה ל-avoda_path",
+   "status": "PASS",
+   "detail": "26 תחנות, n רציף",
+   "measure_id": null,
+   "source": "תמיד א–ז; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו",
+   "note": ""
+  },
+  {
+   "id": "B2",
+   "name": "תרומת הדשן לפני עלות השחר",
+   "status": "PASS",
+   "detail": "מסתיימת 35 דק׳ לפני",
+   "measure_id": null,
+   "source": "יומא א,ח; תמיד א,ב",
+   "note": ""
+  },
+  {
+   "id": "B3",
+   "name": "השחיטה אחרי ברקאי",
+   "status": "PASS",
+   "detail": "השחיטה 23 דק׳ אחרי",
+   "measure_id": null,
+   "source": "תמיד ג,ב; יומא ג,א",
+   "note": ""
+  },
+  {
+   "id": "B4",
+   "name": "השחיטה אחרי קול השער",
+   "status": "PASS",
+   "detail": "השער: 13 דק׳ אחרי; השחיטה: 23 דק׳ אחרי",
+   "measure_id": null,
+   "source": "תמיד ג,ז",
+   "note": ""
+  },
+  {
+   "id": "B5",
+   "name": "אביי: חמש נרות ← דם התמיד ← שתי נרות ← קטורת ← אברים ← נסכים",
+   "status": "PASS",
+   "detail": "17 ← 23 ← 68 ← 71 ← 79 ← 87 (דקות אחרי עלות השחר)",
+   "measure_id": null,
+   "source": "יומא לג,א (אביי)",
+   "note": ""
+  },
+  {
+   "id": "B6",
+   "name": "סוף העבודה לפני ארבע שעות",
+   "status": "PASS",
+   "detail": "שיר הלוים מסתיים 100 דק׳ אחרי",
+   "measure_id": null,
+   "source": "עדויות ו,א; ברכות כז,א",
+   "note": ""
+  },
+  {
+   "id": "B7",
+   "name": "הזריקה – בלי מצלמה ובלי זמן מסך (אין דם)",
+   "status": "PASS",
+   "detail": "shot=None, film=0.0 ש׳",
+   "measure_id": null,
+   "source": "החלטת מיכאל",
+   "note": ""
+  },
+  {
+   "id": "B8",
+   "name": "סכום זמני הסרט = היעד",
+   "status": "PASS",
+   "detail": "150.00 / 150 ש׳",
+   "measure_id": null,
+   "source": "tools/avoda_timeline.py",
+   "note": ""
+  },
+  {
+   "id": "B9",
+   "name": "משך התחנות הוא הערכת מודל",
+   "status": "INFO",
+   "detail": "כל משך מסומן estimate=true; העוגנים – מן המקורות, בלי דקות",
+   "measure_id": null,
+   "source": "החלטת מודל",
+   "note": ""
+  }
+ ],
+ "svg": "work/drawings/avoda_timeline.svg",
+ "png": "work/drawings/avoda_timeline.png"
+}
