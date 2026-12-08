@@ -1,0 +1,68 @@
+[
+ {
+  "file": "T221_02_payis1_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.7,
+  "clipped": 0.0,
+  "crushed": 0.13,
+  "std": 38.1,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_10_tlaim_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 63.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 31.9,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_17_kriat_shema_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 33.8,
+  "clipped": 0.0,
+  "crushed": 1.71,
+  "std": 14.6,
+  "levels": 17,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (34)"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "T221_23_birkat_kohanim_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 98.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 47.0,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

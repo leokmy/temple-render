@@ -1,0 +1,68 @@
+[
+ {
+  "file": "T221_07_maarachot_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 189.8,
+  "clipped": 4.4,
+  "crushed": 0.0,
+  "std": 47.4,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [
+   "פיקסלים שרופים 4.4%"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "T221_14_shechita_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 67.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 16.6,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_21_hatava2_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.3,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T224_roof_east.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 138.5,
+  "clipped": 0.0,
+  "crushed": 0.37,
+  "std": 73.8,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

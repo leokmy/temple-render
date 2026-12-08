@@ -1,0 +1,68 @@
+[
+ {
+  "file": "T221_07_maarachot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 173.9,
+  "clipped": 1.7,
+  "crushed": 0.0,
+  "std": 43.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.7%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "T221_14_shechita_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 68.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 16.3,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_21_hatava2_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.3,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 20.4,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T224_roof_hebron.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 143.3,
+  "clipped": 0.0,
+  "crushed": 0.2,
+  "std": 68.7,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

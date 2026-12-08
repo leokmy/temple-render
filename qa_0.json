@@ -1,0 +1,84 @@
+[
+ {
+  "file": "T221_01_moked_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 138.4,
+  "clipped": 0.0,
+  "crushed": 1.11,
+  "std": 34.2,
+  "levels": 50,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_08_payis2_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 89.7,
+  "clipped": 0.0,
+  "crushed": 0.28,
+  "std": 25.7,
+  "levels": 33,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_16_evarim_kevesh_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.8,
+  "levels": 35,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_22_ketoret_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.4,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 38.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T228_pishpash_noon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 31.5,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 7.8,
+  "levels": 17,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (32)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
