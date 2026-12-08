@@ -476,4 +476,15 @@ if bpy.data.objects.get('moked_pishpash_lintel'):
     _want={'שער הניצוץ (בית הניצוץ)','שער הקרבן','שער המים','שער הבכורות','שער הדלק'}
     ok=_want<=_lab; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'azara gates labelled: nitzotz, korban, mayim, bechorot, delek',len(_want&_lab),'/5 | Middot 1,4-5')
+# --- v40 (T-226): two wickets of the great gate of the heichal, north and south (Middot 4,2; Tamid 3,7); size is a model assumption ---
+if bpy.data.objects.get('heichal_pishpash_N'):
+    _g1,_g2=bb('heichal_door_out_S'); _gN1,_gN2=bb('heichal_door_out_N'); _gw=_gN2[1]-_g1[1]; _gh=_g2[2]-_g1[2]
+    n1,n2=bb('heichal_pishpash_N'); s1,s2=bb('heichal_pishpash_S')
+    ok=abs(_gw-10)<0.3 and abs(_gh-20)<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'heichal great gate 10 x 20',round(_gw,2),'x',round(_gh,2),'| Middot 4,1')
+    ok=n1[1]>_gN2[1] and s2[1]<_g1[1] and all(h>=3.5 and h<_gh and w<_gw for w,h in ((n2[1]-n1[1],n2[2]-n1[2]),(s2[1]-s1[1],s2[2]-s1[2]))) \
+       and abs(n1[2]-_g1[2])<0.05 and abs(s1[2]-_g1[2])<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'heichal gate has two wickets, one north one south, smaller than the gate, passable by a 3.5-amah kohen, on the gate floor','| Middot 4,2; Tamid 3,7; size = model assumption')
+    ok=n1[1]>=55+6 and s2[1]<=35-6; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'wickets open in front of the side chambers (beyond the 6-amah heichal walls)',round(n1[1],2),round(s2[1],2),'| Middot 4,2; 4,7')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
