@@ -40,7 +40,8 @@ P2 = NS.retime(P0, NS.station_windows(P0), NS.sentences(N0), sug, NS.WPS)
 c2, _, _ = statuses(P=P2)
 case('retime: no FAIL', not c2.summary().get('FAIL'))
 case('retime: no N8 WARN', not any(i['id'] == 'N8' and i['status'] == 'WARN' for i in c2.items))
-case('retime keeps film length', abs(P2['film_seconds'] - P0['film_seconds']) < 0.05)
+# הקריינות שלמה (26 תחנות, 9.12 לילה ח) – אין עוד תחנות תורמות, והסרט מתארך באורך החסר (over) בדיוק
+case('retime length = now + over', abs(P2['film_seconds'] - (P0['film_seconds'] + sug['over'])) < 0.05)
 case('retime keeps shot order', [r['shot'] for r in P2['rows']] == [r['shot'] for r in P0['rows']])
 case('3 tefachim (Tamid 1,4) flagged as missing from catalog', has(c, 'N6', 'WARN', 'תחנה 6'))
 case('every sentence scheduled', len(sched) == len(NS.sentences(N0)))
@@ -75,7 +76,8 @@ for r in P['rows']:
     if r['station_n'] == 1: r['scene_time'] = 'morning'
 case('N7 night words over morning shot', has(statuses(P=P)[0], 'N7', 'WARN', 'תחנה 1'))
 # 10. כיסוי
-case('N9 lists unnarrated stations', any(i['id'] == 'N9' and 'shir' in i['detail'] for i in c.items))
+N = copy.deepcopy(N0); N['stations'] = [s for s in N['stations'] if s['key'] != 'shir']
+case('N9 lists unnarrated stations', any(i['id'] == 'N9' and 'shir' in i['detail'] for i in statuses(N)[0].items))
 
 print('OK %d/%d' % (ok, ok + fail) if not fail else 'FAILED %d/%d' % (fail, ok + fail))
 sys.exit(1 if fail else 0)
