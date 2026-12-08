@@ -1,0 +1,18 @@
+[
+ {
+  "file": "K164_levona_kohen04.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 181.2,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 41.5,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
