@@ -1,0 +1,18 @@
+[
+ {
+  "file": "HV03_shulchan.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 124.4,
+  "clipped": 0.0,
+  "crushed": 0.04,
+  "std": 56.7,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
