@@ -16,6 +16,7 @@ JOBS = [
     ('heichal_plan', [os.path.join(T, 'heichal_plan.py'), '--blend', BLEND, '--out', os.path.join(OD, 'heichal_plan.png'), '--json', os.path.join(OD, 'heichal_plan.json')]),
     ('heichal_section', [os.path.join(T, 'heichal_section.py'), '--blend', BLEND, '--out', os.path.join(OD, 'heichal_section'), '--json', os.path.join(OD, 'heichal_section.json')]),
     ('azara_plan', [os.path.join(T, 'azara_plan.py'), '--blend', BLEND, '--out', os.path.join(OD, 'azara_plan'), '--json', os.path.join(OD, 'azara_plan.json')]),
+    ('levels_profile', [os.path.join(T, 'levels_profile.py'), '--blend', BLEND, '--out', os.path.join(OD, 'levels_profile'), '--json', os.path.join(OD, 'levels_profile.json')]),
 ]
 rep = dict(created=time.strftime('%Y-%m-%d %H:%M:%S'), model=model_version(), blend=os.path.relpath(BLEND, ROOT), tools=[], totals={})
 for name, cmd in JOBS:

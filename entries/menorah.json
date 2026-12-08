@@ -168,11 +168,7 @@
  "related": [
   "shulchan",
   "mizbach_hazahav",
-  {
-   "id": "heichal",
-   "title": "היכל",
-   "status": "מתוכנן"
-  },
+  "heichal",
   {
    "id": "hatavat_hanerot",
    "title": "הטבת הנרות",

@@ -181,11 +181,7 @@
   "shulchan",
   "mizbach_hazahav",
   "shaar_nikanor",
-  {
-   "id": "heichal",
-   "title": "ההיכל",
-   "status": "מתוכנן"
-  },
+  "heichal",
   {
    "id": "gefen_hazahav",
    "title": "גפן הזהב",

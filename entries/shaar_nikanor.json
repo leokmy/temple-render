@@ -177,11 +177,7 @@
    "title": "חמש עשרה המעלות",
    "status": "מתוכנן"
   },
-  {
-   "id": "ezrat_nashim",
-   "title": "עזרת נשים",
-   "status": "מתוכנן"
-  },
+  "ezrat_nashim",
   {
    "id": "azarat_kohanim",
    "title": "עזרת כהנים",

@@ -9,6 +9,7 @@
    COLOUR night stone ground, parchment ink, temple gold accent, copper for the "סגולה" layer
    TYPE Frank Ruhl Libre (headings, tracking .2em; BA Vilna is private) + Assistant
    T-197 lesson mode: a guided path, one stop per shot, below the screen like a page turned in a sefer; #shot-N / #lesson-N deep links; VTT source references
+   v15 (8.12): trailer T-030 v15 – Levites on the duchan, the kiyor, the shulchan with lechem hapanim; captions file follows H.version
    T-191 hotspots: computed from the model (hotspots_auto.json), the hand-placed ones as fallback
    LAYOUT laptop: title row, screen, shot strip, index; phone: same order, card becomes a bottom sheet, panel full screen */
 :root{color-scheme:light dark;--bg:light-dark(#f4eee2,#12100c);--panel:light-dark(#fffaf0,#1d1913);--ink:light-dark(#221c12,#efe6d2);--mute:light-dark(#6c5f49,#b3a688);--gold:light-dark(#9a6f12,#d8b056);--goldbg:light-dark(#f3e4bd,#3a2e16);--line:light-dark(#dccfb2,#3a3326);--cu:light-dark(#8a4a24,#d48a5c)}
@@ -234,13 +235,13 @@ $('#lessonBtn').addEventListener('click',()=>{if(L)lessonEnd();else lessonStep(0
 /* כתוביות מראי מקום */
 /* הכתוביות נטענות כטקסט ונבנות כ-VTTCue (קובץ .vtt במאגר; בארטיפקט – אותו קובץ בשם .vtt.txt) */
 let CCT=null;const vt=x=>{const[a,b]=x.split('.');return a.split(':').reduce((s,v)=>s*60+ +v,0)+(+('0.'+(b||0)))};
-async function loadCC(){for(const u of['trailer_v14b.he.vtt.txt','trailer_v14b.he.vtt']){try{const r=await fetch(u);if(!r.ok)continue;const tx=await r.text();if(!/^\uFEFF?WEBVTT/.test(tx))continue;
+async function loadCC(){const vv=H.version||'v15';for(const u of[`trailer_${vv}.he.vtt.txt`,`trailer_${vv}.he.vtt`]){try{const r=await fetch(u);if(!r.ok)continue;const tx=await r.text();if(!/^\uFEFF?WEBVTT/.test(tx))continue;
  CCT=V.addTextTrack('subtitles','מראי מקום','he');tx.split(/\r?\n\r?\n/).forEach(bl=>{const ls=bl.split(/\r?\n/);const k=ls.findIndex(l=>l.includes('-->'));if(k<0)return;
   const[m,a,b]=/([\d:.]+)\s*-->\s*([\d:.]+)/.exec(ls[k])||[];if(!m)return;const c=new VTTCue(vt(a),vt(b),ls.slice(k+1).join('\n'));c.line=1;c.snapToLines=true;CCT.addCue(c)});
  setCC(ccOn);return}catch(_){}}}
 function setCC(on){const tr=CCT;if(tr)tr.mode=on?'showing':'hidden';$('#ccBtn').setAttribute('aria-pressed',String(on));try{localStorage.setItem('cc',on?'1':'0')}catch(_){}}
 $('#ccBtn').addEventListener('click',()=>{ccOn=$('#ccBtn').getAttribute('aria-pressed')!=='true';setCC(ccOn)});
-let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);loadCC();
+let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);
 
 /* נקודות חמות: המחושבות מן המודל (T-191), והידניות כגיבוי – לחלון שלא חושב, או למקום שהחישוב לא מצא בחלון */
 function mergeHot(man,auto){
@@ -256,7 +257,7 @@ Promise.all([getJ('hotspots.json'),getJ('info.json'),getJ('measures.json'),getJ(
  H=h;AUTO=au;H.entries={...(au?.entries||{}),...h.entries};H.hotspots=mergeHot(h,au);INFO=i||{};(m||[]).forEach(x=>M[x.id]=x);B=normBundle(b);
  V.src=H.video;const na=H.hotspots.filter(x=>x.src==='מודל').length;$('#note').textContent=`${H.hotspots.length} נקודות חמות על ${new Set(H.hotspots.map(x=>x.id)).size} מקומות וכלים (${na} חושבו מן המודל ${esc(AUTO?.source_model||'')}, ${H.hotspots.length-na} ידניות) · ערכים מלאים מן המחלקה העיונית: ${Object.keys(B).length} · טריילר ${H.version}`;
  $('#strip').innerHTML=H.shots.map((s,k)=>`<button data-shot="${k}" title="${esc(s.ref)}"><b>${esc(s.title)}</b></button>`).join('');
- drawChips();tick();readHash();document.documentElement.dataset.ready='1';
+ drawChips();tick();readHash();loadCC();document.documentElement.dataset.ready='1';
 });
 }
 </script>

@@ -163,11 +163,7 @@
   "shulchan",
   "mizbach_hazahav",
   "ulam",
-  {
-   "id": "heichal",
-   "title": "ההיכל",
-   "status": "מתוכנן"
-  },
+  "heichal",
   {
    "id": "avodat_hayom",
    "title": "עבודת היום ועבודת יום הכיפורים",

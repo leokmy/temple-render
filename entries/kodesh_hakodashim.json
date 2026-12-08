@@ -164,11 +164,7 @@
   "mizbach_hazahav",
   "menorah",
   "shulchan",
-  {
-   "id": "heichal",
-   "title": "ההיכל",
-   "status": "מתוכנן"
-  },
+  "heichal",
   {
    "id": "avodat_hayom",
    "title": "עבודת היום ועבודת יום הכיפורים",

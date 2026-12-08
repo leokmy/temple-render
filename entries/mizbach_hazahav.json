@@ -67,11 +67,7 @@
   "menorah",
   "shulchan",
   "mizbeach",
-  {
-   "id": "heichal",
-   "title": "היכל",
-   "status": "מתוכנן"
-  },
+  "heichal",
   "parochet",
   "kodesh_hakodashim"
  ],
