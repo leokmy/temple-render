@@ -1,0 +1,34 @@
+[
+ {
+  "file": "DUCHAN_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 49.1,
+  "levels": 52,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "ULAM_full_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 187.2,
+  "clipped": 0.0,
+  "crushed": 0.55,
+  "std": 44.9,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

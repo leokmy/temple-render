@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S04_nikanor_0.3.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 170.9,
+  "clipped": 0.0,
+  "crushed": 1.4,
+  "std": 35.9,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S08_ulam_facade_0.0.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 158.7,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 47.6,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
