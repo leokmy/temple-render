@@ -169,11 +169,7 @@
   "shulchan",
   "mizbach_hazahav",
   "heichal",
-  {
-   "id": "hatavat_hanerot",
-   "title": "הטבת הנרות",
-   "status": "מתוכנן"
-  },
+  "hatavat_hanerot",
   "parochet"
  ],
  "sources_checked": [
