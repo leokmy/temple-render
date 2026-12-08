@@ -224,13 +224,17 @@ def islands(nm):
     return len({f(i) for i in range(len(par))})
 if 'lechem_hapanim' in bpy.data.objects:
     T=1/6
-    mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan length east-west 10 tefachim',mx[0]-mn[0],10*T,'Menachot 96a (R. Yehuda) = Rambam Temidin 5,9; other view R. Meir 12'); chk('shulchan width 5 tefachim',mx[1]-mn[1],5*T,'Menachot 96a; Rambam Temidin 5,9')
-    b1,b2=bb('lechem_hapanim'); chk('shulchan surface 1.5 vessel-amot (7.5 tefachim)',b1[2]-mn[2],7.5*T,'Ex 25,23; amah of 5 tefachim per R. Yehuda (Menachot 97a)')
-    chk('lechem hapanim: 12 loaves',islands('lechem_hapanim'),12,'Lev 24,5-6'); chk('loaf length across the table = 10 -> 5 + 2.5 folded each side (bbox width)',b2[1]-b1[1],5*T,'Menachot 11,4 (R. Yehuda)')
-    chk('two stacks of six (stack length = 2 x 5 tefachim)',b2[0]-b1[0],10*T-0.1*T,'Lev 24,6; Menachot 11,4')
+    mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan length east-west 12 tefachim',mx[0]-mn[0],12*T,'Rambam Temidin 5 "ארכו שנים עשר טפח" = R. Meir (Menachot 11,5); other view R. Yehuda 10 (v26 fix)'); chk('shulchan width 6 tefachim',mx[1]-mn[1],6*T,'Rambam Temidin 5; Ex 25,23 (amah)')
+    b1,b2=bb('lechem_hapanim'); chk('shulchan surface 1.5 amot (9 tefachim)',b1[2]-mn[2],9*T,'Ex 25,23')
+    chk('lechem hapanim: 12 loaves',islands('lechem_hapanim'),12,'Lev 24,5-6'); chk('loaf 10 across table width 6 (2 tefachim out each side)',b2[1]-b1[1],6*T,'Rambam Temidin 5; Menachot 11,5 (R. Meir)')
+    chk('two stacks of 5 with a 2-tefach gap (5+2+5 = 12, minus margins)',b2[0]-b1[0],12*T-0.1*T,'Menachot 11,5 (R. Meir); Rambam Temidin 5')
+    me=bpy.data.objects['lechem_hapanim'].data; z0=[(bpy.data.objects['lechem_hapanim'].matrix_world@me.vertices[i].co).z for i in range(16)]
+    chk('loaf height (rom) 7 etzba\'ot',max(z0)-min(z0),7/24,'Rambam Temidin 5 "ורומה שבע אצבעות"; Menachot 11,4')
+    q1,q2=bb('bazichin'); ok=abs(q1[2]-(mn[2]+9*T))<0.12 and q2[2]<mn[2]+9*T+0.2 and (q1[0]<b1[0] and q2[0]>b2[0]); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'bazichin beside each stack on the table (not on top of the stacks)',[round(q1[2],2),round(q2[2],2)],'| Rambam Temidin 5 (other view: Abba Shaul - in the gap; Menachot 11,5)')
     chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
     s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,'Menachot 97a; Rambam Temidin 5,3')
-    chk('bazichin: 2 bowls of levonah',islands('bazichin'),2,'Lev 24,7; Menachot 11,5')
+    chk('bazichin: 2 bowls of levonah (each bowl with its levonah)',islands('levona'),2,'Lev 24,7; Menachot 11,5')
     mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah height 18 tefachim',mx[2]-mn[2],18*T,'Menachot 28b; Rambam BH 3,10'); chk('menorah on heichal floor',mn[2],22.0,'')
     o=bpy.data.objects['menorah__m_e0a82a_0.90_0.24_']; ok=o.get('inspiration','').find('עגולים')>=0; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'menorah branches round (user decision 8.12; Rambam drawing: straight)','| user decision')
@@ -245,7 +249,7 @@ if 'lechem_hapanim' in bpy.data.objects:
         chk('kiyor: 12 spouts (dadim)',islands('kiyor_dadim_12')//2,12,'Yoma 37a (Ben Katin); Rambam Biat Mikdash 5,14')
         k1,k2=bb('kiyor__m_9c7a3c_0.75_0.40_'); kx,ky=(k1[0]+k2[0])/2,(k1[1]+k2[1])/2
         ok=-108.4<kx<-87.0 and ky<48.5; fails+=not ok; print(('PASS' if ok else 'FAIL'),'kiyor between ulam and altar, drawn south',round(kx,2),round(ky,2),'| Middot 3,6')
-    ar=[o.name for o in bpy.data.objects if o.name.startswith('archv24_') and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
+    ar=[o.name for o in bpy.data.objects if o.name.startswith(('archv24_','archv25_')) and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
