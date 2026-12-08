@@ -1,0 +1,222 @@
+[
+ {
+  "name": "S01_har_habayit_0.2",
+  "marker": "S01_har_habayit",
+  "at": 0.2
+ },
+ {
+  "name": "S01_har_habayit_0.7",
+  "marker": "S01_har_habayit",
+  "at": 0.7
+ },
+ {
+  "name": "S04_nikanor_0.3",
+  "marker": "S04_nikanor",
+  "at": 0.3
+ },
+ {
+  "name": "S04_nikanor_0.8",
+  "marker": "S04_nikanor",
+  "at": 0.8
+ },
+ {
+  "name": "S05_azara_0.4",
+  "marker": "S05_azara",
+  "at": 0.4
+ },
+ {
+  "name": "S05_azara_0.7",
+  "marker": "S05_azara",
+  "at": 0.7
+ },
+ {
+  "name": "S06_mizbeach_0.1",
+  "marker": "S06_mizbeach",
+  "at": 0.1
+ },
+ {
+  "name": "S06_mizbeach_0.4",
+  "marker": "S06_mizbeach",
+  "at": 0.4
+ },
+ {
+  "name": "S06_mizbeach_0.6",
+  "marker": "S06_mizbeach",
+  "at": 0.6
+ },
+ {
+  "name": "S06_mizbeach_0.9",
+  "marker": "S06_mizbeach",
+  "at": 0.9
+ },
+ {
+  "name": "S08_ulam_facade_0.0",
+  "marker": "S08_ulam_facade",
+  "at": 0.0
+ },
+ {
+  "name": "S08_ulam_facade_0.3",
+  "marker": "S08_ulam_facade",
+  "at": 0.3
+ },
+ {
+  "name": "S09_heichal_0.33",
+  "marker": "S09_heichal",
+  "at": 0.33
+ },
+ {
+  "name": "S09_heichal_0.62",
+  "marker": "S09_heichal",
+  "at": 0.62
+ },
+ {
+  "name": "K_kevesh",
+  "loc": [
+   -52,
+   -6,
+   21
+  ],
+  "target": [
+   -70,
+   20,
+   21
+  ],
+  "lens": 32,
+  "frame": 7000
+ },
+ {
+  "name": "K_kevesh_close",
+  "loc": [
+   -60,
+   4,
+   19.5
+  ],
+  "target": [
+   -69,
+   18,
+   20.5
+  ],
+  "lens": 35,
+  "frame": 7000
+ },
+ {
+  "name": "K_ulam",
+  "loc": [
+   -58,
+   22,
+   34
+  ],
+  "target": [
+   -107,
+   45,
+   38
+  ],
+  "lens": 26,
+  "frame": 9500
+ },
+ {
+  "name": "K_ulam_low",
+  "loc": [
+   -70,
+   30,
+   19
+  ],
+  "target": [
+   -107,
+   45,
+   30
+  ],
+  "lens": 24,
+  "frame": 9500
+ },
+ {
+  "name": "FIRE_sunset_SE",
+  "loc": [
+   -44,
+   18,
+   36
+  ],
+  "target": [
+   -68,
+   48,
+   26
+  ],
+  "lens": 30,
+  "frame": 13700
+ },
+ {
+  "name": "FIRE_sunset_kevesh",
+  "loc": [
+   -58,
+   -8,
+   24
+  ],
+  "target": [
+   -70,
+   40,
+   27
+  ],
+  "lens": 28,
+  "frame": 13700
+ },
+ {
+  "name": "DUCHAN_a",
+  "loc": [
+   -30,
+   14,
+   16.8
+  ],
+  "target": [
+   -46,
+   34,
+   15.2
+  ],
+  "lens": 30,
+  "frame": 6000
+ },
+ {
+  "name": "DUCHAN_b",
+  "loc": [
+   -34,
+   52,
+   16.6
+  ],
+  "target": [
+   -46,
+   36,
+   15.0
+  ],
+  "lens": 26,
+  "frame": 6000
+ },
+ {
+  "name": "DUCHAN_side",
+  "loc": [
+   -38,
+   -4,
+   15.4
+  ],
+  "target": [
+   -45,
+   8,
+   15.0
+  ],
+  "lens": 24,
+  "frame": 6000
+ },
+ {
+  "name": "DUCHAN_close",
+  "loc": [
+   -36.5,
+   40,
+   15.6
+  ],
+  "target": [
+   -45.5,
+   44,
+   15.0
+  ],
+  "lens": 28,
+  "frame": 6000
+ }
+]
