@@ -1,0 +1,20 @@
+[
+ {
+  "file": "V34_azara_overview_SE.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 102.6,
+  "clipped": 0.0,
+  "crushed": 13.65,
+  "std": 62.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [
+   "פיקסלים שחורים 13.7%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

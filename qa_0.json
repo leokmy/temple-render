@@ -1,0 +1,18 @@
+[
+ {
+  "file": "V34_altar_from_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 93.3,
+  "clipped": 0.0,
+  "crushed": 0.32,
+  "std": 46.9,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
