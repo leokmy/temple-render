@@ -1,0 +1,18 @@
+[
+ {
+  "file": "K164_kaf_bazach_kohen01_v29.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 139.3,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 51.4,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
