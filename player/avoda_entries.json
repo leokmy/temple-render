@@ -1,0 +1,186 @@
+{
+ "tool": "avoda_entries",
+ "task": "T-270 (סוכן ד, 8.12.2026)",
+ "source": "data/avoda_path.json (לא שונה)",
+ "doc": "מיפוי תחנת מסלול העבודה (key) ← ערך ראשי (entry) וערכים נוספים (also). entry=null – אין ערך מתאים; הסיור מציג רק את תיאור התחנה.",
+ "stations": {
+  "moked": {
+   "n": 1,
+   "title": "בית המוקד – לינת הכהנים וטבילה",
+   "entry": "beit_hamoked",
+   "also": []
+  },
+  "payis1": {
+   "n": 2,
+   "title": "הפייס הראשון – תרומת הדשן",
+   "entry": "payis",
+   "also": [
+    "beit_hamoked",
+    "lishkat_hagazit"
+   ]
+  },
+  "kitot": {
+   "n": 3,
+   "title": "שתי כתות באבוקות סביב העזרה",
+   "entry": "beit_hamoked",
+   "also": []
+  },
+  "kiyor1": {
+   "n": 4,
+   "title": "קידוש ידיים ורגליים מן הכיור",
+   "entry": "kiddush_yadayim_veraglayim",
+   "also": [
+    "kiyor"
+   ]
+  },
+  "trumat_hadeshen": {
+   "n": 5,
+   "title": "תרומת הדשן בראש המזבח",
+   "entry": "trumat_hadeshen",
+   "also": [
+    "beit_hamoked",
+    "esh_hamaaracha"
+   ]
+  },
+  "makom_hadeshen": {
+   "n": 6,
+   "title": "צבירת הגחלים במזרח הכבש",
+   "entry": "trumat_hadeshen",
+   "also": []
+  },
+  "maarachot": {
+   "n": 7,
+   "title": "התפוח, המערכה הגדולה, מערכה שניה של קטורת ושני גזירי עצים",
+   "entry": "maarachot",
+   "also": [
+    "esh_hamaaracha",
+    "asara_nisim"
+   ]
+  },
+  "payis2": {
+   "n": 8,
+   "title": "הפייס השני – שלושה עשר כהנים",
+   "entry": "payis",
+   "also": []
+  },
+  "barkai": {
+   "n": 9,
+   "title": "\"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
+   "entry": null,
+   "also": []
+  },
+  "tlaim": {
+   "n": 10,
+   "title": "לשכת הטלאים ולשכת הכלים – הוצאת הטלה והכלים",
+   "entry": "beit_hamoked",
+   "also": []
+  },
+  "shaar_heichal": {
+   "n": 11,
+   "title": "פתיחת שער ההיכל",
+   "entry": "heichal",
+   "also": []
+  },
+  "dishun_pnimi": {
+   "n": 12,
+   "title": "דישון מזבח הזהב",
+   "entry": "mizbach_hazahav",
+   "also": []
+  },
+  "hatava5": {
+   "n": 13,
+   "title": "הטבת חמש נרות",
+   "entry": "menorah",
+   "also": [
+    "hatavat_hanerot"
+   ]
+  },
+  "shechita": {
+   "n": 14,
+   "title": "שחיטת התמיד בבית המטבחיים",
+   "entry": "beit_hamitbechayim",
+   "also": []
+  },
+  "zrika": {
+   "n": 15,
+   "title": "זריקה – ציון טקסטואלי בלבד, לא מוצג",
+   "entry": null,
+   "also": []
+  },
+  "evarim_kevesh": {
+   "n": 16,
+   "title": "הפשט ונתוח – האברים על הכבש",
+   "entry": "kevesh",
+   "also": [
+    "mizbeach"
+   ]
+  },
+  "kriat_shema": {
+   "n": 17,
+   "title": "לשכת הגזית – ברכה, עשרת הדברות, קריאת שמע; הפייס השלישי והרביעי",
+   "entry": "lishkat_hagazit",
+   "also": []
+  },
+  "machta": {
+   "n": 18,
+   "title": "המחתה – גחלים מן המערכה השנייה",
+   "entry": "maarachot",
+   "also": [
+    "esh_hamaaracha"
+   ]
+  },
+  "magrefa": {
+   "n": 19,
+   "title": "בין האולם ולמזבח – המגריפה",
+   "entry": null,
+   "also": []
+  },
+  "maalot": {
+   "n": 20,
+   "title": "עולים במעלות האולם",
+   "entry": "ulam",
+   "also": []
+  },
+  "hatava2": {
+   "n": 21,
+   "title": "הטבת שתי נרות",
+   "entry": "menorah",
+   "also": [
+    "hatavat_hanerot"
+   ]
+  },
+  "ketoret": {
+   "n": 22,
+   "title": "הקטרת הקטורת על מזבח הזהב",
+   "entry": "mizbach_hazahav",
+   "also": []
+  },
+  "birkat_kohanim": {
+   "n": 23,
+   "title": "ברכת כהנים על מעלות האולם",
+   "entry": "ulam",
+   "also": []
+  },
+  "evarim_mizbeach": {
+   "n": 24,
+   "title": "העלאת האברים, המנחה והחביתין",
+   "entry": "mizbeach",
+   "also": [
+    "maarachot",
+    "esh_hamaaracha"
+   ]
+  },
+  "nesachim": {
+   "n": 25,
+   "title": "ניסוך היין – קרן מערבית דרומית",
+   "entry": "mizbeach",
+   "also": []
+  },
+  "shir": {
+   "n": 26,
+   "title": "שיר הלוים על הדוכן והחצוצרות",
+   "entry": "duchan",
+   "also": []
+  }
+ }
+}
