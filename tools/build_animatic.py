@@ -14,7 +14,8 @@ ap.add_argument('--frames'); ap.add_argument('--stations'); ap.add_argument('--o
 ap.add_argument('--n', type=int, default=10); ap.add_argument('--seg', type=float, default=3.6); ap.add_argument('--fonts', default='work/fonts')
 ap.add_argument('--lut', default='work/temple_film.cube'); ap.add_argument('--title', default='תמיד של שחר')
 # T-221 (v39): --timeline data/avoda_timeline.json – משך כל תחנה = film_end-film_start של ציר הזמן (לפחות --min-seg), במקום --seg קבוע
-ap.add_argument('--timeline'); ap.add_argument('--min-seg', type=float, default=3.0)
+ap.add_argument('--timeline'); ap.add_argument('--no-text', action='store_true')  # בלי כותרות – כשגופן BA Vilna אינו במכולה (החלטת מיכאל: כותרות רק ב-BA Vilna)
+ap.add_argument('--min-seg', type=float, default=3.0)
 ap.add_argument('--subtitle', default='סדר העבודה – התחנות הראשונות, לפי מסכת תמיד'); ap.add_argument('--model', default='v38')
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
@@ -31,6 +32,7 @@ LUT = A.lut if A.lut and os.path.exists(A.lut) else None
 def text_img(lines, path, bottom=True):
     """lines: (טקסט, גודל, אלפא, ריווח) – כל אות לחוד מימין לשמאל, ריווח 0.2 em (החלטת מיכאל)."""
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); out = []
+    if A.no_text: im.save(path); return
     for txt, size, alpha, trk in lines:
         while True:
             f = ImageFont.truetype(FONT, size); tk = trk * size
