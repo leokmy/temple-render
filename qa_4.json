@@ -1,0 +1,34 @@
+[
+ {
+  "file": "K_ulam.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 176.7,
+  "clipped": 0.0,
+  "crushed": 0.14,
+  "std": 47.5,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S05_azara_0.4.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 134.3,
+  "clipped": 0.0,
+  "crushed": 0.25,
+  "std": 67.4,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

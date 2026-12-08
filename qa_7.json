@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_sunset_kevesh.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 64.9,
+  "clipped": 0.0,
+  "crushed": 0.03,
+  "std": 33.1,
+  "levels": 38,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S06_mizbeach_0.4.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 100.9,
+  "clipped": 0.0,
+  "crushed": 0.04,
+  "std": 60.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

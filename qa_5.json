@@ -1,0 +1,44 @@
+[
+ {
+  "file": "K_ulam_low.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "S05_azara_0.7.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 134.1,
+  "clipped": 0.0,
+  "crushed": 0.17,
+  "std": 67.8,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

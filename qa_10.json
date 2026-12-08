@@ -1,0 +1,34 @@
+[
+ {
+  "file": "DUCHAN_side.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 70.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 50.8,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S08_ulam_facade_0.0.jpg",
+  "size": [
+   960,
+   540
+  ],
+  "brightness": 158.9,
+  "clipped": 0.0,
+  "crushed": 0.2,
+  "std": 47.2,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
