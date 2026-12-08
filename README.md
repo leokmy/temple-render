@@ -8,6 +8,7 @@
 | `models/temple_current.blend.xz` | המודל המלא העדכני (הגרסה ב-`models/VERSION`) |
 | `assets/tex/` | מרקמי Poly Haven (CC0) ולוחות החומר המאושרים של Claude ו-GPT |
 | `tools/render_frames.py` | מרנדר רשימת שוטים (JSON), עם חלוקה בין מחשבים |
+| `tools/make_tileable.py` | הופך לוח מרקם (למשל של GPT) לרציף בקצוות: היסט חצי לוח ומיזוג רך (v36, סיד המזבח T-132) |
 | `tools/visual_qa.py` | בדיקת איכות לכל פריים: בהירות, פיקסלים שרופים ושחורים, פריים ריק, פינות שחורות |
 | `tools/measure_guard.py` | בדיקת המידות ההלכתיות – חובה לפני כל רינדור |
 | `.github/workflows/render.yml` | חוות הרינדור: עד 20 מחשבים במקביל, התמונות חוזרות כ-artifact בשם `frames` |

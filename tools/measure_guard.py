@@ -376,4 +376,19 @@ if 'archive_v33' in bpy.data.collections:
     a1,a2=bb('mzahav__m_e0a82a_0.90_0.24_'); chk('golden altar 5 tefachim N-S',a2[1]-a1[1],5/6,'Kelim 17,10 (M127)')
     chk('Ezrat Nashim floor 6 (12 half-amah steps from the chel)',bb('en__m_ffffff_0.00_0.70_tex')[1][2],6.0,'Middot 2,3; Rambam BH 6,2 (T-210)')
     chk('Ezrat Yisrael floor 13.5 exactly',e2[2],13.5,'Middot 2,3; Rambam BH 6,2 (T-210)')
+# --- v36 (T-107): two small ramps "separated from the altar by a hair" (Zevachim 62b; Rambam BH 2,14). Width/slope/branch point = model measure without source ---
+if 'kevesh_katan_sovev__m_ffffff_0.00_1.00_tex' in bpy.data.objects:
+    _mz=bpy.data.objects['mizbeach__m_ffffff_0.00_1.00_tex']; _w=[_mz.matrix_world@v.co for v in _mz.data.vertices]
+    _zs=sorted(set(round(v.z,4) for v in _w)); _ylow=min(v.y for v in _w); y1,y2=bb('yesod__m_ffffff_0.00_1.00_tex')
+    s1,s2=bb('kevesh_katan_sovev__m_ffffff_0.00_1.00_tex'); l1,l2=bb('kevesh_katan_yesod_landing__m_ffffff_0.00_1.00_tex'); v1,v2=bb('kevesh__m_ffffff_0.00_1.00_tex')
+    _ks=bpy.data.objects['kevesh_katan_sovev__m_ffffff_0.00_1.00_tex']; _ksw=[_ks.matrix_world@v.co for v in _ks.data.vertices]
+    chk('small ramp to the sovev reaches the sovev top (at its north end)',max(v.z for v in _ksw if abs(v.y-s2[1])<1e-3),_zs[1],'Zevachim 62b "shebahen ponin layesod velasovev"')
+    chk('small ramp to the yesod reaches the yesod top',l2[2],y2[2],'Zevachim 62b; Rambam BH 2,14')
+    for nm,g in (('sovev ramp - altar face',_ylow-s2[1]),('yesod landing - altar face',_ylow-l2[1]),('yesod landing - south yesod (x -85)',l1[0]+85.0)):
+        ok=0.0<g<=0.05; fails+=not ok; print(('PASS' if ok else 'FAIL'),'k\'mlo nima: %s gap'%nm,round(g,3),'(0<gap<=0.05) | Zevachim 62b; Rambam BH 2,14')
+    ok=abs(s1[0]-v2[0])<0.02 and abs(bb('kevesh_katan_yesod__m_ffffff_0.00_1.00_tex')[1][0]-v1[0])<0.02; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'small ramps go out of the kevesh (east to the sovev, west to the yesod)','| Zevachim 62b "yotzin min hakevesh"')
+    _k=bpy.data.objects['kevesh__m_ffffff_0.00_1.00_tex']; _kw=[_k.matrix_world@v.co for v in _k.data.vertices]
+    _under=min(v.z for v in _kw if v.y>_ylow-1e-3); ok=0.0<_under-_zs[1]<=0.05 and max(v.y for v in _kw if v.z<_zs[1])<_ylow; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'kevesh head does not enter the lower altar body (slab above the sovev by a hair)',round(_under-_zs[1],3),'| Rambam BH 2,13-14')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
