@@ -1,0 +1,217 @@
+{
+ "tool": "narration_tamid",
+ "version": 1,
+ "date": "2026-12-08",
+ "by": "סוכן מקורות וקריינות (סבב 8.12 לילה ו)",
+ "scope": "נוסח קריינות לאנימטיק \"תמיד של שחר\" (shots/t266_tamid_animatic_v38.json; data/avoda_path.json) – תחנות 1–8 (T-285) וסצנת ברקאי (T-225)",
+ "rules": "כל משפט עם מקור; לשון המשנה – בעברית שלנו, צמודה ללשון המקור שאומתה (data/lashon_verified.json). אין דם: \"מי זורק\" הושמט מן הפייס השני. תחנה 3 (הכתות) אינה באנימטיק – קריינות על מעבר 2→4.",
+ "t285_words": 117,
+ "t225_words": 24,
+ "stations": [
+  {
+   "task": "T-285",
+   "station": 1,
+   "key": "moked",
+   "sentence": 1,
+   "text": "בלילה שומרים הכהנים בבית המוקד, וזקני בית אב ישנים שם, ומפתחות העזרה בידם.",
+   "words": 13,
+   "source": "תמיד א,א; מידות א,ח",
+   "sources": [
+    {
+     "ref": "תמיד א,א",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    },
+    {
+     "ref": "מידות א,ח",
+     "lashon": "לא אומת",
+     "url": null
+    }
+   ],
+   "entry_id": "beit_hamoked",
+   "cue": "בית המוקד – מפתחות העזרה"
+  },
+  {
+   "task": "T-285",
+   "station": 2,
+   "key": "payis1",
+   "sentence": 1,
+   "text": "מי שרוצה לתרום את המזבח משכים וטובל, עד שלא יבוא הממונה.",
+   "words": 11,
+   "source": "תמיד א,ב",
+   "sources": [
+    {
+     "ref": "תמיד א,ב",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%90_%D7%91"
+    }
+   ],
+   "entry_id": "beit_hamoked",
+   "cue": "משכים וטובל"
+  },
+  {
+   "task": "T-285",
+   "station": 2,
+   "key": "payis1",
+   "sentence": 2,
+   "text": "הממונה בא בקריאת הגבר או סמוך לה, ואומר: מי שטבל – יבוא ויפיס.",
+   "words": 13,
+   "source": "תמיד א,ב; יומא א,ח",
+   "sources": [
+    {
+     "ref": "תמיד א,ב",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%90_%D7%91"
+    },
+    {
+     "ref": "יומא א,ח",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%99%D7%95%D7%9E%D7%90_%D7%90_%D7%97"
+    }
+   ],
+   "entry_id": "payis",
+   "cue": "מי שטבל יבוא ויפיס"
+  },
+  {
+   "task": "T-285",
+   "station": 3,
+   "key": "kitot",
+   "sentence": 1,
+   "text": "שתי כתות יוצאות באבוקות של אור סביב העזרה, ונפגשות: שלום, הכל שלום.",
+   "words": 12,
+   "source": "תמיד א,ג",
+   "sources": [
+    {
+     "ref": "תמיד א,ג",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    }
+   ],
+   "entry_id": null,
+   "cue": "שתי כתות באבוקות"
+  },
+  {
+   "task": "T-285",
+   "station": 4,
+   "key": "kiyor1",
+   "sentence": 1,
+   "text": "למי שזכה אומרים: הזהר שמא תגע בכלי עד שתקדש ידיך ורגליך מן הכיור.",
+   "words": 13,
+   "source": "תמיד א,ד",
+   "sources": [
+    {
+     "ref": "תמיד א,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    }
+   ],
+   "entry_id": "kiddush_yadayim_veraglayim",
+   "cue": "קידוש ידיים ורגליים"
+  },
+  {
+   "task": "T-285",
+   "station": 5,
+   "key": "trumat_hadeshen",
+   "sentence": 1,
+   "text": "הוא עולה לראש המזבח, חותה במחתה מן הגחלים הפנימיות, ויורד.",
+   "words": 10,
+   "source": "תמיד א,ד; ויקרא ו,ג",
+   "sources": [
+    {
+     "ref": "תמיד א,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    },
+    {
+     "ref": "ויקרא ו,ג",
+     "lashon": "לא אומת",
+     "url": null
+    }
+   ],
+   "entry_id": "trumat_hadeshen",
+   "cue": "תרומת הדשן"
+  },
+  {
+   "task": "T-285",
+   "station": 6,
+   "key": "makom_hadeshen",
+   "sentence": 1,
+   "text": "את הגחלים הוא צובר על הרצפה, רחוק מן הכבש שלושה טפחים.",
+   "words": 11,
+   "source": "תמיד א,ד",
+   "sources": [
+    {
+     "ref": "תמיד א,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    }
+   ],
+   "entry_id": "trumat_hadeshen",
+   "cue": "שלושה טפחים מן הכבש"
+  },
+  {
+   "task": "T-285",
+   "station": 7,
+   "key": "maarachot",
+   "sentence": 1,
+   "text": "אחיו מעלים את האפר אל התפוח, מסדרים את המערכה הגדולה, ומעצי תאנה יפים – מערכה שנייה לקטורת.",
+   "words": 17,
+   "source": "תמיד ב,ב; ב,ד; ב,ה",
+   "sources": [
+    {
+     "ref": "תמיד ב,ב",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2621"
+    },
+    {
+     "ref": "תמיד ב,ד",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2623"
+    },
+    {
+     "ref": "תמיד ב,ה",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2624"
+    }
+   ],
+   "entry_id": "maarachot",
+   "cue": "התפוח והמערכות"
+  },
+  {
+   "task": "T-285",
+   "station": 8,
+   "key": "payis2",
+   "sentence": 1,
+   "text": "אמר להם הממונה: בואו והפיסו – מי שוחט, מי מדשן את המזבח הפנימי, מי מדשן את המנורה.",
+   "words": 17,
+   "source": "תמיד ג,א",
+   "sources": [
+    {
+     "ref": "תמיד ג,א",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2625"
+    }
+   ],
+   "entry_id": "payis",
+   "cue": "הפייס השני"
+  }
+ ],
+ "barkai": {
+  "task": "T-225",
+  "station": 9,
+  "key": "barkai",
+  "sentence": 1,
+  "text": "אמר להם הממונה: צאו וראו אם הגיע זמן השחיטה. הרואה אומר: ברקאי. מתיא בן שמואל אומר: האיר פני כל המזרח עד שבחברון? – הן.",
+  "words": 24,
+  "source": "תמיד ג,ב",
+  "sources": [
+   {
+    "ref": "תמיד ג,ב",
+    "lashon": "אומת",
+    "url": "https://www.mishnah.org/?p=2626"
+   }
+  ],
+  "entry_id": "payis",
+  "cue": "ברקאי"
+ }
+}

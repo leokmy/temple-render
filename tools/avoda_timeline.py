@@ -71,6 +71,20 @@ fs, F = 0.0, {}
 for s in ST:
     F[s['key']] = (round(fs, 2), round(fs + secs[s['key']], 2)); fs += secs[s['key']]
 
+# ---- לשון המקורות: מה שאומת מול מקור פתוח – data/lashon_verified.json (T-222, 8.12.2026) ----
+_LV = os.path.join(ROOT, 'data', 'lashon_verified.json')
+LV = json.load(open(_LV, encoding='utf-8'))['refs'] if os.path.exists(_LV) else {}
+def lashon_of(src):
+    ok, no = [], []
+    for r in src:
+        base = r.split(' (')[0].strip()
+        (ok if base in LV else no).append(base if base in LV else r)
+    if not ok: return 'לא אומת', []
+    txt = 'אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
+    return txt, [dict(ref=k, quote=LV[k]['quote'], url=LV[k]['url']) for k in ok]
+for an in ANCHORS:
+    an['lashon'], an['lashon_src'] = lashon_of(an['src'])
+
 C = Checks('avoda_timeline')
 C.flag('B1', 'סדר התחנות זהה ל-avoda_path', [s['n'] for s in ST] == list(range(1, len(ST) + 1)), '%d תחנות, n רציף' % len(ST), None, AP.get('order_source'))
 C.flag('B2', 'תרומת הדשן לפני עלות השחר', T['trumat_hadeshen'][1] <= 0, 'מסתיימת ' + rel(T['trumat_hadeshen'][1]), None, 'יומא א,ח; תמיד א,ב')
@@ -90,12 +104,12 @@ for s in ST:
     k = s['key']
     out_st.append(dict(n=s['n'], key=k, title=s['title'], phase=s['phase'], src=s['src'], entry=s.get('entry'), shot=s.get('shot') if on_film(s) else None,
                        show=on_film(s), text_only=(k == 'zrika'), start_min=T[k][0], end_min=T[k][1], estimate=True, basis=DUR.get(k, (0, ''))[1],
-                       film_start=F[k][0], film_end=F[k][1], lashon=s.get('lashon', 'לא אומת')))
+                       film_start=F[k][0], film_end=F[k][1], lashon=lashon_of(s['src'])[0], lashon_src=lashon_of(s['src'])[1]))
 for an in ANCHORS:
     an['minute'] = (T0 if an['at'] == 'trumat_hadeshen' else 0.0 if an['at'] == 'barkai' else T['shaar_heichal'][1] if an['at'] == 'shaar_heichal_end' else None)
 rep = dict(tool='avoda_timeline', task='T-252', model=model_version(), title='ציר הזמן של תמיד של שחר – משוער',
            units='דקות מעלות השחר ("האיר פני כל המזרח" = 0); film_* בשניות', film_seconds=FILM, wait_before_dawn=WAIT_DAWN,
-           lashon='לשון המקורות לא אומתה (ספריא חסומה מן המכולה); המשכים – הערכת מודל לסרט ולסיור, לא הלכה.',
+           lashon='לשון המשנה אומתה מול מקור פתוח רק במה שמסומן "אומת" (data/lashon_verified.json, עם קישור); השאר – לא אומת. המשכים – הערכת מודל לסרט ולסיור, לא הלכה.',
            no_blood=AP.get('no_blood'), anchors=ANCHORS, stations=out_st, summary=C.summary(), checks=C.items)
 
 # ---------------- ציור ----------------
@@ -144,7 +158,7 @@ for i, s in enumerate(out_st):
     film = ('%.0f–%.0f ש׳' % (s['film_start'], s['film_end'])) if s['show'] else ('טקסט' if s['text_only'] else '—')
     S.text(colx, y, '%d. %s' % (s['n'], s['title'][:44]), 14, COL['ink'], 'right', 'bold')
     S.text(colx - 420, y, '%s · %s · %s' % (s['src'][0], rel(s['start_min']), film), 12, COL['grey'], 'right')
-S.text(W - 50, H - 14, 'ש׳ = זמן מסך בסרט (%.0f ש׳ סה"כ) · לשון המקורות לא אומתה · tools/avoda_timeline.py (T-252) · גופן: %s' % (FILM, 'BA Vilna' if S.vilna else 'גופן מערכת'), 12, COL['grey'], 'right')
+S.text(W - 50, H - 14, 'ש׳ = זמן מסך בסרט (%.0f ש׳ סה"כ) · לשון העוגנים אומתה (data/lashon_verified.json) · tools/avoda_timeline.py (T-252) · גופן: %s' % (FILM, 'BA Vilna' if S.vilna else 'גופן מערכת'), 12, COL['grey'], 'right')
 
 png = S.save(OUT + '.svg', OUT + '.png')
 rep['svg'], rep['png'] = os.path.relpath(OUT + '.svg', ROOT), (os.path.relpath(png, ROOT) if png else None)

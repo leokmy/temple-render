@@ -558,5 +558,75 @@
   "entry_id": "mizbeach",
   "source": "יומא כא:",
   "cue": "עשן המערכה"
+ },
+ {
+  "scene": "תמיד-1",
+  "sentence": 1,
+  "entry_id": "beit_hamoked",
+  "source": "תמיד א,א; מידות א,ח",
+  "cue": "בית המוקד – מפתחות העזרה"
+ },
+ {
+  "scene": "תמיד-2",
+  "sentence": 1,
+  "entry_id": "beit_hamoked",
+  "source": "תמיד א,ב",
+  "cue": "משכים וטובל"
+ },
+ {
+  "scene": "תמיד-2",
+  "sentence": 2,
+  "entry_id": "payis",
+  "source": "תמיד א,ב; יומא א,ח",
+  "cue": "מי שטבל יבוא ויפיס"
+ },
+ {
+  "scene": "תמיד-3",
+  "sentence": 1,
+  "entry_id": null,
+  "source": "תמיד א,ג",
+  "cue": "שתי כתות באבוקות"
+ },
+ {
+  "scene": "תמיד-4",
+  "sentence": 1,
+  "entry_id": "kiddush_yadayim_veraglayim",
+  "source": "תמיד א,ד",
+  "cue": "קידוש ידיים ורגליים"
+ },
+ {
+  "scene": "תמיד-5",
+  "sentence": 1,
+  "entry_id": "trumat_hadeshen",
+  "source": "תמיד א,ד; ויקרא ו,ג",
+  "cue": "תרומת הדשן"
+ },
+ {
+  "scene": "תמיד-6",
+  "sentence": 1,
+  "entry_id": "trumat_hadeshen",
+  "source": "תמיד א,ד",
+  "cue": "שלושה טפחים מן הכבש"
+ },
+ {
+  "scene": "תמיד-7",
+  "sentence": 1,
+  "entry_id": "maarachot",
+  "source": "תמיד ב,ב; ב,ד; ב,ה",
+  "cue": "התפוח והמערכות"
+ },
+ {
+  "scene": "תמיד-8",
+  "sentence": 1,
+  "entry_id": "payis",
+  "source": "תמיד ג,א",
+  "cue": "הפייס השני"
+ },
+ {
+  "scene": "תמיד-9",
+  "sentence": 1,
+  "entry_id": "payis",
+  "source": "תמיד ג,ב",
+  "cue": "ברקאי"
  }
 ]
