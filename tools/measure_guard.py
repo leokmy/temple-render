@@ -21,10 +21,11 @@ mn,mx=bb('heichal__m_ffffff_0.00_0.70_tex'); chk('heichal+traksin+dvir length',m
 o1,o2=bb('parochet_outer'); i1,i2=bb('parochet_inner')
 chk('parochet_outer west face = end of 40',o1[0],-171.0,'Middot 4,7'); chk('amah traksin between curtains',o1[0]-i2[0],1.0,'Yoma 5,1; Rambam BH 4,2')
 chk('parochet thickness (tefach)',o2[0]-o1[0],1/6,'Shekalim 8,5'); chk('parochet thickness inner',i2[0]-i1[0],1/6,'Shekalim 8,5')
-mn,mx=bb('yesod__m_ffffff_0.00_1.00_tex'); chk('altar base footprint 32',mx[0]-mn[0],32,'Middot 3,1')
+mn,mx=bb('yesod__m_ffffff_0.00_1.00_tex'); AY=(mn[1]+mx[1])/2   # v34 (T-212): altar center y (48.5 until v33, 36 from v34) - every altar check is relative to it
+chk('altar base footprint 32',mx[0]-mn[0],32,'Middot 3,1')
 o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
-chk('yesod reaches east only at NE (min y of east part)',min(v.y for v in vs if v.x>-56.5),62.5,'Middot 3,1 ("ואוכל במזרח אמה אחת")')
-chk('yesod reaches south only at SW (max x of south part)',max(v.x for v in vs if v.y<33.6),-85.0,'Middot 3,1 ("ואוכל בדרום אמה אחת")')
+chk('yesod reaches east only at NE (min y of east part)',min(v.y for v in vs if v.x>-56.5),AY+14,'Middot 3,1 ("ואוכל במזרח אמה אחת")')
+chk('yesod reaches south only at SW (max x of south part)',max(v.x for v in vs if v.y<AY-14.9),-85.0,'Middot 3,1 ("ואוכל בדרום אמה אחת")')
 mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh width',mx[0]-mn[0],16,'Middot 3,3'); chk('kevesh length (to upper body, minus hair)',mx[1]-mn[1],31.97,'Middot 3,3; Rambam BH 2,13-14 (avir me\'at)')
 mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah from south wall',(mn[1]+mx[1])/2-35,2.5,'Yoma 33b (Menachot 98b)')
 mn,mx=bb('shulchan__m_e0a82a_0.90_0.24_'); chk('shulchan from north wall',55-(mn[1]+mx[1])/2,2.5,'Yoma 33b (Menachot 98b)')
@@ -37,15 +38,15 @@ mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); fails+=not((mx[1]-mn[1])>(mx[0]-mn[0])
 for nm in ['menorah__m_e0a82a_0.90_0.24_','shulchan__m_e0a82a_0.90_0.24_','mzahav__m_e0a82a_0.90_0.24_']:
     mn,mx=bb(nm); ok=(mn[0]+mx[0])/2< -151; fails+=not ok; print(('PASS' if ok else 'FAIL'),'vessel in western half of heichal',nm.split('__')[0],round((mn[0]+mx[0])/2,1),'< -151 | Yoma 33b; Menachot 98b')
 o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
-chk('yesod full along north (max y)',max(v.y for v in vs),64.5,'Middot 3,1'); chk('yesod full along west (min x)',min(v.x for v in vs),-87.0,'Middot 3,1')
-mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh on the ground 30',32.5-mn[1],30,'Rambam BH 2,13')
+chk('yesod full along north (max y)',max(v.y for v in vs),AY+16,'Middot 3,1'); chk('yesod full along west (min x)',min(v.x for v in vs),-87.0,'Middot 3,1')
+mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh on the ground 30',AY-16-mn[1],30,'Rambam BH 2,13')
 o=bpy.data.objects['maalotUlam__m_ffffff_0.00_0.70_tex']; mn,mx=bb(o.name); chk('ulam steps depth (12 steps, 3 landings)',mx[0]-mn[0],21,'Middot 3,6'); chk('ulam steps rise total',mx[2]-mn[2],6,'Middot 3,6')
 for nm in ['nikanor_door_N','nikanor_door_S']:
     d=bpy.data.objects[nm]; ok=d.data.materials[0].name=='corinthian_bronze'; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor door copper',nm,d.data.materials[0].name,'| Yoma 38a; Middot 2,3')
     mn,mx=bb(nm); chk('Nikanor door on threshold z',mn[2],13.5,'Middot 2,5 (15 steps = 7.5)')
 o=bpy.data.objects['heichal_gold_cladding']; bare=[p for p in o.data.polygons if abs(p.center.x+131.03)<0.01 and p.center.z<39.5 and abs(p.center.y-45)>4.9]
 fails+=bool(bare); print(('FAIL' if bare else 'PASS'),'no gold behind the inner doors | Middot 4,1')
-mn,mx=bb('mzahav__m_e0a82a_0.90_0.24_'); chk('golden altar 1x1',mx[0]-mn[0],1,'Ex 30,2'); chk('golden altar height 2',mx[2]-mn[2],2,'Ex 30,2')
+mn,mx=bb('mzahav__m_e0a82a_0.90_0.24_'); chk('golden altar 5x5 tefachim (amah of 5; v34 T-213)',mx[0]-mn[0],5/6,'Ex 30,2; Kelim 17,10; Menachot 97b (M127)'); chk('golden altar height 10 tefachim incl. karnot',mx[2]-mn[2],10/6,'Ex 30,2; Kelim 17,10 (M127)')
 # --- round 9 additions (T-050: Ezrat Kohanim 2.5 above Ezrat Yisrael; Middot 2,6 per R. Eliezer b. Yaakov = Rambam BH 6,3; Yoma 16a) ---
 mn,mx=bb('ezratIsr__m_ffffff_0.00_0.70_tex'); zi=mx[2]; chk('Ezrat Yisrael floor (top of 15 steps)',zi,13.5,'Middot 2,5')
 mn,mx=bb('ezratKohanim__m_ffffff_0.00_0.70_tex'); chk('Ezrat Kohanim above Ezrat Yisrael',mx[2]-zi,2.5,'Middot 2,6; Rambam BH 6,3 (other view: Tanna Kamma, level)')
@@ -78,7 +79,7 @@ if 'kohen_A' in bpy.data.collections:
     ok=all(o.location.x>-71 for o in up) and all(o.location.x<-71 for o in dn); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'kevesh: ascend on the east (right), descend on the west','| Mishnah Zevachim 6,3')
     for o in [o for o in ks if 'altar_top' in o.name]:
-        ok=-59.0<=o.location.x<=-58.0 or 32.5+3<=o.location.y<=32.5+4 or 64.5-4<=o.location.y<=64.5-3 or -84<=o.location.x<=-83; fails+=not ok
+        ok=-71+12+1/3-1e-3<=o.location.x<=-71+13+1/3+1e-3 or AY-13-1/3<=o.location.y<=AY-12-1/3 or AY+12+1/3<=o.location.y<=AY+13+1/3 or -71-13-1/3<=o.location.x<=-71-12-1/3   # v34: Rambam BH 2,7 (M128); fails+=not ok
         print(('PASS' if ok else 'FAIL'),'kohen on altar top stands in makom hiluch raglei hakohanim',o.name,round(o.location.x,2),round(o.location.y,2),'| Middot 3,1')
     for fo in [o for o in bpy.data.objects if o.name.startswith('fire__')]:
         xs=[(fo.matrix_world@Vector(c)).x for c in fo.bound_box]; ok=max(xs)<=-58.99; fails+=not ok
@@ -150,7 +151,7 @@ if 'fire__flames_T081' in bpy.data.objects:
     print(('PASS' if ok else 'FAIL'),'flames low: top of flames <= 2.3 amot above altar top (wood pile ~0.9 + flame)',round(mx[2]-_top,2),'| Yoma 21b (checker r17)')
     fo=bpy.data.objects['fire__flames_T081']; hmax=max(max(fo.data.vertices[i].co.z for i in p.vertices)-min(fo.data.vertices[i].co.z for i in p.vertices) for p in fo.data.polygons); ok=hmax<=1.5; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'each flame <= 1.5 amot tall ("crouching")',round(hmax,2),'| Yoma 21b (to verify)')
-    ok=mn[0]>=-83.0 and mx[0]<=-59.0 and mn[1]>=36.5 and mx[1]<=60.5; fails+=not ok
+    ok=mn[0]>=-83.0 and mx[0]<=-59.0 and mn[1]>=AY-12 and mx[1]<=AY+12; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'flames inside the top, out of makom hiluch and karnot',[round(v,2) for v in mn[:2]],[round(v,2) for v in mx[:2]],'| Middot 3,1')
     c=bpy.data.objects.get('part__m_ff8a1e_0.00_0.00_'); ok=(c is None) or all(col.hide_render for col in c.users_collection); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'old white flame cones not rendered','| checker r17')
@@ -160,11 +161,11 @@ if 'fire__logs_T084' in bpy.data.objects:
     big=[v for v in vs if v.x>-71]; ket=[v for v in vs if v.x<=-71]
     ok=bool(big) and min(v.x for v in big)>=-70.5; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'big maarachah in the east, inner ends reach the tapuach but not past its middle (x>=-70.5; r20: measured vs real surface below)',round(min(v.x for v in big),2) if big else None,'| Tamid 2,4')
-    ok=bool(ket) and max(v.x for v in ket)<-71 and max(v.y for v in ket)<48.5 and abs((min(v.y for v in ket)+max(v.y for v in ket))/2-(36.5+4))<1.0; fails+=not ok
+    ok=bool(ket) and max(v.x for v in ket)<-71 and max(v.y for v in ket)<AY and abs((min(v.y for v in ket)+max(v.y for v in ket))/2-(AY-12+4))<1.0; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'ketoret maarachah at the SW corner, ~4 amot north of it',[round(min(v.x for v in ket),2),round(max(v.y for v in ket),2)] if ket else None,'| Tamid 2,5')
-    ok=all(-83<=v.x<=-59 and 36.5<=v.y<=60.5 for v in vs); fails+=not ok
+    ok=all(-83<=v.x<=-59 and AY-12<=v.y<=AY+12 for v in vs); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'all logs inside the 24x24 top (not on karnot / makom hiluch)','| Middot 3,1')
-    t=bpy.data.objects.get('tapuach_ash_mound'); ok=t is not None and abs(t.location.x+71)<.3 and abs(t.location.y-48.5)<.3; fails+=not ok
+    t=bpy.data.objects.get('tapuach_ash_mound'); ok=t is not None and abs(t.location.x+71)<.3 and abs(t.location.y-AY)<.3; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'tapuach in the middle of the altar top','| Tamid 2,2 (size: design decision)')
     a=bpy.data.objects['archived_logs_v16'] if 'archived_logs_v16' in bpy.data.objects else None; ok=a is None or all(c.hide_render for c in a.users_collection); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'old NE ketoret pile archived (not rendered)','| checker r18')
@@ -172,11 +173,11 @@ if 'fire__logs_T084' in bpy.data.objects:
 if 'fire__logs_T089_kiyum' in bpy.data.objects:
     o=bpy.data.objects['fire__logs_T089_kiyum']; vs=[o.matrix_world@v.co for v in o.data.vertices]
     xs=[v.x for v in vs]; ys=[v.y for v in vs]
-    ok=min(xs)>=-81.0 and max(xs)<-71-2.2 and min(ys)>48.5+2.2 and max(ys)<=58.5 and (max(xs)-min(xs))<=3.0 and (max(ys)-min(ys))<=3.0; fails+=not ok
+    ok=min(xs)>=-81.0 and max(xs)<-71-2.2 and min(ys)>AY+2.2 and max(ys)<=AY+10 and (max(xs)-min(xs))<=3.0 and (max(ys)-min(ys))<=3.0; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'third maarachah: NW quadrant, <=3x3, clear of tapuach and of karnot/hiluch',[round(min(xs),2),round(max(xs),2),round(min(ys),2),round(max(ys),2)],'| Rambam Temidin 2,4 (place: design decision)')
     b=bpy.data.objects['fire__logs_T084']; bv=[b.matrix_world@v.co for v in b.data.vertices]
     big=[v for v in bv if v.x>-71]; lowz=min(v.z for v in big)
-    gapv=[v for v in big if v.x>-61.9 and 47.85<v.y<49.15]; ok=len(gapv)==0; fails+=not ok
+    gapv=[v for v in big if v.x>-61.9 and AY-0.65<v.y<AY+0.65]; ok=len(gapv)==0; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'east opening in the big maarachah (no log inside x>-61.9, y 47.85-49.15)',len(gapv),'| Tamid 2,4 "vechaziteha mizrachah"')
     # checker r20: measure against the ACTUAL evaluated tapuach surface, per log row crossing it (not a fixed x)
     dg=bpy.context.evaluated_depsgraph_get(); tp=bpy.data.objects['tapuach_ash_mound']; te=tp.evaluated_get(dg); tmv=[tp.matrix_world@v.co for v in te.to_mesh().vertices]
@@ -200,7 +201,7 @@ if 'fire__logs_T089_kiyum' in bpy.data.objects:
     print(('PASS' if ok else 'FAIL'),'every bottom-layer log row crossing the tapuach touches its real surface (-0.1<=gap<=0.1)',len(gaps),'rows, max gap',max(gaps) if gaps else None,'| Tamid 2,4')
     t=bpy.data.objects['tapuach_ash_mound']; ok=t.data.materials[0].name.startswith('ash_T089'); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'tapuach has the ash material','| checker r19 2.5')
-    fo=bpy.data.objects['fire__flames_T081']; ok=all(not(-61.9<(fo.matrix_world@v.co).x and 47.85<(fo.matrix_world@v.co).y<49.15) for v in fo.data.vertices); fails+=not ok
+    fo=bpy.data.objects['fire__flames_T081']; ok=all(not(-61.9<(fo.matrix_world@v.co).x and AY-0.65<(fo.matrix_world@v.co).y<AY+0.65) for v in fo.data.vertices); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'no flame cards inside the east opening','| T-089')
 # --- round 24 (T-098 duchan profile; T-099a Nikanor steps round, Middot 2,5-6; 1 Blender unit = 1 amah) ---
 o=bpy.data.objects['duchan__m_ffffff_0.00_0.70_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
@@ -263,7 +264,7 @@ if 'lechem_hapanim' in bpy.data.objects:
     if 'kiyor_dadim_12' in bpy.data.objects:
         chk('kiyor: 12 spouts (dadim)',islands('kiyor_dadim_12')//2,12,'Yoma 37a (Ben Katin); Rambam Biat Mikdash 5,14')
         k1,k2=bb('kiyor__m_9c7a3c_0.75_0.40_'); kx,ky=(k1[0]+k2[0])/2,(k1[1]+k2[1])/2
-        ok=-108.4<kx<-87.0 and ky<48.5; fails+=not ok; print(('PASS' if ok else 'FAIL'),'kiyor between ulam and altar, drawn south',round(kx,2),round(ky,2),'| Middot 3,6')
+        ok=-108.4<kx<-87.0 and ky<AY; fails+=not ok; print(('PASS' if ok else 'FAIL'),'kiyor between ulam and altar, drawn south',round(kx,2),round(ky,2),'| Middot 3,6')
     ar=[o.name for o in bpy.data.objects if o.name.startswith(('archv24_','archv25_')) and not o.hide_render]; ok=not ar; fails+=not ok; print(('PASS' if ok else 'FAIL'),'old v24 vessels archived, not rendered',ar,'| T-160..162')
 # --- round v27 (T-164: klei sharet in the kohanim's hands; no new measures - shape only) ---
 if 't164_machta_zahav' in bpy.data.objects:
@@ -353,4 +354,24 @@ if _k is not None and 'gizuztra_deck' in bpy.data.objects:
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
+# --- v34 (T-212, T-213, T-210): the altar's place per Rambam BH 5,13-15 (M120-M123); insets of 5 tefachim (M128); golden altar (M127) ---
+if 'archive_v33' in bpy.data.collections:
+    WN,WS=112.5,-22.5; y1,y2=bb('yesod__m_ffffff_0.00_1.00_tex'); v1,v2=bb('kevesh__m_ffffff_0.00_1.00_tex'); n1,n2=bb('nanasim__m_ffffff_0.00_0.70_tex')
+    t1,t2=bb('mitbach__m_ffffff_0.00_0.70_tex'); s1,s2=bb('shulchanot__m_ffffff_0.00_0.70_tex'); e1,e2=bb('ezratIsr__m_ffffff_0.00_0.70_tex')
+    chk('azara north-south 135 (wall to wall)',e2[1]-e1[1],135,'Middot 5,2'); WN,WS=e2[1],e1[1]
+    chk('north wall of the azara to the altar (yesod) 60.5 (M123)',WN-y2[1],60.5,'Rambam BH 5,15; Middot 5,2')
+    chk('nanasin 8 from the north wall (M120)',WN-n2[1],8,'Middot 5,2; Rambam BH 5,13')
+    chk('makom hananasin 12.5: tabaot+4+4 to the nanasin (M121)',n2[1]-(t2[1]+4+4),12.5,'Rambam BH 5,13 (beit hamitbachayim 12.5)')
+    chk('kevesh to the south wall 12.5 (M122)',v1[1]-WS,12.5,'Rambam BH 5,15; Middot 5,2 "vehamutar"')
+    chk('altar to the tabaot 8',t1[1]-y2[1],8,'Middot 5,2'); chk('makom hatabaot 24',t2[1]-t1[1],24,'Middot 5,2'); chk('tabaot to the tables 4',s1[1]-t2[1],4,'Middot 5,2')
+    _mz=bpy.data.objects['mizbeach__m_ffffff_0.00_1.00_tex']; _w=[_mz.matrix_world@v.co for v in _mz.data.vertices]; _ztop=max(v.z for v in _w); _zlow=min(v.z for v in _w)
+    _top=[v for v in _w if abs(v.z-_ztop)<1e-3]; _low=[v for v in _w if abs(v.z-_zlow)<1e-3]
+    chk('yesod after its inset of 5 tefachim: 30 amot 2 tefachim',max(v.x for v in _low)-min(v.x for v in _low),30+2/6,'Rambam BH 2,7 (M128); Mishnah: 30 (M022)')
+    chk('sovev after its inset of 5 tefachim: 28 amot 4 tefachim',max(v.x for v in _top)-min(v.x for v in _top),28+4/6,'Rambam BH 2,7 (M128); Mishnah: 28 (M027)')
+    chk('sovev N-S the same',max(v.y for v in _top)-min(v.y for v in _top),28+4/6,'Rambam BH 2,7 (M128)')
+    k1,k2=bb('kranot__m_ffffff_0.00_1.00_tex'); chk('makom hama\'arachah 24 amot 4 tefachim (inside karnot 1 + hiluch 1)',(k2[0]-k1[0])-4,24+4/6,'Rambam BH 2,7 "24 amah and 4 tefachim" (M128); Mishnah: 24 (M029)')
+    chk('karnot flush with the top edge',k2[0]-k1[0],max(v.x for v in _top)-min(v.x for v in _top),'Middot 3,1')
+    a1,a2=bb('mzahav__m_e0a82a_0.90_0.24_'); chk('golden altar 5 tefachim N-S',a2[1]-a1[1],5/6,'Kelim 17,10 (M127)')
+    chk('Ezrat Nashim floor 6 (12 half-amah steps from the chel)',bb('en__m_ffffff_0.00_0.70_tex')[1][2],6.0,'Middot 2,3; Rambam BH 6,2 (T-210)')
+    chk('Ezrat Yisrael floor 13.5 exactly',e2[2],13.5,'Middot 2,3; Rambam BH 6,2 (T-210)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

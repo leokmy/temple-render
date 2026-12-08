@@ -54,7 +54,7 @@ VESSELS = [
          ghost=(X_MID - 6, Y_N - OFF_S), ghost_axis='x'),
     dict(key='menorah', he='המנורה', obj='menorah__m_e0a82a_0.90_0.24_', size=None, size_src='גובה 18 טפחים – מנחות כח,ב (לא נבדק כאן)',
          ghost=(X_MID - 6, Y_S + OFF_M), ghost_axis='y'),
-    dict(key='mzahav', he='מזבח הזהב', obj='mzahav__m_e0a82a_0.90_0.24_', size=(1, 1), size_src='שמות ל,ב: "אמה ארכו ואמה רחבו"',
+    dict(key='mzahav', he='מזבח הזהב', obj='mzahav__m_e0a82a_0.90_0.24_', size=(5 / 6, 5 / 6), size_src='שמות ל,ב: "אמה ארכו ואמה רחבו" – באמה בת 5 טפחים (כלים יז,י; מנחות צז,ב; M127): 5×5 טפחים',
          ghost=(X_MID - 4, Y_C), ghost_axis='x'),
 ]
 

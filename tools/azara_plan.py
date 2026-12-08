@@ -69,10 +69,14 @@ nan_c = None if O['nanasim'] is None else (Y0('nanasim') + Y1('nanasim')) / 2
 d_wall = sub(WALL_N, Y1('nanasim'))
 C.measure('A17', 'מן הננסין לכותל העזרה', d_wall, 8, TOL, None, NOTE_M52,
           note='קו הננסין לפי חשבון המשנה: %s; הננסין במודל %s–%s. השולחנות תופסים 2 אמות מתוך ה-4' % (f2(nan_line), f2(Y0('nanasim')), f2(Y1('nanasim'))))
-if C.items[-1]['status'] == 'FAIL': C.items[-1]['status'] = 'WARN'
+C.items[-1]['measure_id'] = 'M120'; C.items[-1]['source'] = CAT.src('M120') or 'מידות ה,ב; רמב"ם בית הבחירה ה,יג'
+if C.items[-1]['status'] == 'FAIL' and not CAT.v('M120'): C.items[-1]['status'] = 'WARN'
 rem = sub(Y0('kevesh'), WALL_S)
-C.flag('A18', 'המותר (135 פחות 110) – בין הכבש לכותל ובמקום הננסין', True,
-       'בין הכבש לכותל הדרומי %s; המשנה מחלקת 25 אמות בין שני המקומות, והמודל נותן את כולן לדרום' % f2(rem), None, NOTE_M52, status='INFO')
+# v34 (T-212): חלוקת המותר לפי הרמב"ם (בית הבחירה ה,יג–טו): 12.5 בין הכבש לכותל הדרומי ו-12.5 מקום הננסין (בית המטבחיים)
+C.measure('A18', 'בין הכבש לכותל הדרומי (מחצית המותר)', rem, CAT.v('M122') or 12.5, TOL, 'M122', CAT.src('M122') or 'רמב"ם בית הבחירה ה,טו')
+C.measure('A23', 'מכותל העזרה הצפוני עד כותל המזבח', sub(WALL_N, Y1('yesod')), CAT.v('M123') or 60.5, TOL, 'M123', CAT.src('M123') or 'רמב"ם בית הבחירה ה,טו')
+C.measure('A24', 'מקום הננסין (בית המטבחיים)', sub(Y1('nanasim'), (Y1('tabaot') or 0) + 8), CAT.v('M121') or 12.5, TOL, 'M121', CAT.src('M121') or 'רמב"ם בית הבחירה ה,יג',
+          note='מן הטבעות 4 לשולחנות ו-4 לננסין (מידות ה,ב), ומשם 12.5 עד הננסין')
 # הכיור
 K = O['kiyor']; KM = O['mukheni']
 if K:
@@ -115,16 +119,17 @@ if O['maalot']:
     for k in range(1, 12):
         x = X0('maalot') + k * (X1('maalot') - X0('maalot')) / 12; S.line(*P(x, Y0('maalot')), *P(x, Y1('maalot')), COL['grey'], 0.8)
     lab((X0('maalot') + X1('maalot')) / 2, Y1('maalot') + 1.2, '12 מעלות', 13)
-R(O['tabaot'], '#d9ccb0'); lab(-71, 84.5, 'מקום הטבעות', 15); lab(-71, 81, 'בית המטבחיים', 12, COL['grey'])
-R(O['shulchanot'], COL['stone2']); lab(-71, 98, 'שולחנות', 12)
-R(O['nanasim'], COL['ink']); lab(-71, 107.5, 'ננסין', 12)
-R(O['kevesh'], COL['stone2']); lab(-71, 17, 'הכבש', 15, w='bold')
+R(O['tabaot'], '#d9ccb0'); _ty = (Y0('tabaot') + Y1('tabaot')) / 2; lab(-71, _ty, 'מקום הטבעות', 15); lab(-71, _ty - 3.5, 'בית המטבחיים', 12, COL['grey'])
+R(O['shulchanot'], COL['stone2']); lab(-71, Y1('shulchanot') + 1.2, 'שולחנות', 12)
+R(O['nanasim'], COL['ink']); lab(-71, Y1('nanasim') + 1.7, 'ננסין', 12)
+if O['nanasim'] and O['tabaot']: R([[X0('tabaot'), Y1('tabaot') + 8, 0], [X1('tabaot'), Y1('nanasim'), 0]], COL['blue'], None, op=0.06); lab(-71, (Y1('tabaot') + 8 + Y1('nanasim')) / 2, 'מקום הננסין 12.5', 12, COL['blue'])
+R(O['kevesh'], COL['stone2']); lab(-71, (Y0('kevesh') + Y0('yesod')) / 2, 'הכבש', 15, w='bold')
 R(O['yesod'], COL['stone']); R(O['mizbeach'], COL['stone2'])
 if O['kranot']:
     kx0, ky0, kx1, ky1 = O['kranot'][0][0], O['kranot'][0][1], O['kranot'][1][0], O['kranot'][1][1]
     for (x, y) in [(kx0, ky0), (kx1 - 1, ky0), (kx0, ky1 - 1), (kx1 - 1, ky1 - 1)]: R([[x, y, 0], [x + 1, y + 1, 0]], COL['grey'])
-lab(-71, 49.5, 'המזבח', 18, w='bold')
-if O['sikra']: lab(-71, 45.5, 'חוט הסיקרא', 11, COL['red'])
+_ay = (Y0('yesod') + Y1('yesod')) / 2; lab(-71, _ay + 1, 'המזבח', 18, w='bold')
+if O['sikra']: lab(-71, _ay - 3, 'חוט הסיקרא', 11, COL['red'])
 if K:
     (x0, y0), (x1, y1) = P(K[0][0], K[1][1]), P(K[1][0], K[0][1]); S.circle((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, COL['bronze'], COL['ink'])
     R(KM, COL['bronze'], op=0.6); lab((K[0][0] + K[1][0]) / 2, K[0][1] - 3.3, 'הכיור', 14, w='bold')
@@ -141,7 +146,7 @@ c, col = st('A1'); S.dim(*P(X0('yesod'), yd), *P(X1('yesod'), yd), f2(c['measure
 # שרשרת צפון-דרום (מידות ה,ב) לאורך x=-50
 xc = -50.5
 chain = [('A18', WALL_S, Y0('kevesh'), None), ('A13', Y0('kevesh'), Y1('yesod'), None), ('A14', Y1('yesod'), Y0('tabaot'), None), ('A15', Y0('tabaot'), Y1('tabaot'), None),
-         ('A16', Y1('tabaot'), Y0('shulchanot'), None), ('A17', Y1('nanasim'), WALL_N, None)]
+         ('A16', Y1('tabaot'), Y0('shulchanot'), None), ('A24', (Y1('tabaot') or 0) + 8, Y1('nanasim'), None), ('A17', Y1('nanasim'), WALL_N, None)]
 for cid, ya, yb, _ in chain:
     if ya is None or yb is None: continue
     c, col = st(cid); val = c.get('measured') if c.get('measured') is not None else (yb - ya)
@@ -158,7 +163,8 @@ S.text(PXR - 10, 158, 'בדיקה: %s' % ' · '.join('%s %d' % kv for kv in C.su
 yy = legend_checks(S, C.items, PXR - 10, 196, W - 900, size=15, cols=1)
 NOTES = ['WARN – מידה ממשנה שאינה עדיין בקטלוג, או פרשנות פתוחה; INFO – דוח בלבד. FAIL – סטייה ממידה בקטלוג מעל %s אמה.' % f2(TOL),
          'A21: הכיור "בין האולם ולמזבח ומשוך כלפי הדרום" (מידות ג,ו). אם יצא לגמרי מרוחב המזבח – ראו זבחים נט,א; דוח בלבד.',
-         'A3–A4: מ-v33 המזבח 58 טפחים לפי הרמב"ם (יסוד 5, סובב 30, עוד 18, קרן 5); ראש המזבח בגובה הכבש (T-202).']
+         'A3–A4: מ-v33 המזבח 58 טפחים לפי הרמב"ם (יסוד 5, סובב 30, עוד 18, קרן 5); ראש המזבח בגובה הכבש (T-202).',
+         'A18, A23, A24: מ-v34 המזבח 60.5 מן הכותל הצפוני, 12.5 מן הכבש לכותל הדרומי ומקום הננסין 12.5 (רמב"ם ה,יג–טו; T-212).']
 for i, t in enumerate(NOTES): S.text(PXR - 10, yy + 20 + i * 26, t, 14, COL['grey'], 'right')
 S.text(PXR - 10, 1048, 'גופן: %s · tools/azara_plan.py (T-186)' % ('BA Vilna' if S.vilna else 'גופן מערכת (BA Vilna פרטי – לא במאגר)'), 13, COL['grey'], 'right')
 
