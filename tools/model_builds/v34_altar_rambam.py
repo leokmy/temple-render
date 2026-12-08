@@ -169,6 +169,22 @@ for o in list(bpy.data.objects):
                 nl += set_coord(o, A['idx'], 2, A['mx'][2], A['mx'][2] - 0.01) > 0; break
     o.data.update()
     if nl: lowered.append((o.name, nl))
+# מעבר שני (קירות שאינם רצף תיבות, למשל שער ניקנור): כל קודקוד של הקיר בגובה ראש נדבך הזהב ובתוך טביעת הנדבך – יורד 0.01
+done = {n for n, _ in lowered}
+for g in list(bpy.data.objects):
+    if g.type != 'MESH' or g.hide_render or not g.name.endswith('__m_e0a82a_0.90_0.24_'): continue
+    gw = [g.matrix_world @ v.co for v in g.data.vertices]
+    if not gw: continue
+    gz = max(w.z for w in gw); gx0, gx1 = min(w.x for w in gw), max(w.x for w in gw); gy0, gy1 = min(w.y for w in gw), max(w.y for w in gw)
+    pre = g.name.split('__m_')[0]
+    for o in list(bpy.data.objects):
+        if o is g or o.type != 'MESH' or o.hide_render or o.data.users != 1 or not o.name.startswith(pre + '__m_ffffff') or o.name in done: continue
+        mw = o.matrix_world; inv = mw.inverted(); k = 0
+        for v in o.data.vertices:
+            w = mw @ v.co
+            if abs(w.z - gz) < 1e-3 and gx0 <= w.x <= gx1 and gy0 <= w.y <= gy1: w.z -= 0.01; v.co = inv @ w; k += 1
+        if k: o.data.update(); lowered.append((o.name, k))
+print('T215 pass 2 lowered:', [x for x in lowered if x[0] not in done])
 for o in [bpy.data.objects[n] for n, _ in trims + lowered]: o['fix_v34_T215b'] = 'T-215: קצוות תיבות חופפות נקצרו / ראש קיר מתחת לנדבך הזהב ירד 0.01 (אין שינוי בצורה החיצונית)'
 print('T215 trimmed box ends:', trims); print('T215 wall tops under gold coping lowered:', lowered)
 # ---------- 4. T-210: גובהי הרצפות ----------

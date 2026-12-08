@@ -1,0 +1,27 @@
+[
+ {
+  "name": "V34_azara_overview_SE",
+  "loc": [
+   -30.0,
+   -18.0,
+   48.0
+  ],
+  "target": [
+   -72.0,
+   45.0,
+   16.0
+  ],
+  "lens": 20,
+  "frame": 8641
+ },
+ {
+  "name": "V34_S01_0.7",
+  "marker": "S01_har_habayit",
+  "at": 0.7
+ },
+ {
+  "name": "V34_S04_004",
+  "marker": "S04_nikanor",
+  "at": 0.1652
+ }
+]
