@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S10_two_parochot_cut.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 96.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 50.6,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V36_keren_sikra_SE.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 100.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 55.1,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

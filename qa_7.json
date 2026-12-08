@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S10_two_parochot_corridor.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 68.1,
+  "clipped": 0.0,
+  "crushed": 0.45,
+  "std": 36.5,
+  "levels": 53,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V36_keren_top_walkway.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 72.4,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 24.1,
+  "levels": 33,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

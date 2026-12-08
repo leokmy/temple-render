@@ -1,0 +1,34 @@
+[
+ {
+  "file": "FIRE_sunset_SE_v36.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 50.1,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 25.6,
+  "levels": 42,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V36_gazit_kodesh_door.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 35.7,
+  "clipped": 0.0,
+  "crushed": 0.9,
+  "std": 14.9,
+  "levels": 17,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
