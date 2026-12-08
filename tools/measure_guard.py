@@ -1,7 +1,7 @@
 # T-044 measure guard: checks a temple_full_vN.blend before rendering. Read-only: never changes the model.
 # Usage: python3 -I measure_guard.py file.blend   -> prints PASS/FAIL lines, exit code 1 on any FAIL.
 # Until GPT's measures.csv (T-043) arrives, the checks are the sourced values already decided in the journal.
-import bpy, sys
+import bpy, sys, math
 from mathutils import Vector
 f=sys.argv[-1]; bpy.ops.wm.open_mainfile(filepath=f)
 TOL=0.05; fails=0
@@ -391,4 +391,40 @@ if 'kevesh_katan_sovev__m_ffffff_0.00_1.00_tex' in bpy.data.objects:
     _k=bpy.data.objects['kevesh__m_ffffff_0.00_1.00_tex']; _kw=[_k.matrix_world@v.co for v in _k.data.vertices]
     _under=min(v.z for v in _kw if v.y>_ylow-1e-3); ok=0.0<_under-_zs[1]<=0.05 and max(v.y for v in _kw if v.z<_zs[1])<_ylow; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'kevesh head does not enter the lower altar body (slab above the sovev by a hair)',round(_under-_zs[1],3),'| Rambam BH 2,13-14')
+# --- v37 (T-104 volume fire + vertical smoke column; T-105 seven lamps; T-133 marble without gold, Bava Batra 4a) ---
+_vf=[o for o in bpy.data.objects if o.name.startswith('fire__volume_T104') and not o.hide_render]
+if _vf:
+    _surf=bb('tapuach_ash_mound')[0][2]; _top=bb('mizbeach__m_ffffff_0.00_1.00_tex')[1][2]+0.55
+    for o in _vf:
+        m1,m2=bb(o.name); ok=m2[2]-_top<=2.3 and m1[2]>=_surf-1e-3; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'volume fire low and on the altar top (top <= 2.3 above top)',o.name,round(m2[2]-_top,2),'| Yoma 21b "crouching" (to verify)')
+        ok=m1[0]>=-83.0 and m2[0]<=-59.0 and m1[1]>=AY-12 and m2[1]<=AY+12; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'volume fire inside makom hamaarachah',o.name,'| Middot 3,1; Rambam BH 2,7')
+    ok=bpy.data.objects['fire__flames_T081'].hide_render; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'old flame cards (T-081) not rendered once the volume fire exists','| T-104')
+    _sm=bpy.data.objects.get('smoke_column_T104'); ok=_sm is not None and not _sm.hide_render; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'smoke column of the maarachah exists','| Avot 5,5; Yoma 21b')
+    if _sm:
+        _v=[_sm.matrix_world@v.co for v in _sm.data.vertices]; _z0=min(v.z for v in _v); _z1=max(v.z for v in _v)
+        _b=[v for v in _v if abs(v.z-_z0)<1e-3]; _t=[v for v in _v if abs(v.z-_z1)<1e-3]
+        _cb=sum(_b,Vector())/len(_b); _ct=sum(_t,Vector())/len(_t); _lean=math.hypot(_ct.x-_cb.x,_ct.y-_cb.y)
+        ok=_lean<0.01; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'smoke column vertical, does not lean in the wind (lean of axis)',round(_lean,4),'| Avot 5,5 "velo nitzcha haruach et amud he\'ashan"')
+        m1,m2=bb('fire__volume_T104_gedolah'); ok=m1[0]<=_cb.x<=m2[0] and m1[1]<=_cb.y<=m2[1]; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'smoke column rises from the big maarachah',round(_cb.x,2),round(_cb.y,2),'| Tamid 2,4')
+        ok=all(n not in _sm.active_material.name.lower() for n in ('previs','placeholder')); fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'smoke column material is final (not previs)',_sm.active_material.name,'| T-171 12')
+_ln=[o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type=='LIGHT' and not o.hide_render]
+if _ln:
+    fl=bpy.data.objects['menorah_flames']; f1,f2=bb('menorah_flames')
+    ok=len(_ln)==7 and all(f1[1]-0.05<=o.location.y<=f2[1]+0.05 and abs(o.location.x-(f1[0]+f2[0])/2)<0.2 and 0<o.location.z-f1[2]<0.3 for o in _ln); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'seven lamps lit, a small light at each of the seven nerot',len(_ln),'| Shemot 25,37; Tamid 3,9; Rambam T"M 3,10-12')
+_mm=bpy.data.materials.get('bayit_marble_white')
+if _mm and 'T133_marble' in _mm.node_tree.nodes:
+    import numpy as _np
+    _im=_mm.node_tree.nodes['T133_marble'].image; ok=True
+    if _im.has_data or _im.size[0]:
+        _px=_np.array(_im.pixels[:]).reshape(-1,4)[::97]; _gold=((_px[:,0]-_px[:,2]>0.30)&(_px[:,0]>0.6)).mean(); ok=_gold<0.002
+        print(('PASS' if ok else 'FAIL'),'outer marble without gold strips (gold pixel share)',round(float(_gold),5),'| Bava Batra 4a "shavkei" (to verify)')
+    fails+=not ok
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
