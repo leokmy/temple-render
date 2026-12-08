@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# test_tamid_film_plan.py – בדיקות לבודק הסדר ולתסריט הצילום של tools/tamid_film_plan.py (בלי מודל, כשנייה).
+# שימוש: python3 -I tools/test_tamid_film_plan.py   → "OK n/n" וקוד יציאה 0; כל כשל מודפס וקוד יציאה 1.
+# כל מקרה שלילי "מקלקל" את התכנית האמיתית בדרך אחת ובודק שהבדיקה המתאימה – ורק היא – נכשלת.
+import os, sys, json, copy
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import tamid_film_plan as T
+from drawlib import Checks
+
+TL = T.load(os.path.join(ROOT, 'data', 'avoda_timeline.json'))
+PATH = T.load(os.path.join(ROOT, 'data', 'avoda_path.json'))
+ST = [dict(s, abaye=p.get('abaye')) for s, p in zip(TL['stations'], PATH['stations'])]
+BASE = T.load(os.path.join(ROOT, 'shots', 'avoda_path.json'))
+REUSE = T.load(os.path.join(ROOT, 'shots', 't266_tamid_animatic_v38.json'))
+
+
+class NoGeo:   # בלי מודל – שוטי b גיאומטריים
+    M = None
+    b_camera = T.Geo.b_camera
+
+
+def make(predawn='night'):
+    return T.build(TL, PATH, BASE, REUSE, NoGeo(), predawn)
+
+
+def run(shots, plan):
+    C = Checks('t'); T.check_order(shots, ST, C, plan=plan); T.check_plan(plan, shots, TL['film_seconds'], C)
+    return {c['id']: c['status'] for c in C.items}
+
+
+fails, n = [], 0
+def case(name, fn, expect_fail):
+    global n; n += 1
+    shots, plan = make(); shots, plan = copy.deepcopy(shots), copy.deepcopy(plan)
+    fn(shots, plan)
+    st = run(shots, plan)
+    bad = sorted(k for k, v in st.items() if v == 'FAIL')
+    if bad != sorted(expect_fail): fails.append('%s: ציפיתי FAIL ב-%s, התקבל %s' % (name, expect_fail, bad))
+
+
+def swap(lst, a, b):
+    i = next(k for k, s in enumerate(lst) if s['name'].startswith(a)); j = next(k for k, s in enumerate(lst) if s['name'].startswith(b)); lst[i], lst[j] = lst[j], lst[i]
+
+
+case('התכנית האמיתית עוברת', lambda s, p: None, [])
+case('שוט מאוחר לפני מוקדם (סדר תמיד)', lambda s, p: swap(s, 'TF_04_', 'TF_02_'), ['O1'])
+case('קטורת לפני הטבת חמש נרות (אביי)', lambda s, p: swap(s, 'TF_22_ketoret_a', 'TF_13_hatava5_a'), ['O1', 'O2', 'O3'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
+case('שחיטה לפני פתיחת השער', lambda s, p: swap(s, 'TF_14_shechita_a', 'TF_11_shaar_heichal_a'), ['O1', 'O4'])
+def add_zrika(s, p):
+    i = next(k for k, x in enumerate(s) if x['name'] == 'TF_14_shechita_b'); s.insert(i + 1, dict(s[i], name='TF_15_zrika_a'))
+case('שוט לזריקה (אין דם)', add_zrika, ['O5'])
+case('לילה אחרי ברקאי', lambda s, p: s[-1].update(scene_time='night'), ['O6', 'O7'])
+case('שם כפול', lambda s, p: s[5].update(name=s[4]['name']), ['P1'])
+case('שדה לא מוכר ל-render_frames', lambda s, p: s[0].update(camera='x'), ['P2'])
+def short(s, p):
+    a, b = p['rows'][0], p['rows'][1]; b.update(start=1.0, dur=round(b['end'] - 1.0, 2)); a.update(end=1.0, dur=1.0)
+case('שוט קצר מ-1.5 ש\'', short, ['P3'])
+case('רווח בזמנים', lambda s, p: p['rows'][3].update(start=p['rows'][3]['start'] + 1, dur=p['rows'][3]['dur'] - 1), ['P4'])
+case('כרטיס ארוך מ-25 מילים', lambda s, p: p['rows'][2]['card'].update(line=' '.join(['מילה'] * 30)), ['P5'])
+case('שוט בלי מראה מקום', lambda s, p: p['rows'][2]['card'].update(refs=[]), ['P6'])
+case('לזריקה ניתן דימוי', lambda s, p: next(o for o in p['overlays'] if o['station_key'] == 'zrika').update(image='x.jpg'), ['P7'])
+case('ערך שאינו קיים', lambda s, p: p['rows'][2]['card'].update(entry='no_such_entry'), ['P8'])
+
+# בדיקות מבנה
+n += 1
+shots, plan = make()
+show = [s for s in ST if s['show']]
+if len(shots) != 2 * len(show): fails.append('מספר השוטים %d, צפוי %d' % (len(shots), 2 * len(show)))
+if not all(o.get('over_shot') for o in plan['overlays']): fails.append('כתובית בלי שוט')
+if [o['station_key'] for o in plan['overlays']] != ['kitot', 'barkai', 'zrika']: fails.append('כתוביות: %s' % [o['station_key'] for o in plan['overlays']])
+n += 1
+shots_d, _ = make('dawn')
+if any(s.get('scene_time') == 'night' for s in shots_d): fails.append('--predawn dawn עדיין נותן לילה')
+n += 1
+heich = [s for s in shots if s['name'].split('_')[1] in ('12', '13', '21', '22')]
+if not heich or any(s.get('exposure') != -2.0 or 'scene_time' in s for s in heich): fails.append('שוטי ההיכל צריכים חשיפה ‎-2 בלי scene_time')
+# --check על האנימטיק הקיים – עובר
+n += 1
+if T.main(['--check', os.path.join(ROOT, 'shots', 't266_tamid_animatic_v38.json')]) != 0: fails.append('--check על t266 נכשל')
+
+for f in fails: print('FAIL', f)
+print('OK %d/%d' % (n - len(fails), n) if not fails else '%d כשלים מתוך %d' % (len(fails), n))
+sys.exit(1 if fails else 0)

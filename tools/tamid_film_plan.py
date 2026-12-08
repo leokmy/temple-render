@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+# tamid_film_plan.py – תסריט צילום מלא לסרט "תמיד של שחר – מקריאת הגבר לשיר" (הממציא, 8.12.2026).
+# מקור הסדר והזמנים: data/avoda_timeline.json (T-252) ו-data/avoda_path.json (T-219) – 26 תחנות, תמיד א–ז, סדר אביי (יומא לג,א).
+# מה הכלי עושה:
+#   1. רשימת שוטים מלאה לחווה (shots/tamid_film_v1.json, פורמט tools/render_frames.py): שני שוטים (a/b) לכל תחנה מוצגת.
+#      תחנות 1–12 – השוטים של האנימטיק T-266 (כבר עברו visual_qa בחווה); תחנות 13–26 – a מ-shots/avoda_path.json,
+#      ו-b חדש: מסלול סביב אותה נקודת מבט (סיבוב/קירוב), נבחר במודל בקרני ray_cast – מרווח מן הקירות, קו ראייה פנוי,
+#      לא בקודש הקדשים, בהיכל נשאר בהיכל ובחוץ לא נכנס להיכל/לאולם.
+#   2. שעת היום לכל שוט לפי הדקה בציר הזמן: לפני עלות השחר – "night" (באבוקות, תמיד א,ג; ‎--predawn dawn לשמור על האנימטיק),
+#      סביב ברקאי – "dawn", אחריו – "morning"; שוטי ההיכל שומרים את החשיפה שכוילה (‎-2, פריים 10801).
+#   3. "כרטיס מקור" לכל שוט: שם התחנה, מראי המקום (מן הנתונים – לשון המקורות לא אומתה), שורת תיאור במילים שלנו (עד 25 מילים),
+#      הערך במחלקה העיונית (entries/<id>.json), וטיוטת קריינות. תחנות בלי דימוי (שתי הכתות, ברקאי, הזריקה) – כתובית בלבד
+#      מעל השוט הבא; הזריקה – טקסט בלבד, בלי מצלמה ובלי זמן מסך משלה (אין דם – החלטת מיכאל).
+#   4. בודק סדר (גם לכל רשימת שוטים קיימת, ‎--check): הסדר לפי n של התחנות (תמיד א–ז), 12 שלבי אביי, "חמש נרות ← דם התמיד ←
+#      שתי נרות ← קטורת" (יומא לג,א; יומא יד,ב–טו,א), אין שחיטה לפני ברקאי וקול השער (תמיד ג,ב; ג,ז), אין שוט לזריקה,
+#      שעת היום אינה חוזרת אחורה, משך כל שוט ≥ 1.5 ש', סכום הזמנים = אורך הסרט, שמות ייחודיים ושדות תקינים ל-render_frames.
+# פלט: shots/tamid_film_v1.json, data/tamid_film_plan.json, ו-<out>/plan.html (עצמאי, RTL), <out>/cards.vtt (כתוביות המקור).
+# שימוש:
+#   python3 -I tools/tamid_film_plan.py --blend work/model.blend [--out work/tamid_film] [--predawn night|dawn]
+#   python3 -I tools/tamid_film_plan.py --check shots/t266_tamid_animatic_v38.json      # בודק סדר בלבד, בלי מודל
+#   בלי --blend: שוטי b חדשים נבנים גיאומטרית ומסומנים "לא אומת במודל" (WARN). קוד יציאה 1 על FAIL.
+# המודל נפתח לקריאה בלבד – אין save. אין כאן רינדור; הרשימה נדחפת לחווה ועוברת shot_audit + visual_qa.
+import os, sys, json, math, re, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from drawlib import Checks, open_model, argv_get, model_version
+
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'hatava5', 'dam_tamid', 'hatava2', 'ketoret',
+         'evarim', 'mincha', 'chavitin', 'nesachim']
+TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4}
+RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_time', 'interior', 'fire_ok', 'hide', 'cut', 'clip_start',
+                 'marker', 'at', 'ortho_scale'}
+NAME_RE = re.compile(r'^(?:[A-Z][A-Z0-9]*_(\d{2})|[A-Z]+(\d{2}))_')   # TF_13_x_a / T266_04_x_b / AP13_x
+CARD_MAX_WORDS = 25
+MIN_SHOT = 1.5
+# כתוביות לתחנות שאין להן דימוי (במילים שלנו; לשון המקורות לא אומתה)
+TEXT_CARDS = {
+    'kitot': 'שתי כתות יוצאות באבוקות, זו במזרח וזו במערב, ובודקות את העזרה עד מקום עשיית החביתין',
+    'barkai': '"האיר פני כל המזרח" – הממונה שואל, והצופה משיב: ברקאי. מעתה כשרה שחיטת התמיד',
+    'zrika': 'זריקת דם התמיד על המזבח – שתי מתנות שהן ארבע',
+}
+
+
+def load(p): return json.load(open(p, encoding='utf-8'))
+
+
+def scene_time_for(minute, predawn):
+    if minute < -10: return predawn
+    if minute < 5: return 'dawn'
+    return 'morning'
+
+
+def short_srcs(src, k=3):
+    out = []
+    for s in src:
+        s = re.sub(r'\s*\((?:מספר ההלכה|לשון)[^)]*\)', '', s).strip()
+        if s not in out: out.append(s)
+    return out[:k]
+
+
+def words(s): return len(s.split())
+
+
+def clip_words(s, n=CARD_MAX_WORDS):
+    w = s.split()
+    return s if len(w) <= n else ' '.join(w[:n]) + '…'
+
+
+# ---------------------------------------------------------------- בודק הסדר
+def station_of(name, by_n):
+    m = NAME_RE.match(name)
+    if not m: return None
+    return by_n.get(int(m.group(1) or m.group(2)))
+
+
+def check_order(shots, stations, C, label='', plan=None):
+    """בודק רשימת שוטים מול סדר התחנות. shots: רשימת dict עם name (ואפשר scene_time). plan: תכנית מלאה (זמנים/כתוביות)."""
+    by_n = {s['n']: s for s in stations}
+    seq = []; skipped = []
+    for sh in shots:
+        st = station_of(sh['name'], by_n)
+        if st is None: skipped.append(sh['name']); continue
+        seq.append((sh, st))
+    pre = (label + ': ') if label else ''
+    if skipped:
+        C.flag('O0', pre + 'שוטים שאינם תחנה (כיול/שונות) – מחוץ לבדיקת הסדר', True, ', '.join(skipped[:6]) + ('…' if len(skipped) > 6 else ''), status='INFO')
+    ns = [st['n'] for _, st in seq]
+    bad = [(a, b) for a, b in zip(ns, ns[1:]) if b < a]
+    C.flag('O1', pre + 'סדר השוטים לפי סדר התחנות (תמיד א–ז)', not bad, '%d שוטים, %d תחנות' % (len(ns), len(set(ns))) if not bad else
+           'חוזר אחורה: ' + ', '.join('%d→%d' % x for x in bad[:5]), None, 'תמיד א–ז; רמב"ם תמידין ומוספין ו')
+    # סדר אביי – על השלבים שיש להם שוט, ובתכנית מלאה גם על הכתוביות (הזריקה) במקומן לפני השוט שמעליו הן מוצגות
+    over = {}
+    for ov in (plan or {}).get('overlays', []):
+        if ov.get('over_shot'): over.setdefault(ov['over_shot'], []).append(by_n[ov['station_n']])
+    tags = []
+    for sh, st in seq:
+        for s2 in over.get(sh['name'], []) + [st]:
+            for t in s2.get('abaye') or []:
+                if t not in tags: tags.append(t)
+    idx = [ABAYE.index(t) for t in tags if t in ABAYE]
+    ok = idx == sorted(idx)
+    C.flag('O2', pre + 'סדר המערכה של אביי (%d מתוך 12 שלבים בסרט)' % len(idx), ok, ' ← '.join(t for t in tags if t in ABAYE) if ok else 'סדר שגוי: %s' % tags,
+           None, 'יומא לג,א')
+    # חמש נרות ← דם התמיד ← שתי נרות ← קטורת
+    key_first = {}
+    for i, (_, st) in enumerate(seq): key_first.setdefault(st['key'], i)
+    k = [key_first.get(x) for x in ('hatava5', 'hatava2', 'ketoret')]
+    if None not in k:
+        C.flag('O3', pre + 'הטבת חמש נרות ← שתי נרות ← קטורת', k[0] < k[1] < k[2], 'מקומות %s' % k, None, 'יומא לג,א; יומא יד,ב–טו,א')
+    else:
+        C.flag('O3', pre + 'הטבת חמש נרות ← שתי נרות ← קטורת', True, 'לא כל השלבים ברשימה (%s)' % k, status='INFO')
+    # אין שחיטה לפני ברקאי וקול השער
+    ksh = key_first.get('shechita')
+    if ksh is not None:
+        ok3 = seq[ksh][1]['n'] > 9 and ('shaar_heichal' not in key_first or key_first['shaar_heichal'] < ksh)
+        C.flag('O4', pre + 'השחיטה אחרי ברקאי ואחרי קול השער הגדול', ok3, 'פתיחת השער לפני השחיטה' if ok3 else 'השחיטה לפני פתיחת השער',
+               None, 'תמיד ג,ב; תמיד ג,ז')
+    # אין שוט לזריקה / לתחנה שאינה מוצגת
+    nod = [sh['name'] for sh, st in seq if not st.get('show')]
+    C.flag('O5', pre + 'אין שוט לתחנה שאינה מוצגת (הזריקה – טקסט בלבד)', not nod, 'אין' if not nod else ', '.join(nod), None, 'החלטת מיכאל: אין דם')
+    # שעת היום אינה חוזרת אחורה (שוטי פנים – מדולגים)
+    tl = [(sh['name'], TIME_ORDER[sh['scene_time']]) for sh, st in seq if sh.get('scene_time') in TIME_ORDER]
+    back = [(a[0], b[0]) for a, b in zip(tl, tl[1:]) if b[1] < a[1]]
+    if tl:
+        C.flag('O6', pre + 'שעת היום מתקדמת (לילה ← שחר ← בוקר)', not back, '%d שוטים עם scene_time' % len(tl) if not back else
+               'חוזר אחורה: ' + '; '.join('%s→%s' % x for x in back[:3]), None, 'תמיד א,ב; תמיד ג,ב')
+    # לילה אחרי ברקאי – אסור; אור יום לפני קריאת הגבר – אזהרה
+    late_night = [sh['name'] for sh, st in seq if sh.get('scene_time') == 'night' and st['n'] > 9]
+    if tl:
+        C.flag('O7', pre + 'אין שוט לילה אחרי ברקאי', not late_night, 'אין' if not late_night else ', '.join(late_night), None, 'תמיד ג,ב')
+    # כל תחנה מוצגת – יש לה שוט (רק בתכנית מלאה)
+    if plan:
+        miss = [s['n'] for s in stations if s.get('show') and s['n'] not in set(ns)]
+        C.flag('O8', pre + 'לכל תחנה מוצגת יש שוט', not miss, '%d תחנות מוצגות' % sum(1 for s in stations if s.get('show')) if not miss else 'חסר: %s' % miss)
+    return seq
+
+
+def check_plan(plan, shots, film_seconds, C):
+    names = [s['name'] for s in shots]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    C.flag('P1', 'שמות שוטים ייחודיים', not dup, '%d שוטים' % len(names) if not dup else 'כפולים: %s' % dup)
+    badf = []
+    for s in shots:
+        extra = set(s) - RENDER_FIELDS
+        if extra or not (('loc' in s and 'target' in s) or 'marker' in s): badf.append('%s %s' % (s['name'], sorted(extra)))
+        if s.get('scene_time') and s['scene_time'] not in TIME_ORDER: badf.append(s['name'] + ' scene_time')
+    C.flag('P2', 'שדות תקינים ל-render_frames.py', not badf, 'תקין' if not badf else '; '.join(badf[:4]))
+    rows = plan['rows']
+    short = [r['shot'] for r in rows if r['dur'] < MIN_SHOT - 1e-6]
+    C.flag('P3', 'משך כל שוט ≥ %.1f ש\'' % MIN_SHOT, not short, 'קצר ביותר %.2f ש\'' % min(r['dur'] for r in rows) if not short else ', '.join(short))
+    tot = sum(r['dur'] for r in rows)
+    gaps = [r['shot'] for a, r in zip(rows, rows[1:]) if abs(a['end'] - r['start']) > 0.011]
+    C.flag('P4', 'הזמנים רציפים וסכומם = אורך הסרט', abs(tot - film_seconds) < 0.05 and not gaps, '%.2f ש\' מתוך %.2f' % (tot, film_seconds) +
+           ('' if not gaps else '; רווח לפני ' + ', '.join(gaps[:3])))
+    longw = [r['shot'] for r in rows if words(r['card']['line']) > CARD_MAX_WORDS] + [o['station_key'] for o in plan['overlays'] if words(o['text']) > CARD_MAX_WORDS]
+    C.flag('P5', 'כרטיסי המקור – עד %d מילים, במילים שלנו' % CARD_MAX_WORDS, not longw, 'תקין' if not longw else ', '.join(longw))
+    nosrc = [r['shot'] for r in rows if not r['card']['refs']]
+    C.flag('P6', 'לכל שוט מראה מקום', not nosrc, 'תקין' if not nosrc else ', '.join(nosrc))
+    zr = [o for o in plan['overlays'] if o['station_key'] == 'zrika']
+    ok = len(zr) == 1 and zr[0].get('image') is None and not any(r['station_key'] == 'zrika' for r in rows)
+    C.flag('P7', 'הזריקה – כתובית בלבד, בלי מצלמה ובלי זמן מסך משלה', ok, 'כתובית מעל השוט הבא' if ok else 'שגוי', None, 'החלטת מיכאל: אין דם; תמיד ד,א')
+    misse = [r['card']['entry'] for r in rows if r['card']['entry'] and not os.path.exists(os.path.join(ROOT, 'entries', r['card']['entry'] + '.json'))]
+    C.flag('P8', 'הערכים המקושרים קיימים ב-entries/', not misse, 'תקין' if not misse else ', '.join(sorted(set(misse))))
+    unv = [s['shot'] for s in plan['rows'] if s.get('verified') is False]
+    C.flag('P9', 'שוטי b חדשים נבדקו במודל (מרווח, קו ראייה, תחום)', not unv, 'כולם' if not unv else '%d לא נבדקו (בלי --blend)' % len(unv),
+           status=None if not unv else 'WARN')
+
+
+# ---------------------------------------------------------------- מצלמות b
+class Geo:
+    def __init__(self, blend):
+        self.M, self.mode = open_model(blend) if blend else (None, 'none')
+        if not self.M: return
+        bpy = self.M.bpy
+        for c in bpy.data.collections: c.hide_viewport = c.hide_render
+        for o in bpy.data.objects: o.hide_viewport = o.hide_render
+        bpy.context.view_layer.update(); self.M.dg = bpy.context.evaluated_depsgraph_get()
+        B = lambda p, c='': self.M.box(self.M.find(p, c)) if self.M.find(p, c) else None
+        self.H, self.U = B('heichal__m_ffffff'), B('ulam__m_ffffff')
+        self.HX0, self.HX1 = self.H[0][0], self.H[1][0]
+        self.DVIR_X1 = self.HX0 + 20   # קודש הקדשים 20 אמה (מידות ד,ז)
+        # ראשי הדמויות (כהנים ולוים – EMPTY עם instance_collection, כמו ב-shot_audit): מרכז הראש כ-3.2 אמה מעל הבסיס
+        self.HEADS = [tuple(o.matrix_world.translation + self.M.V((0, 0, 3.2))) for o in bpy.data.objects
+                      if o.type == 'EMPTY' and o.instance_collection and not o.hide_render]
+    SKIP = ('body_', 'ketonet', 'avnet', 'migbaat', 'hair_', 'eye_', 'log', 'smoke', 'part_', 'fire', 't164', 't166', 'archived', 'rf_cam')
+
+    def in_dvir(self, p): return self.HX0 - 1 < p[0] < self.DVIR_X1 + 1.0 and self.H[0][1] - 1 < p[1] < self.H[1][1] + 1
+    def in_heichal(self, p): return self.HX0 + 20 <= p[0] <= self.HX1 and self.H[0][1] <= p[1] <= self.H[1][1]
+    def in_ulam(self, p): return self.U[0][0] <= p[0] <= self.U[1][0] and self.U[0][1] <= p[1] <= self.U[1][1]
+    def first(self, o, d):
+        h = self.M.ray(o, d, skip=self.SKIP); return h[0] if h else None
+    def clear(self, p, r=0.9):
+        for d in [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]:
+            h = self.first(p, d)
+            if h and math.dist(p, h[1]) < r: return False
+        return True
+    def los(self, cam, tgt):
+        d = [tgt[i] - cam[i] for i in range(3)]; L = math.sqrt(sum(x * x for x in d)); h = self.first(cam, d)
+        return h is None or math.dist(cam, h[1]) >= L - 1.2
+
+    def faces_ok(self, cam, tgt, lens, max_frac=0.065, head=0.45, sensor_h=36 * 9 / 16):
+        """פנים לא מזוהות: כל ראש בשדה הראייה תופס פחות מ-7% מגובה הפריים (כמו shot_audit סעיף 9)."""
+        f = [tgt[i] - cam[i] for i in range(3)]; L = math.sqrt(sum(x * x for x in f)); f = [x / L for x in f]
+        half = math.atan(18.0 / lens)   # חצי זווית אופקית (חיישן 36 מ"מ)
+        for h in self.HEADS:
+            v = [h[i] - cam[i] for i in range(3)]; d = math.sqrt(sum(x * x for x in v))
+            if d < 1e-3: return False
+            cosang = sum(v[i] * f[i] for i in range(3)) / d
+            if cosang < math.cos(half * 1.1): continue
+            if head * lens / (d * cosang * sensor_h) > max_frac: return False   # עומק לאורך ציר המצלמה, כמו ב-shot_audit; מרווח ביטחון 6.5%
+        return True
+
+    def b_camera(self, a, zone, figures=True):
+        """מצלמה שנייה לתחנה: סיבוב סביב המטרה וקירוב קל. מחזיר (shot, verified, note)."""
+        loc, tgt = a['loc'], a['target']
+        dx, dy = loc[0] - tgt[0], loc[1] - tgt[1]; r0 = math.hypot(dx, dy); az0 = math.atan2(dy, dx)
+        # בתחנה עם דמויות – לא מתקרבים (פנים לא מזוהות, החלטת מיכאל; shot_audit סעיף 9: ראש עד 7% מגובה הפריים)
+        fs = (1.0, 1.15, 1.3) if figures else (0.85, 1.0, 0.7, 1.15)
+        cands = [(yaw, f) for yaw in (25, -25, 40, -40, 15, -15, 55, -55) for f in fs]
+        for yaw, f in cands:
+            az = az0 + math.radians(yaw); r = r0 * f
+            cam = [tgt[0] + r * math.cos(az), tgt[1] + r * math.sin(az), loc[2] - (1 - f) * 0.6 * (loc[2] - tgt[2])]
+            if not self.M:
+                return cam, False, 'סיבוב %+d°, מרחק ×%.2f – לא אומת במודל' % (yaw, f)
+            if self.in_dvir(cam): continue
+            if zone == 'heichal' and not self.in_heichal(cam): continue
+            if zone != 'heichal' and (self.in_heichal(cam) or self.in_ulam(cam)): continue
+            if not self.clear(cam) or not self.los(cam, tgt): continue
+            if figures and not self.faces_ok(cam, tgt, a.get('lens', 30)): continue
+            return cam, True, 'סיבוב %+d°, מרחק ×%.2f – מרווח, קו ראייה וגודל הפנים נבדקו במודל' % (yaw, f)
+        return None, False, 'לא נמצאה מצלמה שנייה'
+
+
+# ---------------------------------------------------------------- בניית התכנית
+def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
+    paths = {s['n']: s for s in PATH['stations']}
+    base = {s['name']: s for s in BASE}
+    reuse = {}
+    for s in REUSE:
+        m = NAME_RE.match(s['name'])
+        if m and s['name'][-2:] in ('_a', '_b'): reuse.setdefault(int(m.group(1) or m.group(2)), {})[s['name'][-1]] = s
+    shots, rows, overlays, notes = [], [], [], []
+    pending = []   # כתוביות שממתינות לשוט הבא
+    for st in TL['stations']:
+        p = paths[st['n']]
+        st = dict(st, abaye=p.get('abaye'), zone=p.get('zone'), what=p.get('what', ''))
+        if not st['show']:
+            txt = TEXT_CARDS.get(st['key'], st['title'])
+            ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src']), image=None,
+                      lashon='במילים שלנו – לשון המקור לא אומתה')
+            overlays.append(ov); pending.append(ov); continue
+        stime = scene_time_for(st['start_min'], predawn)
+        interior = st['zone'] == 'heichal'
+        pair = []
+        src_ab = reuse.get(st['n'], {})
+        for ab in ('a', 'b'):
+            name = '%s_%02d_%s_%s' % (prefix, st['n'], st['key'], ab); verified = None; how = ''
+            if ab in src_ab:
+                s0 = dict(src_ab[ab]); how = 'מן האנימטיק T-266 (%s)' % s0['name']
+            elif ab == 'a' and st.get('shot') in base:
+                s0 = dict(base[st['shot']]); how = 'מצלמת התחנה %s (avoda_path)' % st['shot']
+            else:
+                a0 = pair[0][0]
+                cam, verified, how = geo.b_camera(a0, st['zone'], figures=p.get('figure') != 'none')
+                if cam is None:
+                    notes.append('תחנה %d: %s – b = a' % (st['n'], how)); s0 = dict(a0); verified = None; how = 'b = a (' + how + ')'
+                else:
+                    s0 = dict(a0, loc=[round(v, 2) for v in cam], lens=a0.get('lens', 30) if p.get('figure') != 'none' else min(int(a0.get('lens', 30)) + 4, 40))
+            s0 = {k: v for k, v in s0.items() if k in RENDER_FIELDS}
+            s0['name'] = name
+            if interior:
+                s0.setdefault('frame', 10801); s0.setdefault('exposure', -2.0); s0.pop('scene_time', None)
+            else:
+                s0.pop('frame', None); s0.pop('exposure', None); s0['scene_time'] = stime
+            pair.append((s0, verified, how))
+        f0, f1 = st['film_start'], st['film_end']; mid = round((f0 + f1) / 2, 2)
+        entry = st.get('entry')
+        etitle = None
+        if entry and os.path.exists(os.path.join(ROOT, 'entries', entry + '.json')):
+            etitle = load(os.path.join(ROOT, 'entries', entry + '.json')).get('title')
+        for (s0, verified, how), (t0, t1) in zip(pair, [(f0, mid), (mid, f1)]):
+            shots.append(s0)
+            row = dict(shot=s0['name'], station_n=st['n'], station_key=st['key'], title=st['title'], phase=st['phase'],
+                       start=round(t0, 2), end=round(t1, 2), dur=round(t1 - t0, 2), minute=[st['start_min'], st['end_min']],
+                       scene_time=s0.get('scene_time', 'interior'), lens=s0.get('lens'), origin=how,
+                       card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src']),
+                                 line=clip_words(st['what']), entry=entry, entry_title=etitle,
+                                 lashon='תיאור במילים שלנו; לשון המקורות לא אומתה'),
+                       narration_draft=st['what'], figure=p.get('figure'))
+            if verified is not None: row['verified'] = verified
+            if pending and s0['name'].endswith('_a'):
+                for ov in pending: ov.update(over_shot=s0['name'], at=row['start'], dur=round(min(3.0, 0.45 * (f1 - f0)) / len(pending), 2))
+                for i, ov in enumerate(pending): ov['at'] = round(row['start'] + i * ov['dur'], 2)
+                pending = []
+            rows.append(row)
+    return shots, dict(rows=rows, overlays=overlays, notes=notes)
+
+
+# ---------------------------------------------------------------- פלטים
+def vtt(plan, path):
+    def ts(x): return '%02d:%02d:%06.3f' % (x // 3600, (x % 3600) // 60, x % 60)
+    out = ['WEBVTT', '', 'NOTE תמיד של שחר – כרטיסי מקור (tools/tamid_film_plan.py). לשון המקורות לא אומתה.', '']
+    # כרטיס התחנה על כל זמן התחנה (a+b); אם יש כתובית לתחנה שאין לה דימוי – היא קודמת, והכרטיס מתחיל אחריה
+    ev = []
+    for r in plan['rows']:
+        if not r['shot'].endswith('_a'): continue
+        end = max(x['end'] for x in plan['rows'] if x['station_n'] == r['station_n'])
+        ovs = [o for o in plan['overlays'] if o.get('over_shot') == r['shot']]
+        t0 = max([r['start']] + [o['at'] + o['dur'] for o in ovs])
+        ev += [(o['at'], o['at'] + o['dur'], '%s\n%s' % (o['text'], ' · '.join(o['refs']))) for o in ovs]
+        ev.append((t0, end, '%s\n%s' % (r['card']['title'], ' · '.join(r['card']['refs']))))
+    for i, (a, b, t) in enumerate(sorted(ev), 1): out += [str(i), '%s --> %s' % (ts(a), ts(b)), t, '']
+    open(path, 'w', encoding='utf-8').write('\n'.join(out))
+
+
+def html_report(plan, checks, film_seconds, path):
+    E = html.escape
+    col = {'night': '#2b3350', 'dawn': '#b5764a', 'morning': '#d9b866', 'interior': '#8a6a2a'}
+    bar = ''.join('<div class="seg" style="width:%.3f%%;background:%s" title="%s · %s – %s ש\'"></div>' % (
+        100 * r['dur'] / film_seconds, col.get(r['scene_time'], '#999'), E(r['shot']), r['start'], r['end']) for r in plan['rows'])
+    ovs = {o.get('over_shot'): o for o in plan['overlays']}
+    trs = []
+    for r in plan['rows']:
+        c = r['card']; ov = ovs.get(r['shot'])
+        ent = ('<a href="https://github.com/leokmy/temple-render/blob/main/entries/%s.json">%s</a>' % (E(c['entry']), E(c['entry_title'] or c['entry']))) if c['entry'] else '—'
+        ovh = ('<div class="ov">כתובית: %s <small>(%s)</small></div>' % (E(ov['text']), E(' · '.join(ov['refs'])))) if ov else ''
+        ver = {True: '✓ נבדק במודל', False: '⚠ לא נבדק'}.get(r.get('verified'), '')
+        trs.append('<tr><td class="num">%.2f–%.2f</td><td><b>%s</b><br><small>%s</small></td><td><span class="chip" style="background:%s">%s</span></td>'
+                   '<td><code>%s</code><br><small>%s %s</small></td><td>%s<br><small>%s</small>%s</td><td>%s</td></tr>' % (
+                       r['start'], r['end'], E(c['title']), E(r['phase']), col.get(r['scene_time'], '#999'), E(r['scene_time']),
+                       E(r['shot']), E(r['origin']), ver, E(c['line']), E(' · '.join(c['refs'])), ovh, ent))
+    ck = ''.join('<li class="%s"><b>%s</b> %s – %s <small>%s</small></li>' % (c['status'], c['status'], E(c['name']), E(str(c.get('detail', ''))), E(c.get('source') or ''))
+                 for c in checks)
+    doc = '''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תמיד של שחר – תסריט צילום</title><style>
+:root{--bg:#f6f0e2;--ink:#34281c;--line:#d6c9ad;--card:#fffaf0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1913;--ink:#eadfc8;--line:#4a3f30;--card:#2a241b}}
+body{background:var(--bg);color:var(--ink);font-family:"BA Vilna","Noto Sans Hebrew","David",sans-serif;margin:0;padding:16px;line-height:1.5}
+h1{letter-spacing:.2em;font-weight:600;margin:.2em 0}.sub{opacity:.8}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:12px 0;direction:ltr}.seg{border-left:1px solid #0003}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px;vertical-align:top;text-align:right}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.chip{color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+.ov{margin-top:4px;padding:3px 6px;border-right:3px solid #b5764a;background:#b5764a22}
+li.FAIL{color:#b02a1e}li.WARN{color:#b0751a}ul{padding-right:18px}.wrap{overflow-x:auto}small{opacity:.8}
+</style></head><body>
+<h1>תמיד של שחר – מקריאת הגבר לשיר</h1>
+<div class="sub">תסריט צילום · @N@ שוטים · @SEC@ שניות · מודל @VER@ · סדר: תמיד א–ז, אביי (יומא לג,א), רמב"ם תמידין ומוספין ו · לשון המקורות לא אומתה; התיאורים במילים שלנו · הזריקה – כתובית בלבד</div>
+<div class="bar">@BAR@</div>
+<div class="sub">לילה (באבוקות) · שחר · בוקר · פנים ההיכל</div>
+<h2>בדיקות</h2><ul>@CK@</ul>
+<h2>השוטים</h2><div class="wrap"><table><tr><th>שניות</th><th>תחנה</th><th>שעה</th><th>שוט</th><th>כרטיס מקור</th><th>ערך</th></tr>@TR@</table></div>
+</body></html>'''
+    for k, v in (('@N@', str(len(plan['rows']))), ('@SEC@', '%.0f' % film_seconds), ('@VER@', E(model_version())), ('@BAR@', bar), ('@CK@', ck), ('@TR@', ''.join(trs))):
+        doc = doc.replace(k, v)
+    open(path, 'w', encoding='utf-8').write(doc)
+
+
+def main(argv):
+    out = argv_get(argv, '--out', os.path.join(ROOT, 'work', 'tamid_film'))
+    os.makedirs(out, exist_ok=True)
+    TL = load(argv_get(argv, '--timeline', os.path.join(ROOT, 'data', 'avoda_timeline.json')))
+    PATH = load(argv_get(argv, '--path', os.path.join(ROOT, 'data', 'avoda_path.json')))
+    stations = [dict(s, abaye=p.get('abaye')) for s, p in zip(TL['stations'], PATH['stations'])]
+    C = Checks('tamid_film_plan')
+    if '--check' in argv:
+        for f in argv_get(argv, '--check').split(','):
+            check_order(load(f), stations, C, os.path.basename(f))
+        [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())
+        return 1 if any(c['status'] == 'FAIL' for c in C.items) else 0
+    BASE = load(argv_get(argv, '--base-shots', os.path.join(ROOT, 'shots', 'avoda_path.json')))
+    REUSE = load(argv_get(argv, '--reuse', os.path.join(ROOT, 'shots', 't266_tamid_animatic_v38.json')))
+    predawn = argv_get(argv, '--predawn', 'night')
+    geo = Geo(argv_get(argv, '--blend'))
+    shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
+    check_order(shots, stations, C, plan=plan)
+    check_plan(plan, shots, TL['film_seconds'], C)
+    [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())
+    sp = argv_get(argv, '--out-shots', os.path.join(ROOT, 'shots', 'tamid_film_v1.json'))
+    pp = argv_get(argv, '--out-plan', os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
+    with open(sp, 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(s, ensure_ascii=False) for s in shots) + '\n]\n')
+    doc = dict(tool='tamid_film_plan', model=model_version(), title='תמיד של שחר – מקריאת הגבר לשיר: תסריט צילום',
+               film_seconds=TL['film_seconds'], predawn=predawn, shots_file=os.path.relpath(sp, ROOT),
+               order_source='תמיד א–ז; יומא לג,א (אביי); רמב"ם תמידין ומוספין ו', lashon='לשון המקורות לא אומתה; כרטיסים במילים שלנו',
+               no_blood='הזריקה – כתובית בלבד, בלי מצלמה ובלי זמן מסך משלה (החלטת מיכאל)', model_checked=geo.M is not None,
+               **plan, summary=C.summary(), checks=C.items)
+    json.dump(doc, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    html_report(plan, C.items, TL['film_seconds'], os.path.join(out, 'plan.html'))
+    vtt(plan, os.path.join(out, 'cards.vtt'))
+    print('->', sp, pp, os.path.join(out, 'plan.html'), os.path.join(out, 'cards.vtt'))
+    return 1 if any(c['status'] == 'FAIL' for c in C.items) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
