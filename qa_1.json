@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T226_wicket_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 128.3,
+  "clipped": 0.0,
+  "crushed": 0.06,
+  "std": 37.6,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
