@@ -178,7 +178,7 @@
   "name": "T214_parochot_section_top",
   "loc": [
    -172,
-   41,
+   44.9,
    140
   ],
   "target": [
@@ -186,18 +186,20 @@
    45,
    22
   ],
-  "lens": 62,
   "frame": 8641,
   "cut": {
    "z": 48,
    "prefix": [
-    "bayit__",
     "heichal__m_e0a82a",
     "heichal_gold_cladding",
     "dvir__",
     "ulam__"
    ]
-  }
+  },
+  "hide": [
+   "bayit__"
+  ],
+  "ortho_scale": 64
  },
  {
   "name": "T214_parochot_section_top_close",
