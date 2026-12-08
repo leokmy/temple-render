@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S08_ulam_facade_0.3.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 155.8,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 51.7,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T188_lechem_close_v31.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 130.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 65.8,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

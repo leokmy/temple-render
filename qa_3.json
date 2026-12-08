@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S04_nikanor_0.8.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 142.5,
+  "clipped": 0.0,
+  "crushed": 0.16,
+  "std": 50.2,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S09_heichal_0.62.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 106.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 49.8,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S08_ulam_facade_0.0.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 158.5,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 47.9,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T190_kiyor_close_v31.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 127.3,
+  "clipped": 0.05,
+  "crushed": 1.02,
+  "std": 50.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

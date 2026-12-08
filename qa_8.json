@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S06_mizbeach_0.6.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 94.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 50.5,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T166_leviim_close_v30.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.2,
+  "clipped": 0.0,
+  "crushed": 0.06,
+  "std": 58.8,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
