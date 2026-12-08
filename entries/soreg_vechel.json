@@ -110,9 +110,11 @@
   },
   {
    "level": "רמב\"ם",
-   "ref": "בית הבחירה ו (שתים עשרה מעלות החיל)",
-   "point": "M004 מפנה לבית הבחירה ו,א, ו-measure_guard לו,ב – מספר ההלכה לא אומת בסבב.",
-   "url": null
+   "ref": "בית הבחירה ו,א",
+   "point": "עולה מן החיל לעזרת נשים בשתים עשרה מעלות, רום כל אחת חצי אמה ושלחה חצי אמה (M004).",
+   "url": "https://he.chabad.org/library/article_cdo/aid/3729596",
+   "quote_short": "וְעוֹלֶה מִן הַחֵיל לְעֶזְרַת הַנָּשִׁים בִּשְׁתֵּים עֶשְׂרֵה מַעֲלוֹת",
+   "quote_from": "he.chabad.org – רמב\"ם בית הבחירה פרק ו, אומת 9.12.2026 לילה י (סוכן ד)"
   },
   {
    "level": "פוסקים",
@@ -198,11 +200,7 @@
   "ezrat_nashim",
   "beit_hamoked",
   "shaarei_haazara",
-  {
-   "id": "chamesh_esre_maalot",
-   "title": "חמש עשרה המעלות",
-   "status": "מתוכנן"
-  }
+  "chamesh_esre_maalot"
  ],
  "sources_checked": [
   {
@@ -254,6 +252,11 @@
    "ref": "מודל v42 – soreg__ / chel__ (תיבות תוחמות)",
    "url": null,
    "access": "נמדד ב-bpy לקריאה בלבד 9.12.2026 לילה י: soreg z 0–1.7; chel ראש ב-z 6 (מעלות) ורצועה סביב"
+  },
+  {
+   "ref": "רמב\"ם בית הבחירה ו,א",
+   "url": "https://he.chabad.org/library/article_cdo/aid/3729596",
+   "access": "נבדק במקור 9.12.2026 לילה י (WebFetch, he.chabad.org) – 12 מעלות החיל"
   }
  ],
  "notes": [
