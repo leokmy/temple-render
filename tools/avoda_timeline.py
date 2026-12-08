@@ -75,6 +75,8 @@ FILM_TIMING_SRC = None
 if FT:
     _sg = json.load(open(FT, encoding='utf-8')).get('suggested_timing', {})
     _sug = {r['key']: float(r['film_seconds_suggested']) for r in _sg.get('stations', []) if r.get('film_seconds_suggested')}
+    if '--film-seconds' not in a and _sg.get('total_suggested'):
+        FILM = float(_sg['total_suggested'])          # הקריינות השלמה ארוכה מ-150 ש' – אורך הסרט לפי ההצעה (בלי --film-seconds מפורש)
     for k in list(secs):
         if secs[k] and k in _sug:
             secs[k] = _sug[k]
