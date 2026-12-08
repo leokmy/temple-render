@@ -201,6 +201,19 @@ if 'fire__logs_T089_kiyum' in bpy.data.objects:
     print(('PASS' if ok else 'FAIL'),'tapuach has the ash material','| checker r19 2.5')
     fo=bpy.data.objects['fire__flames_T081']; ok=all(not(-61.9<(fo.matrix_world@v.co).x and 47.85<(fo.matrix_world@v.co).y<49.15) for v in fo.data.vertices); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'no flame cards inside the east opening','| T-089')
+# --- round 24 (T-098 duchan profile; T-099a Nikanor steps round, Middot 2,5-6; 1 Blender unit = 1 amah) ---
+o=bpy.data.objects['duchan__m_ffffff_0.00_0.70_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+zs=sorted(set(round(v.z,3) for v in vs)); rises=[round(b-a,3) for a,b in zip(zs,zs[1:])]
+ok=rises==[1.0,0.5,0.5,0.5]; fails+=not ok
+print(('PASS' if ok else 'FAIL'),'duchan profile: maaleh 1 amah + 3 steps of 1/2 amah',rises,'| Middot 2,6; Rambam BH 6,3')
+o=bpy.data.objects['maalot15__m_ffffff_0.00_0.70_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
+import math as _m
+zs=sorted(set(round(v.z,3) for v in vs)); chk('Nikanor steps count (15 x 1/2)',len(zs)-1,15,'Middot 2,5'); chk('Nikanor steps rise',zs[-1]-zs[0],7.5,'Middot 2,5')
+rr=[]
+for z in zs[1:]:
+    r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-z)<1e-3 and v.x>-27.99]; rr.append(max(r)-min(r))
+ok=max(rr)<0.01; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor steps round (each step a half circle on the gate axis)',round(max(rr),4),'| Middot 2,5 "כחצי גורן עגולה"')
+r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-zs[-1])<1e-3 and v.x>-27.99]; chk('top Nikanor step spans the gate opening (radius = 10/2)',min(r),5.0,'Middot 2,3 (gate 10 wide); T-099a')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
