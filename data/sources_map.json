@@ -1,0 +1,1745 @@
+{
+ "version": "2026-12-08",
+ "task": "T-175",
+ "note": "מפת מקורות לכל ערך. refs = מראי מקום (לא ציטוט). quotes = לשון מאומתת (עד 25 מילים) או 'לא אומת'. קישורי ספריא נבנו לפי תבנית; ספריא חסומה מהמכולה בסבב זה ולכן הקישורים עצמם לא נבדקו בפועל.",
+ "license": {
+  "sefaria": "טקסטים קלאסיים – נחלת הכלל; כל ציטוט: מראה מקום + שם הגרסה + 'via Sefaria.org' (לפי sefaria.org/llms.txt)",
+  "wikisource": "ויקיטקסט – CC BY-SA; לשון המשנה והרמב\"ם עצמה נחלת הכלל",
+  "zohar": "ממלכת הזוהר – תרגום עברי מוגה; ציטוט קצר עם source_ref וקישור"
+ },
+ "entries": {
+  "har_habayit": {
+   "title": "הר הבית",
+   "measures": [
+    "M001",
+    "M005",
+    "M006",
+    "M007"
+   ],
+   "tanakh": [
+    {
+     "ref": "דברים יב,ה",
+     "sefaria": "Deuteronomy.12.5",
+     "url": "https://www.sefaria.org/Deuteronomy.12.5?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות א,א",
+     "sefaria": "Mishnah_Middot.1.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.1.1?lang=he"
+    },
+    {
+     "ref": "משנה מידות א,ג",
+     "sefaria": "Mishnah_Middot.1.3",
+     "url": "https://www.sefaria.org/Mishnah_Middot.1.3?lang=he"
+    },
+    {
+     "ref": "משנה מידות ב,א",
+     "sefaria": "Mishnah_Middot.2.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.1?lang=he"
+    },
+    {
+     "ref": "משנה כלים א,ח",
+     "sefaria": "Mishnah_Kelim.1.8",
+     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי פסחים פו.",
+     "sefaria": "Pesachim.86a",
+     "url": "https://www.sefaria.org/Pesachim.86a?lang=he"
+    },
+    {
+     "ref": "בבלי יומא טז.",
+     "sefaria": "Yoma.16a",
+     "url": "https://www.sefaria.org/Yoma.16a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ב,א",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.2.1",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.2.1?lang=he"
+    },
+    {
+     "ref": "תפארת ישראל (יכין) מידות ב,א",
+     "sefaria": "Yachin_on_Mishnah_Middot.2.1",
+     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.2.1?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,א",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ז",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "הר הבית היה חמש מאות אמה על חמש מאות אמה",
+     "ref": "משנה מידות ב,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.2.1?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות א,ג"
+    }
+   ]
+  },
+  "chel_soreg": {
+   "title": "חיל וסורג",
+   "measures": [
+    "M002",
+    "M003",
+    "M004"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ג",
+     "sefaria": "Mishnah_Middot.2.3",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he"
+    },
+    {
+     "ref": "משנה כלים א,ח",
+     "sefaria": "Mishnah_Kelim.1.8",
+     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he"
+    }
+   ],
+   "gemara": [],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ב,ג",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.2.3",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.2.3?lang=he"
+    },
+    {
+     "ref": "תפארת ישראל (יכין) מידות ב,ג",
+     "sefaria": "Yachin_on_Mishnah_Middot.2.3",
+     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.2.3?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,ג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.3?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ו,א",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.1?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "לפנים ממנו - סורג, גבוה עשרה טפחים. ושלש עשרה פרצות היו שם, שפרצום מלכי יון.",
+     "ref": "משנה מידות ב,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה כלים א,ח"
+    }
+   ]
+  },
+  "ezrat_nashim": {
+   "title": "עזרת נשים",
+   "measures": [
+    "M008"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ה",
+     "sefaria": "Mishnah_Middot.2.5",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he"
+    },
+    {
+     "ref": "משנה סוכה ה,ב",
+     "sefaria": "Mishnah_Sukkah.5.2",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי סוכה נא:",
+     "sefaria": "Sukkah.51b",
+     "url": "https://www.sefaria.org/Sukkah.51b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ב,ה",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.2.5",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.2.5?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,ז",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.7",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.7?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "עזרת הנשים היתה אורך מאה ושלושים וחמש על רחב מאה ושלושים וחמש.",
+     "ref": "משנה מידות ב,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה סוכה ה,ב"
+    }
+   ]
+  },
+  "chamesh_esre_maalot": {
+   "title": "חמש עשרה מעלות",
+   "measures": [
+    "M009",
+    "M010"
+   ],
+   "tanakh": [
+    {
+     "ref": "תהלים קכ,א",
+     "sefaria": "Psalms.120.1",
+     "url": "https://www.sefaria.org/Psalms.120.1?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ה",
+     "sefaria": "Mishnah_Middot.2.5",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he"
+    },
+    {
+     "ref": "משנה סוכה ה,ד",
+     "sefaria": "Mishnah_Sukkah.5.4",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי סוכה נא:",
+     "sefaria": "Sukkah.51b",
+     "url": "https://www.sefaria.org/Sukkah.51b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תפארת ישראל (יכין) מידות ב,ה",
+     "sefaria": "Yachin_on_Mishnah_Middot.2.5",
+     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.2.5?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ו,ב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.2?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ב,ה"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה סוכה ה,ד"
+    }
+   ]
+  },
+  "shaar_nikanor": {
+   "title": "שער ניקנור",
+   "measures": [
+    "M011",
+    "M012",
+    "M013"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות א,ד",
+     "sefaria": "Mishnah_Middot.1.4",
+     "url": "https://www.sefaria.org/Mishnah_Middot.1.4?lang=he"
+    },
+    {
+     "ref": "משנה מידות ב,ג",
+     "sefaria": "Mishnah_Middot.2.3",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he"
+    },
+    {
+     "ref": "משנה מידות ב,ו",
+     "sefaria": "Mishnah_Middot.2.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he"
+    },
+    {
+     "ref": "משנה יומא ג,י",
+     "sefaria": "Mishnah_Yoma.3.10",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.3.10?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא לח.",
+     "sefaria": "Yoma.38a",
+     "url": "https://www.sefaria.org/Yoma.38a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ב,ג",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.2.3",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.2.3?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,ה",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.5",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.5?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות א,ד"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ב,ג"
+    }
+   ]
+  },
+  "ezrat_yisrael": {
+   "title": "עזרת ישראל",
+   "measures": [
+    "M014",
+    "M016",
+    "M019"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ו",
+     "sefaria": "Mishnah_Middot.2.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he"
+    },
+    {
+     "ref": "משנה מידות ה,א",
+     "sefaria": "Mishnah_Middot.5.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he"
+    },
+    {
+     "ref": "משנה כלים א,ח",
+     "sefaria": "Mishnah_Kelim.1.8",
+     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he"
+    }
+   ],
+   "gemara": [],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ה,א",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.5.1",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.5.1?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,יב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.12",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.12?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ו,ג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.3?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "ולשכות היו תחת עזרת ישראל, ופתוחות לעזרת הנשים",
+     "ref": "משנה מידות ב,ו",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": "כל העזרה היתה ארך מאה ושמונים ושבע, על רחב מאה ושלשים וחמש.",
+     "ref": "משנה מידות ה,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%94",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    }
+   ]
+  },
+  "duchan": {
+   "title": "דוכן",
+   "measures": [
+    "M017",
+    "M018",
+    "M104"
+   ],
+   "tanakh": [
+    {
+     "ref": "דברי הימים א כג,ה",
+     "sefaria": "I_Chronicles.23.5",
+     "url": "https://www.sefaria.org/I_Chronicles.23.5?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ו",
+     "sefaria": "Mishnah_Middot.2.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he"
+    },
+    {
+     "ref": "משנה ערכין ב,ו",
+     "sefaria": "Mishnah_Arakhin.2.6",
+     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי ערכין יא.",
+     "sefaria": "Arakhin.11a",
+     "url": "https://www.sefaria.org/Arakhin.11a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם כלי המקדש ג,ג",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ו,ג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.3?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "אין פוחתים משנים עשר לויים עומדין על הדוכן, ומוסיפין - עד לעולם.",
+     "ref": "משנה ערכין ב,ו",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%A2%D7%A8%D7%9B%D7%99%D7%9F_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": "אין פוחתין מעשרים ואחת תקיעה במקדש ולא מוסיפין על ארבעים ושמונה. אין פוחתין משני נבלים",
+     "ref": "משנה ערכין ב,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Arakhin.2.3?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%A2%D7%A8%D7%9B%D7%99%D7%9F_%D7%A4%D7%A8%D7%A7_%D7%91",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    }
+   ]
+  },
+  "ezrat_kohanim": {
+   "title": "עזרת כהנים",
+   "measures": [
+    "M015",
+    "M020"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ב,ו",
+     "sefaria": "Mishnah_Middot.2.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he"
+    },
+    {
+     "ref": "משנה מידות ה,א",
+     "sefaria": "Mishnah_Middot.5.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he"
+    },
+    {
+     "ref": "משנה כלים א,ח",
+     "sefaria": "Mishnah_Kelim.1.8",
+     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he"
+    }
+   ],
+   "gemara": [],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,יב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.12",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.12?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ו,ג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.3?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "כל העזרה היתה ארך מאה ושמונים ושבע, על רחב מאה ושלשים וחמש.",
+     "ref": "משנה מידות ה,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%94",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ה,א"
+    }
+   ]
+  },
+  "mizbeach": {
+   "title": "מזבח (יסוד, סובב, חוט הסיקרא, קרנות, מערכות, תפוח)",
+   "measures": [
+    "M021",
+    "M022",
+    "M023",
+    "M024",
+    "M025",
+    "M026",
+    "M027",
+    "M028",
+    "M029",
+    "M030",
+    "M031",
+    "M032",
+    "M070",
+    "M071",
+    "M072",
+    "M073",
+    "M110"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כ,כב",
+     "sefaria": "Exodus.20.22",
+     "url": "https://www.sefaria.org/Exodus.20.22?lang=he"
+    },
+    {
+     "ref": "שמות כז,א",
+     "sefaria": "Exodus.27.1",
+     "url": "https://www.sefaria.org/Exodus.27.1?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ג,א",
+     "sefaria": "Mishnah_Middot.3.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he"
+    },
+    {
+     "ref": "משנה מידות ג,ב",
+     "sefaria": "Mishnah_Middot.3.2",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he"
+    },
+    {
+     "ref": "משנה מידות ג,ד",
+     "sefaria": "Mishnah_Middot.3.4",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.4?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ב,ה",
+     "sefaria": "Mishnah_Tamid.2.5",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.2.5?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי זבחים נג.",
+     "sefaria": "Zevachim.53a",
+     "url": "https://www.sefaria.org/Zevachim.53a?lang=he"
+    },
+    {
+     "ref": "בבלי זבחים נט:",
+     "sefaria": "Zevachim.59b",
+     "url": "https://www.sefaria.org/Zevachim.59b?lang=he"
+    },
+    {
+     "ref": "בבלי זבחים סב.",
+     "sefaria": "Zevachim.62a",
+     "url": "https://www.sefaria.org/Zevachim.62a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ג,א",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.3.1",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.3.1?lang=he"
+    },
+    {
+     "ref": "תפארת ישראל (יכין) מידות ג,א",
+     "sefaria": "Yachin_on_Mishnah_Middot.3.1",
+     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.3.1?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ב,ה",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.5",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.5?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ב,ז",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.7",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.7?lang=he"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ב,ד",
+     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.4",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.4?lang=he"
+    },
+    {
+     "ref": "כסף משנה בית הבחירה ב,ה",
+     "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.5",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.5?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "מזבח אחר נקרא מזבח החיצון, והפנימי נקרא מזבח ה'.",
+     "ref": "זוהר ח\"ג, צו, מאמר יא, פסקה ג (ל:) – תרגום",
+     "sefaria_url": null,
+     "verified_at": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=11&s=3",
+     "status": "אומת 8.12.2026 – מחבר ממלכת הזוהר (תרגום עברי)",
+     "note": "סגולה/קבלה – בסימון נפרד"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ג,ב"
+    }
+   ]
+  },
+  "kevesh": {
+   "title": "כבש (רבובה, כבשים קטנים)",
+   "measures": [
+    "M033",
+    "M034",
+    "M035",
+    "M036",
+    "M037"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כ,כג",
+     "sefaria": "Exodus.20.23",
+     "url": "https://www.sefaria.org/Exodus.20.23?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ג,ג",
+     "sefaria": "Mishnah_Middot.3.3",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he"
+    },
+    {
+     "ref": "משנה זבחים ו,ג",
+     "sefaria": "Mishnah_Zevachim.6.3",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי זבחים סב:",
+     "sefaria": "Zevachim.62b",
+     "url": "https://www.sefaria.org/Zevachim.62b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ג,ג",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.3.3",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.3.3?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ב,יג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.13",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.13?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ג,ג"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה זבחים ו,ג"
+    }
+   ]
+  },
+  "kiyor": {
+   "title": "כיור ומוכני",
+   "measures": [
+    "M092",
+    "M101",
+    "M102"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות ל,יח",
+     "sefaria": "Exodus.30.18",
+     "url": "https://www.sefaria.org/Exodus.30.18?lang=he"
+    },
+    {
+     "ref": "שמות ל,יט",
+     "sefaria": "Exodus.30.19",
+     "url": "https://www.sefaria.org/Exodus.30.19?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה יומא ג,י",
+     "sefaria": "Mishnah_Yoma.3.10",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.3.10?lang=he"
+    },
+    {
+     "ref": "משנה תמיד א,ד",
+     "sefaria": "Mishnah_Tamid.1.4",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he"
+    },
+    {
+     "ref": "משנה זבחים ב,א",
+     "sefaria": "Mishnah_Zevachim.2.1",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.2.1?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי זבחים יט:",
+     "sefaria": "Zevachim.19b",
+     "url": "https://www.sefaria.org/Zevachim.19b?lang=he"
+    },
+    {
+     "ref": "בבלי זבחים כ.",
+     "sefaria": "Zevachim.20a",
+     "url": "https://www.sefaria.org/Zevachim.20a?lang=he"
+    },
+    {
+     "ref": "בבלי יומא לז.",
+     "sefaria": "Yoma.37a",
+     "url": "https://www.sefaria.org/Yoma.37a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם ביאת מקדש ה,א",
+     "sefaria": "Mishneh_Torah,_Entering_the_Sanctuary.5.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם ביאת מקדש ה,יד",
+     "sefaria": "Mishneh_Torah,_Entering_the_Sanctuary.5.14",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.14?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "ויעש את הכיור נחשת ואת כנו נחשת במראת הצבאות - מפני מה זכו נשים לזה?",
+     "ref": "זוהר ח\"ב, שמות, מאמר ה, פסקה י (ד.) – תרגום",
+     "sefaria_url": null,
+     "verified_at": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=5&s=10",
+     "status": "אומת 8.12.2026 – מחבר ממלכת הזוהר (תרגום עברי)",
+     "note": "סגולה/מדרש – בסימון נפרד"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד א,ד"
+    }
+   ]
+  },
+  "beit_hamitbachayim": {
+   "title": "בית המטבחיים והטבעות",
+   "measures": [],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ג,ה",
+     "sefaria": "Mishnah_Middot.3.5",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he"
+    },
+    {
+     "ref": "משנה מידות ה,ב",
+     "sefaria": "Mishnah_Middot.5.2",
+     "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ג,ה",
+     "sefaria": "Mishnah_Tamid.3.5",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.5?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ד,א",
+     "sefaria": "Mishnah_Tamid.4.1",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he"
+    }
+   ],
+   "gemara": [],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ג,ה",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.3.5",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.3.5?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,יד",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.14",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.14?lang=he"
+    },
+    {
+     "ref": "רמב\"ם מעשה הקרבנות ה",
+     "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "וטבעות היו לצפונו של מזבח, ששה סדרים של ארבע ארבע",
+     "ref": "משנה מידות ג,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%92_%D7%94",
+     "status": "אומת חלקית – פלט הכלי הכיל שיבוש במילה האחרונה; לאמת שוב בספריא",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ה,ב"
+    }
+   ]
+  },
+  "maalot_haulam": {
+   "title": "שתים עשרה מעלות האולם",
+   "measures": [
+    "M039",
+    "M040",
+    "M041",
+    "M042"
+   ],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ג,ו",
+     "sefaria": "Mishnah_Middot.3.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he"
+    }
+   ],
+   "gemara": [],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תפארת ישראל (יכין) מידות ג,ו",
+     "sefaria": "Yachin_on_Mishnah_Middot.3.6",
+     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.3.6?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ו,ד",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.4",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ג,ו"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "רמב\"ם בית הבחירה ו,ד"
+    }
+   ]
+  },
+  "ulam": {
+   "title": "אולם (פתח, מלתראות, גפן הזהב, שולחנות השיש והזהב)",
+   "measures": [
+    "M038",
+    "M043",
+    "M044",
+    "M045",
+    "M046",
+    "M047",
+    "M048",
+    "M051"
+   ],
+   "tanakh": [
+    {
+     "ref": "מלכים א ו,ג",
+     "sefaria": "I_Kings.6.3",
+     "url": "https://www.sefaria.org/I_Kings.6.3?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ג,ז",
+     "sefaria": "Mishnah_Middot.3.7",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.7?lang=he"
+    },
+    {
+     "ref": "משנה מידות ג,ח",
+     "sefaria": "Mishnah_Middot.3.8",
+     "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ז",
+     "sefaria": "Mishnah_Middot.4.7",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he"
+    },
+    {
+     "ref": "משנה שקלים ו,ד",
+     "sefaria": "Mishnah_Shekalim.6.4",
+     "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4?lang=he"
+    },
+    {
+     "ref": "משנה מנחות יא,ז",
+     "sefaria": "Mishnah_Menachot.11.7",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.11.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי מנחות צט:",
+     "sefaria": "Menachot.99b",
+     "url": "https://www.sefaria.org/Menachot.99b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ג,ח",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.3.8",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.3.8?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ד,ח",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.8",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.8?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "וכלונסות של ארז היו קבועין מכתלו של היכל לכתלו של אולם, כדי שלא יבעט.",
+     "ref": "משנה מידות ג,ח",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%92_%D7%97",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": "בעמוד ויקיטקסט יש סימן הערה בתוך המשפט; הוסר"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ג,ח"
+    }
+   ]
+  },
+  "heichal": {
+   "title": "היכל (דלתות, פשפשים)",
+   "measures": [
+    "M049",
+    "M052",
+    "M053",
+    "M054",
+    "M055",
+    "M056",
+    "M062",
+    "M063",
+    "M064"
+   ],
+   "tanakh": [
+    {
+     "ref": "מלכים א ו,ב",
+     "sefaria": "I_Kings.6.2",
+     "url": "https://www.sefaria.org/I_Kings.6.2?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מידות ד,א",
+     "sefaria": "Mishnah_Middot.4.1",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ב",
+     "sefaria": "Mishnah_Middot.4.2",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ו",
+     "sefaria": "Mishnah_Middot.4.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ז",
+     "sefaria": "Mishnah_Middot.4.7",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי בבא בתרא ג:",
+     "sefaria": "Bava_Batra.3b",
+     "url": "https://www.sefaria.org/Bava_Batra.3b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ד,א",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.4.1",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.4.1?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ד,ג",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.3",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.3?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ד,ד",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.4",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.4?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ד,א"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ד,ב"
+    }
+   ]
+  },
+  "menorah": {
+   "title": "מנורה",
+   "measures": [
+    "M065",
+    "M068",
+    "M088",
+    "M089",
+    "M090"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כה,לא",
+     "sefaria": "Exodus.25.31",
+     "url": "https://www.sefaria.org/Exodus.25.31?lang=he"
+    },
+    {
+     "ref": "שמות כה,לז",
+     "sefaria": "Exodus.25.37",
+     "url": "https://www.sefaria.org/Exodus.25.37?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה תמיד ג,ט",
+     "sefaria": "Mishnah_Tamid.3.9",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ו,א",
+     "sefaria": "Mishnah_Tamid.6.1",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he"
+    },
+    {
+     "ref": "משנה מנחות ג,ז",
+     "sefaria": "Mishnah_Menachot.3.7",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.3.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי מנחות כח:",
+     "sefaria": "Menachot.28b",
+     "url": "https://www.sefaria.org/Menachot.28b?lang=he"
+    },
+    {
+     "ref": "בבלי מנחות צח:",
+     "sefaria": "Menachot.98b",
+     "url": "https://www.sefaria.org/Menachot.98b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ג,א",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.3.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ג,יב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.3.12",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.12?lang=he"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ג,י",
+     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.10",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.10?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד ג,ט"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד ו,א"
+    }
+   ]
+  },
+  "shulchan": {
+   "title": "שולחן ולחם הפנים",
+   "measures": [
+    "M066",
+    "M083",
+    "M084",
+    "M085",
+    "M086",
+    "M087",
+    "M093",
+    "M094",
+    "M095",
+    "M096",
+    "M097",
+    "M098",
+    "M099"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כה,כג",
+     "sefaria": "Exodus.25.23",
+     "url": "https://www.sefaria.org/Exodus.25.23?lang=he"
+    },
+    {
+     "ref": "ויקרא כד,ה",
+     "sefaria": "Leviticus.24.5",
+     "url": "https://www.sefaria.org/Leviticus.24.5?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה מנחות יא,ה",
+     "sefaria": "Mishnah_Menachot.11.5",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.11.5?lang=he"
+    },
+    {
+     "ref": "משנה מנחות יא,ו",
+     "sefaria": "Mishnah_Menachot.11.6",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.11.6?lang=he"
+    },
+    {
+     "ref": "משנה מנחות יא,ז",
+     "sefaria": "Mishnah_Menachot.11.7",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.11.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי מנחות צו.",
+     "sefaria": "Menachot.96a",
+     "url": "https://www.sefaria.org/Menachot.96a?lang=he"
+    },
+    {
+     "ref": "בבלי מנחות צז.",
+     "sefaria": "Menachot.97a",
+     "url": "https://www.sefaria.org/Menachot.97a?lang=he"
+    },
+    {
+     "ref": "בבלי מנחות צח:",
+     "sefaria": "Menachot.98b",
+     "url": "https://www.sefaria.org/Menachot.98b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם תמידין ומוספין ה",
+     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ג,יב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.3.12",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.12?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מנחות יא,ה"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מנחות יא,ו"
+    }
+   ]
+  },
+  "mizbach_hazahav": {
+   "title": "מזבח הזהב והקטורת",
+   "measures": [
+    "M069",
+    "M091",
+    "M100"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות ל,א",
+     "sefaria": "Exodus.30.1",
+     "url": "https://www.sefaria.org/Exodus.30.1?lang=he"
+    },
+    {
+     "ref": "שמות ל,ז",
+     "sefaria": "Exodus.30.7",
+     "url": "https://www.sefaria.org/Exodus.30.7?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה תמיד ה,ד",
+     "sefaria": "Mishnah_Tamid.5.4",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.5.4?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ו,ג",
+     "sefaria": "Mishnah_Tamid.6.3",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he"
+    },
+    {
+     "ref": "משנה יומא ה,ה",
+     "sefaria": "Mishnah_Yoma.5.5",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.5?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי כריתות ו.",
+     "sefaria": "Keritot.6a",
+     "url": "https://www.sefaria.org/Keritot.6a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ג,יז",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.3.17",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.17?lang=he"
+    },
+    {
+     "ref": "רמב\"ם כלי המקדש ב",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.2?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "מי שזכה בקטרת, היה נוטל את הבזך מתוך הכף ונותנו לאוהבו או לקרובו.",
+     "ref": "משנה תמיד ו,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%95_%D7%92",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד ו,ג"
+    }
+   ]
+  },
+  "parochot": {
+   "title": "פרוכות ואמה טרקסין",
+   "measures": [
+    "M056",
+    "M057",
+    "M058",
+    "M059",
+    "M060"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כו,לג",
+     "sefaria": "Exodus.26.33",
+     "url": "https://www.sefaria.org/Exodus.26.33?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה יומא ה,א",
+     "sefaria": "Mishnah_Yoma.5.1",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he"
+    },
+    {
+     "ref": "משנה שקלים ח,ה",
+     "sefaria": "Mishnah_Shekalim.8.5",
+     "url": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ז",
+     "sefaria": "Mishnah_Middot.4.7",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא נא:",
+     "sefaria": "Yoma.51b",
+     "url": "https://www.sefaria.org/Yoma.51b?lang=he"
+    },
+    {
+     "ref": "בבלי יומא נב.",
+     "sefaria": "Yoma.52a",
+     "url": "https://www.sefaria.org/Yoma.52a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ד,ב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.2?lang=he"
+    },
+    {
+     "ref": "רמב\"ם עבודת יום הכיפורים ד,א",
+     "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה יומא ה,א"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה שקלים ח,ה"
+    }
+   ]
+  },
+  "kodesh_hakodashim": {
+   "title": "קודש הקדשים ואבן השתייה",
+   "measures": [
+    "M061"
+   ],
+   "tanakh": [
+    {
+     "ref": "בראשית כח,כב",
+     "sefaria": "Genesis.28.22",
+     "url": "https://www.sefaria.org/Genesis.28.22?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה יומא ה,ב",
+     "sefaria": "Mishnah_Yoma.5.2",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.2?lang=he"
+    },
+    {
+     "ref": "משנה מידות ד,ז",
+     "sefaria": "Mishnah_Middot.4.7",
+     "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא נג:",
+     "sefaria": "Yoma.53b",
+     "url": "https://www.sefaria.org/Yoma.53b?lang=he"
+    },
+    {
+     "ref": "בבלי יומא נד:",
+     "sefaria": "Yoma.54b",
+     "url": "https://www.sefaria.org/Yoma.54b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ד,א",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם בית הבחירה ד,ב",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.2?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "זוהי אבן השתיה שמשם נשתל העולם ועליה נבנה בית המקדש.",
+     "ref": "זוהר ח\"א, נח, מאמר לה, פסקה א (עב.) – תרגום",
+     "sefaria_url": null,
+     "verified_at": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=35&s=1",
+     "status": "אומת 8.12.2026 – מחבר ממלכת הזוהר (תרגום עברי)",
+     "note": "סגולה/קבלה – בסימון נפרד"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה מידות ד,ז"
+    }
+   ]
+  },
+  "leshachot": {
+   "title": "לשכות (הגזית, הפרווה, בית המוקד)",
+   "measures": [],
+   "tanakh": [],
+   "mishnah": [
+    {
+     "ref": "משנה מידות א,ו",
+     "sefaria": "Mishnah_Middot.1.6",
+     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he"
+    },
+    {
+     "ref": "משנה מידות א,ח",
+     "sefaria": "Mishnah_Middot.1.8",
+     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he"
+    },
+    {
+     "ref": "משנה מידות ה,ג",
+     "sefaria": "Mishnah_Middot.5.3",
+     "url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he"
+    },
+    {
+     "ref": "משנה מידות ה,ד",
+     "sefaria": "Mishnah_Middot.5.4",
+     "url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he"
+    },
+    {
+     "ref": "משנה תמיד א,א",
+     "sefaria": "Mishnah_Tamid.1.1",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא כה.",
+     "sefaria": "Yoma.25a",
+     "url": "https://www.sefaria.org/Yoma.25a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [
+    {
+     "ref": "תוספות יום טוב מידות ה,ד",
+     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.5.4",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.5.4?lang=he"
+    }
+   ],
+   "rambam": [
+    {
+     "ref": "רמב\"ם בית הבחירה ה,יז",
+     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.17",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "שש לשכות היו בעזרה: שלש בצפון, ושלש בדרום.",
+     "ref": "משנה מידות ה,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%94",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": "לשכת הגזית - שם היתה סנהדרי גדולה של ישראל יושבת, ודנה את הכהונה",
+     "ref": "משנה מידות ה,ד",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%94",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    }
+   ]
+  },
+  "bigdei_kohen_hedyot": {
+   "title": "בגדי כהן הדיוט",
+   "measures": [
+    "M075",
+    "M076",
+    "M078",
+    "M079",
+    "M080",
+    "M081",
+    "M109"
+   ],
+   "tanakh": [
+    {
+     "ref": "שמות כח,מ",
+     "sefaria": "Exodus.28.40",
+     "url": "https://www.sefaria.org/Exodus.28.40?lang=he"
+    },
+    {
+     "ref": "שמות לט,כט",
+     "sefaria": "Exodus.39.29",
+     "url": "https://www.sefaria.org/Exodus.39.29?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה יומא ז,ה",
+     "sefaria": "Mishnah_Yoma.7.5",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ה,ג",
+     "sefaria": "Mishnah_Tamid.5.3",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.5.3?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא יב:",
+     "sefaria": "Yoma.12b",
+     "url": "https://www.sefaria.org/Yoma.12b?lang=he"
+    },
+    {
+     "ref": "בבלי זבחים יח:",
+     "sefaria": "Zevachim.18b",
+     "url": "https://www.sefaria.org/Zevachim.18b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם כלי המקדש ח,א",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם כלי המקדש ח,יט",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19?lang=he"
+    },
+    {
+     "ref": "רמב\"ם כלי המקדש י",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה יומא ז,ה"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד ה,ג"
+    }
+   ]
+  },
+  "bigdei_kohen_gadol": {
+   "title": "בגדי כהן גדול",
+   "measures": [],
+   "tanakh": [
+    {
+     "ref": "שמות כח,ד",
+     "sefaria": "Exodus.28.4",
+     "url": "https://www.sefaria.org/Exodus.28.4?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה יומא ז,ה",
+     "sefaria": "Mishnah_Yoma.7.5",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא עא:",
+     "sefaria": "Yoma.71b",
+     "url": "https://www.sefaria.org/Yoma.71b?lang=he"
+    },
+    {
+     "ref": "בבלי ערכין טז.",
+     "sefaria": "Arakhin.16a",
+     "url": "https://www.sefaria.org/Arakhin.16a?lang=he"
+    },
+    {
+     "ref": "בבלי זבחים פח:",
+     "sefaria": "Zevachim.88b",
+     "url": "https://www.sefaria.org/Zevachim.88b?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם כלי המקדש ח",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8?lang=he"
+    },
+    {
+     "ref": "רמב\"ם כלי המקדש ט",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.9",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.9?lang=he"
+    },
+    {
+     "ref": "רמב\"ם כלי המקדש י",
+     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה יומא ז,ה"
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "רמב\"ם כלי המקדש ח"
+    }
+   ]
+  },
+  "avodat_hayom": {
+   "title": "עבודת היום (תמיד של שחר, דישון, הטבת הנרות, יום הכיפורים)",
+   "measures": [
+    "M070",
+    "M071",
+    "M072",
+    "M077",
+    "M110"
+   ],
+   "tanakh": [
+    {
+     "ref": "במדבר כח,ג",
+     "sefaria": "Numbers.28.3",
+     "url": "https://www.sefaria.org/Numbers.28.3?lang=he"
+    },
+    {
+     "ref": "ויקרא ו,ג",
+     "sefaria": "Leviticus.6.3",
+     "url": "https://www.sefaria.org/Leviticus.6.3?lang=he"
+    },
+    {
+     "ref": "ויקרא טז,ב",
+     "sefaria": "Leviticus.16.2",
+     "url": "https://www.sefaria.org/Leviticus.16.2?lang=he"
+    }
+   ],
+   "mishnah": [
+    {
+     "ref": "משנה תמיד א,ב",
+     "sefaria": "Mishnah_Tamid.1.2",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he"
+    },
+    {
+     "ref": "משנה תמיד ג,ט",
+     "sefaria": "Mishnah_Tamid.3.9",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
+    },
+    {
+     "ref": "משנה יומא ב,א",
+     "sefaria": "Mishnah_Yoma.2.1",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he"
+    },
+    {
+     "ref": "משנה יומא ה,א",
+     "sefaria": "Mishnah_Yoma.5.1",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he"
+    }
+   ],
+   "gemara": [
+    {
+     "ref": "בבלי יומא לג.",
+     "sefaria": "Yoma.33a",
+     "url": "https://www.sefaria.org/Yoma.33a?lang=he"
+    },
+    {
+     "ref": "בבלי יומא כב.",
+     "sefaria": "Yoma.22a",
+     "url": "https://www.sefaria.org/Yoma.22a?lang=he"
+    }
+   ],
+   "rishonim_and_commentators": [],
+   "rambam": [
+    {
+     "ref": "רמב\"ם תמידין ומוספין א",
+     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1?lang=he"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ב",
+     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2?lang=he"
+    },
+    {
+     "ref": "רמב\"ם עבודת יום הכיפורים ב",
+     "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.2",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.2?lang=he"
+    }
+   ],
+   "quotes": [
+    {
+     "text": "הכהנים הובדלו מכלל הלוים לעבודת הקרבנות שנאמר ויבדל אהרן להקדישו קדש קדשים",
+     "ref": "רמב\"ם כלי המקדש ד,א",
+     "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.1?lang=he",
+     "verified_at": "https://he.wikisource.org/wiki/%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%94%D7%9C%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%99_%D7%94%D7%9E%D7%A7%D7%93%D7%A9_%D7%95%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9F_%D7%91%D7%95_%D7%93",
+     "status": "אומת 8.12.2026 – ויקיטקסט (ספריא חסומה מהמכולה)",
+     "note": ""
+    },
+    {
+     "text": null,
+     "status": "לא אומת – ממתין לאימות בספריא",
+     "ref": "משנה תמיד ג,ט"
+    }
+   ]
+  }
+ }
+}
