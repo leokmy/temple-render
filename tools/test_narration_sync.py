@@ -43,7 +43,8 @@ case('retime: no N8 WARN', not any(i['id'] == 'N8' and i['status'] == 'WARN' for
 # הקריינות שלמה (26 תחנות, 9.12 לילה ח) – אין עוד תחנות תורמות, והסרט מתארך באורך החסר (over) בדיוק
 case('retime length = now + over', abs(P2['film_seconds'] - (P0['film_seconds'] + sug['over'])) < 0.05)
 case('retime keeps shot order', [r['shot'] for r in P2['rows']] == [r['shot'] for r in P0['rows']])
-case('3 tefachim (Tamid 1,4) flagged as missing from catalog', has(c, 'N6', 'WARN', 'תחנה 6'))
+# T-235 (v41): "שלושה טפחים" נוסף לקטלוג כ-M142 – אין עוד WARN על תחנה 6
+case('3 tefachim (Tamid 1,4) found in catalog (M142)', not has(c, 'N6', 'WARN', 'תחנה 6'))
 case('every sentence scheduled', len(sched) == len(NS.sentences(N0)))
 # 2. קישור "אומת" שגוי
 N = copy.deepcopy(N0); st(N, 'payis2')['sources'][0]['url'] = 'https://example.org/x'
