@@ -1,0 +1,18 @@
+[
+ {
+  "file": "V36_gazit_chol_door_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 87.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 40.3,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
