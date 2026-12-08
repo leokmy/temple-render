@@ -287,7 +287,7 @@ def set_shot(sh, frame=None):
         sc.frame_set(frame if frame is not None else f0 + int(float(sh.get('at', 0)) * (f1 - f0 - 1)))
         cam = D.objects[sh['marker']]
     else:
-        sc.frame_set(int(sh.get('frame', sc.frame_current)))
+        sc.frame_set(int(sh.get('frame', {'dawn': 961, 'morning': 8641, 'noon': 10801, 'sunset': 13700, 'night': 1}.get(sh.get('scene_time'), sc.frame_current))))   # T-262 – כמו render_frames
         kc.location = sh['loc']
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cdat.lens = sh.get('lens', 35); cam = kc
@@ -334,6 +334,7 @@ MANUAL = {'3': 'אדריכלות – בלי עמודים ומגדלים חורג
           '7': 'יתר כלי השרת – צורה', '8': 'בגדי כהונה', '11': 'תאורה', '14': 'קצב ועריכה', '15': 'מוזיקה וקול'}
 SEVR = {'OK': 0, 'INFO': 0, 'WARN': 1, 'BAD': 2}
 
+OCC = re.compile(r'^(smoke_column|fire__volume)')
 def audit(sh):
     cam = set_shot(sh); dgl = bpy.context.evaluated_depsgraph_get(); camw = cam.matrix_world.copy(); pos = camw.translation.copy()
     fr = [camw @ v for v in cam.data.view_frame(scene=sc)]   # tr, br, bl, tl
@@ -379,6 +380,24 @@ def audit(sh):
         ids.append(row)
     tot = GW * GH; vis = {k: round(100 * c / tot, 2) for k, c in sorted(cover.items(), key=lambda x: -x[1])}
     visset = set(vis)
+    # T-261: חסימה ע"י האש הנפחית ועמוד העשן (v37). שוט שמטרתו האש/העשן (שם FIRE/ESH/SMOKE, או "fire_ok": true) – INFO בלבד.
+    occ_n = [n for n in vis if OCC.match(n)]; occ = sum(vis[n] for n in occ_n)
+    fire_ok = bool(sh.get('fire_ok')) or bool(re.search(r'(^|_)(FIRE|ESH|SMOKE|AMUD)(_|$)', sh['name'], re.I))
+    if occ_n:
+        st = 'INFO' if fire_ok else ('BAD' if occ > 35 else ('WARN' if occ > 12 else 'OK'))
+        C('15', 'האש/עמוד העשן תופסים %.1f%% מהפריים' % occ, st, ','.join(occ_n), '<= 12% (שוט שאינו של האש)', 'T-261; אבות ה,ה', occ_n)
+    ctgt = Vector(sh['target']) if 'target' in sh else (tl.lerp(br, 0.5))
+    dv = ctgt - pos; dist = dv.length
+    if dist > 1e-3:
+        o0 = pos.copy(); hit_occ = None
+        for _ in range(4):
+            r = sc.ray_cast(dgl, o0, dv.normalized(), distance=max(0.0, dist - (o0 - pos).length))
+            if not r[0]: break
+            own = owner_of(r[4], r[5])
+            if OCC.match(own): hit_occ = (own, (r[1] - pos).length); break
+            break
+        if hit_occ and dist - hit_occ[1] > 2.0:
+            C('15', 'מרכז הפריים/המטרה מוסתר ע"י ' + hit_occ[0], 'INFO' if fire_ok else 'BAD', '%.1f אמה מהמצלמה, המטרה ב-%.1f' % (hit_occ[1], dist), 'קו ראייה פנוי', 'T-261', [hit_occ[0]])
     # סעיף 9: דמויות בטווח
     for fn in [n for n in vis if n in FIG]:
         p = FIG[fn].matrix_world.translation; zz = zone(p)
@@ -456,8 +475,28 @@ def thumb(r):
             d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=(255, 0, 0) if c['status'] == 'BAD' else (255, 200, 0), width=3)
     return im
 
+def resolve_titles(shots, path):
+    """T-261: קובץ כותרות של טריילר (רשימת שורות [זמן, שוט, שוט, כותרת, מקור]) – כל שם שוט נפתר מתוך shots/*.json
+    (הקובץ האחרון בסדר האלפביתי שמכיל אותו), כדי שגם trailer_v*_titles ייבדקו מול המודל."""
+    if not shots or isinstance(shots[0], dict): return shots
+    import glob
+    idx = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'shots', '*.json'))):
+        try: L = json.load(open(f, encoding='utf-8'))
+        except Exception: continue
+        for sh in L if isinstance(L, list) else []:
+            if isinstance(sh, dict) and 'name' in sh: idx[sh['name']] = sh
+    out, seen, miss = [], set(), []
+    for row in shots:
+        for x in row if isinstance(row, list) else []:
+            if isinstance(x, str) and x in idx and x not in seen: seen.add(x); out.append(idx[x])
+            elif isinstance(x, str) and re.fullmatch(r'[A-Za-z0-9_.\-]+', x) and x not in idx: miss.append(x)
+    print('titles file %s: %d shots resolved%s' % (os.path.basename(path), len(out), ('; missing: ' + ','.join(miss)) if miss else ''), flush=True)
+    return out
+
 def run_list(path):
     shots = json.load(open(path, encoding='utf-8')); nm = os.path.splitext(os.path.basename(path))[0]; od = os.path.join(OUT, nm); os.makedirs(od, exist_ok=True)
+    shots = resolve_titles(shots, path)
     res = []
     for sh in shots:
         t = time.time(); r = audit(sh); res.append(r)

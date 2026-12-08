@@ -427,4 +427,42 @@ if _mm and 'T133_marble' in _mm.node_tree.nodes:
         _px=_np.array(_im.pixels[:]).reshape(-1,4)[::97]; _gold=((_px[:,0]-_px[:,2]>0.30)&(_px[:,0]>0.6)).mean(); ok=_gold<0.002
         print(('PASS' if ok else 'FAIL'),'outer marble without gold strips (gold pixel share)',round(float(_gold),5),'| Bava Batra 4a "shavkei" (to verify)')
     fails+=not ok
+# --- v38 (T-263): the six chambers of the azara - north: melach, parvah, madichin; south: etz, golah, gazit (Middot 5,3-4; Rambam BH 5,17) ---
+if bpy.data.objects.get('moked_lishka_tlaim'):
+    _az1,_az2=bb('ezratKohanim__m_ffffff_0.00_0.70_tex'); _WN,_WS=112.5,-22.5
+    for _k,_side in (('melach',1),('parvah',1),('madichin',1),('etz',-1),('golah',-1),('gazit',-1)):
+        _ob=[o for o in bpy.data.objects if o.name.startswith(_k+'__m_ffffff') and not o.hide_render]
+        ok=bool(_ob) and all(o.get('title_he') for o in _ob); fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'chamber %s exists and is labelled'%_k,_ob[0].get('title_he') if _ob else None,'| Middot 5,3-4; Rambam BH 5,17')
+        if not _ob: continue
+        a1,a2=bb(_ob[0].name); _w=_WN if _side>0 else _WS
+        ok=a1[1]<=_w<=a2[1] and (a1[1]+a2[1])/2*_side>((_WN+_WS)/2)*_side; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'chamber %s on the %s wall of the azara'%(_k,'north' if _side>0 else 'south'),[round(a1[1],1),round(a2[1],1)],'| Middot 5,3-4')
+        ok=_az1[0]<=a1[0] and a2[0]<=-33.0; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'chamber %s within the length of the azara (west of Nikanor)'%_k,[round(a1[0],1),round(a2[0],1)],'| Middot 5,1')
+    a1,a2=bb('gazit__m_ffffff_0.00_0.90_tex'); ok=a1[1]<_WS<a2[1]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lishkat hagazit half in kodesh, half in chol (straddles the south wall)','| Yoma 25a; Rambam BH 5,17')
+# --- v38 (T-264): beit hamoked - half in kodesh, half in chol; a dome; four chambers; two doors (Middot 1,6-8; Tamid 1,1) ---
+if bpy.data.objects.get('moked_lishka_tlaim'):
+    m1,m2=bb('moked__m_ffffff_0.00_0.90_tex'); _in=112.5-m1[1]; _out=m2[1]-117.5
+    ok=_in>0 and _out>0 and abs(_in-_out)<=0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked half inside the azara, half outside (amot in/out of the north wall)',round(_in,2),round(_out,2),'| Middot 1,6 "shtayim bakodesh ushtayim bachol"')
+    _c1,_c2=bb('chel__m_ffffff_0.00_0.70_tex'); ok=m2[1]<=_c2[1]+1e-3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'the chol half of beit hamoked stays inside the chel',round(m2[1],2),'<=',round(_c2[1],2),'| Middot 2,3 (chel 10)')
+    chk('beit hamoked width east-west unchanged from v37 (24, model)',m2[0]-m1[0],24.0,'model v37 (no source)')
+    d1,d2=bb('moked__m_ffffff_0.00_0.60_tex'); _cx=(m1[0]+m2[0])/2; _cy=(m1[1]+m2[1])/2
+    ok=d2[2]-m2[2]>=6 and abs((d1[0]+d2[0])/2-_cx)<0.05 and abs((d1[1]+d2[1])/2-_cy)<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked has a dome (kippah) over the hall',round(d2[2]-m2[2],2),'| Middot 1,8 "beit hamoked kippah"')
+    for _k,_sx,_sy in (('tlaim',-1,-1),('lechem',1,-1),('avanim',1,1),('tevila',-1,1)):
+        l1,l2=bb('moked_lishka_'+_k); _lx=(l1[0]+l2[0])/2; _ly=(l1[1]+l2[1])/2
+        ok=(_lx-_cx)*_sx>0 and (_ly-_cy)*_sy>0 and ((_ly<112.5) if _sy<0 else (_ly>117.5)); fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'moked chamber %s in its corner (%s)'%(_k,'kodesh' if _sy<0 else 'chol'),'| Middot 1,6 (west=-x, north=+y)')
+    a1,a2=bb('moked_door_azara'); b1,b2=bb('moked_door_chel'); ok=a2[1]<=112.5 and abs(a1[2]-16.0)<0.05 and b1[1]>=117.5 and abs(b1[2]-6.0)<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked two doors: one to the azara, one to the chel','| Middot 1,7')
+# --- v38 (T-265): seven gates of the azara - 3 north, 3 south, 1 east (Middot 1,4; Rambam BH 5); the moked gate is beit hamoked itself (T-264) ---
+if bpy.data.objects.get('moked_lishka_tlaim'):
+    _g=[o for o in bpy.data.objects if o.name.startswith('g-') and o.name.endswith('_tex') and not o.hide_render and o.type=='MESH']
+    _n=sum(1 for o in _g if bb(o.name)[0][1]>100)+1; _s=sum(1 for o in _g if bb(o.name)[1][1]<-20); _e=1 if bpy.data.objects.get('nikanor_door_N') else 0
+    ok=(_n,_s,_e)==(3,3,1); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'azara gates north/south/east (incl. beit hamoked)',(_n,_s,_e),'want (3,3,1) | Middot 1,4')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

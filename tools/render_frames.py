@@ -10,6 +10,10 @@
 #   שדה רשות "hide": ["prefix",...] – מוסתרים לרינדור השוט הזה בלבד (מוחזרים אחריו).
 #   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
 #   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
+#   שדה רשות "scene_time" (T-262): "dawn" | "morning" | "noon" | "sunset" | "night" | "auto" – חשיפה אוטומטית לפי שעת היום,
+#   במקום תיקון ידני לכל שוט (שוטי השקיעה נכשלו "חשוך מדי" ב-‎-4 ותוקנו ידנית ל-‎-2.3). שוט חופשי בלי "frame" מקבל גם את
+#   פריים התאורה של אותה שעה (SCENE_FRAME). שדה רשות "interior": true (בתוך ההיכל/האולם) מוסיף +2 (‎-4 → ‎-2, כמו שוטי ההיכל).
+#   סדר הקדימות: "exposure" מפורש > "scene_time" > קידומת שם (S09/FIRE) > "auto" לפי גובה השמש בפריים (מעל 8° – ‎-4 כמו קודם).
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -43,11 +47,37 @@ try: sc.render.use_persistent_data = True   # T-069: אותה סצנה בין פ
 except Exception: pass
 
 EXP = {'default': -4.0, 'S09': -2.5, 'FIRE': -3.0}
+# T-262: חשיפה לפי שעת היום. הערכים כוילו מול visual_qa: יום ‎-4 (v23–v37), שקיעה ‎-2.3 (v37_fix, ריצה 48126194824 – עברה).
+# תאורת הסצנה קפיצית (מפתחות CONSTANT): פריימים 1–960 – השמש ‎-6° ואנרגיה 0 (לילה; ב-‎-1.2 יצא פריים שחור לגמרי, ממוצע 0.001,
+# בדיקה מקומית 8.12); מ-961 – השמש 12° במזרח ("האיר פני כל המזרח", הזריחה של הסרט); 8641 – 18.6°; 10801 – 25°; 13681 – 1.9° במערב.
+# לכן "dawn" = פריים 961 (אור ראשון מן המזרח) ולא פריים 1. "night" – לא כויל (בריצת t266 נבדקו ‎+1 ו-‎+3 בפריים 1).
+SCENE_EXP = {'dawn': -3.6, 'morning': -4.0, 'noon': -4.0, 'sunset': -2.3, 'night': 2.0}
+SCENE_FRAME = {'dawn': 961, 'morning': 8641, 'noon': 10801, 'sunset': 13700, 'night': 1}
+INTERIOR = 2.0
+SUN = next((o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN' and not o.hide_render), None)
+def sun_elev():
+    if SUN is None: return 45.0
+    import math
+    d = SUN.matrix_world.to_3x3() @ Vector((0, 0, -1)); return math.degrees(math.asin(max(-1.0, min(1.0, -d.z))))
+def auto_exp(e):
+    """לפי גובה השמש במעלות: מעל 8° – ‎-4 (כמו קודם); 1.9° – ‎-2.3; מתחת לאופק – +2 (לילה, לא כויל); ביניהם – קו ישר."""
+    pts = [(-6.0, 2.0), (1.9, -2.3), (8.0, -4.0)]
+    if e <= pts[0][0]: return pts[0][1]
+    if e >= pts[-1][0]: return pts[-1][1]
+    for (e0, x0), (e1, x1) in zip(pts, pts[1:]):
+        if e0 <= e <= e1: return x0 + (x1 - x0) * (e - e0) / (e1 - e0)
 def expo(sh):
-    if 'exposure' in sh: return float(sh['exposure'])
-    for p, v in EXP.items():
-        if sh['name'].startswith(p): return v
-    return EXP['default']
+    """נקרא אחרי frame_set – כדי ש-auto יקרא את גובה השמש של הפריים."""
+    add = INTERIOR if sh.get('interior') else 0.0
+    if 'exposure' in sh: return float(sh['exposure']), 'exposure'
+    st = sh.get('scene_time')
+    if st and st != 'auto':
+        if st not in SCENE_EXP: raise SystemExit('scene_time לא מוכר: %r (מותר: %s, auto)' % (st, ', '.join(SCENE_EXP)))
+        return SCENE_EXP[st] + add, 'scene_time=' + st
+    if not st:
+        for p, v in EXP.items():
+            if p != 'default' and sh['name'].startswith(p): return v, 'prefix ' + p
+    e = sun_elev(); return round(auto_exp(e) + add, 2), 'auto (sun %.1f°)' % e
 
 marks = sorted([(m.frame, m.name) for m in sc.timeline_markers])
 for mk in sc.timeline_markers: mk.camera = None
@@ -66,11 +96,12 @@ for sh in mine:
         sc.frame_set(f0 + int(float(sh.get('at', 0)) * (f1 - f0 - 1)))
         sc.camera = bpy.data.objects[sh['marker']]
     else:
-        sc.frame_set(int(sh.get('frame', sc.frame_current)))
+        sc.frame_set(int(sh.get('frame', SCENE_FRAME.get(sh.get('scene_time'), sc.frame_current))))
         kc.location = sh['loc']
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cd.lens = sh.get('lens', 35); sc.camera = kc
-    sc.view_settings.exposure = expo(sh)
+    ev, why = expo(sh); sc.view_settings.exposure = ev
+    print('exposure %s %.2f (%s)' % (sh['name'], ev, why), flush=True)
     cd.clip_start = float(sh.get('clip_start', 0.1))
     if 'ortho_scale' in sh: cd.type = 'ORTHO'; cd.ortho_scale = float(sh['ortho_scale'])
     else: cd.type = 'PERSP'
