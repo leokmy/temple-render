@@ -1,0 +1,54 @@
+# (היסטוריה) T-030 v12 / T-091 (round 21): EVERY model shot of the trailer re-rendered from model v21 (r091.py): three maarachot, east opening,
+# ash tapuach, avnet in four equal stripes, 12 kohanim 3.5 amot; exposure corrected (T-078 finding: scene was ~4 stops over, milky white).
+# r21b (checker re-check): window 40.5 = ULAM_full (whole ulam opening, sill to lintel); window 15.5 without title until the duchan steps are modelled.
+# Replacing every shot also removes the black corner triangles of the old v10 frames (T-092). Hero (malteraot), GPT intro/outro and audio: as v11.
+# build_trailer.py – מרכיב טריילר מפריימי החווה, מעל טריילר בסיס (עם הפסקול והפתיחה/סיום של GPT).
+# שימוש: python3 tools/build_trailer.py --frames <תיקיית פריימים> --base <טריילר קודם.mp4> --out <טריילר חדש.mp4>
+#        [--fonts work/fonts] [--lut work/temple_film.cube] [--shots shots/trailer_v13_titles.json]
+# גופני BA Vilna (פרטיים, לא במאגר): vilna-medium.ttf, vilna-regular.otf בתיקיית --fonts. ריווח 0.2.
+# מקור: trailer12.py (סבב 21), הוכלל לשימוש קבוע.
+import argparse
+ap=argparse.ArgumentParser(); ap.add_argument('--frames'); ap.add_argument('--base'); ap.add_argument('--out')
+ap.add_argument('--fonts',default='work/fonts'); ap.add_argument('--lut',default='work/temple_film.cube'); ap.add_argument('--shots',default='shots/trailer_v13_titles.json')
+A=ap.parse_args()
+import subprocess, os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+R=A.frames; O=os.path.splitext(A.out)[0]+'_parts'; F=A.fonts; LUT=A.lut
+os.makedirs(O,exist_ok=True); W,H=1280,720; FPS=25; SD=5.5
+MED=F+'/vilna-medium.ttf'; REG=F+'/vilna-regular.otf'
+def text_img(lines,path):
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); out=[]
+    for txt,font,size,alpha in lines:
+        while True:
+            f=ImageFont.truetype(font,size); trk=0.2*size
+            ws=[d.textlength(ch,font=f,direction='rtl',features=['-kern']) for ch in txt]
+            if sum(ws)+trk*(len(txt)-1)<=W-140 or size<=20: break
+            size-=2
+        out.append((txt,f,size,alpha,ws,trk))
+    y0=H-60-sum(o[2]*1.5 for o in out)
+    sh=Image.new('RGBA',(W,H),(0,0,0,0)); ds=ImageDraw.Draw(sh)
+    for txt,f,size,alpha,ws,trk in out:
+        x=W-60
+        for ch,wd in zip(txt,ws):
+            x-=wd; ds.text((x+2,y0+2),ch,font=f,fill=(0,0,0,int(200*alpha/255))); d.text((x,y0),ch,font=f,fill=(245,236,214,alpha)); x-=trk
+        y0+=size*1.5
+    sh=sh.filter(ImageFilter.GaussianBlur(3)); Image.alpha_composite(sh,im).save(path)
+def run(c): subprocess.run(c,check=True)
+import json
+NEW=[tuple(x) for x in json.load(open(A.shots,encoding='utf-8'))]
+n=int(SD*FPS)
+for k,(t0,a,b,t,s) in enumerate(NEW):
+    text_img([(t,MED,46,255),(s,REG,24,215)] if t else [],O+f'/t{k}.png')
+    z=lambda inp,lab: f"[{inp}]lut3d=file='{LUT}',scale={W*2}:{H*2},zoompan=z='1.0+0.07*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]"
+    fc=';'.join([z(0,'A'),z(1,'B'),f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.25)/0.5)))+B*min(1,max(0,(N/{n}-0.25)/0.5))'[v]",
+                 f'[2]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t]','[v][t]overlay,format=yuv420p'])
+    run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-i',f'{R}/{a}.jpg','-loop','1','-i',f'{R}/{b}.jpg','-loop','1','-i',O+f'/t{k}.png',
+         '-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
+fc=[]; prev='0:v'
+for k,(t0,*_) in enumerate(NEW):
+    fc.append(f'[{k+1}:v]format=rgba,fade=in:st=0:d=0.5:alpha=1,fade=out:st={SD-0.5}:d=0.5:alpha=1,setpts=PTS-STARTPTS+{t0}/TB[o{k}]')
+    fc.append(f'[{prev}][o{k}]overlay=eof_action=pass[v{k}]'); prev=f'v{k}'
+run(['ffmpeg','-nostdin','-v','error','-y','-i',A.base,*sum([['-i',O+f'/n{k}.mp4'] for k in range(len(NEW))],[]),
+     '-filter_complex',';'.join(fc)+f';[{prev}]format=yuv420p[vo]','-map','[vo]','-map','0:a','-c:v','libx264','-preset','veryfast','-crf','25',
+     '-c:a','copy','-movflags','+faststart',A.out])
+print('OK',os.path.getsize(A.out))
