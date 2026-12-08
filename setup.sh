@@ -13,7 +13,7 @@ mkdir -p "$WORK/tex" "$WORK/fonts" "$WORK/out"
 
 # 0. ספריות מערכת ש-bpy צריך (במכולות של Claude הן כבר קיימות; ב-GitHub Actions – לא)
 if command -v apt-get >/dev/null && ! ldconfig -p | grep -q libXrender.so.1; then
-  (sudo -n true 2>/dev/null && SUDO=sudo || SUDO=); $SUDO apt-get -qq update >/dev/null && $SUDO apt-get -qq install -y libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null || true
+  SUDO=; sudo -n true 2>/dev/null && SUDO=sudo; ${SUDO} apt-get -qq update >/dev/null && $SUDO apt-get -qq install -y libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null || true
 fi
 
 # 1. Blender כמודול פייתון (גרסה נעולה – כל הסקריפטים נכתבו עליה)
