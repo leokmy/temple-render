@@ -1,0 +1,34 @@
+[
+ {
+  "file": "S01_har_habayit_0.2.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.4,
+  "clipped": 0.0,
+  "crushed": 0.24,
+  "std": 52.9,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "S08_ulam_facade_0.0.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 158.5,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 47.9,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

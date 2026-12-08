@@ -1,0 +1,34 @@
+[
+ {
+  "file": "HV01_wide_all_three_v14.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 100.8,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 44.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "K_kevesh.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 112.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 47.6,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
