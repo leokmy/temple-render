@@ -262,6 +262,10 @@ if 't164_machta_zahav' in bpy.data.objects:
     print(('PASS' if ok else 'FAIL'),'no blood material anywhere (mizrak empty)',bad,'| user decision: no blood')
     for c in H:
         mn,mx=bb([o.name for o in bpy.data.collections[c].objects if o.name.startswith('migbaat_kohen')][0]); chk('kohen with '+c+' height 3.5 amot',mx[2],3.5,'user decision (3.5 amot)')
+# --- v28 (T-099c: ancient background, modern towers lowered; originals archived, not rendered) ---
+if 'city_archive_v27_towers' in bpy.data.objects:
+    a=bpy.data.objects['city_archive_v27_towers']; ok=a.hide_render and all(c.hide_render for c in a.users_collection) and 'T-099c' in bpy.data.objects['city__m_ffffff_0.00_0.95_']; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-099c modern towers archived (not rendered), city lowered','| T-099c background only')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
