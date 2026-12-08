@@ -1,0 +1,1162 @@
+{
+ "tool": "avoda_path",
+ "task": "T-219",
+ "model": "v36",
+ "title": "מסלול סדר העבודה – תמיד של שחר",
+ "lashon": "לשון המקורות לא אומתה (ספריא חסומה מן המכולה); התיאורים במילים שלנו. t_rel – מיקום יחסי בסדר בלבד, לא משך זמן.",
+ "order_source": "תמיד א–ז; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו",
+ "abaye": [
+  "maaracha_gdola",
+  "maaracha_ketoret",
+  "gizrei_etzim",
+  "dishun_pnimi",
+  "hatava5",
+  "dam_tamid",
+  "hatava2",
+  "ketoret",
+  "evarim",
+  "mincha",
+  "chavitin",
+  "nesachim"
+ ],
+ "no_blood": "תחנת \"זריקה\" – טקסט בלבד, בלי מצלמה ובלי דימוי (החלטת מיכאל)",
+ "stations": [
+  {
+   "key": "moked",
+   "title": "בית המוקד – לינת הכהנים וטבילה",
+   "phase": "לפני עלות השחר",
+   "what": "הכהנים לנים בבית המוקד ושומרים; מי שרוצה לתרום את המזבח משכים וטובל לפני בוא הממונה.",
+   "src": [
+    "תמיד א,א",
+    "תמיד א,ב",
+    "מידות א,ח (בית המוקד)"
+   ],
+   "entry": null,
+   "zone": "azara_n_moked",
+   "note": "הנקודה – בפתח בית המוקד אל העזרה (מידת מודל); בית המוקד עצמו בנוי במודל כגוש.",
+   "n": 1,
+   "t_rel": 0.0,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -170.0,
+    131.0,
+    2.5
+   ],
+   "floor_obj": "chel__m_ffffff_0.00_0.90_tex",
+   "shot": "AP01_moked"
+  },
+  {
+   "key": "payis1",
+   "title": "הפייס הראשון – תרומת הדשן",
+   "phase": "לפני עלות השחר",
+   "what": "פייס מי תורם את המזבח. הפייס נתקן אחרי שנדחפו בכבש (יומא ב,ב). מקום הפייסות – לשכת הגזית.",
+   "src": [
+    "יומא ב,א–ב",
+    "יומא כה,א (לשכת הגזית)",
+    "תמיד א,ב",
+    "רמב\"ם תמידין ומוספין ד (הפייסות; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "payis",
+   "zone": "azara",
+   "note": "מקום הפייס הראשון בלשכת הגזית – לפי יומא כה,א על הפייסות; בתמיד א,ב לשון הפייס הראשון – לא אומת. העוגן: פתח הלשכה לקודש.",
+   "n": 2,
+   "t_rel": 0.04,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -39.0,
+    -14.37,
+    13.5
+   ],
+   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "shot": "AP02_payis1"
+  },
+  {
+   "key": "kitot",
+   "title": "שתי כתות באבוקות סביב העזרה",
+   "phase": "לפני עלות השחר",
+   "show": false,
+   "what": "נחלקים לשתי כתות, אלו הולכים במזרח ואלו במערב, ובודקים עד שמגיעים לבית עושי חביתין.",
+   "src": [
+    "תמיד א,ג"
+   ],
+   "entry": null,
+   "zone": null,
+   "note": "מסלול סביב העזרה – לא ממוקם; בית עושי חביתין אינו במודל.",
+   "n": 3,
+   "t_rel": 0.08,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": null,
+   "floor_obj": null,
+   "shot": null
+  },
+  {
+   "key": "kiyor1",
+   "title": "קידוש ידיים ורגליים מן הכיור",
+   "phase": "לפני עלות השחר",
+   "what": "הזוכה בתרומת הדשן מקדש ידיו ורגליו מן הכיור ונוטל את מחתת הכסף.",
+   "src": [
+    "תמיד א,ד",
+    "שמות ל,יט",
+    "זבחים יט,ב"
+   ],
+   "entry": "kiddush_yadayim_veraglayim",
+   "zone": "azara",
+   "n": 4,
+   "t_rel": 0.12,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -94.77,
+    11.0,
+    16.0
+   ],
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
+   "shot": "AP04_kiyor1"
+  },
+  {
+   "key": "trumat_hadeshen",
+   "title": "תרומת הדשן בראש המזבח",
+   "phase": "לפני עלות השחר",
+   "what": "עולה בכבש לראש המזבח, מפנה את הגחלים אילך ואילך וחותה מן המאוכלות הפנימיות.",
+   "src": [
+    "ויקרא ו,ג",
+    "תמיד א,ד",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "trumat_hadeshen",
+   "zone": "altar_top",
+   "n": 5,
+   "t_rel": 0.16,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -73.0,
+    30.0,
+    24.83
+   ],
+   "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
+   "shot": "AP05_trumat_hadeshen"
+  },
+  {
+   "key": "makom_hadeshen",
+   "title": "צבירת הגחלים במזרח הכבש",
+   "phase": "לפני עלות השחר",
+   "what": "יורד לרצפה, הופך פניו לצפון, הולך במזרח הכבש כעשר אמות וצובר את הגחלים על הרצפה, רחוק מן הכבש שלשה טפחים.",
+   "src": [
+    "תמיד א,ד",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "trumat_hadeshen",
+   "zone": "azara",
+   "note": "\"כעשר אמות\" – נמדד מרגלי הכבש צפונה (הנחת מודל: נקודת המוצא בלשון המשנה – לא אומתה). 3 טפחים = 0.5 אמה מזרחה לשפת הכבש.",
+   "n": 6,
+   "t_rel": 0.2,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -62.5,
+    0.0,
+    16.0
+   ],
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
+   "shot": "AP06_makom_hadeshen"
+  },
+  {
+   "key": "maarachot",
+   "title": "התפוח, המערכה הגדולה, מערכה שניה של קטורת ושני גזירי עצים",
+   "phase": "לפני עלות השחר",
+   "what": "אחיו מקדשים מן הכיור, עולים במגריפות וצינורות, מעלים את הדשן לתפוח, מסדרים מערכה גדולה, מערכה שניה לקטורת ומעלים שני גזירי עצים.",
+   "src": [
+    "תמיד ב,א–ה",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "maarachot",
+   "zone": "altar_top",
+   "abaye": [
+    "maaracha_gdola",
+    "maaracha_ketoret",
+    "gizrei_etzim"
+   ],
+   "n": 7,
+   "t_rel": 0.24,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -75.0,
+    39.0,
+    24.83
+   ],
+   "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
+   "shot": "AP07_maarachot"
+  },
+  {
+   "key": "payis2",
+   "title": "הפייס השני – שלושה עשר כהנים",
+   "phase": "קודם השחיטה",
+   "what": "הממונה אומר: באו והפיסו – מי שוחט, מי זורק, מי מדשן מזבח הפנימי, מי מדשן את המנורה, ומי מעלה אברים לכבש.",
+   "src": [
+    "תמיד ג,א",
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "payis",
+   "zone": "azara",
+   "note": "העוגן – פתח לשכת הגזית לקודש (מידת מודל: הפתח 4×8, v36).",
+   "n": 8,
+   "t_rel": 0.28,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -36.0,
+    -14.37,
+    13.5
+   ],
+   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "shot": "AP08_payis2"
+  },
+  {
+   "key": "barkai",
+   "title": "\"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
+   "phase": "עלות השחר",
+   "show": false,
+   "what": "הצופה מודיע שהאיר פני כל המזרח. מקום הצופה – גבוה, ולא ממוקם במודל.",
+   "src": [
+    "תמיד ג,ב",
+    "יומא כח,א"
+   ],
+   "entry": null,
+   "zone": null,
+   "n": 9,
+   "t_rel": 0.32,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": null,
+   "floor_obj": null,
+   "shot": null
+  },
+  {
+   "key": "tlaim",
+   "title": "לשכת הטלאים ולשכת הכלים – הוצאת הטלה והכלים",
+   "phase": "עלות השחר",
+   "what": "מוציאים את הטלה מלשכת הטלאים ואת כלי השרת מלשכת הכלים, ומשקים את התמיד בכוס של זהב.",
+   "src": [
+    "תמיד ג,ג–ד",
+    "מידות א,ו (לשכות בית המוקד)"
+   ],
+   "entry": null,
+   "zone": "azara_n_moked",
+   "note": "לשכת טלאי הקרבן בפינה הדרומית-מערבית של בית המוקד – מידות א,ו (הכיוון – לא אומת); לשכת הכלים – לא ממוקמת במודל.",
+   "n": 10,
+   "t_rel": 0.36,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -178.0,
+    131.0,
+    2.5
+   ],
+   "floor_obj": "chel__m_ffffff_0.00_0.90_tex",
+   "shot": "AP10_tlaim"
+  },
+  {
+   "key": "shaar_heichal",
+   "title": "פתיחת שער ההיכל",
+   "phase": "עלות השחר",
+   "figure": "none",
+   "what": "הזוכים בדישון מזבח הפנימי ובמנורה עולים, ופותחים את השער הגדול. לא היה השוחט שוחט עד ששמע קול השער שנפתח.",
+   "src": [
+    "תמיד ג,ו–ז"
+   ],
+   "entry": "heichal",
+   "zone": "ulam",
+   "note": "המצלמה מחוץ לאולם, בלי דמות באולם (החלטת מיכאל; shot_audit סעיף 9).",
+   "n": 11,
+   "t_rel": 0.4,
+   "show": true,
+   "lashon": "לא אומת",
+   "pos": [
+    -127.0,
+    45.0,
+    22.0
+   ],
+   "floor_obj": "bayit__m_ffffff_0.00_0.60_tex",
+   "shot": "AP11_shaar_heichal"
+  },
+  {
+   "key": "dishun_pnimi",
+   "title": "דישון מזבח הזהב",
+   "phase": "קודם השחיטה",
+   "figure": "none",
+   "what": "הזוכה בדישון מזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
+   "src": [
+    "תמיד ג,ט",
+    "יומא לג,א (אביי)"
+   ],
+   "entry": "mizbach_hazahav",
+   "zone": "heichal",
+   "abaye": [
+    "dishun_pnimi"
+   ],
+   "n": 12,
+   "t_rel": 0.44,
+   "show": true,
+   "lashon": "לא אומת",
+   "pos": [
+    -154.58,
+    45.0,
+    22.03
+   ],
+   "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
+   "shot": "AP12_dishun_pnimi"
+  },
+  {
+   "key": "hatava5",
+   "title": "הטבת חמש נרות",
+   "phase": "קודם השחיטה",
+   "figure": "none",
+   "what": "הזוכה במנורה נכנס ומטיב חמש נרות (לפי סדר אביי – קודם לדם התמיד).",
+   "src": [
+    "יומא לג,א (אביי)",
+    "יומא יד,ב–טו,א",
+    "תמיד ג,ט",
+    "רמב\"ם תמידין ומוספין ג (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "menorah",
+   "zone": "heichal",
+   "abaye": [
+    "hatava5"
+   ],
+   "note": "במשנה (תמיד ג,ט; ו,א) נזכר \"שני נרות מזרחיים\" ובברייתא בגמרא הטבה בשתי פעמים – ההכרעה כאן לפי סדר אביי ביומא לג,א.",
+   "n": 13,
+   "t_rel": 0.48,
+   "show": true,
+   "lashon": "לא אומת",
+   "pos": [
+    -158.65,
+    37.5,
+    22.03
+   ],
+   "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
+   "shot": "AP13_hatava5"
+  },
+  {
+   "key": "shechita",
+   "title": "שחיטת התמיד בבית המטבחיים",
+   "phase": "משהאיר המזרח",
+   "what": "התמיד של שחר נשחט על קרן צפונית מערבית על טבעת שניה. במודל ובסרט – רק המקום, בלי שחיטה ובלי דם.",
+   "src": [
+    "תמיד ד,א",
+    "רמב\"ם תמידין ומוספין א (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "beit_hamitbechayim",
+   "zone": "mitbach",
+   "note": "\"טבעת שניה\" – השורה השנייה מן הדרום במקום הטבעות; הקרן הצפונית-מערבית – צד מערב (הנחת מודל).",
+   "n": 14,
+   "t_rel": 0.52,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -80.55,
+    65.95,
+    16.02
+   ],
+   "floor_obj": "mitbach__m_ffffff_0.00_0.70_tex",
+   "shot": "AP14_shechita"
+  },
+  {
+   "key": "zrika",
+   "title": "זריקה – ציון טקסטואלי בלבד, לא מוצג",
+   "phase": "משהאיר המזרח",
+   "show": false,
+   "text_only": true,
+   "what": "שלב הזריקה נזכר כאן רק בשמו כדי לשמור על הסדר. אין לו מצלמה, דימוי או סימון בשרטוט (החלטת מיכאל: אין דם).",
+   "src": [
+    "תמיד ד,א",
+    "יומא לג,א (אביי: דם התמיד)"
+   ],
+   "entry": null,
+   "zone": null,
+   "abaye": [
+    "dam_tamid"
+   ],
+   "n": 15,
+   "t_rel": 0.56,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": null,
+   "floor_obj": null,
+   "shot": null
+  },
+  {
+   "key": "evarim_kevesh",
+   "title": "הפשט ונתוח – האברים על הכבש",
+   "phase": "אחר השחיטה",
+   "what": "מפשיטים ומנתחים, ונותנים את האברים על חצי הכבש ממטה במערבו ומולחים אותם.",
+   "src": [
+    "תמיד ד,ב–ג"
+   ],
+   "entry": "kevesh",
+   "zone": "kevesh",
+   "n": 16,
+   "t_rel": 0.6,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -75.5,
+    -2.0,
+    18.23
+   ],
+   "floor_obj": "kevesh__m_ffffff_0.00_1.00_tex",
+   "shot": "AP16_evarim_kevesh"
+  },
+  {
+   "key": "kriat_shema",
+   "title": "לשכת הגזית – ברכה, עשרת הדברות, קריאת שמע; הפייס השלישי והרביעי",
+   "phase": "אחר השחיטה",
+   "what": "יורדים ללשכת הגזית לקרות את שמע; \"חדשים לקטורת באו והפיסו\", ואחריו פייס מי מעלה אברים מן הכבש למזבח.",
+   "src": [
+    "תמיד ה,א–ב",
+    "יומא כו,א",
+    "רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)"
+   ],
+   "entry": "lishkat_hagazit",
+   "zone": "azara",
+   "n": 17,
+   "t_rel": 0.64,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -41.0,
+    -14.37,
+    13.5
+   ],
+   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "shot": "AP17_kriat_shema"
+  },
+  {
+   "key": "machta",
+   "title": "המחתה – גחלים מן המערכה השנייה",
+   "phase": "קודם הקטורת",
+   "what": "הזוכה במחתה עולה לראש המזבח, נוטל גחלים מן המערכה השנייה וחותה לתוך מחתה של זהב.",
+   "src": [
+    "תמיד ה,ה"
+   ],
+   "entry": "maarachot",
+   "zone": "altar_top",
+   "n": 18,
+   "t_rel": 0.68,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -65.0,
+    42.0,
+    24.83
+   ],
+   "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
+   "shot": "AP18_machta"
+  },
+  {
+   "key": "magrefa",
+   "title": "בין האולם ולמזבח – המגריפה",
+   "phase": "קודם הקטורת",
+   "what": "בין האולם ולמזבח זורקים את המגריפה, וקולה נשמע – סימן לכהנים להשתחוות וללוים לשיר.",
+   "src": [
+    "תמיד ה,ו",
+    "תמיד ג,ח"
+   ],
+   "entry": null,
+   "zone": "azara",
+   "note": "העוגן על המעלות התחתונות ממערב ליסוד – \"בין האולם ולמזבח\" (22 אמה, M038).",
+   "n": 19,
+   "t_rel": 0.72,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -90.0,
+    38.0,
+    17.0
+   ],
+   "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
+   "shot": "AP19_magrefa"
+  },
+  {
+   "key": "maalot",
+   "title": "עולים במעלות האולם",
+   "phase": "קודם הקטורת",
+   "what": "מתחילים לעלות במעלות האולם; הזוכים בדישון מזבח הפנימי ובמנורה מקדימים לפניהם.",
+   "src": [
+    "תמיד ו,א"
+   ],
+   "entry": "ulam",
+   "zone": "maalot",
+   "n": 20,
+   "t_rel": 0.76,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -98.5,
+    39.0,
+    19.5
+   ],
+   "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
+   "shot": "AP20_maalot"
+  },
+  {
+   "key": "hatava2",
+   "title": "הטבת שתי נרות",
+   "phase": "קודם הקטורת",
+   "figure": "none",
+   "what": "הזוכה במנורה נכנס ומטיב את שתי הנרות הנותרות – אחר דם התמיד וקודם לקטורת.",
+   "src": [
+    "יומא לג,א (אביי)",
+    "תמיד ו,א"
+   ],
+   "entry": "menorah",
+   "zone": "heichal",
+   "abaye": [
+    "hatava2"
+   ],
+   "n": 21,
+   "t_rel": 0.8,
+   "show": true,
+   "lashon": "לא אומת",
+   "pos": [
+    -158.65,
+    38.5,
+    22.03
+   ],
+   "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
+   "shot": "AP21_hatava2"
+  },
+  {
+   "key": "ketoret",
+   "title": "הקטרת הקטורת על מזבח הזהב",
+   "phase": "הקטורת",
+   "figure": "none",
+   "what": "הזוכה בקטורת צובר את הגחלים במחתה על מזבח הזהב ומקטיר; העם פורשים מן האולם ומבין האולם ולמזבח.",
+   "src": [
+    "שמות ל,ז",
+    "תמיד ו,ב–ג",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "mizbach_hazahav",
+   "zone": "heichal",
+   "abaye": [
+    "ketoret"
+   ],
+   "n": 22,
+   "t_rel": 0.84,
+   "show": true,
+   "lashon": "לא אומת",
+   "pos": [
+    -155.08,
+    44.0,
+    22.03
+   ],
+   "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
+   "shot": "AP22_ketoret"
+  },
+  {
+   "key": "birkat_kohanim",
+   "title": "ברכת כהנים על מעלות האולם",
+   "phase": "אחר הקטורת",
+   "what": "באים ועומדים על מעלות האולם ומברכים את העם ברכה אחת; במקדש – בשם המפורש.",
+   "src": [
+    "תמיד ז,ב",
+    "סוטה ז,ו"
+   ],
+   "entry": null,
+   "zone": "maalot",
+   "n": 23,
+   "t_rel": 0.88,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -91.0,
+    49.0,
+    17.5
+   ],
+   "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
+   "shot": "AP23_birkat_kohanim"
+  },
+  {
+   "key": "evarim_mizbeach",
+   "title": "העלאת האברים, המנחה והחביתין",
+   "phase": "אחר הקטורת",
+   "what": "מעלים את האברים מן הכבש למזבח ומקטירים; אחריהם המנחה והחביתין (לפי סדר אביי).",
+   "src": [
+    "תמיד ז,ג",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)"
+   ],
+   "entry": "mizbeach",
+   "zone": "altar_top",
+   "abaye": [
+    "evarim",
+    "mincha",
+    "chavitin"
+   ],
+   "n": 24,
+   "t_rel": 0.92,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -77.0,
+    44.0,
+    24.83
+   ],
+   "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
+   "shot": "AP24_evarim_mizbeach"
+  },
+  {
+   "key": "nesachim",
+   "title": "ניסוך היין – קרן מערבית דרומית",
+   "phase": "אחר הקטורת",
+   "what": "שוחה לנסך את היין; נותנים לסגן סודרין, ובן ארזא מקיש בצלצל.",
+   "src": [
+    "תמיד ז,ג",
+    "סוכה ד,ט (הספלים במערב המזבח)",
+    "יומא לג,א (אביי)"
+   ],
+   "entry": "mizbeach",
+   "zone": "altar_top",
+   "abaye": [
+    "nesachim"
+   ],
+   "n": 25,
+   "t_rel": 0.96,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -83.17,
+    23.83,
+    24.83
+   ],
+   "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
+   "shot": "AP25_nesachim"
+  },
+  {
+   "key": "shir",
+   "title": "שיר הלוים על הדוכן והחצוצרות",
+   "phase": "אחר הקטורת",
+   "what": "הלוים אומרים שיר על הדוכן; בכל פרק תוקעים ובכל תקיעה משתחוים.",
+   "src": [
+    "תמיד ז,ג",
+    "תמיד ז,ד (השיר שהיו אומרים)",
+    "ערכין ב,ו"
+   ],
+   "entry": "duchan",
+   "zone": "duchan",
+   "n": 26,
+   "t_rel": 1.0,
+   "show": true,
+   "figure": "allowed",
+   "lashon": "לא אומת",
+   "pos": [
+    -45.0,
+    39.0,
+    15.0
+   ],
+   "floor_obj": "duchan__m_ffffff_0.00_0.70_tex",
+   "shot": "AP26_shir"
+  }
+ ],
+ "shots_file": "shots/avoda_path.json",
+ "summary": {
+  "PASS": 49,
+  "INFO": 3
+ },
+ "checks": [
+  {
+   "id": "L01",
+   "name": "1. בית המוקד – לינת הכהנים וטבילה",
+   "status": "PASS",
+   "detail": "(-170, 131, 2.5) על chel__m_ffffff_0.00_0.90_tex",
+   "measure_id": null,
+   "source": "תמיד א,א; תמיד א,ב; מידות א,ח (בית המוקד)",
+   "note": ""
+  },
+  {
+   "id": "L02",
+   "name": "2. הפייס הראשון – תרומת הדשן",
+   "status": "PASS",
+   "detail": "(-39, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "יומא ב,א–ב; יומא כה,א (לשכת הגזית); תמיד א,ב; רמב\"ם תמידין ומוספין ד (הפייסות; מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L03",
+   "name": "3. שתי כתות באבוקות סביב העזרה",
+   "status": "INFO",
+   "detail": "לא ממוקם במודל (טקסטואלי)",
+   "measure_id": null,
+   "source": "תמיד א,ג",
+   "note": ""
+  },
+  {
+   "id": "L04",
+   "name": "4. קידוש ידיים ורגליים מן הכיור",
+   "status": "PASS",
+   "detail": "(-94.77, 11, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד א,ד; שמות ל,יט; זבחים יט,ב",
+   "note": ""
+  },
+  {
+   "id": "L05",
+   "name": "5. תרומת הדשן בראש המזבח",
+   "status": "PASS",
+   "detail": "(-73, 30, 24.83) על mizbeach__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "ויקרא ו,ג; תמיד א,ד; רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L06",
+   "name": "6. צבירת הגחלים במזרח הכבש",
+   "status": "PASS",
+   "detail": "(-62.5, 0, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד א,ד; רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L07",
+   "name": "7. התפוח, המערכה הגדולה, מערכה שניה של קטורת ושני גזירי עצים",
+   "status": "PASS",
+   "detail": "(-75, 39, 24.83) על mizbeach__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "תמיד ב,א–ה; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ב (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L08",
+   "name": "8. הפייס השני – שלושה עשר כהנים",
+   "status": "PASS",
+   "detail": "(-36, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ג,א; יומא כה,א; רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L09",
+   "name": "9. \"צאו וראו אם הגיע זמן השחיטה\" – ברקאי",
+   "status": "INFO",
+   "detail": "לא ממוקם במודל (טקסטואלי)",
+   "measure_id": null,
+   "source": "תמיד ג,ב; יומא כח,א",
+   "note": ""
+  },
+  {
+   "id": "L10",
+   "name": "10. לשכת הטלאים ולשכת הכלים – הוצאת הטלה והכלים",
+   "status": "PASS",
+   "detail": "(-178, 131, 2.5) על chel__m_ffffff_0.00_0.90_tex",
+   "measure_id": null,
+   "source": "תמיד ג,ג–ד; מידות א,ו (לשכות בית המוקד)",
+   "note": ""
+  },
+  {
+   "id": "L11",
+   "name": "11. פתיחת שער ההיכל",
+   "status": "PASS",
+   "detail": "(-127, 45, 22) על bayit__m_ffffff_0.00_0.60_tex",
+   "measure_id": null,
+   "source": "תמיד ג,ו–ז",
+   "note": ""
+  },
+  {
+   "id": "L12",
+   "name": "12. דישון מזבח הזהב",
+   "status": "PASS",
+   "detail": "(-154.58, 45, 22.03) על heichal__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ג,ט; יומא לג,א (אביי)",
+   "note": ""
+  },
+  {
+   "id": "L13",
+   "name": "13. הטבת חמש נרות",
+   "status": "PASS",
+   "detail": "(-158.65, 37.5, 22.03) על heichal__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "יומא לג,א (אביי); יומא יד,ב–טו,א; תמיד ג,ט; רמב\"ם תמידין ומוספין ג (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L14",
+   "name": "14. שחיטת התמיד בבית המטבחיים",
+   "status": "PASS",
+   "detail": "(-80.55, 65.95, 16.02) על mitbach__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ד,א; רמב\"ם תמידין ומוספין א (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L15",
+   "name": "15. זריקה – ציון טקסטואלי בלבד, לא מוצג",
+   "status": "INFO",
+   "detail": "לא ממוקם במודל (טקסטואלי)",
+   "measure_id": null,
+   "source": "תמיד ד,א; יומא לג,א (אביי: דם התמיד)",
+   "note": ""
+  },
+  {
+   "id": "L16",
+   "name": "16. הפשט ונתוח – האברים על הכבש",
+   "status": "PASS",
+   "detail": "(-75.5, -2, 18.23) על kevesh__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "תמיד ד,ב–ג",
+   "note": ""
+  },
+  {
+   "id": "L17",
+   "name": "17. לשכת הגזית – ברכה, עשרת הדברות, קריאת שמע; הפייס השלישי והרביעי",
+   "status": "PASS",
+   "detail": "(-41, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ה,א–ב; יומא כו,א; רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L18",
+   "name": "18. המחתה – גחלים מן המערכה השנייה",
+   "status": "PASS",
+   "detail": "(-65, 42, 24.83) על mizbeach__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "תמיד ה,ה",
+   "note": ""
+  },
+  {
+   "id": "L19",
+   "name": "19. בין האולם ולמזבח – המגריפה",
+   "status": "PASS",
+   "detail": "(-90, 38, 17) על maalotUlam__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ה,ו; תמיד ג,ח",
+   "note": ""
+  },
+  {
+   "id": "L20",
+   "name": "20. עולים במעלות האולם",
+   "status": "PASS",
+   "detail": "(-98.5, 39, 19.5) על maalotUlam__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ו,א",
+   "note": ""
+  },
+  {
+   "id": "L21",
+   "name": "21. הטבת שתי נרות",
+   "status": "PASS",
+   "detail": "(-158.65, 38.5, 22.03) על heichal__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "יומא לג,א (אביי); תמיד ו,א",
+   "note": ""
+  },
+  {
+   "id": "L22",
+   "name": "22. הקטרת הקטורת על מזבח הזהב",
+   "status": "PASS",
+   "detail": "(-155.08, 44, 22.03) על heichal__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "שמות ל,ז; תמיד ו,ב–ג; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L23",
+   "name": "23. ברכת כהנים על מעלות האולם",
+   "status": "PASS",
+   "detail": "(-91, 49, 17.5) על maalotUlam__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ז,ב; סוטה ז,ו",
+   "note": ""
+  },
+  {
+   "id": "L24",
+   "name": "24. העלאת האברים, המנחה והחביתין",
+   "status": "PASS",
+   "detail": "(-77, 44, 24.83) על mizbeach__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "תמיד ז,ג; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)",
+   "note": ""
+  },
+  {
+   "id": "L25",
+   "name": "25. ניסוך היין – קרן מערבית דרומית",
+   "status": "PASS",
+   "detail": "(-83.17, 23.83, 24.83) על mizbeach__m_ffffff_0.00_1.00_tex",
+   "measure_id": null,
+   "source": "תמיד ז,ג; סוכה ד,ט (הספלים במערב המזבח); יומא לג,א (אביי)",
+   "note": ""
+  },
+  {
+   "id": "L26",
+   "name": "26. שיר הלוים על הדוכן והחצוצרות",
+   "status": "PASS",
+   "detail": "(-45, 39, 15) על duchan__m_ffffff_0.00_0.70_tex",
+   "measure_id": null,
+   "source": "תמיד ז,ג; תמיד ז,ד (השיר שהיו אומרים); ערכין ב,ו",
+   "note": ""
+  },
+  {
+   "id": "ABAYE",
+   "name": "סדר המערכה של אביי נשמר (12 שלבים)",
+   "status": "PASS",
+   "detail": "maaracha_gdola ← maaracha_ketoret ← gizrei_etzim ← dishun_pnimi ← hatava5 ← dam_tamid ← hatava2 ← ketoret ← evarim ← mincha ← chavitin ← nesachim",
+   "measure_id": null,
+   "source": "יומא לג,א",
+   "note": ""
+  },
+  {
+   "id": "MENORA",
+   "name": "הטבת חמש נרות ← דם התמיד ← הטבת שתי נרות ← קטורת",
+   "status": "PASS",
+   "detail": "תחנות 13 ← 15 ← 21 ← 22",
+   "measure_id": null,
+   "source": "יומא לג,א; יומא יד,ב–טו,א",
+   "note": ""
+  },
+  {
+   "id": "NODAM",
+   "name": "הזריקה – טקסט בלבד: אין מצלמה, אין דימוי, אין סימון בשרטוט",
+   "status": "PASS",
+   "detail": "show=False, where=None",
+   "measure_id": null,
+   "source": "החלטת מיכאל: אין דם",
+   "note": ""
+  },
+  {
+   "id": "CAM01",
+   "name": "מצלמה לתחנה 1",
+   "status": "PASS",
+   "detail": "AP01_moked: כיוון 0°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM02",
+   "name": "מצלמה לתחנה 2",
+   "status": "PASS",
+   "detail": "AP02_payis1: כיוון 90°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM04",
+   "name": "מצלמה לתחנה 4",
+   "status": "PASS",
+   "detail": "AP04_kiyor1: כיוון 0°, מרחק 12, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM05",
+   "name": "מצלמה לתחנה 5",
+   "status": "PASS",
+   "detail": "AP05_trumat_hadeshen: כיוון 200°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM06",
+   "name": "מצלמה לתחנה 6",
+   "status": "PASS",
+   "detail": "AP06_makom_hadeshen: כיוון 0°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM07",
+   "name": "מצלמה לתחנה 7",
+   "status": "PASS",
+   "detail": "AP07_maarachot: כיוון 200°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM08",
+   "name": "מצלמה לתחנה 8",
+   "status": "PASS",
+   "detail": "AP08_payis2: כיוון 90°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM10",
+   "name": "מצלמה לתחנה 10",
+   "status": "PASS",
+   "detail": "AP10_tlaim: כיוון 0°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM11",
+   "name": "מצלמה לתחנה 11",
+   "status": "PASS",
+   "detail": "AP11_shaar_heichal: כיוון 0°, מרחק 22, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM12",
+   "name": "מצלמה לתחנה 12",
+   "status": "PASS",
+   "detail": "AP12_dishun_pnimi: כיוון 0°, מרחק 9, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM13",
+   "name": "מצלמה לתחנה 13",
+   "status": "PASS",
+   "detail": "AP13_hatava5: כיוון 0°, מרחק 9, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM14",
+   "name": "מצלמה לתחנה 14",
+   "status": "PASS",
+   "detail": "AP14_shechita: כיוון 250°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM16",
+   "name": "מצלמה לתחנה 16",
+   "status": "PASS",
+   "detail": "AP16_evarim_kevesh: כיוון 150°, מרחק 14, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM17",
+   "name": "מצלמה לתחנה 17",
+   "status": "PASS",
+   "detail": "AP17_kriat_shema: כיוון 60°, מרחק 12, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM18",
+   "name": "מצלמה לתחנה 18",
+   "status": "PASS",
+   "detail": "AP18_machta: כיוון 200°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM19",
+   "name": "מצלמה לתחנה 19",
+   "status": "PASS",
+   "detail": "AP19_magrefa: כיוון 90°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM20",
+   "name": "מצלמה לתחנה 20",
+   "status": "PASS",
+   "detail": "AP20_maalot: כיוון 40°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM21",
+   "name": "מצלמה לתחנה 21",
+   "status": "PASS",
+   "detail": "AP21_hatava2: כיוון 0°, מרחק 9, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM22",
+   "name": "מצלמה לתחנה 22",
+   "status": "PASS",
+   "detail": "AP22_ketoret: כיוון 0°, מרחק 9, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM23",
+   "name": "מצלמה לתחנה 23",
+   "status": "PASS",
+   "detail": "AP23_birkat_kohanim: כיוון 40°, מרחק 16, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM24",
+   "name": "מצלמה לתחנה 24",
+   "status": "PASS",
+   "detail": "AP24_evarim_mizbeach: כיוון 200°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM25",
+   "name": "מצלמה לתחנה 25",
+   "status": "PASS",
+   "detail": "AP25_nesachim: כיוון 200°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  },
+  {
+   "id": "CAM26",
+   "name": "מצלמה לתחנה 26",
+   "status": "PASS",
+   "detail": "AP26_shir: כיוון 0°, מרחק 10, קו ראייה פנוי",
+   "measure_id": null,
+   "source": null,
+   "note": ""
+  }
+ ],
+ "svg": "work/drawings/avoda_path.svg"
+}
