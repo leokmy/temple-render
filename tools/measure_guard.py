@@ -508,4 +508,19 @@ if bpy.data.objects.get('makom_hadeshen_gechalim'):
     _gap=_h1[0]-_k2[0]
     ok=abs(_gap-0.5)<0.02 and _k1[1]<=(_h1[1]+_h2[1])/2<=_k2[1] and abs(_h1[2]-16.0)<0.05; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'coal heap east of the kevesh, 3 tefachim (0.5 amah) from it, on the floor',round(_gap,3),'| Tamid 1,4; M142')
+# --- v42 (T-283): the payis circle in lishkat hagazit (Yoma 22a; 25a; Tamid 1,2; 3,1) ---
+if bpy.data.collections.get('payis_v42'):
+    _p=[o for o in bpy.data.objects if o.name.startswith('kohen_payis_') and o.name!='kohen_payis_memune']
+    _g1,_g2=bb('gazit__m_ffffff_0.00_0.90_tex')
+    ok=len(_p)>=8 and all(_g1[0]<o.location.x<_g2[0] and -22.5<o.location.y<_g2[1] for o in _p); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'payis circle inside lishkat hagazit, kodesh half',len(_p),'| Yoma 25a; Rambam BH 5,17')
+    _zs={round(o.location.z,2) for o in _p}; ok=_zs=={13.5}; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'payis kohanim on one floor (ezrat yisrael level 13.5, M010)',sorted(_zs),'| Middot 2,6')
+    _cx=sum(o.location.x for o in _p)/len(_p); _cy=sum(o.location.y for o in _p)/len(_p)
+    ok=all((lambda d:(-math.sin(o.rotation_euler[2])*d[0]+math.cos(o.rotation_euler[2])*d[1])<-0.95)(((_cx-o.location.x)/max(1e-6,math.hypot(_cx-o.location.x,_cy-o.location.y)),(_cy-o.location.y)/max(1e-6,math.hypot(_cx-o.location.x,_cy-o.location.y)))) for o in _p); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'payis kohanim stand in a circle facing its centre','| Yoma 25a "omdin behakkafa"')
+    _cb=bpy.data.collections['kohen_omed']
+    _bz=[(o.matrix_world@Vector(c)).z for o in _cb.objects if o.type=='MESH' for c in o.bound_box]; _hk=max(_bz)-min(_bz)
+    ok=abs(_hk-3.5)<0.25; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'standing kohen height ~3.5 amot (Michael)',round(_hk,2))
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
