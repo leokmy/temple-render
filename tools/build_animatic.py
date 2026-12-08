@@ -1,0 +1,96 @@
+# build_animatic.py – T-266: אנימטיק "תמיד של שחר" מפריימי החווה (סוכן א, 8.12.2026).
+# לכל תחנה מוצגת שני פריימים (<prefix>_<nn>_<key>_a / _b): Ken Burns עדין (זום 1.00→1.06) ומעבר רך מ-a ל-b בתוך התחנה,
+# ובין התחנות xfade של 0.6 שניות. כותרת קטנה לכל תחנה: שם התחנה (BA Vilna, ריווח אותיות 0.2), מראה המקום כלשון התיאור
+# ב-data/avoda_path.json (במילים שלנו – "לא אומת") ומראה המקום במסכת תמיד. כרטיס פתיחה קצר. בלי פסקול.
+# שימוש:
+#   python3 tools/build_animatic.py --frames <פריימים> --stations work/avoda_v38/avoda_path.json --out work/out/T-266.mp4 \
+#          [--prefix T266] [--n 10] [--seg 3.6] [--fonts work/fonts] [--lut work/temple_film.cube]
+# הגופן: BAVilna-Medium.ttf (או vilna-medium.ttf) ב---fonts – פרטי, לא במאגר. אם חסר – גופן מערכת עברי (DejaVu/Noto), ונרשם אזהרה.
+# אין דם: תחנת "זריקה" (show=false) אינה נכנסת; אין כהן בהיכל – נבדק לפני הרינדור ב-shot_audit.
+import argparse, json, os, subprocess, glob
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+ap = argparse.ArgumentParser()
+ap.add_argument('--frames'); ap.add_argument('--stations'); ap.add_argument('--out'); ap.add_argument('--prefix', default='T266')
+ap.add_argument('--n', type=int, default=10); ap.add_argument('--seg', type=float, default=3.6); ap.add_argument('--fonts', default='work/fonts')
+ap.add_argument('--lut', default='work/temple_film.cube'); ap.add_argument('--title', default='תמיד של שחר')
+A = ap.parse_args()
+W, H, FPS, XF = 1280, 720, 25, 0.6
+O = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(O, exist_ok=True)
+FONT = next((p for p in [os.path.join(A.fonts, n) for n in ('BAVilna-Medium.ttf', 'vilna-medium.ttf', 'ba-vilna-medium.ttf')] if os.path.exists(p)), None)
+if not FONT:
+    FONT = next(iter(glob.glob('/usr/share/fonts/**/NotoSansHebrew*.ttf', recursive=True) + glob.glob('/usr/share/fonts/**/DejaVuSans.ttf', recursive=True)))
+    print('WARN: BA Vilna חסר – גופן מערכת', FONT)
+import re
+TOK = re.compile(r'[A-Za-z0-9]+(?:[.,:][0-9]+)*|.')
+MIRROR = str.maketrans('()', ')(')
+LUT = A.lut if A.lut and os.path.exists(A.lut) else None
+
+def text_img(lines, path, bottom=True):
+    """lines: (טקסט, גודל, אלפא, ריווח) – כל אות לחוד מימין לשמאל, ריווח 0.2 em (החלטת מיכאל)."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); out = []
+    for txt, size, alpha, trk in lines:
+        while True:
+            f = ImageFont.truetype(FONT, size); tk = trk * size
+            toks = TOK.findall(txt.translate(MIRROR))   # מספרים ואותיות לטיניות – יחידה אחת משמאל לימין; סוגריים במראה
+            ws = [d.textlength(ch, font=f, direction='ltr' if ch[0].isascii() and ch[0].isalnum() else 'rtl', features=['-kern']) for ch in toks]
+            if sum(ws) + tk * (len(toks) - 1) <= W - 140 or size <= 16: break
+            size -= 1
+        out.append((toks, f, size, alpha, ws, tk))
+    tot = sum(o[2] * 1.45 for o in out)
+    y0 = H - 50 - tot if bottom else (H - tot) / 2
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    if bottom:  # רצועה כהה עדינה מאחורי הכותרת
+        band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(band).rectangle([0, int(y0 - 22), W, H], fill=(0, 0, 0, 90))
+        sh = Image.alpha_composite(sh, band.filter(ImageFilter.GaussianBlur(18))); ds = ImageDraw.Draw(sh)
+    for txt, f, size, alpha, ws, tk in out:
+        tw = sum(ws) + tk * (len(txt) - 1); x = (W - 60) if bottom else (W + tw) / 2
+        for ch, wd in zip(txt, ws):
+            x -= wd; ds.text((x + 2, y0 + 2), ch, font=f, fill=(0, 0, 0, int(200 * alpha / 255))); d.text((x, y0), ch, font=f, fill=(245, 236, 214, alpha)); x -= tk
+        y0 += size * 1.45
+    sh = sh.filter(ImageFilter.GaussianBlur(2)); Image.alpha_composite(sh, im).save(path)
+
+def run(c): subprocess.run(c, check=True)
+def wrap(s, n=70):
+    if len(s) <= n: return [s]
+    cut = s.rfind(' ', 0, n); cut = cut if cut > 0 else n
+    return [s[:cut], s[cut + 1:]][:2]
+
+D = json.load(open(A.stations, encoding='utf-8'))
+st = [s for s in D['stations'] if s.get('show')][:A.n]
+segs = []
+# כרטיס פתיחה
+text_img([(A.title, 60, 255, 0.2), ('סדר העבודה – התחנות הראשונות, לפי מסכת תמיד', 26, 220, 0.2), ('אנימטיק – מודל v38', 20, 180, 0.2)], O + '/t_intro.png', bottom=False)
+run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=3', '-loop', '1', '-i', O + '/t_intro.png',
+     '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '3', '-r', str(FPS), O + '/s00.mp4'])
+segs.append((O + '/s00.mp4', 3.0))
+n = int(A.seg * FPS); used = []
+for k, s in enumerate(st, 1):
+    base = '%s_%02d_%s' % (A.prefix, s['n'], s['key'])
+    g = sorted(glob.glob(os.path.join(A.frames, '%s_%02d_*_a.jpg' % (A.prefix, s['n']))))   # המפתח בשם הקובץ יכול להיות מקוצר (kiyor/kiyor1)
+    if g: base = os.path.basename(g[0])[:-6]
+    a, b = os.path.join(A.frames, base + '_a.jpg'), os.path.join(A.frames, base + '_b.jpg')
+    if not os.path.exists(a): a, b = b, a
+    if not os.path.exists(a): print('חסר פריים לתחנה', s['n'], base); continue
+    if not os.path.exists(b): b = a
+    used += [os.path.basename(a), os.path.basename(b)]
+    tamid = [x for x in s['src'] if x.startswith('תמיד')] or s['src'][:1]
+    lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(s['what'])] + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
+    text_img(lines, O + '/t%02d.png' % k)
+    lut = f"lut3d=file='{LUT}'," if LUT else ''
+    z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={W*2}:{H*2},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
+    fc = ';'.join([z(0, 'A', 1.0, 0.06, -20), z(1, 'B', 1.03, 0.04, 20),
+                   f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.40)/0.30)))+B*min(1,max(0,(N/{n}-0.40)/0.30))'[v]",
+                   f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={A.seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
+    out = O + '/s%02d.mp4' % k
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-loop', '1', '-i', a, '-loop', '1', '-i', b, '-loop', '1', '-i', O + '/t%02d.png' % k,
+         '-filter_complex', fc, '-t', str(A.seg), '-r', str(FPS), out])
+    segs.append((out, A.seg))
+# שרשור עם xfade
+ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][1]
+for i in range(1, len(segs)):
+    off = t - XF; fc.append(f'[{prev}][{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]'); prev = f'x{i}'; t = off + segs[i][1]
+fc.append(f'[{prev}]fade=out:st={t-0.6:.3f}:d=0.6,format=yuv420p[vo]')
+run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '24',
+     '-movflags', '+faststart', A.out])
+print('OK', A.out, os.path.getsize(A.out), 'bytes, %.1fs' % t, 'stations', len(segs) - 1, 'font', os.path.basename(FONT), 'lut', bool(LUT))
+json.dump(dict(used=used, font=os.path.basename(FONT), lut=bool(LUT), duration=round(t, 2)), open(O + '/manifest.json', 'w'), ensure_ascii=False)
