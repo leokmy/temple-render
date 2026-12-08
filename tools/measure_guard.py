@@ -228,8 +228,17 @@ if 'lechem_hapanim' in bpy.data.objects:
     b1,b2=bb('lechem_hapanim'); chk('shulchan surface 1.5 amot (9 tefachim)',b1[2]-mn[2],9*T,'Ex 25,23')
     chk('lechem hapanim: 12 loaves',islands('lechem_hapanim'),12,'Lev 24,5-6'); chk('loaf 10 across table width 6 (2 tefachim out each side)',b2[1]-b1[1],6*T,'Rambam Temidin 5; Menachot 11,5 (R. Meir)')
     chk('two stacks of 5 with a 2-tefach gap (5+2+5 = 12, minus margins)',b2[0]-b1[0],12*T-0.1*T,'Menachot 11,5 (R. Meir); Rambam Temidin 5')
-    me=bpy.data.objects['lechem_hapanim'].data; z0=[(bpy.data.objects['lechem_hapanim'].matrix_world@me.vertices[i].co).z for i in range(16)]
+    _lo=bpy.data.objects['lechem_hapanim']; me=_lo.data; _nv=int(_lo.get('verts_per_loaf',16))
+    z0=[(_lo.matrix_world@me.vertices[i].co).z for i in range(_nv)]
     chk('loaf height (rom) 7 etzba\'ot',max(z0)-min(z0),7/24,'Rambam Temidin 5 "ורומה שבע אצבעות"; Menachot 11,4')
+    if 'profile_n' in _lo:   # v31 (T-188, M113): developed length of the folded loaf = 10 tefachim, arched fold
+        _n=int(_lo['profile_n']); _w=[_lo.matrix_world@me.vertices[i].co for i in range(2*_n)]
+        _mid=[(_w[2*i]+_w[2*i+1])/2 for i in range(_n)]; _dev=sum((b-a).length for a,b in zip(_mid,_mid[1:]))
+        chk('loaf laid out (developed) 10 tefachim, folded 2 each side (M113)',_dev,10*T,'Menachot 11,4 "ארכן עשרה"; 11,5 (R. Meir) = Rambam Temidin 5 "וכופל טפחיים מכאן וטפחיים מכאן"')
+        _ys=[v.y for v in _w]; chk('folded loaf stays within table width 6 (M113)',max(_ys)-min(_ys),6*T,'Menachot 11,5; Rambam Temidin 5')
+        _bz=bpy.data.objects['bazichin']; _qz=[(_bz.matrix_world@v.co) for v in _bz.data.vertices]; _x0=(b1[0]+b2[0])/2
+        _pen=min(abs(v.x-_x0) for v in _qz); ok=_pen>=(b2[0]-b1[0])/2-1e-4; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'bazichin rim/bowl do not enter the loaves (beside the stack, M113)',round(_pen,3),'>=',round((b2[0]-b1[0])/2,3),'| Rambam Temidin 5 (beside each stack); v31 fix')
     q1,q2=bb('bazichin'); ok=abs(q1[2]-(mn[2]+9*T))<0.12 and q2[2]<mn[2]+9*T+0.2 and (q1[0]<b1[0] and q2[0]>b2[0]); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'bazichin beside each stack on the table (not on top of the stacks)',[round(q1[2],2),round(q2[2],2)],'| Rambam Temidin 5 (other view: Abba Shaul - in the gap; Menachot 11,5)')
     chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
