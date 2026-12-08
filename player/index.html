@@ -8,6 +8,8 @@
    PICTURE the trailer itself, full width, with gold hotspots on the real vessels
    COLOUR night stone ground, parchment ink, temple gold accent, copper for the "סגולה" layer
    TYPE Frank Ruhl Libre (headings, tracking .2em; BA Vilna is private) + Assistant
+   T-197 lesson mode: a guided path, one stop per shot, below the screen like a page turned in a sefer; #shot-N / #lesson-N deep links; VTT source references
+   T-191 hotspots: computed from the model (hotspots_auto.json), the hand-placed ones as fallback
    LAYOUT laptop: title row, screen, shot strip, index; phone: same order, card becomes a bottom sheet, panel full screen */
 :root{color-scheme:light dark;--bg:light-dark(#f4eee2,#12100c);--panel:light-dark(#fffaf0,#1d1913);--ink:light-dark(#221c12,#efe6d2);--mute:light-dark(#6c5f49,#b3a688);--gold:light-dark(#9a6f12,#d8b056);--goldbg:light-dark(#f3e4bd,#3a2e16);--line:light-dark(#dccfb2,#3a3326);--cu:light-dark(#8a4a24,#d48a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,13 +23,15 @@ h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0}
 header p{margin:0;color:var(--mute)}
 .stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
 .stage video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hs-layer{position:absolute;inset:0 0 54px 0;pointer-events:none}
+.hs-layer{position:absolute;inset:0;pointer-events:none}
 .hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #f3d27a;background:rgba(20,14,4,.35);pointer-events:auto;cursor:pointer;padding:0;transition:transform .15s,opacity .3s}
 .hs::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#f3d27a}
 .hs::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #f3d27a;opacity:.6;animation:ring 1.8s ease-out infinite}
 .hs:hover,.hs:focus-visible{transform:scale(1.2);outline:none}
 .hs span{position:absolute;bottom:40px;right:50%;transform:translateX(50%);white-space:nowrap;background:rgba(16,12,6,.88);color:#f6ecd4;font:600 14px Assistant,sans-serif;padding:3px 10px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
 .hs:hover span,.hs:focus-visible span,.paused .hs span{opacity:1}
+.hs.focus{width:44px;height:44px;margin:-22px 0 0 -22px;border-width:3px}.hs.focus span{opacity:1}
+.hs.dim{opacity:.45}
 @keyframes ring{from{transform:scale(.7);opacity:.8}to{transform:scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hs::before{animation:none}}
 .card{position:absolute;z-index:3;width:min(340px,86%);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -74,6 +78,20 @@ ol.chain .pt{font-size:14px;color:var(--mute)}
 .prep{background:var(--goldbg);border-radius:6px;padding:10px 12px;font-size:15px}
 a{color:var(--gold)}
 ul.h{margin:0;padding-right:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.tg{font:600 15px Assistant,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.tg[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
+button.tg.main{border-color:var(--gold);background:var(--gold);color:var(--panel)}
+button.b:disabled{opacity:.4;cursor:default;filter:none}
+.lesson{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:6px;padding:16px 20px 14px}
+.lesson .k{font:700 13px Assistant,sans-serif;color:var(--gold);letter-spacing:.04em}
+.lesson h3{margin:2px 0 0;font-size:26px;line-height:1.25}
+.lesson .ref{color:var(--mute);margin:0 0 10px}
+.lesson .fc{font:700 15px Assistant,sans-serif;margin:10px 0 2px}
+.lesson p{margin:0 0 8px;max-width:68ch}
+.lesson .src{color:var(--mute);font-size:14px}
+.lesson .dots{display:flex;gap:4px;margin-top:12px}.lesson .dots i{flex:1;height:3px;background:var(--line);border-radius:2px}.lesson .dots i.on{background:var(--gold)}
+video::cue{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;background:rgba(16,12,6,.72);color:#f6ecd4}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9}
 @media(max-width:640px){.strip{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}.hs{width:28px;height:28px;margin:-14px 0 0 -14px}.hs::after{inset:7px}
  .card{position:static;width:auto;margin-top:10px;box-shadow:none}.hs-layer{bottom:44px}
@@ -81,14 +99,17 @@ ul.h{margin:0;padding-right:18px}
 </style>
 
 <div class="wrap">
-<header><h1>בית המקדש · נגן הטריילר</h1><p>לחצו על נקודה מוזהבת כדי לעצור ולפתוח את הערך</p></header>
+<header><div><h1>בית המקדש · נגן הטריילר</h1><p>לחצו על נקודה מוזהבת כדי לעצור ולפתוח את הערך</p></div>
+<div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button></div></header>
 <div class="stage" id="stage">
- <video id="v" controls playsinline preload="metadata" poster="poster.jpg"></video>
+ <video id="v" controls playsinline preload="metadata" poster="poster.jpg"><track kind="subtitles" srclang="he" label="מראי מקום" src="trailer_v14b.he.vtt"></video>
  <div class="hs-layer" id="layer"></div>
 </div>
 <div id="cardSlot"></div>
+<section class="lesson" id="lesson" hidden aria-live="polite"></section>
 <nav class="strip" id="strip" aria-label="שוטים"></nav>
-<p class="note" id="note">הטריילר v13 · השוטים לפי מידות, תמיד, יומא, זבחים, מנחות והרמב״ם.</p>
+<p class="note" id="note">השוטים לפי מידות, תמיד, יומא, זבחים, מנחות והרמב״ם.</p>
+<p class="note">קישור ישיר לשוט: ‎#shot-3 בסוף הכתובת · ‎#lesson פותח את השיעור.</p>
 </div>
 <div class="wrap"><section class="idx"><h2>כל המקומות והכלים בסרט</h2><div class="chips" id="chips"></div>
 <p class="note">ערך עם מסגרת זהב נכתב במחלקה העיונית; האחרים מציגים בינתיים את תקציר הסיור ואת המידות שבמודל.</p></section></div>
@@ -105,21 +126,28 @@ const getJ=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
 const fmt=x=>{if(x==null)return'—';const r=Math.round(x*100)/100;const f={0.17:'⅙',0.29:'7 אצבעות',0.33:'⅓',0.5:'½',0.67:'⅔',0.83:'⅚'}[Math.round((r%1)*100)/100];return Number.isInteger(r)?String(r):(f&&f.length<3?(Math.floor(r)||'')+f:String(r))};
 function normBundle(b){if(!b)return{};if(Array.isArray(b))return Object.fromEntries(b.filter(e=>e&&e.id).map(e=>[e.id,e]));if(b.entries)return normBundle(b.entries);return b}
 function E(id,nm){const meta=H.entries[id]||{name:nm||B[id]?.title||id,measures:[]};return{id,meta,entry:B[id]||null,info:meta.info?INFO[meta.info]:null}}
-function title(o){return o.entry?.title||o.info?.t||o.meta.name}
+function title(o){return o.entry?.title||(H.entries[o.id]?.name)||o.info?.t||o.meta.name}
 function summary(o){const s=o.entry?.summary;if(s)return Array.isArray(s)?s.join('\n'):s;const d=o.info?.d||'';return d.length>260?d.slice(0,d.lastIndexOf(' ',250))+'…':d}
 function mline(o){if(o.info?.m)return o.info.m;const k=(o.entry?.measures||o.meta.measures||[])[0];const m=M[k];return m?`${m.component}: ${fmt(m.value_amot)} אמות (${m.axis_or_kind})`:''}
 function srcline(o){const c=o.entry?.chain;if(c&&c.length)return c.map(x=>x.ref).filter(Boolean).slice(0,2).join(' · ');return o.info?.s||(M[(o.meta.measures||[])[0]]?.source||'')}
 
+let pendingSeek=null,forced=-1,L=null,AUTO=null;
+const effT=()=>V.readyState>=1?V.currentTime:(pendingSeek??0);
+function seekTo(t){pendingSeek=t;if(V.readyState>=1){V.currentTime=t;pendingSeek=null}}
+V.addEventListener('loadedmetadata',()=>{if(pendingSeek!=null){V.currentTime=pendingSeek;pendingSeek=null}tick()});
+const shotEnd=i=>H.shots[i+1]?H.shots[i+1].t0:H.shots[i].t0+5.5;
+function shotIdx(t){for(let i=H.shots.length-1;i>=0;i--)if(t>=H.shots[i].t0-0.05)return i;return -1}
+function curShot(){return V.paused&&forced>=0?forced:shotIdx(effT())}
 function drawHotspots(){
- const t=V.currentTime;const cur=H.hotspots.filter(h=>t>=h.t0&&t<=h.t1);
- const key=cur.map(h=>h.id+h.t0).join();if(layer.dataset.k===key)return;layer.dataset.k=key;
- layer.innerHTML=cur.map((h,i)=>`<button class="hs" style="left:${h.x*100}%;top:${h.y*100}%" data-i="${H.hotspots.indexOf(h)}" aria-label="${esc(title(E(h.id)))}"><span>${esc(title(E(h.id)))}</span></button>`).join('');
+ const t=effT();const cur=H.hotspots.filter(h=>t>=h.t0&&t<=h.t1);const fo=L?H.shots[L.i]?.focus:'';
+ const key=fo+'|'+cur.map(h=>h.id+h.t0).join();if(layer.dataset.k===key)return;layer.dataset.k=key;
+ layer.innerHTML=cur.map((h,i)=>`<button class="hs${fo?(h.id===fo?' focus':' dim'):''}" style="left:${h.x*100}%;top:${h.y*100}%" data-i="${H.hotspots.indexOf(h)}" aria-label="${esc(title(E(h.id)))}"><span>${esc(title(E(h.id)))}</span></button>`).join('');
 }
-function drawStrip(){const t=V.currentTime;[...$('#strip').children].forEach((b,i)=>{const s=H.shots[i],n=H.shots[i+1];b.classList.toggle('on',t>=s.t0&&t<(n?n.t0:s.t0+5.5))})}
+function drawStrip(){const c=curShot();[...$('#strip').children].forEach((b,i)=>{b.classList.toggle('on',i===c);b.setAttribute('aria-current',i===c?'true':'false')});document.documentElement.dataset.curShot=c+1}
 function tick(){drawHotspots();drawStrip()}
 V.addEventListener('timeupdate',tick);V.addEventListener('seeked',tick);
-V.addEventListener('play',()=>{stage.classList.remove('paused');closeCard()});V.addEventListener('pause',()=>stage.classList.add('paused'));
-(function loop(){if(!V.paused)tick();requestAnimationFrame(loop)})();
+V.addEventListener('play',()=>{stage.classList.remove('paused');closeCard();forced=-1});V.addEventListener('pause',()=>stage.classList.add('paused'));
+(function loop(){if(!V.paused){tick();if(L&&L.playing&&V.currentTime>=shotEnd(L.i)-0.15){V.pause();lessonStep(L.i+1)}}requestAnimationFrame(loop)})();
 
 function openCard(i){
  const h=H.hotspots[i],o=E(h.id);V.pause();closeCard();
@@ -134,14 +162,15 @@ function openCard(i){
 function closeCard(){$('#card')?.remove()}
 document.addEventListener('click',e=>{
  const hs=e.target.closest('.hs');if(hs){openCard(+hs.dataset.i);return}
- const s=e.target.closest('[data-seek]');if(s){closePanel();closeCard();V.currentTime=+s.dataset.seek;V.pause();tick();return}
+ const s=e.target.closest('[data-seek]');if(s){closePanel();closeCard();const t=+s.dataset.seek;forced=shotIdx(t);V.pause();seekTo(t);layer.dataset.k='';tick();return}
  if(e.target.id==='scrim'||e.target.closest('[data-close]')){closePanel();return}
  if(e.target.closest('.x')){closeCard();return}
+ const sh=e.target.closest('[data-shot]');if(sh){L?lessonStep(+sh.dataset.shot):goShot(+sh.dataset.shot);return}
  const m=e.target.closest('[data-more]');if(m){openPanel(m.dataset.more);return}
  if(e.target.closest('[data-play]')){closePanel();V.play().catch(()=>{});return}
 });
 layer.addEventListener('contextmenu',e=>{const hs=e.target.closest('.hs');if(hs){e.preventDefault();openCard(+hs.dataset.i)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeCard()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeCard()}else if(L&&!$('#panel').classList.contains('open')&&!e.target.closest('input,textarea')){if(e.key==='ArrowLeft'){e.preventDefault();lessonStep(L.i+1)}else if(e.key==='ArrowRight'){e.preventDefault();lessonStep(L.i-1)}}});
 
 function measuresTable(keys){const rows=keys.map(k=>M[k]).filter(Boolean);if(!rows.length)return'';
  return `<div class="scroll"><table><thead><tr><th>מה</th><th>אמות</th><th>מקור</th></tr></thead><tbody>${rows.map(m=>`<tr><td>${esc(m.component)}<div class="al">${esc(m.axis_or_kind)}</div></td><td class="v">${esc(fmt(m.value_amot))}</td><td>${esc(m.source)}${m.rambam?`<div class="al">רמב״ם ${esc(m.rambam)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`}
@@ -173,12 +202,55 @@ $('#panel').addEventListener('click',e=>{const g=e.target.closest('[data-goto]')
 
 function drawChips(){const ids=[...new Set([...Object.keys(H.entries),...Object.keys(B)])];$('#chips').innerHTML=ids.map(id=>`<button class="chip${B[id]?' ready':''}" data-more="${esc(id)}">${esc(title(E(id)))}<i>${H.hotspots.filter(h=>h.id===id).length}</i></button>`).join('')}
 
-Promise.all([getJ('hotspots.json'),getJ('info.json'),getJ('measures.json'),getJ('entries_bundle.json')]).then(([h,i,m,b])=>{
+/* קישור ישיר לשוט */
+function goShot(i){if(!H.shots.length)return;i=Math.max(0,Math.min(H.shots.length-1,i));forced=i;closeCard();closePanel();V.pause();seekTo(H.shots[i].t0+0.6);
+ try{history.replaceState(null,'','#'+(L?'lesson-':'shot-')+(i+1))}catch(_){}layer.dataset.k='';tick()}
+function readHash(){const m=/^#(shot|lesson)-?(\d*)$/.exec(location.hash);if(!m)return;const n=Math.max(1,+m[2]||1);if(m[1]==='lesson')lessonStep(n-1);else{if(L)lessonEnd(true);goShot(n-1)}}
+addEventListener('hashchange',readHash);
+
+/* מצב שיעור – עוצר בכל שוט, תקציר הערך המרכזי עם מקור, והמשך */
+const LB=$('#lesson');
+function clip(t,n){t=String(t||'');return t.length>n?t.slice(0,t.lastIndexOf(' ',n-10))+'…':t}
+function lessonStep(i){
+ const N=H.shots.length;if(!N)return;if(i>=N){lessonDone();return}i=Math.max(0,i);
+ L={i,playing:false};$('#lessonBtn').setAttribute('aria-pressed','true');$('#lessonBtn').textContent='סיום השיעור';goShot(i);
+ const s=H.shots[i],o=E(s.focus||'');const ml=mline(o),sl=srcline(o);
+ LB.innerHTML=`<div class="k">שיעור · שוט ${i+1} מתוך ${N}</div><h3>${esc(s.title)}</h3><p class="ref">${esc(s.ref)}</p>
+ ${s.focus?`<div class="fc">${esc(title(o))}${o.entry?` <span class="st">${esc(o.entry.status||'טיוטה')}</span>`:''}</div>${ml?`<p class="m" style="color:var(--gold);font-weight:600;font-size:14px">${esc(ml)}</p>`:''}<p class="pl">${esc(clip(summary(o),420))||'הערך בהכנה.'}</p>${sl?`<div class="src">מקור: ${esc(sl)}</div>`:''}`:''}
+ <div class="btns"><button class="b" data-lnext>${i+1<N?'המשך':'סיום'}</button><button class="b ghost" data-lplay>צפייה בשוט</button><button class="b ghost" data-lprev ${i?'':'disabled'}>הקודם</button>${s.focus?`<button class="b ghost" data-more="${esc(s.focus)}">בהרחבה</button>`:''}</div>
+ <div class="dots" aria-hidden="true">${H.shots.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+ LB.hidden=false;LB.dataset.step=i+1;layer.dataset.k='';tick();
+}
+function lessonDone(){L={i:H.shots.length-1,playing:false};LB.innerHTML=`<div class="k">שיעור</div><h3>השיעור הסתיים</h3><p>עברנו על ${H.shots.length} השוטים של הטריילר. כל מקום וכלי פתוחים במפתח שלמטה, עם השתלשלות הסוגיה והמחלוקות.</p><div class="btns"><button class="b" data-lrestart>מן ההתחלה</button><button class="b ghost" data-lend>סגירה</button></div>`;LB.dataset.step='end'}
+function lessonEnd(keep){L=null;LB.hidden=true;LB.innerHTML='';$('#lessonBtn').setAttribute('aria-pressed','false');$('#lessonBtn').textContent='שיעור';layer.dataset.k='';if(!keep)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}tick()}
+LB.addEventListener('click',e=>{if(!L)return;
+ if(e.target.closest('[data-lnext]')){lessonStep(L.i+1);return}
+ if(e.target.closest('[data-lprev]')){lessonStep(L.i-1);return}
+ if(e.target.closest('[data-lrestart]')){lessonStep(0);return}
+ if(e.target.closest('[data-lend]')){lessonEnd();return}
+ if(e.target.closest('[data-lplay]')){const i=L.i;seekTo(H.shots[i].t0+0.05);L.playing=true;V.play().catch(()=>{L.playing=false;lessonStep(i+1)})}});
+$('#lessonBtn').addEventListener('click',()=>{if(L)lessonEnd();else lessonStep(0)});
+
+/* כתוביות מראי מקום */
+function setCC(on){const tr=V.textTracks[0];if(tr)tr.mode=on?'showing':'hidden';$('#ccBtn').setAttribute('aria-pressed',String(on));try{localStorage.setItem('cc',on?'1':'0')}catch(_){}}
+$('#ccBtn').addEventListener('click',()=>setCC($('#ccBtn').getAttribute('aria-pressed')!=='true'));
+let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);
+
+/* נקודות חמות: המחושבות מן המודל (T-191), והידניות כגיבוי – לחלון שלא חושב, או למקום שהחישוב לא מצא בחלון */
+function mergeHot(man,auto){
+ if(!auto||!auto.hotspots?.length)return man.hotspots.map(h=>({...h,src:'ידני'}));
+ const cov=t=>(auto.covered_t0||[]).some(c=>t>=c&&t<c+5.5);
+ const A=auto.hotspots.map(h=>({...h,src:'מודל'}));
+ const M=man.hotspots.filter(m=>!cov(m.t0)||!A.some(a=>a.id===m.id&&Math.abs(a.t0-m.t0)<0.35)).map(h=>({...h,y:Math.round(h.y*0.925*1000)/1000,src:'ידני'}));
+ return [...A,...M].sort((a,b)=>a.t0-b.t0);
+}
+
+Promise.all([getJ('hotspots.json'),getJ('info.json'),getJ('measures.json'),getJ('entries_bundle.json'),getJ('hotspots_auto.json')]).then(([h,i,m,b,au])=>{
  if(!h){$('#note').textContent='קובץ הנקודות החמות לא נטען.';return}
- H=h;INFO=i||{};(m||[]).forEach(x=>M[x.id]=x);B=normBundle(b);
- V.src=H.video;$('#note').textContent=`${H.hotspots.length} נקודות חמות על ${Object.keys(H.entries).length} מקומות וכלים · ערכים מלאים מן המחלקה העיונית: ${Object.keys(B).length} · טריילר ${H.version}`;
- $('#strip').innerHTML=H.shots.map(s=>`<button data-seek="${s.t0+0.3}" title="${esc(s.ref)}"><b>${esc(s.title)}</b></button>`).join('');
- drawChips();tick();
+ H=h;AUTO=au;H.entries={...(au?.entries||{}),...h.entries};H.hotspots=mergeHot(h,au);INFO=i||{};(m||[]).forEach(x=>M[x.id]=x);B=normBundle(b);
+ V.src=H.video;const na=H.hotspots.filter(x=>x.src==='מודל').length;$('#note').textContent=`${H.hotspots.length} נקודות חמות על ${new Set(H.hotspots.map(x=>x.id)).size} מקומות וכלים (${na} חושבו מן המודל ${esc(AUTO?.source_model||'')}, ${H.hotspots.length-na} ידניות) · ערכים מלאים מן המחלקה העיונית: ${Object.keys(B).length} · טריילר ${H.version}`;
+ $('#strip').innerHTML=H.shots.map((s,k)=>`<button data-shot="${k}" title="${esc(s.ref)}"><b>${esc(s.title)}</b></button>`).join('');
+ drawChips();tick();readHash();document.documentElement.dataset.ready='1';
 });
 }
 </script>
