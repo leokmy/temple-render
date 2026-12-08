@@ -1,6 +1,6 @@
 {
  "tool": "avoda_entries",
- "task": "T-270 (סוכן ד, 8.12.2026)",
+ "task": "T-270 (סוכן ד, 8.12.2026); לילה ט (9.12.2026): תחנות 22–23 – ערכי ketoret ו-birkat_kohanim",
  "source": "data/avoda_path.json (לא שונה)",
  "doc": "מיפוי תחנת מסלול העבודה (key) ← ערך ראשי (entry) וערכים נוספים (also). entry=null – אין ערך מתאים; הסיור מציג רק את תיאור התחנה.",
  "stations": {
@@ -160,14 +160,19 @@
   "ketoret": {
    "n": 22,
    "title": "הקטרת הקטורת על מזבח הזהב",
-   "entry": "mizbach_hazahav",
-   "also": []
+   "entry": "ketoret",
+   "also": [
+    "mizbach_hazahav",
+    "payis"
+   ]
   },
   "birkat_kohanim": {
    "n": 23,
    "title": "ברכת כהנים על מעלות האולם",
-   "entry": "ulam",
-   "also": []
+   "entry": "birkat_kohanim",
+   "also": [
+    "ulam"
+   ]
   },
   "evarim_mizbeach": {
    "n": 24,
