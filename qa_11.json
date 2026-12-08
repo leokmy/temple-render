@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V34_S04_004.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.7,
+  "clipped": 0.0,
+  "crushed": 1.19,
+  "std": 40.7,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V34_ULAM_full_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 186.2,
+  "clipped": 0.0,
+  "crushed": 0.43,
+  "std": 44.6,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

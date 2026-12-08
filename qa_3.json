@@ -1,0 +1,56 @@
+[
+ {
+  "file": "FIRE_sunset_kevesh_v34.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.4,
+  "clipped": 0.0,
+  "crushed": 1.06,
+  "std": 33.3,
+  "levels": 39,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V34_S06_0.1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 103.4,
+  "clipped": 0.0,
+  "crushed": 5.14,
+  "std": 60.1,
+  "levels": 56,
+  "black_corners": [
+   "br"
+  ],
+  "fail": [
+   "פינה שחורה: br"
+  ],
+  "warn": [
+   "מעט פיקסלים שחורים 5.1%"
+  ],
+  "ok": false
+ },
+ {
+  "file": "V34_maarachah_top.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.7,
+  "clipped": 0.0,
+  "crushed": 0.04,
+  "std": 50.1,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V34_K_kevesh_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 110.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 42.2,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V34_ezrat_nashim_aerial.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 112.0,
+  "clipped": 0.0,
+  "crushed": 0.04,
+  "std": 60.2,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

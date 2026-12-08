@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V34_kevesh_from_south.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.1,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 32.9,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V34_lechem_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 130.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 65.9,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V34_leviim_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 100.8,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 62.2,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
