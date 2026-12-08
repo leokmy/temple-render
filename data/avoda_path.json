@@ -1,7 +1,7 @@
 {
  "tool": "avoda_path",
  "task": "T-219",
- "model": "v38",
+ "model": "v43",
  "title": "מסלול סדר העבודה – תמיד של שחר",
  "lashon": "לשון המקורות לא אומתה (ספריא חסומה מן המכולה); התיאורים במילים שלנו. t_rel – מיקום יחסי בסדר בלבד, לא משך זמן.",
  "order_source": "תמיד א–ז; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו",
@@ -67,11 +67,11 @@
    "figure": "allowed",
    "lashon": "לא אומת",
    "pos": [
-    -39.0,
-    -14.37,
-    13.5
+    -95.0,
+    104.37,
+    16.0
    ],
-   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
    "shot": "AP02_payis1"
   },
   {
@@ -218,11 +218,11 @@
    "figure": "allowed",
    "lashon": "לא אומת",
    "pos": [
-    -36.0,
-    -14.37,
-    13.5
+    -92.0,
+    104.37,
+    16.0
    ],
-   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
    "shot": "AP08_payis2"
   },
   {
@@ -441,11 +441,11 @@
    "figure": "allowed",
    "lashon": "לא אומת",
    "pos": [
-    -41.0,
-    -14.37,
-    13.5
+    -97.0,
+    104.37,
+    16.0
    ],
-   "floor_obj": "ezratIsr__m_ffffff_0.00_0.70_tex",
+   "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
    "shot": "AP17_kriat_shema"
   },
   {
@@ -683,7 +683,7 @@
    "shot": "AP26_shir"
   }
  ],
- "shots_file": "../../../tmp/claude-0/ap_shots_new.json",
+ "shots_file": "shots/avoda_path.json",
  "summary": {
   "PASS": 49,
   "INFO": 3
@@ -702,7 +702,7 @@
    "id": "L02",
    "name": "2. הפייס הראשון – תרומת הדשן",
    "status": "PASS",
-   "detail": "(-39, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "detail": "(-95, 104.37, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
    "measure_id": null,
    "source": "יומא ב,א–ב; יומא כה,א (לשכת הגזית); תמיד א,ב; רמב\"ם תמידין ומוספין ד (הפייסות; מספר ההלכה – לא אומת)",
    "note": ""
@@ -756,7 +756,7 @@
    "id": "L08",
    "name": "8. הפייס השני – שלושה עשר כהנים",
    "status": "PASS",
-   "detail": "(-36, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "detail": "(-92, 104.37, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
    "measure_id": null,
    "source": "תמיד ג,א; יומא כה,א; רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)",
    "note": ""
@@ -837,7 +837,7 @@
    "id": "L17",
    "name": "17. לשכת הגזית – ברכה, עשרת הדברות, קריאת שמע; הפייס השלישי והרביעי",
    "status": "PASS",
-   "detail": "(-41, -14.37, 13.5) על ezratIsr__m_ffffff_0.00_0.70_tex",
+   "detail": "(-97, 104.37, 16) על ezratKohanim__m_ffffff_0.00_0.70_tex",
    "measure_id": null,
    "source": "תמיד ה,א–ב; יומא כו,א; רמב\"ם תמידין ומוספין ד (מספר ההלכה – לא אומת)",
    "note": ""
@@ -963,7 +963,7 @@
    "id": "CAM02",
    "name": "מצלמה לתחנה 2",
    "status": "PASS",
-   "detail": "AP02_payis1: כיוון 90°, מרחק 16, קו ראייה פנוי",
+   "detail": "AP02_payis1: כיוון -30°, מרחק 16, קו ראייה פנוי",
    "measure_id": null,
    "source": null,
    "note": ""
@@ -1008,7 +1008,7 @@
    "id": "CAM08",
    "name": "מצלמה לתחנה 8",
    "status": "PASS",
-   "detail": "AP08_payis2: כיוון 90°, מרחק 16, קו ראייה פנוי",
+   "detail": "AP08_payis2: כיוון 30°, מרחק 16, קו ראייה פנוי",
    "measure_id": null,
    "source": null,
    "note": ""
@@ -1071,7 +1071,7 @@
    "id": "CAM17",
    "name": "מצלמה לתחנה 17",
    "status": "PASS",
-   "detail": "AP17_kriat_shema: כיוון 60°, מרחק 12, קו ראייה פנוי",
+   "detail": "AP17_kriat_shema: כיוון -30°, מרחק 16, קו ראייה פנוי",
    "measure_id": null,
    "source": null,
    "note": ""

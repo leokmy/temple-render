@@ -429,21 +429,37 @@ if _mm and 'T133_marble' in _mm.node_tree.nodes:
         _px=_np.array(_im.pixels[:]).reshape(-1,4)[::97]; _gold=((_px[:,0]-_px[:,2]>0.30)&(_px[:,0]>0.6)).mean(); ok=_gold<0.002
         print(('PASS' if ok else 'FAIL'),'outer marble without gold strips (gold pixel share)',round(float(_gold),5),'| Bava Batra 4a "shavkei" (to verify)')
     fails+=not ok
-# --- v38 (T-263): the six chambers of the azara - north: melach, parvah, madichin; south: etz, golah, gazit (Middot 5,3-4; Rambam BH 5,17) ---
+# --- v38 (T-263) / v43 (T-315): the six chambers of the azara - per Rambam BH 5,17: north gazit, golah, etz; south melach, parvah, madichin (printed Mishna Middot 5,3-4 reverses) ---
 if bpy.data.objects.get('moked_lishka_tlaim'):
     _az1,_az2=bb('ezratKohanim__m_ffffff_0.00_0.70_tex'); _WN,_WS=112.5,-22.5
-    for _k,_side in (('melach',1),('parvah',1),('madichin',1),('etz',-1),('golah',-1),('gazit',-1)):
+    for _k,_side in (('melach',-1),('parvah',-1),('madichin',-1),('etz',1),('golah',1),('gazit',1)):
         _ob=[o for o in bpy.data.objects if o.name.startswith(_k+'__m_ffffff') and not o.hide_render]
         ok=bool(_ob) and all(o.get('title_he') for o in _ob); fails+=not ok
         print(('PASS' if ok else 'FAIL'),'chamber %s exists and is labelled'%_k,_ob[0].get('title_he') if _ob else None,'| Middot 5,3-4; Rambam BH 5,17')
         if not _ob: continue
         a1,a2=bb(_ob[0].name); _w=_WN if _side>0 else _WS
         ok=a1[1]<=_w<=a2[1] and (a1[1]+a2[1])/2*_side>((_WN+_WS)/2)*_side; fails+=not ok
-        print(('PASS' if ok else 'FAIL'),'chamber %s on the %s wall of the azara'%(_k,'north' if _side>0 else 'south'),[round(a1[1],1),round(a2[1],1)],'| Middot 5,3-4')
+        print(('PASS' if ok else 'FAIL'),'chamber %s on the %s wall of the azara'%(_k,'north' if _side>0 else 'south'),[round(a1[1],1),round(a2[1],1)],'| Rambam BH 5,17 (Middot 5,3-4 printed: reversed)')
         ok=_az1[0]<=a1[0] and a2[0]<=-33.0; fails+=not ok
         print(('PASS' if ok else 'FAIL'),'chamber %s within the length of the azara (west of Nikanor)'%_k,[round(a1[0],1),round(a2[0],1)],'| Middot 5,1')
-    a1,a2=bb('gazit__m_ffffff_0.00_0.90_tex'); ok=a1[1]<_WS<a2[1]; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'lishkat hagazit half in kodesh, half in chol (straddles the south wall)','| Yoma 25a; Rambam BH 5,17')
+    a1,a2=bb('gazit__m_ffffff_0.00_0.90_tex'); ok=a1[1]<_WN<a2[1]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lishkat hagazit half in kodesh, half in chol (straddles the north wall)','| Yoma 25a; Rambam BH 5,17')
+    # v43 (T-315): lishkat hagazit in the NORTH of the azara (Rambam BH 5,17; the printed Mishna Middot 5,4 - south; Tosfot Yom Tov: n"a north)
+    _gc=(a1[1]+a2[1])/2; ok=_gc>(_WN+_WS)/2 and abs(_gc-(_WN+5.0/2))<=2.5; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lishkat hagazit in the north of the azara',round(_gc,1),'| Rambam BH 5,17')
+    # v43: chambers do not block the gates of the azara (gate gold frames on the inner wall face)
+    _gates=[o for o in bpy.data.objects if o.name.startswith('g-') and '_e0a82a_' in o.name and not o.hide_render]
+    _bad=[]
+    for _k in ('melach','parvah','madichin','etz','golah','gazit'):
+        c1,c2=bb(_k+'__m_ffffff_0.00_0.90_tex')
+        for _g in _gates:
+            q1,q2=bb(_g.name)
+            if c1[0]<q2[0]-0.01 and q1[0]<c2[0]-0.01 and c1[1]<q2[1]+0.5 and q1[1]-0.5<c2[1]: _bad.append((_k,_g.name))
+    ok=not _bad; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no chamber blocks a gate of the azara',_bad,'| Middot 1,4-5; 2,6')
+    # INFO (not a failure): Rambam BH 5,4 - the north and south gates are "samuchin lamaarav"; model gates' x vs azara midpoint
+    _mid=(_az1[0]+(-33.0))/2
+    print('INFO','north/south gate centres (x) vs azara midpoint x=%.1f (west=-x):'%_mid,sorted((round((bb(g.name)[0][0]+bb(g.name)[1][0])/2,1),g.get('title_he')) for g in _gates if abs(bb(g.name)[0][1]-_WN)<1 or abs(bb(g.name)[1][1]-_WS)<1),'| Rambam BH 5,4 (finding only - no move without source)')
 # --- v38 (T-264): beit hamoked - half in kodesh, half in chol; a dome; four chambers; two doors (Middot 1,6-8; Tamid 1,1) ---
 if bpy.data.objects.get('moked_lishka_tlaim'):
     m1,m2=bb('moked__m_ffffff_0.00_0.90_tex'); _in=112.5-m1[1]; _out=m2[1]-117.5
@@ -512,10 +528,10 @@ if bpy.data.objects.get('makom_hadeshen_gechalim'):
 if bpy.data.collections.get('payis_v42'):
     _p=[o for o in bpy.data.objects if o.name.startswith('kohen_payis_') and o.name!='kohen_payis_memune']
     _g1,_g2=bb('gazit__m_ffffff_0.00_0.90_tex')
-    ok=len(_p)>=8 and all(_g1[0]<o.location.x<_g2[0] and -22.5<o.location.y<_g2[1] for o in _p); fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'payis circle inside lishkat hagazit, kodesh half',len(_p),'| Yoma 25a; Rambam BH 5,17')
-    _zs={round(o.location.z,2) for o in _p}; ok=_zs=={13.5}; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'payis kohanim on one floor (ezrat yisrael level 13.5, M010)',sorted(_zs),'| Middot 2,6')
+    ok=len(_p)>=8 and all(_g1[0]<o.location.x<_g2[0] and _g1[1]<o.location.y<112.5 for o in _p); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'payis circle inside lishkat hagazit, kodesh half (north, v43)',len(_p),'| Yoma 25a; Rambam BH 5,17')
+    _zs={round(o.location.z,2) for o in _p}; ok=len(_zs)==1 and _zs<={13.5,16.0}; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'payis kohanim on one floor (v43: ezrat kohanim 16, M020)',sorted(_zs),'| Middot 2,6')
     _cx=sum(o.location.x for o in _p)/len(_p); _cy=sum(o.location.y for o in _p)/len(_p)
     ok=all((lambda d:(-math.sin(o.rotation_euler[2])*d[0]+math.cos(o.rotation_euler[2])*d[1])<-0.95)(((_cx-o.location.x)/max(1e-6,math.hypot(_cx-o.location.x,_cy-o.location.y)),(_cy-o.location.y)/max(1e-6,math.hypot(_cx-o.location.x,_cy-o.location.y)))) for o in _p); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'payis kohanim stand in a circle facing its centre','| Yoma 25a "omdin behakkafa"')
