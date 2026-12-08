@@ -1,0 +1,822 @@
+[
+ {
+  "id": "M001",
+  "component": "הר הבית",
+  "value_amot": 500,
+  "axis_or_kind": "אורך × רוחב (500×500)",
+  "source": "מידות ב,א",
+  "rambam": "בית הבחירה ה,א",
+  "guard_check": "outside_har_habayit",
+  "note": "הבודק מוודא שכל עצמי המקדש בתוך ±251.5 מהמרכז"
+ },
+ {
+  "id": "M002",
+  "component": "סורג",
+  "value_amot": 1.6666666666666667,
+  "axis_or_kind": "גובה (10 טפחים)",
+  "source": "מידות ב,ג",
+  "rambam": "בית הבחירה ה,ג",
+  "guard_check": "soreg height (10 tefachim)",
+  "note": null
+ },
+ {
+  "id": "M003",
+  "component": "חיל",
+  "value_amot": 10,
+  "axis_or_kind": "רוחב",
+  "source": "מידות ב,ג",
+  "rambam": "בית הבחירה ה,ג",
+  "guard_check": null,
+  "note": "במשנה: 'החיל עשר אמות' (רוחב). בנוסח הרמב\"ם בספריא נוסף '[גבהו]' בסוגריים — לאמת אם הרמב\"ם מתכוון לגובה"
+ },
+ {
+  "id": "M004",
+  "component": "מעלות החיל (12)",
+  "value_amot": 6,
+  "axis_or_kind": "הפרש גובה (12 × חצי אמה)",
+  "source": "מידות ב,ג",
+  "rambam": "בית הבחירה ו,א",
+  "guard_check": null,
+  "note": "'רום המעלה חצי אמה ושלחה חצי אמה'"
+ },
+ {
+  "id": "M005",
+  "component": "שערי הר הבית והעזרה",
+  "value_amot": 20,
+  "axis_or_kind": "גובה שער (רוחב 10)",
+  "source": "מידות ב,ג",
+  "rambam": "בית הבחירה ה,ב; ה,ה",
+  "guard_check": null,
+  "note": "'גבהן עשרים אמה ורחבן עשר אמות'"
+ },
+ {
+  "id": "M006",
+  "component": "חומה מזרחית של הר הבית",
+  "value_amot": 22,
+  "axis_or_kind": "גובה (החלטת עיצוב)",
+  "source": "מידות ב,ד",
+  "rambam": "בית הבחירה ו,ה",
+  "guard_check": "eastern wall top (low; design decision 22)",
+  "note": "המשנה אומרת רק שהכותל המזרחי נמוך כדי שהכהן השורף את הפרה יראה את פתח ההיכל; המספר 22 אינו מן המקור — החלטת עיצוב"
+ },
+ {
+  "id": "M007",
+  "component": "שאר חומות הר הבית",
+  "value_amot": 26,
+  "axis_or_kind": "גובה (מידת מודל)",
+  "source": "מידות ב,ד",
+  "rambam": null,
+  "guard_check": "other walls top",
+  "note": "'כל הכתלים שהיו שם היו גבוהים' — המספר 26 הוא מידת מודל, אין לו מקור"
+ },
+ {
+  "id": "M008",
+  "component": "עזרת נשים",
+  "value_amot": 135,
+  "axis_or_kind": "אורך × רוחב (135×135)",
+  "source": "מידות ב,ה",
+  "rambam": "בית הבחירה ה,ז",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M009",
+  "component": "15 מעלות לעזרת ישראל",
+  "value_amot": 7.5,
+  "axis_or_kind": "הפרש גובה (15 × חצי אמה)",
+  "source": "מידות ב,ה",
+  "rambam": "בית הבחירה ו,ב",
+  "guard_check": null,
+  "note": "המשנה (ב,ה) מונה 15 מעלות 'מוקפות כחצי גורן עגולה' ואינה נותנת גובה; 'רום כל מעלה חצי אמה' מפורש ברמב\"ם ו,ב"
+ },
+ {
+  "id": "M010",
+  "component": "רצפת עזרת ישראל (גובה מוחלט)",
+  "value_amot": 13.5,
+  "axis_or_kind": "גובה רצפה מעל רצפת הר הבית (6+7.5)",
+  "source": "מידות ב,ג; ב,ה",
+  "rambam": "בית הבחירה ו,א-ב",
+  "guard_check": "Ezrat Yisrael floor (top of 15 steps)",
+  "note": "גובה הר הבית במודל = 0"
+ },
+ {
+  "id": "M011",
+  "component": "שער ניקנור — כנפי הדלת על המפתן",
+  "value_amot": 13.5,
+  "axis_or_kind": "מיקום אנכי (תחתית הדלת)",
+  "source": "מידות ב,ה",
+  "rambam": "בית הבחירה ו,ב",
+  "guard_check": "Nikanor door on threshold z",
+  "note": null
+ },
+ {
+  "id": "M012",
+  "component": "שער ניקנור — דלתות נחושת",
+  "value_amot": null,
+  "axis_or_kind": "חומר (נחושת מצהיבה)",
+  "source": "מידות ב,ג; יומא לח,א",
+  "rambam": "בית הבחירה ה,ה",
+  "guard_check": "Nikanor door copper",
+  "note": "המשנה: 'ויש אומרים מפני שנחשתן מצהיב'. רמב\"ם ה,ה מזכיר את שם השער בלבד. גם בדיקת גוון הטקסטורה (28-48°) נשענת על זה; Nikanor bronze texture hue yellowish (28-48 deg, not red copper)"
+ },
+ {
+  "id": "M013",
+  "component": "שער ניקנור — מידות הפתח",
+  "value_amot": 20,
+  "axis_or_kind": "גובה (רוחב 10)",
+  "source": "מידות ב,ג",
+  "rambam": "בית הבחירה ה,ה",
+  "guard_check": null,
+  "note": "כלל: 'כל הפתחים והשערים... גבהן עשרים... ורחבן עשר'"
+ },
+ {
+  "id": "M014",
+  "component": "עזרת ישראל",
+  "value_amot": 11,
+  "axis_or_kind": "רוחב מזרח-מערב (אורך 135 צפון-דרום)",
+  "source": "מידות ב,ו; ה,א",
+  "rambam": "בית הבחירה ה,יב",
+  "guard_check": "Ezrat Yisrael 11 (duchan not on it)",
+  "note": "הדוכן אינו בתוך 11 האמות של עזרת ישראל"
+ },
+ {
+  "id": "M015",
+  "component": "עזרת כהנים",
+  "value_amot": 11,
+  "axis_or_kind": "רוחב מזרח-מערב (אורך 135 צפון-דרום)",
+  "source": "מידות ב,ו; ה,א",
+  "rambam": "בית הבחירה ה,יב",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M016",
+  "component": "מעלה בין עזרת ישראל לעזרת כהנים",
+  "value_amot": 1,
+  "axis_or_kind": "גובה",
+  "source": "מידות ב,ו",
+  "rambam": "בית הבחירה ו,ג",
+  "guard_check": null,
+  "note": "'מעלה היתה שם וגבוהה אמה' — דברי ר' אליעזר בן יעקב"
+ },
+ {
+  "id": "M017",
+  "component": "דוכן — שלוש מעלות",
+  "value_amot": 1.5,
+  "axis_or_kind": "גובה (3 × חצי אמה)",
+  "source": "מידות ב,ו",
+  "rambam": "בית הבחירה ו,ג",
+  "guard_check": null,
+  "note": "'ובה שלש מעלות של חצי חצי אמה'; רמב\"ם: 'רום כל מעלה חצי אמה ושלחה חצי אמה'"
+ },
+ {
+  "id": "M018",
+  "component": "מעלה + דוכן יחד",
+  "value_amot": 2.5,
+  "axis_or_kind": "הפרש גובה (1 + 3×0.5)",
+  "source": "מידות ב,ו",
+  "rambam": "בית הבחירה ו,ג",
+  "guard_check": "maaleh+duchan rise (1 + 3x0.5)",
+  "note": null
+ },
+ {
+  "id": "M019",
+  "component": "עזרת כהנים מעל עזרת ישראל",
+  "value_amot": 2.5,
+  "axis_or_kind": "הפרש גובה רצפות",
+  "source": "מידות ב,ו",
+  "rambam": "בית הבחירה ו,ג",
+  "guard_check": "Ezrat Kohanim above Ezrat Yisrael",
+  "note": "מחלוקת: ת\"ק — 'ראשי פספסין מבדילין' (ללא הפרש גובה); ר' אליעזר בן יעקב — מעלה ודוכן, 'נמצאת עזרת כהנים גבוהה מעזרת ישראל שתי אמות ומחצה'. הרמב\"ם (ו,ג) פסק כראב\"י; המודל כרמב\"ם"
+ },
+ {
+  "id": "M020",
+  "component": "רצפת עזרת כהנים — המזבח עומד עליה",
+  "value_amot": 16,
+  "axis_or_kind": "גובה מוחלט (13.5+2.5)",
+  "source": "מידות ב,ו",
+  "rambam": "בית הבחירה ו,ג-ד",
+  "guard_check": "altar stands on Ezrat Kohanim floor",
+  "note": "רמב\"ם ו,ד: 'ומהלך כל עזרת הכהנים והמזבח בשוה'"
+ },
+ {
+  "id": "M021",
+  "component": "מזבח — בסיס (יסוד התחתון)",
+  "value_amot": 32,
+  "axis_or_kind": "אורך × רוחב (32×32)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ה",
+  "guard_check": "altar base footprint 32",
+  "note": null
+ },
+ {
+  "id": "M022",
+  "component": "יסוד",
+  "value_amot": 30,
+  "axis_or_kind": "ריבוע לאחר כניסה (גובה 1, כניסה 1)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ז",
+  "guard_check": null,
+  "note": "משנה: 'עלה אמה וכנס אמה זה היסוד, נמצא שלשים על שלשים'. הרמב\"ם (ב,ו-ז) מחשב בטפחים: היסוד עולה 5 טפחים ונכנס 5, ויוצא '30 אמה ושני טפחים'; גובה כולל 58 טפחים. המודל לפי המשנה"
+ },
+ {
+  "id": "M023",
+  "component": "יסוד — מלא בצפון",
+  "value_amot": 64.5,
+  "axis_or_kind": "מיקום (max y של היסוד)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,י",
+  "guard_check": "yesod full along north (max y)",
+  "note": null
+ },
+ {
+  "id": "M024",
+  "component": "יסוד — מלא במערב",
+  "value_amot": -87.0,
+  "axis_or_kind": "מיקום (min x של היסוד)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,י",
+  "guard_check": "yesod full along west (min x)",
+  "note": null
+ },
+ {
+  "id": "M025",
+  "component": "יסוד — אוכל במזרח אמה אחת",
+  "value_amot": 1,
+  "axis_or_kind": "אורך היסוד בצד המזרחי (בקרן צפון-מזרח)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,י",
+  "guard_check": "yesod reaches east only at NE (min y of east part)",
+  "note": "'ואוכל בדרום אמה אחת ובמזרח אמה אחת'; רמב\"ם: 'וקרן דרומית מזרחית לא היה לה יסוד'"
+ },
+ {
+  "id": "M026",
+  "component": "יסוד — אוכל בדרום אמה אחת",
+  "value_amot": 1,
+  "axis_or_kind": "אורך היסוד בצד הדרומי (בקרן דרום-מערב)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,י",
+  "guard_check": "yesod reaches south only at SW (max x of south part)",
+  "note": null
+ },
+ {
+  "id": "M027",
+  "component": "סובב",
+  "value_amot": 28,
+  "axis_or_kind": "ריבוע לאחר כניסה (עלה 5, כנס 1)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ז",
+  "guard_check": null,
+  "note": "משנה: 'עלה חמש וכנס אמה זה הסובב, נמצא 28 על 28'. ברמב\"ם (ב,ז): עולה 30 טפחים ונכנס 5 טפחים, '28 אמה וארבעה טפחים'"
+ },
+ {
+  "id": "M028",
+  "component": "מקום הקרנות",
+  "value_amot": 26,
+  "axis_or_kind": "ריבוע לאחר הקרנות (אמה מכל צד)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ז-ח",
+  "guard_check": null,
+  "note": "רמב\"ם ב,ח: גובה כל קרן 5 טפחים, ריבועה אמה על אמה"
+ },
+ {
+  "id": "M029",
+  "component": "מקום הילוך רגלי הכהנים / מקום המערכה",
+  "value_amot": 24,
+  "axis_or_kind": "ריבוע מקום המערכה (24×24)",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ז",
+  "guard_check": "all logs inside the 24x24 top (not on karnot / makom hiluch)",
+  "note": "בדיקות נוספות של אותה מידה: fire inside the maarachah (east edge <= -59); flames inside the top; kohen on altar top stands in makom hiluch. ברמב\"ם: '24 אמה וארבעה טפחים'; בדיקות נוספות: flames inside the top, out of makom hiluch and karnot; kohen on altar top stands in makom hiluch raglei hakohanim"
+ },
+ {
+  "id": "M030",
+  "component": "גובה המזבח",
+  "value_amot": 10,
+  "axis_or_kind": "גובה כולל",
+  "source": "בבלי זבחים נט,ב (לאמת)",
+  "rambam": "בית הבחירה ב,ה-ו",
+  "guard_check": null,
+  "note": "במידות פרק ג אין גובה כולל. הרמב\"ם ב,ה: 'עשר אמות גבה'; ב,ו: חלק מהאמות בנות 5 טפחים, סה\"כ 58 טפחים. מקור הגמרא — לאמת"
+ },
+ {
+  "id": "M031",
+  "component": "קרנות המזבח",
+  "value_amot": 0.8333333333333334,
+  "axis_or_kind": "גובה קרן (5 טפחים) וריבוע אמה",
+  "source": "מידות ג,א",
+  "rambam": "בית הבחירה ב,ח",
+  "guard_check": null,
+  "note": "הגובה (5 טפחים) מהרמב\"ם; המשנה נותנת רק 'מקום הקרנות אמה מזה ואמה מזה'"
+ },
+ {
+  "id": "M032",
+  "component": "מזבח — אבנים שלא הונף עליהן ברזל",
+  "value_amot": null,
+  "axis_or_kind": "חומר (אבני גוויל, לא גזית)",
+  "source": "מידות ג,ד",
+  "rambam": null,
+  "guard_check": "no cut-stone texture on altar/kevesh/soreg %s",
+  "note": "'שלא הונף עליהן ברזל'. הרחבת הבדיקה לסורג — החלטת הבודק, לא מן המשנה"
+ },
+ {
+  "id": "M033",
+  "component": "כבש — רוחב",
+  "value_amot": 16,
+  "axis_or_kind": "רוחב מזרח-מערב",
+  "source": "מידות ג,ג",
+  "rambam": "בית הבחירה ב,יג",
+  "guard_check": "kevesh width",
+  "note": null
+ },
+ {
+  "id": "M034",
+  "component": "כבש — אורך",
+  "value_amot": 32,
+  "axis_or_kind": "אורך צפון-דרום",
+  "source": "מידות ג,ג",
+  "rambam": "בית הבחירה ב,יג",
+  "guard_check": "kevesh length (to upper body, minus hair)",
+  "note": "בבודק 31.97 — 32 פחות 'אויר מעט היה מפסיק' (רמב\"ם ב,יג-יד)"
+ },
+ {
+  "id": "M035",
+  "component": "כבש — אוכל בארץ",
+  "value_amot": 30,
+  "axis_or_kind": "אורך הטלה על הקרקע",
+  "source": "רמב\"ם בית הבחירה ב,יג",
+  "rambam": "בית הבחירה ב,יג",
+  "guard_check": "kevesh on the ground 30",
+  "note": "'והיה אוכל בארץ שלשים אמה' — מן הרמב\"ם; אינו במשנה מידות"
+ },
+ {
+  "id": "M036",
+  "component": "כבש — גובה",
+  "value_amot": 8.833333333333334,
+  "axis_or_kind": "גובה (תשע אמות פחות שתות)",
+  "source": "רמב\"ם בית הבחירה ב,יג",
+  "rambam": "בית הבחירה ב,יג",
+  "guard_check": "kevesh height 9 less a sixth",
+  "note": "הרמב\"ם ב,ט אומר מן הארץ עד מקום המערכה 'תשע אמות פחות טפח' — הפרש קטן בין שני הניסוחים, לאמת"
+ },
+ {
+  "id": "M037",
+  "component": "כבש — עלייה בימין וירידה בשמאל",
+  "value_amot": null,
+  "axis_or_kind": "כיוון תנועה (עולים במזרח, יורדים במערב)",
+  "source": "זבחים ו,ג (לאמת)",
+  "rambam": null,
+  "guard_check": "kevesh: ascend on the east (right), descend on the west",
+  "note": "הבודק מציין זבחים ו,ג; לאמת את מראה המקום המדויק"
+ },
+ {
+  "id": "M038",
+  "component": "בין האולם ולמזבח",
+  "value_amot": 22,
+  "axis_or_kind": "מרחק מזרח-מערב",
+  "source": "מידות ג,ו; ה,א",
+  "rambam": "בית הבחירה ה,יב",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M039",
+  "component": "מעלות האולם (12)",
+  "value_amot": 21,
+  "axis_or_kind": "עומק (12 מעלות של אמה + רובדים)",
+  "source": "מידות ג,ו",
+  "rambam": null,
+  "guard_check": "ulam steps depth (12 steps, 3 landings)",
+  "note": "'ושלחה אמה, אמה, ורובד שלש'. לא נמצאה מידה זו בנוסח העברי של רמב\"ם ד; מניין 12 מעלות ברמב\"ם ו,ד"
+ },
+ {
+  "id": "M040",
+  "component": "מעלות האולם — גובה כולל",
+  "value_amot": 6,
+  "axis_or_kind": "הפרש גובה (12 × חצי אמה)",
+  "source": "מידות ג,ו",
+  "rambam": "בית הבחירה ו,ד",
+  "guard_check": "ulam steps rise total",
+  "note": null
+ },
+ {
+  "id": "M041",
+  "component": "מעלות האולם — מתחילות על רצפת עזרת כהנים",
+  "value_amot": 16,
+  "axis_or_kind": "גובה מוחלט",
+  "source": "מידות ג,ו",
+  "rambam": "בית הבחירה ו,ד",
+  "guard_check": "ulam steps start on Ezrat Kohanim",
+  "note": null
+ },
+ {
+  "id": "M042",
+  "component": "רצפת ההיכל",
+  "value_amot": 22,
+  "axis_or_kind": "גובה מוחלט (13.5+2.5+6)",
+  "source": "מידות ב,ו; ג,ו",
+  "rambam": "בית הבחירה ו,ה",
+  "guard_check": "heichal floor = 13.5+2.5+6",
+  "note": "רמב\"ם ו,ה: קרקע ההיכל גבוהה 22 אמה מקרקע שער המזרח — מאשר את החשבון"
+ },
+ {
+  "id": "M043",
+  "component": "פתח האולם",
+  "value_amot": 40,
+  "axis_or_kind": "גובה (רוחב 20)",
+  "source": "מידות ג,ז",
+  "rambam": "בית הבחירה ד,ח",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M044",
+  "component": "מלתראות של מילת (5)",
+  "value_amot": 30,
+  "axis_or_kind": "רוחב העליונה (22,24,26,28,30)",
+  "source": "מידות ג,ז",
+  "rambam": "בית הבחירה ד,ח",
+  "guard_check": "top malterah = 30",
+  "note": "בדיקות נוספות: malterah 1-5 width = 22+2k, centered on opening axis, not protruding, lowest on lintel at 62; בדיקות: malterah %d width; malterah %d centered on opening axis; malterah %d not protruding from facade"
+ },
+ {
+  "id": "M045",
+  "component": "מלתרה תחתונה — על המשקוף",
+  "value_amot": 62,
+  "axis_or_kind": "גובה מוחלט (רצפה 22 + פתח 40)",
+  "source": "מידות ג,ז; ד,ז",
+  "rambam": "בית הבחירה ד,ח",
+  "guard_check": "lowest malterah on the lintel (floor 22 + opening 40)",
+  "note": null
+ },
+ {
+  "id": "M046",
+  "component": "אולם — עומק",
+  "value_amot": 11,
+  "axis_or_kind": "עומק מזרח-מערב (פנים)",
+  "source": "מידות ד,ז",
+  "rambam": "בית הבחירה ד,ד",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M047",
+  "component": "אולם — רוחב",
+  "value_amot": 100,
+  "axis_or_kind": "רוחב צפון-דרום (70 + 15 + 15)",
+  "source": "מידות ד,ז",
+  "rambam": null,
+  "guard_check": null,
+  "note": "'האולם עודף עליו חמש עשרה אמה מן הצפון וחמש עשרה אמה מן הדרום'. הלכת רמב\"ם — לאמת"
+ },
+ {
+  "id": "M048",
+  "component": "אולם — גובה",
+  "value_amot": 100,
+  "axis_or_kind": "גובה",
+  "source": "מידות ד,ו",
+  "rambam": "בית הבחירה ד,ג",
+  "guard_check": null,
+  "note": "'וההיכל מאה על מאה על רום מאה' — הבניין כולו"
+ },
+ {
+  "id": "M049",
+  "component": "בית (היכל) — גובה כולל",
+  "value_amot": 100,
+  "axis_or_kind": "גובה",
+  "source": "מידות ד,ו",
+  "rambam": "בית הבחירה ד,ג",
+  "guard_check": "house height 100",
+  "note": null
+ },
+ {
+  "id": "M050",
+  "component": "אטם (יסוד הבניין)",
+  "value_amot": 6,
+  "axis_or_kind": "גובה",
+  "source": "מידות ד,ו",
+  "rambam": null,
+  "guard_check": null,
+  "note": "'האטם שש אמות'; הלכת רמב\"ם — לאמת"
+ },
+ {
+  "id": "M051",
+  "component": "כותל האולם",
+  "value_amot": 5,
+  "axis_or_kind": "עובי",
+  "source": "מידות ד,ז",
+  "rambam": null,
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M052",
+  "component": "כותל ההיכל",
+  "value_amot": 6,
+  "axis_or_kind": "עובי",
+  "source": "מידות ד,ז",
+  "rambam": null,
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M053",
+  "component": "היכל (קודש) — אורך",
+  "value_amot": 40,
+  "axis_or_kind": "אורך מזרח-מערב (פנים)",
+  "source": "מידות ד,ז",
+  "rambam": "בית הבחירה ד,ד",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M054",
+  "component": "היכל — רוחב",
+  "value_amot": 20,
+  "axis_or_kind": "רוחב צפון-דרום (פנים)",
+  "source": "מידות ד,ז",
+  "rambam": "בית הבחירה ד,ה",
+  "guard_check": "heichal width",
+  "note": null
+ },
+ {
+  "id": "M055",
+  "component": "היכל — גובה פנים",
+  "value_amot": 40,
+  "axis_or_kind": "גובה",
+  "source": "מידות ד,ו",
+  "rambam": "בית הבחירה ד,ג",
+  "guard_check": null,
+  "note": "משנה: 'וגבהו ארבעים אמה'; רמב\"ם: 'ורום כתלי הבית ארבעים אמה'"
+ },
+ {
+  "id": "M056",
+  "component": "היכל + אמה טרקסין + דביר",
+  "value_amot": 61,
+  "axis_or_kind": "אורך מזרח-מערב (40+1+20)",
+  "source": "מידות ד,ז",
+  "rambam": "בית הבחירה ד,ב; ד,ד",
+  "guard_check": "heichal+traksin+dvir length",
+  "note": null
+ },
+ {
+  "id": "M057",
+  "component": "פרוכת חיצונה — סוף 40 האמות",
+  "value_amot": -171.0,
+  "axis_or_kind": "מיקום (פני מערב של הפרוכת החיצונה)",
+  "source": "מידות ד,ז",
+  "rambam": null,
+  "guard_check": "parochet_outer west face = end of 40",
+  "note": null
+ },
+ {
+  "id": "M058",
+  "component": "אמה טרקסין — שתי פרוכות",
+  "value_amot": 1,
+  "axis_or_kind": "מרחק בין הפרוכות",
+  "source": "יומא ה,א; מידות ד,ז",
+  "rambam": "בית הבחירה ד,ב",
+  "guard_check": "amah traksin between curtains",
+  "note": "בבית שני לא היה כותל; 'עשו שתי פרוכות' (רמב\"ם ד,ב)"
+ },
+ {
+  "id": "M059",
+  "component": "עובי הפרוכת",
+  "value_amot": 0.16666666666666666,
+  "axis_or_kind": "עובי (טפח)",
+  "source": "שקלים ח,ה",
+  "rambam": null,
+  "guard_check": "parochet thickness (tefach)",
+  "note": "אותה מידה גם לפרוכת הפנימית (parochet thickness inner)"
+ },
+ {
+  "id": "M060",
+  "component": "פרוכת פנימית — פתוחה בצפון, סגורה בדרום",
+  "value_amot": 35.0,
+  "axis_or_kind": "מיקום (min y)",
+  "source": "יומא ה,א",
+  "rambam": "עבודת יום הכיפורים — לאמת",
+  "guard_check": "inner curtain closed at the south (min y)",
+  "note": "ובדיקה נלווית: outer curtain pinned back from the south. הלכת רמב\"ם — לאמת"
+ },
+ {
+  "id": "M061",
+  "component": "קודש הקודשים",
+  "value_amot": 20,
+  "axis_or_kind": "אורך × רוחב (20×20)",
+  "source": "מידות ד,ז",
+  "rambam": "בית הבחירה ד,ב; ד,ד",
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M062",
+  "component": "תאים",
+  "value_amot": 38,
+  "axis_or_kind": "מספר תאים",
+  "source": "מידות ד,ג",
+  "rambam": "בית הבחירה ד,י",
+  "guard_check": null,
+  "note": "רוחב התא 6 (מידות ד,ז)"
+ },
+ {
+  "id": "M063",
+  "component": "תא — רוחב",
+  "value_amot": 6,
+  "axis_or_kind": "רוחב",
+  "source": "מידות ד,ז",
+  "rambam": null,
+  "guard_check": null,
+  "note": null
+ },
+ {
+  "id": "M064",
+  "component": "זהב מאחורי הדלתות הפנימיות",
+  "value_amot": null,
+  "axis_or_kind": "איכותי (חיפוי זהב מלא)",
+  "source": "מידות ד,א",
+  "rambam": null,
+  "guard_check": "no gold behind the inner doors | Middot 4,1",
+  "note": null
+ },
+ {
+  "id": "M065",
+  "component": "מנורה — מרחק מכותל דרום",
+  "value_amot": 2.5,
+  "axis_or_kind": "מיקום",
+  "source": "יומא לג,ב; מנחות צח,ב",
+  "rambam": null,
+  "guard_check": "menorah from south wall",
+  "note": "לאמת"
+ },
+ {
+  "id": "M066",
+  "component": "שולחן — מרחק מכותל צפון",
+  "value_amot": 2.5,
+  "axis_or_kind": "מיקום",
+  "source": "יומא לג,ב; מנחות צח,ב",
+  "rambam": null,
+  "guard_check": "shulchan from north wall",
+  "note": "לאמת"
+ },
+ {
+  "id": "M067",
+  "component": "כלים בחצי המערבי של ההיכל",
+  "value_amot": null,
+  "axis_or_kind": "מיקום (מנורה, שולחן, מזבח הזהב)",
+  "source": "יומא לג,ב; מנחות צח,ב",
+  "rambam": null,
+  "guard_check": "vessel in western half of heichal",
+  "note": "לאמת"
+ },
+ {
+  "id": "M068",
+  "component": "מנורה — נרות בכיוון צפון-דרום",
+  "value_amot": null,
+  "axis_or_kind": "כיוון",
+  "source": "מנחות צח,ב",
+  "rambam": "בית הבחירה ג,יב",
+  "guard_check": "menorah lamps run north-south",
+  "note": "מחלוקת תנאים במנחות צח,ב; הבודק מייחס לרמב\"ם ג,יב — לאמת את פסק הרמב\"ם"
+ },
+ {
+  "id": "M069",
+  "component": "מזבח הזהב",
+  "value_amot": 1,
+  "axis_or_kind": "אורך × רוחב (1×1), גובה 2",
+  "source": "שמות ל,ב",
+  "rambam": null,
+  "guard_check": "golden altar 1x1",
+  "note": "ובדיקה נלווית: golden altar height 2"
+ },
+ {
+  "id": "M070",
+  "component": "מערכה גדולה — במזרח, ראשי הגזרים נוגעים בתפוח",
+  "value_amot": null,
+  "axis_or_kind": "מיקום",
+  "source": "תמיד ב,ד",
+  "rambam": "תמידין ומוספין ב,ד",
+  "guard_check": "big maarachah in the east, inner ends reach the tapuach but not past its middle (x>=-70.5; r20: measured vs real surface below)",
+  "note": "'וחזיתה מזרחה' (פתח במזרח — east opening); 'וראשי הגזרין הפנימיים היו נוגעים בתפוח' (every bottom-layer log row touches the tapuach); בדיקות: east opening in the big maarachah; every bottom-layer log row crossing the tapuach touches its real surface; no flame cards inside the east opening"
+ },
+ {
+  "id": "M071",
+  "component": "מערכה שנייה (קטורת)",
+  "value_amot": 4,
+  "axis_or_kind": "מרחק מקרן מערבית-דרומית כלפי צפון",
+  "source": "תמיד ב,ה",
+  "rambam": "תמידין ומוספין ב,ד",
+  "guard_check": "ketoret maarachah at the SW corner, ~4 amot north of it",
+  "note": "'מכנגד קרן מערבית דרומית משוך מן הקרן כלפי צפון ארבע אמות'"
+ },
+ {
+  "id": "M072",
+  "component": "מערכה שלישית (קיום האש)",
+  "value_amot": null,
+  "axis_or_kind": "מיקום (החלטת עיצוב: רבע צפון-מערבי, עד 3×3)",
+  "source": "יומא ד,ו",
+  "rambam": "תמידין ומוספין ב,ד",
+  "guard_check": "third maarachah: NW quadrant, <=3x3, clear of tapuach and of karnot/hiluch",
+  "note": "מחלוקת יומא ד,ו: ר' מאיר 4, ר' יוסי 3, ר' יהודה 2 בכל יום; הרמב\"ם פסק 3. אין מקור למיקומה — החלטת עיצוב"
+ },
+ {
+  "id": "M073",
+  "component": "תפוח",
+  "value_amot": null,
+  "axis_or_kind": "מיקום (באמצע המזבח)",
+  "source": "תמיד ב,ב",
+  "rambam": null,
+  "guard_check": "tapuach in the middle of the altar top",
+  "note": "'ותפוח היה באמצע המזבח'; גודלו — החלטת עיצוב; tapuach has the ash material"
+ },
+ {
+  "id": "M074",
+  "component": "גובה הלהבות",
+  "value_amot": 2.3,
+  "axis_or_kind": "גובה מרבי מעל ראש המזבח (החלטת עיצוב)",
+  "source": "יומא כא,ב (לאמת)",
+  "rambam": null,
+  "guard_check": "flames low: top of flames <= 2.3 amot above altar top (wood pile ~0.9 + flame)",
+  "note": "לאמת: בגמרא שבמקדש שני האש 'רבוצה ככלב'. המספר — החלטת עיצוב; גם each flame <= 1.5; each flame <= 1.5 amot tall (\"crouching\")"
+ },
+ {
+  "id": "M075",
+  "component": "דמות כהן",
+  "value_amot": 3.5,
+  "axis_or_kind": "גובה",
+  "source": "החלטת המשתמש 7.12; עירובין מח,א",
+  "rambam": null,
+  "guard_check": "kohen figure height %s (3.5 amot)",
+  "note": "מידת אדם — החלטת עיצוב, לא דין"
+ },
+ {
+  "id": "M076",
+  "component": "אבנט — רוחב",
+  "value_amot": 0.14,
+  "axis_or_kind": "רוחב (כשלש אצבעות)",
+  "source": "רמב\"ם כלי המקדש ח,יט",
+  "rambam": "כלי המקדש ח,יט",
+  "guard_check": "avnet one band ~3 fingers %s",
+  "note": "לאמת"
+ },
+ {
+  "id": "M077",
+  "component": "כהנים — לא בתוך האולם וההיכל בבוקר",
+  "value_amot": null,
+  "axis_or_kind": "מיקום",
+  "source": "הבודק r12",
+  "rambam": null,
+  "guard_check": "no kohen inside ulam/heichal (morning: no kohanim working in heichal)",
+  "note": "הכרעת הבודק — לאמת מקור"
+ },
+ {
+  "id": "M078",
+  "component": "מגבעת — כריכה אחת",
+  "value_amot": null,
+  "axis_or_kind": "איכותי (בגדי כהונה)",
+  "source": "רמב\"ם כלי המקדש ח,ב; ח,יט",
+  "rambam": "כלי המקדש ח,ב; ח,יט",
+  "guard_check": "migba'at is one wound band, no separate rings %s",
+  "note": "מראה המקום לפי הבודק — לאמת"
+ },
+ {
+  "id": "M079",
+  "component": "מגבעת מעל העיניים",
+  "value_amot": null,
+  "axis_or_kind": "איכותי (מום)",
+  "source": "ויקרא כא,יח (לפי הבודק)",
+  "rambam": null,
+  "guard_check": "migba'at above the eyes (not covering them - a mum) %s",
+  "note": "לאמת"
+ },
+ {
+  "id": "M080",
+  "component": "שער הכהן תחת המגבעת",
+  "value_amot": null,
+  "axis_or_kind": "איכותי (מום)",
+  "source": "בכורות ז,ב; יחזקאל מד,כ",
+  "rambam": null,
+  "guard_check": "hair under the migba'at (not bald - a mum) %s",
+  "note": "ובדיקה נלווית: hair reaches down to ear level on both sides; לאמת"
+ },
+ {
+  "id": "M081",
+  "component": "שולי הכתונת מעל העקב",
+  "value_amot": null,
+  "axis_or_kind": "איכותי (בגדי כהונה)",
+  "source": "רמב\"ם כלי המקדש ח,יז; י,ה",
+  "rambam": "כלי המקדש ח,יז; י,ה",
+  "guard_check": "ketonet hem clear of the floor, above the heel %s",
+  "note": "לאמת"
+ },
+ {
+  "id": "M082",
+  "component": "אין כלי נחושת ביד הכהן",
+  "value_amot": null,
+  "axis_or_kind": "איכותי",
+  "source": "שמות כז,ג (לפי הבודק)",
+  "rambam": null,
+  "guard_check": "no copper vessel in hand (mizrak, Ex 27,3) %s",
+  "note": "לאמת"
+ }
+]

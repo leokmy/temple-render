@@ -3,11 +3,16 @@
 # של רכיבי המפתח לדו-ממד ומצייר בעזרת PIL. לעולם לא שומר את המודל.
 # שימוש:
 #   python3 -I annotate_frame.py --blend work/model.blend --shots shots/trailer_keyframes.json --name K_kevesh \
-#          --img out/K_kevesh.jpg --out out/K_kevesh_measures.jpg [--labels my_labels.json] [--font F.ttf] [--tracking 0.2] [--show-hidden]
+#          --img out/K_kevesh.jpg --out out/K_kevesh_measures.jpg [--catalog data/measures.json | --labels my_labels.json]
+#          [--font F.ttf] [--tracking 0.2] [--show-hidden] [--json res.json]
+# קטלוג (T-137): ברירת המחדל היא data/measures.json דרך tools/measures_catalog.py (מקור יחיד לערכים ולמראי המקום);
+#   --catalog נתיב לקובץ measures.json אחר; --labels קובץ תוויות גולמי (פורמט ישן: obj/axis/want/tol/text/src[/lo_obj]).
+# --json: כותב תוצאה מכונה-קריאה {name, font, tracking, labels:[{status OK/BAD/OFF/SKIP, id, text, measured, want, src, hidden}]}.
 # בדיקה עצמית: כל מידה נמדדת מתיבת הגבול של האובייקט במודל ומושווית לערך שבמקור.
 #   תווית ירוקה-זהב = המודל תואם את המקור (סטייה <= tol); תווית אדומה = אי-התאמה (סימן לבדיקה ב-measure_guard).
 #   קו מקווקו = הקצה מוסתר מאחורי גוף אחר (ray_cast מהמצלמה).
-# גופן: מחפש BA Vilna (כל משקל חוץ מ-Title, לפי הוראת המשתמש) ב-work/fonts, ~/.fonts, /usr/share/fonts;
+# גופן: מחפש BA Vilna (כל משקל חוץ מ-Title, לפי הוראת המשתמש) ב-<מאגר>/work/fonts, ./work/fonts, ~/.fonts, /usr/share/fonts;
+#   שורה ראשית ב-Bold, שורת המקור ב-Medium (T-140);
 #   אם נמצא – ריווח 0.2 (הוראת המשתמש: הגופן צפוף). בלי Vilna – DejaVu Sans Bold (ריווח 0) כגיבוי זמני.
 #   כאן ה-"0.2" מיושם כתוספת של 0.2 נק' לכל 10 נק' גודל גופן בין אות לאות (=2% מגובה הגופן).
 import bpy, sys, os, json, glob
@@ -24,20 +29,17 @@ a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def arg(k, d=None): return a[a.index(k) + 1] if k in a else d
 BLEND = arg('--blend', 'work/model.blend'); SHOTS = arg('--shots'); NAME = arg('--name')
 IMG = arg('--img'); OUT = arg('--out'); LABELS = arg('--labels'); FONT = arg('--font'); TRK = arg('--tracking'); SHOWHID = '--show-hidden' in a
+CATF = arg('--catalog'); JSONOUT = arg('--json')
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 
-# ---- קטלוג המידות (רק מידות שכבר נבדקות ב-measure_guard.py, עם אותו מקור) ----
-# axis: ציר תיבת הגבול שלאורכו נמדד; want: הערך שבמקור (באמות); tol: סבולת; text/src: מה שמוצג.
-CATALOG = [
-    {"obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "y", "want": 31.97, "tol": 0.1, "text": "אורך הכבש 32 אמה", "src": "מידות ג,ג"},
-    {"obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "x", "want": 16, "tol": 0.05, "text": "רוחב הכבש 16 אמה", "src": "מידות ג,ג"},
-    {"obj": "kevesh__m_ffffff_0.00_1.00_tex", "axis": "z", "want": 9 - 1/6, "tol": 0.05, "text": "גובה הכבש 9 אמות פחות שישית", "src": "רמב\"ם בית הבחירה ב,יג"},
-    {"obj": "yesod__m_ffffff_0.00_1.00_tex", "axis": "x", "want": 32, "tol": 0.05, "text": "המזבח 32 על 32 אמה", "src": "מידות ג,א"},
-    {"obj": "bayit__m_ffffff_0.00_0.60_tex", "axis": "z", "want": 100, "tol": 0.05, "text": "גובה הבית 100 אמה", "src": "מידות ד,ו"},
-    {"obj": "heichal__m_ffffff_0.00_0.70_tex", "axis": "y", "want": 20, "tol": 0.05, "text": "רוחב ההיכל 20 אמה", "src": "מידות ד,ז"},
-    {"obj": "maalotUlam__m_ffffff_0.00_0.70_tex", "axis": "z", "want": 6, "tol": 0.05, "text": "12 מעלות האולם – 6 אמות", "src": "מידות ג,ו"},
-    {"obj": "soreg__m_ffffff_0.00_0.90_tex", "axis": "z", "want": 10/6, "tol": 0.05, "text": "הסורג 10 טפחים", "src": "מידות ב,ג"},
-]
+# ---- קטלוג המידות (T-137): הערכים ומראי המקום מ-data/measures.json בלבד; הקשירה לאובייקטים ב-measures_catalog.py ----
+# axis: ציר תיבת הגבול שלאורכו נמדד; want: הערך שבמקור (באמות); tol: סבולת; text/src: מה שמוצג;
+# lo_obj (רשות): המדידה מתחילה בראש האובייקט הזה (הפרש גובה בין רצפות).
 if LABELS: CATALOG = json.load(open(LABELS, encoding='utf-8'))
+else:
+    sys.path.insert(0, HERE)   # python3 -I אינו מוסיף את תיקיית הסקריפט
+    from measures_catalog import load_labels
+    CATALOG = load_labels(CATF)
 
 # ---- פתיחת המודל (קריאה בלבד) והעמדת המצלמה בדיוק כמו render_frames.py ----
 bpy.ops.wm.open_mainfile(filepath=os.path.abspath(BLEND))
@@ -63,22 +65,31 @@ def proj(p):
 def inframe(q, m=4): return q[2] > 0 and -m <= q[0] <= W + m and -m <= q[1] <= H + m
 def visible(p):
     d = p - cpos; L = d.length; hit, loc, *_ = sc.ray_cast(dg, cpos, d.normalized(), distance=L)
-    return (not hit) or (loc - cpos).length > L - 0.35
+    return (not hit) or (loc - cpos).length > L - max(0.35, 0.025 * L)   # סבולת יחסית למבט משיק (רצפה 13.53 מול תחתית 13.5)
 def bbox(o):
     v = [o.matrix_world @ Vector(c) for c in o.bound_box]
     return Vector([min(p[i] for p in v) for i in range(3)]), Vector([max(p[i] for p in v) for i in range(3)])
 
 # ---- גופן ----
 def find_font():
-    if FONT: return FONT, float(TRK or 0)
-    for d in ['/home/claude/work/fonts', os.path.expanduser('~/.fonts'), '/usr/share/fonts', '/usr/local/share/fonts']:
-        fs = [f for f in glob.glob(d + '/**/*', recursive=True) if 'vilna' in f.lower() and 'title' not in f.lower() and f.lower().endswith(('.ttf', '.otf'))]
-        for pref in ('medium', 'bold', 'regular', ''):
-            c = [f for f in fs if pref in os.path.basename(f).lower() and 'hollow' not in f.lower()]
-            if c: return sorted(c)[0], float(TRK or 0.2)
-    return '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', float(TRK or 0)
-FPATH, TRACK = find_font()
-SZ = max(11, int(H / 26)); F1 = ImageFont.truetype(FPATH, SZ); F2 = ImageFont.truetype(FPATH, int(SZ * 0.78))
+    """מחזיר (גופן ראשי, גופן משני, ריווח). Vilna: Bold/Medium (לעולם לא Title, לא hollow), ריווח 0.2."""
+    if FONT: return FONT, FONT, float(TRK or (0.2 if 'vilna' in FONT.lower() else 0))
+    for d in [os.path.join(ROOT, 'work', 'fonts'), os.path.join(os.getcwd(), 'work', 'fonts'), os.path.expanduser('~/.fonts'),
+              '/usr/share/fonts', '/usr/local/share/fonts']:
+        if not os.path.isdir(d): continue
+        fs = [f for f in glob.glob(d + '/**/*', recursive=True) if 'vilna' in os.path.basename(f).lower()
+              and 'title' not in os.path.basename(f).lower() and 'hollow' not in os.path.basename(f).lower() and f.lower().endswith(('.ttf', '.otf'))]
+        def pick(*prefs):
+            for pref in prefs:
+                c = sorted(f for f in fs if pref in os.path.basename(f).lower() and (pref != 'bold' or 'extrabold' not in os.path.basename(f).lower()))
+                if c: return c[0]
+        if fs:
+            main = pick('bold', 'extrabold', 'medium', 'regular', ''); sub = pick('medium', 'regular', 'bold', '')
+            return main, sub, float(TRK or 0.2)
+    dj = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    return dj, dj, float(TRK or 0)
+FPATH, FPATH2, TRACK = find_font()
+SZ = max(11, int(H / 26)); F1 = ImageFont.truetype(FPATH, SZ); F2 = ImageFont.truetype(FPATH2, int(SZ * 0.78))
 def vis(s): return get_display(s) if get_display else s[::-1]   # עברית מימין לשמאל לתצוגה
 def tw(s, f): s = vis(s); return sum(f.getlength(ch) for ch in s) + TRACK / 10 * f.size * max(0, len(s) - 1)
 def dtext(dr, xy, s, f, fill):
@@ -95,21 +106,43 @@ def edges(mn, mx, ax):
         for w in (mn[o[1]], mx[o[1]]):
             p, q = Vector(mn), Vector(mn); p[o[0]] = q[o[0]] = u; p[o[1]] = q[o[1]] = w; p[ax] = mn[ax]; q[ax] = mx[ax]; out.append((p, q))
     return out
+def face_edges(mn, mx, ax, n=8):
+    # גיבוי (T-138): כשאף אחת מארבע פינות התיבה לא בפריים (רכיב ארוך כמו הדוכן או עזרת ישראל) – קווי מידה על פני
+    # התיבה עצמם, בנקודות ביניים לאורך הציר האחר. רק כגיבוי, כי בגוף שאינו תיבתי (כבש) פני התיבה אינם משטח אמיתי.
+    o = [i for i in range(3) if i != ax]; out = []
+    for k in (0, 1):
+        A, B = o[k], o[1 - k]
+        for t in range(1, n):
+            u = mn[A] + (mx[A] - mn[A]) * t / n
+            for w in (mn[B], mx[B]):
+                p = Vector(mn); p[A] = u; p[B] = w; q = Vector(p); p[ax] = mn[ax]; q[ax] = mx[ax]; out.append((p, q))
+    return out
 
-ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov); placed = []; report = []
+ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); dr = ImageDraw.Draw(ov); placed = []; report = []; res = []
 for L in CATALOG:
     o = bpy.data.objects.get(L['obj'])
-    if not o: report.append('SKIP missing ' + L['obj']); continue
-    mn, mx = bbox(o); ax = AX[L['axis']]; meas = mx[ax] - mn[ax]; ok = abs(meas - L['want']) <= L.get('tol', 0.05)
-    best = None
-    for p, q in edges(mn, mx, ax):
-        P, Q = proj(p), proj(q)
-        if not (inframe(P) and inframe(Q)): continue
-        vp, vq = visible(p), visible(q); ln = ((P[0] - Q[0]) ** 2 + (P[1] - Q[1]) ** 2) ** .5
-        sc_ = (vp + vq) * 10000 + ln
-        if not (vp or vq) and not SHOWHID: continue   # קצה מוסתר לגמרי (למשל ההיכל מאחורי האולם) – לא מסמנים
-        if ln > 25 and (best is None or sc_ > best[0]): best = (sc_, P, Q, vp and vq)
-    if not best: report.append('OFF  %s (%s) not in frame / fully hidden' % (L['text'], L['obj'].split('__')[0])); continue
+    if not o: report.append('SKIP missing ' + L['obj']); res.append(dict(status='SKIP', id=L.get('id'), text=L['text'], src=L['src'])); continue
+    mn, mx = bbox(o); ax = AX[L['axis']]
+    if L.get('lo_obj'):
+        o2 = bpy.data.objects.get(L['lo_obj'])
+        if not o2: report.append('SKIP missing ' + L['lo_obj']); res.append(dict(status='SKIP', id=L.get('id'), text=L['text'], src=L['src'])); continue
+        mn[ax] = max(mn[ax], bbox(o2)[1][ax])
+    meas = mx[ax] - mn[ax]; ok = abs(meas - L['want']) <= L.get('tol', 0.05)
+    best = None; face = False
+    for cands in (edges(mn, mx, ax), face_edges(mn, mx, ax)):
+        for p, q in cands:
+            P, Q = proj(p), proj(q)
+            if not (inframe(P) and inframe(Q)): continue
+            vp, vq = visible(p), visible(q); ln = ((P[0] - Q[0]) ** 2 + (P[1] - Q[1]) ** 2) ** .5
+            sc_ = (vp + vq) * 10000 + ln
+            if not (vp or vq) and not SHOWHID: continue   # קצה מוסתר לגמרי (למשל ההיכל מאחורי האולם) – לא מסמנים
+            if face and not (vp and vq): continue          # קו על פני התיבה – רק כששני קצותיו נראים בפועל
+            if ln > 25 and (best is None or sc_ > best[0]): best = (sc_, P, Q, vp and vq)
+        if best: break
+        face = True
+    if not best:
+        report.append('OFF  %s (%s) not in frame / fully hidden' % (L['text'], L['obj'].split('__')[0]))
+        res.append(dict(status='OFF', id=L.get('id'), text=L['text'], src=L['src'], measured=round(meas, 3), want=round(L['want'], 3), ok=ok)); continue
     _, P, Q, seen = best
     col = (232, 196, 92, 255) if ok else (235, 60, 50, 255)
     # קו מידה עם "מחסומים" בקצוות; מקווקו אם מוסתר
@@ -132,9 +165,12 @@ for L in CATALOG:
     dr.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=6, fill=(12, 14, 20, 175), outline=col, width=2)
     dtext(dr, (x0 + bw - 7 - tw(t1, F1), y0 + 4), t1, F1, (255, 255, 255, 255))     # יישור לימין
     dtext(dr, (x0 + bw - 7 - tw(t2, F2), y0 + 6 + SZ), t2, F2, col)
-    report.append('%s %s | measured %.3f want %.3f | %s%s' % ('OK  ' if ok else 'BAD ', L['text'], meas, L['want'], L['src'], '' if seen else ' (hidden edge)'))
+    res.append(dict(status='OK' if ok else 'BAD', id=L.get('id'), text=L['text'], src=L['src'], measured=round(meas, 3), want=round(L['want'], 3), hidden=not seen, face=face))
+    report.append('%s %s | measured %.3f want %.3f | %s%s' % ('OK  ' if ok else 'BAD ', L['text'], meas, L['want'], L['src'], ('' if seen else ' (hidden edge)') + (' (face edge)' if face else '')))
 
 out = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'); out.save(OUT, quality=93)
-print('font:', FPATH, 'tracking', TRACK, '| bidi' if get_display else '| manual reversal')
+if JSONOUT:
+    json.dump(dict(name=NAME, img=IMG, out=OUT, font=FPATH, font2=FPATH2, tracking=TRACK, labels=res), open(JSONOUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('font:', FPATH, '+', os.path.basename(FPATH2), 'tracking', TRACK, '| bidi' if get_display else '| manual reversal')
 for r in report: print(r)
 print('WROTE', OUT)
