@@ -1,0 +1,47 @@
+[
+{
+"name": "V36_altar_lime_corner",
+"loc": [
+-47,
+27,
+21.5
+],
+"target": [
+-56.5,
+36,
+19.5
+],
+"lens": 30,
+"frame": 8641
+},
+{
+"name": "V36_gazit_chol_door_b",
+"loc": [
+-45,
+-48,
+11
+],
+"target": [
+-45,
+-33,
+10.5
+],
+"lens": 40,
+"frame": 8641
+},
+{
+"name": "V36_gazit_straddle_SW",
+"loc": [
+-80,
+-62,
+46
+],
+"target": [
+-45,
+-25,
+20
+],
+"lens": 28,
+"frame": 8641
+}
+]
