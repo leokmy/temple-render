@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T221_04_kiyor1_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.0,
+  "clipped": 0.0,
+  "crushed": 2.25,
+  "std": 30.2,
+  "levels": 40,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T228_pishpash_noon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 54.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 11.7,
+  "levels": 26,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

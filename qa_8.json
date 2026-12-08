@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T221_06_makom_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 107.6,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 22.0,
+  "levels": 53,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

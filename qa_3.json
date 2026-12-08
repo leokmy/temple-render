@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T221_02_payis1_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 69.9,
+  "clipped": 0.0,
+  "crushed": 0.14,
+  "std": 33.3,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_17_kriat_shema_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 53.0,
+  "clipped": 0.0,
+  "crushed": 0.59,
+  "std": 20.7,
+  "levels": 25,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

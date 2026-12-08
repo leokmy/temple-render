@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T221_07_maarachot_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 139.0,
+  "clipped": 0.22,
+  "crushed": 0.0,
+  "std": 59.6,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

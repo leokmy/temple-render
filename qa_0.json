@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T221_01_moked_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 98.0,
+  "clipped": 0.0,
+  "crushed": 1.16,
+  "std": 32.1,
+  "levels": 41,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T221_08_payis2_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 55.8,
+  "clipped": 0.0,
+  "crushed": 0.3,
+  "std": 17.7,
+  "levels": 22,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
