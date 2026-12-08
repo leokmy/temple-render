@@ -102,7 +102,7 @@ video::cue{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;backgroun
 <header><div><h1>בית המקדש · נגן הטריילר</h1><p>לחצו על נקודה מוזהבת כדי לעצור ולפתוח את הערך</p></div>
 <div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button></div></header>
 <div class="stage" id="stage">
- <video id="v" controls playsinline preload="metadata" poster="poster.jpg"><track kind="subtitles" srclang="he" label="מראי מקום" src="trailer_v14b.he.vtt"></video>
+ <video id="v" controls playsinline preload="metadata" poster="poster.jpg"></video>
  <div class="hs-layer" id="layer"></div>
 </div>
 <div id="cardSlot"></div>
@@ -232,9 +232,15 @@ LB.addEventListener('click',e=>{if(!L)return;
 $('#lessonBtn').addEventListener('click',()=>{if(L)lessonEnd();else lessonStep(0)});
 
 /* כתוביות מראי מקום */
-function setCC(on){const tr=V.textTracks[0];if(tr)tr.mode=on?'showing':'hidden';$('#ccBtn').setAttribute('aria-pressed',String(on));try{localStorage.setItem('cc',on?'1':'0')}catch(_){}}
-$('#ccBtn').addEventListener('click',()=>setCC($('#ccBtn').getAttribute('aria-pressed')!=='true'));
-let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);
+/* הכתוביות נטענות כטקסט ונבנות כ-VTTCue (קובץ .vtt במאגר; בארטיפקט – אותו קובץ בשם .vtt.txt) */
+let CCT=null;const vt=x=>{const[a,b]=x.split('.');return a.split(':').reduce((s,v)=>s*60+ +v,0)+(+('0.'+(b||0)))};
+async function loadCC(){for(const u of['trailer_v14b.he.vtt.txt','trailer_v14b.he.vtt']){try{const r=await fetch(u);if(!r.ok)continue;const tx=await r.text();if(!/^\uFEFF?WEBVTT/.test(tx))continue;
+ CCT=V.addTextTrack('subtitles','מראי מקום','he');tx.split(/\r?\n\r?\n/).forEach(bl=>{const ls=bl.split(/\r?\n/);const k=ls.findIndex(l=>l.includes('-->'));if(k<0)return;
+  const[m,a,b]=/([\d:.]+)\s*-->\s*([\d:.]+)/.exec(ls[k])||[];if(!m)return;const c=new VTTCue(vt(a),vt(b),ls.slice(k+1).join('\n'));c.line=1;c.snapToLines=true;CCT.addCue(c)});
+ setCC(ccOn);return}catch(_){}}}
+function setCC(on){const tr=CCT;if(tr)tr.mode=on?'showing':'hidden';$('#ccBtn').setAttribute('aria-pressed',String(on));try{localStorage.setItem('cc',on?'1':'0')}catch(_){}}
+$('#ccBtn').addEventListener('click',()=>{ccOn=$('#ccBtn').getAttribute('aria-pressed')!=='true';setCC(ccOn)});
+let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);loadCC();
 
 /* נקודות חמות: המחושבות מן המודל (T-191), והידניות כגיבוי – לחלון שלא חושב, או למקום שהחישוב לא מצא בחלון */
 function mergeHot(man,auto){
