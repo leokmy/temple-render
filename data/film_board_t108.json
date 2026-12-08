@@ -1,0 +1,752 @@
+{
+ "tool": "film_board",
+ "task": "T-108",
+ "by": "הממציא (לילה ט, 9.12.2026)",
+ "date": "2026-12-08 22:59 UTC",
+ "target_seconds": 600,
+ "total_seconds": 600.01,
+ "note": "משך כל סצנה – הערכת מודל לפי קצב הקריינות, לא הלכה. הפריימים – מענפי frames/<run>; \"טרי\" = גרסת מודל ≥ min_version.",
+ "scenes": [
+  {
+   "scene": "1",
+   "title": "הר הבית מבחוץ",
+   "start": 6.0,
+   "end": 37.43,
+   "seconds": 31.43,
+   "words": 50,
+   "sources": [
+    "מידות ב,א",
+    "מידות א,ג",
+    "מידות ב,ד"
+   ],
+   "entry_ids": [
+    "har_habayit"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 38,
+   "why": "v38 – בית המוקד על הכותל הצפוני נראה מהר הבית (מידות א,ו); v35b – קלף אופק רחוק",
+   "frames": [
+    {
+     "file": "V39_S01_0.2.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_S01_0.7.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "T266_V38_moked_from_chel_NW.jpg",
+     "run": "48138204865",
+     "version": 38,
+     "fresh": true
+    },
+    {
+     "file": "V35_S01_0.1.jpg",
+     "run": "48101327760",
+     "version": 35,
+     "fresh": false
+    },
+    {
+     "file": "V35_S01_0.5.jpg",
+     "run": "48101327760",
+     "version": 35,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "2",
+   "title": "הסורג והחיל",
+   "start": 37.43,
+   "end": 56.48,
+   "seconds": 19.05,
+   "words": 23,
+   "sources": [
+    "מידות ב,ג",
+    "כלים א,ח"
+   ],
+   "entry_ids": [
+    "har_habayit"
+   ],
+   "coverage": "חסר",
+   "shots_needed": 3,
+   "fixed_from": null,
+   "min_version": 28,
+   "why": "v28 – רקע עתיק (T-099ג); אין עדיין שוט ייעודי לסורג ולחיל (מידות ב,ג)",
+   "frames": []
+  },
+  {
+   "scene": "3",
+   "title": "עזרת הנשים",
+   "start": 56.48,
+   "end": 87.8,
+   "seconds": 31.32,
+   "words": 44,
+   "sources": [
+    "מידות ב,ה",
+    "רמב\"ם בית הבחירה ה,ז",
+    "סוכה ה,ב",
+    "סוכה ה,א"
+   ],
+   "entry_ids": [
+    "ezrat_nashim"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 34,
+   "why": "v33 – גזוזטרה; v34 – רצפת עזרת נשים 6 (T-210, מידות ב,ג)",
+   "frames": [
+    {
+     "file": "V34_ezrat_nashim_aerial.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    },
+    {
+     "file": "V34_ezrat_nashim_walls_top.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    },
+    {
+     "file": "V33_ezrat_nashim_gizuztra.jpg",
+     "run": "48077569967",
+     "version": 33,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "4",
+   "title": "חמש עשרה מעלות ושער ניקנור",
+   "start": 87.8,
+   "end": 116.47,
+   "seconds": 28.67,
+   "words": 44,
+   "sources": [
+    "מידות ב,ה",
+    "רמב\"ם בית הבחירה ו,ב",
+    "מידות ב,ג"
+   ],
+   "entry_ids": [
+    "shaar_nikanor"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 34,
+   "why": "v34 – יישור המפלסים (T-210; רמב\"ם בית הבחירה ו,ב)",
+   "frames": [
+    {
+     "file": "V39_S04_004.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "S04_nikanor_0.8.jpg",
+     "run": "48065231271",
+     "version": 31,
+     "fresh": false
+    },
+    {
+     "file": "S04_nikanor_0.3.jpg",
+     "run": "48065231271",
+     "version": 31,
+     "fresh": false
+    },
+    {
+     "file": "T101_S04_move_000.jpg",
+     "run": "48077569967",
+     "version": 33,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "5",
+   "title": "עזרת ישראל ועזרת כהנים",
+   "start": 116.47,
+   "end": 143.35,
+   "seconds": 26.88,
+   "words": 40,
+   "sources": [
+    "מידות ה,א",
+    "מידות ב,ו",
+    "ה,א",
+    "רמב\"ם בית הבחירה ו,ג"
+   ],
+   "entry_ids": [
+    "duchan",
+    "ezrat_nashim"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 4,
+   "fixed_from": null,
+   "min_version": 39,
+   "why": "v39 – תיקון חדירת הדמויות בדוכן (T-280, מידות ב,ו)",
+   "frames": [
+    {
+     "file": "V39_duchan_wide.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_leviim_close.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "S05_azara_0.7.jpg",
+     "run": "48009935074",
+     "version": 23,
+     "fresh": false
+    },
+    {
+     "file": "S05_azara_0.4.jpg",
+     "run": "48009935074",
+     "version": 23,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "6",
+   "title": "המזבח",
+   "start": 143.35,
+   "end": 173.29,
+   "seconds": 29.94,
+   "words": 41,
+   "sources": [
+    "מידות ג,א",
+    "רמב\"ם בית הבחירה ב,ה",
+    "מידות ג,ד",
+    "שמות כ,כב",
+    "תמיד ב,ד–ה",
+    "רמב\"ם תמידין ומוספין ב,ד"
+   ],
+   "entry_ids": [
+    "chut_hasikra",
+    "maarachot",
+    "mizbeach"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 37,
+   "why": "v34 – המזבח הוזז 12.5 אמה דרומה (T-212, M120–M123); v36 – סיד המזבח; v37 – האש הנפחית",
+   "frames": [
+    {
+     "file": "V39_S06_0.1.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_altar_from_north.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V34_S06_0.4.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": false
+    },
+    {
+     "file": "S06_mizbeach_0.1.jpg",
+     "run": "48065231271",
+     "version": 31,
+     "fresh": false
+    },
+    {
+     "file": "S06_mizbeach_0.4.jpg",
+     "run": "48065231271",
+     "version": 31,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "6א",
+   "title": "הכבש והכבשים הקטנים",
+   "start": 173.29,
+   "end": 207.89,
+   "seconds": 34.6,
+   "words": 51,
+   "sources": [
+    "מידות ג,ג",
+    "רמב\"ם בית הבחירה ב,יג",
+    "זבחים סב,ב",
+    "רמב\"ם בית הבחירה ב,יד",
+    "זבחים ו,ג"
+   ],
+   "entry_ids": [
+    "kevesh"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 41,
+   "why": "v36 – שני הכבשים הקטנים (זבחים סב,ב); v41 – מקום צבירת הגחלים 3 טפחים מן הכבש (תמיד א,ד; M142)",
+   "frames": [
+    {
+     "file": "T235_makom_hadeshen_night.jpg",
+     "run": "48173106410",
+     "version": 41,
+     "fresh": true
+    },
+    {
+     "file": "V39_K_kevesh.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": false
+    },
+    {
+     "file": "V39_K_kevesh_close.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": false
+    },
+    {
+     "file": "V36_kevesh_head_underside.jpg",
+     "run": "48114837751",
+     "version": 36,
+     "fresh": false
+    },
+    {
+     "file": "V35_kevesh_head_east.jpg",
+     "run": "48101327760",
+     "version": 35,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "7",
+   "title": "בית המטבחיים והכיור",
+   "start": 207.89,
+   "end": 231.49,
+   "seconds": 23.6,
+   "words": 33,
+   "sources": [
+    "מידות ג,ה",
+    "מידות ג,ו",
+    "יומא ג,י",
+    "תמיד א,ד",
+    "שמות ל,יט"
+   ],
+   "entry_ids": [
+    "beit_hamitbechayim",
+    "kiddush_yadayim_veraglayim",
+    "kiyor"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 4,
+   "fixed_from": null,
+   "min_version": 34,
+   "why": "v34 – הזזת המזבח והטבעות והננסין (T-212; מידות ה,ב)",
+   "frames": [
+    {
+     "file": "V39_kiyor_close.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_kiyor.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V34_kiyor_kevesh_altar.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    },
+    {
+     "file": "V34_nanasin_tables.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "7א",
+   "title": "לשכת הגזית",
+   "start": 231.49,
+   "end": 252.33,
+   "seconds": 20.84,
+   "words": 27,
+   "sources": [
+    "מידות ה,ד",
+    "רמב\"ם בית הבחירה ה,יז",
+    "יומא כה,א",
+    "תמיד ג,א"
+   ],
+   "entry_ids": [
+    "lishkat_hagazit",
+    "payis"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 3,
+   "fixed_from": null,
+   "min_version": 36,
+   "why": "v36 – לשכת הגזית חציה בקודש וחציה בחול, שני פתחים (יומא כה,א)",
+   "frames": [
+    {
+     "file": "V36_gazit_straddle_SW.jpg",
+     "run": "48116142077",
+     "version": 36,
+     "fresh": true
+    },
+    {
+     "file": "V36_gazit_chol_door_b.jpg",
+     "run": "48116142077",
+     "version": 36,
+     "fresh": true
+    },
+    {
+     "file": "V36_gazit_kodesh_door.jpg",
+     "run": "48114837751",
+     "version": 36,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "8",
+   "title": "חזית האולם",
+   "start": 252.33,
+   "end": 286.4,
+   "seconds": 34.07,
+   "words": 50,
+   "sources": [
+    "מידות ג,ו",
+    "מידות ג,ז",
+    "יוספוס, מלחמות היהודים ה,ה,ו (5.222)",
+    "מידות ג,ח"
+   ],
+   "entry_ids": [
+    "ulam"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 37,
+   "why": "v37 – שיש GPT בכותלי הבית והאולם, פסי הזהב לכוחלא; ציפוי הזהב בחזית נשאר (החלטת מיכאל)",
+   "frames": [
+    {
+     "file": "V39_ULAM_full_a.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_ULAM_full_b.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "MARBLE_v37_bayit_south.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "MARBLE_v37_bayit_north.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "T226_wicket_south.jpg",
+     "run": "48162130619",
+     "version": 40,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "9",
+   "title": "ההיכל: השולחן, המנורה ומזבח הזהב",
+   "start": 286.4,
+   "end": 312.22,
+   "seconds": 25.82,
+   "words": 32,
+   "sources": [
+    "יומא לג,ב",
+    "מנחות צח,ב",
+    "רמב\"ם בית הבחירה ג,יז",
+    "רמב\"ם בית הבחירה ג,ח",
+    "תמיד ג,ח"
+   ],
+   "entry_ids": [
+    "menorah",
+    "mizbach_hazahav",
+    "shulchan"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 4,
+   "fixed_from": null,
+   "min_version": 34,
+   "why": "v34 – מזבח הזהב 5×5 טפחים באמה בת 5 (T-213, M127); v32 – החלה הפרושה (T-188)",
+   "frames": [
+    {
+     "file": "V37_HV01_wide_all_three.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "V34_mzahav.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    },
+    {
+     "file": "V34_lechem_close.jpg",
+     "run": "48089227831",
+     "version": 34,
+     "fresh": true
+    },
+    {
+     "file": "HEICHAL_v37_morning_wide.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "10",
+   "title": "הפרוכות וקודש הקדשים",
+   "start": 312.22,
+   "end": 341.32,
+   "seconds": 29.1,
+   "words": 39,
+   "sources": [
+    "יומא ה,א",
+    "רמב\"ם בית הבחירה ד,ב",
+    "יומא ה,ב",
+    "כלים א,ט"
+   ],
+   "entry_ids": [
+    "kodesh_hakodashim",
+    "parochet"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 35,
+   "why": "v35 – חתך הפרוכות (T-214, יומא ה,א; M124)",
+   "frames": [
+    {
+     "file": "S10_two_parochot_cut.jpg",
+     "run": "48114837751",
+     "version": 36,
+     "fresh": true
+    },
+    {
+     "file": "S10_two_parochot_cut_diag.jpg",
+     "run": "48114837751",
+     "version": 36,
+     "fresh": true
+    },
+    {
+     "file": "S10_two_parochot_corridor.jpg",
+     "run": "48114837751",
+     "version": 36,
+     "fresh": true
+    },
+    {
+     "file": "S10_parochot_gap.jpg",
+     "run": "48101327760",
+     "version": 35,
+     "fresh": true
+    },
+    {
+     "file": "S10_parochot_from_above.jpg",
+     "run": "48101327760",
+     "version": 35,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "11",
+   "title": "תמיד של שחר – מהלך העבודה",
+   "start": 341.32,
+   "end": 521.32,
+   "seconds": 180.0,
+   "words": 57,
+   "sources": [
+    "תמיד א,ד",
+    "תמיד ג,ב",
+    "ג,ד",
+    "תמיד ג,ז",
+    "ג,ט",
+    "תמיד ו,ג",
+    "ז,ב",
+    "ז,ג"
+   ],
+   "entry_ids": [
+    "duchan",
+    "payis",
+    "shaar_haheichal",
+    "trumat_hadeshen"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 0,
+   "fixed_from": "T-231_tamid_animatic_narrated_v41.mp4 (תיקייה 12)",
+   "min_version": 39,
+   "why": "האנימטיק T-231 (180 ש', 23 תחנות) נכנס כסצנה שלמה; קריינות הסצנה – קריינות האנימטיק (data/narration_tamid_v1.json), לא 56 המילים של הנוסח הכללי",
+   "frames": [
+    {
+     "file": "T221_06_makom_hadeshen_a.jpg",
+     "run": "48152827756",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "T221_17_kriat_shema_a.jpg",
+     "run": "48152827756",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "T221_25_nesachim_b.jpg",
+     "run": "48150194958",
+     "version": 39,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "scene": "11א",
+   "title": "ההיכל בבוקר: הטבת הנרות",
+   "start": 521.32,
+   "end": 552.22,
+   "seconds": 30.9,
+   "words": 43,
+   "sources": [
+    "רמב\"ם תמידין ומוספין ג,י",
+    "שמות כז,כא",
+    "תמיד ג,ט",
+    "רמב\"ם בית הבחירה ג,יא",
+    "יומא לג,א (אביי)",
+    "רמב\"ם תמידין ומוספין ג,יד",
+    "תמיד ו,א"
+   ],
+   "entry_ids": [
+    "menorah"
+   ],
+   "coverage": "חלקי",
+   "shots_needed": 5,
+   "fixed_from": null,
+   "min_version": 37,
+   "why": "v37 – אור חם בשבעת הנרות (T-105; תמיד ג,ט; ו,א), בלי כהנים בהיכל",
+   "frames": [
+    {
+     "file": "V39_HEICHAL_morning_menorah.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_HEICHAL_nerot_close.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "HV05_menorah.jpg",
+     "run": "48035481446",
+     "version": 25,
+     "fresh": false
+    },
+    {
+     "file": "HV06_menorah_lamps.jpg",
+     "run": "48035481446",
+     "version": 25,
+     "fresh": false
+    }
+   ]
+  },
+  {
+   "scene": "12",
+   "title": "שקיעה: האש ועמוד העשן",
+   "start": 552.22,
+   "end": 594.01,
+   "seconds": 41.79,
+   "words": 61,
+   "sources": [
+    "במדבר כח,ד",
+    "ויקרא ו,ו",
+    "יומא כא,ב",
+    "אבות ה,ה",
+    "אבות ה,כ"
+   ],
+   "entry_ids": [
+    "maarachot",
+    "mizbeach"
+   ],
+   "coverage": "מלא",
+   "shots_needed": 6,
+   "fixed_from": null,
+   "min_version": 37,
+   "why": "v37 – אש נפחית ועמוד עשן ישר (אבות ה,ה; יומא כא,ב)",
+   "frames": [
+    {
+     "file": "V39_FIRE_smoke_wide_east.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "V39_FIRE_close_east.jpg",
+     "run": "48158846340",
+     "version": 39,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_v37_smoke_far.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_v37_maarachah_above.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_v37_smoke_north.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_v37_smoke_from_floor.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    }
+   ]
+  }
+ ]
+}
