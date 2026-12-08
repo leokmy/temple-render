@@ -22,3 +22,6 @@ bash setup.sh
 python3 -I tools/render_frames.py --blend work/model.blend --shots shots/test_one.json --out work/out
 python3 tools/visual_qa.py work/out
 ```
+
+## שרטוטי מידה אוטומטיים מן המודל (T-185–T-187)
+`python3 -I tools/drawings_all.py` מריץ את `heichal_plan.py` (תכנית ההיכל), `heichal_section.py` (חתך גובה: מנורה, שולחן, מזבח הזהב, גובה ההיכל והבית – נמדדים ב-bpy ובקרני ray_cast) ו-`azara_plan.py` (תכנית העזרה: מזבח, כבש, כיור, בית המטבחיים, מידות ה,א–ב), ופולט SVG+PNG ודוח אחד `work/drawings/report.json`. כל קו מידה נושא את המספר הנמדד, את המזהה ב-`data/measures.json` ואת המקור; סטייה מעל הסף – FAIL באדום. המודל נפתח לקריאה בלבד. הגופן: BA Vilna אם מותקן מקומית (פרטי – לא במאגר), אחרת גופן מערכת. עזרים משותפים: `tools/drawlib.py`.
