@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T283_payis_shoulder_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 160.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 46.3,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
