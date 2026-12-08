@@ -1,0 +1,18 @@
+[
+ {
+  "file": "HV04_shulchan_side_v26.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 141.3,
+  "clipped": 0.0,
+  "crushed": 0.06,
+  "std": 55.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
