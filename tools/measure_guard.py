@@ -237,10 +237,15 @@ if 'lechem_hapanim' in bpy.data.objects:
         chk('loaf laid out (developed) 10 tefachim, folded 2 each side (M113)',_dev,10*T,'Menachot 11,4 "ארכן עשרה"; 11,5 (R. Meir) = Rambam Temidin 5 "וכופל טפחיים מכאן וטפחיים מכאן"')
         _ys=[v.y for v in _w]; chk('folded loaf stays within table width 6 (M113)',max(_ys)-min(_ys),6*T,'Menachot 11,5; Rambam Temidin 5')
         _bz=bpy.data.objects['bazichin']; _qz=[(_bz.matrix_world@v.co) for v in _bz.data.vertices]; _x0=(b1[0]+b2[0])/2
-        _pen=min(abs(v.x-_x0) for v in _qz); ok=_pen>=(b2[0]-b1[0])/2-1e-4; fails+=not ok
-        print(('PASS' if ok else 'FAIL'),'bazichin rim/bowl do not enter the loaves (beside the stack, M113)',round(_pen,3),'>=',round((b2[0]-b1[0])/2,3),'| Rambam Temidin 5 (beside each stack); v31 fix')
-    q1,q2=bb('bazichin'); ok=abs(q1[2]-(mn[2]+9*T))<0.12 and q2[2]<mn[2]+9*T+0.2 and (q1[0]<b1[0] and q2[0]>b2[0]); fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'bazichin beside each stack on the table (not on top of the stacks)',[round(q1[2],2),round(q2[2],2)],'| Rambam Temidin 5 (other view: Abba Shaul - in the gap; Menachot 11,5)')
+        _top=[_lo.matrix_world@v.co for v in me.vertices if abs((_lo.matrix_world@v.co).y-(b1[1]+b2[1])/2)<0.5*T]
+        _zb=max(v.z for v in _top if v.z<b2[2]-7/24+0.6*T)   # inner base surface of the top loaf
+        ok=min(v.z for v in _qz)>=_zb-1e-3 and max(v.z for v in _qz)<=b2[2]+1e-3; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'bazichin sit on the top loaf inside its fold, not entering the bread (M087/M113)',round(min(v.z for v in _qz),3),'>=',round(_zb,3),'| Lev 24,7; Menachot 11,5; v32 fix')
+        _L=[v for v in _qz if v.x<_x0]; _R=[v for v in _qz if v.x>_x0]
+        ok=bool(_L) and bool(_R) and all(abs(sum(v.x for v in g)/len(g)-(_x0+sg*3.5*T))<0.05 for g,sg in ((_L,-1),(_R,1))); fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'one bazach on each stack (centered over the stack, M087)','| Lev 24,7 "ונתת על המערכת"; Menachot 11,5 (Chachamim); Rambam Temidin 5 - wording not verified')
+    q1,q2=bb('bazichin'); ok=q1[0]>=mn[0]-1e-3 and q2[0]<=mx[0]+1e-3 and q1[1]>=mn[1]-1e-3 and q2[1]<=mx[1]+1e-3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'bazichin within the table outline (on the stacks, not past the edge)',[round(q1[0],2),round(q2[0],2)],'| Lev 24,7; Menachot 11,5 (v32: Chachamim; other view Abba Shaul - in the gap)')
     chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
     s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,'Menachot 97a; Rambam Temidin 5,3')
     chk('bazichin: 2 bowls of levonah (each bowl with its levonah)',islands('levona'),2,'Lev 24,7; Menachot 11,5')
@@ -312,6 +317,14 @@ if 'duchan_leviim_v30' in bpy.data.collections:
     fails+=not ok; print(('PASS' if ok else 'FAIL'),'two kohanim with trumpets beside Ben Arza, one on each side',[e.name for e in ch],'| Tamid 7,3 (M112)')
     for e in ch:
         ok=any(o.name.startswith('migbaat') for o in e.instance_collection.objects); fails+=not ok; print(('PASS' if ok else 'FAIL'),'trumpeter is a kohen in priestly garments',e.name,'| Num 10,8 "ובני אהרן הכהנים יתקעו"')
+# --- v32 (checker 8.12): heichal inner height, even hashtiya, inner parochet open at the north ---
+_h=bpy.data.objects['heichal__m_e0a82a_0.90_0.24_']; _cz=min((_h.matrix_world@v.co).z for v in _h.data.vertices if (_h.matrix_world@v.co).z>50)
+chk('heichal inner height floor to ceiling 40 (M055)',_cz-22.0,40.0,'Middot 4,6 "וגבהו ארבעים אמה"; Rambam BH 4,3')
+if 'parochet_inner_fold' in bpy.data.objects:
+    e1,e2=bb('even__m_8a7c68_0.00_1.00_'); chk('even hashtiya 3 etzba\'ot above the dvir floor (M114)',e2[2]-22.0,0.125,'Yoma 5,2 "גבוהה מן הארץ שלש אצבעות"')
+    ok=(e1[0]+e2[0])/2<-182.0 and e1[0]>=-192.0; fails+=not ok; print(('PASS' if ok else 'FAIL'),'even hashtiya in the western part of the dvir (M114)',round((e1[0]+e2[0])/2,2),'| Rambam BH 4,1 "במערבו" - wording not verified')
+    i1,i2=bb('parochet_inner'); f1,f2=bb('parochet_inner_fold'); ok=i2[1]<54.5 and f2[1]>i2[1]-0.5 and f1[0]<i1[0]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'inner curtain pinned open at the north, fold toward the dvir (M060)',round(i2[1],2),'| Yoma 5,1 "והפנימית מן הצפון"')
 # T-093 (round 21): exposure lock - the scene is lit in real sun units; at exposure > -3 AgX burns everything to milky white (T-078 finding)
 ev=bpy.context.scene.view_settings.exposure; ok=-5.0<=ev<=-3.0; fails+=not ok
 print(('PASS' if ok else 'FAIL'),'scene exposure locked for real sun units',round(ev,2),'want -5..-3','| T-093 / inventor r21')
