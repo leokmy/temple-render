@@ -210,18 +210,18 @@
   },
   {
    "title": "10. דישון מזבח הזהב",
-   "entry_id": "mizbach_hazahav",
-   "ref": "תמיד ג,ט"
+   "entry_id": "dishun_mizbach_hapnimi",
+   "ref": "תמיד ג,ט; רמב\"ם תמידין ומוספין ו,ב"
   },
   {
-   "title": "11. הטבת חמש נרות",
-   "entry_id": "hatavat_hanerot",
-   "ref": "תמיד ג,ט; יומא לג,א"
-  },
-  {
-   "title": "12. שחיטת התמיד בבית המטבחיים",
+   "title": "11. שחיטת התמיד בבית המטבחיים",
    "entry_id": "shechitat_hatamid",
-   "ref": "תמיד ד,א"
+   "ref": "תמיד ג,ז; ד,א; רמב\"ם תמידין ומוספין ו,א"
+  },
+  {
+   "title": "12. הטבת חמש נרות – אחרי הזריקה (כרמב\"ם)",
+   "entry_id": "hatavat_hanerot",
+   "ref": "רמב\"ם תמידין ומוספין ו,ג; תמיד ג,ט (סדר אביי, יומא לג,א – דעה אחרת)"
   },
   {
    "title": "13. האברים על הכבש",
@@ -265,6 +265,11 @@
   {
    "title": "קריאת הגבר – תחילת היום במקדש",
    "entry_id": "kriat_hagever"
+  },
+  {
+   "title": "סדר העבודה – אביי והרמב\"ם",
+   "entry_id": "seder_haavoda_rambam",
+   "ref": "יומא לג,א; רמב\"ם תמידין ומוספין ו,א–ט"
   }
  ],
  "related": [
@@ -291,7 +296,9 @@
   "shechitat_hatamid",
   "ben_arza",
   "nituach_hatamid",
-  "ptichat_shaarei_haazara"
+  "ptichat_shaarei_haazara",
+  "seder_haavoda_rambam",
+  "dishun_mizbach_hapnimi"
  ],
  "sources_checked": [
   {
@@ -337,7 +344,8 @@
   "9.12.2026 לילה יא (סוכן ד): נוסף עניין 16א – ניסוך היין (ערך nisuch_hayayin).",
   "9.12.2026 (בודק הלכתי, השלמת לילה ח): נבדק – אין טעות הלכתית, ייחוס שגוי או סטייה ממידה; M037, M117, M118 תואמים את data/measures.json. נוספה דעת הרמב\"ם לטבלת המחלוקת. WebFetch לא אושר בסבב – הלשונות נשענות על data/lashon_verified.json ועל ערכים שאומתו (zman_hatamid, payis); יומא לג,א, ברכות כו,ב, פסחים נח,ב ותמידין ומוספין ו – \"לא אומת\".",
   "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337).",
-  "9.12.2026 לילה יד (סוכן ד): עניין 12 מפנה עתה לתת-הערך shechitat_hatamid (בית המטבחיים – ב-related); נוספו related ל-shechitat_hatamid ו-ben_arza."
+  "9.12.2026 לילה יד (סוכן ד): עניין 12 מפנה עתה לתת-הערך shechitat_hatamid (בית המטבחיים – ב-related); נוספו related ל-shechitat_hatamid ו-ben_arza.",
+  "לילה כא (סוכן ד, T-454): העניינים 11–12 הוחלפו לסדר הרמב\"ם (שחיטה ← זריקה ← הטבת חמש; תמידין ומוספין ו,ג), כמו data/avoda_path.json; דישון מזבח הזהב מקושר לערך dishun_mizbach_hapnimi. סטטוס הערך לא שונה – לבודק לאשר את השינוי."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"

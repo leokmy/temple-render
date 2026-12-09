@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09T10:06:55Z",
- "count": 62,
+ "generated": "2026-12-09T11:01:50Z",
+ "count": 64,
  "model_index": {
   "mitbach__m_ffffff_0.00_0.70_tex": "beit_hamitbechayim",
   "tabaot__m_444444_0.60_0.50_": "beit_hamitbechayim",
@@ -3396,6 +3396,268 @@
     }
    ]
   },
+  "dishun_mizbach_hapnimi": {
+   "id": "dishun_mizbach_hapnimi",
+   "title": "דישון מזבח הזהב (המזבח הפנימי)",
+   "parent": "mizbach_hazahav",
+   "aliases": [
+    "דישון מזבח הפנימי",
+    "דישון המזבח הפנימי",
+    "הטני",
+    "מדשן מזבח הפנימי",
+    "דישון מזבח הזהב"
+   ],
+   "model_objects": [],
+   "image": null,
+   "summary": "בכל בוקר, לפני הקטרת הקטורת, מפנים את האפר מעל מזבח הזהב שבהיכל.\nמי שזכה בכך בפייס השני נכנס עם כלי של זהב ששמו טני (מחזיק קביים וחצי), חופן את האפר לתוכו, מניחו ויוצא; בכניסה השנייה – נוטלו ויוצא.\nלפי הרמב\"ם – בשעה שהשוחט שוחט את התמיד, לפני הזריקה.\nבסיור: תחנת דישון מזבח הזהב בהיכל, בלי דמות.\nמקור: תמיד ג,ו; ג,ט; רמב\"ם תמידין ומוספין ג,ד; ו,ב.",
+   "measures": [
+    "M069",
+    "M091",
+    "M127"
+   ],
+   "role": "פינוי האפר מן הקטורת של אתמול כדי שמזבח הזהב יהיה נקי לקטורת של בוקר; עבודה שזוכים בה בפייס, ונפתחת בה הכניסה הראשונה להיכל בכל יום. בסיור – תחנה 12 (data/avoda_path.json, key dishun_pnimi, shot AP12_dishun_pnimi).",
+   "segula": {
+    "label": "מדרש/קבלה",
+    "items": [
+     {
+      "text": "בזוהר: המזבח הפנימי של מטה מעורר את המזבח הפנימי של מעלה, וההתעוררות היא בריח הקטורת.",
+      "quote_short": "שֶׁמֵּהִתְעוֹרְרוּת הַמִּזְבֵּחַ (הַחִיצוֹן) שֶׁל מַטָּה מִתְעוֹרֵר מִזְבֵּחַ הַפְּנִימִי שֶׁל מַעְלָה, וּבַמֶּה מִתְעוֹרֵר? בְּרֵיחַ",
+      "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר יג, פסקה ד (רנד:) – תרגום עברי (בסוגריים נוסח אחר: 'החיצון'/'הפנימי')",
+      "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=13&s=4"
+     }
+    ]
+   },
+   "chain": [
+    {
+     "level": "פסוק",
+     "ref": "שמות ל,ז",
+     "point": "על מזבח הזהב מקטירים קטורת בכל בוקר – ולכן מדשנים אותו קודם.",
+     "quote_short": "והקטיר עליו אהרן קטרת סמים בבקר בבקר",
+     "quote_from": "Bible Hub – WLC (data/lashon_verified.json)",
+     "url": "https://biblehub.com/multilingual/exodus/30-7.htm"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,א",
+     "point": "הפייס השני: אחד התפקידים – \"מי מדשן מזבח הפנימי\".",
+     "quote_short": "מִי שׁוֹחֵט, מִי זוֹרֵק, מִי מְדַשֵּׁן מִזְבֵּחַ הַפְּנִימִי",
+     "quote_from": "mishnah.org – תמיד ג,א (data/lashon_verified.json)",
+     "url": "https://www.mishnah.org/?p=2625"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,ו",
+     "point": "בעלי דישון המזבח הפנימי והמנורה מקדימים לפני האחרים, וארבעה כלים בידם.",
+     "quote_short": "וארבעה כלים בידם - הטני, והכוז, ושני מפתחות",
+     "quote_from": "ויקיטקסט – משנה תמיד ג (נוסח הרמב\"ם) (data/lashon_verified.json)",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,ט",
+     "point": "הנכנס לדשן נוטל את הטני ומניחו לפניו, חופן את האפר לתוכו ובסוף מכבד את השאר לתוכו, מניחו ויוצא. [רק הפתיחה אומתה כלשונה; ההמשך – תוכן]",
+     "quote_short": "נכנס ונטל את הטני - והניחו לפניו",
+     "quote_from": "ויקיטקסט – משנה תמיד ג (נוסח הרמב\"ם) (data/lashon_verified.json)",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ו,א",
+     "point": "בכניסה השנייה (לפני הקטורת) נכנס הזוכה בדישון מזבח הפנימי, נוטל את הטני, משתחווה ויוצא. [לא אומת כלשונו בסבב זה – לבודק]",
+     "url": "https://www.mishnah.org/?p=2643"
+    },
+    {
+     "level": "גמרא",
+     "ref": "יומא לג,א",
+     "point": "בסדר המערכה של אביי דישון מזבח הפנימי קודם להטבת חמש נרות (ולכן גם לדם התמיד). [החלק הזה בלשון אביי לא אומת; אומת ההמשך: \"והטבת חמש נרות קודם לדם התמיד\"]",
+     "quote_short": "והטבת חמש נרות קודם לדם התמיד",
+     "quote_from": "ויקיטקסט – יומא לג א (data/lashon_verified.json)",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90"
+    },
+    {
+     "level": "ראשונים",
+     "ref": "רש\"י ויקרא א,טז",
+     "point": "האפר של מזבח הפנימי והמנורה ניתן במקום הדשן, במקום שנותנים בו את תרומת הדשן, ונבלע שם.",
+     "quote_short": "מָקוֹם שֶׁנּוֹתְנִין שָׁם תְּרוּמַת הַדֶּשֶׁן בְּכָל בֹּקֶר וְדִשּׁוּן מִזְבֵּחַ הַפְּנִימִי וְהַמְּנוֹרָה",
+     "quote_from": "ממלכת הזוהר – זוהר רבא (שכבת הדרשות – לשון רש\"י), נבדק לילה כא",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Leviticus&c=1&v=16"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ג,ד",
+     "point": "סדר הקטרת הקטורת פותח בדישון: הזוכה בדישון המזבח הפנימי נכנס, והטני מחזיק קביים וחצי.",
+     "quote_short": "כיצד סדר הקטרת הקטורת בכל יום, מי שזכה בדשון המזבח הפנימי נכנס",
+     "quote_from": "he.chabad.org – תמידין ומוספין ג (data/lashon_verified.json, T-433/T-442)",
+     "url": "https://he.chabad.org/library/article_cdo/aid/7240/jewish/page.htm"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,א",
+     "point": "אחרי פתיחת השער והשחיטה נכנסים להיכל שני כהנים – מדשן המזבח הפנימי ומדשן המנורה.",
+     "quote_short": "ואחר כך נכנסין להיכל שני כוהנים",
+     "quote_from": "chabad.org (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,ב",
+     "point": "זמן הדישון – בשעה שהשוחט שוחט, כלומר לפני הזריקה ולפני הטבת חמש הנרות.",
+     "quote_short": "והמדשן את המזבח מדשנו בשעה שהשוחט שוחט את התמיד",
+     "quote_from": "chabad.org (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "הכרעה",
+     "ref": "data/avoda_path.json תחנה 12 (dishun_pnimi); data/rambam_order_tamid.json R3; M069, M091, M127",
+     "point": "התחנה בהיכל לפני מזבח הזהב, בלי דמות; בסדר התצוגה לפני השחיטה (13), ובכתובית – \"בשעת השחיטה\" כרמב\"ם ו,ב. R3: הדישון לפני הזריקה.",
+     "url": null
+    }
+   ],
+   "disputes": [
+    {
+     "question": "מתי מדשנים את מזבח הזהב – לפני השחיטה או בשעתה?",
+     "views": [
+      {
+       "who": "משנה תמיד; אביי",
+       "view": "המשנה מתארת את הדישון (ג,ט) לפני השחיטה (ד,א); אביי – דישון מזבח הפנימי קודם להטבת חמש נרות.",
+       "ref": "תמיד ג,ו–ט; יומא לג,א"
+      },
+      {
+       "who": "הרמב\"ם",
+       "view": "מדשנים בשעה שהשוחט שוחט את התמיד.",
+       "ref": "רמב\"ם תמידין ומוספין ו,ב"
+      }
+     ],
+     "model_decision": "בסיור ובסרט התחנה לפני השחיטה, והכתובית אומרת \"בשעת השחיטה\" כרמב\"ם; הדישון מסתיים לפני הזריקה (R3).",
+     "why": "אין כאן מחלוקת למעשה: כולם מסכימים שהדישון לפני הזריקה ולפני הטבת חמש הנרות. השחיטה מתחילה בקול פתיחת השער (תמיד ג,ז), והדישון נעשה בהיכל באותה שעה – בסרט אי אפשר להראות את שניהם באותו שוט, ולכן הם אחד אחרי השני."
+    }
+   ],
+   "halachot": [
+    {
+     "title": "הפייס השני – מי מדשן",
+     "entry_id": "payis",
+     "ref": "תמיד ג,א"
+    },
+    {
+     "title": "מזבח הזהב – מידותיו ומקומו",
+     "entry_id": "mizbach_hazahav"
+    },
+    {
+     "title": "הקטורת שאחרי הדישון",
+     "entry_id": "ketoret",
+     "ref": "רמב\"ם תמידין ומוספין ג,ד"
+    },
+    {
+     "title": "הטני – כלי הדישון",
+     "text": "כלי של זהב שמחזיק קביים וחצי; נכנס עם הכוז ושני המפתחות.",
+     "ref": "תמיד ג,ו; רמב\"ם תמידין ומוספין ג,ד"
+    },
+    {
+     "title": "לאן מוליכים את האפר",
+     "text": "למקום הדשן, שבו נותנים את תרומת הדשן.",
+     "ref": "רש\"י ויקרא א,טז"
+    },
+    {
+     "title": "מקומו בסדר העבודה",
+     "entry_id": "seder_haavoda_rambam",
+     "ref": "רמב\"ם תמידין ומוספין ו,א–ג"
+    }
+   ],
+   "related": [
+    "mizbach_hazahav",
+    "ketoret",
+    "payis",
+    "hatavat_hanerot",
+    "seder_haavoda_rambam",
+    "tamid_shel_shachar",
+    "shaar_haheichal",
+    "shechitat_hatamid",
+    "trumat_hadeshen",
+    "heichal"
+   ],
+   "sources_checked": [
+    {
+     "ref": "שמות ל,ז",
+     "url": "https://biblehub.com/multilingual/exodus/30-7.htm",
+     "access": "נבדק לילה יט – Bible Hub; data/lashon_verified.json"
+    },
+    {
+     "ref": "משנה תמיד ג,א",
+     "url": "https://www.mishnah.org/?p=2625",
+     "access": "נבדק – mishnah.org; data/lashon_verified.json"
+    },
+    {
+     "ref": "משנה תמיד ג,ו; ג,ט (נוסח הרמב\"ם)",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
+     "access": "נבדק – ויקיטקסט; data/lashon_verified.json (רק הקטעים המצוטטים)"
+    },
+    {
+     "ref": "משנה תמיד ו,א (הטני בכניסה השנייה)",
+     "url": "https://www.mishnah.org/?p=2643",
+     "access": "לא אומת בסבב זה – הקטע על הטני לא נמצא ב-lashon_verified; WebFetch לא אושר (אין צופה)"
+    },
+    {
+     "ref": "בבלי יומא לג,א",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90",
+     "access": "נבדק חלקית – ויקיטקסט; data/lashon_verified.json"
+    },
+    {
+     "ref": "רש\"י ויקרא א,טז",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Leviticus&c=1&v=16",
+     "access": "נבדק לילה כא – ממלכת הזוהר (search)"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ג,ד",
+     "url": "https://he.chabad.org/library/article_cdo/aid/7240/jewish/page.htm",
+     "access": "נבדק לילה כ (T-433) – he.chabad.org ו-y2jcpa, המספור מוסכם; data/lashon_verified.json"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ו,א–ב",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027",
+     "access": "נבדק לילה יט – chabad.org; data/lashon_verified.json"
+    },
+    {
+     "ref": "זוהר תוספות כרך א מאמר יג פסקה ד",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=13&s=4",
+     "access": "נבדק לילה כא – ממלכת הזוהר (search)"
+    }
+   ],
+   "notes": [
+    "לילה כא (סוכן ד): ערך חדש. מספרי ההלכות ברמב\"ם אומתו: דישון מזבח הפנימי – תמידין ומוספין ג,ד (לא ג,יב; ג,יב הוא דישון המנורה – ראו hatavat_hanerot), וזמנו – ו,ב.",
+    "\"קביים וחצי\" – שיעור הטני (data/lashon_verified.json, הערת T-442); במילים, אין לו מידה ב-measures.json ולא במודל.",
+    "model_objects ריק: אין במודל אובייקט טני; הלחיצה על מזבח הזהב פותחת את mizbach_hazahav, ומשם – הערך הזה בעניינים ההלכתיים.",
+    "קישור לתחנה: data/avoda_path.json, key dishun_pnimi (n=12), shot AP12_dishun_pnimi; שדה entry של התחנה עודכן בסבב זה מ-mizbach_hazahav ל-dishun_mizbach_hapnimi (מזבח הזהב נשאר בנושאים הקשורים).",
+    "הנוסח בזוהר (תוספות כרך א יג,ד) מביא בסוגריים נוסחה אחרת ('החיצון'); הציטוט כפי שהוא בתרגום."
+   ],
+   "status": "טיוטה",
+   "updated": "2026-12-09",
+   "measures_data": [
+    {
+     "id": "M069",
+     "component": "מזבח הזהב",
+     "value_amot": 0.8333333333333334,
+     "axis_or_kind": "אורך × רוחב: אמה על אמה (שמות ל,ב) באמה בת 5 טפחים = 5×5 טפחים = 0.833 אמות המודל (בנות 6); גובה – M091",
+     "source": "שמות ל,ב",
+     "rambam": "בית הבחירה ב,ו ('מהן באמה בת חמשה טפחים') – ראה M127"
+    },
+    {
+     "id": "M091",
+     "component": "מזבח הזהב",
+     "value_amot": 1.6666666666666667,
+     "axis_or_kind": "גובה: 2 אמות כולל קרנות (שמות ל,ב) באמה בת 5 טפחים = 10 טפחים = 1.667 אמות המודל; אמה על אמה (M069); זר זהב",
+     "source": "שמות ל,א-ג",
+     "rambam": "בית הבחירה ג,יז"
+    },
+    {
+     "id": "M127",
+     "component": "מזבח הזהב — באמה בת חמשה טפחים",
+     "value_amot": 1.6666666666666667,
+     "axis_or_kind": "גובה 10 טפחים (אמתיים של 5) כולל הקרנות; אורך ורוחב 5×5 טפחים (0.8333 באמות המודל, בנות 6)",
+     "source": "כלים יז,י; מנחות צז,ב (יחזקאל מג,יג 'זה גב המזבח' – 'זה מזבח הזהב')",
+     "rambam": "בית הבחירה ב,ו ('מהן באמה בת חמשה טפחים'; הפירוט בשוליים – לא בלשון הרמב\"ם)"
+    }
+   ]
+  },
   "duchan": {
    "id": "duchan",
    "title": "הדוכן ושיר הלויים",
@@ -5113,7 +5375,9 @@
     "shechitat_hatamid",
     "ketoret",
     "lishkat_hagazit",
-    "nituach_hatamid"
+    "nituach_hatamid",
+    "seder_haavoda_rambam",
+    "dishun_mizbach_hapnimi"
    ],
    "sources_checked": [
     {
@@ -6002,7 +6266,9 @@
      "status": "מתוכנן"
     },
     "kolot_yericho",
-    "machta"
+    "machta",
+    "seder_haavoda_rambam",
+    "dishun_mizbach_hapnimi"
    ],
    "sources_checked": [
     {
@@ -10700,7 +10966,8 @@
     "mizbach_hazahav",
     "heichal",
     "hatavat_hanerot",
-    "parochet"
+    "parochet",
+    "seder_haavoda_rambam"
    ],
    "sources_checked": [
     {
@@ -11222,7 +11489,8 @@
     "heichal",
     "parochet",
     "kodesh_hakodashim",
-    "ama"
+    "ama",
+    "dishun_mizbach_hapnimi"
    ],
    "sources_checked": [
     {
@@ -11291,6 +11559,7 @@
     }
    ],
    "children": [
+    "dishun_mizbach_hapnimi",
     "ketoret"
    ]
   },
@@ -13565,7 +13834,8 @@
     "nisuch_hamayim",
     "nisuch_hayayin",
     "minchat_chavitin",
-    "nituach_hatamid"
+    "nituach_hatamid",
+    "dishun_mizbach_hapnimi"
    ],
    "sources_checked": [
     {
@@ -13875,6 +14145,309 @@
      "axis_or_kind": "איכותי: שני פשפשים – בצפון ובדרום; הדרומי סגור לעולם; הכניסה בבוקר בצפוני, דרך התא אל ההיכל",
      "source": "מידות ד,ב; תמיד ג,ז",
      "rambam": "תמידין ומוספין ו (סדר עבודת תמיד של שחר – פתיחת השער הגדול; מספר ההלכה – לא אומת; תוקן מ\"ג\" ב-T-236, 9.12 לילה ח – פרק ג עוסק בהטבת הנרות ובקטורת, M140)"
+    }
+   ]
+  },
+  "seder_haavoda_rambam": {
+   "id": "seder_haavoda_rambam",
+   "title": "סדר עבודת התמיד – אביי והרמב\"ם",
+   "parent": "tamid_shel_shachar",
+   "aliases": [
+    "סדר המערכה",
+    "סדר אביי",
+    "אביי מסדר מערכה",
+    "סדר הרמב\"ם",
+    "הטבת חמש לפני הדם או אחריו",
+    "סדר התמיד ברמב\"ם"
+   ],
+   "model_objects": [],
+   "image": null,
+   "summary": "שני סדרים לעבודת תמיד של שחר: סדר המערכה של אביי (יומא לג,א), וסדר הרמב\"ם (תמידין ומוספין ו,א–ט).\nהם שווים כמעט בכול; ההבדל: הטבת חמש הנרות – לפני זריקת דם התמיד (אביי, כאבא שאול) או אחריה (הרמב\"ם, כחכמים).\nבשניהם: חמש ואחר כך שתיים, והשתיים סמוכות לקטורת.\nהמודל והסרט הולכים כרמב\"ם: דישון מזבח הזהב ← שחיטה ← זריקה (כתובית בלבד) ← הטבת חמש ← … ← הטבת שתיים והקטורת.\nמקור: יומא לג,א; רמב\"ם תמידין ומוספין ו,ג.",
+   "measures": [
+    "M140"
+   ],
+   "role": "ערך-סדר: מסביר באיזה סדר בונים את תחנות הסיור ואת שוטי הסרט, ומה הדעה האחרת. הבדיקה הממוחשבת – tools/rambam_order.py מול data/rambam_order_tamid.json (אילוצים R1–R9).",
+   "segula": {
+    "label": "מדרש/קבלה",
+    "items": [
+     {
+      "text": "הזוהר על \"בהיטיבו את הנרות יקטירנה\": הטבת הנרות והקטורת – שתי עבודות שנעשות כאחת בידי הכהן, \"קשר אחד\". בסדר הרמב\"ם הטבת שתי הנרות באה עם הקטורת.",
+      "quote_short": "כְּאַחַת נַעֲשׂוֹת עַל יְדֵי הַכֹּהֵן שְׁתֵּי עֲבוֹדוֹת, שֶׁהֵן קֶשֶׁר אֶחָד",
+      "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) – תרגום עברי",
+      "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3"
+     }
+    ]
+   },
+   "chain": [
+    {
+     "level": "פסוק",
+     "ref": "שמות ל,ז",
+     "point": "הקטורת של בוקר סמוכה להטבת הנרות – יסוד הדין שהטבה (לפחות חלקה) באה עם הקטורת.",
+     "quote_short": "והקטיר עליו אהרן קטרת סמים בבקר בבקר בהיטיבו את הנרת יקטירנה",
+     "quote_from": "Bible Hub – WLC (data/lashon_verified.json, לילה יט)",
+     "url": "https://biblehub.com/multilingual/exodus/30-7.htm"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,א",
+     "point": "הפייס השני קובע את בעלי התפקידים לפי סדרם: שוחט, זורק, מדשן מזבח הפנימי, מדשן המנורה, ומעלי האברים.",
+     "quote_short": "מִי שׁוֹחֵט, מִי זוֹרֵק, מִי מְדַשֵּׁן מִזְבֵּחַ הַפְּנִימִי, מִי מְדַשֵּׁן אֶת הַמְּנוֹרָה",
+     "quote_from": "mishnah.org – תמיד ג,א (data/lashon_verified.json)",
+     "url": "https://www.mishnah.org/?p=2625"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,ז",
+     "point": "השחיטה מתחילה רק כשנשמע קול פתיחת השער הגדול של ההיכל – שפותחים בעלי הדישון הפנימי.",
+     "quote_short": "לֹא הָיָה שׁוֹחֵט הַשּׁוֹחֵט, עַד שֶׁשּׁוֹמֵעַ קוֹל שַׁעַר הַגָּדוֹל שֶׁנִּפְתָּח",
+     "quote_from": "mishnah.org – תמיד ג,ז (data/lashon_verified.json)",
+     "url": "https://mishnah.org/?p=2631"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ג,ט",
+     "point": "בכניסה הראשונה להיכל: דישון מזבח הפנימי ודישון המנורה (הטבת חמש) – המשנה מתארת אותם לפני פרק ד (השחיטה).",
+     "quote_short": "שעליה הכוהן עומד - ומטיב את הנרות",
+     "quote_from": "ויקיטקסט – משנה תמיד ג (נוסח הרמב\"ם) (data/lashon_verified.json)",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+    },
+    {
+     "level": "משנה",
+     "ref": "תמיד ו,א",
+     "point": "בכניסה השנייה, אחרי לשכת הגזית: מטיבים את שני הנרות המזרחיים, ומיד אחר כך – הקטורת (ו,ב–ג).",
+     "quote_short": "שני נרות מזרחיים דולקין",
+     "quote_from": "mishnah.org – תמיד ו,א (data/lashon_verified.json)",
+     "url": "https://www.mishnah.org/?p=2643"
+    },
+    {
+     "level": "גמרא",
+     "ref": "יומא יד,ב",
+     "point": "הגמרא מעמידה את שתי המשניות: אחת בהטבת חמש ואחת בהטבת שתיים, ולאבא שאול דם התמיד מפסיק ביניהן. (המשך הסוגיה ביומא טו,א – לא אומת בלשונו.)",
+     "quote_short": "כאן בהטבת שתי נרות, כאן בהטבת חמש נרות",
+     "quote_from": "הדרן – יומא יד (data/lashon_verified.json, לילה יט)",
+     "url": "https://hadran.org.il/he/daf/yoma-14_he/"
+    },
+    {
+     "level": "גמרא",
+     "ref": "יומא לג,א",
+     "point": "אביי מסדר את סדר המערכה \"משמיה דגמרא\": חמש נרות ← דם התמיד ← שתי נרות ← קטורת ← אברים ← מנחה ← חביתין ← נסכים.",
+     "quote_short": "והטבת חמש נרות קודם לדם התמיד ודם התמיד קודם להטבת שתי נרות והטבת שתי נרות קודם לקטורת",
+     "quote_from": "ויקיטקסט – יומא לג א (data/lashon_verified.json, לילה י)",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,א",
+     "point": "סדר עבודות התמיד: בשעת פתיחת השער שוחטים, ואחר כך נכנסים להיכל שני כהנים – מדשן המזבח הפנימי ומדשן המנורה.",
+     "quote_short": "ובשעת פתיחת השער, שוחטין את התמיד ... ואחר כך נכנסין להיכל שני כוהנים",
+     "quote_from": "chabad.org – לימוד יומי, תמידין ומוספין ו (data/lashon_verified.json, לילה יט)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,ב",
+     "point": "דישון מזבח הפנימי נעשה בשעת השחיטה.",
+     "quote_short": "והמדשן את המזבח מדשנו בשעה שהשוחט שוחט את התמיד",
+     "quote_from": "chabad.org (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,ג",
+     "point": "ההכרעה: הטבת חמש הנרות באה אחרי הזריקה – כחכמים, ולא כאבא שאול ואביי. (הזריקה – כתובית בלבד; אין דם בתמונה ובקול.)",
+     "quote_short": "ואחר שזורקין את הדם, מטיב זה שבהיכל חמש הנרות, ויוצאין",
+     "quote_from": "chabad.org (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,ד",
+     "point": "אחרי שמעלים את האברים לכבש – לשכת הגזית וקריאת שמע; ואחר כך הטבת שתי הנרות, עם הקטורת.",
+     "quote_short": "ואחר שמעלין האיברים לכבש מתכנסין כולם ללשכת הגזית",
+     "quote_from": "chabad.org (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ו,ה–ט",
+     "point": "המגרפה, ברכת כהנים, העלאת האברים והנסכים, ובסוף הניסוך – השיר. בחלק זה אין הבדל בין הסדרים.",
+     "quote_short": "שחה המנסך לנסך, מניף הסגן בסודרין",
+     "quote_from": "chabad.org – ו,ז (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+    },
+    {
+     "level": "רמב\"ם",
+     "ref": "תמידין ומוספין ג,טז",
+     "point": "הטעם לחלוקה לחמש ושתיים – לכל הדעות: לא מטיבים את כל הנרות בפעם אחת.",
+     "quote_short": "לא היה מטיב כל הנרות בפעם אחת, אלא מטיב חמשה נרות ומפסיק",
+     "quote_from": "chabad.org – תמידין ומוספין ג (data/lashon_verified.json)",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F13%2F2027"
+    },
+    {
+     "level": "פוסקים",
+     "ref": "טור אורח חיים מח; בית יוסף שם",
+     "point": "הטור מביא לאמירה בכל בוקר את סדר המערכה של אביי, והבית יוסף מסיק כאבא שאול – דעה אחרת מן הרמב\"ם. [לא אומת בלשונו – לפי מאמר באסיף, קובץ 17, עמ' 124–131; לשון הטור והב\"י לא נקראה]",
+     "url": "https://asif.co.il/wp-content/uploads/2026/03/17.-124-131.pdf"
+    },
+    {
+     "level": "הכרעה",
+     "ref": "data/rambam_order_tamid.json (R1–R9); data/decision_lamps_order.md; tools/rambam_order.py; data/avoda_path.json תחנות 12–15, 21",
+     "point": "סדר התחנות כרמב\"ם: dishun_pnimi ← shechita ← zrika (כתובית בלבד) ← hatava5 ← … ← hatava2 והקטורת. סדר אביי – הערה וכתובית \"דעה אחרת\", לא סדר התחנות.",
+     "url": null
+    }
+   ],
+   "disputes": [
+    {
+     "question": "הטבת חמש הנרות – לפני זריקת דם התמיד או אחריה?",
+     "views": [
+      {
+       "who": "אבא שאול; אביי בסדר המערכה",
+       "view": "הטבת חמש קודמת לדם התמיד, ודם התמיד מפסיק בינה לבין הטבת שתיים.",
+       "ref": "יומא יד,ב; יומא לג,א"
+      },
+      {
+       "who": "חכמים – וכך פסק הרמב\"ם",
+       "view": "שוחטים וזורקים, ואחר כך מטיבים חמש ויוצאים; את השתיים – אחרי לשכת הגזית, עם הקטורת.",
+       "ref": "רמב\"ם תמידין ומוספין ו,ג–ד (לשון החכמים בגמרא – לא אומתה בסבב)"
+      },
+      {
+       "who": "הטור (והב\"י)",
+       "view": "מביא לאמירה בכל בוקר את סדר אביי; הב\"י מסיק כאבא שאול.",
+       "ref": "טור או\"ח מח (לא אומת – לפי מאמר באסיף, קובץ 17)"
+      }
+     ],
+     "model_decision": "כרמב\"ם: הזריקה (כתובית) ← הטבת חמש; ובסוף – הטבת שתיים עם הקטורת.",
+     "why": "במחלוקת הולכים אחר הרמב\"ם (החלטה מחייבת). בכל שאר הסדר – דישון מזבח הפנימי לפני הזריקה, חמש לפני שתיים, שתיים לפני הקטורת, אברים ← מנחה ← חביתין ← נסכים – אין הבדל בין הסדרים, ולכן אין בהם שורה בטבלה."
+    }
+   ],
+   "halachot": [
+    {
+     "title": "1. דישון מזבח הזהב – בשעת השחיטה",
+     "entry_id": "dishun_mizbach_hapnimi",
+     "ref": "רמב\"ם תמידין ומוספין ו,א–ב"
+    },
+    {
+     "title": "2. שחיטת התמיד – בשעת פתיחת השער",
+     "entry_id": "shechitat_hatamid",
+     "ref": "תמיד ג,ז; רמב\"ם ו,א"
+    },
+    {
+     "title": "3. הזריקה",
+     "text": "אחרי השחיטה; בסרט ובסיור – כתובית בלבד, בלי דימוי ובלי קול (החלטת מיכאל: אין דם).",
+     "ref": "תמיד ד,א; רמב\"ם תמידין ומוספין ו,ג"
+    },
+    {
+     "title": "4. הטבת חמש הנרות – אחרי הזריקה",
+     "entry_id": "hatavat_hanerot",
+     "ref": "רמב\"ם תמידין ומוספין ו,ג"
+    },
+    {
+     "title": "5. הפשט ונתוח, האברים לכבש",
+     "entry_id": "nituach_hatamid",
+     "ref": "רמב\"ם תמידין ומוספין ו,ד"
+    },
+    {
+     "title": "6. לשכת הגזית – ברכה וקריאת שמע",
+     "entry_id": "lishkat_hagazit",
+     "ref": "תמיד ה,א; רמב\"ם ו,ד"
+    },
+    {
+     "title": "7. הטבת שתי הנרות והקטורת",
+     "entry_id": "ketoret",
+     "ref": "תמיד ו,א–ג; רמב\"ם ו,ד"
+    },
+    {
+     "title": "8. העלאת האברים, המנחה, החביתין והנסכים – ועמם השיר",
+     "entry_id": "tamid_shel_shachar",
+     "ref": "רמב\"ם תמידין ומוספין ו,ה–ט"
+    },
+    {
+     "title": "בדיקת הסדר בכלי",
+     "text": "tools/rambam_order.py --strict בודק את תשעת האילוצים (R1–R9) מול התחנות, תכנית הסרט, שעון האנימטיק, הקריינות ורמזי הקול.",
+     "ref": "data/rambam_order_tamid.json"
+    }
+   ],
+   "related": [
+    "tamid_shel_shachar",
+    "hatavat_hanerot",
+    "menorah",
+    "shechitat_hatamid",
+    "dishun_mizbach_hapnimi",
+    "ketoret",
+    "mizbach_hazahav",
+    "payis",
+    "lishkat_hagazit",
+    "nituach_hatamid",
+    "zman_hatamid"
+   ],
+   "sources_checked": [
+    {
+     "ref": "שמות ל,ז",
+     "url": "https://biblehub.com/multilingual/exodus/30-7.htm",
+     "access": "נבדק לילה יט (סוכן ג) – Bible Hub; data/lashon_verified.json"
+    },
+    {
+     "ref": "משנה תמיד ג,א; ג,ז; ו,א",
+     "url": "https://www.mishnah.org/?p=2625",
+     "access": "נבדק (סוכן ג, לילות קודמים) – mishnah.org; data/lashon_verified.json"
+    },
+    {
+     "ref": "משנה תמיד ג,ט (נוסח הרמב\"ם)",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
+     "access": "נבדק – ויקיטקסט; data/lashon_verified.json"
+    },
+    {
+     "ref": "בבלי יומא יד,ב",
+     "url": "https://hadran.org.il/he/daf/yoma-14_he/",
+     "access": "נבדק לילה יט – הדרן; data/lashon_verified.json"
+    },
+    {
+     "ref": "בבלי יומא טו,א",
+     "url": null,
+     "access": "לא אומת – לא נמצא מקור פתוח עם סימון העמוד (data/lashon_verified.json, not_verified)"
+    },
+    {
+     "ref": "בבלי יומא לג,א (אביי)",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90",
+     "access": "נבדק לילה י – ויקיטקסט; data/lashon_verified.json"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ו,א–ט",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027",
+     "access": "נבדק לילה יט – chabad.org; data/lashon_verified.json"
+    },
+    {
+     "ref": "רמב\"ם תמידין ומוספין ג,טז",
+     "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F13%2F2027",
+     "access": "נבדק לילה יט; המספור אושר בלילה כ (T-433)"
+    },
+    {
+     "ref": "טור או\"ח מח; בית יוסף",
+     "url": "https://asif.co.il/wp-content/uploads/2026/03/17.-124-131.pdf",
+     "access": "לא אומת – לניווט בלבד, דרך מאמר באסיף; הלשון לא נקראה"
+    },
+    {
+     "ref": "זוהר בהעלותך מאמר ד פסקה ג",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+     "access": "נבדק – ממלכת הזוהר (כמובא בערך hatavat_hanerot)"
+    }
+   ],
+   "notes": [
+    "לילה כא (סוכן ד, T-454): ערך חדש. כל הלשונות מתוך data/lashon_verified.json (אומתו בסבבים קודמים); בסבב זה WebFetch ל-he.chabad.org לא אושר (אין צופה) ו-curl לספריא/mishnah.org/y2jcpa – proxy 403; data/texts עוד לא קיים.",
+    "טבלת המחלוקת כוללת רק את מה ששונה בין הסדרים (הטבת חמש מול דם התמיד), לפי T-454.",
+    "שיטת חכמים בלשון הגמרא (יומא יד,ב–טו,א) – לא נכתב בשמם מה מפסיק לשיטתם בין חמש לשתיים, כי הלשון לא נקראה. לבודק.",
+    "tamid_shel_shachar.halachot סודר מחדש בסבב זה לפי סדר הרמב\"ם (קודם: הטבת חמש לפני השחיטה – כסדר אביי)."
+   ],
+   "status": "טיוטה",
+   "updated": "2026-12-09",
+   "measures_data": [
+    {
+     "id": "M140",
+     "component": "הטבת הנרות בבוקר – סדר ומצב הנרות",
+     "value_amot": null,
+     "axis_or_kind": "איכותי/סדר – חמישה ואחר כך שניים; הנר המערבי נשאר דולק",
+     "source": "תמיד ג,ט; ו,א; יומא לג,א",
+     "rambam": "תמידין ומוספין ג,י; ג,יב; ג,יד–טו; בית הבחירה ג,ח; ג,יא"
     }
    ]
   },
@@ -15126,7 +15699,8 @@
     "ben_arza",
     "lishkat_hatlaim",
     "nituach_hatamid",
-    "ptichat_shaarei_haazara"
+    "ptichat_shaarei_haazara",
+    "seder_haavoda_rambam"
    ],
    "sources_checked": [
     {
@@ -16684,18 +17258,18 @@
     },
     {
      "title": "10. דישון מזבח הזהב",
-     "entry_id": "mizbach_hazahav",
-     "ref": "תמיד ג,ט"
+     "entry_id": "dishun_mizbach_hapnimi",
+     "ref": "תמיד ג,ט; רמב\"ם תמידין ומוספין ו,ב"
     },
     {
-     "title": "11. הטבת חמש נרות",
-     "entry_id": "hatavat_hanerot",
-     "ref": "תמיד ג,ט; יומא לג,א"
-    },
-    {
-     "title": "12. שחיטת התמיד בבית המטבחיים",
+     "title": "11. שחיטת התמיד בבית המטבחיים",
      "entry_id": "shechitat_hatamid",
-     "ref": "תמיד ד,א"
+     "ref": "תמיד ג,ז; ד,א; רמב\"ם תמידין ומוספין ו,א"
+    },
+    {
+     "title": "12. הטבת חמש נרות – אחרי הזריקה (כרמב\"ם)",
+     "entry_id": "hatavat_hanerot",
+     "ref": "רמב\"ם תמידין ומוספין ו,ג; תמיד ג,ט (סדר אביי, יומא לג,א – דעה אחרת)"
     },
     {
      "title": "13. האברים על הכבש",
@@ -16739,6 +17313,11 @@
     {
      "title": "קריאת הגבר – תחילת היום במקדש",
      "entry_id": "kriat_hagever"
+    },
+    {
+     "title": "סדר העבודה – אביי והרמב\"ם",
+     "entry_id": "seder_haavoda_rambam",
+     "ref": "יומא לג,א; רמב\"ם תמידין ומוספין ו,א–ט"
     }
    ],
    "related": [
@@ -16765,7 +17344,9 @@
     "shechitat_hatamid",
     "ben_arza",
     "nituach_hatamid",
-    "ptichat_shaarei_haazara"
+    "ptichat_shaarei_haazara",
+    "seder_haavoda_rambam",
+    "dishun_mizbach_hapnimi"
    ],
    "sources_checked": [
     {
@@ -16811,7 +17392,8 @@
     "9.12.2026 לילה יא (סוכן ד): נוסף עניין 16א – ניסוך היין (ערך nisuch_hayayin).",
     "9.12.2026 (בודק הלכתי, השלמת לילה ח): נבדק – אין טעות הלכתית, ייחוס שגוי או סטייה ממידה; M037, M117, M118 תואמים את data/measures.json. נוספה דעת הרמב\"ם לטבלת המחלוקת. WebFetch לא אושר בסבב – הלשונות נשענות על data/lashon_verified.json ועל ערכים שאומתו (zman_hatamid, payis); יומא לג,א, ברכות כו,ב, פסחים נח,ב ותמידין ומוספין ו – \"לא אומת\".",
     "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337).",
-    "9.12.2026 לילה יד (סוכן ד): עניין 12 מפנה עתה לתת-הערך shechitat_hatamid (בית המטבחיים – ב-related); נוספו related ל-shechitat_hatamid ו-ben_arza."
+    "9.12.2026 לילה יד (סוכן ד): עניין 12 מפנה עתה לתת-הערך shechitat_hatamid (בית המטבחיים – ב-related); נוספו related ל-shechitat_hatamid ו-ben_arza.",
+    "לילה כא (סוכן ד, T-454): העניינים 11–12 הוחלפו לסדר הרמב\"ם (שחיטה ← זריקה ← הטבת חמש; תמידין ומוספין ו,ג), כמו data/avoda_path.json; דישון מזבח הזהב מקושר לערך dishun_mizbach_hapnimi. סטטוס הערך לא שונה – לבודק לאשר את השינוי."
    ],
    "status": "נבדק",
    "updated": "2026-12-09",
@@ -16846,6 +17428,7 @@
     "minchat_chavitin",
     "nisuch_hayayin",
     "nituach_hatamid",
+    "seder_haavoda_rambam",
     "shechitat_hatamid"
    ]
   },
