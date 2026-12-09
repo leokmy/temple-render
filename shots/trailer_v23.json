@@ -1,0 +1,376 @@
+[
+ {
+  "name": "V45_S01_0.2",
+  "marker": "S01_har_habayit",
+  "at": 0.2,
+  "src_shot": "V43_S01_0.2",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_S02_soreg_chel",
+  "loc": [
+   -28.0,
+   -54.0,
+   3.0
+  ],
+  "target": [
+   -70.0,
+   -40.0,
+   4.0
+  ],
+  "lens": 24,
+  "frame": 8641,
+  "note": "סצנה 2 – הסורג והחיל, בגובה עין מהר הבית (3 אמות): הסורג 10 טפחים (M002), החיל 10 אמות (M003), 12 מעלות החיל (M004); מידות ב,ג",
+  "src_shot": "V43_S02_soreg_chel",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_S04_004",
+  "marker": "S04_nikanor",
+  "at": 0.1652,
+  "src_shot": "V43_S04_004",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_S04_019",
+  "marker": "S04_nikanor",
+  "at": 0.7848,
+  "src_shot": "V43_S04_019",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_duchan_wide",
+  "loc": [
+   -35.0,
+   30.0,
+   17.8
+  ],
+  "target": [
+   -45.5,
+   44.5,
+   17.6
+  ],
+  "lens": 28,
+  "frame": 8641,
+  "src_shot": "V43_duchan_wide",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_leviim_close",
+  "loc": [
+   -36.0,
+   33.0,
+   18.6
+  ],
+  "target": [
+   -45.6,
+   42.0,
+   17.6
+  ],
+  "lens": 24,
+  "frame": 8641,
+  "src_shot": "V43_leviim_close",
+  "fix_v39": "T-290: הורחקה ועדשה 24 – פני הלויים 10–14% מגובה הפריים (shot_audit 9; בלי פנים מזוהות)",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_altar_from_north",
+  "loc": [
+   -58.0,
+   108.0,
+   44.0
+  ],
+  "target": [
+   -71.0,
+   48.0,
+   17.0
+  ],
+  "lens": 22,
+  "frame": 8641,
+  "src_shot": "V43_altar_from_north",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_S06_0.1",
+  "marker": "S06_mizbeach",
+  "at": 0.1,
+  "src_shot": "V43_S06_0.1",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_K_kevesh",
+  "loc": [
+   -58.0,
+   -17.0,
+   21.0
+  ],
+  "target": [
+   -70.0,
+   7.5,
+   21.0
+  ],
+  "lens": 32,
+  "frame": 7000,
+  "src_shot": "V43_K_kevesh",
+  "model_min": "v45",
+  "station": "kevesh"
+ },
+ {
+  "name": "V45_K_kevesh_close",
+  "loc": [
+   -60.0,
+   -8.5,
+   19.5
+  ],
+  "target": [
+   -69.0,
+   5.5,
+   20.5
+  ],
+  "lens": 35,
+  "frame": 7000,
+  "src_shot": "V43_K_kevesh_close",
+  "model_min": "v45",
+  "station": "kevesh"
+ },
+ {
+  "name": "V45_gazit_north_ext",
+  "loc": [
+   -78.0,
+   84.0,
+   42.0
+  ],
+  "target": [
+   -101.0,
+   111.0,
+   26.0
+  ],
+  "lens": 24,
+  "frame": 8641,
+  "note": "לשכת הגזית בצפון העזרה (רמב\"ם בית הבחירה ה,יז), חציה בקודש וחציה בחול (יומא כה.) – מן העזרה, פתח הקודש",
+  "src_shot": "V43_gazit_north_ext",
+  "model_min": "v45",
+  "station": "payis"
+ },
+ {
+  "name": "V45_payis_high_b",
+  "loc": [
+   -91.9,
+   109.3,
+   23.5
+  ],
+  "target": [
+   -96.6,
+   109.3,
+   16.4
+  ],
+  "lens": 20,
+  "scene_time": "night",
+  "interior": true,
+  "note": "עיגול הפייס בלשכת הגזית שבצפון (v43) – מלמעלה; תמיד א,ב; ג,א; יומא כה,א",
+  "src_shot": "V43_payis_high_b",
+  "model_min": "v45",
+  "station": "payis"
+ },
+ {
+  "name": "V45_kiyor",
+  "loc": [
+   -76.0,
+   -8.0,
+   26.0
+  ],
+  "target": [
+   -98.0,
+   18.0,
+   18.5
+  ],
+  "lens": 26,
+  "frame": 8641,
+  "src_shot": "V43_kiyor",
+  "model_min": "v45",
+  "station": "kiyor"
+ },
+ {
+  "name": "V45_kiyor_close",
+  "loc": [
+   -87.0,
+   6.0,
+   21.5
+  ],
+  "target": [
+   -98.0,
+   18.0,
+   19.0
+  ],
+  "lens": 34,
+  "frame": 8641,
+  "src_shot": "V43_kiyor_close",
+  "model_min": "v45",
+  "station": "kiyor"
+ },
+ {
+  "name": "V45_ULAM_full_a",
+  "loc": [
+   -48,
+   12,
+   38
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 28,
+  "frame": 9500,
+  "fix_T261": "v38: הוזזה דרומה – עמוד העשן הסתיר את מרכז הפריים (shot_audit 15)",
+  "src_shot": "V43_ULAM_full_a",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_ULAM_full_b",
+  "loc": [
+   -44,
+   58,
+   40
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 26,
+  "frame": 9500,
+  "src_shot": "V43_ULAM_full_b",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_HEICHAL_morning_menorah",
+  "loc": [
+   -154.5,
+   41.5,
+   25.6
+  ],
+  "target": [
+   -161,
+   37.5,
+   24.6
+  ],
+  "lens": 30,
+  "frame": 10801,
+  "exposure": -2.0,
+  "src_shot": "V43_HEICHAL_morning_menorah",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_HEICHAL_nerot_close",
+  "loc": [
+   -158.6,
+   39.3,
+   25.6
+  ],
+  "target": [
+   -161,
+   37.5,
+   25.1
+  ],
+  "lens": 45,
+  "frame": 10801,
+  "exposure": -2.0,
+  "src_shot": "V43_HEICHAL_nerot_close",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_FIRE_close_east",
+  "loc": [
+   -47,
+   18,
+   33
+  ],
+  "target": [
+   -66,
+   36,
+   26.3
+  ],
+  "lens": 35,
+  "frame": 13700,
+  "src_shot": "V43_FIRE_close_east",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_FIRE_smoke_wide_east",
+  "loc": [
+   10,
+   20,
+   55
+  ],
+  "target": [
+   -70,
+   36,
+   60
+  ],
+  "lens": 26,
+  "frame": 13700,
+  "src_shot": "V43_FIRE_smoke_wide_east",
+  "model_min": "v45"
+ },
+ {
+  "name": "V45_maalot15_west",
+  "loc": [
+   38.0,
+   45.0,
+   9.0
+  ],
+  "target": [
+   -28.0,
+   45.0,
+   12.0
+  ],
+  "lens": 26,
+  "scene_time": "morning",
+  "note": "טריילר v23 (T-292): חמש עשרה המעלות אחרי v44 – רום מעלה חצי אמה ושלחה חצי אמה (מידות ב,ג; ב,ה; M009, M143), ושער ניקנור בראשן",
+  "src_shot": "V45_ezrat_nashim_maalot_west",
+  "station": "nikanor"
+ },
+ {
+  "name": "V45_shechita_ne_high",
+  "loc": [
+   -73.42,
+   79.05,
+   25.0
+  ],
+  "target": [
+   -83.02,
+   69.65,
+   17.0
+  ],
+  "lens": 38,
+  "scene_time": "morning",
+  "station": "shechita",
+  "note": "T-320: רגע ההכנה – הטלה מעוקד, ראשו לדרום ופניו למערב; השוחט במזרח ופניו למערב; קרן צפונית מערבית, טבעת שנייה (תמיד ד,א; רמב\"ם תמידין ומוספין א,י–יא). בלי דם, בלי סכין בתקריב, בלי פנים מזוהות. | טריילר v23 (T-292); T-338: kohen_12 (מזרק בקרן מזרחית צפונית – מקום תמיד של בין הערביים) מוסתר בשוט של שחר (תמיד ד,א).",
+  "src_shot": "T320_shechita_ne_high",
+  "hide": [
+   "kohen_12_"
+  ]
+ },
+ {
+  "name": "V45_shechita_north",
+  "loc": [
+   -79.92,
+   83.05,
+   21.5
+  ],
+  "target": [
+   -83.02,
+   68.05,
+   17.0
+  ],
+  "lens": 34,
+  "scene_time": "morning",
+  "station": "shechita",
+  "note": "T-320: רגע ההכנה – הטלה מעוקד, ראשו לדרום ופניו למערב; השוחט במזרח ופניו למערב; קרן צפונית מערבית, טבעת שנייה (תמיד ד,א; רמב\"ם תמידין ומוספין א,י–יא). בלי דם, בלי סכין בתקריב, בלי פנים מזוהות. מצפון: המזבח ברקע (דרום). | טריילר v23 (T-292); T-338: kohen_12 (מזרק בקרן מזרחית צפונית – מקום תמיד של בין הערביים) מוסתר בשוט של שחר (תמיד ד,א).",
+  "src_shot": "T320_shechita_north",
+  "hide": [
+   "kohen_12_"
+  ]
+ }
+]
