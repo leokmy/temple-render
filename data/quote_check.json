@@ -83,7 +83,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 723,
+  "אומת": 725,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
@@ -103,7 +103,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 491,
+   "אומת": 493,
    "זוהר – אומת": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
@@ -3521,6 +3521,32 @@
     "url": "https://www.sefaria.org/Pirkei_Avot.5.5?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "אבות ה,ה"
+   }
+  },
+  {
+   "file": "entries/hishtachavaya.json",
+   "path": "chain/3/quote_short",
+   "ref": "שקלים ו,א; מידות ב,ג",
+   "quote": "שלשה עשר שופרות, שלשה עשר שלחנות, שלש עשרה השתחויות, היו במקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.1",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,א"
+   }
+  },
+  {
+   "file": "entries/hishtachavaya.json",
+   "path": "chain/4/quote_short",
+   "ref": "מגילה כב,ב; שבועות טז,ב",
+   "quote": "השתחואה – זו פישוט ידים ורגלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Megillah.22b",
+    "url": "https://www.sefaria.org/Megillah.22b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מגילה כב,ב"
    }
   },
   {
