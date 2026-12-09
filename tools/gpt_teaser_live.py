@@ -59,10 +59,51 @@ def _width(d, t, f):
     return sum(_run_w(d, s, f, trk) if l else d.textlength(s, font=f, direction='rtl', features=['-kern']) for s, l in rs) + trk * (len(rs) - 1)
 
 
-def title_png(med, txt, src, path):
+TITLE_Y = {'bottom': H - 140, 'top': 56}
+TITLE_FADE = (0.8, 0.8)        # כניסה מ-0.8 ש' (0.8 ש'), יציאה ב-D-1.6 (0.8 ש') – כמו ב-ffmpeg למטה
+
+
+def title_box(med, sh, pos, pad=18):
+    """T-603: תיבת הכותרת (פיקסלים ב-1280×720) – כולל שורת המקור והצל, עם שוליים."""
+    d = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    wmax = max(_width(d, sh['title'], ImageFont.truetype(med, 38)), _width(d, sh['src'], ImageFont.truetype(med, 23)))
+    y0 = TITLE_Y[pos]; y1 = y0 + 38 * 1.55 + 23 * 1.55
+    return (W - 74 - wmax - pad, y0 - pad, W - 74 + pad, y1 + pad)
+
+
+def title_place(med, sh, rep_path, D):
+    """T-603 (לילה כט): אם מרכז להבה נעה (torch_path_px בדוח המנוע) נכנס לתיבת הכותרת בזמן שהיא גלויה –
+    הכותרת עולה לראש הפריים. מחזיר (מקום, מספר פריימים שבהם הלהבה בתוך התיבה במקום שנבחר)."""
+    pts = []
+    if sh.get('torch_path') and os.path.exists(rep_path):
+        rp = json.load(open(rep_path, encoding='utf-8'))
+        t0, t1 = TITLE_FADE[0], D - 1.6 + TITLE_FADE[1]
+        pts = [(fr, x, y) for (fr, _i, x, y) in rp.get('torch_path_px') or [] if t0 * FPS <= fr <= t1 * FPS]
+    res = {}
+    for pos in (sh.get('title_pos', 'bottom'), 'top', 'bottom'):
+        x0, y0, x1, y1 = title_box(med, sh, pos)
+        res[pos] = len({fr for (fr, x, y) in pts if x0 <= x <= x1 and y0 <= y <= y1})
+        if res[pos] == 0: return pos, 0
+    pos = min(res, key=res.get); return pos, res[pos]
+
+
+def remove_fill(src, rm, out, rep):
+    """T-606 (לילה כט): patch_fill.py לפני still_to_motion; השופט (tex_diff/lum_diff/פשתן לבן) נכשל – SystemExit."""
+    if not os.path.exists(out):
+        cmd = [sys.executable, '-I', os.path.join(HERE, 'patch_fill.py'), '--img', src, '--out', out, '--boxes', rm['boxes'], '--report', rep]
+        if rm.get('split'): cmd += ['--split', rm['split']]
+        if rm.get('mode'): cmd += ['--mode', rm['mode']]
+        if subprocess.run(cmd).returncode:
+            raise SystemExit('FAIL T-606: patch_fill נכשל בשופט – ' + src)
+    r = json.load(open(rep, encoding='utf-8'))
+    if not r.get('ok'): raise SystemExit('FAIL T-606: ' + '; '.join(r.get('fails', [])))
+    return out
+
+
+def title_png(med, txt, src, path, pos='bottom'):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    y = H - 140
+    y = TITLE_Y[pos]
     for t, size, a in ((txt, 38, 255), (src, 23, 210)):
         f = ImageFont.truetype(med, size)
         _track(d, t, f, W - 74, y, (245, 236, 214, a), ds)
@@ -93,6 +134,8 @@ def run_live(A):
         raw = f'{tmp}/raw_{key}.mp4'; out = f'{tmp}/s{i:02d}.mp4'
         src = f"{A.imgs}/{sh['img']}.png"
         if sh.get('crop_tag'): key += '_' + sh['crop_tag']
+        if sh.get('remove'):   # v9 (לילה כט; T-606): הסרת דמות/חפץ ב-patch_fill לפני התנועה; נכשל השופט – השוט נכשל
+            src = remove_fill(src, sh['remove'], f'{tmp}/{key}_clean.png', f'{tmp}/rm_{key}.json')
         if sh.get('crop'):     # חיתוך (שברים 0–1) – להוציא מן הפריים פרט שנפסל (למשל שולחן בלי לחם הפנים)
             im = Image.open(src); x0, y0, x1, y1 = sh['crop']
             src = f'{tmp}/{key}.png'
@@ -128,6 +171,9 @@ def run_live(A):
             if sh.get('firelight_src_max'):                 # v6 (T-535): מספר מקורות אור האש המרבי – דרך עטיפה, בלי לשנות את המנוע
                 cmd = [sys.executable, '-I', '-c', _S2M_WRAP % (HERE, int(sh['firelight_src_max']))] + cmd[3:]
             r = subprocess.run(cmd)
+            for _try in range(2):                           # v9 (לילה כט): ffmpeg שנקטע מבחוץ (BrokenPipe – תהליכים מקבילים במכולה) – ניסיון חוזר
+                if not r.returncode or not os.path.exists(raw) or os.path.exists(f'{tmp}/rep_{key}.json'): break
+                print('שוט %s נקטע – ניסיון חוזר %d' % (key, _try + 1), flush=True); r = subprocess.run(cmd)
             if r.returncode and sh.get('fallback_fx'):      # v6: שוט שנכשל (למשל נטיית עמוד העשן) – ניסיון שני באפקטים חלופיים
                 print('שוט %s נכשל – ניסיון חלופי באפקטים %s' % (key, sh['fallback_fx']), flush=True)
                 k = cmd.index('--fx'); cmd[k + 1] = ','.join(sh['fallback_fx']); r = subprocess.run(cmd)
@@ -148,8 +194,13 @@ def run_live(A):
                 print('מקורות אור האש ב-%s: %d (נדרש %d)' % (key, got, want), flush=True)
                 if got != int(want): os.replace(raw, raw[:-4] + '.FAIL.mp4'); raise SystemExit('FAIL מקורות אור: ' + key)
             print(' '.join(cmd[2:]), flush=True)
-        tp = f'{tmp}/t{i:02d}.png'; title_png(med, sh['title'], sh['src'], tp)
         D = sh['dur']
+        tp = f'{tmp}/t{i:02d}.png'
+        pos, hits = title_place(med, sh, f'{tmp}/rep_{key}.json', D)      # v9 (T-603): כותרת שאינה מסתירה את האבוקה
+        title_png(med, sh['title'], sh['src'], tp, pos)
+        with open(f'{tmp}/title_{i:02d}.json', 'w', encoding='utf-8') as f_:
+            json.dump({'shot': i + 1, 'img': sh['img'], 'title_pos': pos, 'torch_in_title_frames': hits}, f_, ensure_ascii=False)
+        if hits: raise SystemExit('FAIL T-603: מרכז הלהבה בתוך תיבת הכותרת ב-%d פריימים (%s)' % (hits, key))
         fc = (f"[1:v]format=rgba,fade=in:st=0.8:d=0.8:alpha=1,fade=out:st={D-1.6}:d=0.8:alpha=1[tt];"
               f"[0:v][tt]overlay=0:0,format=yuv420p[v]")
         subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', raw, '-loop', '1', '-t', str(D), '-i', tp,
