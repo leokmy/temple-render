@@ -1152,9 +1152,7 @@
    "figure": "allowed",
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "lashon_refs": [
-    "תמיד ה,ה"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_18_machta_b",
@@ -1187,9 +1185,7 @@
    "verified": true,
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "lashon_refs": [
-    "תמיד ה,ה"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_19_magrefa_a",
