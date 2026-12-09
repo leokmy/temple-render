@@ -83,7 +83,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 725,
+  "אומת": 727,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
@@ -103,7 +103,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 493,
+   "אומת": 495,
    "זוהר – אומת": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
@@ -3467,6 +3467,32 @@
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.9?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "כלים א,ט"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/10/quote_short",
+   "ref": "מנחות צח,ב; יומא לג,ב",
+   "quote": "שלחן בצפון משוך מן הכותל שתי אמות ומחצה, ומנורה בדרום משוכה מן הכותל שתי אמות ומחצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33b",
+    "url": "https://www.sefaria.org/Yoma.33b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,ב"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ד,ז",
+   "quote": "החיצונות נפתחות לתוך הפתח לכסות עביו של כתל והפנימיות נפתחות לתוך הבית לכסות אחורי הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,ז"
    }
   },
   {
