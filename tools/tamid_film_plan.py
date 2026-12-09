@@ -228,6 +228,67 @@ def check_lamps(plan, C):
            None, 'יומא לג,א; תמיד ג,ט; ו,א (לא אומת)')
 
 
+def retime_to_clock(plan, clock):
+    """T-416 (לילה יט): שעון אחד. clock – אנימטיק (למשל data/animatic_t407_timeline.json: stations[].key/film_start/film_end,
+    film_seconds). כל תחנה בתכנית מקבלת את החלון שלה בשעון האנימטיק והקול: שתי שורות (a/b) – חצי לכל שוט; יותר (השיר: a,b,c,d) –
+    לפי היחס של משכי השורות שנבנו. הכתוביות זזות עם השוט שמתחתיהן. מחזיר (אורך הסרט, מספר השורות שזזו, תחנות בלי שעון)."""
+    win = {s['key']: (s['film_start'], s['film_end']) for s in clock.get('stations', [])
+           if isinstance(s.get('film_start'), (int, float)) and s.get('film_end', 0) > s['film_start']}
+    by = {}
+    for r in plan['rows']: by.setdefault(r['station_key'], []).append(r)
+    moved, missing, delta = 0, [], {}
+    for key, rs in by.items():
+        if key not in win: missing.append(key); continue
+        f0, f1 = win[key]
+        w = [0.5, 0.5] if len(rs) == 2 else [r['dur'] for r in rs]
+        tot = sum(w); t = f0
+        for r, x in zip(rs, w):
+            t1 = f1 if r is rs[-1] else round(t + (f1 - f0) * x / tot, 2)
+            if abs(r['start'] - t) > 0.01 or abs(r['end'] - t1) > 0.01: moved += 1
+            delta[r['shot']] = round(t - r['start'], 2)
+            r['start'], r['end'], r['dur'] = round(t, 2), round(t1, 2), round(t1 - t, 2)
+            if r.get('hold'): r['hold']['note'] = 'T-416: השהיה בתוך חלון השיר בשעון האנימטיק'
+            t = t1
+    for o in plan.get('overlays', []):
+        if o.get('over_shot') in delta: o['at'] = round(o['at'] + delta[o['over_shot']], 2)
+    end = max(r['end'] for r in plan['rows'])
+    fs = clock.get('film_seconds') or end
+    return round(max(fs, end), 2), moved, missing
+
+
+def retime_in_place(argv, CLOCK, clock_rel, PATH, C):
+    """T-416: מתזמן מחדש את data/tamid_film_plan.json הקיים (בלי לבנות מצלמות מחדש – שומר lashon_refs, הערות והוספות ידניות),
+    משלים card.entry מ-avoda_path (E3), ומעדכן film_seconds. רשימת השוטים לא משתנה. ‎--rebuild – בנייה מלאה ואז תזמון."""
+    pp = argv_get(argv, '--out-plan', os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
+    doc = load(pp)
+    ent = {s['key']: s.get('entry') for s in PATH['stations']}
+    fixed = 0
+    for r in doc['rows']:
+        e = ent.get(r['station_key'])
+        if e and (r.get('card') or {}).get('entry') != e:
+            r['card']['entry'] = e; fixed += 1
+            ep = os.path.join(ROOT, 'entries', e + '.json')
+            if os.path.exists(ep): r['card']['entry_title'] = load(ep).get('title')
+    FS, moved, missing = retime_to_clock(doc, CLOCK)
+    rel = os.path.relpath(os.path.abspath(clock_rel), ROOT)
+    C.flag('K1', 'שעון אחד: התכנית על שעון האנימטיק והקול (%s)' % rel, not missing,
+           '%d שורות תוזמנו מחדש; אורך %.2f ש\'; entry הושלם ב-%d שורות' % (moved, FS, fixed) + ('' if not missing else '; בלי שעון: ' + ', '.join(missing)),
+           None, 'T-416; יומא לג,א (הסדר)')
+    rows = doc['rows']
+    short = [r['shot'] for r in rows if r['dur'] < MIN_SHOT]
+    C.flag('K2', 'כל שוט ≥ %.1f ש\' אחרי התזמון' % MIN_SHOT, not short, ', '.join(short) or 'אין', None, 'T-416')
+    gaps = [b['shot'] for a, b in zip(rows, rows[1:]) if abs(a['end'] - b['start']) > 0.011]
+    C.flag('K3', 'רצף בלי חורים/חפיפות', not gaps, ', '.join(gaps) or 'רציף', None, 'T-416')
+    lce = last_cue_end()
+    C.flag('K4', 'סוף הסרט ≥ סוף הרמז האחרון + שנייה', lce is None or FS >= lce + TAIL_PAD - 0.01, '%.2f ≥ %.2f' % (FS, (lce or 0) + TAIL_PAD), None, 'T-403; תמיד ז,ג')
+    doc.update(film_seconds=FS, clock=rel, clock_note='T-416 (לילה יט): חלונות התחנות על שעון האנימטיק והקול; a/b – חצי לכל שוט, השיר – לפי היחס')
+    [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())
+    json.dump(doc, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    vtt(doc, os.path.join(argv_get(argv, '--out', os.path.join(ROOT, 'work', 'tamid_film')), 'cards.vtt'))
+    print('->', pp)
+    return 1 if any(c['status'] == 'FAIL' for c in C.items) else 0
+
+
 def apply_hold(plan, film_seconds):
     """TAIL_HOLD: מאריך שוטים בתכנית (dur/end) ודוחה את מה שאחריהם; מחזיר את אורך הסרט החדש."""
     shift, moved = 0.0, {}
@@ -407,7 +468,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
             pair.append((s0, verified, how))
         f0, f1 = st['film_start'], st['film_end']; mid = round((f0 + f1) / 2, 2)
         if st['key'] in CARVE: carve = CARVE[st['key']]['secs']
-        entry = st.get('entry')
+        entry = st.get('entry') or p.get('entry')   # T-416: ברקאי – entry מ-avoda_path כשאין בציר הזמן (tamid_continuity E3)
         etitle = None
         if entry and os.path.exists(os.path.join(ROOT, 'entries', entry + '.json')):
             etitle = load(os.path.join(ROOT, 'entries', entry + '.json')).get('title')
@@ -520,10 +581,19 @@ li.FAIL{color:#b02a1e}li.WARN{color:#b0751a}ul{padding-right:18px}.wrap{overflow
 def main(argv):
     out = argv_get(argv, '--out', os.path.join(ROOT, 'work', 'tamid_film'))
     os.makedirs(out, exist_ok=True)
+    # T-416: --timeline מקבל גם שעון אנימטיק (data/animatic_t407_timeline.json – תחנות בלי start_min): אז ציר הזמן של העבודה
+    # נשאר data/avoda_timeline.json, והתכנית מתוזמנת מחדש על שעון האנימטיק והקול. אפשר גם --clock <קובץ> במפורש.
     TL = load(argv_get(argv, '--timeline', os.path.join(ROOT, 'data', 'avoda_timeline.json')))
+    CLOCK, clock_rel = None, argv_get(argv, '--clock', None)
+    if TL.get('stations') and 'start_min' not in TL['stations'][0]:
+        CLOCK, clock_rel = TL, argv_get(argv, '--timeline'); TL = load(os.path.join(ROOT, 'data', 'avoda_timeline.json'))
+    elif clock_rel:
+        CLOCK = load(clock_rel)
     PATH = load(argv_get(argv, '--path', os.path.join(ROOT, 'data', 'avoda_path.json')))
     stations = [dict(s, abaye=p.get('abaye')) for s, p in zip(TL['stations'], PATH['stations'])]
     C = Checks('tamid_film_plan')
+    if CLOCK and '--rebuild' not in argv:
+        return retime_in_place(argv, CLOCK, clock_rel, PATH, C)
     if '--check' in argv:
         for f in argv_get(argv, '--check').split(','):
             check_order(load(f), stations, C, os.path.basename(f))
@@ -536,6 +606,12 @@ def main(argv):
     shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
     check_order(shots, stations, C, plan=plan)
     FS = apply_hold(plan, TL['film_seconds'] + plan.get('extra_seconds', 0.0))
+    if CLOCK:
+        FS, moved, missing = retime_to_clock(plan, CLOCK)
+        C.flag('K1', 'שעון אחד: התכנית על שעון האנימטיק והקול (%s)' % os.path.relpath(os.path.abspath(clock_rel), ROOT), not missing,
+               '%d שורות תוזמנו מחדש; אורך %.2f ש\'' % (moved, FS) + ('' if not missing else '; בלי שעון: ' + ', '.join(missing)),
+               None, 'T-416; יומא לג,א (הסדר)')
+        plan['clock'] = os.path.relpath(os.path.abspath(clock_rel), ROOT)
     lamps_states(plan, shots)
     check_plan(plan, shots, FS, C)
     check_lamps(plan, C)
