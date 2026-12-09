@@ -28,6 +28,7 @@
 #   לא יחיל את העדשה פעם שנייה. דורש numpy+opencv (מותקן לבד אם חסר).
 #   שדה רשות "figures" (לילה כג, ברכת כהנים בטריילר v31): דמויות לרינדור השוט הזה בלבד – מופעים זמניים של אוסף קיים במודל
 #   [{"coll": "kohen_omed", "loc": [x, y] או [x, y, z], "rot": 90}, ...] (z חסר – בקרן אל הרצפה; rot במעלות, 90 = פניו מזרחה).
+#   "pose": "birkat" (T-491, לילה כה) – עותק זמני של הדמות בנשיאת כפים, הידיים מעל הראש (tools/birkat_pose.py).
 #   המודל אינו משתנה ואינו נשמר; המופעים נמחקים אחרי השוט. רק אוספי דמויות שכבר עברו בדיקה (בגדי כהונה, יחפים, 3.5 אמות).
 #   שדה רשות "masks": ["kohanim"] (T-484, לילה כד; גם "people") – באותה הטלת קרניים של העומק (בלי רינדור נוסף) נשמרת מסכה מן המודל
 #   <name>_kohanim.png (לבן = הקרן הראשונה פוגעת בעצם מאוסף kohen_*; ברזולוציה "mask_w"/"mask_h", ברירת מחדל 640×360, מוגדלת
@@ -203,6 +204,10 @@ for sh in mine:
         import math
         col = bpy.data.collections.get(fg['coll'])
         if col is None: raise SystemExit('figures: אין אוסף %r' % fg['coll'])
+        if fg.get('pose') == 'birkat':        # T-491 (לילה כה): נשיאת כפים – ידיים מעל הראש (tools/birkat_pose.py)
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import birkat_pose as BP
+            col = BP.posed_collection(col)
         x, y = fg['loc'][0], fg['loc'][1]
         if len(fg['loc']) > 2: z = fg['loc'][2]
         else:

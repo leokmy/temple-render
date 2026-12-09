@@ -76,6 +76,7 @@ moves = {'kohen_01_ulam_front': (step_x(10), 21.0), 'kohen_03_ulam_front': (step
 for nm, (x, z) in moves.items():
     e = D.objects[nm]; old = tuple(e.location)
     x = x - 0.17 * math.sin(e.rotation_euler.z)
+    if nm == 'kohen_03_ulam_front': x += 0.11     # עומד באלכסון (106.7°) – שולי הכתונת נגעו בזקף שמאחוריו (shot_audit)
     e['v51_location'] = old
     e.location.x = x; e.location.z = z
     print('moved', nm, [round(t, 2) for t in old], '->', [round(t, 2) for t in e.location])
