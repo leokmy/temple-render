@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# post_build_check.sh – T-374 (סוכן א, לילה טז): הבדיקה שאחרי כל build_trailer / build_animatic, לפני העלאה לדרייב.
+# שימוש:
+#   bash tools/post_build_check.sh trailer  <טריילר.mp4> <קובץ כותרות.json>   [תיקיית פלט]
+#   bash tools/post_build_check.sh animatic <אנימטיק.mp4>                      [תיקיית פלט]
+# מריץ את tools/av_sync_board.py (טריילר: --mode trailer --titles; אנימטיק: מול data/sound_map_cues.json ולוח הקריינות).
+# V1 FAIL ("אין דם" – כתם אדום מלא בחלון השחיטה/הזריקה; החלטת מיכאל) = קוד יציאה 1: אסור להעלות.
+# חוט הסיקרא (מידות ג,א) ופסי האבנט – קווים דקים – אינם נספרים ב-V1 (שחיקה 3×3, ראה av_sync_board.red_ratio).
+# בסוף: board.jpg (ל-png שהכלי מפיק) – להעלות לתיקייה 12 לצד הסרט.
+set -uo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+KIND="${1:?trailer|animatic}"; VID="${2:?וידאו}"
+if [ "$KIND" = trailer ]; then
+  TITLES="${3:?קובץ כותרות}"; OUT="${4:-$REPO/work/post_build/$(basename "${VID%.*}")}"
+  ARGS=(--mode trailer --titles "$TITLES")
+else
+  OUT="${3:-$REPO/work/post_build/$(basename "${VID%.*}")}"; ARGS=()
+fi
+mkdir -p "$OUT"
+python3 -I "$REPO/tools/av_sync_board.py" --video "$VID" "${ARGS[@]}" --out "$OUT" > "$OUT/av_sync.log" 2>&1
+python3 -I - "$OUT/report.json" <<'EOF'
+import json, sys
+r = json.load(open(sys.argv[1], encoding='utf-8'))
+for c in r['checks']:
+    if c['status'] != 'PASS' or c['id'] == 'V1':
+        print('%-5s %-3s %s %s' % (c['status'], c['id'], c.get('cue', ''), c.get('detail', '')))
+v1 = [c for c in r['checks'] if c['id'] == 'V1' and c['status'] == 'FAIL']
+print('POST-BUILD', 'FAIL – V1 אין דם: אסור להעלות' if v1 else 'PASS – אפשר להעלות', '|', r['summary'])
+sys.exit(1 if v1 else 0)
+EOF
+rc=$?
+[ -f "$OUT/board.png" ] && ffmpeg -nostdin -v error -y -i "$OUT/board.png" -q:v 4 "$OUT/board.jpg" && echo "board: $OUT/board.jpg"
+exit $rc

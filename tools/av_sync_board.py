@@ -33,7 +33,7 @@ def frames(video):
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 
 
-def red_ratio(f):
+def red_ratio(f, solid=False):
     x = f.astype(np.float32) / 255.0
     mx, mn = x.max(axis=2), x.min(axis=2)
     s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
@@ -41,6 +41,15 @@ def red_ratio(f):
     d = np.maximum(mx - mn, 1e-6)
     h = np.where(mx == r, (60 * ((g - b) / d)) % 360, np.where(mx == g, 60 * ((b - r) / d) + 120, 60 * ((r - g) / d) + 240))
     red = ((h >= 345) | (h <= 10)) & (s > 0.55) & (mx > 0.2)
+    if solid:
+        # T-374: רק כתם אדום "מלא" – פיקסל שכל 8 שכניו אדומים (שחיקה 3×3). קווים דקים – חוט הסיקרא (מידות ג,א)
+        # ופסי האבנט (שש ותכלת וארגמן ותולעת שני) – נעלמים; שלולית או כתם נשארים.
+        e = red.copy()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                e[1:-1, 1:-1] &= red[1 + dy:red.shape[0] - 1 + dy, 1 + dx:red.shape[1] - 1 + dx]
+        e[0, :] = e[-1, :] = False; e[:, 0] = e[:, -1] = False
+        red = e
     return float(red.mean())
 
 
@@ -65,23 +74,35 @@ def main():
     ap.add_argument('--schedule', default=os.path.join(ROOT, 'data', 'narration_schedule_tamid_v1.json'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'work', 'av_sync'))
     ap.add_argument('--no-png', action='store_true')
+    ap.add_argument('--mode', choices=['tamid', 'trailer'], default='tamid',
+                    help='trailer (T-374): אין רמזי קול בזמני הטריילר – V1 בחלונות השוטים של השחיטה/הזריקה (--titles), או בכל הסרט; V2/V5 מדולגים')
+    ap.add_argument('--titles', help='trailer: קובץ הכותרות של build_trailer ([t0, a, b, כותרת, מקור]; חלון 5.5 ש׳)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     cues = json.load(open(a.cues, encoding='utf-8'))['cues']
     sched = json.load(open(a.schedule, encoding='utf-8'))['suggested_timing']['schedule_after_retime']
     F = frames(a.video)
     dur = len(F) / FPS
-    reds = [red_ratio(f) for f in F]
+    reds = [red_ratio(f, solid=True) for f in F]       # V1 – כתם אדום מלא (T-374)
+    reds_raw = [red_ratio(f) for f in F]               # V1b ופס הזמן – כל פיקסל אדום
     checks = []
     add = lambda **k: checks.append(k)
 
     blood = [(c['t0'], max(c['t1'], c['t0'] + 0.5), c['id']) for c in cues if c['kind'] == 'שקט' and c['station'] in NO_BLOOD_STATIONS]
+    if a.mode == 'trailer':
+        cues = []
+        if a.titles:
+            T = json.load(open(a.titles, encoding='utf-8'))
+            blood = [(float(w[0]), float(w[0]) + 5.5, w[1] + '/' + w[2]) for w in T
+                     if any(k in (w[1] + w[2]).lower() for k in ('shechita', 'zrika', 'dam_', 'kabala', 'haktar_dam'))]
+        else:
+            blood = [(0.0, dur + 1.0, 'trailer_all')]
     for t0, t1, cid in blood:
         idx = [i for i in range(len(F)) if t0 <= i / FPS < t1]
         worst = max((reds[i] for i in idx), default=0)
         add(id='V1', cue=cid, name='אין דם בחלון השחיטה/הזריקה', status='PASS' if worst <= RED_FAIL else 'FAIL',
             detail=f'שיעור אדום מרבי {worst*100:.2f}% ב-{len(idx)} פריימים ({t0:.1f}–{t1:.1f} ש׳)', source='החלטת מיכאל: אין דם')
-    hot = [(i / FPS, r) for i, r in enumerate(reds) if r > RED_WARN and not any(t0 <= i / FPS < t1 for t0, t1, _ in blood)]
+    hot = [(i / FPS, r) for i, r in enumerate(reds_raw) if r > RED_WARN and not any(t0 <= i / FPS < t1 for t0, t1, _ in blood)]
     add(id='V1b', name='אדום רווי מחוץ לחלונות השקט', status='WARN' if hot else 'PASS',
         detail=('%d פריימים, למשל ' % len(hot) + ', '.join(f'{t:.1f}ש׳ {r*100:.1f}%' for t, r in hot[:5])) if hot else 'אין',
         source='החלטת מיכאל: אין דם')
@@ -105,8 +126,9 @@ def main():
     add(id='V3', name='פריים קפוא מעל 6 ש׳', status='WARN' if frz > 6 else 'PASS', detail=f'הרצף הארוך ביותר {frz:.1f} ש׳ מ-{longest[1]:.1f}')
     dark = [i / FPS for i, f in enumerate(F) if f.mean() < 6]
     add(id='V4', name='פריים שחור', status='WARN' if dark else 'PASS', detail=f'{len(dark)} פריימים' + (f' (ראשון {dark[0]:.1f}ש׳)' if dark else ''))
-    last = max(c['t1'] for c in cues)
-    add(id='V5', name='הווידאו מכסה את הרמז האחרון', status='PASS' if dur + 0.5 >= last else 'WARN',
+    last = max((c['t1'] for c in cues), default=0.0)
+    if a.mode == 'trailer': add(id='V5', name='הווידאו מכסה את הרמז האחרון', status='INFO', detail='טריילר – אין רמזי קול מפת הקול')
+    else: add(id='V5', name='הווידאו מכסה את הרמז האחרון', status='PASS' if dur + 0.5 >= last else 'WARN',
         detail=f'וידאו {dur:.2f} ש׳, רמז אחרון מסתיים ב-{last:.2f}')
 
     # גיליון
