@@ -594,4 +594,22 @@ if bpy.data.objects.get('kohen_ochez_tamid_S'):
         if (_h-_lg.to_2d()).length>1.0 or _k.instance_collection.name!='kohen_omed' or not (5<=int(_k.get('payis_n',0))<=13): _bad.append((_nm,round((_h-_lg.to_2d()).length,2)))
     ok=not _bad; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'lamb holders within reach (<1 amah) and from the nine limb-winners (payis roles 5-13)',_bad,'| Tamid 4,1 "mi shezachu baevarim ochazin bo"')
+# --- v48 (T-366): the chel is a wall 10 amot high (Rambam BH 5,3; Meiri) - Rashi's 10-amah strip stays as a note; openings at every inner gate ---
+if bpy.data.objects.get('chel_choma__m_ffffff_0.00_0.90_tex'):
+    _o=bpy.data.objects['chel_choma__m_ffffff_0.00_0.90_tex']; _vs=[_o.matrix_world@v.co for v in _o.data.vertices]
+    _bx=[(Vector([min(p[i] for p in _vs[k:k+8]) for i in range(3)]),Vector([max(p[i] for p in _vs[k:k+8]) for i in range(3)])) for k in range(0,len(_vs),8)]
+    _f1,_f2=bb('chel__m_ffffff_0.00_0.70_tex')
+    chk('chel wall height 10 above the chel floor',max(v.z for v in _vs)-_f2[2],10.0,'Rambam BH 5,3 "hachel, govho eser amot"; Meiri (Rashi: width 10 - note, M003)')
+    chk('chel wall stands on the chel floor',min(v.z for v in _vs),_f2[2],'Middot 2,3 (12 steps x half amah = 6)')
+    _s1,_s2=bb('soreg__m_ffffff_0.00_0.90_tex'); _w1=Vector([min(v[i] for v in _vs) for i in range(3)]); _w2=Vector([max(v[i] for v in _vs) for i in range(3)])
+    ok=_s1[0]<_w1[0] and _s1[1]<_w1[1] and _w2[0]<_s2[0] and _w2[1]<_s2[1] and abs(_w1[0]-_f1[0])<TOL and abs(_w2[1]-_f2[1])<TOL; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'chel wall inside the soreg, on the outer edge of the chel floor',[round(x,1) for x in _w1[:2]],[round(x,1) for x in _w2[:2]],'| Middot 2,3 (soreg, then chel)')
+    def _blocked(x,y): return [k for k,(a,b) in enumerate(_bx) if a.x-0.01<x<b.x+0.01 and a.y-0.01<y<b.y+0.01]
+    _op=[]
+    for _g in bpy.data.objects:
+        if _g.type=='MESH' and _g.name.startswith('g-') and not _g.hide_render:
+            _a,_b=bb(_g.name); _op.append((_g.get('title_he',_g.name),(_a[0]+_b[0])/2,_a[1]+0.5 if _a[1]<=_f1[1]+0.01 else _b[1]-0.5))
+    _op+=[('moked_door_chel',-170.0,_f2[1]-0.5),('en east gate',_f2[0]-0.5,45.0),('en south gate',40.0,_f1[1]+0.5),('en north gate',40.0,_f2[1]-0.5)]
+    _bad=[(n,round(x,1),round(y,1)) for n,x,y in _op if _blocked(x,y)]; ok=not _bad and len(_op)>=9; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'chel wall open opposite every inner gate (%d openings)'%len(_op),_bad,'| Middot 1,4-5; 1,7; 2,6 (gates of the azara, beit hamoked, ezrat nashim)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
