@@ -86,7 +86,7 @@
    "level": "משנה",
    "ref": "מידות ה,ב",
    "quote_short": "מן הננסין לכתל העזרה - שמונה אמות",
-   "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M120; ויקיטקסט ביאור:משנה מידות פרק ה)",
+   "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
    "point": "חלוקת רוחב העזרה מצפון לדרום: מן המזבח לטבעות 8, מקום הטבעות 24, לשולחנות 4, לננסין 4, לכותל 8; והמותר – בין הכבש לכותל ומקום הננסין.",
    "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he"
   },
@@ -94,7 +94,7 @@
    "level": "משנה",
    "ref": "זבחים ה,א",
    "quote_short": "שחיטתן בצפון",
-   "quote_from": "לשון המשנה כפי שהיא מובאת באור יקר (ממלכת הזוהר, במדבר מאמר א); לא אומת מול המשנה עצמה",
+   "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
    "point": "קודשי קודשים – שחיטתם וקבלת דמם בצפון העזרה; קודשים קלים – בכל מקום בעזרה.",
    "url": "https://www.sefaria.org/Mishnah_Zevachim.5.1?lang=he"
   },

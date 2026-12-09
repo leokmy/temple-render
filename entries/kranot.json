@@ -88,7 +88,7 @@
    "level": "משנה",
    "ref": "כלים יז,י",
    "quote_short": "חוץ ממזבח הזהב והקרן והסובב והיסוד",
-   "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M127; mishnah.org)",
+   "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
    "point": "לר' מאיר הקרן נמדדת באמה בת חמישה טפחים, לא באמה הבינונית.",
    "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he"
   },
@@ -120,7 +120,7 @@
    "level": "רמב\"ם",
    "ref": "בית הבחירה ב,י",
    "quote_short": "וקרן דרומית מזרחית לא היה לה יסוד",
-   "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M025)",
+   "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)",
    "point": "חסרון היסוד בקרן הדרומית-מזרחית נוגע לשיירי הדם הנשפכים על היסוד.",
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.10?lang=he"
   },

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T11:03:38Z",
+ "generated": "2026-12-09T11:05:17Z",
  "count": 64,
  "model_index": {
   "mitbach__m_ffffff_0.00_0.70_tex": "beit_hamitbechayim",
@@ -157,7 +157,7 @@
      "ref": "כלים יז,י",
      "point": "ר' מאיר: כל האמות בינוניות (בנות 6) חוץ ממזבח הזהב, הקרן, הסובב והיסוד; ר' יהודה: אמת הבניין 6 טפחים ושל הכלים 5.",
      "quote_short": "כל האמות היו בינוניות, חוץ ממזבח הזהב והקרן והסובב והיסוד",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json, M127 (mishnah.org, סבב קודם); לא אומתה מחדש בסבב זה",
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "url": "https://www.sefaria.org/Mishnah_Kelim.17.10"
     },
     {
@@ -1074,7 +1074,7 @@
      "level": "משנה",
      "ref": "מידות ה,ב",
      "quote_short": "מן הננסין לכתל העזרה - שמונה אמות",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M120; ויקיטקסט ביאור:משנה מידות פרק ה)",
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "point": "חלוקת רוחב העזרה מצפון לדרום: מן המזבח לטבעות 8, מקום הטבעות 24, לשולחנות 4, לננסין 4, לכותל 8; והמותר – בין הכבש לכותל ומקום הננסין.",
      "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he"
     },
@@ -1082,7 +1082,7 @@
      "level": "משנה",
      "ref": "זבחים ה,א",
      "quote_short": "שחיטתן בצפון",
-     "quote_from": "לשון המשנה כפי שהיא מובאת באור יקר (ממלכת הזוהר, במדבר מאמר א); לא אומת מול המשנה עצמה",
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "point": "קודשי קודשים – שחיטתם וקבלת דמם בצפון העזרה; קודשים קלים – בכל מקום בעזרה.",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.5.1?lang=he"
     },
@@ -6410,7 +6410,7 @@
      "point": "אבני הכבש כאבני המזבח – שלא הונף עליהן ברזל.",
      "url": "https://www.sefaria.org/Mishnah_Middot.3.4",
      "quote_short": "שלא הונף עליהן ברזל",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "גמרא",
@@ -6436,7 +6436,7 @@
      "point": "אוכל בארץ 30 אמה; גובהו תשע אמות פחות שתות; אויר מעט בינו למזבח.",
      "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.13",
      "quote_short": "והיה אוכל בארץ שלשים אמה",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "רמב\"ם",
@@ -8067,7 +8067,7 @@
      "level": "משנה",
      "ref": "כלים יז,י",
      "quote_short": "חוץ ממזבח הזהב והקרן והסובב והיסוד",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M127; mishnah.org)",
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "point": "לר' מאיר הקרן נמדדת באמה בת חמישה טפחים, לא באמה הבינונית.",
      "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he"
     },
@@ -8099,7 +8099,7 @@
      "level": "רמב\"ם",
      "ref": "בית הבחירה ב,י",
      "quote_short": "וקרן דרומית מזרחית לא היה לה יסוד",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M025)",
+     "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "point": "חסרון היסוד בקרן הדרומית-מזרחית נוגע לשיירי הדם הנשפכים על היסוד.",
      "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.10?lang=he"
     },
@@ -11450,7 +11450,7 @@
      "point": "כלי ההיכל משליש ההיכל ולפנים; המזבח בין השולחן למנורה.",
      "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.17",
      "quote_short": "משליש ההיכל ולפנים",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "הכרעה",
@@ -11669,7 +11669,7 @@
      "point": "היסוד מלא בצפון ובמערב, ואוכל בדרום ובמזרח אמה אחת בלבד. חוט הסיקרא חוגר את המזבח באמצעו ומבדיל בין דמים עליונים לתחתונים.",
      "url": "https://www.sefaria.org/Mishnah_Middot.3.1",
      "quote_short": "ואוכל בדרום אמה אחת ובמזרח אמה אחת",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "משנה",
@@ -11677,7 +11677,7 @@
      "point": "אבני המזבח והכבש מבקעת בית כרם, שלא הונף עליהן ברזל; מסיידים אותן פעמיים בשנה.",
      "url": "https://www.sefaria.org/Mishnah_Middot.3.4",
      "quote_short": "שלא הונף עליהן ברזל",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "משנה",
@@ -11685,7 +11685,7 @@
      "point": "התפוח באמצע המזבח; המערכה הגדולה במזרח, ראשי הגזרים נוגעים בתפוח; המערכה השנייה לקטורת ליד הקרן המערבית-דרומית.",
      "url": "https://www.sefaria.org/Mishnah_Tamid.2.2",
      "quote_short": "ותפוח היה באמצע המזבח",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "משנה",
@@ -11698,7 +11698,7 @@
      "ref": "מידות ה,ב",
      "point": "חלוקת אורך העזרה מצפון לדרום: מן הכותל לננסין 8, מקום הננסין, השולחנות, הטבעות ומהן למזבח, המזבח, הכבש, והמותר בין הכבש לכותל הדרומי.",
      "quote_short": "מן הננסין לכתל העזרה - שמונה אמות",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (M120); לא אומתה מחדש בסבב זה",
+     "quote_from": "ספריא (Kehati Mishna; Jerusalem, 2016) – אומת מול data/texts, 9.12.2026 (verify_quote)",
      "url": "https://www.sefaria.org/Mishnah_Middot.5.2"
     },
     {
@@ -11743,7 +11743,7 @@
      "point": "המזבח 32 על 32, גובהו עשר אמות; חלק מהאמות בנות חמישה טפחים, ובסך הכל 58 טפחים; הקרן הדרומית-מזרחית בלא יסוד.",
      "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.5",
      "quote_short": "וקרן דרומית מזרחית לא היה לה יסוד",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+     "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "רמב\"ם",
@@ -13339,7 +13339,7 @@
      "point": "בבית שני לא בנו כותל, אלא עשו שתי פרוכות ואמה ביניהן.",
      "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.2",
      "quote_short": "עשו שתי פרוכות",
-     "quote_from": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M058)"
+     "quote_from": "ספריא (Torat Emet 363) – אומת מול data/texts, 9.12.2026 (verify_quote)"
     },
     {
      "level": "רמב\"ם",

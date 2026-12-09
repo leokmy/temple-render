@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+# verify_quote.py – T-198 (סוכן ג, לילה כא, 9.12.2026): אימות ציטוטי לשון מול data/texts (ספריא, דרך החווה).
+#
+# סורק:
+#   entries/*.json (בלי bundle.json) – כל שדה quote / quote_short / quoteN, עם ה-ref של אותו אובייקט;
+#   data/lashon_verified.json – refs[<ref>].quote / quote2 / quote3 ...;
+#   data/sources_map.json – entries.*.quotes[] (ref + quote).
+# לכל ציטוט: מנרמל (ניקוד, טעמים, פיסוק, אותיות סופיות, מירכאות) ובודק אם הלשון נמצאת
+#   (1) במקום המצוין (פרק,משנה / פרק,הלכה / דף) – "אומת";
+#   (2) שם, בהשמטת ו/י (כתיב מלא/חסר) – "אומת (כתיב)";
+#   (3) שם, בהתאמת מילים ≥ 85% לפי הסדר – "דומה (שינויי נוסח)";
+#   (4) במקום אחר באותו ספר – "נמצא במקום אחר: <ref>" (ייחוס לבדיקה);
+#   אחרת – "לא נמצא"; ספר שאין לו טקסט ב-data/texts – "אין טקסט".
+# ציטוט עם "…" או "..." – כל קטע נבדק בנפרד (כולם צריכים לעבור).
+#
+# פלט: data/quote_check.json (תוצאה לכל ציטוט + סיכום), work/verify_quote/report.md.
+# --apply: (א) בערכים – quote_from שכתוב בו "לא אומת" ושהציטוט שלו "אומת"/"אומת (כתיב)" במקומו – מוחלף
+#              ב"ספריא (<גרסה>) – אומת מול data/texts, 9.12.2026 (verify_quote)";
+#          (ב) ב-sources_map – status "לא אומת..." של ציטוט שאומת – "אומת – ספריא (data/texts, verify_quote) 9.12.2026";
+#          (ג) ב-lashon_verified – לכל ref שכל ציטוטיו אומתו: sefaria_check = {status, url, version}.
+# שימוש: python3 -I tools/verify_quote.py [--root .] [--apply] [--texts data/texts]
+import os, re, sys, json, glob, argparse, difflib, collections, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TODAY = '9.12.2026'
+
+GEM = dict(zip('אבגדהוזחטיכלמנסעפצקרשת', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400]))
+FINALS = str.maketrans('ךםןףץ', 'כמנפצ')
+
+
+def gem(w):
+    w = w.translate(FINALS).replace('"', '').replace("'", '').replace('״', '').replace('׳', '')
+    if not w or any(c not in GEM for c in w):
+        return None
+    return sum(GEM[c] for c in w)
+
+
+# שם עברי ← (קובץ משנה/ספר, קובץ גמרא)
+MISHNAH = {'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומא': 'Mishnah_Yoma', 'זבחים': 'Mishnah_Zevachim',
+           'מנחות': 'Mishnah_Menachot', 'ערכין': 'Mishnah_Arakhin', 'סוכה': 'Mishnah_Sukkah', 'שקלים': 'Mishnah_Shekalim',
+           'אבות': 'Pirkei_Avot', 'כלים': 'Mishnah_Kelim', 'מגילה': 'Mishnah_Megillah', 'ברכות': 'Mishnah_Berakhot',
+           'פסחים': 'Mishnah_Pesachim', 'סוטה': 'Mishnah_Sotah', 'עדויות': 'Mishnah_Eduyot', 'ראש השנה': 'Mishnah_Rosh_Hashanah',
+           'חגיגה': 'Mishnah_Chagigah', 'תענית': 'Mishnah_Taanit', 'מעילה': 'Mishnah_Meilah', 'פרה': 'Mishnah_Parah',
+           'חולין': 'Mishnah_Chullin', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim'}
+TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
+          'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
+          'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah'}
+BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
+         'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
+         'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
+         'ירמיהו': 'Jeremiah', 'שמואל א': 'I_Samuel', 'שמואל ב': 'II_Samuel', 'מלאכי': 'Malachi', 'עזרא': 'Ezra',
+         'נחמיה': 'Nehemiah', 'יואל': 'Joel', 'משלי': 'Proverbs'}
+RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
+          'כלי המקדש': 'Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+          'תמידין ומוספין': 'Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
+          'עבודת יום הכפורים': 'Mishneh_Torah,_Service_on_the_Day_of_Atonement',
+          'עבודת יום הכיפורים': 'Mishneh_Torah,_Service_on_the_Day_of_Atonement',
+          'ביאת מקדש': 'Mishneh_Torah,_Entering_the_Sanctuary',
+          'ביאת המקדש': 'Mishneh_Torah,_Entering_the_Sanctuary',
+          'מעשה הקרבנות': 'Mishneh_Torah,_Sacrificial_Procedure',
+          'מעשה הקורבנות': 'Mishneh_Torah,_Sacrificial_Procedure',
+          'פסולי המוקדשין': 'Mishneh_Torah,_Disqualified_Offerings'}
+NCH = {'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
+       'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6}
+SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
+
+NUM = r'[א-ת]{1,4}["\'׳״]?'
+
+
+def _alts(names):
+    return '|'.join(sorted((re.escape(n) for n in names), key=len, reverse=True))
+
+
+RX_RAMBAM = re.compile(r'(?:רמב"ם\s*,?\s*)?(?:הלכות\s+|הל\'\s*)?(?P<h>' + _alts(RAMBAM) + r')\s+(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?')
+RX_BOOK = re.compile(r'(?<![א-ת])(?:משנה\s+|בבלי\s+|מסכת\s+)?(?P<book>' + _alts(set(MISHNAH) | set(TALMUD) | set(BIBLE)) + r')\s+(?P<c>' + NUM + r')\s*(?:(?P<amud>[.:])|[,]\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?)')
+
+
+def norm_ref_text(s):
+    return s.replace('״', '"').replace('׳', "'").replace('־', ' ')
+
+
+COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
+                     r'זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
+
+
+def parse_ref(ref, texts):
+    """רשימת יעדים [(file, kind, locs, label)] – kind: chapters/dafs; locs: רשימת (chapter_key, index|None)."""
+    if not ref:
+        return []
+    r = norm_ref_text(ref)
+    if COMMENT.search(r):
+        return 'פרשן'
+    # "תמיד ג,ז; ה,ו; א,ד" – המשך באותו ספר
+    r = re.sub(r'(?P<book>' + _alts(set(MISHNAH) | set(TALMUD) | set(BIBLE) | set(RAMBAM)) + r')\s+(?P<rest>' + NUM + r'\s*,\s*' + NUM + r'(?:\s*[;]\s*' + NUM + r'\s*,\s*' + NUM + r')+)',
+               lambda m: '; '.join(m.group('book') + ' ' + x.strip() for x in m.group('rest').split(';')), r)
+    out = []
+    for m in RX_RAMBAM.finditer(r):
+        c, a, b = gem(m.group('c')), gem(m.group('a')), gem(m.group('b') or '') if m.group('b') else None
+        if not c or not a:
+            continue
+        locs = [(str(c), i) for i in range(a, (b or a) + 1)] if (not b or b >= a) else [(str(c), a)]
+        out.append((RAMBAM[m.group('h')], 'chapters', locs, m.group(0)))
+    if out:
+        return out
+    for m in RX_BOOK.finditer(r):
+        book, c = m.group('book'), gem(m.group('c'))
+        if not c:
+            continue
+        if m.group('amud'):
+            if book in TALMUD:
+                out.append((TALMUD[book], 'dafs', [(f"{c}{'a' if m.group('amud') == '.' else 'b'}", None)], m.group(0)))
+            continue
+        a = gem(m.group('a'))
+        b = gem(m.group('b')) if m.group('b') else None
+        if not a:
+            continue
+        if book in BIBLE:
+            out.append((BIBLE[book], 'chapters', [(str(c), i) for i in range(a, (b or a) + 1)] if (not b or b >= a) else [(str(c), a)], m.group(0)))
+            continue
+        mfile = MISHNAH.get(book)
+        nch = max(len(texts.get(mfile, {}).get('chapters', {})) if mfile in texts else 0, NCH.get(book, 0)) or 99
+        is_daf = book in TALMUD and c > nch
+        if is_daf and m.group('a') in ('א', 'ב'):
+            locs = [(f"{c}{'a' if m.group('a') == 'א' else 'b'}", None)]
+            if b == 2 and m.group('a') == 'א':
+                locs.append((f'{c}b', None))
+            out.append((TALMUD[book], 'dafs', locs, m.group(0)))
+        elif mfile:
+            out.append((mfile, 'chapters', [(str(c), i) for i in range(a, (b or a) + 1)] if (not b or b >= a) else [(str(c), a)], m.group(0)))
+    return out
+
+
+NIQQUD = re.compile(r'[֑-ֽֿ-ׇ]')
+
+
+def norm(s, ktiv=False):
+    s = re.sub(r'<[^>]+>', ' ', s or '')
+    s = s.replace('־', ' ').replace('־', ' ')
+    s = NIQQUD.sub('', s)
+    s = s.translate(FINALS)
+    s = re.sub(r'[^א-ת\s]', ' ', s)
+    if ktiv:
+        s = re.sub(r'ימ(?![א-ת])', 'ינ', s)   # עולים/עולין – לשון חכמים
+        s = re.sub(r'[וי]', '', s)
+    return ' '.join(s.split())
+
+
+def load_texts(tdir):
+    texts = {}
+    for f in glob.glob(os.path.join(tdir, '*.json')):
+        try:
+            texts[os.path.basename(f)[:-5]] = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            pass
+    return texts
+
+
+def flat(x):
+    if isinstance(x, list):
+        return ' '.join(flat(y) for y in x)
+    return x if isinstance(x, str) else ''
+
+
+def segments(t, file, kind, locs):
+    """טקסט היעד (מנורמל בהמשך) לכל loc."""
+    d = t.get(kind, {})
+    res = []
+    for ch, i in locs:
+        v = d.get(ch)
+        if v is None:
+            continue
+        if i is None:
+            res.append(flat(v))
+        elif isinstance(v, list) and 0 < i <= len(v):
+            res.append(flat(v[i - 1]))
+    return ' '.join(res)
+
+
+def sefaria_ref(file, kind, locs):
+    ch, i = locs[0]
+    return f'{file}.{ch}' + (f'.{i}' if i else '')
+
+
+def heb_num(n):
+    out = ''
+    for v, ch in sorted(((v, c) for c, v in GEM.items()), reverse=True):
+        while n >= v:
+            if n in (15, 16):
+                return out + ('טו' if n == 15 else 'טז')
+            out += ch
+            n -= v
+    return out
+
+
+def fuzzy(q, t):
+    qt, tt = q.split(), t.split()
+    if not qt or not tt:
+        return 0.0
+    sm = difflib.SequenceMatcher(None, qt, tt, autojunk=False)
+    return sum(b.size for b in sm.get_matching_blocks()) / len(qt)
+
+
+def check_piece(piece, tgt_text, whole_book):
+    q, t = norm(piece), norm(tgt_text)
+    if not q:
+        return 'ריק', None
+    if q in t:
+        return 'אומת', None
+    if norm(piece, True) in norm(tgt_text, True):
+        return 'אומת (כתיב)', None
+    if len(q.split()) >= 3 and fuzzy(norm(piece, True), norm(tgt_text, True)) >= 0.85:
+        return 'דומה (שינויי נוסח)', None
+    for loc, txt in whole_book:
+        if q in norm(txt) or norm(piece, True) in norm(txt, True):
+            return 'נמצא במקום אחר', loc
+    return 'לא נמצא', None
+
+
+def book_units(t, kind):
+    for ch, v in t.get(kind, {}).items():
+        if kind == 'dafs':
+            yield ch, flat(v)
+        elif isinstance(v, list):
+            for i, x in enumerate(v, 1):
+                yield f'{ch}.{i}', flat(x)
+
+
+RANK = ['אומת', 'אומת (כתיב)', 'אומת בפרק (מספור הלכה שונה)', 'דומה (שינויי נוסח)', 'נמצא במקום אחר', 'לא נמצא', 'ריק']
+
+
+def verify(quote, ref, texts):
+    targets = parse_ref(ref, texts)
+    if targets == 'פרשן':
+        return {'status': 'פרשן – לא נבדק'}
+    if not targets:
+        return {'status': 'אין מראה מקום מזוהה'}
+    have = [tg for tg in targets if tg[0] in texts]
+    if not have:
+        return {'status': 'אין טקסט', 'books': sorted({tg[0] for tg in targets})}
+    if any(COMMENT.search(x) for x in re.findall(r'\(([^)]*)\)', quote)):
+        return {'status': 'פרשן – לא נבדק'}
+    quote = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', quote)
+    # "…", "..." וגם " - " / " – " (מקף מוקף רווחים) – סימני השמטה בציטוטי הפרויקט: כל קטע נבדק לחוד
+    pieces = [p for p in re.split(r'\s*(?:…|\.\.\.)\s*|\s+[-–—]\s+', quote) if norm(p)]
+    best = None
+    for file, kind, locs, label in have:
+        t = texts[file]
+        tgt = segments(t, file, kind, locs)
+        # בגמרא – גם העמוד הסמוך (ציטוט שגולש מעמוד לעמוד)
+        if kind == 'dafs':
+            n = int(re.match(r'\d+', locs[0][0]).group())
+            tgt += ' ' + ' '.join(flat(t['dafs'].get(k, '')) for k in (f'{n}a', f'{n}b', f'{n + 1}a'))
+        units = list(book_units(t, kind))
+        res = [check_piece(p, tgt, units) for p in pieces]
+        st = max((r[0] for r in res), key=RANK.index) if res else 'ריק'
+        other = [r[1] for r in res if r[1]]
+        if st == 'נמצא במקום אחר' and kind == 'chapters' and file.startswith('Mishneh_Torah') and all(
+                (o or '').split('.')[0] == locs[0][0] for o in other) and all(r[0] in ('אומת', 'אומת (כתיב)', 'נמצא במקום אחר') for r in res):
+            st = 'אומת בפרק (מספור הלכה שונה)'
+        cand = {'status': st, 'sefaria': sefaria_ref(file, kind, locs), 'url': SEFARIA_URL.format(sefaria_ref(file, kind, locs)),
+                'version': (t.get('versions') or [[None]])[0][0], 'matched_ref': label}
+        if other:
+            cand['found_at'] = f'{file}.{other[0]}'
+        if best is None or RANK.index(cand['status']) < RANK.index(best['status']):
+            best = cand
+    return best
+
+
+def walk(o, path=''):
+    if isinstance(o, dict):
+        yield path, o
+        for k, v in o.items():
+            yield from walk(v, f'{path}/{k}' if path else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from walk(v, f'{path}/{i}' if path else str(i))
+
+
+QKEY = re.compile(r'^quote(?:_short|\d*)$')
+
+
+def collect(root):
+    items = []
+    for f in sorted(glob.glob(os.path.join(root, 'entries', '*.json'))):
+        if f.endswith('bundle.json'):
+            continue
+        d = json.load(open(f, encoding='utf-8'))
+        for path, o in walk(d):
+            ref = o.get('ref') or o.get('source_ref') or o.get('source')
+            for k, v in o.items():
+                if QKEY.match(k) and isinstance(v, str) and v.strip():
+                    items.append({'file': os.path.relpath(f, root), 'path': f'{path}/{k}', 'ref': ref, 'quote': v})
+    lv = json.load(open(os.path.join(root, 'data', 'lashon_verified.json'), encoding='utf-8'))
+    for ref, o in lv.get('refs', {}).items():
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if QKEY.match(k) and isinstance(v, str) and v.strip():
+                    items.append({'file': 'data/lashon_verified.json', 'path': f'refs/{ref}/{k}', 'ref': ref, 'quote': v})
+    sp = os.path.join(root, 'data', 'sources_map.json')
+    if os.path.exists(sp):
+        sm = json.load(open(sp, encoding='utf-8'))
+        for eid, e in sm.get('entries', {}).items():
+            for i, q in enumerate(e.get('quotes', []) or []):
+                if isinstance(q, dict) and isinstance(q.get('quote'), str):
+                    items.append({'file': 'data/sources_map.json', 'path': f'entries/{eid}/quotes/{i}/quote', 'ref': q.get('ref'), 'quote': q['quote']})
+    return items
+
+
+def get_parent(d, path):
+    parts = path.split('/')[:-1]
+    o = d
+    for p in parts:
+        o = o[int(p)] if isinstance(o, list) else o[p]
+    return o
+
+
+def apply(root, items):
+    ok = {'אומת', 'אומת (כתיב)'}
+    changed = collections.Counter()
+    byfile = collections.defaultdict(list)
+    for it in items:
+        byfile[it['file']].append(it)
+    for f, its in byfile.items():
+        p = os.path.join(root, f)
+        d = json.load(open(p, encoding='utf-8'))
+        n = 0
+        if f.startswith('entries/'):
+            for it in its:
+                if it['result']['status'] not in ok:
+                    continue
+                o = get_parent(d, it['path'])
+                qf = o.get('quote_from', '')
+                if isinstance(qf, str) and re.search(r'לא\s+אומת', qf):
+                    o['quote_from'] = f"ספריא ({it['result'].get('version') or 'נוסח ספריא'}) – אומת מול data/texts, {TODAY} (verify_quote)"
+                    if not o.get('url') or 'sefaria' not in o.get('url', ''):
+                        o.setdefault('url_sefaria', it['result']['url'])
+                    n += 1
+        elif f == 'data/sources_map.json':
+            for it in its:
+                if it['result']['status'] not in ok:
+                    continue
+                o = get_parent(d, it['path'])
+                if re.search(r'לא\s+אומת', o.get('status', '')):
+                    o['status'] = f"אומת – ספריא (data/texts, verify_quote) {TODAY}"
+                    n += 1
+        elif f == 'data/lashon_verified.json':
+            per = collections.defaultdict(list)
+            for it in its:
+                per[it['ref']].append(it['result'])
+            for ref, rs in per.items():
+                o = d['refs'][ref]
+                st = max((r['status'] for r in rs), key=lambda s: RANK.index(s) if s in RANK else 99)
+                o['sefaria_check'] = {'status': st, 'url': rs[0].get('url'), 'version': rs[0].get('version'),
+                                      'on': f'{TODAY} (verify_quote, לילה כא)'}
+                if rs[0].get('found_at'):
+                    o['sefaria_check']['found_at'] = rs[0]['found_at']
+                n += 1
+        if n:
+            with open(p, 'w', encoding='utf-8') as fh:
+                json.dump(d, fh, ensure_ascii=False, indent=1)
+                fh.write('\n')
+            changed[f] = n
+    return changed
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--texts', default=None)
+    ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--out', default=None)
+    a = ap.parse_args(argv)
+    texts = load_texts(a.texts or os.path.join(a.root, 'data', 'texts'))
+    items = collect(a.root)
+    for it in items:
+        it['result'] = verify(it['quote'], it['ref'], texts)
+    summ = collections.Counter(it['result']['status'] for it in items)
+    by_file = collections.defaultdict(collections.Counter)
+    for it in items:
+        by_file[it['file'].split('/')[0] if it['file'].startswith('entries') else it['file']][it['result']['status']] += 1
+    rep = {'tool': 'verify_quote (T-198)', 'generated': datetime.date.today().isoformat(), 'texts': sorted(texts),
+           'summary': dict(summ), 'by_source': {k: dict(v) for k, v in by_file.items()}, 'items': items}
+    with open(a.out or os.path.join(a.root, 'data', 'quote_check.json'), 'w', encoding='utf-8') as fh:
+        json.dump(rep, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+    wd = os.path.join(a.root, 'work', 'verify_quote')
+    os.makedirs(wd, exist_ok=True)
+    lines = ['# אימות ציטוטים מול data/texts (ספריא) – verify_quote', '', f'ספרים: {len(texts)} · ציטוטים: {len(items)}', '',
+             '| סטטוס | מספר |', '|---|---|'] + [f'| {k} | {v} |' for k, v in summ.most_common()] + ['', '## לא אומת / לבדיקה', '',
+             '| קובץ | נתיב | מראה מקום | ציטוט | סטטוס |', '|---|---|---|---|---|']
+    for it in items:
+        st = it['result']['status']
+        if st not in ('אומת', 'אומת (כתיב)'):
+            lines.append(f"| {it['file']} | {it['path']} | {it['ref'] or ''} | {it['quote'][:60]} | {st} {it['result'].get('found_at', '')} |")
+    open(os.path.join(wd, 'report.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    print('verify_quote:', len(items), 'ציטוטים –', ', '.join(f'{k} {v}' for k, v in summ.most_common()))
+    if a.apply:
+        ch = apply(a.root, items)
+        print('apply:', dict(ch))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
