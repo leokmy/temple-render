@@ -1,0 +1,90 @@
+[
+ {
+  "file": "TF_25_nesachim_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 116.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 43.2,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_25_nesachim_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.4,
+  "clipped": 0.17,
+  "crushed": 99.83,
+  "std": 10.6,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 99.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V51_gazit_north_ext.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 39.6,
+  "levels": 54,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_gazit_north_ext_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

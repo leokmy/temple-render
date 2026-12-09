@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V51_shechita_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 30.3,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_shechita_north_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 21.9,
+  "clipped": 8.58,
+  "crushed": 91.42,
+  "std": 71.4,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (22)",
+   "פיקסלים שרופים 8.6%",
+   "פיקסלים שחורים 91.4%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

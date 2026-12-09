@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V51_ULAM_full_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.0,
+  "clipped": 0.0,
+  "crushed": 0.27,
+  "std": 46.0,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_ULAM_full_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.5,
+  "clipped": 0.21,
+  "crushed": 99.79,
+  "std": 11.7,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 99.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

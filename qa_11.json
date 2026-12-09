@@ -1,0 +1,48 @@
+[
+ {
+  "file": "TF_23_evarim_mizbeach_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 52.7,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_23_evarim_mizbeach_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 4.2,
+  "clipped": 1.63,
+  "crushed": 98.37,
+  "std": 32.3,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (4)",
+   "פיקסלים שחורים 98.4%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 1.6%"
+  ],
+  "ok": false
+ }
+]
