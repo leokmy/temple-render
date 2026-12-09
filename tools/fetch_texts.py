@@ -119,7 +119,9 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Tosafot_Yom_Tov_on_Mishnah_Middot.3.6', 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.6.4',
           # T-570–T-573 (סוכן ג, לילה כז): בניין הורדוס (heichal), קומת אדם (M111), טעם ביטול עשרת הדברים, אבן משכית (hishtachavaya)
           'Bava_Batra.3b', 'Bava_Batra.4a', 'Eruvin.48a', 'Rashi_on_Berakhot.12a',
-          'Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations.6', 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.5']
+          'Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations.6', 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.5',
+          # T-623 (סוכן ג, לילה ל): "טלטלה גבר" (ישעיה כב,יז) אינו ביומא כ,ב–כא,א – הדרשה בסנהדרין כו,א; ורש"י על יומא כ,ב ומה,א (T-619)
+          'Sanhedrin.26a', 'Sanhedrin.26b', 'Rashi_on_Isaiah.22.17', 'Rashi_on_Yoma.20b', 'Rashi_on_Yoma.45a', 'Rashi_on_Sanhedrin.26a']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
@@ -139,10 +141,12 @@ if only and 'single' in only:
     # תיעוד הקישורים שנמצאו (כותרות בלבד) – data/texts/single_diag.json.
     COLL = {'Melekhet_Shlomo': ['Melekhet Shlomo', 'Melechet Shlomo', 'Meleches Shlomo', 'מלאכת שלמה'],
             'Boaz': ['Boaz', 'בועז'], 'Yachin': ['Yachin', 'יכין'], 'Tosafot_Yom_Tov': ['Tosafot Yom Tov', 'תוספות יום טוב'],
-            'Bartenura': ['Bartenura', 'ברטנורא'], 'Rashi': ['Rashi', 'רש"י']}
+            'Bartenura': ['Bartenura', 'ברטנורא'], 'Rashi': ['Rashi', 'רש"י'],
+            # T-619 (סוכן ג, לילה ל): נושאי הכלים על תמידין ומוספין י,ז – דרך הקישורים של ההלכה
+            'Kessef_Mishneh': ['Kessef Mishneh', 'Kesef Mishneh', 'כסף משנה'], 'Lechem_Mishneh': ['Lechem Mishneh', 'לחם משנה']}
     diag = {}
     for ref in [r for r in out if out[r].get('missing')]:   # גם מראי מקום שכבר סומנו missing בריצה קודמת (אינם ב-single_needed)
-        m = re.match(r'^(Melekhet_Shlomo|Boaz|Yachin|Tosafot_Yom_Tov|Bartenura|Rashi)_on_(.+)\.(\d+)\.(\d+)$', ref)
+        m = re.match(r'^(Melekhet_Shlomo|Boaz|Yachin|Tosafot_Yom_Tov|Bartenura|Rashi|Kessef_Mishneh|Lechem_Mishneh)_on_(.+)\.(\d+)\.(\d+)$', ref)
         if not m: continue
         base = f'{m.group(2)}.{m.group(3)}.{m.group(4)}'
         try:
