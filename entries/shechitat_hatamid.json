@@ -247,11 +247,7 @@
   "shaar_haheichal",
   "bigdei_kohen_hedyot",
   "ben_arza",
-  {
-   "id": "lishkat_hatlaim",
-   "title": "לשכת הטלאים",
-   "status": "מתוכנן"
-  }
+  "lishkat_hatlaim"
  ],
  "sources_checked": [
   {
