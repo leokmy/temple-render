@@ -231,7 +231,9 @@ def film_final_check(F, N, c):
 def host_of(plan, W, n):
     """התחנה המוצגת שהקול של תחנה n נשמע מעליה (לכתובית בלי דימוי – התחנה של השוט שמתחתיה)."""
     if W[n]['kind'] == 'shots': return n
-    return next(r['station_n'] for r in plan['rows'] if r['shot'] == W[n]['shots'][0])
+    # T-453 (סוכן ג, לילה כא): כרטיס טקסט בלי שוט מתחתיו (over_shot=null, T-447) – התחנה של השוט שבזמן הכרטיס
+    r = next((r for r in plan['rows'] if r['shot'] == W[n]['shots'][0]), None) or shot_at(plan, W[n]['t0'])
+    return r['station_n']
 
 
 TAIL = 0.6
@@ -270,9 +272,14 @@ def retime(plan, W, S, sug, wps):
     ends = {}
     for r in P['rows']: ends[r['station_n']] = max(ends.get(r['station_n'], 0), r['end'])
     for o in P.get('overlays', []):
-        r = next(x for x in P['rows'] if x['shot'] == o['over_shot']); h = r['station_n']
+        r = next((x for x in P['rows'] if x['shot'] == o['over_shot']), None)
+        if r is None:   # T-453: כרטיס בלי שוט מתחתיו (over_shot=null) – לפי השוט שבזמן הכרטיס בתסריט הישן
+            r0 = shot_at(plan, o['at']); r = next(x for x in P['rows'] if x['shot'] == r0['shot']); base = old[r0['shot']]
+        else:
+            base = old[o['over_shot']]
+        h = r['station_n']
         talk = sum(len(words(s['text'])) / wps + GAP + float(s.get('pause_after', 0) or 0) for s in S if s['station'] == o['station_n'])
-        o['at'] = round(r['start'] + (o['at'] - old[o['over_shot']]) * f[h], 3)
+        o['at'] = round(r['start'] + (o['at'] - base) * f[h], 3)
         o['dur'] = round(min(max(o['dur'] * f[h], talk + LEAD), ends[h] - o['at']), 3)
     P['film_seconds'] = round(t, 3); P['retimed_by'] = 'narration_sync'
     return P
