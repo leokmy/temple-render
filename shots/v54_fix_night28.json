@@ -13,7 +13,7 @@
   ],
   "lens": 22,
   "scene_time": "night",
-  "exposure": 3.0,
+  "exposure": 4.0,
   "lamps_state": "before",
   "depth": true,
   "masks": [
@@ -36,7 +36,7 @@
   ],
   "lens": 16,
   "scene_time": "night",
-  "exposure": 3.0,
+  "exposure": 4.0,
   "lamps_state": "before",
   "depth": true,
   "masks": [
@@ -59,7 +59,7 @@
   ],
   "lens": 24,
   "scene_time": "night",
-  "exposure": 3.2,
+  "exposure": 4.3,
   "lamps_state": "before",
   "depth": true,
   "masks": [
@@ -98,9 +98,9 @@
      -71.0,
      8.0
     ],
-    "rot": 0
+    "rot": 180
    }
   ],
-  "note": "T-564: תמיד א,ד \"ולא נר בידו, אלא מהלך לאור המערכה\" – כהן אחד עולה בכבש מגבו, בלי אבוקה; האור מן המערכה (fix: rot 0 – מגבו; פחות שמיים)"
+  "note": "T-564: תמיד א,ד \"ולא נר בידו, אלא מהלך לאור המערכה\" – כהן אחד עולה בכבש מגבו, בלי אבוקה; האור מן המערכה (rot 180 = פניו צפונה, אל המזבח – מגבו מן המצלמה; rot 0 נבדק ופניו אל המצלמה)"
  }
 ]
