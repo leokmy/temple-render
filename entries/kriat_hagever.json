@@ -210,11 +210,7 @@
   "lishkat_hagazit",
   "duchan",
   "tamid_shel_shachar",
-  {
-   "id": "avodat_yom_hakippurim",
-   "title": "עבודת יום הכיפורים",
-   "status": "מתוכנן"
-  },
+  "avodat_yom_hakippurim",
   "kolot_yericho"
  ],
  "sources_checked": [

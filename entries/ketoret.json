@@ -223,11 +223,7 @@
   "maarachot",
   "tamid_shel_shachar",
   "birkat_kohanim",
-  {
-   "id": "avodat_yom_hakippurim",
-   "title": "עבודת יום הכיפורים",
-   "status": "מתוכנן"
-  },
+  "avodat_yom_hakippurim",
   "kolot_yericho",
   "machta",
   "seder_haavoda_rambam",
