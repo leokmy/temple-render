@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T336_payis2_low_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 161.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 50.7,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "file": "T336_kriat_shema_in_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 19.8,
+  "clipped": 0.0,
+  "crushed": 14.28,
+  "std": 20.0,
+  "levels": 60,
+  "black_corners": [
+   "bl"
+  ],
+  "fail": [
+   "חשוך מדי (20)",
+   "פיקסלים שחורים 14.3%",
+   "פינה שחורה: bl"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
