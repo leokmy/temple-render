@@ -1,0 +1,19 @@
+[
+ {
+  "file": "D461_TF_04_kiyor1_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 75.1,
+  "clipped": 0.0,
+  "crushed": 2.22,
+  "std": 41.5,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
