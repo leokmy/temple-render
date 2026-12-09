@@ -5,6 +5,7 @@
 # כותב:
 #   avoda_path.json  – 26 תחנות "סדר העבודה" מ-data/avoda_path.json (מודל v38+), עם המצלמה של כל תחנה מ-shots/avoda_path.json
 #   avoda_time.json  – ציר הזמן מ-data/avoda_timeline.json (דקות מעלות השחר; העוגנים עם מקור). הזריקה – טקסט בלבד.
+#   figure_census.json – "מפקד הדמויות" (גרסה 33, T-344; tools/tour_census.py) – גוש figureCensus.
 #   info.json        – info.json של הסיור + מפתחות חדשים לעצמים של v39 (בית המוקד ולשכותיו, הפשפש, השערים, שש הלשכות).
 # כל מספר בטקסטים כאן לקוח מ-data/measures.json או מסומן "מידת מודל" כפי שנרשם בסקריפט הבנייה של המודל.
 import json, sys, os
@@ -196,10 +197,24 @@ json.dump(dict(title=tr_['title'], model=tr_['model'], timing=tr_['timing'], tot
           open(os.path.join(out, 'route_track.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('route stations', len(rst), 'total', tr_['film_seconds'])
 
+# ---- גרסה 33 (9.12, לילה יג, T-344): "מפקד הדמויות" – כל הדמויות במודל (tools/figure_census.py → work/figure_census/report.json)
+# עם התחנה בסדר העבודה, כיוון הפנים והמקור (data/figure_stations.json); כהנים ולויים בצבעים שונים; בלי סמן לזורק ולמזרק (אין דם).
+# הבנייה והבדיקות – tools/tour_census.py (בדיקה: tools/test_tour_census.py). הדוח חסר → מריצים את המפקד (צריך את work/model.blend).
+sys.path.insert(0, os.path.join(R, 'tools'))
+import tour_census
+cp = os.path.join(R, 'work', 'figure_census', 'report.json')
+if not os.path.exists(cp):
+    subprocess.run([sys.executable, '-I', os.path.join(R, 'tools', 'figure_census.py'), '--out', os.path.dirname(cp), '--no-png'], check=True, stdout=subprocess.DEVNULL)
+fc_ = tour_census.build(json.load(open(cp)), J('data/figure_stations.json'), ap, ENTRY_IDS)
+assert fc_['fails'] == 0, 'figure_census has FAIL – fix the model before publishing the layer'
+assert not fc_['missing_entries'], ('census entries missing in entries/', fc_['missing_entries'])
+json.dump(fc_, open(os.path.join(out, 'figure_census.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('figure census', fc_['counts'], 'groups', len(fc_['groups']))
+
 if HTML:
     html = open(HTML, encoding='utf-8').read()
     BLK = {'avodaPath': 'avoda_path.json', 'avodaTime': 'avoda_time.json', 'narrationTamid': 'narration_tamid.json',
-           'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json'}
+           'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json', 'figureCensus': 'figure_census.json'}
     def put(html, bid, txt):
         txt = txt.replace('</', '<\\/')
         pat = re.compile(r'(<script type="application/json" id="' + bid + r'">)(.*?)(</script>)', re.S)

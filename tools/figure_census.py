@@ -406,7 +406,7 @@ def main(a):
     res, sta = run(data, table)
     ver = open(os.path.join(ROOT, 'models', 'VERSION')).read().strip() if os.path.exists(os.path.join(ROOT, 'models', 'VERSION')) else '?'
     json.dump(table_out(data['figures'], sta, table), open(os.path.join(out, 'figure_stations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    figrows = [dict(name=f['name'], col=f['col'], pos=f['loc'], facing=dirname(facing(f['rz'])), station=sta[f['name']][0], via=sta[f['name']][1]) for f in data['figures']]
+    figrows = [dict(name=f['name'], col=f['col'], pos=f['loc'], facing=dirname(facing(f['rz'])), rz=f['rz'], station=sta[f['name']][0], via=sta[f['name']][1]) for f in data['figures']]
     json.dump(dict(tool='figure_census', model=ver, checks=res, figures=figrows), open(os.path.join(out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if '--no-png' not in a:
         from drawlib import to_png
