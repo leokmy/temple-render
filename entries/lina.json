@@ -75,10 +75,8 @@
    "ref": "תוספות יום טוב, יומא ג,י",
    "point": "השיקוע בגלגל נועד גם להשמיע קול סמוך לעלות השחר – הייחוס למפרש לא אומת.",
    "quote_short": "הוי השקוע בגלגל להשמיע הקול שהוא סמוך לעלות השחר",
-   "quote_from": "ספריא (Mishnah, ed. Romm, Vilna 1913) – אומת מול data/texts/single_refs.json, 9.12.2026 (verify_quote, T-523)",
-   "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%99%D7%95%D7%9E%D7%90_%D7%92_%D7%99",
-   "url_sefaria": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.3.10?lang=he",
-   "verify_note": "לילה כה (סוכן ג): הייחוס הקודם \"כנראה תפארת ישראל\" – תוקן: הלשון נמצאה בתוספות יום טוב על יומא ג,י"
+   "quote_from": "ספריא (Mishnah, ed. Romm, Vilna 1913) – אומת מול data/texts/single_refs.json, 9.12.2026 (verify_quote, T-523); הייחוס תוקן בלילה כה – קודם \"כנראה תפארת ישראל\"",
+   "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.3.10?lang=he"
   },
   {
    "level": "הכרעה",

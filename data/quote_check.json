@@ -80,7 +80,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 671,
+  "אומת": 667,
   "זוהר – ממלכת הזוהר": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
@@ -100,7 +100,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 441,
+   "אומת": 437,
    "זוהר – ממלכת הזוהר": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
@@ -321,58 +321,6 @@
    "result": {
     "status": "זוהר – ממלכת הזוהר",
     "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
-   }
-  },
-  {
-   "file": "entries/asara_nisim.json",
-   "path": "disputes/0/views/1/quote_short",
-   "ref": "יומא כא,א",
-   "quote": "פסולי תלתא הוו? חשבינהו בחד",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.21a",
-    "url": "https://www.sefaria.org/Yoma.21a?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא כא,א"
-   }
-  },
-  {
-   "file": "entries/asara_nisim.json",
-   "path": "disputes/1/views/0/quote_short",
-   "ref": "יומא כא,ב",
-   "quote": "רבוצה כארי",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.21b",
-    "url": "https://www.sefaria.org/Yoma.21b?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא כא,ב"
-   }
-  },
-  {
-   "file": "entries/asara_nisim.json",
-   "path": "disputes/1/views/1/quote_short",
-   "ref": "יומא כא,ב; M074",
-   "quote": "אני ראיתיה, ורבוצה ככלב",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.21b",
-    "url": "https://www.sefaria.org/Yoma.21b?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא כא,ב"
-   }
-  },
-  {
-   "file": "entries/asara_nisim.json",
-   "path": "disputes/2/views/1/quote_short",
-   "ref": "יומא כא,ב",
-   "quote": "אלו חמשה דברים שהיו בין מקדש ראשון למקדש שני",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.21b",
-    "url": "https://www.sefaria.org/Yoma.21b?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא כא,ב"
    }
   },
   {
