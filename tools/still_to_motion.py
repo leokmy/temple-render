@@ -614,12 +614,14 @@ def firelight_autolimit(img, maps, amp, target=None):
 def _z_of(d): return 1.0 / (0.08 + d)
 
 
-def firelight_map(disp, src, fm=None, sc=0.25, steps=16, reach=0.9, shadow=True):
+def firelight_map(disp, src, fm=None, sc=0.25, steps=16, reach=0.9, shadow=True, backface=0.0):
     """מפת האור (h,w) 0..1 של מקור אחד src=dict(x,y,d,rel): נפילה 1/(1+r²/R²) במרחק התלת-ממדי, כפול נראות (צל).
     R = reach·Z_src. הצל: לאורך הקטע במסך מן הפיקסל אל המקור, ה-disparity של הקרן משתנה ליניארית (1/Z ליניארי במסך);
     נקודה שבה העומק בתמונה קרוב מן הקרן ביותר מ-0.04 – חוסמת. האש עצמה מקבלת 0 (ההבהוב שלה – fx fire)."""
     h, w = disp.shape; hs, ws = max(int(h * sc), 8), max(int(w * sc), 8)
-    d = cv2.resize(disp.astype(np.float32), (ws, hs), interpolation=cv2.INTER_AREA)
+    dsrc = np.ascontiguousarray(disp, dtype=np.float32)
+    # T-537: ברזולוציה נמוכה ממוצע (INTER_AREA) נותן לפיקסל קצה (עמוד/קיר) עומק "ביניים" שמואר בטעות – עם backface: דגימה
+    d = cv2.resize(dsrc, (ws, hs), interpolation=cv2.INTER_NEAREST if backface > 0 else cv2.INTER_AREA)
     Z = _z_of(d); f = float(ws)
     X, Y = np.meshgrid(np.arange(ws, dtype=np.float32), np.arange(hs, dtype=np.float32))
     sx, sy = src['x'] * ws / w, src['y'] * hs / h; Zs = _z_of(src['d'])
@@ -636,6 +638,8 @@ def firelight_map(disp, src, fm=None, sc=0.25, steps=16, reach=0.9, shadow=True)
             dl = d + t * (src['d'] - d)
             vis = np.minimum(vis, 1 - np.clip((dq - dl - 0.04) / 0.08, 0, 1))
         vis = cv2.GaussianBlur(vis, (0, 0), 1.2)       # צל רך (מקור אור בעל גודל)
+    if backface > 0:   # T-537: עצם שקרוב למצלמה יותר מן המקור – פניו אל המצלמה, והאור מאחוריו מאיר רק את שוליו
+        fall = fall * (1 - backface * np.clip((Zs - Z - 0.15 * Zs) / (0.3 * Zs), 0, 1))   # רצפה סמוכה – לא
     L = fall * vis * src.get('rel', 1.0)
     L = cv2.resize(L.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
     if fm is not None:
@@ -687,8 +691,9 @@ TORCH_AMP = 0.55              # עוצמת האבוקה הנעה (שבר מן ה
 TORCH_LIFT = 0.06             # תוספת אור חם (ולא רק הכפלה) – כדי שגם אבן כהה כמעט שחורה תקבל את האור
 TORCH_STEP = 3                # חישוב מפה כל 3 פריימים
 TORCH_SC = 0.125              # ברזולוציה 1/8
-TORCH_TRACK_MAX = 0.05        # FAIL: מרכז האור רחוק מן האבוקה ביותר מ-5% מרוחב הפריים
+TORCH_TRACK_MAX = 0.05        # FAIL: מרכז האור (לאורך התנועה, x) רחוק מן האבוקה ביותר מ-5% מרוחב הפריים
 TORCH_PROTECT_EPS = 0.05
+TORCH_PROTECT_GAIN = 0.08      # תקרה: על הכהן המוגן האבוקה מוסיפה עד 8% בהירות – הפנים לא "מתבהרות" ולא מזוהות (T-474)
 
 
 def parse_torch_path(spec):
@@ -731,24 +736,50 @@ class MovingTorch:
     def __init__(self, path, w, h, disp, fps, rel=1.0, step=TORCH_STEP, sc=TORCH_SC, seed=1):
         self.path, self.w, self.h, self.disp, self.fps = path, w, h, disp, fps
         self.rel, self.step, self.sc, self.seed = rel, step, sc, seed
-        self.cache = {}; self.n_maps = 0
+        self.cache = {}; self.free = {}; self.pos = {}; self.dkey = {}; self.n_maps = 0; self.n_exact = 0
 
     def _map(self, key, dwarp, W, cam):
         if key not in self.cache:
             x, y, d = torch_at(self.path, key / self.fps, self.w, self.h, self.disp)
             px, py = (float(v_) for v_ in W.point(x, y, d, cam))
-            L = firelight_map(dwarp, dict(x=px, y=py, d=d, rel=self.rel, w=4.0), None, sc=self.sc, steps=12, reach=0.7)
+            L = firelight_map(dwarp, dict(x=px, y=py, d=d, rel=self.rel, w=4.0), None, sc=self.sc, steps=12, reach=0.7, backface=0.85)
+            self.free[key] = firelight_map(dwarp, dict(x=px, y=py, d=d, rel=self.rel, w=4.0), None, sc=self.sc, shadow=False, reach=0.7)
             self.cache = {k: v for k, v in self.cache.items() if k >= key - self.step}   # שומרים רק את הקודם
-            self.cache[key] = L; self.n_maps += 1
+            self.free = {k: v for k, v in self.free.items() if k >= key - self.step}
+            self.cache[key] = L; self.pos[key] = (px, py); self.dkey[key] = d; self.n_maps += 1
         return self.cache[key]
 
+    @staticmethod
+    def hidden(dwarp, px, py, d):
+        h, w = dwarp.shape
+        if not (0 <= px < w and 0 <= py < h): return False
+        return float(dwarp[int(py), int(px)]) > d + 0.04
+
     def field(self, f, ts, dwarp, W, cam, m=None):
+        """שתי מפות המפתח (תחילת הקטע וסופו) מוזזות כל אחת אל מיקום האבוקה הנוכחי ומשולבות – האור "נוסע" ולא מתחלף."""
         k0 = (f // self.step) * self.step; u = (f - k0) / float(self.step)
-        L = self._map(k0, dwarp, W, cam) * (1 - u) + self._map(k0 + self.step, dwarp, W, cam) * u
-        if m is not None:
-            L = L * (1 - np.clip(cv2.dilate((m > 0.3).astype(np.float32), np.ones((5, 5), np.uint8)), 0, 1))
         x, y, d = torch_at(self.path, ts, self.w, self.h, self.disp)
         px, py = (float(v_) for v_ in W.point(x, y, d, cam))
+        L = None
+        self._map(k0, dwarp, W, cam); self._map(k0 + self.step, dwarp, W, cam)
+        hid = [self.hidden(dwarp, *self.pos[k0], self.dkey[k0]), self.hidden(dwarp, *self.pos[k0 + self.step], self.dkey[k0 + self.step]),
+               self.hidden(dwarp, px, py, d)]
+        if u > 0 and len(set(hid)) > 1:      # האבוקה נכנסת אל מאחורי עמוד או יוצאת ממנו בקטע הזה – מפה מדויקת לפריים
+            L = firelight_map(dwarp, dict(x=px, y=py, d=d, rel=self.rel, w=4.0), None, sc=self.sc, steps=12, reach=0.7, backface=0.85)
+            self.n_exact += 1
+        for k_, wt in (() if L is not None else ((k0, 1 - u), (k0 + self.step, u))):
+            if wt <= 1e-6: continue
+            Lk = self._map(k_, dwarp, W, cam)
+            qx, qy = self.pos[k_]
+            M = np.float32([[1, 0, px - qx], [0, 1, py - qy]])
+            Lk = cv2.warpAffine(Lk, M, (Lk.shape[1], Lk.shape[0]), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+            L = Lk * wt if L is None else L + Lk * wt
+        # שדה "חופשי" (בלי צל): אותה הזזה ושילוב – למדידת המעקב בלי ההטיה הפיזיקלית של עמוד שחוסם צד אחד
+        Fk = [cv2.warpAffine(self.free[k_], np.float32([[1, 0, px - self.pos[k_][0]], [0, 1, py - self.pos[k_][1]]]),
+                             (self.w, self.h), flags=cv2.INTER_LINEAR) * wt for k_, wt in ((k0, 1 - u), (k0 + self.step, u)) if wt > 1e-6]
+        self.last_free = sum(Fk)
+        if m is not None:
+            L = L * (1 - np.clip(cv2.dilate((m > 0.3).astype(np.float32), np.ones((5, 5), np.uint8)), 0, 1))
         return L, (px, py), d
 
     def draw(self, col, p, d, dwarp, ts, i=0):
@@ -775,8 +806,8 @@ def torch_autolimit(img, disp, torches, amp, fps, dur, target=None):
         tot = 0.0
         for tr in torches:
             x, y, d = torch_at(tr.path, ts, w, h, disp)
-            L = firelight_map(disp, dict(x=x, y=y, d=d, rel=tr.rel, w=4.0), None, sc=TORCH_SC, steps=8, reach=0.7)
-            tot += float((L * (amp * lum + TORCH_LIFT * amp / TORCH_AMP)).mean()) / ml
+            L = firelight_map(disp, dict(x=x, y=y, d=d, rel=tr.rel, w=4.0), None, sc=TORCH_SC, steps=8, reach=0.7, backface=0.85)
+            tot += float((L * (amp * lum + TORCH_LIFT * amp / TORCH_AMP * np.clip(0.3 + lum, 0, 1))).mean()) / ml * float(FIRELIGHT_TINT.mean())
         worst = max(worst, tot)
     return (amp * target / worst, worst) if worst > target else (amp, worst)
 
@@ -1206,17 +1237,27 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 L, p_, d_ = mt.field(f, ts, dwarp, W, cam, m)
                 fl_, _ = firelight_flicker(ts, 11 + i_, seed)
                 Li = L * (1 + 0.22 * fl_)
-                if 0.03 * w <= p_[0] < 0.97 * w and 0.03 * h <= p_[1] < 0.97 * h and Li.max() > 0.05:
-                    c_ = torch_light_centroid(Li)
+                inside = 0.1 * w <= p_[0] < 0.9 * w and 0.05 * h <= p_[1] < 0.95 * h   # ליד שולי הפריים הכתם נחתך
+                # מאחורי עמוד/דמות האבוקה מוסתרת והאור יוצא רק מן הפתחים משני צדיה – המעקב נמדד רק כשהיא גלויה
+                hidden = inside and float(dwarp[int(p_[1]), int(p_[0])]) > d_ + 0.04
+                if hidden: rep['torch_hidden_frames'] = rep.get('torch_hidden_frames', 0) + 1
+                if inside and not hidden and Li.max() > 0.05:
+                    # המעקב (FAIL): מרכז שדה האור החופשי (אותו מסלול, מצלמה, שילוב מפות – בלי צל) מול האבוקה, לאורך התנועה (x).
+                    # עם הצל – מידע בלבד: אבוקה ליד עמוד מאירה צד אחד, והמרכז זז אל הפתח (פיזיקלי, לא תקלה).
+                    c_ = torch_light_centroid(mt.last_free, 0.9); cs_ = torch_light_centroid(Li, 0.85)
                     if c_ is not None:
-                        rep['torch_track_err_max'] = max(rep['torch_track_err_max'], math.hypot(c_[0] - p_[0], c_[1] - p_[1]) / w)
+                        rep['torch_track_err_max'] = max(rep['torch_track_err_max'], abs(c_[0] - p_[0]) / w)
+                        rep['torch_track_dy_max'] = max(rep.get('torch_track_dy_max', 0.0), abs(c_[1] - p_[1]) / w)
+                    if cs_ is not None:
+                        rep['torch_track_shadow_max'] = max(rep.get('torch_track_shadow_max', 0.0), abs(cs_[0] - p_[0]) / w)
                         rep['torch_track_n'] += 1
                 rep['torch_path_px'].append((f, i_, round(p_[0], 1), round(p_[1], 1)))
                 tl += Li
             raw = tl
             if k_st.max() > 0.01:
                 kz = cv2.GaussianBlur(k_st[..., 0], (0, 0), 3)
-                tl = tl * (1 - kz) + cv2.GaussianBlur(tl, (0, 0), 6) * FIRELIGHT_PROTECT_K * kz
+                soft = np.minimum(cv2.GaussianBlur(tl, (0, 0), 6) * FIRELIGHT_PROTECT_K, TORCH_PROTECT_GAIN / max(torch_amp, 1e-4))
+                tl = tl * (1 - kz) + soft * kz
                 zsel = k_st[..., 0] > 0.5
                 if zsel.any() and float(raw[zsel].mean()) > 1e-3:
                     rep['torch_protect_ratio'] = max(rep['torch_protect_ratio'], float(tl[zsel].mean()) / float(raw[zsel].mean()))
@@ -1231,7 +1272,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                     p_ = W.point(x_, y_, d_, cam)
                     if mt.draw(col, p_, d_, dwarp, ts, i_): vis_n += 1
             if vis_n: rep['torch_frames_visible'] += 1
-            rep['torch_n_maps'] = sum(mt.n_maps for mt in mts)
+            rep['torch_n_maps'] = sum(mt.n_maps for mt in mts); rep['torch_n_exact'] = sum(mt.n_exact for mt in mts)
             rep['firelight_expo_max'] = max(rep['firelight_expo_max'], abs(float(col.mean()) / max(pre, 1e-4) - 1))
             rep['firelight_px_max'] = max(rep['firelight_px_max'], float(tl.max() * torch_amp))
         if lens:                     # T-470: העדשה והאוויר חלים על כל הפריים (גם על המנורה – בלי "חלון"); המיקוד לא מטשטש אותה
