@@ -52,3 +52,29 @@
 - לפי הבודק ההלכתי (לילה כא, shots/gpt_tamid_seq_v2.json): K12 הוצא (תמיד ג,ז); K13 בחיתוך בלי השולחן הריק (שמות כה,ל "לחם פנים לפני תמיד"); K03 בחיתוך בלי השולחן שלחמיו עגולים (מנחות צד,ב – לחם הפנים כמין תיבה פרוצה) – המנורה בלבד.
 - מנורה: fire_soft (הבהוב ±10% ורצפה 0.9 – אף נר אינו כבה). --protect menorah (T-462) לא איתר את המנורה ב-K03 החתוך, וב-K13 ספר 9 "נרות" במקור (השתקפויות) – רץ בלי הקפאה; נבדק בעין בפריים האמצע ובפריים האחרון של שני השוטים: 7 נרות, 3+1+3, בגובה אחד.
 - visual_qa: 13/13 (11 פריימי אמצע + 2 פריימי סוף מנורה) עברו; האזהרה "אדום רווי 1.1–1.2%" ב-K03 – פסי הפרוכת שבמקור, לא דם; בדיקת "אין דם" של המנוע (T-464) – 0.00–0.09% בכל השוטים (סף 0.2%).
+
+## סבב לילה כג (9.12.2026, סוכן ה – במאי GPT, T-460 v3)
+**0 הפקות פיגמה (0 קרדיטי AI).** הקריאה הראשונה של הסבב – get_screenshot לצומת 2:8 (K14 ניסיון 2, כדי להוריד בלי הפקה חדשה) – נחסמה מיד:
+"You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: …?upgrade=mcp_rate_limit_paywall". לפי ההנחיה נעצרנו בלי שדרוג ובלי תשלום. זו מגבלת **קריאות** MCP (לא קרדיטים) של תוכנית Starter – אותה מגבלה כמו בלילה כב; כנראה מתאפסת רק בחלון הבא של פיגמה, ולכן ההפקות (K14, T-467, T-468, אברים, הטבה, חצוצרות, השתחוואה, מבט-על) ממתינות לסבב שבו המגבלה פתוחה.
+
+| מזהה | נושא | מקור לכותרת | נרות (T-473) | בדיקה (Claude) |
+|---|---|---|---|---|
+| K14 (ניסיון 2, צומת 2:8) | ברכת כהנים על מעלות האולם | תמיד ז,ב; סוטה ז,ו | – | **לא הורד** (מגבלת קריאות). נשאר מחוץ לרצף. |
+| K12 / K13 מחדש (T-467, T-468) | השער הגדול מבפנים; קטורת עם לחם הפנים | תמיד ג,ז; מנחות צד,ב; יא,ד | – | **לא הופקו** (מגבלת קריאות). הפרומפטים מוכנים למטה. |
+
+פרומפטים מוכנים לסבב הבא (כל אחד עם האילוצים: barefoot kohanim in white linen with an embroidered sash in sky-blue, purple, crimson and white – Rambam Klei HaMikdash 8,1; seen from behind or far, no identifiable faces; no blood, no slaughter; menorah exactly 7 lamps 3+1+3 with round branches; altar reached by a smooth ramp, no steps; no modern buildings; no winged figures, no statues; 35mm, volumetric light, film grain):
+- K14 (צומת 2:8): rows of kohanim on the twelve steps of the Ulam, seen from behind, hands raised above their heads, the golden Ulam facade ahead with an open doorway without doors, dawn light; no statues, no ramp, no altar in frame.
+- K13 מחדש (T-468): a single kohen from behind at the golden incense altar in the Heichal; menorah on the left (south), the Table on the right (north) bearing two stacks of six rectangular loaves shaped like open-ended boxes (Menachot 94b), incense cloud rising straight.
+- K12 מחדש (T-467): view from the courtyard looking west, before sunrise (sun behind camera), the great Heichal doors swinging inward, opened from inside by one unseen kohen; no one pushing from outside.
+
+### חלק ב' – טיזר GPT חי v3 (T-460)
+מן התמונות שכבר עברו (K02–K11, K13): shots/gpt_teaser_v3_live.json, 12 שוטים בסדר הרמב"ם – הטבת חמש נרות (K03 חתוך) ← קטורת (K13 חתוך בלי השולחן) ← הטבת שתי נרות (K03 בחיתוך שני, צמוד לנרות) ← אברים (K02: כהנים מגבם בכבש החלק, בלי אברים גרפיים) ← ניסוך ושיר (K04). ברכת כהנים חסרה עד ש-K14 יורד. חדש במנוע: אפקט pillar – עמוד עשן צר העולה ישר מעל ראש האש, גלילה אנכית בלבד ("ולא נצחה הרוח את עמוד העשן", אבות ה,ה; יומא כא,א), ועדשה haze,bloom,weave (T-470) בכל השוטים; דוח בדיקות לכל שוט.
+
+| שוט v3 | תמונה | נרות (T-473) | בדיקה (Claude) |
+|---|---|---|---|
+| 7 הטבת חמש נרות | K03 חיתוך א (בלי השולחן) | detect_menorah: לא אותרה; count_lamps בתיבה ידנית: 7 במקור; אחרי עדשה+LUT המונה ספר 5–6 (החמצה); **בעין: 7** בהתחלה/אמצע/סוף | עובר. מוקפאת כגוף קשיח (mask_box), fire_soft. |
+| 8 הקטורת | K13 חיתוך (בלי השולחן) | detect_menorah: אותרה; count_lamps: 9 (השתקפויות בקירות הזהב); **בעין: 7** | עובר. השולחן מחוץ לפריים (שמות כה,ל). |
+| 9 הטבת שתי נרות | K03 חיתוך ב – צמוד לנרות | count_lamps: 6 (החמצה); **בעין: 7**, בגובה אחד | עובר. נראים ראשי הקנים בלבד – אין סתירה ל-3+1+3. |
+| 10 האברים / עמוד העשן | K02 | – | עובר. כהנים מגבם בכבש חלק, בלי אברים גרפיים, אין דם; pillar ב-x=0.49 מעל האש, עולה ישר. |
+
+בדיקות v3: visual_qa 15/15 (12 פריימי אמצע + 3 פריימי מנורה); "אין דם" (אדום רווי חדש) – מרבי 0.196% בהטבת שתי נרות (מתחת לסף 0.20%; הפרוכת האדומה-סגולה שברקע, לא דם), שאר השוטים 0.00–0.05%. תוצר: תיקייה 12 – T-460_gpt_teaser_v3_live.mp4 (64 ש', 1280×720, 6.5MB, שני מעברים) ו-T-460_gpt_teaser_v3_live_contact.jpg. כותרות BA Vilna Medium (מ-woff בדרייב, הומר ב-fontTools) בריווח 0.2.

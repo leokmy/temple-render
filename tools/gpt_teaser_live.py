@@ -66,17 +66,26 @@ def run_live(A):
         sh = shots[i]; key = sh['img'] + ('_crop' if sh.get('crop') else '')
         raw = f'{tmp}/raw_{key}.mp4'; out = f'{tmp}/s{i:02d}.mp4'
         src = f"{A.imgs}/{sh['img']}.png"
+        if sh.get('crop_tag'): key += '_' + sh['crop_tag']
         if sh.get('crop'):     # חיתוך (שברים 0–1) – להוציא מן הפריים פרט שנפסל (למשל שולחן בלי לחם הפנים)
             im = Image.open(src); x0, y0, x1, y1 = sh['crop']
             src = f'{tmp}/{key}.png'
             im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height))).save(src)
+        raw = f'{tmp}/raw_{key}.mp4'
         if not os.path.exists(raw):
             cmd = [sys.executable, '-I', s2m, '--img', src, '--depth', 'midas',
                    '--move', sh['move'], '--amp', str(sh.get('amp', 1.0)), '--fx', ','.join(sh['fx']),
                    '--dur', str(sh['dur']), '--seed', str(i + 3), '--out', raw]
             if A.lut: cmd += ['--lut', A.lut]
             if sh.get('rays_src'): cmd += ['--rays_src', sh['rays_src']]
-            if sh.get('protect') and has_protect: cmd += ['--protect', sh['protect']]
+            if sh.get('mask_box'):   # v3: תיבה ידנית למנורה (פיקסלים ב-1280×720) – הקפאה כגוף קשיח; ספירת הנרות – בעין (נרשם ב-'lamps_visual')
+                import numpy as np
+                m = np.zeros((H, W), np.uint8); x0, y0, x1, y1 = sh['mask_box']; m[y0:y1, x0:x1] = 255
+                mp = f'{tmp}/mask_{key}.png'; Image.fromarray(m).save(mp); cmd += ['--mask_static', mp]
+            elif sh.get('protect') and has_protect: cmd += ['--protect', sh['protect']]
+            lens = sh.get('lens', cfg.get('lens'))          # v3 (T-470): עדשה ואוויר – ערפל אווירי, הילה, ריקוד פילם
+            if lens: cmd += ['--lens', lens]
+            cmd += ['--report', f'{tmp}/rep_{key}.json']    # v3: דוח בדיקות לכל שוט (7 נרות, אין דם, עמוד העשן)
             r = subprocess.run(cmd)
             if r.returncode and '--protect' in cmd:    # המנורה לא אותרה/לא נספרו 7 – בלי הקפאה, ההבהוב נשאר fire_soft
                 print('protect נכשל ב-%s – בלי הקפאה' % key, flush=True)
