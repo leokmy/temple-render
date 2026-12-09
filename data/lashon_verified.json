@@ -2051,6 +2051,24 @@
     "version": "Torat Emet 363",
     "on": "9.12.2026 (verify_quote, לילה כא)"
    }
+  },
+  "יומא כא,ב": {
+   "quote": "אני ראיתיה, ורבוצה ככלב",
+   "quote2": "אף על פי שאש יורדת מן השמים, מצוה להביא מן ההדיוט",
+   "quote3": "רבוצה כארי, וברה כחמה, ויש בה ממש",
+   "url": "https://www.sefaria.org/Yoma.21b?lang=he",
+   "site": "ספריא – data/texts/Yoma.json (William Davidson, CC-BY-NC)",
+   "task": "T-486",
+   "verified_on": "2026-12-09 (לילה כד)",
+   "note": "הגמרא מיישבת: \"כאן במקדש ראשון, כאן במקדש שני\" – במקדש שני רבוצה ככלב. העשן – מאש ההדיוט (\"כי קא אמרינן – בדהדיוט\")."
+  },
+  "רמב\"ם תמידין ומוספין ב,א": {
+   "quote": "מצות עשה להיות אש יקודה על המזבח תמיד",
+   "quote2": "אף על פי שהאש ירדה מן השמים מצוה להביא אש מן ההדיוט",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.1?lang=he",
+   "site": "ספריא – data/texts (Torat Emet 363)",
+   "task": "T-486",
+   "verified_on": "2026-12-09 (לילה כד)"
   }
  },
  "not_verified": {
