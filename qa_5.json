@@ -1,0 +1,20 @@
+[
+ {
+  "file": "AP07_maarachot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.5,
+  "clipped": 1.17,
+  "crushed": 0.54,
+  "std": 72.1,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.2%"
+  ],
+  "ok": true
+ }
+]

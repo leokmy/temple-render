@@ -1,0 +1,20 @@
+[
+ {
+  "file": "AP06_makom_hadeshen.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 48.8,
+  "clipped": 0.0,
+  "crushed": 3.17,
+  "std": 26.0,
+  "levels": 48,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 3.2%"
+  ],
+  "ok": true
+ }
+]

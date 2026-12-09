@@ -1,0 +1,20 @@
+[
+ {
+  "file": "AP04_kiyor1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 33.7,
+  "clipped": 0.0,
+  "crushed": 2.34,
+  "std": 24.4,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (34)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "file": "AP05_trumat_hadeshen.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 174.4,
+  "clipped": 0.92,
+  "crushed": 0.54,
+  "std": 57.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
