@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+"""T-460 v15 (סוכן ה, לילה לג): בניית טיזר GPT חי חדש מעל הטיזר הקודם – בלי לרנדר מחדש את השוטים שלא השתנו.
+במכולה של 2 ליבות רינדור מלא של 17 שוטים (still_to_motion + עומק MiDaS) לוקח ~45 דק'; כאן מרנדרים רק את השוטים
+החדשים (gpt_teaser.py --live על רשימה מצומצמת, החלקים s00..sNN.mp4 עם הכותרות), ושאר השוטים נחתכים מן הבסיס.
+
+הכלל: שוטים שבבסיס היו רצופים ונשארו רצופים – נשארים יחד עם המעבר המקורי ביניהם ("רצף"). רצף נחתך מן הבסיס
+מסוף המעבר שלפניו ועד תחילת המעבר שאחריו (גוף נקי בלבד). בין כל שני חלקים (רצף/שוט חדש) נבנה מעבר חדש באורך X –
+מעבר עומק (depth_transition.py, לפי transition_in של השוט הנכנס) או xfade כגיבוי; כמו ב-gpt_teaser_live._concat_with_transitions.
+הקול: temp_track_v2 מחדש – השיר נכנס עם השוט song_cue (כמו בבנייה המלאה).
+שימוש:
+  python3 -I tools/gpt_teaser_splice.py --base v14.mp4 --base_shots shots/gpt_teaser_v14_live.json \
+      --shots shots/gpt_teaser_v15_live.json --new_parts <תיקיית _parts של הבנייה המצומצמת> --new_shots <json המצומצם> \
+      --out T-460_gpt_teaser_v15_live.mp4 [--kbps 600]
+"""
+import argparse, json, os, subprocess, sys
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FPS, W, H = 25, 1280, 720
+
+
+def ff(*a):
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *a], check=True)
+
+
+def dur_of(p):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                                capture_output=True, text=True).stdout.strip())
+
+
+def cut(src, t0, t1, out):
+    ff('-ss', f'{t0:.3f}', '-i', src, '-t', f'{t1 - t0:.3f}', '-an', '-vf', f'fps={FPS},format=yuv420p',
+       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', out)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--base'); ap.add_argument('--base_shots'); ap.add_argument('--shots')
+    ap.add_argument('--new_parts'); ap.add_argument('--new_shots'); ap.add_argument('--out')
+    ap.add_argument('--audio', default='assets/audio/temp_track_v2.m4a'); ap.add_argument('--kbps', type=int, default=600)
+    A = ap.parse_args()
+    base = json.load(open(A.base_shots, encoding='utf-8')); X = float(base.get('xfade', 1.0))
+    bsh = base['shots']; bidx = {s['img']: i for i, s in enumerate(bsh)}
+    S = [0.0]
+    for s in bsh[:-1]: S.append(S[-1] + s['dur'] - X)
+    base_len = dur_of(A.base)
+    cfg = json.load(open(A.shots, encoding='utf-8')); shots = cfg['shots']
+    newl = json.load(open(A.new_shots, encoding='utf-8'))['shots']; nidx = {s['img']: i for i, s in enumerate(newl)}
+    tmp = os.path.splitext(A.out)[0] + '_splice'; os.makedirs(tmp, exist_ok=True)
+    # 1. חלוקה לחלקים: רצפי בסיס ושוטים חדשים
+    pieces = []   # dict(kind, shots=[k...], path, first_img)
+    for k, sh in enumerate(shots):
+        if sh.get('from_base'):
+            i = bidx[sh['img']]
+            if pieces and pieces[-1]['kind'] == 'base' and pieces[-1]['last_b'] == i - 1:
+                pieces[-1]['shots'].append(k); pieces[-1]['last_b'] = i
+            else:
+                pieces.append({'kind': 'base', 'shots': [k], 'first_b': i, 'last_b': i})
+        else:
+            pieces.append({'kind': 'new', 'shots': [k], 'path': os.path.join(A.new_parts, 's%02d.mp4' % nidx[sh['img']])})
+    for n, p in enumerate(pieces):
+        if p['kind'] == 'base':
+            i, j = p['first_b'], p['last_b']
+            t0 = S[i] + (X if i > 0 else 0.0)
+            t1 = base_len if j == len(bsh) - 1 else S[j] + bsh[j]['dur'] - X   # הרצף האחרון כולל את כרטיס הסיום
+            p['path'] = cut(A.base, t0, t1, f'{tmp}/piece{n:02d}.mp4'); p['t'] = (round(t0, 2), round(t1, 2))
+        p['len'] = dur_of(p['path'])
+    # 2. מעברים חדשים בין החלקים
+    dt = os.path.join(HERE, 'depth_transition.py'); log = []; segs = []
+    for n in range(1, len(pieces)):
+        a, b = pieces[n - 1], pieces[n]
+        a_tail = cut(a['path'], a['len'] - X, a['len'], f'{tmp}/tail{n:02d}.mp4')
+        b_head = cut(b['path'], 0, X, f'{tmp}/head{n:02d}.mp4')
+        sh = shots[b['shots'][0]]; tr = sh.get('transition_in') or {}
+        seg = f'{tmp}/join{n:02d}.mp4'; rec = {'join': n, 'into': sh['img'], 'mode': 'xfade'}
+        if tr.get('mode') == 'depth':
+            rp = f'{tmp}/join{n:02d}.json'
+            cmd = [sys.executable, '-I', dt, '--a', a_tail, '--b', b_head, '--out', seg, '--seg_only', '--dur', f'{X:.3f}',
+                   '--fps', str(FPS), '--w', str(W), '--h', str(H), '--report', rp,
+                   '--anchor_a', str(tr.get('anchor_a', 'auto')), '--anchor_b', str(tr.get('anchor_b', 'auto')),
+                   '--zoom_a', str(tr.get('zoom_a', 1.6)), '--zoom_b', str(tr.get('zoom_b', 1.3)), '--bloom', str(tr.get('bloom', 0.35))]
+            prot = tr.get('protect', sh.get('protect', ''))
+            if prot: cmd += ['--protect', prot]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            ok = r.returncode == 0 and os.path.exists(seg)
+            rep = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
+            rec.update(mode='depth' if ok else 'xfade (גיבוי)', fails=rep.get('fails'))
+        if rec['mode'] != 'depth':
+            ff('-i', a_tail, '-i', b_head, '-filter_complex',
+               f'[0:v][1:v]xfade=transition=fade:duration={X - 0.04:.3f}:offset=0.02,format=yuv420p[v]',
+               '-map', '[v]', '-t', f'{X:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', seg)
+        segs.append(seg); log.append(rec); print('חיבור', n, sh['img'], rec['mode'], flush=True)
+    # 3. שרשור: כל חלק בלי X בקצוות שיש בהם מעבר חדש
+    lst = f'{tmp}/concat.txt'; starts = {}; t = 0.0
+    with open(lst, 'w') as f:
+        for n, p in enumerate(pieces):
+            s0 = X if n > 0 else 0.0; s1 = p['len'] - (X if n < len(pieces) - 1 else 0.0)
+            body = cut(p['path'], s0, s1, f'{tmp}/body{n:02d}.mp4')
+            p['start'] = t - (X if n > 0 else 0.0)   # תחילת החלק בציר הזמן (כולל המעבר הנכנס)
+            f.write(f"file '{os.path.abspath(body)}'\n"); t += s1 - s0
+            if n < len(pieces) - 1: f.write(f"file '{os.path.abspath(segs[n])}'\n"); t += X
+    total = t
+    vid = f'{tmp}/video.mp4'
+    ff('-f', 'concat', '-safe', '0', '-i', lst, '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', vid)
+    # זמני תחילה לכל שוט (לשיר ולגיליון)
+    for n, p in enumerate(pieces):
+        if p['kind'] == 'new': starts[p['shots'][0]] = (p['start'], shots[p['shots'][0]]['dur'])
+        else:
+            for k, i in zip(p['shots'], range(p['first_b'], p['last_b'] + 1)):   # זמן בסיס τ ↦ τ − t0 + start
+                starts[k] = (max(S[i] - p['t'][0] + p['start'], p['start']), bsh[i]['dur'])
+    cue = next((k for k, s in enumerate(shots) if s.get('song_cue')), len(shots) - 1)
+    a0 = max(float(cfg.get('song_at', 174.5)) - starts[cue][0] - 0.5, 0.0)
+    # 4. קול ודחיסה בשני מעברים (מגבלת הדרייב ~7MB)
+    fc = f"[1:a]atrim={a0:.2f}:{a0 + total:.2f},asetpts=PTS-STARTPTS,afade=in:d=1.5,afade=out:st={total - 3:.2f}:d=3[a]"
+    pl = f'{tmp}/pass'
+    ff('-i', vid, '-i', A.audio, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow',
+       '-b:v', f'{A.kbps}k', '-pass', '1', '-passlogfile', pl, '-an', '-f', 'mp4', os.devnull)
+    ff('-i', vid, '-i', A.audio, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow',
+       '-b:v', f'{A.kbps}k', '-pass', '2', '-passlogfile', pl, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', A.out)
+    # 5. גיליון מגע מאמצע כל שוט
+    tiles = []
+    for k in range(len(shots)):
+        st, d = starts[k]; fp = f'{tmp}/mid{k:02d}.jpg'
+        ff('-ss', f'{st + d / 2:.2f}', '-i', A.out, '-frames:v', '1', fp); tiles.append(fp)
+    cols = 4; rows = (len(tiles) + cols - 1) // cols; tw, th = 480, 270
+    cs = Image.new('RGB', (cols * tw, rows * th))
+    for k, fp in enumerate(tiles): cs.paste(Image.open(fp).resize((tw, th)), ((k % cols) * tw, (k // cols) * th))
+    sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; cs.save(sheet, quality=88)
+    rep = {'out': A.out, 'seconds': round(total, 2), 'shots': len(shots), 'size_mb': round(os.path.getsize(A.out) / 1e6, 2),
+           'pieces': [{'kind': p['kind'], 'shots': [shots[k]['img'] for k in p['shots']], 'base_t': p.get('t')} for p in pieces],
+           'joins': log, 'song_a0': round(a0, 2), 'contact': sheet, 'mid_frames': tiles}
+    json.dump(rep, open(os.path.splitext(A.out)[0] + '_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(json.dumps({k: rep[k] for k in ('out', 'seconds', 'shots', 'size_mb', 'song_a0')}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
