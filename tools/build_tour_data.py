@@ -6,6 +6,7 @@
 #   avoda_path.json  – 26 תחנות "סדר העבודה" מ-data/avoda_path.json (מודל v38+), עם המצלמה של כל תחנה מ-shots/avoda_path.json
 #   avoda_time.json  – ציר הזמן מ-data/avoda_timeline.json (דקות מעלות השחר; העוגנים עם מקור). הזריקה – טקסט בלבד.
 #   figure_census.json – "מפקד הדמויות" (גרסה 33, T-344; tools/tour_census.py) – גוש figureCensus.
+#   avoda_clock.json, sound_map.json – "שעון העבודה" ו"מה שומעים כאן" (גרסה 34, T-354, T-362; tools/tour_clock_sound.py).
 #   info.json        – info.json של הסיור + מפתחות חדשים לעצמים של v39 (בית המוקד ולשכותיו, הפשפש, השערים, שש הלשכות).
 # כל מספר בטקסטים כאן לקוח מ-data/measures.json או מסומן "מידת מודל" כפי שנרשם בסקריפט הבנייה של המודל.
 import json, sys, os
@@ -16,6 +17,21 @@ os.makedirs(out, exist_ok=True)
 J = lambda p: json.load(open(os.path.join(R, p)))
 
 ap = J('data/avoda_path.json'); shots = {s['name']: s for s in J('shots/avoda_path.json')}
+# גרסה 34 (לילה טו): הערך של התחנה בסיור – ערך ייעודי כשיש כזה ב-entries/ (בזיכרון בלבד; data/avoda_path.json לא משתנה),
+# ו-more – ערכים נוספים לתחנה (כפתורים בלוח). ערך שאינו ב-entries/bundle.json – מדולג (למשל magrefa עד שייכתב).
+_B = J('entries/bundle.json'); _BIDS = set(_B['entries']) if isinstance(_B.get('entries'), dict) else {e['id'] for e in _B.get('entries', [])}
+TOUR_ENTRY = {'barkai': 'zman_hatamid', 'shechita': 'shechitat_hatamid', 'shaar_heichal': 'shaar_haheichal', 'magrefa': 'magrefa',
+              'nesachim': 'nisuch_hayayin', 'tlaim': 'tamid_shel_shachar'}
+TOUR_MORE = {'kiyor1': ['kiyor', 'ben_katin'], 'trumat_hadeshen': ['esh_hamaaracha', 'kriat_hagever'], 'maarachot': ['esh_hamaaracha'],
+             'barkai': ['tamid_shel_shachar'], 'shaar_heichal': ['heichal'], 'shechita': ['beit_hamitbechayim', 'tamid_shel_shachar'],
+             'evarim_kevesh': ['kevesh', 'shechitat_hatamid'], 'machta': ['mizbeach'], 'magrefa': ['ulam'],
+             'evarim_mizbeach': ['minchat_chavitin', 'kevesh'], 'nesachim': ['ben_arza', 'mizbeach', 'minchat_chavitin'], 'shir': ['shir_shel_yom', 'ben_arza', 'duchan'],
+             'birkat_kohanim': ['duchan'], 'ketoret': ['mizbach_hazahav'], 'hatava5': ['hatavat_hanerot'], 'hatava2': ['hatavat_hanerot']}
+for _s in ap['stations']:
+    _e = TOUR_ENTRY.get(_s['key'])
+    if _e in _BIDS: _s['entry'] = _e
+    _m = [x for x in TOUR_MORE.get(_s['key'], []) if x in _BIDS and x != _s.get('entry')]
+    if _m: _s['more'] = list(dict.fromkeys(_m))
 tl = J('data/avoda_timeline.json')
 ENTRY_FALLBACK = {'moked': 'beit_hamoked', 'tlaim': 'beit_hamoked'}
 st = []
@@ -23,7 +39,7 @@ for s in ap['stations']:
     sh = shots.get(s.get('shot') or '')
     st.append({k: v for k, v in dict(
         n=s['n'], key=s['key'], title=s['title'], phase=s.get('phase'), what=s.get('what'), src=s.get('src'),
-        entry=s.get('entry') or ENTRY_FALLBACK.get(s['key']), note=s.get('note'), show=s.get('show'), text_only=s.get('text_only'),
+        entry=s.get('entry') or ENTRY_FALLBACK.get(s['key']), note=s.get('note'), more=s.get('more'), show=s.get('show'), text_only=s.get('text_only'),
         pos=s.get('pos'), cam=({'loc': sh['loc'], 'target': sh['target']} if sh else None)).items() if v is not None})
 json.dump(dict(title=ap['title'], model=ap['model'], lashon=ap['lashon'], order_source=ap['order_source'], stations=st),
           open(os.path.join(out, 'avoda_path.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -205,16 +221,28 @@ import tour_census
 cp = os.path.join(R, 'work', 'figure_census', 'report.json')
 if not os.path.exists(cp):
     subprocess.run([sys.executable, '-I', os.path.join(R, 'tools', 'figure_census.py'), '--out', os.path.dirname(cp), '--no-png'], check=True, stdout=subprocess.DEVNULL)
-fc_ = tour_census.build(json.load(open(cp)), J('data/figure_stations.json'), ap, ENTRY_IDS)
+fc_ = tour_census.build(json.load(open(cp)), J('data/figure_stations.json'), ap, ENTRY_IDS, model_index=_B.get('model_index'))
 assert fc_['fails'] == 0, 'figure_census has FAIL – fix the model before publishing the layer'
 assert not fc_['missing_entries'], ('census entries missing in entries/', fc_['missing_entries'])
 json.dump(fc_, open(os.path.join(out, 'figure_census.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('figure census', fc_['counts'], 'groups', len(fc_['groups']))
 
+# ---- גרסה 34 (9.12, לילה טו, T-354, T-362): "שעון העבודה" ו"מה שומעים כאן" – tools/tour_clock_sound.py
+# (בדיקה: tools/test_tour_clock_sound.py). לכל תחנה: תג שעה (לילה, לאור המערכה / ברקאי / בוקר; "משוער – לא הלכה") ומקדם החושך
+# לתאורת הסצנה, ורשימת הקולות עם מקור, "אומת"/"לא אומת" ו"נשמע עד יריחו" (תמיד ג,ח). שחיטה וזריקה – שקט בלבד (אין דם).
+import tour_clock_sound
+LVR = J('data/lashon_verified.json')['refs']
+ck_ = tour_clock_sound.build_clock(tl, ap, LVR)
+sm_ = tour_clock_sound.build_sound(J('data/sound_events.json'), J('data/sound_map_cues.json'), ap, LVR)
+json.dump(ck_, open(os.path.join(out, 'avoda_clock.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(sm_, open(os.path.join(out, 'sound_map.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('avoda clock', [x['phase'] for x in ck_['stations']].count('laila'), 'night stations; sound events', sm_['count'])
+
 if HTML:
     html = open(HTML, encoding='utf-8').read()
     BLK = {'avodaPath': 'avoda_path.json', 'avodaTime': 'avoda_time.json', 'narrationTamid': 'narration_tamid.json',
-           'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json', 'figureCensus': 'figure_census.json'}
+           'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json', 'figureCensus': 'figure_census.json',
+           'avodaClock': 'avoda_clock.json', 'soundMap': 'sound_map.json'}
     def put(html, bid, txt):
         txt = txt.replace('</', '<\\/')
         pat = re.compile(r'(<script type="application/json" id="' + bid + r'">)(.*?)(</script>)', re.S)

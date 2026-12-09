@@ -41,7 +41,21 @@ def src_of(why):
     return '; '.join(dict.fromkeys(out))
 
 
-def build(report, table, avoda_path, entry_ids=()):
+GENERIC_KEYS = ('kohen_', 'levi_')  # מפתחות כלליים ב-model_index (בגדי כהונה, הדוכן) – לא גוברים על ערך התחנה
+
+
+def own_entry(name, model_index, entry_ids):
+    """גרסה 34: ערך ייעודי לדמות לפי model_index של entries/bundle.json (התאמה מלאה או הקידומת הארוכה), בלי המפתחות הכלליים."""
+    if not model_index: return None
+    best, bl = None, 0
+    for k, v in model_index.items():
+        if k in GENERIC_KEYS or len(k) <= 2 or not name.startswith(k) or len(k) <= bl: continue
+        if entry_ids and v not in entry_ids: continue
+        best, bl = v, len(k)
+    return best
+
+
+def build(report, table, avoda_path, entry_ids=(), model_index=None):
     AP = {s['key']: s for s in avoda_path['stations']}
     TB = table.get('figures', {})
     figs, hidden = [], []
@@ -53,7 +67,7 @@ def build(report, table, avoda_path, entry_ids=()):
         item = {k: v for k, v in dict(
             id=f['name'], kind=kind, he=role_of(f), proto=f['col'], pos=[round(v, 2) for v in f['pos']], rz=f.get('rz'),
             facing=f.get('facing'), station=f.get('station'), sn=st.get('n'), station_title=st.get('title'),
-            entry=st.get('entry'), why=why, src=src_of(why) or None).items() if v is not None}
+            entry=own_entry(f['name'], model_index, entry_ids) or st.get('entry'), sentry=st.get('entry'), why=why, src=src_of(why) or None).items() if v is not None}
         if HIDE.search(f['name'] + ' ' + f['col'] + ' ' + str(f.get('station'))):
             hidden.append(dict(id=f['name'], he='כהן ובידו מזרק ריק – תצוגת כלי שרת' if 'mizrak' in f['col'] else role_of(f),
                                why='בלי סמן ובלי מקום בשכבה – החלטת מיכאל: אין דם (הזריקה – בכתב בלבד).'))
@@ -64,7 +78,7 @@ def build(report, table, avoda_path, entry_ids=()):
     groups = {}
     for f in figs:
         g = groups.setdefault(f.get('station'), dict(station=f.get('station'), sn=f.get('sn'), title=f.get('station_title') or GROUP_NOTE[None],
-                                                     entry=f.get('entry'), kohanim=0, leviim=0, ids=[]))
+                                                     entry=f.get('sentry'), kohanim=0, leviim=0, ids=[]))
         g['kohanim' if f['kind'] == 'kohen' else 'leviim'] += 1; g['ids'].append(f['id'])
     for g in groups.values():
         P = [f['pos'] for f in figs if f['id'] in g['ids']]
@@ -78,7 +92,7 @@ def build(report, table, avoda_path, entry_ids=()):
     assert all(f['pos'][0] > DVIR_X for f in figs), 'figure inside kodesh hakodashim'
     assert all(f['kind'] in ('kohen', 'levi') for f in figs)
     assert all(f.get('station') is None or f.get('sn') for f in figs), 'station not in avoda_path'
-    missing = sorted({f['entry'] for f in figs if f.get('entry')} - set(entry_ids)) if entry_ids else []
+    missing = sorted({e for f in figs for e in (f.get('entry'), f.get('sentry')) if e} - set(entry_ids)) if entry_ids else []
     return dict(title='מפקד הדמויות', model=report.get('model'), tool='tools/figure_census.py', table='data/figure_stations.json',
                 height=3.5, height_src='החלטת מיכאל – כהן בגובה 3.5 אמות; יחפים, בבגדי כהונה, בלי פנים מזוהות',
                 colors=dict(kohen='כהנים – לבן-פשתן עם טבעת זהב', levi='לויים – כחול'),
