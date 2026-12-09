@@ -8,6 +8,7 @@
   "Bartenura_on_Mishnah_Shekalim",
   "Bartenura_on_Mishnah_Tamid",
   "Berakhot",
+  "Boaz_on_Mishnah_Tamid",
   "Chagigah",
   "Deuteronomy",
   "Exodus",
@@ -24,8 +25,10 @@
   "Jeremiah",
   "Job",
   "Joel",
+  "Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple",
   "Lamentations",
+  "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Leviticus",
   "Malachi",
   "Megillah",
@@ -71,6 +74,8 @@
   "Proverbs",
   "Psalms",
   "Rambam_on_Mishnah_Middot",
+  "Ramban_on_Exodus",
+  "Rashi_on_Exodus",
   "Rashi_on_Numbers",
   "Rosh_Hashanah",
   "Sanhedrin",
@@ -81,6 +86,8 @@
   "Taanit",
   "Tamid",
   "Tosafot_Yom_Tov_on_Mishnah_Middot",
+  "Yachin_on_Mishnah_Shekalim",
+  "Yachin_on_Mishnah_Tamid",
   "Yoma",
   "Zevachim",
   "single_diag",
@@ -89,31 +96,31 @@
   "variants"
  ],
  "summary": {
-  "אומת": 991,
+  "אומת": 1013,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 123,
   "אין מראה מקום מזוהה": 2,
-  "זוהר – ממלכת הזוהר": 7,
+  "זוהר – ממלכת הזוהר": 8,
   "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 75,
+  "אומת": 79,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
-  "זוהר – ממלכת הזוהר": 7,
+  "זוהר – ממלכת הזוהר": 8,
   "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 626,
+   "אומת": 648,
    "זוהר – אומת": 88,
    "אומת (כתיב)": 65,
    "אין מראה מקום מזוהה": 2,
-   "זוהר – ממלכת הזוהר": 7,
+   "זוהר – ממלכת הזוהר": 8,
    "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
@@ -566,6 +573,253 @@
    "quote": "הלכה כרבי עקיבא מחבירו, וכרבי יוסי מחבריו, וכרבי מחבירו",
    "result": {
     "status": "אין מראה מקום מזוהה"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, האדרא זוטא, מאמר מא, פסקה ג (רצו.) — אור יקר",
+   "quote": "דווקא ביום הכפורים שאז כהן גדול נכנס בקדש הקדשים",
+   "result": {
+    "status": "זוהר – ממלכת הזוהר",
+    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם",
+    "zohar_check": {
+     "status": "לא נבדק"
+    }
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא טז,ד",
+   "quote": "כתנת בד קדש ילבש ומכנסי בד יהיו על בשרו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.16.4",
+    "url": "https://www.sefaria.org/Leviticus.16.4?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא טז,ד"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא טז,ל",
+   "quote": "כי ביום הזה יכפר עליכם לטהר אתכם מכל חטאתיכם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.16.30",
+    "url": "https://www.sefaria.org/Leviticus.16.30?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא טז,ל"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/2/quote_short",
+   "ref": "יומא א,א",
+   "quote": "שבעת ימים קדם יום הכפורים מפרישין כהן גדול מביתו ללשכת פלהדרין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא א,א"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/3/quote_short",
+   "ref": "יומא ג,ג",
+   "quote": "חמש טבילות ועשרה קדושין טובל כהן גדול ומקדש בו ביום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.3",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ג"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/4/quote_short",
+   "ref": "יומא ג,ו",
+   "quote": "פרסו סדין של בוץ בינו לבין העם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.6",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ו"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא ג,ט",
+   "quote": "בא לו למזרח העזרה, לצפון המזבח, הסגן מימינו וראש בית אב משמאלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ט"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא ה,א",
+   "quote": "החיצונה היתה פרופה מן הדרום, והפנימית מן הצפון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ה,א"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא ה,ב",
+   "quote": "ושתיה היתה נקראת, גבוהה מן הארץ שלש אצבעות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.5.2",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ה,ב"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/8/quote_short",
+   "ref": "יומא ז,ג",
+   "quote": "עם תמיד של שחר היו קרבין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ז,ג"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/9/quote_short",
+   "ref": "יומא ז,ה",
+   "quote": "כהן גדול משמש בשמנה כלים. וההדיוט בארבעה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.7.5",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ז,ה"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/10/quote_short",
+   "ref": "יומא ע,א",
+   "quote": "פר העולה ושבעת כבשים עם תמיד של שחר היו קרבין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.70a",
+    "url": "https://www.sefaria.org/Yoma.70a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא ע,א"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/11/quote_short",
+   "ref": "יומא ע,ב",
+   "quote": "ואחר כך אילו ואיל העם, ואחר כך אימורי חטאת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.70b",
+    "url": "https://www.sefaria.org/Yoma.70b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא ע,ב"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/13/quote_short",
+   "ref": "עבודת יום הכיפורים א,ב",
+   "quote": "עבודת כל חמש עשרה בהמות אלו הקרבין ביום זה אינה אלא בכהן גדול בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.1.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.1.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים א,ב"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/14/quote_short",
+   "ref": "עבודת יום הכיפורים ב,א",
+   "quote": "ועבודות המיחדות ליום זה בבגדי לבן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים ב,א"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/15/quote_short",
+   "ref": "עבודת יום הכיפורים ב,ב",
+   "quote": "ומקריב הפר ושבעה כבשים של מוסף היום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים ב,ב"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/16/quote_short",
+   "ref": "עבודת יום הכיפורים ג,א–ב",
+   "quote": "ובבית שני עשו אותם של זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים ג,א–ב"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/17/quote_short",
+   "ref": "עבודת יום הכיפורים ד,א",
+   "quote": "כדי שיכיר שעבודת היום בבגדי בוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים ד,א"
+   }
+  },
+  {
+   "file": "entries/avodat_yom_hakippurim.json",
+   "path": "chain/18/quote_short",
+   "ref": "כלי המקדש ח,ג; ח,ה",
+   "quote": "בגדי לבן הם ארבעה כלים שמשמש בהן כהן גדול ביום הכפורים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ח,ג"
    }
   },
   {
@@ -1768,6 +2022,34 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.10?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "כלי המקדש י,י"
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_gadol.json",
+   "path": "chain/16/quote_short",
+   "ref": "רש\"י שמות כח,לג",
+   "quote": "בין שני רמונים פעמון אחד דבוק ותלוי בשולי המעיל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Exodus.28.33",
+    "url": "https://www.sefaria.org/Rashi_on_Exodus.28.33?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_gadol.json",
+   "path": "chain/17/quote_short",
+   "ref": "רמב\"ן שמות כח,לא",
+   "quote": "אבל הם בתוכם ממש, כי הרמונים חלולים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ramban_on_Exodus.28.31",
+    "url": "https://www.sefaria.org/Ramban_on_Exodus.28.31?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רמב\"ן",
+    "kind": "פרשן"
    }
   },
   {
@@ -9458,6 +9740,34 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ה,ט"
+   }
+  },
+  {
+   "file": "entries/shulchan.json",
+   "path": "sources_checked/6/quote_short",
+   "ref": "כסף משנה, תמידין ומוספין ה,ב",
+   "quote": "ומה שכתב בצד כל מערכה. הוא כאבא שאול",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shulchan.json",
+   "path": "sources_checked/7/quote_short",
+   "ref": "לחם משנה, תמידין ומוספין ה,ב; ה,ט",
+   "quote": "דלר' יהודה כל השלחן מלא בלחם הפנים ולא נשאר מקום פנוי לבזיכין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
    }
   },
   {
