@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V55_keren_bela_yesod_low.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 86.2,
+  "clipped": 0.0,
+  "crushed": 0.16,
+  "std": 49.6,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V55_tavla_shayish.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 92.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 11.2,
+  "levels": 41,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

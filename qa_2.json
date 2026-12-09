@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V55_sfalim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 144.6,
+  "clipped": 0.02,
+  "crushed": 2.55,
+  "std": 57.3,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
