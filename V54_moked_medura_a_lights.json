@@ -1,0 +1,19 @@
+{
+ "shot": "V54_moked_medura_a",
+ "w": 1280,
+ "h": 720,
+ "lens": 22.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.4744,
+   "v": 0.5479,
+   "z": 16.303,
+   "wu": 0.0543,
+   "visible": false,
+   "blocker": "moked_medura_haze"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V54_moked_yeshenim_high.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 33.7,
+  "clipped": 0.03,
+  "crushed": 6.13,
+  "std": 36.7,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (34)"
+  ],
+  "warn": [
+   "מעט פיקסלים שחורים 6.1%"
+  ],
+  "ok": false
+ },
+ {
+  "file": "V54_moked_yeshenim_high_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
