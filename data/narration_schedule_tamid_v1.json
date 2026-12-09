@@ -597,7 +597,7 @@
    "end": 174.11,
    "window": [
     169.1,
-    177.44
+    179.44
    ],
    "shot": "TF_26_shir_a",
    "scene_time": "morning",
@@ -615,7 +615,7 @@
    "end": 177.07,
    "window": [
     169.1,
-    177.44
+    179.44
    ],
    "shot": "TF_26_shir_b",
    "scene_time": "morning",
@@ -625,8 +625,8 @@
   }
  ],
  "suggested_timing": {
-  "total_now": 177.46,
-  "total_suggested": 182.92,
+  "total_now": 179.46,
+  "total_suggested": 184.92,
   "over": 5.46,
   "stations": [
    {
@@ -808,8 +808,8 @@
    {
     "station": 26,
     "key": "shir",
-    "film_seconds_now": 8.34,
-    "film_seconds_suggested": 8.34,
+    "film_seconds_now": 10.34,
+    "film_seconds_suggested": 10.34,
     "narrated": true,
     "narration_seconds": 8.34
    }
@@ -1408,7 +1408,7 @@
     "end": 179.05,
     "window": [
      174.57,
-     182.91
+     184.91
     ],
     "shot": "TF_26_shir_a",
     "scene_time": "morning",
@@ -1426,7 +1426,7 @@
     "end": 182.01,
     "window": [
      174.57,
-     182.91
+     184.91
     ],
     "shot": "TF_26_shir_b",
     "scene_time": "morning",

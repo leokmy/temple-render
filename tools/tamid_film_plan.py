@@ -34,6 +34,9 @@ RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_ti
 NAME_RE = re.compile(r'^(?:[A-Z][A-Z0-9]*_(\d{2})|[A-Z]+(\d{2}))_')   # TF_13_x_a / T266_04_x_b / AP13_x
 CARD_MAX_WORDS = 25
 MIN_SHOT = 1.5
+# T-367 (לילה טז): השהיה בסוף שוט – התקיעה השלישית של השיר (S26_tekiot_prakim#3) נחתכה בסוף הסרט (temp_track T7, av_sync_board V5).
+# "על כל פרק – תקיעה" (תמיד ז,ג; סוכה ה,ה "ותשע לתמיד של שחר"): שלוש תקיעות שלמות. השוט האחרון מתארך; אורך הסרט גדל באותה מידה.
+TAIL_HOLD = {'TF_26_shir_b': (2.0, 'T-367: השהיה של 2 ש\' – שהתקיעה השלישית של השיר (S26_tekiot_prakim#3) תישמע עד סופה; תמיד ז,ג')}
 # כתוביות לתחנות שאין להן דימוי (במילים שלנו; לשון המקורות לא אומתה)
 TEXT_CARDS = {
     'kitot': 'שתי כתות יוצאות באבוקות, זו במזרח וזו במערב, ובודקות את העזרה עד מקום עשיית החביתין',
@@ -148,6 +151,19 @@ def check_order(shots, stations, C, label='', plan=None):
         miss = [s['n'] for s in stations if s.get('show') and s['n'] not in set(ns)]
         C.flag('O8', pre + 'לכל תחנה מוצגת יש שוט', not miss, '%d תחנות מוצגות' % sum(1 for s in stations if s.get('show')) if not miss else 'חסר: %s' % miss)
     return seq
+
+
+def apply_hold(plan, film_seconds):
+    """TAIL_HOLD: מאריך שוטים בתכנית (dur/end) ודוחה את מה שאחריהם; מחזיר את אורך הסרט החדש."""
+    shift, moved = 0.0, {}
+    for r in plan['rows']:
+        moved[r['shot']] = shift; r['start'] = round(r['start'] + shift, 2)
+        if r['shot'] in TAIL_HOLD:
+            h, why = TAIL_HOLD[r['shot']]; r['dur'] = round(r['dur'] + h, 2); r['hold'] = dict(seconds=h, why=why); shift += h
+        r['end'] = round(r['start'] + r['dur'], 2)
+    for o in plan.get('overlays', []):            # כתובית זזה עם השוט שמתחתיה
+        if moved.get(o.get('over_shot')): o['at'] = round(o['at'] + moved[o['over_shot']], 2)
+    return round(film_seconds + shift, 2)
 
 
 def check_plan(plan, shots, film_seconds, C):
@@ -393,19 +409,20 @@ def main(argv):
     geo = Geo(argv_get(argv, '--blend'))
     shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
     check_order(shots, stations, C, plan=plan)
-    check_plan(plan, shots, TL['film_seconds'], C)
+    FS = apply_hold(plan, TL['film_seconds'])
+    check_plan(plan, shots, FS, C)
     [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())
     sp = argv_get(argv, '--out-shots', os.path.join(ROOT, 'shots', 'tamid_film_v1.json'))
     pp = argv_get(argv, '--out-plan', os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
     with open(sp, 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(s, ensure_ascii=False) for s in shots) + '\n]\n')
     doc = dict(tool='tamid_film_plan', model=model_version(), title='תמיד של שחר – מקריאת הגבר לשיר: תסריט צילום',
-               film_seconds=TL['film_seconds'], predawn=predawn, shots_file=os.path.relpath(sp, ROOT),
+               film_seconds=FS, film_seconds_timeline=TL['film_seconds'], predawn=predawn, shots_file=os.path.relpath(sp, ROOT),
                order_source='תמיד א–ז; יומא לג,א (אביי); רמב"ם תמידין ומוספין ו', lashon='לשון המקורות לא אומתה; כרטיסים במילים שלנו',
                no_blood='הזריקה – כתובית בלבד, בלי מצלמה ובלי זמן מסך משלה (החלטת מיכאל)', model_checked=geo.M is not None,
                **plan, summary=C.summary(), checks=C.items)
     json.dump(doc, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    html_report(plan, C.items, TL['film_seconds'], os.path.join(out, 'plan.html'))
+    html_report(plan, C.items, FS, os.path.join(out, 'plan.html'))
     vtt(plan, os.path.join(out, 'cards.vtt'))
     print('->', sp, pp, os.path.join(out, 'plan.html'), os.path.join(out, 'cards.vtt'))
     return 1 if any(c['status'] == 'FAIL' for c in C.items) else 0

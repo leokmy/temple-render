@@ -2,7 +2,7 @@
  "tool": "tamid_film_plan",
  "model": "v41",
  "title": "תמיד של שחר – מקריאת הגבר לשיר: תסריט צילום",
- "film_seconds": 177.46,
+ "film_seconds": 179.46,
  "predawn": "night",
  "shots_file": "shots/tamid_film_v1.json",
  "order_source": "תמיד א–ז; יומא לג,א (אביי); רמב\"ם תמידין ומוספין ו",
@@ -1394,8 +1394,8 @@
    "title": "שיר הלוים על הדוכן והחצוצרות",
    "phase": "אחר הקטורת",
    "start": 173.27,
-   "end": 177.44,
-   "dur": 4.17,
+   "end": 179.44,
+   "dur": 6.17,
    "minute": [
     90.0,
     100.0
@@ -1417,7 +1417,11 @@
    },
    "narration_draft": "הלוים אומרים שיר על הדוכן; בכל פרק תוקעים ובכל תקיעה משתחוים.",
    "figure": "allowed",
-   "verified": true
+   "verified": true,
+   "hold": {
+    "seconds": 2.0,
+    "why": "T-367: השהיה של 2 ש' – שהתקיעה השלישית של השיר (S26_tekiot_prakim#3) תישמע עד סופה; תמיד ז,ג"
+   }
   }
  ],
  "overlays": [
@@ -1624,5 +1628,7 @@
    "source": null,
    "note": ""
   }
- ]
+ ],
+ "film_seconds_timeline": 177.46,
+ "retime_note": "T-367 (לילה טז): TAIL_HOLD – TF_26_shir_b +2 ש' (tools/tamid_film_plan.py); עודכן במקום, בלי לבנות מחדש את shots/tamid_film_v1.json (שערוך ידני של T-318 נשמר)"
 }
