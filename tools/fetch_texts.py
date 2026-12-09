@@ -28,7 +28,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Rashi_on_Numbers', 'Sifrei_Bamidbar',
          # T-654 / T-657 / T-645 (סוכן ג, לילה לב): תפארת ישראל המלא על תמיד ושקלים; רש"י ורמב"ן על שמות; נושאי הכלים על תמידין ומוספין
          'Yachin_on_Mishnah_Tamid', 'Boaz_on_Mishnah_Tamid', 'Yachin_on_Mishnah_Shekalim', 'Rashi_on_Exodus', 'Ramban_on_Exodus',
-         'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings']
+         'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
+         # T-686 / T-685 / T-675 (סוכן ג, לילה לג): פירוש המשניות לרמב"ם ותוספות יום טוב על תמיד (רק נוסח פתוח)
+         'Rambam_on_Mishnah_Tamid', 'Tosafot_Yom_Tov_on_Mishnah_Tamid']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction': [
              'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction',
@@ -47,8 +49,10 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-501 (לילה כד)
           'Chagigah', 'Shabbat', 'Chullin', 'Meilah', 'Avodah_Zarah',
           # T-623 (סוכן ג, לילה ל): סנהדרין כו,א – "טלטולא דגברא" (ישעיה כב,יז)
-          'Sanhedrin']
-START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
+          'Sanhedrin',
+          # T-688 / T-686 / T-675 (סוכן ג, לילה לג): מפרשי הבבלי כספרים מלאים לפי דף – רש"י זבחים ויומא, תוספות סוכה, רש"י תמיד ומנחות
+          'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Rashi_on_Tamid', 'Rashi_on_Menachot']
+START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
 OPEN_HE = ['Torat Emet 357', 'Mishnah, ed. Romm, Vilna 1913', 'Torat Emet 363', 'Miqra according to the Masorah']
