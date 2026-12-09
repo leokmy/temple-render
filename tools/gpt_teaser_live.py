@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T-460 – טיזר GPT v2 "חי" (סוכן ה – במאי GPT, לילה כב, 9.12.2026).
+"""T-460 – טיזר GPT v2 "חי" (סוכן ה – במאי GPT, לילה כב, 9.12.2026; v4 – לילה כד: protect kohanim לצד mask_box, smoke_src).
 במקום zoompan על שקופית (gpt_teaser.py v1), כל שוט מופק במנוע "תמונה חיה" tools/still_to_motion.py:
 פרלקסה 2.5D לפי עומק MiDaS, הבהוב אש מקומי, גצים, עשן, קרני אור, אבק ורעד יד – לפי מפת אפקטים לכל תמונה
 (shots/gpt_teaser_v2_live.json). בתמונות המנורה (K03, K13) – fire_soft: הבהוב עדין עם רצפה 0.9, כך שאף נר
@@ -78,18 +78,26 @@ def run_live(A):
                    '--dur', str(sh['dur']), '--seed', str(i + 3), '--out', raw]
             if A.lut: cmd += ['--lut', A.lut]
             if sh.get('rays_src'): cmd += ['--rays_src', sh['rays_src']]
+            prot = [p for p in sh.get('protect', '').split(',') if p]
             if sh.get('mask_box'):   # v3: תיבה ידנית למנורה (פיקסלים ב-1280×720) – הקפאה כגוף קשיח; ספירת הנרות – בעין (נרשם ב-'lamps_visual')
                 import numpy as np
                 m = np.zeros((H, W), np.uint8); x0, y0, x1, y1 = sh['mask_box']; m[y0:y1, x0:x1] = 255
                 mp = f'{tmp}/mask_{key}.png'; Image.fromarray(m).save(mp); cmd += ['--mask_static', mp]
-            elif sh.get('protect') and has_protect: cmd += ['--protect', sh['protect']]
+                prot = [p for p in prot if p != 'menorah']   # v4: המנורה כבר בתיבה הידנית; הכהנים – באיתור (T-474)
+            if prot and has_protect:                          # v4 (T-485): protect kohanim / menorah,kohanim – גם יחד עם mask_box
+                cmd += ['--protect', ','.join(prot)]
+                if sh.get('kohanim_boxes'): cmd += ['--kohanim_boxes', sh['kohanim_boxes']]
+                if 'kohanim' in prot: cmd += ['--kohanim_png', f'{tmp}/kohanim_{key}.png']
+            if sh.get('smoke_src'): cmd += ['--smoke_src', sh['smoke_src']]   # v4 (T-477/T-485): מקור עמוד העשן
             lens = sh.get('lens', cfg.get('lens'))          # v3 (T-470): עדשה ואוויר – ערפל אווירי, הילה, ריקוד פילם
             if lens: cmd += ['--lens', lens]
             cmd += ['--report', f'{tmp}/rep_{key}.json']    # v3: דוח בדיקות לכל שוט (7 נרות, אין דם, עמוד העשן)
             r = subprocess.run(cmd)
-            if r.returncode and '--protect' in cmd:    # המנורה לא אותרה/לא נספרו 7 – בלי הקפאה, ההבהוב נשאר fire_soft
-                print('protect נכשל ב-%s – בלי הקפאה' % key, flush=True)
-                k = cmd.index('--protect'); cmd = cmd[:k] + cmd[k + 2:]; r = subprocess.run(cmd)
+            if r.returncode and '--protect' in cmd and 'menorah' in cmd[cmd.index('--protect') + 1]:
+                # המנורה לא אותרה/לא נספרו 7 – ממשיכים עם הכהנים בלבד (אם יש), ההבהוב נשאר fire_soft
+                k = cmd.index('--protect'); rest = [p for p in cmd[k + 1].split(',') if p != 'menorah']
+                print('protect menorah נכשל ב-%s – ממשיכים עם %s' % (key, rest or 'בלי הקפאה'), flush=True)
+                cmd = cmd[:k] + (['--protect', ','.join(rest)] if rest else []) + cmd[k + 2:]; r = subprocess.run(cmd)
             if r.returncode: raise SystemExit('still_to_motion נכשל: ' + key)
             print(' '.join(cmd[2:]), flush=True)
         tp = f'{tmp}/t{i:02d}.png'; title_png(med, sh['title'], sh['src'], tp)

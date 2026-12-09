@@ -84,3 +84,37 @@
 - **T-467 (K12 מחדש)** – האילוצים נכונים (תמיד ג,ז: נפתח מבפנים). להוסיף: "seen through the wide doorless opening of the Ulam, the gold-plated Heichal doors beyond it" – לאולם אין דלתות בדגם (ההכרעה הקיימת במודל, K14), והשער הגדול הוא שער ההיכל; הדלתות החיצוניות נפתחות לתוך עובי הכותל (מידות ד,א).
 - **T-468 (K13 מחדש)** – המנורה בדרום והשולחן בצפון – נכון; לחם הפנים "כמין תיבה פרוצה" (מנחות צד,ב) – נכון. להוסיף מידות: "a small gold table about 2 cubits long, 1 cubit wide, 1.5 cubits high (M083), two stacks of six loaves lying across its width with the ends overhanging, a small bowl of frankincense on each stack (M087)".
 - אילוץ האבנט הצבעוני (תכלת, ארגמן, תולעת שני על שש – רמב"ם כלי המקדש ח,א) – נכון ומחייב מכאן והלאה. ב-K13 (בשימוש בטיזר v3) האבנט לבן – הערה בלבד (נקבע שתמונות שעברו קודם אינן מעוכבות).
+
+## סבב לילה כד (9.12.2026, סוכן ה – במאי GPT, T-460 v4 / T-485 / T-488)
+**0 הפקות פיגמה (0 קרדיטי AI).** create_session עבר; הקריאה הבאה – get_screenshot לצומת 2:8 (K14 ניסיון 2) – נחסמה מיד:
+"You've reached the Figma MCP tool call limit on the Starter plan. Upgrade your plan for more tool calls: …?upgrade=mcp_rate_limit_paywall". לפי ההנחיה נעצרנו בלי שדרוג ובלי תשלום. זו הפעם השלישית ברציפות (כב, כג, כד) – המגבלה אינה מתאפסת בין סבבים באותו יום; ההפקות (K14, T-467, T-468, הטבה, חצוצרות, השתחוואה, מבט-על, אש המערכה לפי T-486) ממתינות. הפרומפטים למעלה (לילה כג) בתוקף, ובתוספת לאש המערכה (T-486):
+- K15 אש המערכה (T-486): night, the great square stone altar of the Second Temple seen from the south-east at a distance, a smooth stone ramp without steps rising on its south side; on top a low, crouching, very bright fire spread flat over the wood arrangement (not a tall bonfire), and a single straight column of smoke rising vertically, untouched by wind (Avot 5,5; Yoma 21b); two barefoot kohanim in plain white linen with an embroidered sash, seen from behind and far, walking up the right-hand side of the ramp; no blood, no animals, no statues, no winged figures, no modern buildings; 35mm, volumetric light, film grain.
+
+### T-488 – צד הכבש בתמונות שעברו (זבחים ו,ג: "כל העולים למזבח עולין דרך ימין")
+| תמונה | צד הכבש | הערה |
+|---|---|---|
+| K02 המזבח והכבש | ימין (שני הכהנים בחצי הימני של הכבש, ביחס לעולה) | עובר. |
+| K11 תרומת הדשן | שמאל לכאורה (הכהן בחצי השמאלי של הכבש ביחס לעולה) | **לבודק ההלכתי**: לברר אם העולה לתרומת הדשן בכלל החריגים של זבחים ו,ג (שם נמנו ניסוך המים, ניסוך היין ועולת העוף כשרבתה במזרח – לא בדקתי בלשון). עד ההכרעה – נשאר בטיזר עם הערה. |
+| K05, K10, K09, K13 | – | אין כבש בתמונה. |
+
+### חלק ב' – טיזר GPT חי v4 (T-460, T-485)
+shots/gpt_teaser_v4_live.json – אותם 12 שוטים של v3 בסדר הרמב"ם, ובנוסף: (1) **smoke_column** (T-477, בדיקת נטייה ≤ 2°) במקום pillar/smoke ב-K02 (המזבח), K11 (המערכה) ו-K08 (בית המוקד); (2) **protect kohanim** בכל שוט עם כהנים, ו-menorah,kohanim ב-K13 (המנורה בתיבה הידנית, הכהן באיתור). tools/gpt_teaser_live.py: protect יחד עם mask_box (היה elif), kohanim_boxes ו-smoke_src לכל שוט, ותמונת בקרה kohanim_*.png.
+- **איתור הכהנים האוטומטי (T-474) לא עבד על תמונות GPT**: K05 ו-K10 – 0 דמויות; K09 – 10 תיבות, חלקן על עמוד ועל רצפה ריקה, ורוב הכהנים לא נתפסו. לכן תיבות ידניות (kohanim_boxes) בכל השוטים – הצעה לממציא (T-502 למטה).
+- K13: תיבת הכהן ניתנה תחילה בשברי התמונה המקורית ולא של החיתוך – ההגנה נפלה ליד הכהן; נמצא בתמונת הבקרה, תוקן ל-0.574,0.278,0.715,1.0 והשוט הופק מחדש.
+
+| שוט v4 | תמונה | fx / protect | בדיקות (דוח לכל שוט) | נרות / עין |
+|---|---|---|---|---|
+| 1 בית המוקד | K08 | fire,smoke_column / kohanim (2 זקנים) | נטייה 0.27°, חדות 0.66, דם 0% | – |
+| 2 הפייס | K09 | dust / kohanim (4 תיבות קבוצה) | חדות 0.76, דם 0% | – |
+| 3 שתי כיתות | K05 | fire,rays / kohanim (2) | חדות 0.83, דם 0% | – |
+| 4 הכיור | K10 | dust / kohanim (1) | חדות 0.86, דם 0% | – |
+| 5 תרומת הדשן | K11 | fire,embers,smoke_column / kohanim (1) | נטייה 1.44°, חדות 0.72, דם 0.001% | צד הכבש – לבודק (למעלה) |
+| 6 ברקאי | K06 | rays,dust / kohanim (1) | חדות 0.78 | – |
+| 7 הטבת חמש נרות | K03 חיתוך א | fire_soft / mask_box | חדות 0.75, דם 0.009% | בעין: 7 |
+| 8 הקטורת | K13 חיתוך | fire_soft,smoke / mask_box + kohanim | חדות 0.84, דם 0% | בעין: 7 (3+1+3) |
+| 9 הטבת שתי נרות | K03 חיתוך ב | fire_soft / mask_box | חדות 0.79, דם 0.11% (הפרוכת) | בעין: 7 |
+| 10 האברים | K02 | fire,embers,smoke_column / kohanim (2) | נטייה 0.87°, חדות 0.84 | כבש: ימין |
+| 11 חמש עשרה מעלות | K07 | dust / kohanim (6) | חדות 0.85 | – |
+| 12 ניסוך ושיר | K04 | dust / kohanim (3 תיבות) | חדות 0.71 | – |
+
+בדיקות v4: 12/12 שוטים בלי FAIL (נטיית העשן ≤ 1.44°, סף 2°; אזור מוגן לא חודד, ≤ 0.86 מול סף 1.15; "אין דם" ≤ 0.11%); visual_qa 12/12 פריימי אמצע; 7 נרות בעין ב-3 שוטי המנורה. הערה אסתטית: ריכוך הראש (T-474) נראה כטשטוש בולט ב-K06 וב-K13 בתקריב – לממציא. תוצר: תיקייה 12 – T-460_gpt_teaser_v4_live.mp4 (64 ש', 1280×720, 6.6MB, שני מעברים) ו-T-460_gpt_teaser_v4_live_contact.jpg. ברכת כהנים עדיין חסרה (K14 לא הורד).
