@@ -141,5 +141,34 @@ with tempfile.TemporaryDirectory() as t:
     case('ציור – "דם" רק בשלילה', pr.blood_words([svg]), [])
     case('ציור – כותרת בריווח 0.2', 'letter-spacing="0.2em"' in svg, True)
 
+# 23: F16 – לויים על הדוכן פניהם למערב (T-357; הכרעת T-343, D30 ממתינה)
+def f16(d, reg=None):
+    return [(r['status']) for r in fc.run(d, TABLE, reg)[0] if r['id'] == 'F16']
+REG = dc.load_registry()
+d30 = next(f for f in REG['facts'] if f['id'] == 'D30')
+case('D30 ברשם – מערב, ממתין, axis facing', (d30['binding'], d30.get('status'), d30['axis']), ('מערב', 'pending', 'facing'))
+case('F16 – בסיס (כולם למזרח), D30 ממתינה – WARN ולא FAIL', f16(base()), ['WARN'])
+def west(d):
+    for f in d['figures']:
+        if fc.kind(f) in fc.F16_KINDS: f['rz'] = -90
+    for f in d['figures']:   # בן ארזא פונה למערב – ימינו בצפון: מחליפים את ההערות
+        if f['name'] == 'kohen_chatzotzra_1': f['props']['note'] = 'עומד לשמאלו (דרום)'
+        if f['name'] == 'kohen_chatzotzra_2': f['props']['note'] = 'עומד לימינו (צפון)'
+    return d
+case('F16 – כולם למערב – PASS', f16(west(base())), ['PASS'])
+case('F16 – כולם למערב: F5 עם הערות מוחלפות – PASS', st(run(west(base()))[0], 'F5'), ['PASS'])
+case('F16 – כולם למערב: אין FAIL', [r['id'] for r in run(west(base()))[0] if r['status'] == 'FAIL'], [])
+reg2 = copy.deepcopy(REG)
+for f in reg2['facts']:
+    if f['id'] == 'D30': f.pop('status'); f.pop('pending_task')
+case('F16 – D30 מאושרת ולוי אחד למזרח – FAIL', f16((lambda d: (d['figures'][5].__setitem__('rz', 90), d)[1])(west(base())), reg2), ['FAIL'])
+reg3 = copy.deepcopy(REG); reg3['facts'] = [f for f in reg3['facts'] if f['id'] != 'D30']
+case('F16 – בלי D30 ברשם – INFO', f16(base(), reg3), ['INFO'])
+d = base(); d['figures'] = [f for f in d['figures'] if fc.kind(f) not in fc.F16_KINDS]
+case('F16 – אין דמויות שיר – אין בדיקה', f16(d), [])
+d = west(base()); d['figures'].append(F('kohen_azara_x', 'kohen_A', -60, 45, 90))
+case('F16 – כהן בעזרה (לא על הדוכן) פניו למזרח – לא נספר', f16(d), ['PASS'])
+case('direction_check – D30 אינו מייצר ממצאים בשכבת המודל', [x for x in dc.check_model(REG, {k: v[:4] for k, v in base()['bounds'].items()}) if x.get('fact') == 'D30'], [])
+
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)

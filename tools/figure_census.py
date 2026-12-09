@@ -22,6 +22,8 @@
 #   F12 עיגול הפייס – העומדים פניהם אל מרכז העיגול (יומא כה,א "עומדין בעיגול" – לא אומת; הנחת מודל) – WARN.
 #   F13 עצים ביד – רק בתחנת המערכות/הכבש (תמיד ב,ג שני גזירי עצים) – WARN.
 #   F15 השוחט עומד במזרח הטלה ופניו למערב (תמיד ד,א) – כשבמודל tale_tamid ודמות ששמה shochet (T-320).
+#   F16 לויים על הדוכן – פניהם למערב, אל המזבח וההיכל (T-357; הכרעת T-343, data/decision_t343.md: סוכה ה,ד; רמב"ם בית הבחירה ז,ד).
+#       עובדה D30 ברשם: status=pending – WARN בלבד (המודל עד v45 – למזרח; הסיבוב ב-T-349 אחרי הבודק ההלכתי); מאושרת – FAIL; חסרה – INFO.
 #   F14 "בלי פנים מזוהות" – עיניים בפרוטוטיפים (נקודות קטנות) – INFO לבדיקה בתקריב (החלטת מיכאל).
 #
 # שימוש:
@@ -141,6 +143,36 @@ def assign_stations(figs, stations, table):
 
 
 # ---------------- בדיקות ----------------
+F16_FACT = 'D30'
+F16_KINDS = ('shar', 'nevel', 'kinor', 'tziltzal', 'levi', 'chatzotzra')
+
+
+def f16_check(figs, B, reg):
+    """F16 – "לויים על הדוכן – פניהם למערב" (T-357). מחזיר (id, status, name, detail, source) או None אם אין דמויות שיר.
+    הדמויות: כל לוי/מנגן בתחום הדוכן, וכן הכהנים בחצוצרות שאצל בן ארזא (תמיד ז,ג). למערב = רכיב x של כיוון הפנים < ‎-0.7.
+    המצב לפי עובדה D30 ברשם: חסרה – INFO; status=pending (ממתינה לבודק ההלכתי) – WARN; מאושרת – FAIL."""
+    du = B.get('duchan')
+    grp = [f for f in figs if kind(f) in F16_KINDS and (kind(f) == 'chatzotzra' or (du and inside(du, f['loc'][0], f['loc'][1], 0.6)))]
+    if not grp: return None
+    fact = next((f for f in reg.get('facts', []) if f.get('id') == F16_FACT), None)
+    west = [f for f in grp if facing(f['rz'])[0] < -0.7]
+    east = [f for f in grp if facing(f['rz'])[0] > 0.7]
+    other = [f for f in grp if f not in west and f not in east]
+    det = '%d דמויות בשיר (לויים, מנגנים, בן ארזא, חצוצרות): למערב %d, למזרח %d, לצד %d' % (len(grp), len(west), len(east), len(other))
+    src = 'הכרעת מודל T-343 (data/decision_t343.md): סוכה ה,ד; רמב"ם בית הבחירה ז,ד – אין מפנים עורף להיכל; אין מקור מפורש לכיוון הלויים'
+    if len(west) == len(grp):
+        return ('F16', 'PASS', 'לויים על הדוכן – פניהם למערב', det + '. לבדוק ש-F5 ("לימינו" של בן ארזא שפניו למערב – בצפון) עבר', src)
+    bad = ', '.join(f['name'] for f in (east + other)[:5]) + ('…' if len(east) + len(other) > 5 else '')
+    if not fact:
+        return ('F16', 'INFO', 'לויים על הדוכן – פניהם למערב', det + '; אין עובדה %s ברשם – מידע בלבד' % F16_FACT, src)
+    pend = fact.get('status') == 'pending'
+    tail = '; לא למערב: %s' % bad
+    if pend:
+        return ('F16', 'WARN', 'לויים על הדוכן – פניהם למערב (ממתין)', det + tail + '; %s ממתינה לבודק ההלכתי – לסיבוב במודל: %s' % (
+            F16_FACT, fact.get('pending_task', 'T-349')), src)
+    return ('F16', 'FAIL', 'לויים על הדוכן – פניהם למערב', det + tail + '; %s אושרה – לסובב במודל 180°' % F16_FACT, src)
+
+
 def checks(data, stations, table, reg):
     B = data['bounds']; figs = data['figures']; P = data.get('protos', {})
     B2 = {k: v[:4] for k, v in B.items()}
@@ -225,6 +257,9 @@ def checks(data, stations, table, reg):
         ok = f['loc'][0] > lamb[1] - 0.2 and fv[0] < -0.7
         add('F15', 'PASS' if ok else 'FAIL', 'השוחט – במזרח הטלה ופניו למערב', '%s ב-x=%.2f, הטלה %.2f–%.2f (מרכז %.1f, %.1f); פניו ל%s' % (
             f['name'], f['loc'][0], lamb[0], lamb[1], lc[0], lc[1], dirname(fv)), 'תמיד ד,א (אומת: "השוחט עומד במזרח ופניו למערב")', f['name'], f['loc'][:2])
+    # F16 פני הלויים על הדוכן (T-357; הכרעת T-343 – data/decision_t343.md; ברשם D30)
+    r16 = f16_check(figs, B, reg)
+    if r16: add(*r16)
     # F6 כלי השיר
     cnt = {}
     for f in figs: cnt[kind(f)] = cnt.get(kind(f), 0) + 1
@@ -370,7 +405,7 @@ def draw(data, res, sta, ver, out_svg):
                 ly = y - 36 if k != 'tziltzal' else y - 70
                 if k == 'tziltzal': sv.line(x, y - 22, x, ly + 6, INK, 1.2)
                 sv.text(x, ly, lab, 16, INK, 'middle', 'bold')
-        sv.text(zx + zw - 16, zy + 30, 'מזרח ↑ (פני בן ארזא)', 16, INK, 'right', 'bold')
+        sv.text(zx + zw - 16, zy + 30, 'מזרח ↑ (פני בן ארזא ל%s)' % dirname(facing(ba['rz'])), 16, INK, 'right', 'bold')
         sv.text(zx + 16, zy + zh / 2, 'צפון', 16, INK, 'left', 'bold'); sv.text(zx + zw - 16, zy + zh / 2, 'דרום', 16, INK, 'right', 'bold')
         sv.text(zx + zw / 2, zy + zh - 14, 'למעלה – החצוצרות, בן ארזא והמנגנים (x=%.2f); באמצע – שנים עשר הלויים השרים; למטה – כהן בעזרה שפניו למזבח' % ba['loc'][0], 15, COL['grey'], 'middle')
     # שושנת רוחות
