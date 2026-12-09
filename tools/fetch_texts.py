@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+"""T-198 (אישור מיכאל 9.12): הורדת לשון המקורות (עברית) מספריא לאימות ציטוטים – רץ בחוות (GitHub Actions), כי ספריא חסומה מן המכולה.
+פלט: data/texts/<ספר>.json = {"chapters": {"1": [...]}} (מקרא/משנה/רמב"ם) או {"dafs": {"2a": [...]}} (גמרא); versions = שם הגרסה והרישיון."""
+import json, os, re, sys, time, urllib.request, urllib.parse
+BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 'Mishnah_Menachot', 'Mishnah_Arakhin',
+         'Mishnah_Sukkah', 'Mishnah_Shekalim', 'Pirkei_Avot', 'Mishnah_Kelim', 'Mishnah_Megillah',
+         'Mishneh_Torah,_The_Chosen_Temple', 'Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         'Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Mishneh_Torah,_Service_on_the_Day_of_Atonement',
+         'Exodus', 'Leviticus', 'Numbers', 'Psalms', 'II_Chronicles']
+TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah']
+OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
+def get(ref):
+    u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + '?lang=he&context=0&pad=0&commentary=0'
+    for k in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r:
+                return json.load(r)
+        except Exception as e:
+            if k == 3: print('נכשל', ref, e, file=sys.stderr); return None
+            time.sleep(3 * (k + 1))
+def clean(s): return re.sub(r'<[^>]+>', '', s) if isinstance(s, str) else s
+def ver(d, j):
+    v = [j.get('heVersionTitle'), j.get('heLicense')]
+    if v[0] and v not in d['versions']: d['versions'].append(v)
+only = set(sys.argv[1:])
+for b in BOOKS:
+    if only and b not in only: continue
+    d = {'ref': b, 'chapters': {}, 'versions': []}; ch = 1
+    while ch < 200:
+        j = get(f'{b}.{ch}')
+        if not j or not j.get('he'): break
+        he = j['he'] if isinstance(j['he'], list) else [j['he']]
+        d['chapters'][str(ch)] = [clean(x) for x in he]; ver(d, j); ch += 1; time.sleep(0.4)
+    json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['chapters']))
+for b in TALMUD:
+    if only and b not in only: continue
+    d = {'ref': b, 'dafs': {}, 'versions': []}; miss = 0; n = 2
+    while miss < 4 and n < 200:
+        for s in 'ab':
+            j = get(f'{b}.{n}{s}')
+            if not j or not j.get('he'): miss += 1; continue
+            miss = 0; d['dafs'][f'{n}{s}'] = [clean(x) for x in j['he']]; ver(d, j); time.sleep(0.4)
+        n += 1
+    json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['dafs']))

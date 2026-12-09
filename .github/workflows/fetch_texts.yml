@@ -1,0 +1,18 @@
+# T-198 (אישור מיכאל 9.12): מוריד את לשון המקורות מספריא אל data/texts (ספריא חסומה מן המכולה של הסבבים) ודוחף ל-main.
+name: fetch_texts
+on:
+  workflow_dispatch:
+    inputs:
+      books: { description: 'ספרים (ריק = הכול)', default: '' }
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_texts.py ${{ github.event.inputs.books }}
+      - run: |
+          git config user.name "temple-render-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/texts && git commit -m "T-198: לשון המקורות מספריא (data/texts)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
