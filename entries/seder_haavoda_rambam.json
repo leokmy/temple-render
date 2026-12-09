@@ -16,7 +16,7 @@
  "measures": [
   "M140"
  ],
- "role": "ערך-סדר: מסביר באיזה סדר בונים את תחנות הסיור ואת שוטי הסרט, ומה הדעה האחרת. הבדיקה הממוחשבת – tools/rambam_order.py מול data/rambam_order_tamid.json (אילוצים R1–R9).",
+ "role": "ערך-סדר: מסביר באיזה סדר בונים את תחנות הסיור ואת שוטי הסרט, ומה הדעה האחרת. הבדיקה הממוחשבת – tools/rambam_order.py מול data/rambam_order_tamid.json (אילוצים R1–R10).",
  "segula": {
   "label": "מדרש/קבלה",
   "items": [
@@ -113,9 +113,9 @@
    "level": "רמב\"ם",
    "ref": "תמידין ומוספין ו,ג",
    "point": "ההכרעה הראשונה: הטבת חמש הנרות באה אחרי הזריקה – כחכמים, ולא כאבא שאול ואביי; ושני הכהנים (מדשן המזבח ומדשן המנורה) יוצאים יחד. (הזריקה – כתובית בלבד; אין דם בתמונה ובקול.)",
-   "quote_short": "ואחר שזורקין את הדם, מטיב זה שבהיכל חמש הנרות, ויוצאין",
-   "quote_from": "chabad.org (data/lashon_verified.json)",
-   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+   "quote_short": "ואחר שזורקין את הדם מטיב זה שבהיכל חמש נרות ויוצאין שניהן מן ההיכל",
+   "quote_from": "data/texts – Mishneh Torah (ספריא – Torat Emet 363, CC-BY-NC), בודק הלכתי לילה כא",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3"
   },
   {
    "level": "רמב\"ם",
@@ -149,8 +149,8 @@
   },
   {
    "level": "הכרעה",
-   "ref": "data/rambam_order_tamid.json (R1–R9); data/decision_lamps_order.md; tools/rambam_order.py; data/avoda_path.json תחנות 12–15, 21–22",
-   "point": "ההבדל הראשון מיושם: dishun_pnimi ← shechita ← zrika (כתובית) ← hatava5. ההבדל השני עוד לא: בתחנות היום hatava2 (21) לפני ketoret (22) – כאביי; לפי הרמב\"ם ו,ד הקטורת קודמת. הועבר לבודק ההלכתי ולסוכן א (משימה חדשה).",
+   "ref": "data/rambam_order_tamid.json (R1–R10; R11 – T-465); data/decision_lamps_order.md; data/decision_ketoret_hatava2.md; tools/rambam_order.py; data/avoda_path.json תחנות 12–15, 21–22",
+   "point": "ההבדל הראשון מיושם: dishun_pnimi ← shechita ← zrika (כתובית) ← hatava5. ההבדל השני – הוכרע (בודק הלכתי, לילה כא, data/decision_ketoret_hatava2.md): כרמב\"ם ו,ד – הקטורת (21) לפני הטבת שתי הנרות (22); ההחלפה בתכנית ובשעון – משימה T-465.",
    "url": null
   }
  ],
@@ -311,8 +311,9 @@
   "לילה כא (סוכן ד, T-454): ערך חדש. הלשונות – מ-data/lashon_verified.json ומ-data/texts (ספריא, הגיע באמצע הסבב: יומא – William Davidson; רמב\"ם – Torat Emet 363; שניהם CC-BY-NC). WebFetch ל-he.chabad.org לא אושר (אין צופה); curl – proxy 403.",
   "טבלת המחלוקת – רק מה ששונה בין הסדרים: (1) חמש נרות מול דם התמיד; (2) שתי נרות מול הקטורת. ההבדל השני התגלה בסבב זה (רמב\"ם ו,ד) ועוד לא מיושם בתחנות.",
   "tamid_shel_shachar.halachot סודר מחדש בסבב זה לפי סדר הרמב\"ם (קודם: הטבת חמש לפני השחיטה – כסדר אביי).",
-  "ממצא לבודק ולסוכן א: data/avoda_path.json תחנות 21 (hatava2) ו-22 (ketoret), וכן rambam_order R7 – לפי רמב\"ם ו,ד הקטורת קודמת להטבת שתי הנרות. הצעה: אילוץ R10 ketoret ← hatava2 (other_view: אבא שאול/אביי, תמיד ו,א–ג) והחלפת התחנות."
+  "ממצא לבודק ולסוכן א: data/avoda_path.json תחנות 21 (hatava2) ו-22 (ketoret), וכן rambam_order R7 – לפי רמב\"ם ו,ד הקטורת קודמת להטבת שתי הנרות. הצעה: אילוץ R10 ketoret ← hatava2 (other_view: אבא שאול/אביי, תמיד ו,א–ג) והחלפת התחנות.",
+  "9.12.2026 לילה כא (בודק הלכתי): נבדק – אין טעות הלכתית, ייחוס שגוי או סטייה ממידה. לשון יומא יד,ב; טו,א; לג,א ורמב\"ם ו,א–ד אומתה מול data/texts. תוקן ציטוט ו,ג ללשון ספריא (\"חמש נרות... ויוצאין שניהן מן ההיכל\"). ההבדל השני הוכרע כרמב\"ם – data/decision_ketoret_hatava2.md."
  ],
- "status": "טיוטה",
+ "status": "נבדק",
  "updated": "2026-12-09"
 }
