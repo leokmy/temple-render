@@ -18,6 +18,11 @@
 #   N10 נוסח אחד לסרט המלא (T-308, 9.12 לילה י): ב-data/narration_film_final.json סצנה שמסומנת station_narration (סצנה 11)
 #       – משפט מעבר בלבד, עד BRIDGE_MAX מילים (FAIL מעבר לזה), ובלי משפט שחוזר על תחנה (FAIL); בסצנות אחרות משפט שחופף
 #       תחנה ב-60% ממילותיו – WARN. דם בקול בכל הסרט המלא – FAIL. משפט עד 25 מילים; ספירת words נכונה.
+#   N11 כתוביות קול (T-596, סוכן ג, לילה כט): "captions" בקובץ הקריינות – דברי דמות שנשמעים/נכתבים בשוט (למשל קריאת גביני
+#       הכרוז ב-S02). לכל כתובית: מקור עם לשון מאומתת (הקישור זהה לאחד מקישורי lashon_verified) – אחרת FAIL; הנוסח קרוב
+#       ללשון המאומתת (≥ 80% מן המילים) – אחרת FAIL; אין דם; הזמן (at: start/gap_before + offset, dur) בתוך חלון התחנה;
+#       קריאה של עד CAP_WPS מילים לשנייה; mode "caption" – בראש המסך (line:8%) בלי לגעת בלוח הקריינות; mode "voice" –
+#       דורש pause_after במשפט שלפניו (שלא יישמע מתחת לקריינות) – אחרת WARN.
 # תוצרים: <out>/report.json, <out>/report.html (RTL); ‎--publish כותב גם:
 #   data/narration_schedule_tamid_v1.json – לוח זמנים לכל משפט (התחלה/סוף בסרט, השוט שמתחת), והצעת זמני מסך חדשים לכל תחנה
 #     (מה שהקריינות דורשת; התוספת נלקחת מתחנות בלי קריינות, עד 3 ש' לתחנה מוצגת) – ל-build_animatic ‎--timeline של סוכן א.
@@ -30,6 +35,7 @@ import os, sys, json, re, html, argparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WPS, GAP, LEAD, SPILL, DENSE_FAIL, MAX_WORDS, MIN_STATION = 2.3, 0.35, 0.3, 1.5, 3.2, 25, 3.0
 BRIDGE_MAX, DUP_FRAC = 20, 0.6
+CAP_WPS, CAP_MIN = 3.2, 1.6   # T-596: קצב קריאת כתובית; משך מזערי
 NIQ = re.compile('[֑-ׇ]')
 BLOOD = {'דם', 'הדם', 'בדם', 'ודם', 'לדם', 'מדם', 'זורק', 'הזורק', 'זריקה', 'זריקת', 'זרק', 'וזרק'}
 NIGHT_W = {'בלילה', 'לילה', 'באבוקות', 'אבוקות', 'אבוקה'}
@@ -302,12 +308,58 @@ def retime(plan, W, S, sug, wps):
     return P
 
 
-def vtt(sched):
+def captions(N, plan, W, LV, c, sched):
+    """N11 (T-596): כתוביות קול – דברי דמות בשוט (בראש המסך), עם מקור מאומת וזמן בתוך חלון התחנה."""
+    refs, out = LV.get('refs', {}), []
+    for k, cp in enumerate(N.get('captions', []) or []):
+        where = 'כתובית %s (%s)' % (cp.get('id', k), cp.get('key'))
+        ws = words(cp.get('text', ''))
+        srcs = [so for so in cp.get('sources') or [] if so.get('lashon') == 'אומת']
+        quotes = []
+        for so in srcs:
+            r = refs.get(so['ref'])
+            urls = {v for kk, v in (r or {}).items() if kk.startswith('url') and v}
+            ok = bool(r) and so.get('url') in urls
+            c.add('N11', 'PASS' if ok else 'FAIL', 'מקור מאומת לכתובית: ' + so['ref'], so.get('url') or 'חסר', so['ref'], where)
+            if r: quotes += [v for kk, v in r.items() if kk.startswith('quote')]
+        if not srcs: c.add('N11', 'FAIL', 'כתובית בלי מקור מאומת', cp.get('source') or '—', where=where)
+        pool = {skel(w) for t in quotes for w in words(t)}
+        hit = sum(1 for w in ws if skel(w) in pool) / max(1, len(ws))
+        c.add('N11', 'PASS' if hit >= 0.8 else 'FAIL', 'נוסח הכתובית בלשון המקור המאומתת', '%.0f%% מן המילים' % (100 * hit), cp.get('source'), where)
+        bad = [w for w in ws if _n(w) in BLOOD]
+        c.add('N11', 'FAIL' if bad else 'PASS', 'אין דם בכתובית', ' '.join(bad) or '—', where=where)
+        w = W.get(cp.get('station'))
+        if not w: c.add('N11', 'FAIL', 'לכתובית אין תחנה בסרט', str(cp.get('station')), where=where); continue
+        t0 = w['t0'] + float(cp.get('offset', 0) or 0)
+        dur = max(float(cp.get('dur', 0) or 0), len(ws) / CAP_WPS, CAP_MIN); t1 = t0 + dur
+        c.add('N11', 'PASS' if w['t0'] - 1e-6 <= t0 and t1 <= w['t1'] + 1e-6 else 'FAIL', 'הכתובית בתוך חלון התחנה',
+              '%.2f–%.2f בחלון %.2f–%.2f' % (t0, t1, w['t0'], w['t1']), where=where)
+        r = shot_at(plan, (t0 + t1) / 2)
+        if cp.get('scene_time'):
+            c.add('N11', 'PASS' if r.get('scene_time') == cp['scene_time'] else 'WARN', 'שעת השוט שמתחת לכתובית',
+                  '%s (צפוי %s)' % (r.get('scene_time'), cp['scene_time']), where=where)
+        mode = cp.get('mode', 'caption')
+        if mode == 'voice':
+            prev = [x for x in sched if x['end'] <= t0 + 1e-6]
+            over = [x for x in sched if x['start'] < t1 and x['end'] > t0]
+            c.add('N11', 'WARN' if over else 'PASS', 'קול הדמות בלי קריינות מעליו', ', '.join('%s.%s' % (x['station'], x['sentence']) for x in over) or '—', where=where)
+        out.append(dict(id=cp.get('id'), station=cp.get('station'), key=cp.get('key'), speaker=cp.get('speaker'), text=cp['text'], mode=mode,
+                        start=round(t0, 2), end=round(t1, 2), shot=r['shot'], scene_time=r.get('scene_time'), source=cp.get('source'),
+                        sound_event=cp.get('sound_event')))
+    return out
+
+
+def vtt(sched, caps=()):
     ts = lambda s: '%02d:%02d:%06.3f' % (s // 3600, (s % 3600) // 60, s % 60)
     out = ['WEBVTT', '', 'NOTE קריינות "תמיד של שחר" – נוצר ב-tools/narration_sync.py מתוך data/narration_tamid_v1.json ו-data/tamid_film_plan.json', '']
-    for i, x in enumerate(sched):
-        out += ['n%02d-%d' % (x['station'], x['sentence']), '%s --> %s line:88%% position:50%% align:center' % (ts(x['start']), ts(x['end'])),
-                x['text'], '']
+    cues = [(x['start'], 0, x) for x in sched] + [(x['start'], 1, x) for x in caps]
+    for _, kind, x in sorted(cues, key=lambda q: (q[0], q[1])):
+        if kind == 0:
+            out += ['n%02d-%d' % (x['station'], x['sentence']), '%s --> %s line:88%% position:50%% align:center' % (ts(x['start']), ts(x['end'])),
+                    x['text'], '']
+        else:   # T-596: כתובית קול – בראש המסך, עם שם הדובר (תג v של WebVTT)
+            out += ['cap-%s' % x['id'], '%s --> %s line:8%% position:50%% align:center' % (ts(x['start']), ts(x['end'])),
+                    ('<v %s>' % x['speaker'] if x.get('speaker') else '') + x['text'], '']
     return '\n'.join(out)
 
 
@@ -348,6 +400,7 @@ def main(argv=None):
     entry_ids = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'entries')) if f.endswith('.json') and f not in ('schema.json', 'bundle.json')}
     c, sched, sug, missing = run(N, plan, path, LV, measures, entry_ids, A.wps)
     if A.film_final and os.path.exists(A.film_final): film_final_check(load(A.film_final), N, c)
+    caps = captions(N, plan, station_windows(plan), LV, c, sched)
     # בדיקה חוזרת על התסריט בזמני המסך המוצעים
     P2 = retime(plan, station_windows(plan), sentences(N), sug, A.wps)
     c2, sched2, _, _ = run(N, P2, path, LV, measures, entry_ids, A.wps)
@@ -356,16 +409,16 @@ def main(argv=None):
     os.makedirs(A.out, exist_ok=True)
     meta = 'קריינות: %s · תסריט: %s (מודל %s) · %s' % (os.path.relpath(A.narration, ROOT), os.path.relpath(A.plan, ROOT), plan.get('model'), c.summary())
     rep = dict(tool='narration_sync', narration=os.path.relpath(A.narration, ROOT), plan=os.path.relpath(A.plan, ROOT), model=plan.get('model'),
-               wps=A.wps, summary=c.summary(), checks=c.items, schedule=sched, suggested_timing=sug, stations_without_narration=missing,
+               wps=A.wps, summary=c.summary(), checks=c.items, schedule=sched, captions=caps, suggested_timing=sug, stations_without_narration=missing,
                lashon='לשון הקריינות – כפי שנכתבה בקובץ הקריינות; ההשוואה ללשון המקור רק מול data/lashon_verified.json')
     json.dump(rep, open(os.path.join(A.out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(os.path.join(A.out, 'report.html'), 'w', encoding='utf-8').write(report_html(c, sched, sug, meta))
-    open(os.path.join(A.out, 'narration.he.vtt'), 'w', encoding='utf-8').write(vtt(sched))
+    open(os.path.join(A.out, 'narration.he.vtt'), 'w', encoding='utf-8').write(vtt(sched, caps))
     if A.publish:
-        sched_doc = {k: rep[k] for k in ('tool', 'narration', 'plan', 'model', 'wps', 'summary', 'schedule', 'suggested_timing',
+        sched_doc = {k: rep[k] for k in ('tool', 'narration', 'plan', 'model', 'wps', 'summary', 'schedule', 'captions', 'suggested_timing',
                                           'stations_without_narration', 'lashon')}
         json.dump(sched_doc, open(os.path.join(ROOT, 'data', 'narration_schedule_tamid_v1.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        open(os.path.join(ROOT, 'player', 'narration_tamid_v1.he.vtt'), 'w', encoding='utf-8').write(vtt(sched))
+        open(os.path.join(ROOT, 'player', 'narration_tamid_v1.he.vtt'), 'w', encoding='utf-8').write(vtt(sched, caps))
     for i in c.items:
         if i['status'] != 'PASS': print('%-5s %s %s | %s | %s %s' % (i['status'], i['id'], i.get('where') or '', i['name'], i.get('detail') or '', i.get('source') or ''))
     print('summary', c.summary(), '| suggested total %.1f (now %.1f, over %.1f) | after retime: %s' % (

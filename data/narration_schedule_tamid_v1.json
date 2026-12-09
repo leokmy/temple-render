@@ -5,7 +5,7 @@
  "model": "v51",
  "wps": 2.3,
  "summary": {
-  "PASS": 553,
+  "PASS": 566,
   "INFO": 1
  },
  "schedule": [
@@ -677,6 +677,22 @@
    "source": "תמיד ז,ג",
    "entry_id": "duchan",
    "lag": 0
+  }
+ ],
+ "captions": [
+  {
+   "id": "S02_gvini",
+   "station": 2,
+   "key": "payis1",
+   "speaker": "גביני הכרוז",
+   "text": "עמדו כהנים לעבודתכם, ולוים לדוכנכם, וישראל למעמדכם",
+   "mode": "caption",
+   "start": 7.74,
+   "end": 10.64,
+   "shot": "TF_02_payis1_a",
+   "scene_time": "night",
+   "source": "יומא כ,ב (רב: \"קרא גברא\"); שקלים ה,א (\"גביני כרוז\"); תמיד ג,ח (\"קול גביני כרוז\")",
+   "sound_event": "S02_kriat_hagever"
   }
  ],
  "suggested_timing": {

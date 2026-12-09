@@ -91,5 +91,24 @@ case('N10 duplicated station sentence in bridge scene', has(ff(F), 'N10', 'FAIL'
 F = copy.deepcopy(F0); F['scenes'][0]['sentences'][0]['text'] += ' ודם.'
 case('N10 blood in full film', has(ff(F), 'N10', 'FAIL', 'סרט מלא – סצנה 1'))
 
+# 12. N11 – כתוביות קול (T-596): גביני הכרוז ב-S02
+def capc(N):
+    c = NS.C(); _, sched, _ = statuses(N)
+    caps = NS.captions(N, P0, NS.station_windows(P0), LV, c, sched)
+    return c, caps
+c, caps = capc(N0)
+case('N11 real captions pass', not has(c, 'N11', 'FAIL') and any(x['id'] == 'S02_gvini' and x['scene_time'] == 'night' for x in caps))
+case('N11 caption in vtt at top', 'line:8%' in NS.vtt(sched, caps) and '<v גביני הכרוז>' in NS.vtt(sched, caps))
+N = copy.deepcopy(N0); N['captions'][0]['text'] = 'עמדו כהנים לעבודתכם, הנה בא הממונה עם הנר'
+case('N11 caption wording not in verified lashon', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); N['captions'][0]['sources'][0]['url'] = 'https://example.org/x'
+case('N11 caption url mismatch', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); N['captions'][0]['offset'] = 9.5
+case('N11 caption outside station window', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); N['captions'][0]['text'] += ' ודם'
+case('N11 blood in caption', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); N['captions'][0]['mode'] = 'voice'
+case('N11 voice over narration warns', has(capc(N)[0], 'N11', 'WARN'))
+
 print('OK %d/%d' % (ok, ok + fail) if not fail else 'FAILED %d/%d' % (fail, ok + fail))
 sys.exit(1 if fail else 0)
