@@ -129,4 +129,42 @@ if only and 'single' in only:
         lic = j.get('heLicense')
         out[ref] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic}
         time.sleep(0.4)
+    # T-532 (סוכן ג, לילה כו): "Melekhet_Shlomo_on_Mishnah_*" ו-"Boaz_on_Mishnah_*" חזרו ריקים – שם הספר בספריא שונה או שהפירוש
+    # מחולק אחרת. פותרים דרך הקישורים של המשנה עצמה (api/links): כל קישור שהכותרת הקיבוצית שלו היא הפרשן – מורידים את ה-ref שלו.
+    # תיעוד הקישורים שנמצאו (כותרות בלבד) – data/texts/single_diag.json.
+    COLL = {'Melekhet_Shlomo': ['Melekhet Shlomo', 'Melechet Shlomo', 'Meleches Shlomo', 'מלאכת שלמה'],
+            'Boaz': ['Boaz', 'בועז'], 'Yachin': ['Yachin', 'יכין'], 'Tosafot_Yom_Tov': ['Tosafot Yom Tov', 'תוספות יום טוב'],
+            'Bartenura': ['Bartenura', 'ברטנורא'], 'Rashi': ['Rashi', 'רש"י']}
+    diag = {}
+    for ref in [r for r in SINGLE if out.get(r, {}).get('missing')]:
+        m = re.match(r'^(Melekhet_Shlomo|Boaz|Yachin|Tosafot_Yom_Tov|Bartenura|Rashi)_on_(.+)\.(\d+)\.(\d+)$', ref)
+        if not m: continue
+        base = f'{m.group(2)}.{m.group(3)}.{m.group(4)}'
+        try:
+            with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
+                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+        except Exception as e:
+            diag[ref] = {'error': str(e)}; continue
+        if not isinstance(links, list): diag[ref] = {'error': str(links)[:200]}; continue
+        names = COLL[m.group(1)]
+        def is_c(l):
+            ct = l.get('collectiveTitle') or {}
+            s = ' '.join([str(ct.get('en', '')), str(ct.get('he', '')), str(l.get('index_title', ''))])
+            return any(n in s for n in names)
+        hits = sorted({l.get('ref') for l in links if is_c(l) and l.get('ref')})
+        diag[ref] = {'base': base, 'hits': hits,
+                     'commentaries': sorted({str(l.get('index_title')) for l in links if l.get('category') == 'Commentary'})}
+        parts, vers, lic = [], set(), None
+        for h in hits:
+            j = get1(h); time.sleep(0.4)
+            if not j or not j.get('he'): continue
+            lic = j.get('heLicense'); vers.add(str(j.get('heVersionTitle')))
+            if lic == 'Copyright': continue
+            parts.append(clean(j['he']))
+        if parts:
+            out[ref] = {'he': parts, 'version': ' / '.join(sorted(vers)), 'license': lic, 'resolved_via': hits}
+            print('נפתר דרך הקישורים', ref, len(hits))
+        elif hits:
+            out[ref].update({'resolved_via': hits, 'license': lic})
+    json.dump(diag, open(f'{OUT}/single_diag.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(out, open(f'{OUT}/single_refs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('single', len(out))
