@@ -120,6 +120,63 @@ def end_png(med, lines, path):
     im.convert('RGB').save(path)
 
 
+def _ff(args):
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *args], check=True)
+
+
+def _concat_with_transitions(shots, parts, durs, X, tmp, A):
+    """T-628: חיבור השוטים בקטעי מעבר נפרדים. החיבור לפני שוט j (j≥1) נקבע ב-shots[j]['transition_in'];
+    {"mode":"depth","anchor_a":"x,y|auto","anchor_b":...,"zoom_a":1.6,"zoom_b":1.3,"bloom":0.35,"protect":"kohanim"}.
+    בלי השדה (או לכרטיס הסיום) – xfade רגיל. מחזיר נתיב לסרטון בלי קול; האורך = סכום durs פחות X לכל חיבור."""
+    dt = os.path.join(HERE, 'depth_transition.py'); log = []
+    N = len(parts); segs = []
+    for j in range(1, N):
+        a_tail, b_head = f'{tmp}/tail{j:02d}.mp4', f'{tmp}/head{j:02d}.mp4'
+        _ff(['-sseof', f'-{X:.3f}', '-i', parts[j - 1], '-t', f'{X:.3f}', '-an', '-vf', f'fps={FPS},format=yuv420p',
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', a_tail])
+        _ff(['-i', parts[j], '-t', f'{X:.3f}', '-an', '-vf', f'fps={FPS},format=yuv420p',
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', b_head])
+        seg = f'{tmp}/join{j:02d}.mp4'
+        tr = shots[j].get('transition_in') if j < len(shots) else None
+        rec = {'join': j, 'into': shots[j]['img'] if j < len(shots) else 'end', 'mode': 'xfade'}
+        if tr and tr.get('mode') == 'depth':
+            rp = f'{tmp}/join{j:02d}.json'
+            cmd = [sys.executable, '-I', dt, '--a', a_tail, '--b', b_head, '--out', seg, '--seg_only',
+                   '--dur', f'{X:.3f}', '--fps', str(FPS), '--w', str(W), '--h', str(H), '--report', rp,
+                   '--anchor_a', str(tr.get('anchor_a', 'auto')), '--anchor_b', str(tr.get('anchor_b', 'auto')),
+                   '--zoom_a', str(tr.get('zoom_a', 1.6)), '--zoom_b', str(tr.get('zoom_b', 1.3)),
+                   '--bloom', str(tr.get('bloom', 0.35))]
+            prot = tr.get('protect', shots[j].get('protect', ''))
+            if prot: cmd += ['--protect', prot]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            ok = r.returncode == 0 and os.path.exists(seg)
+            rep = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
+            rec.update(mode='depth' if ok else 'xfade (גיבוי – מעבר העומק נכשל)', fails=rep.get('fails'),
+                       max_step=rep.get('max_step'), cut_step=rep.get('cut_step'), xfade_max_step=rep.get('xfade_max_step'))
+            if not ok: print('מעבר עומק %d נכשל – xfade: %s' % (j, rep.get('fails') or r.stderr[-300:]), flush=True)
+        if rec['mode'] != 'depth':
+            _ff(['-i', a_tail, '-i', b_head, '-filter_complex',
+                 f'[0:v][1:v]xfade=transition=fade:duration={X - 0.04:.3f}:offset=0.02,format=yuv420p[v]',
+                 '-map', '[v]', '-t', f'{X:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', seg])
+        segs.append(seg); log.append(rec); print('חיבור', j, rec['mode'], flush=True)
+    # גופי השוטים: בלי X הראשונות (אם יש חיבור לפניהם) ובלי X האחרונות (אם יש חיבור אחריהם)
+    lst = f'{tmp}/concat.txt'
+    with open(lst, 'w') as f:
+        for j in range(N):
+            s0 = X if j > 0 else 0.0; s1 = durs[j] - (X if j < N - 1 else 0.0)
+            body = f'{tmp}/body{j:02d}.mp4'
+            _ff(['-ss', f'{s0:.3f}', '-i', parts[j], '-t', f'{s1 - s0:.3f}', '-an', '-vf', f'fps={FPS},format=yuv420p',
+                 '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', body])
+            f.write(f"file '{os.path.abspath(body)}'\n")
+            if j < N - 1: f.write(f"file '{os.path.abspath(segs[j])}'\n")
+    vid = f'{tmp}/video_tr.mp4'
+    _ff(['-f', 'concat', '-safe', '0', '-i', lst, '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264',
+         '-preset', 'veryfast', '-crf', '14', vid])
+    with open(f'{tmp}/transitions.json', 'w', encoding='utf-8') as f:
+        json.dump(log, f, ensure_ascii=False, indent=1)
+    return vid
+
+
 def run_live(A):
     cfg = json.load(open(A.shots, encoding='utf-8'))
     shots = cfg['shots']; X = float(cfg.get('xfade', 1.0))
@@ -223,10 +280,18 @@ def run_live(A):
         off += durs[j - 1] - X; starts.append(off)
         fc += f"{last}[{j}:v]xfade=transition=fade:duration={X}:offset={off:.2f}[x{j}];"; last = f'[x{j}]'
     total = off + durs[-1]
+    ai = len(parts)
+    if any(s.get('transition_in') for s in shots):
+        # v11 (לילה לא; T-628): transition_in {"mode":"depth",...} – "מעבר עומק" (tools/depth_transition.py, T-627) במקום xfade.
+        # כל חיבור נבנה כקטע נפרד באורך X (עומק, או xfade כגיבוי), והשוטים נקצצים סביבו – אותו תזמון בדיוק כמו שרשרת
+        # ה-xfade, כך שהשיר והגיליון לא זזים. מעבר עומק שנכשל בבדיקות שלו (אין דם, דמות נקרעה, 7 נרות, קפיצה) – חוזר ל-xfade
+        # ונרשם ב-transitions.json.
+        vid = _concat_with_transitions(shots, parts, durs, X, tmp, A)
+        ins, fc, last, ai = ['-i', vid], '', '0:v', 1
     cue_i = next((k for k, s in enumerate(shots) if s.get('song_cue')), len(shots) - 1)
     a0 = float(cfg.get('song_at', 174.5)) - starts[cue_i] - 0.5        # השיר נכנס עם שוט הדוכן
     a0 = max(a0, 0.0)
-    fc += f"[{len(parts)}:a]atrim={a0:.2f}:{a0+total:.2f},asetpts=PTS-STARTPTS,afade=in:d=1.5,afade=out:st={total-3}:d=3[a]"
+    fc += f"[{ai}:a]atrim={a0:.2f}:{a0+total:.2f},asetpts=PTS-STARTPTS,afade=in:d=1.5,afade=out:st={total-3}:d=3[a]"
     subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *ins, '-i', A.audio, '-filter_complex', fc,
                     '-map', last, '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-c:a', 'aac',
                     '-b:a', '160k', '-movflags', '+faststart', A.out], check=True)
