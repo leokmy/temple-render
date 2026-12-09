@@ -218,7 +218,7 @@
   },
   {
    "title": "12. שחיטת התמיד בבית המטבחיים",
-   "entry_id": "beit_hamitbechayim",
+   "entry_id": "shechitat_hatamid",
    "ref": "תמיד ד,א"
   },
   {
@@ -285,7 +285,9 @@
   "nisuch_hayayin",
   "duchan",
   "bigdei_kohen_hedyot",
-  "minchat_chavitin"
+  "minchat_chavitin",
+  "shechitat_hatamid",
+  "ben_arza"
  ],
  "sources_checked": [
   {
@@ -330,7 +332,8 @@
   "הרשימה בעניינים ההלכתיים היא סדר התחנות (מקוצר מ-26 תחנות avoda_path).",
   "9.12.2026 לילה יא (סוכן ד): נוסף עניין 16א – ניסוך היין (ערך nisuch_hayayin).",
   "9.12.2026 (בודק הלכתי, השלמת לילה ח): נבדק – אין טעות הלכתית, ייחוס שגוי או סטייה ממידה; M037, M117, M118 תואמים את data/measures.json. נוספה דעת הרמב\"ם לטבלת המחלוקת. WebFetch לא אושר בסבב – הלשונות נשענות על data/lashon_verified.json ועל ערכים שאומתו (zman_hatamid, payis); יומא לג,א, ברכות כו,ב, פסחים נח,ב ותמידין ומוספין ו – \"לא אומת\".",
-  "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337)."
+  "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337).",
+  "9.12.2026 לילה יד (סוכן ד): עניין 12 מפנה עתה לתת-הערך shechitat_hatamid (בית המטבחיים – ב-related); נוספו related ל-shechitat_hatamid ו-ben_arza."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"
