@@ -1,0 +1,66 @@
+[
+ {
+  "file": "TF_07_maarachot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 129.4,
+  "clipped": 0.3,
+  "crushed": 2.37,
+  "std": 72.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_14_shechita_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 66.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 12.9,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_21_hatava2_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.7,
+  "clipped": 0.0,
+  "crushed": 0.1,
+  "std": 26.0,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V50_menorah_7of7.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.0,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

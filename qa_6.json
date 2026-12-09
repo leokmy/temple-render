@@ -1,0 +1,66 @@
+[
+ {
+  "file": "TF_05_trumat_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 174.4,
+  "clipped": 0.92,
+  "crushed": 0.54,
+  "std": 57.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_12_dishun_pnimi_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.7,
+  "clipped": 0.0,
+  "crushed": 0.03,
+  "std": 44.5,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_19_magrefa_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 33.2,
+  "levels": 52,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_25_nesachim_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 116.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 43.1,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
