@@ -13,6 +13,7 @@
 #   N7  אור ושעה: "בלילה/באבוקות" רק על שוט night; "האיר/ברקאי" על dawn ואילך – לפי scene_time של השוט שמתחת לקול.
 #   N8  קצב: קריינות במהירות 2.3 מילים לשנייה (‎--wps), הפסקה 0.35 ש' בין משפטים. משפט שמתחיל אחרי שהתמונה של התחנה שלו
 #       כבר עברה – FAIL; גלישה של יותר מ-1.5 ש' לתחנה הבאה – WARN. צפיפות התחנה (מילים לשנייה בחלון שלה) מעל 3.2 – FAIL.
+#       pause_after (במשפט, שניות; T-358) – פער מכוון אחרי המשפט, לקול חזק שאסור שיישמע מתחת לקריינות (sound_map S6).
 #   N9  כיסוי: תחנות שמוצגות בסרט בלי קריינות – INFO (רשימת עבודה לסוכן המקורות).
 #   N10 נוסח אחד לסרט המלא (T-308, 9.12 לילה י): ב-data/narration_film_final.json סצנה שמסומנת station_narration (סצנה 11)
 #       – משפט מעבר בלבד, עד BRIDGE_MAX מילים (FAIL מעבר לזה), ובלי משפט שחוזר על תחנה (FAIL); בסצנות אחרות משפט שחופף
@@ -165,11 +166,13 @@ def run(N, plan, path, LV, measures, entry_ids, wps=WPS):
         if not w:
             c.add('N8', 'FAIL', 'לתחנה אין זמן מסך בסרט (לא שוט ולא כתובית)', s['key'], where=where); continue
         dur = len(ws) / wps
-        t0 = max(cursor + (GAP if cursor else 0), w['t0'] - LEAD); t1 = t0 + dur; cursor = t1
+        pa = float(s.get('pause_after', 0) or 0)   # T-358: פער מכוון אחרי המשפט לקול חזק (level 5) – בלי קריינות מעליו
+        t0 = max(cursor + (GAP if cursor else 0), w['t0'] - LEAD); t1 = t0 + dur; cursor = t1 + pa
         r = shot_at(plan, (t0 + t1) / 2)
         sched.append(dict(station=s['station'], key=s['key'], sentence=s.get('sentence', 1), text=s['text'], words=len(ws),
                           start=round(t0, 2), end=round(t1, 2), window=[round(w['t0'], 2), round(w['t1'], 2)], shot=r['shot'],
-                          scene_time=r.get('scene_time'), source=s.get('source'), entry_id=s.get('entry_id'), lag=round(max(0, t1 - w['t1']), 2)))
+                          scene_time=r.get('scene_time'), source=s.get('source'), entry_id=s.get('entry_id'), lag=round(max(0, t1 - w['t1']), 2),
+                          **({'pause_after': pa} if pa else {})))
         if t0 >= w['t1']:
             c.add('N8', 'FAIL', 'הקריינות מאחרת: התמונה של התחנה כבר עברה', 'מתחיל %.1f, התחנה עד %.1f' % (t0, w['t1']), where=where)
         elif t1 - w['t1'] > SPILL:
@@ -189,7 +192,7 @@ def run(N, plan, path, LV, measures, entry_ids, wps=WPS):
     # N8 צפיפות לכל תחנה, והצעת זמני מסך
     need, have = {}, {}
     for n, w in W.items(): have[n] = w['t1'] - w['t0']
-    for x in sched: need[x['station']] = need.get(x['station'], 0) + x['words'] / wps + GAP
+    for x in sched: need[x['station']] = need.get(x['station'], 0) + x['words'] / wps + GAP + x.get('pause_after', 0)
     for n in sorted(need):
         d = (need[n] - GAP) * wps / max(have[n], 1e-6)
         c.add('N8', 'FAIL' if d > DENSE_FAIL else ('WARN' if d > wps * 1.15 else 'PASS'), 'צפיפות הקריינות בתחנה %d (%s)' % (n, W[n]['key']),
@@ -243,7 +246,7 @@ def suggest(plan, W, S, wps):
     for s in S:
         if s['station'] not in W: continue
         h = host_of(plan, W, s['station']); need.setdefault(h, -GAP)
-        need[h] += len(words(s['text'])) / wps + GAP
+        need[h] += len(words(s['text'])) / wps + GAP + float(s.get('pause_after', 0) or 0)
     new = {n: max(h, need[n] + TAIL) if n in need else h for n, k, h in rows}
     extra = sum(new.values()) - total
     donors = [n for n, k, h in rows if n not in need]
@@ -268,7 +271,7 @@ def retime(plan, W, S, sug, wps):
     for r in P['rows']: ends[r['station_n']] = max(ends.get(r['station_n'], 0), r['end'])
     for o in P.get('overlays', []):
         r = next(x for x in P['rows'] if x['shot'] == o['over_shot']); h = r['station_n']
-        talk = sum(len(words(s['text'])) / wps + GAP for s in S if s['station'] == o['station_n'])
+        talk = sum(len(words(s['text'])) / wps + GAP + float(s.get('pause_after', 0) or 0) for s in S if s['station'] == o['station_n'])
         o['at'] = round(r['start'] + (o['at'] - old[o['over_shot']]) * f[h], 3)
         o['dur'] = round(min(max(o['dur'] * f[h], talk + LEAD), ends[h] - o['at']), 3)
     P['film_seconds'] = round(t, 3); P['retimed_by'] = 'narration_sync'

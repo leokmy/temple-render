@@ -162,7 +162,7 @@ def compute(data, rows, verified):
     bad = [e['id'] for e in evs if e.get('jericho') and e.get('jericho_item') not in jl]
     jn = [e['id'] for e in evs if e.get('jericho')]
     add('S7', 'FAIL' if bad else 'PASS', '"מיריחו היו שומעין" – רק מה שברשימה', ', '.join(bad) if bad else '%d אירועים מסומנים: %s' % (len(jn), ', '.join(jn)),
-        'תמיד ג,ח (רק "קול שער הגדול שנפתח" אומת)')
+        'תמיד ג,ח – כל שמונת הפריטים אומתו (T-359, לילה טו)')
     # S8 אין דם
     bad = [e['id'] for e in evs if e['station'] in NO_SOUND_STATIONS and e['kind'] not in ('שקט', 'אווירה')]
     bw = blood_words([e['label'] for e in evs])

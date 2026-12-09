@@ -308,7 +308,9 @@
     }
    ],
    "entry_id": "shaar_haheichal",
-   "cue": "קול השער"
+   "cue": "קול השער",
+   "pause_after": 1.4,
+   "t358": "פער 1.4 ש׳ לקול השער הגדול (S11_shaar_gadol, level 5) – תמיד ג,ז; ג,ח (אומתו)"
   },
   {
    "task": "T-282",
@@ -480,8 +482,8 @@
    "sources": [
     {
      "ref": "תמיד ה,ו",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2642"
     },
     {
      "ref": "תמיד ג,ח",
@@ -490,7 +492,9 @@
     }
    ],
    "entry_id": null,
-   "cue": "המגריפה"
+   "cue": "המגריפה",
+   "pause_after": 1.2,
+   "t358": "פער 1.2 ש׳ לקול המגריפה (S19_magrefa, level 5) – תמיד ה,ו; ג,ח (אומתו, לילה טו)"
   },
   {
    "task": "T-233",
