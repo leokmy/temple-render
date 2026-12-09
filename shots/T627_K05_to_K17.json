@@ -1,0 +1,11 @@
+{
+ "task": "T-627",
+ "tool": "tools/depth_transition.py",
+ "images": "GPT_K05_kitot_two_torches.png → GPT_K17_esh_hamaaracha.png (דרייב 04 – לא במאגר)",
+ "clip_a": "still_to_motion.py --img K05_kitot_two_torches.png --depth midas --move dolly_in --amp 0.6 --fx fire,firelight,embers,smoke,dust,shake --dur 4 --torch_path walk=0.1454:0.4637:0:0:1.6 --torch_path walk=0.8844:0.4432:0:0:1.7 --torch_follow --protect kohanim",
+ "clip_b": "still_to_motion.py --img K17_esh_hamaaracha.png --depth midas --move dolly_out --amp 0.6 --fx fire,firelight,embers,smoke_column,heat,dust,shake --dur 4 --protect kohanim",
+ "transition": "depth_transition.py --a A_K05.mp4 --b B_K17.mp4 --dur 1.6 --anchor_a 0.495,0.51 --anchor_b auto --zoom_a 3.0 --zoom_b 2.4 --protect kohanim",
+ "result": {"ok": true, "fails": [], "frames": 40, "anchor_b_auto": [0.376, 0.3694], "red_max_seen": 0.000001, "uniform_max_seen": 0.0013, "sharpen_max_seen": 1.0, "max_step": 0.0256, "cut_step": 0.0915, "kohanim_a": 1, "kohanim_b": 2},
+ "demo": "eq=gamma=1.14:brightness=0.012 (לילה – כדי לעבור visual_qa, 7/7 PASS); דרייב 12: T-627_demo_depth_transition.mp4 (1hfnUGkLcC-n_KYpE0jGsRlrGMLDbjiwi)",
+ "note": "חיתוך על אור: האור מעבר לחומה ב-K05 (אש המערכה, שעת הבדיקה – תמיד א,ב–ג) ← אש המערכה ב-K17 (ויקרא ו,ו \"אש תמיד תוקד על המזבח\")"
+}

@@ -286,3 +286,15 @@ K02 (שני הכהנים בכבש): `--boxes "0.607,0.538,0.665,0.69" --split "0
 - שוטים: `shots/v55_night29.json` (ריצה 48379644767: V55_keren_east_face, V55_keren_bela_yesod_low – T-576; V55_sfalim, V55_tavla_shayish – T-597; V55_moked_yeshenim_low – T-585), `shots/v56_night29.json` (ריצה 48381769893). visual_qa 8/8.
 - **טריילר v37**: `build_trailer.py --frames work/v35/frames --base T-030_trailer_claude_v36.mp4 --out T-030_trailer_claude_v37.mp4 --fonts work/fonts --lut work/temple_film.cube --shots shots/trailer_v37_rebuild_titles.json --live shots/trailer_v37_rebuild_live.json --lens all` – חלונות 5.5 (בית המוקד על v56 ← שתי הכיתות) ו-50.5 (קרן בלא יסוד ← הספלים ← K04). post_build PASS, 5.4MB. בדרייב 12: T-030_trailer_claude_v37.mp4 (1HHAmWlN43LNTP5CmWtSo5K46swJWXpXp).
 - **לקח (שיתוף עבודה):** שני סשנים של "סוכן א" במקביל דורסים זה את models/temple_current.blend.xz. לפני דחיפת מודל: `git fetch && git show origin/main:models/VERSION` – אם השתנה מאז ה-setup, לבנות מעליו (כמו v56). לדחוף מ-git worktree נפרד, לא מעץ העבודה המשותף (pull --autostash בעץ המשותף מתנגש בשינויים הלא-שמורים של סוכנים אחרים).
+
+## מעבר עומק בין שוטים – במקום עמעום שקופיות (T-627, הממציא, לילה ל, `tools/depth_transition.py`)
+גם כשכל שוט חי, בין שוט לשוט היה `xfade=fade` – שתי שקופיות שקופות זו על זו. הכלי מחבר שני שוטים חיים כאילו מצלמה אחת עוברת ביניהם:
+דחיפה מאיצה אל "נקודת עוגן" ב-A (הגדלה תלוית-עומק MiDaS – הקרוב "עף" מן הפריים), נחיתה מאטה ב-B כשהעוגן שלו מונח בדיוק על העוגן של A
+("חיתוך על אור": אור המערכה שמעבר לחומה ← אש המערכה), סדר חילוף לפי עומק (הקרוב של A נעלם ראשון, הרחוק של B נגלה ראשון),
+הילה חמה בצבע האש באמצע המעבר וטשטוש תנועה. הפריימים של זנב A וראש B ממשיכים לזוז – האש מהבהבת גם בתוך המעבר.
+- הגנות: `--protect menorah,kohanim` – עומק קשיח וחילוף אחיד באזור המוגן (הדמות/המנורה מתחלפת כגוף אחד – נבדק std ≤ 0.06);
+  7 נרות בכל פריים שבו המנורה גלויה; אין אדום רווי חדש (≤ 0.2%); האזור המוגן אינו חד מן התערובת (≤ 1.15); max_step ≤ ½ קפיצת חיתוך.
+  כשל – `<out>.FAIL.mp4` וקוד יציאה ≠ 0. הכלי לא מוסיף דמויות ולא משנה תוכן.
+- שימוש: `python3 -I tools/depth_transition.py --a A.mp4 --b B.mp4 --dur 1.6 --anchor_a 0.495,0.51 --anchor_b auto --zoom_a 3.0 --zoom_b 2.4 --protect kohanim --out AB.mp4 --before AB_xfade.mp4 --report r.json`
+  (`--seg_only` – רק קטע המעבר; קלט יכול להיות גם png). בדיקות: `tools/test_depth_transition.py` (22/22).
+- הדגמה: דרייב 12 – `T-627_demo_depth_transition.mp4` (לפני: xfade; אחרי: מעבר עומק; ואז המעבר בהילוך איטי) ו-`T-627_sheet_K05_to_K17.jpg`. מפרט: `shots/T627_K05_to_K17.json`.
