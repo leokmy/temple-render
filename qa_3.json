@@ -1,0 +1,82 @@
+[
+ {
+  "file": "TF_02_payis1_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 42.5,
+  "clipped": 0.0,
+  "crushed": 2.02,
+  "std": 27.1,
+  "levels": 37,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_08_payis2_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 42.6,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 20.1,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_15_hatava5_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.9,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 25.4,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_21_hatava2_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.7,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 26.0,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_26_shir_d.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 65.5,
+  "clipped": 0.0,
+  "crushed": 0.19,
+  "std": 27.8,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

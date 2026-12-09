@@ -1,0 +1,85 @@
+[
+ {
+  "file": "TF_01_moked_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 24.6,
+  "clipped": 0.0,
+  "crushed": 11.83,
+  "std": 26.3,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (25)",
+   "פיקסלים שחורים 11.8%"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "TF_07_maarachot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 129.3,
+  "clipped": 0.3,
+  "crushed": 2.38,
+  "std": 72.6,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_13_shechita_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 66.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 12.9,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_20_maalot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 106.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 49.4,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_26_shir_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 56.7,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

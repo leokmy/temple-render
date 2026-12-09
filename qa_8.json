@@ -1,0 +1,66 @@
+[
+ {
+  "file": "TF_05_trumat_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 174.4,
+  "clipped": 0.92,
+  "crushed": 0.54,
+  "std": 57.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_11_shaar_heichal_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 132.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 66.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_18_machta_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 162.7,
+  "clipped": 0.0,
+  "crushed": 0.21,
+  "std": 51.1,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_24_evarim_mizbeach_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 123.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 53.2,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

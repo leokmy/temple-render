@@ -1,0 +1,68 @@
+[
+ {
+  "file": "TF_03_kitot_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 89.4,
+  "clipped": 0.08,
+  "crushed": 6.98,
+  "std": 57.3,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 7.0%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "TF_09_barkai_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 114.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 55.9,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_16_evarim_kevesh_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.0,
+  "levels": 27,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_22_ketoret_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.2,
+  "clipped": 0.0,
+  "crushed": 0.06,
+  "std": 24.6,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
