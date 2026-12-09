@@ -1,0 +1,32 @@
+[
+{
+"name": "V57_tavla_open_keys",
+"loc": [
+-171.15,
+121.75,
+18.7
+],
+"target": [
+-169.95,
+123.7,
+15.95
+],
+"lens": 26,
+"scene_time": "night",
+"exposure": 2.2,
+"lamps_state": "before",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"hide": [
+"yashen_tavla_",
+"moked_tavla_maftechot",
+"moked_tavla_tabaat"
+],
+"show": [
+"tavla_open_v57_"
+],
+"note": "v57 (T-621): \"הגביה את הטבלא בטבעת ונטל את המפתחות מן השלשלת\" (מידות א,ט) – הטבלא של שיש מוגבהת, המקום אמה על אמה, השלשלת והמפתחות – לאור אבוקה (תמיד א,א \"ומפתחות העזרה בידם\")"
+}
+]
