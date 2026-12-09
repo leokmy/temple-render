@@ -1,0 +1,234 @@
+{
+ "note": "טריילר v29/v30 (T-463, סוכן א, לילה כב): כל חלון של v28 'חי' – tools/still_to_motion.py דרך build_trailer --live. פריימי חווה: עומק Blender אמיתי (blender_depth --names, work/v29/depth); תמונות GPT (work/gpt, מן הדרייב תיקייה 04, לא במאגר): MiDaS. K12 מעוכב (בודק הלכתי) – לא בשימוש; K13 רק בחיתוך בלי השולחן (25% הימניים); K01 לא כמקור מידה; K09 לא בשימוש. אש/גצים/עשן רק במקום שיש אש; קרניים לשחר/ירח/שמש; אבק+רעד להמונים.",
+ "depth_dir": "work/v29/depth",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד בלילה → פרחי כהונה ישנים (תמיד א,א) → שתי כיתות באבוקות (תמיד א,ג)",
+   "clips": [
+    {
+     "frame": "TF_01_moked_b",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.8,
+     "seed": 11
+    },
+    {
+     "image": "work/gpt/K08_moked.png",
+     "depth": "midas",
+     "gamma": 0.72,
+     "move": "dolly_in",
+     "fx": "fire,embers,smoke,dust",
+     "w": 1.0,
+     "seed": 12
+    },
+    {
+     "image": "work/gpt/K05_kitot.png",
+     "depth": "midas",
+     "move": "dolly_in",
+     "fx": "fire,embers,rays,smoke",
+     "rays_src": [
+      0.355,
+      0.09
+     ],
+     "w": 1.4,
+     "seed": 13
+    }
+   ]
+  },
+  {
+   "t0": 10.5,
+   "note": "קידוש ידיים ורגליים מן הכיור (תמיד א,ד) → מהלך לאור המערכה (תמיד א,ד) → אש המערכה ועמוד העשן",
+   "clips": [
+    {
+     "frame": "TF_04_kiyor1_a",
+     "move": "orbit_left",
+     "fx": "dust,shake",
+     "w": 0.9,
+     "seed": 21
+    },
+    {
+     "image": "work/gpt/K11_trumat_hadeshen.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke",
+     "w": 1.0,
+     "seed": 22
+    },
+    {
+     "image": "work/gpt/K02_mizbeach.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke",
+     "w": 1.3,
+     "seed": 23
+    }
+   ]
+  },
+  {
+   "t0": 15.5,
+   "clips": [
+    {
+     "image": "work/gpt/K07_nikanor.png",
+     "depth": "midas",
+     "move": "dolly_in",
+     "fx": "rays,dust,shake",
+     "rays_src": [
+      0.03,
+      0.33
+     ],
+     "seed": 31
+    }
+   ]
+  },
+  {
+   "t0": 20.5,
+   "clips": [
+    {
+     "image": "work/gpt/K06_barkai.png",
+     "depth": "midas",
+     "move": "truck_left",
+     "fx": "rays,dust",
+     "seed": 41
+    }
+   ]
+  },
+  {
+   "t0": 25.5,
+   "clips": [
+    {
+     "frame": "V51_gazit_north_ext",
+     "move": "dolly_in",
+     "fx": "dust",
+     "seed": 51
+    },
+    {
+     "frame": "V51_payis_high_b",
+     "move": "crane_up",
+     "fx": "dust,shake",
+     "seed": 52
+    }
+   ]
+  },
+  {
+   "t0": 30.5,
+   "clips": [
+    {
+     "frame": "V51_shechita_ne_high",
+     "move": "truck_right",
+     "fx": "dust",
+     "seed": 61
+    },
+    {
+     "frame": "V51_shechita_north",
+     "move": "dolly_in",
+     "fx": "dust,shake",
+     "seed": 62
+    }
+   ]
+  },
+  {
+   "t0": 35.5,
+   "note": "T-479 (בודק הלכתי): הטבת חמש נרות → קטורת (K13, בחיתוך בלי השולחן) → הטבת שתי נרות – רמב\"ם תמידין ומוספין ו,ד. כתובית משנה על K13.",
+   "clips": [
+    {
+     "frame": "V51_menorah_5of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 71
+    },
+    {
+     "image": "work/gpt/K13_ketoret.png",
+     "depth": "midas",
+     "crop": [
+      0.0,
+      0.06,
+      0.75,
+      0.8
+     ],
+     "move": "dolly_in",
+     "fx": "rays,dust",
+     "protect": "menorah",
+     "w": 1.1,
+     "seed": 73,
+     "caption": "וקטורת – תמיד ו,ג; רמב\"ם תמידין ומוספין ו,ד"
+    },
+    {
+     "frame": "V51_menorah_7of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 72
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "clips": [
+    {
+     "frame": "V51_K_kevesh",
+     "move": "crane_up",
+     "fx": "dust",
+     "seed": 81
+    },
+    {
+     "frame": "V51_K_kevesh_close",
+     "move": "dolly_in",
+     "fx": "dust,shake",
+     "seed": 82
+    }
+   ]
+  },
+  {
+   "t0": 45.5,
+   "clips": [
+    {
+     "image": "work/gpt/K04_duchan.png",
+     "depth": "midas",
+     "move": "dolly_out",
+     "fx": "rays,dust,shake",
+     "rays_src": [
+      0.07,
+      0.02
+     ],
+     "seed": 91
+    }
+   ]
+  },
+  {
+   "t0": 50.5,
+   "clips": [
+    {
+     "frame": "V51_shir_am_south",
+     "move": "dolly_in",
+     "fx": "dust,shake",
+     "seed": 101
+    },
+    {
+     "frame": "V51_shir_hisht_gate",
+     "move": "truck_left",
+     "fx": "dust,shake",
+     "seed": 102
+    }
+   ]
+  },
+  {
+   "t0": 55.5,
+   "clips": [
+    {
+     "frame": "V51_ULAM_full_a",
+     "move": "crane_up",
+     "fx": "rays,dust",
+     "seed": 111
+    },
+    {
+     "frame": "V51_ULAM_full_b",
+     "move": "dolly_in",
+     "fx": "rays,dust",
+     "seed": 112
+    }
+   ]
+  }
+ ]
+}

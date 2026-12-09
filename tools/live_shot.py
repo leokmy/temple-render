@@ -18,6 +18,7 @@
 - w: משקל משך הקליפ בתוך החלון (5.5 ש'); בין קליפים – מעבר עמעום XF שניות.
 - crop: [x0,y0,x1,y1] בשברים – חיתוך לפני הכול (למשל K13 בלי השולחן – הבודק ההלכתי, לילה כא).
 - gamma: תיקון בהירות (K08 – 0.72, כמו ברצף GPT).
+- caption: כתובית משנה לקליפ הזה בלבד (BA Vilna, ריווח 0.2, בראש המסך) – T-479, למשל "וקטורת" על K13.
 - protect: "menorah" – המנורה מוקפאת (T-462: אזור קשיח בלי הבהוב/גצים, ובדיקת 7 נרות), אם המנוע תומך.
 מפת האפקטים (מחייבת): אש/גצים/עשן – רק במקום שיש בו אש (מזבח, בית המוקד, אבוקות); קרניים – לשחר/ירח/שמש;
 אבק + רעד – להמונים. "אין דם": כל קליפ נבדק – שבר האדום הרווי שנוסף מעבר למקור ≤ RED_MAX; נכשל – מופק שוב בלי
@@ -50,6 +51,14 @@ def clip_durations(clips, sd, xf=XF):
     ws = [float(c.get('w', 1)) for c in clips]
     tot = sd + xf * (len(clips) - 1)
     return [tot * w / sum(ws) for w in ws]
+
+
+def clip_windows(clips, sd, xf=XF):
+    """(התחלה, סוף) של כל קליפ בתוך החלון (שניות), כולל חפיפת המעברים – לכתובית משנה ("caption") של קליפ."""
+    out, t = [], 0.0
+    for d in clip_durations(clips, sd, xf):
+        out.append((t, min(t + d, sd))); t += d - xf
+    return out
 
 
 def fx_list(c):
@@ -109,7 +118,7 @@ def prep_image(path, c, w, h):
 
 def clip_key(c, dur, frames_dir, depth_dir, lut):
     src = clip_source(c, frames_dir); dp = clip_depth_spec(c, depth_dir)
-    st = [json.dumps(c, sort_keys=True), '%.3f' % dur, str(lut)]
+    st = [json.dumps({k: v for k, v in c.items() if k != 'caption'}, sort_keys=True), '%.3f' % dur, str(lut)]
     for p in (src, dp):
         st.append('%s:%s' % (p, os.path.getsize(p) if os.path.exists(p) else '-'))
     return hashlib.sha1('|'.join(st).encode()).hexdigest()[:12]

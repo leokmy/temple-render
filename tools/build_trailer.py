@@ -38,6 +38,14 @@ def text_img(lines,path):
         y0+=size*1.5
     sh=sh.filter(ImageFilter.GaussianBlur(3)); Image.alpha_composite(sh,im).save(path)
 def run(c): subprocess.run(c,check=True)
+def cap_img(txt,path,size=30):
+    # כתובית משנה (T-479): BA Vilna Regular, ריווח 0.2, מימין למעלה, עם צל
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); sh=Image.new('RGBA',(W,H),(0,0,0,0)); ds=ImageDraw.Draw(sh)
+    f=ImageFont.truetype(REG,size); trk=0.2*size; x=W-60; y=56
+    for ch in txt:
+        wd=d.textlength(ch,font=f,direction='rtl',features=['-kern']); x-=wd
+        ds.text((x+2,y+2),ch,font=f,fill=(0,0,0,200)); d.text((x,y),ch,font=f,fill=(245,236,214,235)); x-=trk
+    Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)),im).save(path)
 import json
 # T-448/v28 (סוכן א, לילה כא): שוט יכול להיות גם אובייקט {"t0","image","move","fire","title","src"} – תמונה חיצונית
 # (תמונת מפתח פוטוריאליסטית של GPT שנבדקה – data/gpt_keyframes_review.md; התמונה עצמה ב-work/, לא במאגר) עם תנועת מצלמה
@@ -61,8 +69,16 @@ if A.live:
 def live_slot(k,spec):
     reps=live_shot.build_slot(spec,SD,O+f'/l{k}.mp4',R,LV['depth_dir'],LUT,A.live_cache,W,H,FPS)
     LIVE_REP.append({'t0':spec['t0'],'clips':reps})
-    fc=f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[0:v][t]overlay,format=yuv420p'
-    run(['ffmpeg','-nostdin','-v','error','-y','-i',O+f'/l{k}.mp4','-loop','1','-i',O+f'/t{k}.png','-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
+    fc=f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[0:v][t]overlay[b0]'
+    caps=[]  # T-479: כתובית משנה לקליפ ("caption") – בראש המסך, רק בזמן הקליפ
+    for j,(c,(a0,a1)) in enumerate(zip(spec['clips'],live_shot.clip_windows(spec['clips'],SD))):
+        if not c.get('caption'): continue
+        cap_img(c['caption'],O+f'/c{k}_{j}.png'); caps.append((O+f'/c{k}_{j}.png',a0+0.3,a1-0.3))
+    for i,(pth,a0,a1) in enumerate(caps):
+        fc+=f';[{i+2}]format=rgba,fade=in:st={a0:.2f}:d=0.4:alpha=1,fade=out:st={a1-0.4:.2f}:d=0.4:alpha=1[c{i}];[b{i}][c{i}]overlay[b{i+1}]'
+    fc+=f';[b{len(caps)}]format=yuv420p'
+    run(['ffmpeg','-nostdin','-v','error','-y','-i',O+f'/l{k}.mp4','-loop','1','-i',O+f'/t{k}.png',*sum([['-loop','1','-i',c[0]] for c in caps],[]),
+         '-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
 for k,(t0,a,b,t,s,x) in enumerate(NEW):
     text_img([(t,MED,46,255),(s,REG,24,215)] if t else [],O+f'/t{k}.png')
     if round(float(t0),2) in LIVE: live_slot(k,LIVE[round(float(t0),2)]); continue
