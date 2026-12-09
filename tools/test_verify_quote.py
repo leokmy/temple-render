@@ -69,6 +69,14 @@ def test_rambam_without_prefix():
     assert st('ומטיב שתי הנרות', 'תמידין ומוספין ו,ד') == 'אומת'
 
 
+def test_sifrei_bamidbar():
+    # T-653 (לילה לב): "ספרי ... פיסקא ס" ← Sifrei_Bamidbar.60, לא פסוק בספר במדבר
+    T = dict(TEXTS, Sifrei_Bamidbar={'chapters': {'60': ['העלה נרותיה עשה לה מעלה. מכאן אמרו אבן היתה לפני המנורה']}})
+    assert v.verify('אבן היתה לפני המנורה', 'ספרי, בהעלותך – פיסקא ס', T)['status'] == 'אומת'
+    assert v.parse_ref('ספרי במדבר פיסקאות נט–ס', T)[0][2] == [('59', None), ('60', None)]
+    assert v.parse_ref('ספרי דברים פיסקא א', T) == []
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

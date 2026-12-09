@@ -91,11 +91,35 @@ COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמ
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
 
 
+# T-653 (סוכן ג, לילה לב): ספרי במדבר – "ספרי במדבר/בהעלותך פיסקא ס", "ספרי (פיסקא נט–ס)" ← Sifrei_Bamidbar.<פיסקא> (data/texts).
+# בלי זה "ספרי במדבר ס" נקרא כפסוק בספר במדבר. "ספרי" בלי פיסקא – מוסר מן ה-ref (אין יעד), כדי שלא ייקרא כמקרא.
+SIFREI_PARSHA = ['במדבר', 'בהעלותך', 'נשא', 'שלח', 'קרח', 'חקת', 'בלק', 'פנחס', 'מטות', 'מסעי', 'בהעלתך']
+RX_SIFREI = re.compile(r'ספרי(?!\s*(?:דברים|זוטא))\s*,?\s*(?:(?:' + '|'.join(SIFREI_PARSHA) + r')\s*)?(?:[,–-]\s*)?\(?\s*'
+                       r'(?:(?:פיסקאות|פסקאות|פיסקא|פיסקה|פסקא|פסקה|פ\'|סי\')(?![א-ת])\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?)?')
+
+
+def sifrei_targets(r):
+    """(יעדים, ref בלי אזכורי הספרי)."""
+    out = []
+    def sub(m):
+        a = gem(m.group('a')) if m.group('a') else None
+        b = gem(m.group('b')) if m.group('b') else None
+        if a:
+            out.append(('Sifrei_Bamidbar', 'chapters', [(str(i), None) for i in range(a, (b or a) + 1)] if (b and b >= a) else [(str(a), None)], m.group(0).strip()))
+        return ' '
+    return out, RX_SIFREI.sub(sub, r)
+
+
 def parse_ref(ref, texts, allow_comment=False):
     """רשימת יעדים [(file, kind, locs, label)] – kind: chapters/dafs; locs: רשימת (chapter_key, index|None)."""
     if not ref:
         return []
     r = norm_ref_text(ref)
+    if 'ספרי' in r:
+        sif, r = sifrei_targets(r)
+        if sif:
+            rest = parse_ref(r, texts, allow_comment) if r.strip(' ;,') else []
+            return sif + (rest if isinstance(rest, list) else [])
     if COMMENT.search(r) and not allow_comment:
         return 'פרשן'
     if allow_comment:
