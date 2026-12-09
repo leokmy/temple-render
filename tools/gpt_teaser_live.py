@@ -16,6 +16,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1280, 720, 25
+# v6 (סוכן ה, לילה כו; T-535): עטיפה ל-still_to_motion שמגבילה את מספר מקורות אור האש (firelight) – בלי דגל CLI במנוע
+_S2M_WRAP = ("import sys; sys.path.insert(0, %r); import still_to_motion as S; _o = S.firelight_sources; _n = %d\n"
+             "S.firelight_sources = lambda fm, img, disp, max_n=3, min_px=6: _o(fm, img, disp, max_n=min(max_n, _n), min_px=min_px)\n"
+             "S.main(sys.argv[1:])")
 
 
 _LTR = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9.\-/:]*[A-Za-z0-9])?')
@@ -114,13 +118,23 @@ def run_live(A):
             lens = sh.get('lens', cfg.get('lens'))          # v3 (T-470): עדשה ואוויר – ערפל אווירי, הילה, ריקוד פילם
             if lens: cmd += ['--lens', lens]
             cmd += ['--report', f'{tmp}/rep_{key}.json']    # v3: דוח בדיקות לכל שוט (7 נרות, אין דם, עמוד העשן)
+            if sh.get('firelight_src_max'):                 # v6 (T-535): מספר מקורות אור האש המרבי – דרך עטיפה, בלי לשנות את המנוע
+                cmd = [sys.executable, '-I', '-c', _S2M_WRAP % (HERE, int(sh['firelight_src_max']))] + cmd[3:]
             r = subprocess.run(cmd)
+            if r.returncode and sh.get('fallback_fx'):      # v6: שוט שנכשל (למשל נטיית עמוד העשן) – ניסיון שני באפקטים חלופיים
+                print('שוט %s נכשל – ניסיון חלופי באפקטים %s' % (key, sh['fallback_fx']), flush=True)
+                k = cmd.index('--fx'); cmd[k + 1] = ','.join(sh['fallback_fx']); r = subprocess.run(cmd)
             if r.returncode and '--protect' in cmd and 'menorah' in cmd[cmd.index('--protect') + 1]:
                 # המנורה לא אותרה/לא נספרו 7 – ממשיכים עם הכהנים בלבד (אם יש), ההבהוב נשאר fire_soft
                 k = cmd.index('--protect'); rest = [p for p in cmd[k + 1].split(',') if p != 'menorah']
                 print('protect menorah נכשל ב-%s – ממשיכים עם %s' % (key, rest or 'בלי הקפאה'), flush=True)
                 cmd = cmd[:k] + (['--protect', ','.join(rest)] if rest else []) + cmd[k + 2:]; r = subprocess.run(cmd)
             if r.returncode: raise SystemExit('still_to_motion נכשל: ' + key)
+            want = sh.get('firelight_expect')               # v6 (T-535/T-536): ספירת מקורות האור – למשל 1 ב-K11 ("מהלך לאור המערכה")
+            if want is not None:
+                rp = json.load(open(f'{tmp}/rep_{key}.json', encoding='utf-8')); got = len(rp.get('firelight_sources') or [])
+                print('מקורות אור האש ב-%s: %d (נדרש %d)' % (key, got, want), flush=True)
+                if got != int(want): os.replace(raw, raw[:-4] + '.FAIL.mp4'); raise SystemExit('FAIL מקורות אור: ' + key)
             print(' '.join(cmd[2:]), flush=True)
         tp = f'{tmp}/t{i:02d}.png'; title_png(med, sh['title'], sh['src'], tp)
         D = sh['dur']
