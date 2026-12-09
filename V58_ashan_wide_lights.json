@@ -1,0 +1,85 @@
+{
+ "shot": "V58_ashan_wide",
+ "w": 1280,
+ "h": 720,
+ "lens": 24.0,
+ "lights": [
+  {
+   "name": "menorah_flames_n1",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0134,
+   "v": 1.0472,
+   "z": 109.627,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n2",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0117,
+   "v": 1.0471,
+   "z": 109.833,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n3",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.01,
+   "v": 1.0469,
+   "z": 110.04,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n4",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0092,
+   "v": 1.0467,
+   "z": 110.215,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n5",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0078,
+   "v": 1.0466,
+   "z": 110.316,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n6",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0062,
+   "v": 1.0464,
+   "z": 110.523,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "menorah_flames_n7",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": -0.0045,
+   "v": 1.0462,
+   "z": 110.73,
+   "wu": 0.0002,
+   "visible": false,
+   "blocker": "azara__m_ffffff_0.00_0.90_tex"
+  }
+ ]
+}

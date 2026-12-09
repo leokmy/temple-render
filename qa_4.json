@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V58_kuz_maala_shniya.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 62.5,
+  "clipped": 0.0,
+  "crushed": 0.41,
+  "std": 14.9,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.04,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
