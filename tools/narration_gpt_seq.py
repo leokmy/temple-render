@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # narration_gpt_seq.py – בודק קריינות לרצף ה-GPT (סוכן ג, לילה כב, 9.12.2026).
-# קלט: data/narration_gpt_seq_v1.json + shots/gpt_tamid_seq_v1.json. בודק לכל משפט:
+# קלט: data/narration_gpt_seq_v1.json + shots/gpt_tamid_seq_v2.json (T-483, לילה כג; התאמה לפי קוד Kxx). בודק לכל משפט:
 #   G1 השוט קיים ובאותו סדר; G2 ספירת מילים ≤ wps × (dur − xfade − offset) ועד 25 מילים;
 #   G3 כל quote מאומת מול data/texts (tools/verify_quote.verify) – "אומת"/"אומת (כתיב)", ומילות הציטוט נאמרות בקול (≥ 60%);
 #   G4 אין בקול: דם, זורק, זריקה, שחיטה, שוחט; G5 entry_id קיים ב-entries/.
@@ -49,7 +49,7 @@ def check_line(ln, dur, xf, wps, texts, res, tag):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--narr', default=os.path.join(ROOT, 'data', 'narration_gpt_seq_v1.json'))
-    ap.add_argument('--shots', default=os.path.join(ROOT, 'shots', 'gpt_tamid_seq_v1.json'))
+    ap.add_argument('--shots', default=os.path.join(ROOT, 'shots', 'gpt_tamid_seq_v2.json'))  # T-483: הרצף v2 (K12 הוצא)
     ap.add_argument('--write', action='store_true', help='לכתוב lashon/url חזרה לקובץ הקריינות')
     a = ap.parse_args()
     N = json.load(open(a.narr, encoding='utf-8'))
@@ -58,18 +58,20 @@ def main():
     wps, xf = N.get('wps', 2.3), N.get('xfade', 1.0)
     res, vtt, t = [], ['WEBVTT', ''], 0.0
     starts = {}
+    # T-483: התאמה לפי קוד התמונה (K13_ketoret ↔ K13_ketoret_crop – חיתוך של הבודק ההלכתי)
+    code = lambda x: x.split('_')[0]
     for sp in S:
-        starts[sp['img']] = t; t += sp['dur'] - xf
-    order = [sp['img'] for sp in S]
+        starts[code(sp['img'])] = t; t += sp['dur'] - xf
+    order = [code(sp['img']) for sp in S]
     lines = N['lines']
-    idx = [order.index(ln['img']) if ln['img'] in order else -1 for ln in lines]
+    idx = [order.index(code(ln['img'])) if code(ln['img']) in order else -1 for ln in lines]
     for ln, i in zip(lines, idx):
         if i < 0:
             res.append(('FAIL', ln['img'], 'השוט אינו ברצף')); continue
         sp = S[i]
         w = check_line(ln, sp['dur'], xf, wps, texts, res, ln['img'])
         ln['words'] = w
-        s0 = starts[ln['img']] + ln.get('offset', 0); s1 = s0 + w / wps
+        s0 = starts[code(ln['img'])] + ln.get('offset', 0); s1 = s0 + w / wps
         ln['start'], ln['end'] = round(s0, 2), round(s1, 2)
         vtt += [f'{ts(s0)} --> {ts(s1)}', ln['text'], '']
     if idx != sorted(idx):
@@ -82,9 +84,9 @@ def main():
                 ln['subtitle_lashon'] = 'אומת' if r['status'] in OK else r['status']
                 if r['status'] not in OK:
                     res.append(('FAIL', 'pending:' + ln['img'], 'כתובית לא אומתה: ' + q['quote']))
-    covered = {ln['img'] for ln in lines}
+    covered = {code(ln['img']) for ln in lines}
     for sp in S:
-        if sp['img'] not in covered:
+        if code(sp['img']) not in covered:
             res.append(('INFO', sp['img'], 'שוט בלי קריינות'))
     out = os.path.join(ROOT, 'work', 'narration_gpt_seq'); os.makedirs(out, exist_ok=True)
     nf = sum(r[0] == 'FAIL' for r in res); nw = sum(r[0] == 'WARN' for r in res)
