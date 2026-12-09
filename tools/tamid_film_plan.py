@@ -153,6 +153,42 @@ def check_order(shots, stations, C, label='', plan=None):
     return seq
 
 
+# T-368 (לילה טז): מצב הנרות בכל שוט לפי סדר אביי – "חמש נרות קודמות לדם התמיד, ודם התמיד קודם להטבת שתי נרות"
+# (יומא לג,א; תמיד ג,ט; ו,א – לשון לא אומתה). המצב נגזר מן התחנות שכבר עברו בסרט (הטבה = ניקוי והדלקה מחדש).
+LAMPS = {'before': 'לפני ההטבה – שבעת הנרות כפי שהם מן הערב',
+         'hatava5': 'בהטבת חמש נרות',
+         '5of7': 'חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)',
+         'hatava2': 'בהטבת שתי הנרות',
+         '7of7': 'כל השבע מוטבות'}
+
+
+def lamps_states(plan):
+    """shot.lamps_state לכל שורה בתכנית, לפי מקום השורה ביחס לתחנות hatava5 ו-hatava2."""
+    seen5 = seen2 = False
+    for r in plan['rows']:
+        k = r['station_key']
+        if k == 'hatava5': st = 'hatava5'; seen5 = True
+        elif k == 'hatava2': st = 'hatava2'; seen2 = True
+        elif seen2: st = '7of7'
+        elif seen5: st = '5of7'
+        else: st = 'before'
+        r['lamps_state'] = st; r['lamps_state_he'] = LAMPS[st]
+
+
+def check_lamps(plan, C):
+    """L1: מצב הנרות עולה בסדר אביי; בשוטי השחיטה – 5of7, ובשוט אחרי הטבת שתיים – 7of7."""
+    order = list(LAMPS)
+    rows = [r for r in plan['rows'] if 'lamps_state' in r]
+    seq = [order.index(r['lamps_state']) for r in rows]
+    mono = all(a <= b for a, b in zip(seq, seq[1:]))
+    sh = [r['shot'] for r in rows if r['station_key'] == 'shechita' and r['lamps_state'] != '5of7']
+    k2 = [r['shot'] for r in rows if r['station_key'] == 'ketoret' and r['lamps_state'] != '7of7']
+    ok = bool(rows) and mono and not sh and not k2
+    C.flag('L1', 'מצב הנרות לפי סדר אביי (חמש ← דם התמיד ← שתיים ← קטורת)', ok,
+           '%d שוטים; בשחיטה 5/7, מן הקטורת 7/7' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
+           None, 'יומא לג,א; תמיד ג,ט; ו,א (לא אומת)')
+
+
 def apply_hold(plan, film_seconds):
     """TAIL_HOLD: מאריך שוטים בתכנית (dur/end) ודוחה את מה שאחריהם; מחזיר את אורך הסרט החדש."""
     shift, moved = 0.0, {}
@@ -410,7 +446,9 @@ def main(argv):
     shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
     check_order(shots, stations, C, plan=plan)
     FS = apply_hold(plan, TL['film_seconds'])
+    lamps_states(plan)
     check_plan(plan, shots, FS, C)
+    check_lamps(plan, C)
     [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())
     sp = argv_get(argv, '--out-shots', os.path.join(ROOT, 'shots', 'tamid_film_v1.json'))
     pp = argv_get(argv, '--out-plan', os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
