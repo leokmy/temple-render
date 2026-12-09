@@ -93,6 +93,8 @@ def main():
         cues = []
         if a.titles:
             T = json.load(open(a.titles, encoding='utf-8'))
+            # v28 (לילה כא): שוט תמונה חיצונית {"t0","image",...} – נבדק לפי שם התמונה (gpt / image)
+            T = [[w['t0'], w.get('gpt') or os.path.basename(w.get('image', '')), ''] if isinstance(w, dict) else w for w in T]
             blood = [(float(w[0]), float(w[0]) + 5.5, w[1] + '/' + w[2]) for w in T
                      if any(k in (w[1] + w[2]).lower() for k in ('shechita', 'zrika', 'dam_', 'kabala', 'haktar_dam'))]
         else:

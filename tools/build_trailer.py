@@ -35,17 +35,31 @@ def text_img(lines,path):
     sh=sh.filter(ImageFilter.GaussianBlur(3)); Image.alpha_composite(sh,im).save(path)
 def run(c): subprocess.run(c,check=True)
 import json
-NEW=[tuple(x) for x in json.load(open(A.shots,encoding='utf-8'))]
+# T-448/v28 (סוכן א, לילה כא): שוט יכול להיות גם אובייקט {"t0","image","move","fire","title","src"} – תמונה חיצונית
+# (תמונת מפתח פוטוריאליסטית של GPT שנבדקה – data/gpt_keyframes_review.md; התמונה עצמה ב-work/, לא במאגר) עם תנועת מצלמה
+# (in/out/up/left/right – דחיפה/משיכה/הרמה/הסטה עם האטה בקצוות, כמו tools/gpt_teaser.py), הבהוב אש לפי בחירה, גרעין ו-LUT.
+RAW=json.load(open(A.shots,encoding='utf-8'))
+NEW=[(x['t0'],None,None,x.get('title',''),x.get('src',''),x) if isinstance(x,dict) else tuple(x)+(None,) for x in RAW]
 n=int(SD*FPS)
-for k,(t0,a,b,t,s) in enumerate(NEW):
+def gpt_shot(k,x):
+    img=x['image']; mv=x.get('move','in'); e=f'(0.5-0.5*cos(PI*on/{n}))'
+    z={'in':f'1.0+0.10*{e}','out':f'1.10-0.10*{e}'}.get(mv,'1.08')
+    xx={'left':f'(iw-iw/zoom)*(0.85-0.7*{e})','right':f'(iw-iw/zoom)*(0.15+0.7*{e})'}.get(mv,'(iw-iw/zoom)/2')
+    yy={'up':f'(ih-ih/zoom)*(0.9-0.8*{e})'}.get(mv,'(ih-ih/zoom)/2')
+    flick=",eq=brightness='0.02*sin(2*PI*t*1.7)+0.012*sin(2*PI*t*4.3)'" if x.get('fire') else ''
+    fc=(f"[0:v]scale={W*3}:-1,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s={W}x{H}:fps={FPS}{flick},lut3d=file='{LUT}',noise=alls=6:allf=t,vignette=PI/5[v];"
+        f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay,format=yuv420p')
+    run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-i',img,'-loop','1','-i',O+f'/t{k}.png','-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
+for k,(t0,a,b,t,s,x) in enumerate(NEW):
     text_img([(t,MED,46,255),(s,REG,24,215)] if t else [],O+f'/t{k}.png')
+    if x is not None: gpt_shot(k,x); continue
     z=lambda inp,lab: f"[{inp}]lut3d=file='{LUT}',scale={W*2}:{H*2},zoompan=z='1.0+0.07*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]"
     fc=';'.join([z(0,'A'),z(1,'B'),f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.25)/0.5)))+B*min(1,max(0,(N/{n}-0.25)/0.5))'[v]",
                  f'[2]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t]','[v][t]overlay,format=yuv420p'])
     run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-i',f'{R}/{a}.jpg','-loop','1','-i',f'{R}/{b}.jpg','-loop','1','-i',O+f'/t{k}.png',
          '-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
 fc=[]; prev='0:v'
-for k,(t0,*_) in enumerate(NEW):
+for k,(t0,*_) in enumerate(NEW):  # noqa
     fc.append(f'[{k+1}:v]format=rgba,fade=in:st=0:d=0.5:alpha=1,fade=out:st={SD-0.5}:d=0.5:alpha=1,setpts=PTS-STARTPTS+{t0}/TB[o{k}]')
     fc.append(f'[{prev}][o{k}]overlay=eof_action=pass[v{k}]'); prev=f'v{k}'
 run(['ffmpeg','-nostdin','-v','error','-y','-i',A.base,*sum([['-i',O+f'/n{k}.mp4'] for k in range(len(NEW))],[]),

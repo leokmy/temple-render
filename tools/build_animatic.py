@@ -32,6 +32,8 @@ ap.add_argument('--scene-insert', action='append', default=[])
 ap.add_argument('--board-shot', type=float, default=7.0); ap.add_argument('--board-max', type=int, default=6)
 # T-377 (לילה יז): --no-intro – בלי כרטיס פתיחה: התחנה הראשונה מתחילה ב-0, כמו זמני הרמזים ב-data/sound_map_cues.json (הפסקול הזמני)
 ap.add_argument('--no-intro', action='store_true')
+# T-430 (לילה כא): --motion – כשיש פריים <תחנה>_c (מצלמה שנדחפה קדימה מ-b, shots/tf_v51_motion.json) – a→b→c בתוך התחנה
+ap.add_argument('--motion', action='store_true')
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
 O = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(O, exist_ok=True)
@@ -160,7 +162,9 @@ if A.board:   # T-307: אנימטיק הסרט המלא לפי לוח הסרט (
     sys.exit(0)
 
 D = json.load(open(A.stations, encoding='utf-8'))
-st = [s for s in D['stations'] if s.get('show')][:A.n]
+_TL0 = {t['key']: t for t in json.load(open(A.timeline, encoding='utf-8'))['stations']} if A.timeline else {}
+# T-447 (לילה כא): תחנה שבשעון מסומנת text_only (הזריקה) נכנסת ככרטיס טקסט בלבד – בלי תמונה ובלי קול (אין דם)
+st = [s for s in D['stations'] if s.get('show') or _TL0.get(s['key'], {}).get('text_only')][:A.n]
 segs = []
 # כרטיס פתיחה
 text_img([(A.title, 60, 255, 0.2), (A.subtitle, 26, 220, 0.2), ('אנימטיק – מודל ' + A.model, 20, 180, 0.2)], O + '/t_intro.png', bottom=False)
@@ -178,6 +182,15 @@ for spec in list(A.insert):
 TLD = {t['key']: t for t in json.load(open(A.timeline, encoding='utf-8'))['stations']} if A.timeline else {}
 used = []
 for k, s in enumerate(st, 1):
+    if _TL0.get(s['key'], {}).get('text_only'):   # T-447: כרטיס טקסט (הזריקה) – רקע כהה, הטקסט במרכז
+        tl = _TL0[s['key']]; seg = max(1.0, tl['film_end'] - tl['film_start'] + XF); out = O + '/s%02d.mp4' % k
+        CENTER[0] = True
+        text_img([(tl.get('card') or s['title'], 34, 240, 0.2)], O + '/t%02d.png' % k, bottom=False)
+        CENTER[0] = False
+        run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d={seg:.3f}', '-loop', '1', '-i', O + '/t%02d.png' % k,
+             '-filter_complex', f'[1]format=rgba,fade=in:st=0.35:d=0.4:alpha=1,fade=out:st={seg - 0.75:.3f}:d=0.4:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p',
+             '-t', '%.3f' % seg, '-r', str(FPS), out])
+        segs.append((out, seg)); used.append('card:' + s['key']); print('כרטיס טקסט', s['key'], '%.2f ש\'' % seg); continue
     base = '%s_%02d_%s' % (A.prefix, s['n'], s['key'])
     g = sorted(glob.glob(os.path.join(A.frames, '%s_%02d_*_a.jpg' % (A.prefix, s['n']))))   # המפתח בשם הקובץ יכול להיות מקוצר (kiyor/kiyor1)
     if g: base = os.path.basename(g[0])[:-6]
@@ -185,6 +198,8 @@ for k, s in enumerate(st, 1):
     if not os.path.exists(a): a, b = b, a
     if not os.path.exists(a): print('חסר פריים לתחנה', s['n'], base); continue
     if not os.path.exists(b): b = a
+    c = os.path.join(A.frames, base + '_c.jpg') if A.motion else None   # T-430 (לילה כא): פריים c – מצלמה שנדחפה קדימה מ-b
+    c = c if c and os.path.exists(c) else None
     if s['n'] in REPL: a = REPL[s['n']][0]; b = (REPL[s['n']] + [a])[1]; print('תחנה %d – פריימים חלופיים:' % s['n'], os.path.basename(a), os.path.basename(b))
     seg = max(A.min_seg, TLD[s['key']]['film_end'] - TLD[s['key']]['film_start'] + XF) if s['key'] in TLD else A.seg
     n = int(seg * FPS)
@@ -200,11 +215,18 @@ for k, s in enumerate(st, 1):
     fc = ';'.join([z(0, 'A', 1.0, 0.06, -20), z(1, 'B', 1.03, 0.04, 20),
                    f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.40)/0.30)))+B*min(1,max(0,(N/{n}-0.40)/0.30))'[v]",
                    f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
+    if c:   # שלושה פריימים: a (דחיפה) → b (דחיפה 1.00→1.08) → c (המצלמה הקרובה, 1.00→1.05) – תנועה קדימה רציפה בקירוב
+        e = lambda f0, f1: f"min(1,max(0,(N/{n}-{f0})/{f1 - f0}))"
+        fc = ';'.join([z(0, 'A', 1.0, 0.05, -18), z(1, 'B', 1.0, 0.08, 0), z(3, 'C', 1.0, 0.05, 14),
+                       f"[A][B]blend=all_expr='A*(1-{e(0.28, 0.42)})+B*{e(0.28, 0.42)}'[ab]",
+                       f"[ab][C]blend=all_expr='A*(1-{e(0.62, 0.76)})+B*{e(0.62, 0.76)}'[v]",
+                       f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
+        used.append(os.path.basename(c))
     out = O + '/s%02d.mp4' % k
     if A.reuse and os.path.exists(out) and os.path.getsize(out) > 1000:   # מכונה איטית – קטע שכבר נבנה בהרצה קודמת
         segs.append((out, seg)); continue
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-loop', '1', '-i', a, '-loop', '1', '-i', b, '-loop', '1', '-i', O + '/t%02d.png' % k,
-         '-filter_complex', fc, '-t', str(seg), '-r', str(FPS), out])
+         *(['-loop', '1', '-i', c] if c else []), '-filter_complex', fc, '-t', str(seg), '-r', str(FPS), out])
     segs.append((out, seg))
 # שרשור עם xfade
 ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][1]
