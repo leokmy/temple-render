@@ -1,0 +1,99 @@
+{
+ "note": "טריילר v39 – נבנה מעל v38 (סוכן א, לילה לא), חלונות 5.5, 40.5 ו-50.5. 5.5: הכהן ישן על הטבלא \"נתן כסותו עליה, ישן לו\" (T-631, מידות א,ט) ← הטבלא מוגבהת והמפתחות ← שתי הכיתות עם כתובית גביני (יומא כ,ב). 40.5: פתח האולם ← גפן הזהב מודלה על גבי כלונסות הארז (T-640א, מודל v58; מידות ג,ח). 50.5: הקרן בלא יסוד ← ניסוך היין והחוטם לנקב (T-632; סוכה ד,ט; רמב\"ם תמידין ומוספין י,ז) ← השיר (K04). פריימים: ריצת v58 (shots/v58_night31.json) ו-v57/v56/v54.",
+ "depth_dir": "work/v35/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד – הישן על הטבלא → הטבלא מוגבהת והמפתחות → שתי הכיתות",
+   "clips": [
+    {
+     "frame": "V58_tavla_yashen",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.1,
+     "seed": 41,
+     "protect": "kohanim",
+     "caption": "נתן כסותו עליה, ישן לו · מידות א,ט"
+    },
+    {
+     "frame": "V57_tavla_open_keys",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 34,
+     "protect": "",
+     "caption": "ושלשלת שהמפתחות היו תלויות בה · מידות א,ט"
+    },
+    {
+     "frame": "V54_kitot_wide",
+     "move": "crane_up",
+     "fx": "dust",
+     "torch": true,
+     "torch_draw": false,
+     "w": 1.2,
+     "seed": 33,
+     "protect": "",
+     "avoda": "kitot",
+     "caption": "עמדו כהנים לעבודתכם, ולוים לדוכנכם, וישראל למעמדכם · יומא כ,ב",
+     "protect_note": "כמו v35–v38: הכהנים מגבם/רחוקים, בלי פנים"
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "note": "פתח האולם → הגפן על גבי הכלונסות",
+   "clips": [
+    {
+     "frame": "V58_klonsaot_pesach",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.1,
+     "seed": 141
+    },
+    {
+     "frame": "V58_klonsaot_ulam",
+     "move": "crane_up",
+     "fx": "dust,rays",
+     "w": 1.2,
+     "seed": 142,
+     "caption": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות · מידות ג,ח"
+    }
+   ]
+  },
+  {
+   "t0": 50.5,
+   "note": "הקרן בלא יסוד → ניסוך היין והחוטם → השיר",
+   "clips": [
+    {
+     "frame": "V55_keren_east_face",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 0.9,
+     "seed": 101,
+     "caption": "וקרן דרומית מזרחית – לא היה לה יסוד · רמב\"ם בית הבחירה ב,י"
+    },
+    {
+     "frame": "V58_nisuch_yayin",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.0,
+     "seed": 104,
+     "protect": "kohanim",
+     "caption": "והיו מנקבין כמין שני חטמין דקין · רמב\"ם תמידין ומוספין י,ז"
+    },
+    {
+     "image": "work/gpt/K04_duchan.png",
+     "depth": "midas",
+     "move": "dolly_out",
+     "fx": "rays,dust,shake",
+     "rays_src": [
+      0.07,
+      0.02
+     ],
+     "w": 1.0,
+     "seed": 103
+    }
+   ]
+  }
+ ]
+}
