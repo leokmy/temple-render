@@ -46,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 XF = 0.4                 # מעבר בין קליפים בתוך חלון
 RED_MAX = 0.002          # כמו still_to_motion.RED_MAX
-FIRE_FX = {'fire', 'fire_soft', 'embers', 'smoke', 'pillar', 'smoke_column'}
+FIRE_FX = {'fire', 'fire_soft', 'embers', 'smoke', 'pillar', 'smoke_column', 'firelight'}
 import re as _re
 MENORAH_RE = _re.compile(r'menorah|hatava', _re.I)   # T-472: שוטי המנורה – הגנה אוטומטית
 
@@ -251,9 +251,14 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
         n = S.write_video(watch(gen), out, w, h, fps, lut)
         tilt_max = getattr(S, 'SMOKE_TILT_MAX', 2.0)
         ok = (worst[0] <= RED_MAX and not rep.get('red_bad') and not rep.get('flames_bad') and not rep.get('sharpen_bad')
-              and float(rep.get('smoke_tilt_max', 0) or 0) <= tilt_max)
+              and float(rep.get('smoke_tilt_max', 0) or 0) <= tilt_max
+              # T-534: אור האש – החשיפה לא "נושמת" ואין קצוות חדשים על הכהנים
+              and float(rep.get('firelight_expo_max', 0) or 0) <= getattr(S, 'FIRELIGHT_EXPO_MAX', 1)
+              and float(rep.get('firelight_protect_hf', 0) or 0) <= getattr(S, 'FIRELIGHT_PROTECT_HF', 1))
         r = dict(sharpen_bad=[list(x) for x in rep.get('sharpen_bad', [])][:6], sharpen_max_seen=round(float(rep.get('sharpen_max_seen', 0) or 0), 3),
                  smoke_tilt_max=round(float(rep.get('smoke_tilt_max', 0) or 0), 2), smoke_column=rep.get('smoke_column'),
+                 firelight_expo_max=round(float(rep.get('firelight_expo_max', 0) or 0), 4),
+                 firelight_protect_hf=round(float(rep.get('firelight_protect_hf', 0) or 0), 5),
                  kohanim=pinfo.get('kohanim'), kohanim_mask=pinfo.get('kohanim_mask'), menorah_found=pinfo.get('menorah_found'),
                  menorah_manual=bool(pinfo.get('menorah_manual')),
                  src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],

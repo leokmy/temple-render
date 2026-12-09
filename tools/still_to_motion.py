@@ -567,6 +567,115 @@ class Rain:
 
 
 # ---------------------------------------------------------------- T-464: אין דם
+# ---------------------------------------------------------------- T-534 (הממציא, לילה כה): אור אש חי על הסביבה
+# האש איננה רק "כתם מהבהב": היא מקור אור. כל מקור (רכיב של מסכת האש – המערכה, אבוקה) מאיר את הסביבה לפי מרחק
+# תלת-ממדי אמיתי מן העומק (פסאודו-3D: X=(x-cx)/f·Z, Z=1/disp) – הקיר הסמוך לאש מואר והקיר שמאחור כמעט לא; צל רך
+# (צעידה לאורך הקרן אל המקור בעומק: עצם קרוב שעומד בדרך מסתיר); הלהבה "רוקדת" (שני מיקומי מקור, צד ימין/שמאל,
+# בתמהיל מונפש) ולכן הצללים זזים מעט. ההבהוב הוא שינוי סביב האור הקיים (ממוצע 0) – החשיפה נשמרת. על האזור המוגן
+# (כהנים/מנורה) – רק אור רך (מטושטש, חצי עוצמה): הדמות מוארת ואינה משתנה (בלי קצוות חדשים, בלי חידוד).
+# בדיקות: firelight_expo_max (שינוי הבהירות הממוצעת), firelight_protect_hf (קצוות חדשים באזור המוגן), red (אין דם).
+FIRELIGHT_AMP = 0.16          # עוצמת ההבהוב (שבר מן האור הקיים במרחק 0 מן המקור)
+FIRELIGHT_SRC_MAX = 3         # מקורות עצמאיים לכל היותר (הגדולים)
+FIRELIGHT_EXPO_MAX = 0.10     # שינוי מרבי בבהירות הממוצעת של הפריים בגלל ההבהוב – מעבר לזה FAIL ("החשיפה נושמת")
+FIRELIGHT_PROTECT_HF = 0.004  # ממוצע |∇²| מרבי של מפת האור בתוך האזור המוגן – מעבר לזה FAIL (צל חד על דמות)
+FIRELIGHT_PROTECT_K = 0.5     # עוצמת האור על האזור המוגן ביחס לסביבה
+FIRELIGHT_TINT = np.array([0.55, 0.80, 1.0], np.float32)   # BGR – אור אש חם (כתום-צהוב, לא אדום)
+
+
+def firelight_sources(fm, img, disp, max_n=FIRELIGHT_SRC_MAX, min_px=6):
+    """מקורות האור: רכיבי מסכת האש, ממוינים לפי עוצמה (שטח × בהירות). מחזיר רשימת dict: x,y (מרכז), d (disparity
+    חציוני), w (רוחב), rel (עוצמה יחסית 0..1, שורש)."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((fm > 0.5).astype(np.uint8))
+    v = img.max(axis=2); out = []
+    for i in range(1, n):
+        if st[i, 4] < min_px: continue
+        sel = lab == i; ys, xs = np.nonzero(sel)
+        out.append(dict(x=float(xs.mean()), y=float(ys.mean()), d=float(np.median(disp[sel])), w=float(st[i, 2]),
+                        power=float(st[i, 4]) * float(v[sel].mean())))
+    out.sort(key=lambda s: -s['power'])
+    keep = []
+    for s in out:      # השתקפות האש ברצפה (רטובה/מלוטשת) – רכיב חלש יותר שנמצא ישר מתחת למקור חזק – אינה מקור אור
+        if any(abs(s['x'] - k['x']) < 0.6 * max(k['w'], s['w']) and s['y'] > k['y'] for k in keep): continue
+        keep.append(s)
+    out = keep[:max_n]
+    for s in out: s['rel'] = math.sqrt(s['power'] / out[0]['power'])
+    return out
+
+
+def firelight_autolimit(img, maps, amp, target=None):
+    """מקטין את העוצמה כשהאש מאירה את רוב הפריים (חדר שכולו מואר באש), כך שהשינוי הצפוי בבהירות הממוצעת
+    (סכום |f|≤1 על כל המקורות, משוקלל בבהירות) לא יעבור target (ברירת מחדל 70% מן הסף). מחזיר (amp, predicted)."""
+    target = FIRELIGHT_EXPO_MAX * 0.7 if target is None else target
+    lum = img.mean(axis=2); ml = max(float(lum.mean()), 1e-4)
+    pred = amp * sum(float((0.5 * (maps[i] + maps[i + 1]) * lum).mean()) for i in range(0, len(maps), 2)) / ml * 0.8
+    return (amp * target / pred, pred) if pred > target else (amp, pred)
+
+
+def _z_of(d): return 1.0 / (0.08 + d)
+
+
+def firelight_map(disp, src, fm=None, sc=0.25, steps=16, reach=0.9, shadow=True):
+    """מפת האור (h,w) 0..1 של מקור אחד src=dict(x,y,d,rel): נפילה 1/(1+r²/R²) במרחק התלת-ממדי, כפול נראות (צל).
+    R = reach·Z_src. הצל: לאורך הקטע במסך מן הפיקסל אל המקור, ה-disparity של הקרן משתנה ליניארית (1/Z ליניארי במסך);
+    נקודה שבה העומק בתמונה קרוב מן הקרן ביותר מ-0.04 – חוסמת. האש עצמה מקבלת 0 (ההבהוב שלה – fx fire)."""
+    h, w = disp.shape; hs, ws = max(int(h * sc), 8), max(int(w * sc), 8)
+    d = cv2.resize(disp.astype(np.float32), (ws, hs), interpolation=cv2.INTER_AREA)
+    Z = _z_of(d); f = float(ws)
+    X, Y = np.meshgrid(np.arange(ws, dtype=np.float32), np.arange(hs, dtype=np.float32))
+    sx, sy = src['x'] * ws / w, src['y'] * hs / h; Zs = _z_of(src['d'])
+    PX, PY = (X - ws / 2) / f * Z, (Y - hs / 2) / f * Z
+    SX, SY = (sx - ws / 2) / f * Zs, (sy - hs / 2) / f * Zs
+    R = reach * Zs * (0.6 + 0.4 * src.get('rel', 1.0))
+    fall = 1.0 / (1.0 + ((PX - SX) ** 2 + (PY - SY) ** 2 + (Z - Zs) ** 2) / (R * R))
+    vis = np.ones_like(d)
+    if shadow:
+        for k in range(1, steps + 1):
+            t = k / (steps + 1.0)
+            qx, qy = X + t * (sx - X), Y + t * (sy - Y)
+            dq = cv2.remap(d, qx, qy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            dl = d + t * (src['d'] - d)
+            vis = np.minimum(vis, 1 - np.clip((dq - dl - 0.04) / 0.08, 0, 1))
+        vis = cv2.GaussianBlur(vis, (0, 0), 1.2)       # צל רך (מקור אור בעל גודל)
+    L = fall * vis * src.get('rel', 1.0)
+    L = cv2.resize(L.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    if fm is not None:
+        L = L * (1 - np.clip(cv2.dilate((fm > 0.3).astype(np.float32), np.ones((5, 5), np.uint8)), 0, 1))
+    return np.clip(L, 0, 1).astype(np.float32)
+
+
+def firelight_maps(disp, sources, fm=None, sway=0.35):
+    """לכל מקור – שתי מפות: הלהבה נוטה שמאלה / ימינה (±sway·רוחב האש), כדי שהצללים "ירקדו"."""
+    maps = []
+    for s in sources:
+        for o in (-1, 1):
+            maps.append(firelight_map(disp, dict(s, x=s['x'] + o * sway * max(s['w'], 4.0)), fm))
+    return maps
+
+
+def firelight_flicker(ts, i, seed=1):
+    """הבהוב המקור i בזמן ts: (f, j) – f ∈ [-1,1] בממוצע 0 (סכום סינוסים בתדרי להבה 1.3–9 הרץ, פאזות לכל מקור),
+    j ∈ [0,1] – תמהיל ההטיה (צד הלהבה) לצללים הנעים."""
+    r = np.random.RandomState(seed * 977 + i * 31); ph = r.rand(6) * 2 * math.pi; fq = 1 + 0.15 * (r.rand(4) - 0.5)
+    tp = 2 * math.pi * ts
+    f = (0.45 * math.sin(tp * 1.3 * fq[0] + ph[0]) + 0.28 * math.sin(tp * 2.9 * fq[1] + ph[1])
+         + 0.17 * math.sin(tp * 5.3 * fq[2] + ph[2]) + 0.10 * math.sin(tp * 9.1 * fq[3] + ph[3]))
+    j = 0.5 + 0.35 * math.sin(tp * 0.7 * fq[0] + ph[4]) + 0.15 * math.sin(tp * 2.3 * fq[1] + ph[5])
+    return f, min(max(j, 0.0), 1.0)
+
+
+def firelight_delta(Ls, ts, seed=1, amp=FIRELIGHT_AMP):
+    """Ls – רשימת זוגות מפות (שמאל, ימין) אחרי עיוות המצלמה. מחזיר שדה שינוי האור (h,w): ההבהוב (סביב 0) ועוד תזוזת
+    הצל (ההפרש בין המפה הנוכחית לממוצע שתי ההטיות)."""
+    delta = None
+    for i in range(0, len(Ls), 2):
+        a, b = Ls[i], Ls[i + 1]
+        f, j = firelight_flicker(ts, i // 2, seed)
+        cur = a * (1 - j) + b * j
+        dd = cur * f + 0.8 * (cur - 0.5 * (a + b))
+        delta = dd if delta is None else delta + dd
+    return delta * amp
+
+
 RED_MAX = 0.002      # שבר מן הפריים: אדום רווי חדש שהאפקטים הוסיפו מעבר לזה – FAIL
 
 
@@ -791,7 +900,7 @@ def get_depth(spec, img):
 
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
-                red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0):
+                red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0, firelight_amp=FIRELIGHT_AMP):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -800,7 +909,9 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     rep['smoke_tilt_max'] – הנטייה המרבית (מעלות). T-474: rep['sharpen_max_seen'] – יחס החדות באזור המוגן מול מקורו.
     T-489 (לילה כד): fx 'heat' – אוויר רועד מעל אש המערכה ובתוך עמוד העשן (heat_amp); rep['heat_below_fire_max'],
     rep['heat_protect_max'] (פיקסלי עיוות – חייבים 0), rep['heat_px_max']. T-487: fx 'rain' (rain_density);
-    rep['rain_fire_ratio_min'] (≥ 0.97), rep['rain_protect_max'] (= 0). 'pillar' הוא כינוי ל-'smoke_column' (T-485)."""
+    rep['rain_fire_ratio_min'] (≥ 0.97), rep['rain_protect_max'] (= 0). 'pillar' הוא כינוי ל-'smoke_column' (T-485).
+    T-534 (לילה כה): fx 'firelight' – אור האש מאיר את הסביבה לפי עומק, עם צל רך והבהוב לכל מקור (firelight_amp);
+    rep['firelight_sources'], rep['firelight_expo_max'], rep['firelight_protect_hf'], rep['firelight_px_max']."""
     h, w = img.shape[:2]
     rep = report if report is not None else {}
     fx = list(fx)
@@ -809,7 +920,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         fx = [x for x in fx if x != 'pillar'] + ([] if 'smoke_column' in fx else ['smoke_column'])
     rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames,
                sharpen_bad=[], sharpen_max_seen=0.0)
-    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column', 'heat', 'rain'} & set(fx)) else np.zeros((h, w), np.float32)
+    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column', 'heat', 'rain', 'firelight'} & set(fx)) else np.zeros((h, w), np.float32)
     if static is not None:
         static = np.clip(static.astype(np.float32), 0, 1)
         disp = rigidify(disp, static)
@@ -823,7 +934,15 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         rep['flames_source'] = n0
         if n0 != flames:
             rep['flames_bad'].append((-1, n0))      # תמונת המקור עצמה – לא 7
-    layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp]))
+    fl_maps = []
+    if 'firelight' in fx:            # T-534: מפות האור – בחלל המקור, נעות עם המצלמה כשכבות (ערוצים נוספים)
+        fl_src = firelight_sources(fm, img, disp)
+        fl_maps = firelight_maps(disp, fl_src, fm)
+        firelight_amp, fl_pred = firelight_autolimit(img, fl_maps, firelight_amp) if fl_maps else (firelight_amp, 0.0)
+        rep['firelight_amp'] = round(firelight_amp, 4)
+        rep.update(firelight_sources=[dict(x=round(s_['x'], 1), y=round(s_['y'], 1), d=round(s_['d'], 3), rel=round(s_['rel'], 3))
+                                      for s_ in fl_src], firelight_expo_max=0.0, firelight_protect_hf=0.0, firelight_px_max=0.0)
+    layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp] + fl_maps))
     W = Warper(w, h)
     em = Particles('embers', 140, w, h, disp, fm, seed) if 'embers' in fx else None
     du = Particles('dust', 260, w, h, disp, fm, seed) if 'dust' in fx else None
@@ -947,6 +1066,18 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             col = col + cv2.GaussianBlur(part, (0, 0), 1.6) * 1.4 + cv2.GaussianBlur(part, (0, 0), 6) * 0.8
         if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אש/עשן/גצים/קרניים/אבק
             col = col * (1 - k_st) + base * k_st
+        if fl_maps:                  # T-534: אור האש על הקירות, הרצפה והכהנים – אחרי ההקפאה, כדי שגם הדמות תואר (רך בלבד)
+            fd = firelight_delta([acc[..., 6 + i] for i in range(len(fl_maps))], ts, seed, firelight_amp)
+            if k_st.max() > 0.01:
+                kz = cv2.GaussianBlur(k_st[..., 0], (0, 0), 3)
+                fd = fd * (1 - kz) + cv2.GaussianBlur(fd, (0, 0), 6) * FIRELIGHT_PROTECT_K * kz
+                zsel = k_st[..., 0] > 0.5
+                if zsel.any():
+                    rep['firelight_protect_hf'] = max(rep['firelight_protect_hf'], float(np.abs(cv2.Laplacian(fd, cv2.CV_32F))[zsel].mean()))
+            pre = float(col.mean())
+            col = col * (1 + fd[..., None] * FIRELIGHT_TINT)
+            rep['firelight_expo_max'] = max(rep['firelight_expo_max'], abs(float(col.mean()) / max(pre, 1e-4) - 1))
+            rep['firelight_px_max'] = max(rep['firelight_px_max'], float(np.abs(fd).max()))
         if lens:                     # T-470: העדשה והאוויר חלים על כל הפריים (גם על המנורה – בלי "חלון"); המיקוד לא מטשטש אותה
             import film_lens
             col = film_lens.apply(col, dwarp, ts, dur, lens, seed=seed, static=k_st[..., 0])
@@ -1028,6 +1159,8 @@ def main(argv=None):
     # T-489 / T-487 (לילה כד)
     ap.add_argument('--heat_amp', type=float, default=1.0, help='T-489 עוצמת האוויר הרועד (1.0 = %.1f פיקסלים ב-1280)' % HEAT_PX)
     ap.add_argument('--rain_density', type=float, default=1.0, help='T-487 צפיפות הגשם (1.0 ≈ 1100 טיפות ב-1280×720)')
+    ap.add_argument('--firelight_amp', type=float, default=FIRELIGHT_AMP, help='T-534 עוצמת אור האש המהבהב על הסביבה')
+    ap.add_argument('--firelight_expo_max', type=float, default=FIRELIGHT_EXPO_MAX, help='T-534 סף השינוי בבהירות הממוצעת (FAIL)')
     A = ap.parse_args(argv)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
@@ -1071,7 +1204,7 @@ def main(argv=None):
                                 static=static, flames=flames, flame_box=None, report=rep, red_max=A.red_max, lens=lens,
                                 smoke_src=(tuple(float(v) * d for v, d in zip(A.smoke_src.split(','), (A.w, A.h)))
                                            if A.smoke_src else None), sharpen_max=A.sharpen_max,
-                                heat_amp=A.heat_amp, rain_density=A.rain_density),
+                                heat_amp=A.heat_amp, rain_density=A.rain_density, firelight_amp=A.firelight_amp),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
@@ -1097,6 +1230,12 @@ def main(argv=None):
             rep['rain_drops'], rep['rain_fire_ratio_min'], RAIN_FIRE_MIN, rep['rain_protect_max']))
         if rep['rain_fire_ratio_min'] < RAIN_FIRE_MIN: fails.append('הגשם החליש את האש – "ולא כבו גשמים אש של עצי המערכה"')
         if rep['rain_protect_max'] > 0: fails.append('טיפות גשם על האזור המוגן')
+    if 'firelight' in fx:
+        print('אור אש: %d מקורות, עוצמה %.3f, שינוי מרבי %.3f, בהירות ממוצעת ±%.3f (סף %.2f), קצוות באזור המוגן %.4f (סף %.4f)' % (
+            len(rep['firelight_sources']), rep.get('firelight_amp', 0), rep['firelight_px_max'], rep['firelight_expo_max'], A.firelight_expo_max,
+            rep['firelight_protect_hf'], FIRELIGHT_PROTECT_HF))
+        if rep['firelight_expo_max'] > A.firelight_expo_max: fails.append('אור האש משנה את חשיפת הפריים כולו (%.3f)' % rep['firelight_expo_max'])
+        if rep['firelight_protect_hf'] > FIRELIGHT_PROTECT_HF: fails.append('אור האש יצר קצוות על האזור המוגן (%.4f)' % rep['firelight_protect_hf'])
     if kboxes is not None: rep['kohanim'] = kboxes
     if A.report:
         import json
