@@ -111,8 +111,7 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "יומא ב,א–ב",
-    "יומא כה,א"
+    "יומא ב,א–ב"
    ]
   },
   {
@@ -148,8 +147,7 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "יומא ב,א–ב",
-    "יומא כה,א"
+    "יומא ב,א–ב"
    ]
   },
   {
@@ -182,7 +180,8 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": []
   },
   {
    "shot": "TF_03_kitot_b",
@@ -214,7 +213,8 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": []
   },
   {
    "shot": "TF_04_kiyor1_a",
@@ -248,10 +248,7 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "lashon_refs": [
-    "שמות ל,יט",
-    "זבחים יט,ב"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_04_kiyor1_b",
@@ -285,10 +282,7 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "lashon_refs": [
-    "שמות ל,יט",
-    "זבחים יט,ב"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_05_trumat_hadeshen_a",
@@ -465,7 +459,6 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "תמיד ב,א–ה",
     "רמב\"ם תמידין ומוספין ב"
    ]
   },
@@ -502,7 +495,6 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "תמיד ב,א–ה",
     "רמב\"ם תמידין ומוספין ב"
    ]
   },
@@ -539,7 +531,6 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "יומא כה,א",
     "רמב\"ם תמידין ומוספין ד"
    ]
   },
@@ -576,7 +567,6 @@
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
    "lashon_refs": [
-    "יומא כה,א",
     "רמב\"ם תמידין ומוספין ד"
    ]
   },
@@ -611,7 +601,8 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": []
   },
   {
    "shot": "TF_09_barkai_b",
@@ -644,7 +635,8 @@
    "figure": "allowed",
    "lamps_state": "before",
    "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": []
   },
   {
    "shot": "TF_10_tlaim_a",
@@ -1086,8 +1078,6 @@
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
    "lashon_refs": [
-    "תמיד ה,א–ב",
-    "יומא כו,א",
     "רמב\"ם תמידין ומוספין ד"
    ]
   },
@@ -1125,8 +1115,6 @@
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
    "lashon_refs": [
-    "תמיד ה,א–ב",
-    "יומא כו,א",
     "רמב\"ם תמידין ומוספין ד"
    ]
   },
@@ -1296,9 +1284,7 @@
    "figure": "allowed",
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "lashon_refs": [
-    "תמיד ו,א"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_20_maalot_b",
@@ -1331,9 +1317,7 @@
    "verified": true,
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "lashon_refs": [
-    "תמיד ו,א"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_21_hatava2_a",
@@ -1366,9 +1350,7 @@
    "figure": "none",
    "lamps_state": "hatava2",
    "lamps_state_he": "בהטבת שתי הנרות",
-   "lashon_refs": [
-    "תמיד ו,א"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_21_hatava2_b",
@@ -1402,9 +1384,7 @@
    "verified": true,
    "lamps_state": "hatava2",
    "lamps_state_he": "בהטבת שתי הנרות",
-   "lashon_refs": [
-    "תמיד ו,א"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_22_ketoret_a",
@@ -1438,10 +1418,7 @@
    "figure": "none",
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "lashon_refs": [
-    "שמות ל,ז",
-    "תמיד ו,ב–ג"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_22_ketoret_b",
@@ -1476,10 +1453,7 @@
    "verified": true,
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "lashon_refs": [
-    "שמות ל,ז",
-    "תמיד ו,ב–ג"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_23_birkat_kohanim_a",
@@ -1512,10 +1486,7 @@
    "figure": "allowed",
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "lashon_refs": [
-    "תמיד ז,ב",
-    "סוטה ז,ו"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_23_birkat_kohanim_b",
@@ -1549,10 +1520,7 @@
    "verified": true,
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "lashon_refs": [
-    "תמיד ז,ב",
-    "סוטה ז,ו"
-   ]
+   "lashon_refs": []
   },
   {
    "shot": "TF_24_evarim_mizbeach_a",
@@ -1802,7 +1770,8 @@
    "figure": "allowed",
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": []
   },
   {
    "shot": "TF_26_shir_d",
@@ -1835,7 +1804,10 @@
    "figure": "allowed",
    "lamps_state": "7of7",
    "lamps_state_he": "כל השבע מוטבות",
-   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405"
+   "added": "לילה יח (סוכן א): T-407/T-400/T-403/T-405",
+   "lashon_refs": [
+    "אבות ה,ה"
+   ]
   }
  ],
  "overlays": [
