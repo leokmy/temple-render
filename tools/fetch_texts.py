@@ -136,7 +136,7 @@ if only and 'single' in only:
             'Boaz': ['Boaz', 'בועז'], 'Yachin': ['Yachin', 'יכין'], 'Tosafot_Yom_Tov': ['Tosafot Yom Tov', 'תוספות יום טוב'],
             'Bartenura': ['Bartenura', 'ברטנורא'], 'Rashi': ['Rashi', 'רש"י']}
     diag = {}
-    for ref in [r for r in SINGLE if out.get(r, {}).get('missing')]:
+    for ref in [r for r in out if out[r].get('missing')]:   # גם מראי מקום שכבר סומנו missing בריצה קודמת (אינם ב-single_needed)
         m = re.match(r'^(Melekhet_Shlomo|Boaz|Yachin|Tosafot_Yom_Tov|Bartenura|Rashi)_on_(.+)\.(\d+)\.(\d+)$', ref)
         if not m: continue
         base = f'{m.group(2)}.{m.group(3)}.{m.group(4)}'
