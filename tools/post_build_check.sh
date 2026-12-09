@@ -44,5 +44,8 @@ echo "WARN  tamid_continuity (לא מעכב): ${TC:-לא רץ}"
 #   תחנה מוצגת בלי שוט (D4), שוט בלי הגדרה ב-shots/ (D5). לא מעכב; הפירוט ב-$OUT/director_board/director_board_check.json.
 DB="$(python3 -I "$REPO/tools/director_board.py" --check --out "$OUT/director_board" 2>&1 | head -1)"
 echo "WARN  director_board (לא מעכב): ${DB:-לא רץ}"
+# הממציא (לילה כ): סדר הרמב"ם (תמידין ומוספין ו; data/rambam_order_tamid.json) בתכנית, בשעון, בקריינות ובקול – לא מעכב.
+RO="$(python3 -I "$REPO/tools/rambam_order.py" --out "$OUT/rambam_order" 2>&1 | head -1)"
+echo "WARN  rambam_order (לא מעכב): ${RO:-לא רץ}"
 [ -f "$OUT/board.png" ] && ffmpeg -nostdin -v error -y -i "$OUT/board.png" -q:v 4 "$OUT/board.jpg" && echo "board: $OUT/board.jpg"
 exit $rc
