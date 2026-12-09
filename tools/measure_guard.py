@@ -662,4 +662,21 @@ try:
     fails+=_cc.main([_os.path.abspath(sys.argv[-1])])!=0
 except Exception as _e:
     print('INFO coplanar_check skipped:',_e)
+# --- v54 (T-560/T-561, night 28): beit hamoked sleepers - perchei kehuna on the floor, elders on the stone rovdin, not in bigdei kodesh ---
+if bpy.context.scene.get('model_version','v0')>='v54':
+    _ys=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_kesat') and not o.hide_render]
+    _pr=[o for o in _ys if o.get('kind')=='perach']; _zk=[o for o in _ys if o.get('kind')=='zaken']
+    _len=[max(bb(o.name)[1][0]-bb(o.name)[0][0],bb(o.name)[1][1]-bb(o.name)[0][1]) for o in _ys]
+    _in=all(-176.0<=bb(o.name)[0][0] and bb(o.name)[1][0]<=-164.0 and 118.5<=bb(o.name)[0][1] and bb(o.name)[1][1]<=125.5 for o in _ys)
+    ok=len(_pr)>=4 and len(_zk)>=1 and all(abs(l-3.7)<0.06 for l in _len) and _in; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked: perchei kehuna on the floor and elders on rovdin, 3.5 amot (+mat), inside the traklin',len(_pr),len(_zk),_in,'| Tamid 1,1')
+    _fl=[abs(bb(o.name)[0][2]-16.5)<0.02 for o in _pr]; _rv=bpy.data.objects.get('moked_rovdin')
+    ok=all(_fl) and _rv is not None and abs(bb('moked_rovdin')[1][2]-17.5)<0.02 and all(abs(bb(o.name)[0][2]-17.5)<0.02 for o in _zk); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'"ish kisto ba-aretz" - perchei kehuna on the floor (16.5); elders on the stone rovdin (top 17.5)',all(_fl),'| Tamid 1,1; Tamid 26b')
+    _cov=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_kesut')]
+    ok=_cov and all(o.data.materials[0].name!='kohen_linen' for o in _cov) and all(bpy.data.objects[o.name.replace('_kesut','_begadim')].data.materials[0].name=='kohen_linen' for o in _cov); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'sleepers covered in their own garments; bigdei kodesh folded under the head',len(_cov),'| Tamid 1,1 ("lo hayu yeshenim be-vigdei kodesh")')
+    _L=bpy.data.objects['L_moked_medura']; _g=bpy.data.objects.get('fire__moked_glow')
+    ok=_L.data.energy<=400 and (_g is None or _g.hide_render) and bpy.data.objects.get('moked_medura_haze') is not None; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'moked fire: doorway not burnt white (light <=400, glow plane hidden, warm haze)',_L.data.energy,'| T-561 (render fix; Tamid 1,1)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
