@@ -27,6 +27,19 @@ def main():
     assert r['stale_shots'] == ['A2']
     assert db.check({'model': {}, 'stations': [st('a', [shot('A1')])]})['status'] == 'PASS'
     assert db.iso('2026-12-09T07:05:49Z') < db.iso('2026-12-09T08:11:49+00:00')
+    # T-457: עמודת סדר הרמב"ם
+    ro = {'status': 'PASS', 'summary': {'violations': 1, 'constraints': 3},
+          'current_order': ['a', 'h5', 'z', 'm', 'q'], 'target_order': ['a', 'z', 'h5', 'm', 'q'], 'moved': ['h5'],
+          'abaye_order': ['a', 'h5', 'z', 'm', 'q'],
+          'table': [{'id': 'R1', 'before': 'z', 'after': 'h5', 'other_view': 'אביי', 'by_src': {'path': {'status': 'PASS'}}},
+                    {'id': 'R2', 'before': 'm', 'after': 'q', 'other_view': None, 'by_src': {'plan': {'status': 'FAIL'}}}]}
+    cols, summ = db.rambam_cols(ro)
+    assert cols['h5']['st'] == 'moved' and cols['h5']['pos'] == 3 and cols['h5']['abaye_pos'] == 2, cols['h5']
+    assert cols['z']['st'] == 'dispute' and cols['z']['other'] == ['R1'], cols['z']
+    assert cols['m']['st'] == 'violation' and cols['q']['fail'] == ['R2']
+    assert cols['a']['st'] == 'passes' and cols['a']['rules'] == []
+    assert summ == {'status': 'PASS', 'violations': 1, 'constraints': 3, 'moved': 1}, summ
+    assert db.rambam_cols(None) == ({}, {'status': None, 'violations': None, 'constraints': None, 'moved': 0})
     print('test_director_board: PASS')
 
 
