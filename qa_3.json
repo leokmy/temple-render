@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V31_birkat_back.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 96.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 31.5,
+  "levels": 60,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

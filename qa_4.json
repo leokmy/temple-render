@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V31_birkat_far.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 124.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 58.7,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

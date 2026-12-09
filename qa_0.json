@@ -1,0 +1,19 @@
+[
+ {
+  "file": "TF_23_evarim_mizbeach_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 123.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 53.2,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

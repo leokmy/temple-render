@@ -1,0 +1,19 @@
+[
+ {
+  "file": "TF_25_nesachim_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 116.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 43.2,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
