@@ -102,9 +102,9 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1061,
+  "אומת": 1088,
   "זוהר – אומת": 88,
-  "אומת (כתיב)": 123,
+  "אומת (כתיב)": 124,
   "אין מראה מקום מזוהה": 2,
   "זוהר – ממלכת הזוהר": 12,
   "דומה (שינויי נוסח)": 2,
@@ -112,7 +112,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 87,
+  "אומת": 90,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 12,
@@ -122,16 +122,16 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 692,
+   "אומת": 705,
    "זוהר – אומת": 88,
-   "אומת (כתיב)": 65,
+   "אומת (כתיב)": 66,
    "אין מראה מקום מזוהה": 2,
    "זוהר – ממלכת הזוהר": 12,
    "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 369,
+   "אומת": 383,
    "אומת (כתיב)": 58,
    "דומה (שינויי נוסח)": 1,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -7741,6 +7741,191 @@
    }
   },
   {
+   "file": "entries/mesiba.json",
+   "path": "chain/0/quote_short",
+   "ref": "דברים כג,יא",
+   "quote": "כי יהיה בך איש אשר לא יהיה טהור מקרה לילה ויצא אל מחוץ למחנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Deuteronomy.23.11",
+    "url": "https://www.sefaria.org/Deuteronomy.23.11?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברים כג,יא"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/1/quote_short",
+   "ref": "דברים כג,יב",
+   "quote": "והיה לפנות ערב ירחץ במים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Deuteronomy.23.12",
+    "url": "https://www.sefaria.org/Deuteronomy.23.12?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברים כג,יב"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/2/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "יוצא והולך לו במסבה ההולכת תחת הבירה, והנרות דולקין מכאן ומכאן, עד שהוא מגיע לבית הטבילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "מצאו נעול, יודע שיש שם אדם. פתוח, יודע שאין שם אדם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/4/quote_short",
+   "ref": "מידות א,ו",
+   "quote": "צפונית מערבית, בה יורדים לבית הטבילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ו"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/5/quote_short",
+   "ref": "מידות א,ט",
+   "quote": "במסבה ההולכת תחת החיל יוצא והולך לו בטדי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/6/quote_short",
+   "ref": "בבלי תמיד כז,ב",
+   "quote": "מסייע ליה לרבי יוחנן, דאמר: מחילות לא נתקדשו. בעל קרי משתלח חוץ לשני מחנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.27b",
+    "url": "https://www.sefaria.org/Tamid.27b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי תמיד כז,ב"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/7/quote_short",
+   "ref": "בבלי פסחים פו,א",
+   "quote": "כי קאמר רבי יוחנן — בפתוחות להר הבית. כי תניא ההיא — בפתוחות לעזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.86a",
+    "url": "https://www.sefaria.org/Pesachim.86a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי פסחים פו,א"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/8/quote_short",
+   "ref": "בבלי יומא ב,א",
+   "quote": "וריש לקיש אמר: כל המקדש כולו קרוי בירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.2a",
+    "url": "https://www.sefaria.org/Yoma.2a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי יומא ב,א"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/9/quote_short",
+   "ref": "ברטנורא מידות א,ט",
+   "quote": "שמחלה היתה תחת המקדש. וכל המקדש קרוי בירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.1.9?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/10/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם מידות א,ט",
+   "quote": "ואין הלכה כרבי אליעזר בן יעקב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.9?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/11/quote_short",
+   "ref": "בית הבחירה ה,יא",
+   "quote": "היורד לבית הטבילה מלשכה זו היה הולך במסבה ההולכת תחת המקדש כולו",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,יא"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ו,ט",
+   "quote": "המחלות הפתוחות לעזרה קדש והפתוחות להר הבית חל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ו,ט"
+   }
+  },
+  {
+   "file": "entries/mesiba.json",
+   "path": "chain/13/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד א,א",
+   "quote": "שהמחילות הפתוחות לחול לא נתקדשו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/minchat_chavitin.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"ג, צו, מאמר יג, פסקה ב (לא.) – התרגום העברי, ממלכת הזוהר",
@@ -11631,6 +11816,32 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תמיד א,א/quote3",
+   "ref": "תמיד א,א",
+   "quote": "יוצא והולך לו במסבה ההולכת תחת הבירה, והנרות דולקין מכאן ומכאן, עד שהוא מגיע לבית הטבילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד א,א/quote4",
+   "ref": "תמיד א,א",
+   "quote": "ירד וטבל, עלה ונסתפג ונתחמם כנגד המדורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תמיד א,ב/quote",
    "ref": "תמיד א,ב",
    "quote": "וכי באיזו שעה הממונה בא? לא כל העתים שוות, פעמים שהוא בא מקריאת הגבר, או סמוך לו מלפניו או מלאחריו",
@@ -12026,6 +12237,19 @@
    "quote": "וארבע לשכות היו בבית המוקד כקיטונות פתוחות לטרקלין, שתים בקדש ושתים בחול ... וראשי פיספסין מבדילין בין קדש לחול",
    "result": {
     "status": "אומת (כתיב)",
+    "sefaria": "Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות א,ו/quote2",
+   "ref": "מידות א,ו",
+   "quote": "צפונית מערבית, בה יורדים לבית הטבילה",
+   "result": {
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.1.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
     "version": "Torat Emet 357",
@@ -17196,6 +17420,149 @@
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תוספות יום טוב",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ג,ט/quote",
+   "ref": "יומא ג,ט",
+   "quote": "בא לו למזרח העזרה, לצפון המזבח, הסגן מימינו וראש בית אב משמאלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ג,ט/quote2",
+   "ref": "יומא ג,ט",
+   "quote": "ושם שני שעירים, וקלפי היתה שם ובה שני גורלות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ד,ב/quote",
+   "ref": "יומא ד,ב",
+   "quote": "והעמידו כנגד בית שלוחו, ולנשחט כנגד בית שחיטתו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.4.2",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.4.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ד,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא לז,א/quote",
+   "ref": "יומא לז,א",
+   "quote": "מדקאמר לצפון המזבח, מכלל דמזבח לאו בצפון קאי. מני? רבי אליעזר בן יעקב היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.37a",
+    "url": "https://www.sefaria.org/Yoma.37a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לז,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא לז,א/quote2",
+   "ref": "יומא לז,א",
+   "quote": "ותני בבין האולם ולמזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.37a",
+    "url": "https://www.sefaria.org/Yoma.37a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לז,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם עבודת יום הכיפורים ג,ב/quote",
+   "ref": "רמב\"ם עבודת יום הכיפורים ג,ב",
+   "quote": "היכן מגריל. במזרח העזרה בצפון המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם עבודת יום הכיפורים ג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם עבודת יום הכיפורים ג,ב/quote2",
+   "ref": "רמב\"ם עבודת יום הכיפורים ג,ב",
+   "quote": "ומעמידין שני השעירים פניהן למערב ואחוריהם למזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם עבודת יום הכיפורים ג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם עבודת יום הכיפורים ג,ב/quote3",
+   "ref": "רמב\"ם עבודת יום הכיפורים ג,ב",
+   "quote": "ושני השעירים לפניו אחד לימינו ואחד לשמאלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם עבודת יום הכיפורים ג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,י/quote",
+   "ref": "רמב\"ם בית הבחירה ה,י",
+   "quote": "צפונית מערבית בה יורדין לבית הטבילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,י"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,יא/quote",
+   "ref": "רמב\"ם בית הבחירה ה,יא",
+   "quote": "היורד לבית הטבילה מלשכה זו היה הולך במסבה ההולכת תחת המקדש כלו והנרות דולקות מכאן ומכאן עד שמגיע לבית הטבילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,יא/quote2",
+   "ref": "רמב\"ם בית הבחירה ה,יא",
+   "quote": "ומדורה היתה שם. ובית הכסא של כבוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,יא"
    }
   }
  ]

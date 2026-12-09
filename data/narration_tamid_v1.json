@@ -1200,9 +1200,88 @@
      "shot": "V59_ashan_layla"
     }
    ]
+  },
+  {
+   "id": "I34_mesiba",
+   "task": "לילה לד (סוכן ג) – שוטי v60 של סוכן א (T-678): המסיבה ובית הטבילה",
+   "shots": [
+    "V60_mesiba_petach",
+    "V60_mesiba_madregot",
+    "V60_mesiba_a",
+    "V60_mesiba_a_hi",
+    "V60_mesiba_tevila"
+   ],
+   "station": 1,
+   "key": "moked",
+   "entry_id": "beit_hamoked",
+   "scene_time": "night",
+   "max_words": 40,
+   "note": "כלשון הרמב\"ם \"תחת המקדש כלו\" (בית הבחירה ה,יא); במשנה \"תחת הבירה\" (תמיד א,א; מידות א,ט), ולר' אליעזר בן יעקב \"תחת החיל\" (מידות א,ט) – דעות אחרות, לא בקול. בלי סיבת הירידה ובלי מידה (אין מידה למסיבה במשנה). אין דם.",
+   "sentences": [
+    {
+     "text": "צפונית מערבית – בה יורדין לבית הטבילה.",
+     "words": 6,
+     "source": "רמב\"ם בית הבחירה ה,י; מידות א,ו",
+     "sources": [
+      {
+       "ref": "רמב\"ם בית הבחירה ה,י",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.10?lang=he"
+      },
+      {
+       "ref": "מידות א,ו",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%95"
+      }
+     ],
+     "shot": "V60_mesiba_madregot"
+    },
+    {
+     "text": "הולך במסבה ההולכת תחת המקדש כולו, והנרות דולקות מכאן ומכאן, עד שמגיע לבית הטבילה.",
+     "words": 14,
+     "source": "רמב\"ם בית הבחירה ה,יא; תמיד א,א; מידות א,ט",
+     "sources": [
+      {
+       "ref": "רמב\"ם בית הבחירה ה,יא",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he"
+      },
+      {
+       "ref": "תמיד א,א",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+      },
+      {
+       "ref": "מידות א,ט",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he"
+      }
+     ],
+     "shot": "V60_mesiba_a"
+    },
+    {
+     "text": "ומדורה היתה שם, ובית כסא של כבוד; ירד וטבל, עלה ונסתפג ונתחמם כנגד המדורה.",
+     "words": 14,
+     "source": "תמיד א,א; רמב\"ם בית הבחירה ה,יא",
+     "sources": [
+      {
+       "ref": "תמיד א,א",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+      },
+      {
+       "ref": "רמב\"ם בית הבחירה ה,יא",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he"
+      }
+     ],
+     "shot": "V60_mesiba_tevila"
+    }
+   ]
   }
  ],
  "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק.",
  "date_night31": "9.12.2026 לילה לא (סוכן ג): T-638 – inserts I31_gefen (מידות ג,ח), I31_kuz (תמיד ג,ט), I31_kuz_netila (תמיד ו,א); לשון אומתה מול data/texts.",
- "date_night33": "10.12.2026 לילה לג (סוכן ג): insert I33_ashan – עמוד העשן בלילה (יומא כא,א–ב; אבות ה,ה) לשוטי V59_ashan_*."
+ "date_night33": "10.12.2026 לילה לג (סוכן ג): insert I33_ashan – עמוד העשן בלילה (יומא כא,א–ב; אבות ה,ה) לשוטי V59_ashan_*.",
+ "date_night34": "10.12.2026 לילה לד (סוכן ג): insert I34_mesiba – המסיבה ובית הטבילה (רמב\"ם בית הבחירה ה,י–יא; תמיד א,א; מידות א,ו; א,ט) לשוטי V60_mesiba_*."
 }
