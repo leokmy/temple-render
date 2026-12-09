@@ -1,0 +1,59 @@
+[
+{
+"name": "TF_01_moked_a",
+"loc": [
+-150.0,
+90.0,
+30.0
+],
+"target": [
+-170.0,
+112.0,
+27.0
+],
+"lens": 26,
+"scene_time": "night",
+"lamps_state": "before",
+"src_list": "tamid_film_v1",
+"exposure": 1.5,
+"t377": "T-377 (v50, ריצה 48249082977: בהירות 22, שחור 59% – FAIL): מצלמה חדשה מן העזרה אל בית המוקד והפשפש, חשיפה 1.5 (מקומית 76)"
+},
+{
+"name": "TF_01_moked_b",
+"loc": [
+-148.0,
+99.0,
+44.0
+],
+"target": [
+-172.0,
+113.0,
+36.0
+],
+"lens": 24,
+"scene_time": "night",
+"lamps_state": "before",
+"src_list": "tamid_film_v1",
+"exposure": 3.0,
+"t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 25 FAIL; מקומית 57)"
+},
+{
+"name": "TF_04_kiyor1_a",
+"loc": [
+-82.77,
+11.0,
+21.0
+],
+"target": [
+-94.77,
+11.0,
+17.2
+],
+"lens": 30,
+"scene_time": "night",
+"lamps_state": "before",
+"src_list": "tamid_film_v1",
+"exposure": 3.0,
+"t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 34 FAIL; מקומית 74)"
+}
+]
