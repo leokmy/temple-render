@@ -55,8 +55,6 @@ NEW = {
  'moked_door_chel': dict(t='פתח בית המוקד לחיל', m='4 × 8 אמות (מידת מודל)', d='הפתח השני של בית המוקד, הפתוח לחיל.', s='מידות א,ז'),
  'heichal_pishpash': dict(t='פשפשי השער הגדול', m='שני פשפשין – צפוני ודרומי (מידתם במודל – החלטת עיצוב)',
    d='שני פשפשין היו לשער הגדול, אחד בצפון ואחד בדרום. בצפוני נכנסים לתא ומן התא להיכל; בדרומי לא נכנס אדם מעולם ("השער הזה סגור יהיה, לא יפתח"). בפשפש הצפוני נכנס הממונה לפתוח את השער הגדול (תמיד ג,ז).', s='מידות ד,ב; תמיד ג,ז; יחזקאל מד,ב'),
- 'parvah': dict(t='לשכת הפרוה', m='בצפון העזרה', d='שם היו מולחים עורות קדשים, ועל גגה בית טבילה לכהן גדול ביום הכיפורים.', s='מידות ה,ג; רמב"ם בית הבחירה ה,יז'),
- 'etz': dict(t='לשכת העץ', m='בדרום העזרה', d='אחת משלוש הלשכות שבדרום.', s='מידות ה,ד; רמב"ם בית הבחירה ה,יז'),
  'dvir': dict(t='קודש הקודשים', m='20 × 20 אמה', d='בבית שני לא היה בו ארון; אבן השתייה במקומו.', s='מידות ד,ז; יומא ה,ב'),
  'maalot15': dict(t='חמש עשרה המעלות', m='הפרש גובה 7.5 אמות (15 × חצי אמה)', d='מעזרת נשים לעזרת ישראל, כנגד חמש עשרה שירי המעלות.', s='מידות ב,ה'),
  'har': dict(t='הר הבית', m='500 × 500 אמה', d='חמש מאות אמה על חמש מאות אמה.', s='מידות ב,א'),
@@ -68,5 +66,71 @@ for k, n in GATES.items():
     NEW[k] = dict(t=n, m='גובה 20 · רוחב 10 אמות', d=f'משערי העזרה {side}. שבעה שערים בעזרה: שלושה בצפון, שלושה בדרום ואחד במזרח. סדר השערים בכל צד – הנחת מודל.', s='מידות א,ד–ה; ב,ג')
 for k, v in NEW.items():
     info.setdefault(k, v)
+# גרסה 31 (9.12, T-317): שש הלשכות לפי מודל v43 – הגזית, הגולה והעץ בצפון; המלח, הפרוה והמדיחין בדרום (רמב"ם בית הבחירה ה,יז;
+# דפוס המשנה מידות ה,ג–ד – הפוך, כהערה). גוברים על info.json הקודם של הסיור (שבו העץ "בדרום" והפרוה "בצפון" – לפי v42).
+RAMBAM_N = 'בצפון העזרה (לפי הרמב"ם בית הבחירה ה,יז וגירסת יומא יט.; בדפוס המשנה מידות – בדרום).'
+RAMBAM_S = 'בדרום העזרה (לפי הרמב"ם בית הבחירה ה,יז וגירסת יומא יט.; בדפוס המשנה מידות – בצפון).'
+info['parvah'] = dict(t='לשכת הפרוה', d=RAMBAM_S + ' שם היו מולחים עורות קדשים, ועל גגה בית טבילה לכהן גדול ביום הכיפורים.', s='מידות ה,ג; רמב"ם בית הבחירה ה,יז')
+info['etz'] = dict(t='לשכת העץ', d=RAMBAM_N + ' אחת משלוש הלשכות שבצפון.', s='מידות ה,ד; רמב"ם בית הבחירה ה,יז')
+
+# ---- גרסה 31 (9.12, T-237): רצועת הקריינות – כל משפט של player/narration_tamid_v1.he.vtt עם ה-entry_id שלו
+import re
+def vtt_cues(path):
+    cues, blk = [], open(path, encoding='utf-8').read().replace('\r', '').split('\n\n')
+    sec = lambda x: (lambda h, m, s: int(h) * 3600 + int(m) * 60 + float(s))(*x.split(':'))
+    for b in blk:
+        L = [l for l in b.strip().split('\n') if l.strip()]
+        i = next((k for k, l in enumerate(L) if '-->' in l), None)
+        if i is None: continue
+        a, z = [sec(t.strip().split(' ')[0]) for t in L[i].split('-->')]
+        cues.append(dict(id=L[i - 1].strip() if i else '', a=round(a, 2), b=round(z, 2), text=' '.join(L[i + 1:])))
+    return cues
+nt = J('data/narration_tamid_v1.json')
+SENT = {(s['station'], s['sentence']): s for s in nt['stations'] + ([nt['barkai']] if isinstance(nt.get('barkai'), dict) else nt.get('barkai') or [])}
+KEY2N = {s['key']: s['n'] for s in st}
+narr = []
+for c in vtt_cues(os.path.join(R, 'player/narration_tamid_v1.he.vtt')):
+    m = re.match(r'n(\d+)-(\d+)$', c['id'])
+    s = SENT.get((int(m.group(1)), int(m.group(2)))) if m else None
+    assert s, ('cue without sentence', c['id'])
+    assert s['text'] == c['text'], ('vtt text differs from narration_tamid_v1', c['id'])
+    narr.append(dict(c, station=s['station'], key=s.get('key'), entry=s.get('entry_id'), src=s.get('source'), cue=s.get('cue'),
+                     url=next((q.get('url') for q in s.get('sources') or [] if q.get('url')), None)))
+json.dump(dict(title='קריינות – תמיד של שחר', vtt='player/narration_tamid_v1.he.vtt', data='data/narration_tamid_v1.json',
+               lashon='המשפטים בלשוננו, צמודים ללשון המקור (data/lashon_verified.json); הזריקה – ציון במילה אחת, בלי תיאור.', cues=narr),
+          open(os.path.join(out, 'narration_tamid.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# ---- גרסה 31 (9.12, T-310): "פרקי הסרט" – 15 הסצנות של data/film_board_t108.json כקפיצות מצלמה, עם הקריינות הסופית
+# (data/narration_film_final.json), המקורות וה-entry_ids. המצלמה של כל סצנה – שוט רינדור קיים (Blender: x מזרח, y צפון, z מעלה),
+# נבחר לפי מודל v43 (הגזית בצפון – shots/trailer_v22.json); בתוך ההיכל – לא בקודש הקדשים.
+SHOTS = {}
+import glob
+for p in sorted(glob.glob(os.path.join(R, 'shots', '*.json'))):
+    try: d = json.load(open(p))
+    except Exception: continue
+    for s in (d if isinstance(d, list) else d.get('shots', []) if isinstance(d, dict) else []):
+        if isinstance(s, dict) and 'loc' in s and 'target' in s: SHOTS.setdefault(s['name'], dict(loc=s['loc'], target=s['target'], file=os.path.relpath(p, R)))
+SCENE_CAM = {'1': 'T266_V38_moked_from_chel_NW', '2': 'V43_S02_soreg_chel', '3': 'V34_ezrat_nashim_aerial', '5': 'V39_duchan_wide',
+             '6': 'V39_altar_from_north', '6א': 'V39_K_kevesh', '7': 'V39_kiyor', '7א': 'V43_gazit_north_ext', '8': 'V39_ULAM_full_a',
+             '9': 'V37_HV01_wide_all_three', '11': 'AP02_payis1', '11א': 'V39_HEICHAL_morning_menorah', '12': 'V39_FIRE_smoke_wide_east'}
+MANUAL_CAM = {  # אין שוט רינדור ייעודי – מצלמה של הסיור (מידות לפי data/measures.json; המיקום – מן המודל)
+    '4': dict(loc=[10.0, 45.0, 10.5], target=[-34.0, 45.0, 20.0], file='סיור – מעזרת הנשים (רצפה 6) אל המעלות ושער ניקנור'),
+    '10': dict(loc=[-150.0, 45.0, 25.4], target=[-171.0, 45.0, 25.0], file='סיור – ההיכל מול הפרוכות (לא בקודש הקדשים)'),
+}
+fb, fn = J('data/film_board_t108.json'), J('data/narration_film_final.json')
+NF = {s['scene']: s for s in fn['scenes']}
+ENTRY_IDS = set(J('entries/bundle.json').get('entries', {}) if isinstance(J('entries/bundle.json').get('entries'), dict) else [e['id'] for e in J('entries/bundle.json').get('entries', [])])
+chap = []
+for sc in fb['scenes']:
+    cam = MANUAL_CAM.get(sc['scene']) or SHOTS.get(SCENE_CAM.get(sc['scene'], ''))
+    assert cam, ('no camera for scene', sc['scene'])
+    sents = [dict(text=x['text'], src=x.get('source'), entry=x.get('entry_id')) for x in NF.get(sc['scene'], {}).get('sentences', [])]
+    chap.append(dict(scene=sc['scene'], title=sc['title'], a=sc['start'], b=sc['end'], src=sc['sources'], entries=sc['entry_ids'],
+                     coverage=sc.get('coverage'), cam=dict(loc=cam['loc'], target=cam['target']), cam_from=cam.get('file') or SCENE_CAM.get(sc['scene']),
+                     shot=SCENE_CAM.get(sc['scene']), sentences=sents, avoda=(sc['scene'] == '11')))
+missing = sorted({e for c in chap for e in c['entries'] + [s['entry'] for s in c['sentences'] if s['entry']]} - ENTRY_IDS)
+json.dump(dict(title='פרקי הסרט', board='data/film_board_t108.json', narration='data/narration_film_final.json', total=fb['total_seconds'],
+               note=fb['note'], scenes=chap), open(os.path.join(out, 'film_chapters.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('narration cues', len(narr), 'film scenes', len(chap), 'entries missing', missing)
 json.dump(info, open(os.path.join(out, 'info.json'), 'w'), ensure_ascii=False, indent=1)
 print('stations', len(st), 'anchors', len(anchors), 'info', len(info))
