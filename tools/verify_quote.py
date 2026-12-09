@@ -64,7 +64,7 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           'תפילה ונשיאת כפיים': 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
           'תפלה ונשיאת כפים': 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
           'תפילה ונשיאת כפים': 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing'}
-NCH = {'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
+NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
        'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
 

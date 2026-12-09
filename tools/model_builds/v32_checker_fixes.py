@@ -50,7 +50,7 @@ for nm,bm,mat in (('bazichin',bz,bpy.data.materials['gold']),('levona',bl,bpy.da
     o['T']='T-188'; o['version']='v32'
 bpy.data.objects['bazichin']['source']='ויקרא כד,ז "ונתת על המערכת לבנה זכה"; מנחות יא,ה (חכמים) – בזך על כל מערכה'
 bpy.data.objects['bazichin']['other_view']="אבא שאול (מנחות יא,ה): בריווח של 2 טפחים שבין המערכות"
-bpy.data.objects['bazichin']['fix']='v32: ב-v31 הקערה מחוץ לקצה השולחן (עיכוב הבודק); לשון הרמב"ם בתמידין ומוספין ה – לא אומתה בסבב'
+bpy.data.objects['bazichin']['fix']='v32: ב-v31 הקערה מחוץ לקצה השולחן (עיכוב הבודק); לשון הרמב"ם תמידין ומוספין ה,ב – אומת מול data/texts, לילה ל: "ונותנין בצד כל מערכה כלי שיש בו קמץ לבונה" (ראו T-636)'
 # ---------- 2. תקרת ההיכל ----------
 h=bpy.data.objects['heichal__m_e0a82a_0.90_0.24_']; archive_copy(h); k=0
 for v in h.data.vertices:

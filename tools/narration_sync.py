@@ -23,6 +23,11 @@
 #       ללשון המאומתת (≥ 80% מן המילים) – אחרת FAIL; אין דם; הזמן (at: start/gap_before + offset, dur) בתוך חלון התחנה;
 #       קריאה של עד CAP_WPS מילים לשנייה; mode "caption" – בראש המסך (line:8%) בלי לגעת בלוח הקריינות; mode "voice" –
 #       דורש pause_after במשפט שלפניו (שלא יישמע מתחת לקריינות) – אחרת WARN.
+#   N12 קריינות לשוטים נוספים (T-638, סוכן ג, לילה ל): "inserts" בקובץ הקריינות – משפטים לשוטים שאינם בתסריט (למשל v57: הטבלא
+#       של מפתחות העזרה; ניסוך היין בספל המזרחי). לכל insert: עד max_words (25) מילים בכל המשפטים יחד – אחרת FAIL; לכל משפט מקור,
+#       ו"אומת" ⇒ ב-lashon_verified עם קישור זהה (FAIL); מילים קרובות ללשון המאומתת ≥ 50% (WARN); אין דם (FAIL); מספר+יחידה –
+#       תואם מידה בקטלוג (FAIL אחרת); מילות לילה רק ב-scene_time night (WARN); entry_id קיים ו-key תואם תחנה ב-avoda_path (FAIL).
+#       אינו משנה את לוח הזמנים של התחנות.
 # תוצרים: <out>/report.json, <out>/report.html (RTL); ‎--publish כותב גם:
 #   data/narration_schedule_tamid_v1.json – לוח זמנים לכל משפט (התחלה/סוף בסרט, השוט שמתחת), והצעת זמני מסך חדשים לכל תחנה
 #     (מה שהקריינות דורשת; התוספת נלקחת מתחנות בלי קריינות, עד 3 ש' לתחנה מוצגת) – ל-build_animatic ‎--timeline של סוכן א.
@@ -349,6 +354,44 @@ def captions(N, plan, W, LV, c, sched):
     return out
 
 
+def inserts_check(N, path, LV, measures, entry_ids, c):
+    refs = LV.get('refs', {}); st_by_key = {s['key']: s for s in path['stations']}
+    mvals = [(m['id'], float(m['value_amot'])) for m in measures if isinstance(m.get('value_amot'), (int, float))]
+    for ins in N.get('inserts') or []:
+        where = 'insert %s' % ins.get('id')
+        tot = sum(len(words(x['text'])) for x in ins.get('sentences', []))
+        mx = ins.get('max_words', MAX_WORDS)
+        c.add('N12', 'PASS' if tot <= mx else 'FAIL', 'מילים בשוט/רצף עד %d' % mx, str(tot), where=where)
+        ps = st_by_key.get(ins.get('key'))
+        c.add('N12', 'PASS' if ps and ps['n'] == ins.get('station') else 'FAIL', 'תחנה תואמת את avoda_path', '%s ↔ %s' % (ins.get('key'), ps and ps['n']), where=where)
+        if ins.get('entry_id'):
+            c.add('N12', 'PASS' if ins['entry_id'] in entry_ids else 'FAIL', 'הערך קיים ב-entries/', ins['entry_id'], where=where)
+        for k, x in enumerate(ins.get('sentences', []), 1):
+            w2 = '%s.%d' % (where, k); ws = words(x['text']); srcs = x.get('sources') or []
+            c.add('N12', 'PASS' if srcs else 'FAIL', 'יש מקור למשפט', x.get('source') or '—', where=w2)
+            quotes = []
+            for so in srcs:
+                r = refs.get(so['ref'])
+                if so.get('lashon') == 'אומת':
+                    urls = {v for kk, v in (r or {}).items() if kk.startswith('url') and v}
+                    if isinstance((r or {}).get('sefaria_check'), dict) and r['sefaria_check'].get('url'): urls.add(r['sefaria_check']['url'])
+                    c.add('N12', 'PASS' if r and so.get('url') in urls else 'FAIL', 'לשון מאומתת וקישור: ' + so['ref'], so.get('url') or 'חסר', so['ref'], w2)
+                    quotes += [v for kk, v in (r or {}).items() if kk.startswith('quote')]
+                else:
+                    c.add('N12', 'INFO', 'לשון לא אומתה: ' + so['ref'], '', so['ref'], w2)
+            if quotes:
+                pool = {skel(w) for t in quotes for w in words(t)}
+                hit = sum(1 for w in ws if skel(w) in pool) / max(1, len(ws))
+                c.add('N12', 'PASS' if hit >= 0.5 else 'WARN', 'קרוב ללשון המאומתת', '%.0f%%' % (100 * hit), where=w2)
+            blood = [w for w in ws if norm(w) in BLOOD]
+            c.add('N12', 'FAIL' if blood else 'PASS', 'אין אזכור דם', ' '.join(blood), where=w2)
+            if ins.get('scene_time') != 'night' and any(_n(w) in NIGHT_W for w in ws):
+                c.add('N12', 'WARN', 'מילת לילה בשוט שאינו לילה', ins.get('scene_time'), where=w2)
+            for val, txt in parse_numbers(x['text']):
+                ids = [i for i, v in mvals if abs(v - val) < 1e-3]
+                c.add('N12', 'PASS' if ids else 'FAIL', 'מספר תואם מידה בקטלוג: ' + txt, '%.3f אמה = %s' % (val, ','.join(ids[:4]) or '—'), where=w2)
+
+
 def vtt(sched, caps=()):
     ts = lambda s: '%02d:%02d:%06.3f' % (s // 3600, (s % 3600) // 60, s % 60)
     out = ['WEBVTT', '', 'NOTE קריינות "תמיד של שחר" – נוצר ב-tools/narration_sync.py מתוך data/narration_tamid_v1.json ו-data/tamid_film_plan.json', '']
@@ -401,6 +444,7 @@ def main(argv=None):
     c, sched, sug, missing = run(N, plan, path, LV, measures, entry_ids, A.wps)
     if A.film_final and os.path.exists(A.film_final): film_final_check(load(A.film_final), N, c)
     caps = captions(N, plan, station_windows(plan), LV, c, sched)
+    inserts_check(N, path, LV, measures, entry_ids, c)
     # בדיקה חוזרת על התסריט בזמני המסך המוצעים
     P2 = retime(plan, station_windows(plan), sentences(N), sug, A.wps)
     c2, sched2, _, _ = run(N, P2, path, LV, measures, entry_ids, A.wps)

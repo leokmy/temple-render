@@ -122,7 +122,8 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote8": "צבר את הגחלים על גבי הרצפה רחוק מן הכבש שלשה טפחים"
   },
   "תמיד ב,ב": {
    "quote": "הֵחֵלּוּ מַעֲלִין בָּאֵפֶר עַל גַּבֵּי הַתַּפּוּחַ",
@@ -209,7 +210,8 @@
    "variants_prev": {
     "quote5": "נכנס להתא, ומהתא להיכל - עד שהוא מגיע לשער הגדול"
    },
-   "sefaria_nusach_note": "לילה כב (סוכן ג): הלשון הוחלפה לנוסח ספריא הפתוח (data/texts); הנוסח הקודם ב-variants_prev"
+   "sefaria_nusach_note": "לילה כב (סוכן ג): הלשון הוחלפה לנוסח ספריא הפתוח (data/texts); הנוסח הקודם ב-variants_prev",
+   "quote7": "נטל את המפתח ופתח את הפשפש, נכנס לתא, ומן התא אל ההיכל"
   },
   "עדויות ו,א": {
    "quote": "רַבִּי יְהוּדָה בֶן בָּבָא הֵעִיד חֲמִשָּׁה דְבָרִים ... וְעַל תָּמִיד שֶׁל שַׁחַר שֶׁקָּרַב בְּאַרְבַּע שָׁעוֹת",
@@ -383,7 +385,8 @@
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote4": "זה שהיה פתוח לעזרה, פשפש קטן היה לו, שבו נכנסין לבלש את העזרה"
   },
   "מידות א,ח": {
    "quote": "בית המוקד כיפה, ובית גדול היה, מוקף רובדין של אבן",
@@ -1311,7 +1314,8 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.12?lang=he",
     "version": "Torat Emet 363",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote5": "רחוק מן הכבש שלשה טפחים"
   },
   "רמב\"ם תמידין ומוספין ב,יג": {
    "quote": "אחר שירד זה שתרם, רצים אחיו הכוהנים ומקדשין ידיהם ורגליהם במהרה",
@@ -1714,7 +1718,8 @@
     "url": "https://www.sefaria.org/Yoma.25a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote3": "והכהנים מוקפין ועומדין כמין (ב)כוליאר, והממונה בא ונוטל מצנפת מראשו של אחד מהן"
   },
   "יומא כו,א": {
    "quote": "הפייס השלישי חדשים לקטרת באו והפיסו",
@@ -2762,6 +2767,7 @@
   "מידות א,ט": {
    "quote": "ומקום היה שם, אמה על אמה, וטבלא של שיש וטבעת היתה קבועה בה, ושלשלת שהמפתחות היו תלויות בה",
    "quote2": "הגיע זמן הנעילה, הגביה את הטבלא בטבעת ונטל את המפתחות מן השלשלת, ונעל הכהן מבפנים",
+   "quote3": "גמר מלנעל, החזיר את המפתחות לשלשלת ואת הטבלא למקומה, נתן כסותו עליה, ישן לו",
    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
    "site": "ספריא – משנה מידות א,ט (Torat Emet 357, data/texts/Mishnah_Middot.json)",
    "task": "T-399 / קריינות הטבלא של מפתחות העזרה (לילה ל)",
@@ -2826,6 +2832,71 @@
     "url": "https://www.sefaria.org/Rashi_on_Isaiah.22.17?lang=he",
     "version": "CC0",
     "on": "9.12.2026 (לילה ל, single_refs)"
+   }
+  },
+  "יחזקאל מד,ב": {
+   "quote": "הַשַּׁעַר הַזֶּה סָגוּר יִהְיֶה לֹא יִפָּתֵחַ",
+   "url": "https://www.sefaria.org/Ezekiel.44.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-399/T-435 (סוכן ג, לילה ל)",
+   "verified_on": "2026-12-09 (לילה ל)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Ezekiel.44.2?lang=he",
+    "version": "Miqra according to the Masorah",
+    "on": "9.12.2026 (לילה ל, verify_quote)"
+   }
+  },
+  "רמב\"ם בית הבחירה ה,יז": {
+   "quote": "לשכת הגזית שבה סנהדרי גדולה יושבת. וחציה היה קדש וחציה היה חל",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-399/T-435 (סוכן ג, לילה ל)",
+   "verified_on": "2026-12-09 (לילה ל)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he",
+    "version": "Torat Emet 363",
+    "on": "9.12.2026 (לילה ל, verify_quote)"
+   }
+  },
+  "יומא נג,א": {
+   "quote": "היה מתמר ועולה כמקל עד שמגיע לשמי קורה",
+   "url": "https://www.sefaria.org/Yoma.53a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-399/T-435 (סוכן ג, לילה ל)",
+   "verified_on": "2026-12-09 (לילה ל)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Yoma.53a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (לילה ל, verify_quote)"
+   }
+  },
+  "מידות ה,ב": {
+   "quote": "הכבש והמזבח ששים ושתים",
+   "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-399/T-435 (סוכן ג, לילה ל)",
+   "verified_on": "2026-12-09 (לילה ל)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (לילה ל, verify_quote)"
+   }
+  },
+  "רמב\"ם תמידין ומוספין ה,ב": {
+   "quote": "ונותנין בצד כל מערכה כלי שיש בו קמץ לבונה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-399/T-435 (סוכן ג, לילה ל)",
+   "verified_on": "2026-12-09 (לילה ל)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+    "version": "Torat Emet 363",
+    "on": "9.12.2026 (לילה ל, verify_quote)"
    }
   }
  },
@@ -2892,5 +2963,5 @@
  "note_night20": "לילה כ (סוכן ג): WebFetch – he.chabad.org aid 7240 (תמידין ומוספין ג), y2jcpa.github.io (מראה משנה תורה), mishnah.org (תמיד ה,ב; ה,ה; יומא ד,ד; מידות ג,א; ג,ג; ג,ה), ויקיטקסט (יומא ד ד; תמיד ו ג; מידות ג ג; ג ה; ג ו), chabad.org (עבודת יום הכפורים ד). חסום: chabad.org dailystudy 13.6.2027 ו-3.5.2027 ו-he.chabad.org aid 7240 בלי /jewish/page.htm (PROVENANCE_REQUIRED); ויקיטקסט – רמב\"ם תמידין ג ה, ביאור:משנה תמיד ה, ביאור:משנה מדות ג, משנה מידות ג רמבם/ניקוד, יומא כו ב (url_not_found); yeshiva.org.il (client_error); alhatorah (הטקסט לא נטען). \"זכה עמי במחתה\" – לא נמצא בתמיד ה,ב; ה,ה; ו,ג ולא בעמוד עציון על תמיד לג – ראו not_verified.",
  "note_night28": "לילה כח (סוכן ג): נוספו מול data/texts – יומא ב,ב; יומא טו,א; אבות ה,ה; מגילה כב,ב; ברכות לה,א; תענית טז,ב; שקלים ה,א; כלים א,ט; ברכות כו,ב; ברכות כז,א; מידות א,א; רמב\"ם בית הבחירה ב,י; ד,א; זבחים ו,ה; זבחים נג,ב; רמב\"ם מעשה הקרבנות ו,כ; ערכין יג,ב. וכן תמיד א,א quote2; תמיד ד,א quote6; מידות ג,א quote5; רמב\"ם תמידין ומוספין ו,ג quote2 (T-574).",
  "note_night29": "לילה כט (סוכן ג, T-594): נוספו מול data/texts (verify_quote) – שקלים ו,ד; שקלים ו,א; זבחים סב,א; זבחים סב,ב; יומא נח,ב; מידות ה,ד; עבודה זרה ח,ב; ערכין י,ב; ערכין י,ב–יא,א; סוכה נ,ב; סוכה נא,א; סוכה נ,ב–נא,א; תמיד ה,ד. ממצאים: סוכה נא,א – \"עבדים היו ← עיקר שירה בפה\" הוא 'מאי לאו' שנדחה (המסקנה: לכולי עלמא עיקר שירה בפה); ערכין י,ב – האבוב צופה זהב והציפוי הוסר (לא \"לא צופה\"); תמיד ה,ה אינו מזכיר \"מערכה שנייה\" (זה ביומא מה,א ורמב\"ם תמידין ב,ה – לא נבדק כאן). רש\"י זבחים סב,ב – לא אומת (אין ב-data/texts). | T-598: נוספו רמב\"ם מעשה הקרבנות ב,א; תמידין ומוספין י,ז; זבחים ו,ב; השגות הראב\"ד, כסף משנה, לחם משנה ומשנה למלך על מעשה הקרבנות ב,א (data/texts/single_refs.json, זרימת fetch_texts 9.12). הכרעה – data/decision_t598.md. | T-399/T-435 (המשך): יומא טז,א; יומא יט,א; יומא כח,א; יומא כח,ב; יומא סט,א; פסחים נח,ב; זבחים ה,ג; יומא ה,א; מגילה ב,ה; מגילה ב,ו; מידות ג,ב; מידות ד,ז; מנחות ד,ה; במדבר ד,יד; שמות כז,ג. ממצא: מידות ג,ב – הנקבים לדמים (תוקן בערך kranot, שם נכתב \"היין והמים\").",
- "note_night30": "9.12.2026 לילה ל (סוכן ג): נוסף מידות א,ט (טבלא של מפתחות העזרה, לקריינות השוט החדש); T-619 – יומא מה,א ורמב\"ם תמידין ומוספין ב,ד; ג,ה אומתו (entries/ketoret.json chain/1)."
+ "note_night30": "9.12.2026 לילה ל (סוכן ג): נוסף מידות א,ט (טבלא של מפתחות העזרה, לקריינות השוט החדש); T-619 – יומא מה,א ורמב\"ם תמידין ומוספין ב,ד; ג,ה אומתו (entries/ketoret.json chain/1). T-399/T-435: נוספו יחזקאל מד,ב, רמב\"ם בית הבחירה ה,יז, יומא נג,א, מידות ה,ב, רמב\"ם תמידין ומוספין ה,ב; ציטוטים נוספים (quoteN) ליומא כה,א, מידות א,ז, תמיד ג,ז, תמיד א,ד, רמב\"ם תמידין ומוספין ב,יב."
 }

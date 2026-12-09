@@ -18,7 +18,7 @@ JS = argv_get(a, '--json')
 CAT = Catalog(argv_get(a, '--catalog'))
 M, MODE = open_model(argv_get(a, '--blend'), argv_get(a, '--objects'))
 TOL = 0.1
-NOTE_M52 = 'מידות ה,ב (לשון המשנה לא אומתה מול ספריא בסבב זה – חסום); אינו בקטלוג'
+NOTE_M52 = 'מידות ה,ב "הכבש והמזבח ששים ושתים" (אומת מול data/texts, לילה ל); אינו בקטלוג'
 
 def B(pre, contains=''):
     if not M: return None

@@ -69,6 +69,7 @@
   "Psalms",
   "Rambam_on_Mishnah_Middot",
   "Rosh_Hashanah",
+  "Sanhedrin",
   "Shabbat",
   "Sotah",
   "Sukkah",
@@ -83,36 +84,36 @@
   "variants"
  ],
  "summary": {
-  "אומת": 797,
-  "זוהר – אומת": 87,
-  "אומת (כתיב)": 122,
+  "אומת": 935,
+  "זוהר – אומת": 88,
+  "אומת (כתיב)": 123,
   "אין מראה מקום מזוהה": 2,
   "דומה (שינויי נוסח)": 2,
+  "זוהר – ממלכת הזוהר": 5,
   "זוהר – אומת (מראה מקום תוקן)": 1,
-  "זוהר – ממלכת הזוהר": 3,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 46,
-  "זוהר – אומת": 87,
+  "אומת": 65,
+  "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
   "דומה (שינויי נוסח)": 2,
-  "זוהר – אומת (מראה מקום תוקן)": 1,
-  "זוהר – ממלכת הזוהר": 3
+  "זוהר – ממלכת הזוהר": 5,
+  "זוהר – אומת (מראה מקום תוקן)": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 532,
-   "זוהר – אומת": 87,
-   "אומת (כתיב)": 64,
+   "אומת": 597,
+   "זוהר – אומת": 88,
+   "אומת (כתיב)": 65,
    "אין מראה מקום מזוהה": 2,
    "דומה (שינויי נוסח)": 1,
-   "זוהר – אומת (מראה מקום תוקן)": 1,
-   "זוהר – ממלכת הזוהר": 3
+   "זוהר – ממלכת הזוהר": 5,
+   "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 265,
+   "אומת": 338,
    "אומת (כתיב)": 58,
    "דומה (שינויי נוסח)": 1,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -963,6 +964,20 @@
   },
   {
    "file": "entries/beit_hamitbechayim.json",
+   "path": "chain/9/quote_short",
+   "ref": "ברטנורא על מידות ג,ה",
+   "quote": "והיו קבועות ברצפה עשויות כמין קשת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.3.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.3.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_hamitbechayim.json",
    "path": "chain/10/quote_short",
    "ref": "בית הבחירה ה,יג–טו",
    "quote": "בית המטבחים י\"ב אמות ומחצה",
@@ -1096,6 +1111,19 @@
   {
    "file": "entries/beit_hamoked.json",
    "path": "chain/10/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "לא היו ישנים בבגדי קדש, אלא פושטין ומקפלין ומניחים אותן תחת ראשיהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/11/quote_short",
    "ref": "מידות א,ט",
    "quote": "ומקום היה שם אמה על אמה וטבלא של שיש וטבעת היתה קבועה בה",
    "result": {
@@ -1108,7 +1136,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/12/quote_short",
+   "path": "chain/13/quote_short",
    "ref": "משנה שבת א,יא",
    "quote": "ומאחיזין את האור במדורת בית המוקד",
    "result": {
@@ -1121,7 +1149,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "תמיד כו,א; ברכות סב,ב",
    "quote": "ומדורה היתה שם, ובית הכסא של כבוד",
    "result": {
@@ -1134,7 +1162,46 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/16/quote_short",
+   "ref": "תמיד כו,ב",
+   "quote": "רובדין מאי ניהו? גזרתא דאצטבתא דסלקי בהו לאצטבתא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.26b",
+    "url": "https://www.sefaria.org/Tamid.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כו,ב"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/17/quote_short",
+   "ref": "תמיד כז,א",
+   "quote": "הכי נמי מסתברא דכנגד ראשיהן, דאי אמרת תחת ראשיהן, נהי דניתנו ליהנות בהן, תיפוק ליה משום איסורא דכלאים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.27a",
+    "url": "https://www.sefaria.org/Tamid.27a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כז,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/18/quote_short",
+   "ref": "תמיד כז,א",
+   "quote": "אין ישיבה בעזרה אלא למלכי בית דוד בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.27a",
+    "url": "https://www.sefaria.org/Tamid.27a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כז,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/19/quote_short",
    "ref": "בבלי שבת כ,א",
    "quote": "בכל מושבותיכם אי אתה מבעיר, אבל אתה מבעיר במדורת בית המוקד",
    "result": {
@@ -1147,7 +1214,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "פירוש המשניות לרמב\"ם, מידות א,ו",
    "quote": "והלשכה שיש בה מדורת האש ששם מתחמם מי שטבל",
    "result": {
@@ -1161,7 +1228,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "ברטנורא, מידות א,ו (ד\"ה בה יורדין לבית הטבילה)",
    "quote": "ושם מדורה שמתחמם בה הכהן לאחר שטבל ועלה ונסתפג, ולשכת המוקד היא קרויה",
    "result": {
@@ -1175,7 +1242,34 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/22/quote_short",
+   "ref": "ברטנורא, מידות א,ח",
+   "quote": "וזקני בית אב של אותו יום היו ישנים שם על אותן רובדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.1.8",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.1.8?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/23/quote_short",
+   "ref": "בית הבחירה ה,ט",
+   "quote": "ובית גדול היה בצד העזרה בצפונה מבחוץ בין העזרה והחיל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,ט"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/24/quote_short",
    "ref": "בית הבחירה ה,יא",
    "quote": "הַיּוֹרֵד לְבֵית הַטְּבִילָה מִלִּשְׁכָּה זוֹ הָיָה הוֹלֵךְ בַּמְּסִבָּה הַהוֹלֶכֶת תַּחַת הַמִּקְדָּשׁ כֻּלּוֹ",
    "result": {
@@ -1188,7 +1282,20 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/25/quote_short",
+   "ref": "בית הבחירה ה,יא",
+   "quote": "והנרות דולקות מכאן ומכאן עד שמגיע לבית הטבילה. ומדורה היתה שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,יא"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/26/quote_short",
    "ref": "בית הבחירה ח,א",
    "quote": "שמירת המקדש מצות עשה. ואף על פי שאין שם פחד מאויבים ולא מלסטים",
    "result": {
@@ -1201,7 +1308,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/27/quote_short",
    "ref": "בית הבחירה ח,ה",
    "quote": "בית המוקד כפה ובית גדול היה ... ומפתחות העזרה בידם",
    "result": {
@@ -1214,7 +1321,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/28/quote_short",
    "ref": "בית הבחירה ח,ו",
    "quote": "לֹא הָיוּ הַכֹּהֲנִים הַשּׁוֹמְרִין יְשֵׁנִים בְּבִגְדֵי כְּהֻנָּה, אֶלָּא מְקַפְּלִין אוֹתָן וּמַנִּיחִין אוֹתָן כְּנֶגֶד רָאשֵׁיהֶן",
    "result": {
@@ -1227,7 +1334,33 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/29/quote_short",
+   "ref": "בית הבחירה ח,ו",
+   "quote": "מקפלין אותן ומניחין אותן כנגד ראשיהן ולובשין בגדי עצמן וישנים על הארץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,ו"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/30/quote_short",
+   "ref": "בית הבחירה ז,ו",
+   "quote": "ואין ישיבה בעזרה אלא למלכי בית דוד בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,ו"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/31/quote_short",
    "ref": "בית הבחירה ח,ז",
    "quote": "שֶׁהַמְּחִלּוֹת הַפְּתוּחוֹת לְהַר הַבַּיִת לֹא נִתְקַדְּשׁוּ",
    "result": {
@@ -1240,7 +1373,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/32/quote_short",
    "ref": "בית הבחירה ח,יא",
    "quote": "יָבֹא הַמְמֻנֶּה שֶׁל מִקְדָּשׁ... וְיִדְפֹּק עַל הַכֹּהֲנִים שֶׁבְּבֵית הַמּוֹקֵד",
    "result": {
@@ -2571,6 +2704,110 @@
    }
   },
   {
+   "file": "entries/even_hamenorah.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+   "quote": "בְּהַעֲלוֹתְךָ מַמָּשׁ, בְּאַדְלָקוּתָךְ",
+   "result": {
+    "status": "זוהר – ממלכת הזוהר",
+    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם",
+    "zohar_check": {
+     "status": "לא נבדק"
+    }
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר ח,ב",
+   "quote": "בהעלתך את הנרות אל מול פני המנורה יאירו שבעת הנרות",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Numbers.8.2",
+    "url": "https://www.sefaria.org/Numbers.8.2?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר ח,ב"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/1/quote_short",
+   "ref": "תמיד ג,ט",
+   "quote": "ואבן היתה לפני המנורה ובה שלש מעלות, שעליה הכהן עומד ומטיב את הנרות. והניח את הכוז על מעלה שניה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ט"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/2/quote_short",
+   "ref": "תמיד ו,א",
+   "quote": "נטל את הכוז ממעלה שניה, והשתחוה ויצא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.6.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ו,א"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/3/quote_short",
+   "ref": "מנחות כט,א",
+   "quote": "איתיביה רב שימי בר חייא לרב: אבן היתה לפני מנורה ובה שלש מעלות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.29a",
+    "url": "https://www.sefaria.org/Menachot.29a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כט,א"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/4/quote_short",
+   "ref": "מנחות כח,ב",
+   "quote": "גובהה של מנורה שמנה עשר טפחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.28b",
+    "url": "https://www.sefaria.org/Menachot.28b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כח,ב"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/5/quote_short",
+   "ref": "בית הבחירה ג,יא",
+   "quote": "ומניח עליה כלי שמנה ומלקחיה ומחתותיה בשעת הטבה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.3.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ג,יא"
+   }
+  },
+  {
+   "file": "entries/even_hamenorah.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמידין ומוספין ג,יז",
+   "quote": "ומניח הכוז שם לפני המנורה על מעלה שניה משלש מעלות שלפניה ויוצא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ג,יז"
+   }
+  },
+  {
    "file": "entries/ezrat_nashim.json",
    "path": "segula/items/1/quote_short",
    "ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) – אור יקר",
@@ -2687,6 +2924,142 @@
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם, מידות ג,ח",
+   "quote": "ועשו צורת גפן של זהב על פתחו של היכל להתברך כגפן לפי שכנסת ישראל נמשלה לגפן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
+   "quote": "מַאי גֶפֶן, דָּא כְּנֶסֶת יִשְׂרָאֵל",
+   "result": {
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=60&s=5",
+     "id": "Vayechi-60#5"
+    }
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/0/quote_short",
+   "ref": "תהלים פ,ט",
+   "quote": "גפן ממצרים תסיע תגרש גוים ותטעה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Psalms.80.9",
+    "url": "https://www.sefaria.org/Psalms.80.9?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "תהלים פ,ט"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/1/quote_short",
+   "ref": "מידות ג,ח",
+   "quote": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ח"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ג,ח",
+   "quote": "וכלונסות של ארז היו קבועין מכתלו של היכל לכתלו של אולם, כדי שלא יבעט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ח"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/3/quote_short",
+   "ref": "מידות ג,ח",
+   "quote": "מעשה היה, ונמנו עליה שלש מאות כהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ח"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד כט,א",
+   "quote": "בשלשה מקומות דברו חכמים בלשון הבאי, ואלו הן: תפוח, גפן, ופרכת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.29a",
+    "url": "https://www.sefaria.org/Tamid.29a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כט,א"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/5/quote_short",
+   "ref": "ברטנורא מידות ג,ח",
+   "quote": "דלאו דוקא שלש מאות כהנים, ולא נתכון רבי אליעזר ברבי צדוק אלא להודיע שזהב הרבה התנדבו שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/6/quote_short",
+   "ref": "פירוש המשניות מידות ג,ח",
+   "quote": "ומה שאומר שלש מאות כהנים הוא דרך גוזמא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/gefen_zahav.json",
+   "path": "chain/7/quote_short",
+   "ref": "תוספות יום טוב מידות ג,ח",
+   "quote": "לפנותה ולפרק משוי גרגירים ואשכולות שתלו עליה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
    }
   },
   {
@@ -3846,6 +4219,45 @@
   },
   {
    "file": "entries/ketoret.json",
+   "path": "chain/1/refs_verified/0/quote",
+   "ref": "יומא מה,א",
+   "quote": "ואחת מערכה שניה של קטורת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.45a",
+    "url": "https://www.sefaria.org/Yoma.45a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא מה,א"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
+   "path": "chain/1/refs_verified/1/quote",
+   "ref": "רמב\"ם תמידין ומוספין ב,ד",
+   "quote": "שניה בצדה קטנה שממנה לוקחין אש במחתה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ב,ד"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
+   "path": "chain/1/refs_verified/2/quote",
+   "ref": "רמב\"ם תמידין ומוספין ג,ה",
+   "quote": "ונוטל מן הגחלים שנתאכלו במערכה שניה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ג,ה"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ה,ו",
    "quote": "נטל אחד את המגריפה וזורקה בין האולם ולמזבח",
@@ -4050,6 +4462,19 @@
     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "מידות א,ח"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמידין ומוספין ו,א",
+   "quote": "סמוך לעלות השחר יבוא הממנה שעל הפיסות ויקיש על העזרה ופותחין לו. ומבלשין את כל העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,א"
    }
   },
   {
@@ -4746,13 +5171,53 @@
    "file": "entries/kriat_hagever.json",
    "path": "chain/1/quote_short",
    "ref": "ישעיה כב,יז",
-   "quote": "הִנֵּה יְהוָה מְטַלְטֶלְךָ טַלְטֵלָה גָּבֶר",
+   "quote": "הִנֵּה יְהֹוָה מְטַלְטֶלְךָ טַלְטֵלָה גָּבֶר",
    "result": {
     "status": "אומת",
     "sefaria": "Isaiah.22.17",
     "url": "https://www.sefaria.org/Isaiah.22.17?lang=he",
     "version": "Miqra according to the Masorah",
     "matched_ref": "ישעיה כב,יז"
+   }
+  },
+  {
+   "file": "entries/kriat_hagever.json",
+   "path": "chain/1/refs_verified/0/quote",
+   "ref": "סנהדרין כו,א",
+   "quote": "אמר רב: טלטולא דגברא קשי מדאיתתא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sanhedrin.26a",
+    "url": "https://www.sefaria.org/Sanhedrin.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סנהדרין כו,א"
+   }
+  },
+  {
+   "file": "entries/kriat_hagever.json",
+   "path": "chain/1/refs_verified/1/quote",
+   "ref": "רש\"י ישעיה כב,יז",
+   "quote": "כהדין תרנגולא דמטלטל מאתר לאתר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Isaiah.22.17",
+    "url": "https://www.sefaria.org/Rashi_on_Isaiah.22.17?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/kriat_hagever.json",
+   "path": "chain/1/refs_verified/2/quote",
+   "ref": "יומא כ,ב",
+   "quote": "רב אמר: קרא גברא. רבי שילא אמר: קרא תרנגולא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.20b",
+    "url": "https://www.sefaria.org/Yoma.20b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כ,ב"
    }
   },
   {
@@ -5226,6 +5691,19 @@
   {
    "file": "entries/lishkat_hagazit.json",
    "path": "chain/4/quote_short",
+   "ref": "תמיד ה,ב",
+   "quote": "חדשים לקטרת באו והפיסו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.5.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ה,ב"
+   }
+  },
+  {
+   "file": "entries/lishkat_hagazit.json",
+   "path": "chain/5/quote_short",
    "ref": "יומא כה,א",
    "quote": "לשכת הגזית כמין בסילקי גדולה הייתה",
    "result": {
@@ -5238,7 +5716,33 @@
   },
   {
    "file": "entries/lishkat_hagazit.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/6/quote_short",
+   "ref": "יומא כה,א",
+   "quote": "שמע מינה לשכת הגזית חציה בקדש וחציה בחול",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25a",
+    "url": "https://www.sefaria.org/Yoma.25a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,א"
+   }
+  },
+  {
+   "file": "entries/lishkat_hagazit.json",
+   "path": "chain/8/quote_short",
+   "ref": "בבלי שבת טו,א",
+   "quote": "ארבעים שנה עד שלא חרב הבית גלתה לה סנהדרין וישבה לה בחנויות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.15a",
+    "url": "https://www.sefaria.org/Shabbat.15a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי שבת טו,א"
+   }
+  },
+  {
+   "file": "entries/lishkat_hagazit.json",
+   "path": "chain/10/quote_short",
    "ref": "בית הבחירה ה,יז",
    "quote": "וּבַחֲצִי שֶׁל חֹל הָיוּ הַסַּנְהֶדְרִין יוֹשְׁבִין",
    "result": {
@@ -5312,6 +5816,33 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
+   }
+  },
+  {
+   "file": "entries/lishkat_hatlaim.json",
+   "path": "chain/5/quote_short",
+   "ref": "ערכין ב,ה",
+   "quote": "אין פוחתין מששה טלאים המבקרין בלשכת הטלאים, כדי לשבת ולשני ימים טובים של ראש השנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ה"
+   }
+  },
+  {
+   "file": "entries/lishkat_hatlaim.json",
+   "path": "chain/7/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם, מידות א,ו (על יומא יז,א)",
+   "quote": "דקאי בצפון ומחזיא בדרום דקאי בדרום ומחזיא בצפון ומסתברא דמערבית דרומית הוה קיימא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
    }
   },
   {
@@ -5545,6 +6076,19 @@
   },
   {
    "file": "entries/maarachot.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ב,ה",
+   "quote": "מכנגד קרן מערבית דרומית, משוך מן הקרן כלפי צפון ארבע אמות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ב,ה"
+   }
+  },
+  {
+   "file": "entries/maarachot.json",
    "path": "chain/4/quote_short",
    "ref": "יומא ד,ו",
    "quote": "רַבִּי יוֹסֵי אוֹמֵר, בְּכָל יוֹם שָׁלשׁ, וְהַיּוֹם אַרְבַּע",
@@ -5701,6 +6245,152 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.5?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם תמידין ומוספין ג,ה"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "תיקוני הזוהר, תיקוני זוהר, מאמר כג, פסקה קיז (סא.) – תרגום עברי",
+   "quote": "שאתה בעל מפתחות אוצרות המלך",
+   "result": {
+    "status": "זוהר – ממלכת הזוהר",
+    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם",
+    "zohar_check": {
+     "status": "לא נבדק"
+    }
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר יח,ה",
+   "quote": "ושמרתם את משמרת הקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.18.5",
+    "url": "https://www.sefaria.org/Numbers.18.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר יח,ה"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/1/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "וזקני בית אב ישנים שם, ומפתחות העזרה בידם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות א,ט",
+   "quote": "ומקום היה שם, אמה על אמה, וטבלא של שיש וטבעת היתה קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/3/quote_short",
+   "ref": "מידות א,ט",
+   "quote": "החזיר את המפתחות לשלשלת ואת הטבלא למקומה, נתן כסותו עליה, ישן לו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד א,ג",
+   "quote": "נטל את המפתח ופתח את הפשפש, ונכנס מבית המוקד לעזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,ג"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/5/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם, מידות א,ח",
+   "quote": "לפי הנראה ממשנה זו שהיו צריכים מפתחות לסגור הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.1.8",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.8?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/6/quote_short",
+   "ref": "ברטנורא, מידות א,ט",
+   "quote": "שהלוים טפלים לכהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.1.9?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/7/quote_short",
+   "ref": "בית הבחירה ח,ה",
+   "quote": "וזקני בית אב של אותו היום היו ישנים שם ומפתחות העזרה בידם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,ה"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/8/quote_short",
+   "ref": "בית הבחירה ח,יא",
+   "quote": "נטל את המפתח ופתח את השער הקטן שבין בית המוקד ובין העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,יא"
+   }
+  },
+  {
+   "file": "entries/maftechot_haazara.json",
+   "path": "chain/9/quote_short",
+   "ref": "תוספות יום טוב, מידות א,ט",
+   "quote": "שהרי אין בן לוי ישן אלא מבחוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.1.9?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
    }
   },
   {
@@ -6455,6 +7145,19 @@
   },
   {
    "file": "entries/nisuch_hayayin.json",
+   "path": "chain/6/quote_short",
+   "ref": "ברכות לה,א; ערכין יא,א",
+   "quote": "מנין שאין אומרים שירה אלא על היין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Berakhot.35a",
+    "url": "https://www.sefaria.org/Berakhot.35a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ברכות לה,א"
+   }
+  },
+  {
+   "file": "entries/nisuch_hayayin.json",
    "path": "chain/9/quote_short",
    "ref": "תמידין ומוספין ו,ה–ז",
    "quote": "ואחר החביתין מעלין את היין לנסוך ובשעת הנסוך אומרין הלוים השיר",
@@ -6785,7 +7488,33 @@
   },
   {
    "file": "entries/payis.json",
+   "path": "chain/8/quote_short",
+   "ref": "יומא כב,ב; כה,א; כו,א",
+   "quote": "אסור למנות את ישראל אפילו לדבר מצוה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.22b",
+    "url": "https://www.sefaria.org/Yoma.22b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כב,ב"
+   }
+  },
+  {
+   "file": "entries/payis.json",
    "path": "chain/9/quote_short",
+   "ref": "יומא כו,א",
+   "quote": "מעולם לא שנה אדם בה. מאי טעמא? אמר רבי חנינא: מפני שמעשרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26a",
+    "url": "https://www.sefaria.org/Yoma.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,א"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/10/quote_short",
    "ref": "יומא כה,א",
    "quote": "לשכת הגזית כמין בסילקי גדולה הייתה",
    "result": {
@@ -6799,6 +7528,19 @@
   {
    "file": "entries/payis.json",
    "path": "chain/11/quote_short",
+   "ref": "יומא כה,ב",
+   "quote": "כהן שזכה בתמיד, שנים עשר אחיו הכהנים נמשכין עמו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25b",
+    "url": "https://www.sefaria.org/Yoma.25b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,ב"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/12/quote_short",
    "ref": "רש\"י שמואל א טו,ד",
    "quote": "לְפִי שֶׁאָסוּר לִמְנוֹת אֶת יִשְׂרָאֵל, שֶׁנֶּאֱמַר בָּם: לֹא יִסָּפֵר מֵרֹב",
    "result": {
@@ -6812,7 +7554,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/14/quote_short",
    "ref": "תמידין ומוספין ד,א",
    "quote": "כָּל הָעֲבוֹדוֹת הָאֵלּוּ שֶׁעוֹשִׂין בְּכָל יוֹם בְּפַיִס הָיוּ עוֹשִׂין אוֹתָן",
    "result": {
@@ -6825,7 +7567,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "תמידין ומוספין ד,ג–ד",
    "quote": "לְפִי שֶׁאָסוּר לִמְנוֹת יִשְׂרָאֵל אֶלָּא עַל יְדֵי דָּבָר אַחֵר",
    "result": {
@@ -6838,7 +7580,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/16/quote_short",
    "ref": "תמידין ומוספין ד,ה",
    "quote": "הַפַּיִס הָרִאשׁוֹן מִי תּוֹרֵם אֶת הַמִּזְבֵּחַ",
    "result": {
@@ -6851,7 +7593,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "תמידין ומוספין ד,ו",
    "quote": "הַפַּיִס הַשֵּׁנִי זוֹכִין בּוֹ שְׁלֹשָׁה עָשָׂר עַל סֵדֶר עֲמִידָתָן",
    "result": {
@@ -6864,7 +7606,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "תמידין ומוספין ד,ז",
    "quote": "מִי שֶׁלֹּא הִקְטִיר קְטֹרֶת מִיָּמָיו יָבוֹא וְיָפִיס",
    "result": {
@@ -6877,7 +7619,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "תמידין ומוספין ד,ח",
    "quote": "הַפַּיִס הָרְבִיעִי מִתְקַבְּצִין כֻּלָּן וּמְפִיסִין לֵידַע מִי מַעֲלֶה אֵיבָרִים",
    "result": {
@@ -6886,6 +7628,32 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ד,ח"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/21/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ו,יא–יז",
+   "quote": "נמצאת למד שהכבש או העז מוליכין אותו שמונה למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.6.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.6.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ו,יא–יז"
+   }
+  },
+  {
+   "file": "entries/ptichat_shaarei_haazara.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר י,י",
+   "quote": "ותקעתם בחצצרת על עלתיכם ועל זבחי שלמיכם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.10.10",
+    "url": "https://www.sefaria.org/Numbers.10.10?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר י,י"
    }
   },
   {
@@ -8123,6 +8891,20 @@
   {
    "file": "entries/shitin.json",
    "path": "chain/18/quote_short",
+   "ref": "השגות הראב\"ד, כסף משנה, לחם משנה ומשנה למלך – מעשה הקרבנות ב,א",
+   "quote": "ויותר נראה לי לומר שסמך רבינו ז\"ל על מה שכתב בסוף הלכות תמידין ומוספין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shitin.json",
+   "path": "chain/19/quote_short",
    "ref": "כסף משנה בית הבחירה ב,יא",
    "quote": "לפיכך נתן הב' נקבים בקרן מערבי דרומי",
    "result": {
@@ -8132,6 +8914,84 @@
     "version": "Torat Emet 363",
     "parshan": "כסף משנה",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/0/quote_short",
+   "ref": "סוכה ד,ט",
+   "quote": "עלה בכבש ופנה לשמאלו, שני ספלים של כסף היו שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sukkah.4.9",
+    "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוכה ד,ט"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/1/quote_short",
+   "ref": "סוכה ד,ט",
+   "quote": "ומנקבין כמין שני חטמין דקין, אחד מעבה ואחד דק, כדי שיהו שניהם כלין בבת אחת. מערבי של מים, מזרחי של יין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sukkah.4.9",
+    "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוכה ד,ט"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ג,ג",
+   "quote": "למטה ברצפה באותה הקרן, מקום היה שם אמה על אמה, וטבלא של שיש, וטבעת היתה קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.3",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ג"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמידין ומוספין י,ז",
+   "quote": "ושני ספלים של כסף היו שם. מערבי היה בו המים. ומזרחי היה בו היין של נסך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין י,ז"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמידין ומוספין י,ז",
+   "quote": "ושל מים היה נקב שלו דק משל יין כדי שיכלה המים עם היין כאחד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין י,ז"
+   }
+  },
+  {
+   "file": "entries/shnei_haseflim.json",
+   "path": "chain/5/quote_short",
+   "ref": "בית הבחירה ב,יב",
+   "quote": "ולמטה ברצפה באותו הקרן היה מקום אמה על אמה וטבלא של שיש וטבעת קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,יב"
    }
   },
   {
@@ -8257,6 +9117,19 @@
   },
   {
    "file": "entries/shulchanot_hakevesh.json",
+   "path": "chain/0/quote_short",
+   "ref": "יחזקאל מ,לט–מג",
+   "quote": "ובאלם השער שנים שלחנות מפו ושנים שלחנות מפה לשחוט אליהם העולה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.40.39",
+    "url": "https://www.sefaria.org/Ezekiel.40.39?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מ,לט–מג"
+   }
+  },
+  {
+   "file": "entries/shulchanot_hakevesh.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ד,ג",
    "quote": "הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום",
@@ -8279,6 +9152,19 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/shulchanot_hakevesh.json",
+   "path": "chain/4/quote_short",
+   "ref": "מנחות צט,א–ב",
+   "quote": "שני שולחנות היו באולם מבפנים, על פתח הבית, אחד של שייש ואחד של זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.99a",
+    "url": "https://www.sefaria.org/Menachot.99a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות צט,א–ב"
    }
   },
   {
@@ -8762,6 +9648,19 @@
   },
   {
    "file": "entries/tamid_shel_shachar.json",
+   "path": "chain/7/quote_short",
+   "ref": "ברכות כו,ב",
+   "quote": "תפלות כנגד תמידין תקנום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Berakhot.26b",
+    "url": "https://www.sefaria.org/Berakhot.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ברכות כו,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_shachar.json",
    "path": "chain/8/quote_short",
    "ref": "תמידין ומוספין א,ב",
    "quote": "שׁוֹחֲטִין אוֹתוֹ קֹדֶם שֶׁתַּעֲלֶה הַחַמָּה",
@@ -8838,6 +9737,19 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
+   }
+  },
+  {
+   "file": "entries/trumat_hadeshen.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד א,ד",
+   "quote": "נטל מחתת הכסף ועלה לראש המזבח, ופנה את הגחלים הילך והילך, חתה מן המאכלות הפנימיות, וירד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.4",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,ד"
    }
   },
   {
@@ -9503,6 +10415,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תמיד א,ד/quote8",
+   "ref": "תמיד א,ד",
+   "quote": "צבר את הגחלים על גבי הרצפה רחוק מן הכבש שלשה טפחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.4",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תמיד ב,ב/quote",
    "ref": "תמיד ב,ב",
    "quote": "הֵחֵלּוּ מַעֲלִין בָּאֵפֶר עַל גַּבֵּי הַתַּפּוּחַ",
@@ -9664,6 +10589,19 @@
    "quote": "הגיע לשער הגדול - העביר את הנגר, ואת הפותחיות - ופתחו",
    "result": {
     "status": "אומת (כתיב)",
+    "sefaria": "Mishnah_Tamid.3.7",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ג,ז/quote7",
+   "ref": "תמיד ג,ז",
+   "quote": "נטל את המפתח ופתח את הפשפש, נכנס לתא, ומן התא אל ההיכל",
+   "result": {
+    "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
     "version": "Torat Emet 357",
@@ -10143,6 +11081,19 @@
    "path": "refs/מידות א,ז/quote3",
    "ref": "מידות א,ז",
    "quote": "שבו נכנסין לבלש את העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.7",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות א,ז/quote4",
+   "ref": "מידות א,ז",
+   "quote": "זה שהיה פתוח לעזרה, פשפש קטן היה לו, שבו נכנסין לבלש את העזרה",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
@@ -11756,6 +12707,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ב,יב/quote5",
+   "ref": "רמב\"ם תמידין ומוספין ב,יב",
+   "quote": "רחוק מן הכבש שלשה טפחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ב,יב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/רמב\"ם תמידין ומוספין ב,יג/quote",
    "ref": "רמב\"ם תמידין ומוספין ב,יג",
    "quote": "אחר שירד זה שתרם, רצים אחיו הכוהנים ומקדשין ידיהם ורגליהם במהרה",
@@ -12474,6 +13438,19 @@
    "path": "refs/יומא כה,א/quote2",
    "ref": "יומא כה,א",
    "quote": "פייס במזרחה, וזקן יושב במערבה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25a",
+    "url": "https://www.sefaria.org/Yoma.25a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא כה,א/quote3",
+   "ref": "יומא כה,א",
+   "quote": "והכהנים מוקפין ועומדין כמין (ב)כוליאר, והממונה בא ונוטל מצנפת מראשו של אחד מהן",
    "result": {
     "status": "אומת",
     "sefaria": "Yoma.25a",
@@ -13559,6 +14536,897 @@
     "url": "https://www.sefaria.org/Berakhot.26b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
     "matched_ref": "ברכות כו,ב–כז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ו,ד/quote",
+   "ref": "שקלים ו,ד",
+   "quote": "שלשה עשר שלחנות היו במקדש, שמונה של שיש בבית המטבחים, שעליהן מדיחין את הקרבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.4",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ו,ד/quote2",
+   "ref": "שקלים ו,ד",
+   "quote": "ושנים במערב הכבש, אחד של שיש ואחד של כסף, על של שיש היו נותנים את האברים, על של כסף כלי שרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.4",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ו,ד/quote3",
+   "ref": "שקלים ו,ד",
+   "quote": "ואחד של זהב מבפנים, שעליו לחם הפנים תמיד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.4",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ו,א/quote",
+   "ref": "שקלים ו,א",
+   "quote": "שלשה עשר שופרות, שלשה עשר שלחנות, שלש עשרה השתחויות, היו במקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.1",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים סב,א/quote",
+   "ref": "זבחים סב,א",
+   "quote": "קרן וכבש ויסוד וריבוע – מעכבין, מדת ארכו ומדת רחבו ומדת קומתו – אין מעכבין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.62a",
+    "url": "https://www.sefaria.org/Zevachim.62a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סב,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים סב,ב/quote",
+   "ref": "זבחים סב,ב",
+   "quote": "שני כבשים קטנים יוצאין מן הכבש, שבהן פונים ליסוד ולסובב; ומובדלין מן המזבח מלא נימא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.62b",
+    "url": "https://www.sefaria.org/Zevachim.62b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים סב,ב/quote2",
+   "ref": "זבחים סב,ב",
+   "quote": "כבש היה לדרומה של מזבח – אורך שלשים ושתים, על רוחב שש עשרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.62b",
+    "url": "https://www.sefaria.org/Zevachim.62b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא נח,ב/quote",
+   "ref": "יומא נח,ב",
+   "quote": "הא למדת, שכל פינות שאתה פונה לא יהו אלא דרך ימין, למזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.58b",
+    "url": "https://www.sefaria.org/Yoma.58b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא נח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ה,ד/quote",
+   "ref": "מידות ה,ד",
+   "quote": "לשכת הגולה, שם היה בור קבוע, והגלגל נתון עליו, ומשם מספיקים מים לכל העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.5.4",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ה,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ה,ד/quote2",
+   "ref": "מידות ה,ד",
+   "quote": "לשכת הגזית, שם היתה סנהדרי גדולה של ישראל יושבת ודנה את הכהנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.5.4",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ה,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/עבודה זרה ח,ב/quote",
+   "ref": "עבודה זרה ח,ב",
+   "quote": "ארבעים שנה עד לא חרב הבית גלתה סנהדרין וישבה לה בחנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Avodah_Zarah.8b",
+    "url": "https://www.sefaria.org/Avodah_Zarah.8b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "עבודה זרה ח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/עבודה זרה ח,ב/quote2",
+   "ref": "עבודה זרה ח,ב",
+   "quote": "לא תימא דיני קנסות, אלא שלא דנו דיני נפשות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Avodah_Zarah.8b",
+    "url": "https://www.sefaria.org/Avodah_Zarah.8b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "עבודה זרה ח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ערכין י,ב/quote",
+   "ref": "ערכין י,ב",
+   "quote": "אבוב היה במקדש, חלק היה, דק היה, של קנה היה, ומימות משה היה. צוה המלך וציפוהו זהב, ולא היה קולו ערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.10b",
+    "url": "https://www.sefaria.org/Arakhin.10b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין י,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ערכין י,ב/quote2",
+   "ref": "ערכין י,ב",
+   "quote": "מגריפה היתה במקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.10b",
+    "url": "https://www.sefaria.org/Arakhin.10b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין י,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ערכין י,ב–יא,א/quote",
+   "ref": "ערכין י,ב–יא,א",
+   "quote": "עשרה נקבים היו בה, כל אחד ואחד מוציא עשרה מיני זמר, נמצאת כולה מוציאה מאה מיני זמר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.10b",
+    "url": "https://www.sefaria.org/Arakhin.10b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין י,ב–יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ערכין י,ב–יא,א/quote2",
+   "ref": "ערכין י,ב–יא,א",
+   "quote": "וסימניך מתניתא גוזמא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.10b",
+    "url": "https://www.sefaria.org/Arakhin.10b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין י,ב–יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נ,ב/quote",
+   "ref": "סוכה נ,ב",
+   "quote": "עיקר שירה בכלי, ועבודה היא, ודוחה את השבת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.50b",
+    "url": "https://www.sefaria.org/Sukkah.50b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נ,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נא,א/quote",
+   "ref": "סוכה נא,א",
+   "quote": "דמאן דאמר עבדים היו, קסבר: עיקר שירה בפה. ומאן דאמר לוים היו, קסבר: עיקר שירה בכלי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.51a",
+    "url": "https://www.sefaria.org/Sukkah.51a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נא,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נא,א/quote2",
+   "ref": "סוכה נא,א",
+   "quote": "אלא: דכולי עלמא עיקר שירה בפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.51a",
+    "url": "https://www.sefaria.org/Sukkah.51a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נא,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נ,ב–נא,א/quote",
+   "ref": "סוכה נ,ב–נא,א",
+   "quote": "עיקר שירה בפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.50b",
+    "url": "https://www.sefaria.org/Sukkah.50b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נ,ב–נא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ה,ד/quote",
+   "ref": "תמיד ה,ד",
+   "quote": "מי שזכה בקטרת, היה נוטל את הכף. והכף דומה לתרקב גדול של זהב, מחזיק שלשת קבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.5.4",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.5.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ה,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ה,ד/quote2",
+   "ref": "תמיד ה,ד",
+   "quote": "והבזך היה בתוכו, מלא וגדוש קטרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.5.4",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.5.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ה,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם מעשה הקרבנות ב,א/quote",
+   "ref": "רמב\"ם מעשה הקרבנות ב,א",
+   "quote": "ואין נותנין אותו על האש אלא מגביה ידו ויוצק על היסוד והוא יורד לשיתין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ב,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין י,ז/quote",
+   "ref": "רמב\"ם תמידין ומוספין י,ז",
+   "quote": "ובקרן דרומית מערבית היה מנסך למעלה מחצי המזבח והכל יורד לשיתין כמו שבארנו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין י,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין י,ז/quote2",
+   "ref": "רמב\"ם תמידין ומוספין י,ז",
+   "quote": "ושני ספלים של כסף היו שם. מערבי היה בו המים. ומזרחי היה בו היין של נסך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין י,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים ו,ב/quote",
+   "ref": "זבחים ו,ב",
+   "quote": "ושלשה דברים היתה אותה הקרן משמשת מלמטן, ושלשה מלמעלן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.6.2",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.6.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ו,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים ו,ב/quote2",
+   "ref": "זבחים ו,ב",
+   "quote": "מלמעלן, נסוך המים והיין ועולת העוף כשהיא רבה במזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.6.2",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.6.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ו,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/השגות הראב\"ד מעשה הקרבנות ב,א/quote",
+   "ref": "השגות הראב\"ד מעשה הקרבנות ב,א",
+   "quote": "זה שיבוש שלא היה יוצק על היסוד אלא בספל של יין שהיה בקרן מערבית דרומית עם ספל של מים של ניסוך המים בחג",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Hasagot_HaRaavad_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Hasagot_HaRaavad_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "ToratEmet",
+    "parshan": "ראב\"ד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה מעשה הקרבנות ב,א/quote",
+   "ref": "כסף משנה מעשה הקרבנות ב,א",
+   "quote": "ורבינו סובר שמאחר שלא הוזכרו בגמרא ספלים אלא בניסוך דחג משמע שלא היו הספלים משמשים אלא לאותו ניסוך בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה מעשה הקרבנות ב,א/quote2",
+   "ref": "כסף משנה מעשה הקרבנות ב,א",
+   "quote": "ספלים שאמרו לאו דוקא אלא למעט שלא ינסך על גבי האישים ודוחק",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/לחם משנה מעשה הקרבנות ב,א/quote",
+   "ref": "לחם משנה מעשה הקרבנות ב,א",
+   "quote": "ויותר נראה לי לומר שסמך רבינו ז\"ל על מה שכתב בסוף הלכות תמידין ומוספין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/לחם משנה מעשה הקרבנות ב,א/quote2",
+   "ref": "לחם משנה מעשה הקרבנות ב,א",
+   "quote": "וניסוך שכתב כאן ושל שם הכל אחד ואין חילוק ביניהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/משנה למלך מעשה הקרבנות ב,א/quote",
+   "ref": "משנה למלך מעשה הקרבנות ב,א",
+   "quote": "עיין במ\"ש מרן ובס' ברכת הזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure.2.1",
+    "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure.2.1?lang=he",
+    "version": "Warsaw, 1881",
+    "parshan": "משנה למלך",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא טז,א/quote",
+   "ref": "יומא טז,א",
+   "quote": "מאן תנא מדות — רבי אליעזר בן יעקב היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.16a",
+    "url": "https://www.sefaria.org/Yoma.16a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טז,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא טז,א/quote2",
+   "ref": "יומא טז,א",
+   "quote": "לפנים ממנו החיל עשר אמות, ושתים עשרה מעלות היו שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.16a",
+    "url": "https://www.sefaria.org/Yoma.16a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טז,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא יט,א/quote",
+   "ref": "יומא יט,א",
+   "quote": "שש לשכות היו בעזרה, שלש בצפון ושלש בדרום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.19a",
+    "url": "https://www.sefaria.org/Yoma.19a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יט,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא יט,א/quote2",
+   "ref": "יומא יט,א",
+   "quote": "שלש שבצפון: לשכת העץ, לשכת הגולה, לשכת הגזית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.19a",
+    "url": "https://www.sefaria.org/Yoma.19a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יט,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא כח,א/quote",
+   "ref": "יומא כח,א",
+   "quote": "ולמה הוצרכו לכך? שפעם אחת עלה מאור הלבנה, ודימו שהאיר מזרח, ושחטו את התמיד, והוציאוהו לבית השריפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.28a",
+    "url": "https://www.sefaria.org/Yoma.28a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כח,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא כח,ב/quote",
+   "ref": "יומא כח,ב",
+   "quote": "תימור של לבנה מתמר ועולה כמקל, תימור של חמה מפציע לכאן ולכאן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.28b",
+    "url": "https://www.sefaria.org/Yoma.28b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא סט,א/quote",
+   "ref": "יומא סט,א",
+   "quote": "הניחא למאן דאמר אבנטו של כהן גדול זה הוא אבנטו של כהן הדיוט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.69a",
+    "url": "https://www.sefaria.org/Yoma.69a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא סט,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פסחים נח,ב/quote",
+   "ref": "פסחים נח,ב",
+   "quote": "מנין שלא יהא דבר קודם לתמיד של שחר, תלמוד לומר: ״וערך עליה העולה״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58b",
+    "url": "https://www.sefaria.org/Pesachim.58b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים ה,ג/quote",
+   "ref": "זבחים ה,ג",
+   "quote": "עלה בכבש ופנה לסובב, ובא לו לקרן דרומית מזרחית, מזרחית צפונית, צפונית מערבית, מערבית דרומית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.5.3",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.5.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ה,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ה,א/quote",
+   "ref": "יומא ה,א",
+   "quote": "רבי יוסי אומר, לא היתה שם אלא פרכת אחת בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ה,א/quote2",
+   "ref": "יומא ה,א",
+   "quote": "החיצונה היתה פרופה מן הדרום, והפנימית מן הצפון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מגילה ב,ה/quote",
+   "ref": "מגילה ב,ה",
+   "quote": "כל היום כשר... לסמיכה, לשחיטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Megillah.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Megillah.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מגילה ב,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מגילה ב,ו/quote",
+   "ref": "מגילה ב,ו",
+   "quote": "זה הכלל, דבר שמצותו ביום, כשר כל היום. דבר שמצותו בלילה, כשר כל הלילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Megillah.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Megillah.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מגילה ב,ו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ג,ב/quote",
+   "ref": "מידות ג,ב",
+   "quote": "ובקרן מערבית דרומית היו שני נקבים, כמין שני חטמין דקין, שהדמים הנתנין על יסוד מערבי ועל יסוד דרומי, יורדין בהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ד,ז/quote",
+   "ref": "מידות ד,ז",
+   "quote": "ותוכו ארבעים אמה, אמה טרקסין, ועשרים אמה בית קדש הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.7",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מנחות ד,ה/quote",
+   "ref": "מנחות ד,ה",
+   "quote": "חבתי כהן גדול, לא היו באות חציים, אלא מביא עשרון שלם, וחוצהו, ומקריב מחצה בבקר, ומחצה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Menachot.4.5",
+    "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מנחות ד,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/במדבר ד,יד/quote",
+   "ref": "במדבר ד,יד",
+   "quote": "את המחתת את המזלגת ואת היעים ואת המזרקת כל כלי המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.4.14",
+    "url": "https://www.sefaria.org/Numbers.4.14?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר ד,יד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שמות כז,ג/quote",
+   "ref": "שמות כז,ג",
+   "quote": "ועשית סירתיו לדשנו ויעיו ומזרקתיו ומזלגתיו ומחתתיו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.27.3",
+    "url": "https://www.sefaria.org/Exodus.27.3?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כז,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא ה,ב/quote",
+   "ref": "יומא ה,ב",
+   "quote": "משנטל הארון, אבן היתה שם מימות נביאים ראשונים, ושתיה היתה נקראת, גבוהה מן הארץ שלש אצבעות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.5.2",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ה,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ח,ה/quote",
+   "ref": "שקלים ח,ה",
+   "quote": "פרכת עביה טפח, ועל שבעים ושתים נימין נארגת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.8.5",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ח,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ח,ה/quote2",
+   "ref": "שקלים ח,ה",
+   "quote": "ארכה ארבעים אמה ורחבה עשרים אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.8.5",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ח,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא נא,ב–נב,א/quote",
+   "ref": "יומא נא,ב–נב,א",
+   "quote": "ואיסתפקא להו לרבנן בקדושתיה, אי כלפנים אי כלחוץ, ועבוד שתי פרוכת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.51b",
+    "url": "https://www.sefaria.org/Yoma.51b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא נא,ב–נב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות א,ט/quote",
+   "ref": "מידות א,ט",
+   "quote": "ומקום היה שם, אמה על אמה, וטבלא של שיש וטבעת היתה קבועה בה, ושלשלת שהמפתחות היו תלויות בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות א,ט/quote2",
+   "ref": "מידות א,ט",
+   "quote": "הגיע זמן הנעילה, הגביה את הטבלא בטבעת ונטל את המפתחות מן השלשלת, ונעל הכהן מבפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות א,ט/quote3",
+   "ref": "מידות א,ט",
+   "quote": "גמר מלנעל, החזיר את המפתחות לשלשלת ואת הטבלא למקומה, נתן כסותו עליה, ישן לו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.9",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא מה,א/quote",
+   "ref": "יומא מה,א",
+   "quote": "בכל יום היו שתים מערכות, והיום שלש. אחת מערכה גדולה, ואחת מערכה שניה של קטורת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.45a",
+    "url": "https://www.sefaria.org/Yoma.45a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא מה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא מה,א/quote2",
+   "ref": "יומא מה,א",
+   "quote": "״ואש המזבח תוקד בו״ — זו מערכה שניה של קטורת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.45a",
+    "url": "https://www.sefaria.org/Yoma.45a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא מה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ישעיה כב,יז/quote",
+   "ref": "ישעיה כב,יז",
+   "quote": "הִנֵּה יְהֹוָה מְטַלְטֶלְךָ טַלְטֵלָה גָּבֶר וְעֹטְךָ עָטֹה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Isaiah.22.17",
+    "url": "https://www.sefaria.org/Isaiah.22.17?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ישעיה כב,יז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סנהדרין כו,א/quote",
+   "ref": "סנהדרין כו,א",
+   "quote": "הנה ה׳ מטלטלך טלטלה גבר״. אמר רב: טלטולא דגברא קשי מדאיתתא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sanhedrin.26a",
+    "url": "https://www.sefaria.org/Sanhedrin.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סנהדרין כו,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י ישעיה כב,יז/quote",
+   "ref": "רש\"י ישעיה כב,יז",
+   "quote": "טלטלה גבר. כהדין תרנגולא דמטלטל מאתר לאתר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Isaiah.22.17",
+    "url": "https://www.sefaria.org/Rashi_on_Isaiah.22.17?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יחזקאל מד,ב/quote",
+   "ref": "יחזקאל מד,ב",
+   "quote": "הַשַּׁעַר הַזֶּה סָגוּר יִהְיֶה לֹא יִפָּתֵחַ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.44.2",
+    "url": "https://www.sefaria.org/Ezekiel.44.2?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מד,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,יז/quote",
+   "ref": "רמב\"ם בית הבחירה ה,יז",
+   "quote": "לשכת הגזית שבה סנהדרי גדולה יושבת. וחציה היה קדש וחציה היה חל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,יז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא נג,א/quote",
+   "ref": "יומא נג,א",
+   "quote": "היה מתמר ועולה כמקל עד שמגיע לשמי קורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.53a",
+    "url": "https://www.sefaria.org/Yoma.53a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא נג,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ה,ב/quote",
+   "ref": "מידות ה,ב",
+   "quote": "הכבש והמזבח ששים ושתים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.5.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ה,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ה,ב/quote",
+   "ref": "רמב\"ם תמידין ומוספין ה,ב",
+   "quote": "ונותנין בצד כל מערכה כלי שיש בו קמץ לבונה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ה,ב"
    }
   }
  ]

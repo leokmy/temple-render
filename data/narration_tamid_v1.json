@@ -934,5 +934,111 @@
    "lashon": "אומת – data/lashon_verified.json (יומא כ,ב quote2; verify_quote מול data/texts/Yoma.json: אומת)"
   }
  ],
- "date_night29": "9.12.2026 לילה כט (סוכן ג, T-596): captions – כתובית קול \"עמדו כהנים לעבודתכם, ולוים לדוכנכם, וישראל למעמדכם\" (גביני הכרוז; יומא כ,ב) בשוט S02/TF_02_payis1_a; narration_sync N11 בודק אותה."
+ "date_night29": "9.12.2026 לילה כט (סוכן ג, T-596): captions – כתובית קול \"עמדו כהנים לעבודתכם, ולוים לדוכנכם, וישראל למעמדכם\" (גביני הכרוז; יומא כ,ב) בשוט S02/TF_02_payis1_a; narration_sync N11 בודק אותה.",
+ "inserts": [
+  {
+   "id": "I30_tavla",
+   "task": "לילה ל (סוכן ג) – שוטי v57 של סוכן א (T-621)",
+   "shots": [
+    "V57_tavla_open",
+    "V57_tavla_yashen"
+   ],
+   "station": 1,
+   "key": "moked",
+   "entry_id": "beit_hamoked",
+   "scene_time": "night",
+   "max_words": 25,
+   "note": "הטבלא של מפתחות העזרה בבית המוקד (מידות א,ט) – לא הטבלא שתחת הקרן המערבית-דרומית של המזבח (מידות ג,ג). 'אמה על אמה' – M146 (v57).",
+   "sentences": [
+    {
+     "text": "ומקום היה שם, אמה על אמה, וטבלא של שיש; ושלשלת שהמפתחות תלויות בה.",
+     "words": 13,
+     "source": "מידות א,ט; מידות א,ח",
+     "sources": [
+      {
+       "ref": "מידות א,ט",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he"
+      },
+      {
+       "ref": "מידות א,ח",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%97"
+      }
+     ],
+     "shot": "V57_tavla_open"
+    },
+    {
+     "text": "גמר לנעול – החזיר את המפתחות לשלשלת, ונתן כסותו על הטבלא, וישן לו.",
+     "words": 12,
+     "source": "מידות א,ט; תמיד א,א",
+     "sources": [
+      {
+       "ref": "מידות א,ט",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he"
+      },
+      {
+       "ref": "תמיד א,א",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+      }
+     ],
+     "shot": "V57_tavla_yashen"
+    }
+   ]
+  },
+  {
+   "id": "I30_nisuch",
+   "task": "לילה ל (סוכן ג) – שוט v57 של סוכן א (T-614/T-618)",
+   "shots": [
+    "V57_nisuch_yayin"
+   ],
+   "station": 25,
+   "key": "nesachim",
+   "entry_id": "nisuch_hayayin",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "היין – אל הספל המזרחי (data/decision_t598.md). בלי מידה של הספלים (אין במקורות).",
+   "sentences": [
+    {
+     "text": "בקרן מערבית דרומית, למעלה מחצי המזבח – שני ספלים של כסף.",
+     "words": 10,
+     "source": "רמב\"ם תמידין ומוספין י,ז; סוכה ד,ט",
+     "sources": [
+      {
+       "ref": "רמב\"ם תמידין ומוספין י,ז",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he"
+      },
+      {
+       "ref": "סוכה ד,ט",
+       "lashon": "אומת",
+       "url": "https://mishnah.org/?p=942"
+      }
+     ],
+     "shot": "V57_nisuch_yayin"
+    },
+    {
+     "text": "מערבי של מים, מזרחי של יין; והיין יורד בנקב הספל אל השיתין.",
+     "words": 12,
+     "source": "סוכה ד,ט; רמב\"ם תמידין ומוספין י,ז",
+     "sources": [
+      {
+       "ref": "סוכה ד,ט",
+       "lashon": "אומת",
+       "url": "https://mishnah.org/?p=942"
+      },
+      {
+       "ref": "רמב\"ם תמידין ומוספין י,ז",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7?lang=he"
+      }
+     ],
+     "shot": "V57_nisuch_yayin"
+    }
+   ]
+  }
+ ],
+ "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק."
 }
