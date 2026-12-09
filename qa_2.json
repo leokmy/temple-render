@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V57_nisuch_yayin.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 128.1,
+  "clipped": 0.01,
+  "crushed": 0.0,
+  "std": 45.8,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V57_nisuch_yayin_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 42.4,
+  "clipped": 16.61,
+  "crushed": 83.39,
+  "std": 94.9,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "פיקסלים שרופים 16.6%",
+   "פיקסלים שחורים 83.4%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
