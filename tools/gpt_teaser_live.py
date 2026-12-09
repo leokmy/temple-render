@@ -119,6 +119,9 @@ def run_live(A):
                 cmd += ['--torch_path', tp_]
             if sh.get('torch_nodraw'): cmd += ['--torch_nodraw']
             if sh.get('torch_amp'): cmd += ['--torch_amp', str(sh['torch_amp'])]
+            if sh.get('torch_scale'): cmd += ['--torch_scale', str(sh['torch_scale'])]       # v8 (לילה כח; T-581): להבה קרובה גדולה יותר
+            if sh.get('torch_reflect'): cmd += ['--torch_reflect', str(sh['torch_reflect'])] # v8: השתקפות ברצפה הרטובה
+            if sh.get('torch_handle'): cmd += ['--torch_handle']                             # v8: מקל האבוקה
             lens = sh.get('lens', cfg.get('lens'))          # v3 (T-470): עדשה ואוויר – ערפל אווירי, הילה, ריקוד פילם
             if lens: cmd += ['--lens', lens]
             cmd += ['--report', f'{tmp}/rep_{key}.json']    # v3: דוח בדיקות לכל שוט (7 נרות, אין דם, עמוד העשן)

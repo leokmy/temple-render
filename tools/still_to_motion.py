@@ -696,6 +696,9 @@ TORCH_SC = 0.125              # ברזולוציה 1/8
 TORCH_TRACK_MAX = 0.05        # FAIL: מרכז האור (לאורך התנועה, x) רחוק מן האבוקה ביותר מ-5% מרוחב הפריים
 TORCH_PROTECT_EPS = 0.05
 TORCH_PROTECT_GAIN = 0.08      # תקרה: על הכהן המוגן האבוקה מוסיפה עד 8% בהירות – הפנים לא "מתבהרות" ולא מזוהות (T-474)
+TORCH_SCALE = 1.0             # T-581 (סוכן ה, לילה כח): קנה מידה ללהבה המצוירת – אבוקה קרובה למצלמה (בשליש התחתון) גדולה יותר
+TORCH_REFLECT = 0.0           # T-581: השתקפות הלהבה ברצפה רטובה (0 – בלי; 0.3 – פס אור אנכי מתחת ללהבה, כמו השתקפות הכנים בתמונה)
+TORCH_HANDLE = False          # T-581: מקל האבוקה – פס כהה קצר מתחת ללהבה (אבוקה ביד, לא "כדור אש" מרחף)
 
 
 def parse_torch_path(spec):
@@ -790,11 +793,19 @@ class MovingTorch:
         if not (2 <= px < w - 2 and 2 <= py < h - 2): return False
         if float(dwarp[int(py), int(px)]) > d + 0.04: return False
         f, j = firelight_flicker(ts, 7 + i, self.seed)
-        r = max(1.5, 0.0045 * w * (0.6 + 0.6 * d)) * (1 + 0.15 * f)
+        r = max(1.5, 0.0045 * w * (0.6 + 0.6 * d)) * (1 + 0.15 * f) * TORCH_SCALE
         y, x = np.ogrid[:h, :w]
         dx, dy = (x - px - (j - 0.5) * r * 0.6), (y - py + 0.6 * r)
+        if TORCH_HANDLE:             # T-581: מקל – פס כהה צר מתחת ללהבה (מוכפל, לא מוסף – כהה גם על רקע בהיר)
+            hx = np.exp(-((x - px) ** 2) / (2 * (0.22 * r) ** 2)); hy = ((y > py + 0.2 * r) & (y < py + 3.2 * r)).astype(np.float32)
+            col *= (1 - 0.55 * (hx * hy))[..., None].astype(np.float32)
+        if TORCH_REFLECT > 0:        # T-581: השתקפות ברצפה רטובה – פס אנכי מהבהב מתחת ללהבה, דועך עם המרחק
+            L_ = 9.0 * r; yy = (y - (py + 3.5 * r)) / L_
+            st = np.exp(-((x - px - (j - 0.5) * r * 0.4) ** 2) / (2 * (0.7 * r) ** 2)) * np.clip(1 - yy, 0, 1) ** 1.5 * (yy > 0)
+            col += (st[..., None] * np.array([0.25, 0.55, 0.95], np.float32) * TORCH_REFLECT * (0.85 + 0.15 * f)).astype(np.float32)
         core = np.exp(-(dx * dx / (r * r * 0.35) + dy * dy / (r * r * 1.6)))
-        halo = np.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * (4 * r) ** 2)) * 0.35
+        rh = r / math.sqrt(max(TORCH_SCALE, 1.0))   # T-581: ההילה גדלה רק כשורש קנה המידה – שלא תשנה את חשיפת הפריים כולו
+        halo = np.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * (4 * rh) ** 2)) * 0.35
         col += (core[..., None] * np.array([0.45, 0.82, 1.0], np.float32) * (0.9 + 0.1 * f)
                 + halo[..., None] * np.array([0.10, 0.30, 0.55], np.float32)).astype(np.float32)
         return True
@@ -1510,6 +1521,12 @@ def write_video(frames, out, w, h, fps=25, lut=None, crf=19):
     return n
 
 
+def _set_torch_look(scale, reflect, handle):
+    """T-581: מראה הלהבה המצוירת (קנה מידה, השתקפות ברצפה, מקל) – משתני המודול שבהם משתמש MovingTorch.draw."""
+    global TORCH_SCALE, TORCH_REFLECT, TORCH_HANDLE
+    TORCH_SCALE, TORCH_REFLECT, TORCH_HANDLE = float(scale), float(reflect), bool(handle)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='מנוע "תמונה חיה" – T-459')
     ap.add_argument('--img', required=True); ap.add_argument('--depth', default='midas')
@@ -1544,11 +1561,15 @@ def main(argv=None):
                     help='T-537 אבוקה נעה: "t:x:y[:d];t:x:y[:d];..." (t שניות, x,y שברי 0..1, d disparity רשות); אפשר כמה פעמים')
     ap.add_argument('--torch_amp', type=float, default=TORCH_AMP, help='T-537 עוצמת האבוקה הנעה')
     ap.add_argument('--torch_nodraw', action='store_true', help='T-537 בלי לצייר את הלהבה (רק האור – אבוקה מחוץ לפריים)')
+    ap.add_argument('--torch_scale', type=float, default=TORCH_SCALE, help='T-581 קנה מידה ללהבה המצוירת (אבוקה קרובה)')
+    ap.add_argument('--torch_reflect', type=float, default=TORCH_REFLECT, help='T-581 עוצמת השתקפות הלהבה ברצפה רטובה (0 – בלי)')
+    ap.add_argument('--torch_handle', action='store_true', help='T-581 מקל כהה מתחת ללהבה – אבוקה ביד')
     ap.add_argument('--torch_track_max', type=float, default=TORCH_TRACK_MAX, help='T-537 סף מרחק מרכז האור מן האבוקה (שבר מן הרוחב)')
     ap.add_argument('--torch_follow', action='store_true',
                     help='T-542 הלהבה המצוירת בתמונה (הקרובה לנקודת ההתחלה) נגזרת, מקומה ממולא, והיא נעה עם המסלול')
     ap.add_argument('--torch_hole_max', type=float, default=FOLLOW_HOLE_MAX, help='T-542 סף "החור" במקום המקורי של הלהבה')
     A = ap.parse_args(argv)
+    _set_torch_look(A.torch_scale, A.torch_reflect, A.torch_handle)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
     if A.depth_png: cv2.imwrite(A.depth_png, (disp * 255).astype(np.uint8))
