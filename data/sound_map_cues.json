@@ -72,8 +72,8 @@
   },
   {
    "id": "S04_kiyor_mayim",
-   "t0": 18.59,
-   "t1": 19.49,
+   "t0": 24.11,
+   "t1": 25.01,
    "station": "kiyor1",
    "n": 4,
    "kind": "קול עבודה",
@@ -85,7 +85,8 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": 0
+   "duck_narration_db": 0,
+   "timing_note": "T-416 (סוכן א, לילה יט): זז עם תחילת הכיור בשעון t407 (הכתות 18.59–24.11 גזרו את תחילת חלון הכיור – CARVE)"
   },
   {
    "id": "S03_shalom",
@@ -191,7 +192,7 @@
   },
   {
    "id": "S10_tlaim",
-   "t0": 61.31,
+   "t0": 66.31,
    "t1": 80.0,
    "station": "tlaim",
    "n": 10,
@@ -204,7 +205,8 @@
    "design": true,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": 0
+   "duck_narration_db": 0,
+   "timing_note": "T-416 (סוכן א, לילה יט): מתחיל עם לשכת הטלאים בשעון t407 (ברקאי 61.31–66.31 גזר את תחילת החלון – CARVE)"
   },
   {
    "id": "S09_barkai",
