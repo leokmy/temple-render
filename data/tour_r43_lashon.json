@@ -1,0 +1,52 @@
+{
+ "title": "סיור גרסה 43 – לשון המקורות",
+ "tasks": [
+  "T-677",
+  "T-684",
+  "T-683"
+ ],
+ "checked": "10.12.2026 (verify_quote.norm מול data/texts)",
+ "quotes": [
+  {
+   "key": "middot38_c",
+   "quote": "כל מי שהוא מתנדב עלה, או גרגיר, או אשכול, מביא ותולה בה",
+   "ref": "מידות ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+   "words": 12,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 3,8"
+  },
+  {
+   "key": "middot38_b",
+   "quote": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות",
+   "ref": "מידות ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 3,8"
+  },
+  {
+   "key": "tamid13_c",
+   "quote": "ונחלקו לשתי כתות, אלו הולכים באכסדרא דרך המזרח, ואלו הולכים באכסדרא דרך המערב",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "tamid13_e",
+   "quote": "הגיעו אלו ואלו, אמרו שלום, הכל שלום",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 7,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  }
+ ],
+ "model_assumptions": [
+  "מספר העלים, האשכולות והשריגים וצורתם (v59, T-647)",
+  "מסלול הכתות, מהירותן, סדר ההליכה (נושא האבוקה בראש, השלושה אחריו) והעמידה זו מול זו בסוף – הנחת מודל; מן המשנה: שתי כתות, דרך המזרח ודרך המערב, והמפגש בבית עושי חביתין",
+  "התמונה החיה (GPT K05 ← K17, מעבר עומק T-627) – הדמיה אמנותית, לא מקור מידה"
+ ]
+}
