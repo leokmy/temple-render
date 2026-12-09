@@ -1,0 +1,95 @@
+{
+ "tool": "clock_check --bake",
+ "model": "v45",
+ "note": "מפתחות השמש של הסצנה (קפיציים) והסמנים; x>0 מזרח. נאפה מן המודל לקריאה בלבד.",
+ "frame_start": 1,
+ "frame_end": 14400,
+ "frame_current": 14400,
+ "sun_keys": [
+  {
+   "frame": 1,
+   "elev": -5.93,
+   "east": 0.99,
+   "north": 0.093,
+   "energy": 0.0
+  },
+  {
+   "frame": 961,
+   "elev": 12.17,
+   "east": 0.972,
+   "north": -0.101,
+   "energy": 2.952
+  },
+  {
+   "frame": 6721,
+   "elev": 18.6,
+   "east": 0.933,
+   "north": -0.168,
+   "energy": 3.878
+  },
+  {
+   "frame": 10801,
+   "elev": 24.97,
+   "east": 0.876,
+   "north": -0.232,
+   "energy": 4.796
+  },
+  {
+   "frame": 13681,
+   "elev": 1.94,
+   "east": -0.999,
+   "north": 0.015,
+   "energy": 1.479
+  }
+ ],
+ "markers": [
+  {
+   "frame": 1,
+   "name": "S00_barkai_dawn"
+  },
+  {
+   "frame": 961,
+   "name": "S01_har_habayit"
+  },
+  {
+   "frame": 2161,
+   "name": "S02_soreg_chel"
+  },
+  {
+   "frame": 3121,
+   "name": "S03_ezrat_nashim"
+  },
+  {
+   "frame": 4321,
+   "name": "S04_nikanor"
+  },
+  {
+   "frame": 5521,
+   "name": "S05_azara"
+  },
+  {
+   "frame": 6721,
+   "name": "S06_mizbeach"
+  },
+  {
+   "frame": 8641,
+   "name": "S07_kiyor"
+  },
+  {
+   "frame": 9361,
+   "name": "S08_ulam_facade"
+  },
+  {
+   "frame": 10801,
+   "name": "S09_heichal"
+  },
+  {
+   "frame": 12721,
+   "name": "S10_parochet"
+  },
+  {
+   "frame": 13681,
+   "name": "S11_sunset_pullback"
+  }
+ ]
+}
