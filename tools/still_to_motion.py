@@ -20,12 +20,19 @@
   --move: dolly_in | dolly_out | truck_left | truck_right | crane_up | orbit_left   (--amp מכפיל את עוצמת התנועה)
   --rays_src x,y (שבר 0–1 ממרכז התמונה; ברירת מחדל: מרכז מסכת האש או הנקודה הבהירה ביותר)
   --before <נתיב>: מפיק גם את גרסת "לפני" (זום שטוח כמו ב-gpt_teaser) להשוואה.
+  T-462 (לילה כב): --mask_static <png> (לבן = קפוא: מנורה, כהנים – זז עם המצלמה כגוף אחד, בלי הבהוב/עשן/גצים/קרניים);
+      --protect menorah – איתור אוטומטי של המנורה (7 ראשי קנים בשורה, במרווחים שווים) והקפאתה, ובדיקה ש-7 נרות בכל פריים
+      (--flames N לשינוי). מקור הנרות 7: שמות כה,לז; רמב"ם בית הבחירה ג,ב ו-ג,ז (אומת ב-data/texts); החלטת מיכאל 3+1+3.
+  T-464: אין דם – בכל פריים נבדק שהאפקטים לא הוסיפו אדום רווי (גוון 0–8°/352–360°, S>0.7) מעבר ל---red_max (0.2%).
+  כשל באחת הבדיקות: הקובץ נשמר כ-<out>.FAIL.mp4 וקוד יציאה ≠ 0. --report <json> – דוח הבדיקות.
+  T-465: --lens all|haze,focus,bloom,ca,weave [--focus d0,d1] – "עדשה ואוויר" (tools/film_lens.py).
 """
 import argparse, os, sys, subprocess, math
 import numpy as np
 import cv2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))      # film_lens (T-465) גם תחת python3 -I
 MIDAS = os.path.join(ROOT, 'work', 'depthmodel', 'model-small.onnx')
 MIDAS_URL = 'https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx'
 
@@ -106,7 +113,143 @@ def fire_mask(img):
     return cv2.GaussianBlur(m, (0, 0), 1.5)
 
 
+# ---------------------------------------------------------------- T-462: אזורים קפואים ומנורה של 7 נרות
+# מקור: שמות כה,לז "ועשית את נרתיה שבעה"; רמב"ם בית הבחירה ג,ב (ששת הקנים – "שלשה מצד זה ושלשה מצד זה"),
+# ג,ז ("שבעת נרותיה מעכבין זה את זה") – אומת מול data/texts (ג,א עוסק בצורת המנורה – גביעים, כפתורים ופרחים);
+# החלטת מיכאל: מנורה 7 נרות 3+1+3. אזור קפוא זז עם המצלמה כגוף קשיח אחד, אבל לא מהבהב, לא מקבל עשן/גצים/קרניים.
+def crop16(im, w, h, interp=cv2.INTER_AREA):
+    """חיתוך מרכזי ליחס w:h ואז שינוי גודל – אותו חיתוך לתמונה ולמסכה."""
+    ih, iw = im.shape[:2]; r = w / h
+    if iw / ih > r: c = int(ih * r); im = im[:, (iw - c) // 2:(iw - c) // 2 + c]
+    else: c = int(iw / r); im = im[(ih - c) // 2:(ih - c) // 2 + c]
+    return cv2.resize(im, (w, h), interpolation=interp)
+
+
+def load_static_mask(path, w, h):
+    """png: לבן = קפוא. מוחזר 0..1 באותו חיתוך כמו --img."""
+    m = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    if m is None: raise SystemExit('מסכה לא נקראה: %s' % path)
+    return np.clip(crop16(m.astype(np.float32) / 255, w, h, cv2.INTER_LINEAR), 0, 1)
+
+
+def lamp_clusters(img, box):
+    """ספירת נרות בתוך box=(x0,y0,x1,y1): הפיקסלים הבהירים ביותר (סף יחסי), ברצועה העליונה – שם הנרות, שכן כל הקנים
+    "עולין כנגד גבה המנורה" (רמב"ם בית הבחירה ג,י) – מוטלים על ציר x ומקובצים. מחזיר רשימת (x_from, x_to, משקל)."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, img.shape[1]), min(img.shape[0], y1)
+    if x1 - x0 < 8 or y1 - y0 < 8: return []
+    c = img[y0:y1, x0:x1]
+    if c.dtype != np.uint8: c = np.clip(c * 255, 0, 255).astype(np.uint8)
+    v = cv2.cvtColor(c, cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32) / 255
+    thr = max(0.62, float(np.quantile(v, 0.995)) * 0.88)
+    ys, xs = np.nonzero(v >= thr)
+    if len(xs) == 0: return []
+    band = max(4, int(0.07 * (y1 - y0)))
+    sel = ys <= ys.min() + band
+    prof = np.bincount(xs[sel], minlength=x1 - x0)
+    k = max(3, int(round(0.02 * (x1 - x0))))
+    occ = cv2.morphologyEx((prof > 0).astype(np.uint8)[None], cv2.MORPH_CLOSE, np.ones((1, k), np.uint8))[0] > 0
+    cl, s = [], None
+    for i, o in enumerate(list(occ) + [False]):
+        if o and s is None: s = i
+        if not o and s is not None: cl.append((s + x0, i + x0, int(prof[s:i].sum()))); s = None
+    if not cl: return []
+    med = float(np.median([q[2] for q in cl]))
+    return [q for q in cl if q[2] >= 0.2 * med]
+
+
+def count_lamps(img, box):
+    return len(lamp_clusters(img, box))
+
+
+def detect_menorah(img):
+    """--protect menorah: מחפש שורה של 7 נקודות בהירות במרווחים כמעט שווים ובגובה אחד (ראשי הקנים/הנרות).
+    מחזיר box=(x0,y0,x1,y1) של המנורה (מן הנרות ועד הבסיס בקירוב), או None."""
+    h, w = img.shape[:2]
+    i8 = img if img.dtype == np.uint8 else np.clip(img * 255, 0, 255).astype(np.uint8)
+    v = cv2.cvtColor(i8, cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32) / 255
+    thr = max(0.62, float(np.quantile(v, 0.997)) * 0.9)
+    n, lab, st, cen = cv2.connectedComponentsWithStats((v >= thr).astype(np.uint8))
+    pts = sorted((cen[i][0], cen[i][1], st[i, 4]) for i in range(1, n) if 2 <= st[i, 4] <= 0.002 * h * w)
+    groups = []
+    for x, y, a in pts:
+        for g in groups:
+            if abs(g[0] - x) < 0.008 * w and abs(g[1] - y) < 0.02 * h:
+                A = g[2] + a; g[0] = (g[0] * g[2] + x * a) / A; g[1] = (g[1] * g[2] + y * a) / A; g[2] = A; break
+        else: groups.append([x, y, a])
+    best = None
+    for g in groups:
+        row = sorted(q for q in groups if abs(q[1] - g[1]) < 0.03 * h)
+        for i in range(len(row) - 6):
+            r = row[i:i + 7]; xs = np.array([q[0] for q in r]); ysr = np.array([q[1] for q in r]); d = np.diff(xs)
+            if d.max() > 0.08 * w or d.min() < 3: continue
+            cvar = d.std() / d.mean()
+            if cvar > 0.12 or ysr.std() > 0.3 * d.mean(): continue
+            # ניגוד: הנקודות בולטות מעל הסביבה (לא מרקם אבן בהיר)
+            bx = (int(xs[0] - d.mean()), int(ysr.min() - d.mean()), int(xs[-1] + d.mean()), int(ysr.max() + 3 * d.mean()))
+            patch = v[max(bx[1], 0):bx[3], max(bx[0], 0):bx[2]]
+            if patch.size == 0 or float(np.median(patch)) > thr - 0.15: continue
+            if best is None or cvar < best[0]: best = (cvar, xs, ysr, d.mean())
+    if best is None: return None
+    _, xs, ysr, sp = best
+    span = xs[-1] - xs[0]
+    return (int(max(0, xs[0] - sp)), int(max(0, ysr.min() - 0.8 * sp)), int(min(w, xs[-1] + sp)),
+            int(min(h, ysr.max() + 1.5 * span + sp)))
+
+
+def menorah_mask(img, disp, box):
+    """מסכה למנורה בתוך box: הפיקסלים שקרובים לפחות כמו ראשי הנרות (לפי העומק), מורחבים, ועוד הרצועה העליונה של הנרות."""
+    h, w = disp.shape; x0, y0, x1, y1 = box
+    m = np.zeros((h, w), np.float32)
+    top = disp[y0:min(y1, y0 + max(6, (y1 - y0) // 8)), x0:x1]
+    ref = float(np.quantile(top, 0.5)) if top.size else 0.0
+    sub = (disp[y0:y1, x0:x1] >= ref - 0.06).astype(np.uint8)
+    if sub.mean() > 0.92 or sub.mean() < 0.05: sub[:] = 1      # העומק לא מבחין – כל המלבן
+    m[y0:y1, x0:x1] = cv2.dilate(sub, np.ones((7, 7), np.uint8))
+    m[y0:y0 + max(6, (y1 - y0) // 6), x0:x1] = 1
+    return cv2.GaussianBlur(m, (0, 0), 1.5)
+
+
+def rigidify(disp, static):
+    """כל רכיב קפוא זז כגוף אחד: העומק שלו = החציון שלו (עם מעבר רך בשוליים), כך שגבול שכבה לא "חותך" את המנורה."""
+    if static is None or static.max() < 0.5: return disp
+    n, lab = cv2.connectedComponents((static > 0.5).astype(np.uint8))
+    flat = disp.copy()
+    for i in range(1, n):
+        sel = lab == i
+        flat[sel] = float(np.median(disp[sel]))
+    flat = np.where(static > 0.5, flat, disp)
+    a = np.clip(cv2.GaussianBlur(cv2.dilate((static > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 2) * 1.6, 0, 1)
+    a = np.maximum(a, (static > 0.5).astype(np.float32))
+    return (disp * (1 - a) + flat * a).astype(np.float32)
+
+
+# ---------------------------------------------------------------- T-464: אין דם
+RED_MAX = 0.002      # שבר מן הפריים: אדום רווי חדש שהאפקטים הוסיפו מעבר לזה – FAIL
+
+
+def red_mask(img):
+    """אדום רווי: גוון 0–8° (וגם 352–360°, אדום-ארגמן כהה), רוויה > 0.7, ולא שחור. img: BGR uint8 או float 0..1."""
+    i8 = img if img.dtype == np.uint8 else np.clip(img * 255, 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(i8, cv2.COLOR_BGR2HSV)
+    hue, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    return ((hue <= 4) | (hue >= 176)) & (s > 178) & (v > 50)
+
+
+def red_growth(src, out):
+    """שבר הפיקסלים שהם אדום רווי ב-out ואינם (גם לא בשכנות של 3 פיקסלים) אדום רווי ב-src."""
+    rs = cv2.dilate(red_mask(src).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    return float((red_mask(out) & ~rs).mean())
+
+
 # ---------------------------------------------------------------- שכבות + inpainting
+def resize_n(a, size, interp):
+    """cv2.resize עד 4 ערוצים; מעבר לזה – בחלקים (צבע + אש + קפוא + עומק = 6 ערוצים)."""
+    if a.ndim == 2 or a.shape[2] <= 4: return cv2.resize(a, size, interpolation=interp)
+    return np.dstack([cv2.resize(a[..., i:i + 3], size, interpolation=interp).reshape(size[1], size[0], -1)
+                      for i in range(0, a.shape[2], 3)])
+
+
 def build_layers(img, disp, n=4, extra=None):
     """מחזיר רשימת (color[h,w,C], alpha[h,w], disp_layer[h,w]) מן הרחוק אל הקרוב.
     בכל שכבה, מה שמאחורי השכבות הקרובות ממולא ב-inpaint (ברזולוציה מוקטנת), כך שתזוזה חושפת רקע ולא חור."""
@@ -119,7 +262,7 @@ def build_layers(img, disp, n=4, extra=None):
         th = [-1.0] + [lo + (hi - lo) * k / n for k in range(1, n)] + [1.01]
     layers = []
     sc = 0.25
-    small = cv2.resize(chans, (int(w * sc), int(h * sc)), interpolation=cv2.INTER_AREA)
+    small = resize_n(chans, (int(w * sc), int(h * sc)), cv2.INTER_AREA)
     if small.ndim == 2: small = small[..., None]
     for k in range(n):
         nearer = (disp >= th[k + 1]).astype(np.uint8)
@@ -133,7 +276,7 @@ def build_layers(img, disp, n=4, extra=None):
                 if p8.shape[2] < 3: p8 = np.dstack([p8] + [p8[..., :1]] * (3 - p8.shape[2]))
                 r = cv2.inpaint(p8, m_s, 6, cv2.INPAINT_TELEA).astype(np.float32) / 255
                 fill[..., c:c + 3] = r[..., :part.shape[2]]
-            fill = cv2.resize(fill, (w, h), interpolation=cv2.INTER_CUBIC)
+            fill = resize_n(fill, (w, h), cv2.INTER_CUBIC)
             if fill.ndim == 2: fill = fill[..., None]
             soft = cv2.GaussianBlur(nearer.astype(np.float32), (0, 0), 2)[..., None]
             col = col * (1 - soft) + fill.reshape(col.shape) * soft
@@ -292,11 +435,7 @@ class Particles:
 # ---------------------------------------------------------------- שוט
 def load_img(path, w, h):
     im = cv2.imread(path, cv2.IMREAD_COLOR).astype(np.float32) / 255
-    # חיתוך ליחס 16:9 ואז שינוי גודל
-    ih, iw = im.shape[:2]; r = w / h
-    if iw / ih > r: c = int(ih * r); im = im[:, (iw - c) // 2:(iw - c) // 2 + c]
-    else: c = int(iw / r); im = im[(ih - c) // 2:(ih - c) // 2 + c]
-    return cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA)
+    return crop16(im, w, h)      # חיתוך ליחס 16:9 ואז שינוי גודל (אותו חיתוך כמו --mask_static)
 
 
 def get_depth(spec, img):
@@ -309,11 +448,30 @@ def get_depth(spec, img):
 
 
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
-                subframes=2, rays_src=None, emit=None):
-    """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, embers, rays, smoke, dust, shake, grain."""
+                subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
+                red_max=RED_MAX, lens=None):
+    """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, dust, shake, grain.
+    static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
+    (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
+    lens: מילון אפשרויות ל-film_lens.apply (ערפל אווירי, מיקוד, הילה) – ראה tools/film_lens.py."""
     h, w = img.shape[:2]
-    fm = fire_mask(img) if ({'fire', 'embers', 'rays'} & set(fx)) else np.zeros((h, w), np.float32)
-    layers = build_layers(img, disp, layers_n, extra=fm)
+    rep = report if report is not None else {}
+    rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames)
+    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays'} & set(fx)) else np.zeros((h, w), np.float32)
+    if static is not None:
+        static = np.clip(static.astype(np.float32), 0, 1)
+        disp = rigidify(disp, static)
+        fm = fm * (1 - np.clip(cv2.dilate(static, np.ones((9, 9), np.uint8)) * 1.5, 0, 1))   # אין גצים/הבהוב מן המנורה
+    else:
+        static = np.zeros((h, w), np.float32)
+    if flames and flame_box is None and static.max() > 0.5:
+        ys, xs = np.nonzero(static > 0.5); flame_box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    if flames and flame_box is not None:
+        n0 = count_lamps(img, flame_box)
+        rep['flames_source'] = n0
+        if n0 != flames:
+            rep['flames_bad'].append((-1, n0))      # תמונת המקור עצמה – לא 7
+    layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp]))
     W = Warper(w, h)
     em = Particles('embers', 140, w, h, disp, fm, seed) if 'embers' in fx else None
     du = Particles('dust', 260, w, h, disp, fm, seed) if 'dust' in fx else None
@@ -345,10 +503,15 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             c = W.composite(layers, cam); acc = c if acc is None else acc + c
         acc /= len(cams); cam = cams[-1]
         col, m = acc[..., :3], acc[..., 3]
+        k_st = np.clip(acc[..., 4], 0, 1)[..., None]; dwarp = acc[..., 5]
+        base = col.copy()
         light = None
-        if 'fire' in fx:
+        if 'fire' in fx or 'fire_soft' in fx:
             nf = noise_field(h, w, ts * 2.2, seed, scale=40)
-            fl = 1 + 0.45 * (nf - 0.5) * 2 * m + 0.10 * math.sin(ts * 9.1) * m
+            if 'fire_soft' in fx:   # T-460: נרות המנורה – הבהוב עדין שלעולם אינו מכבה נר (רצפה 0.9)
+                fl = np.maximum(1 + 0.10 * (nf - 0.5) * 2 * m + 0.03 * math.sin(ts * 9.1) * m, 0.9)
+            else:
+                fl = 1 + 0.45 * (nf - 0.5) * 2 * m + 0.10 * math.sin(ts * 9.1) * m
             col = col * fl[..., None]
             glow = cv2.GaussianBlur(m, (0, 0), 35) * (0.85 + 0.25 * math.sin(ts * 5.3) + 0.15 * (nf.mean() - 0.5))
             col = col + glow[..., None] * np.array([0.05, 0.16, 0.34], np.float32)
@@ -371,13 +534,32 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             em.draw(part, W, ts, 1 / fps, cam_at(move, max(f - 1, 0) / max(N - 1, 1), amp, shake, seed, w), cam)
         if part.any():
             col = col + cv2.GaussianBlur(part, (0, 0), 1.6) * 1.4 + cv2.GaussianBlur(part, (0, 0), 6) * 0.8
+        if lens:
+            import film_lens
+            col = film_lens.apply(col, dwarp, ts, dur, lens, seed=seed, static=k_st[..., 0])
         col = col * vig
         if gain is None:     # T-459: שמירת החשיפה של המקור – מקדם קבוע מן הפריים הראשון (בלי "נשימת" חשיפה)
             gain = float(np.clip(src_mean / max(float(col.mean()), 1e-4), 1.0, 1.6))
         col = col * gain
+        if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אפקטים
+            col = col * (1 - k_st) + base * vig * gain * k_st
         g = rng.normal(0, 0.018, (h // 2, w // 2)).astype(np.float32)
         col = col + cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * (0.4 + 0.6 * (1 - col.mean(axis=2, keepdims=True)))
-        yield np.clip(col * 255, 0, 255).astype(np.uint8)
+        out8 = np.clip(col * 255, 0, 255).astype(np.uint8)
+        # T-464: אין דם – אדום רווי חדש שהאפקטים הוסיפו (מול אותו פריים בלי אפקטים)
+        rg = red_growth(np.clip(base * vig * gain * 255, 0, 255).astype(np.uint8), out8)
+        rep['red_max_seen'] = max(rep['red_max_seen'], rg)
+        if rg > red_max: rep['red_bad'].append((f, round(rg, 5)))
+        # T-462: 7 נרות בכל פריים
+        if flames and k_st.max() > 0.5:
+            ys, xs = np.nonzero(k_st[..., 0] > 0.5)
+            nb = count_lamps(out8, (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+            if nb != flames: rep['flames_bad'].append((f, nb))
+        elif flames and flame_box is not None:
+            nb = count_lamps(out8, flame_box)
+            if nb != flames: rep['flames_bad'].append((f, nb))
+        rep['frames'] += 1
+        yield out8
 
 
 def render_before(img, dur=6.0, fps=25, move='dolly_in'):
@@ -414,15 +596,54 @@ def main(argv=None):
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--rays_src', default=None)
     ap.add_argument('--lut', default=None); ap.add_argument('--out', required=True)
     ap.add_argument('--before', default=None); ap.add_argument('--depth_png', default=None, help='שמירת מפת העומק לבדיקה')
+    # T-462 / T-464 / T-465
+    ap.add_argument('--mask_static', default=None, help='png: לבן = אזור קפוא (מנורה, כהנים) – זז עם המצלמה כגוף אחד, בלי אפקטים')
+    ap.add_argument('--protect', default='', help='menorah – איתור אוטומטי של המנורה (7 ראשי קנים בשורה) והקפאתה; גם בודק 7 נרות')
+    ap.add_argument('--flames', type=int, default=None, help='מספר הנרות הנדרש בכל פריים (ברירת מחדל עם --protect menorah: 7)')
+    ap.add_argument('--red_max', type=float, default=RED_MAX, help='אין דם: שבר מרבי של אדום רווי חדש שהאפקטים הוסיפו')
+    ap.add_argument('--lens', default='', help='T-465 עדשה קולנועית: haze,focus,bloom,ca,weave או "all" (tools/film_lens.py)')
+    ap.add_argument('--focus', default=None, help='מיקוד נודד: d0,d1 (disparity 0..1 בתחילת השוט ובסופו; ברירת מחדל אוטומטית)')
+    ap.add_argument('--report', default=None, help='כתיבת דוח הבדיקות ל-json')
     A = ap.parse_args(argv)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
     if A.depth_png: cv2.imwrite(A.depth_png, (disp * 255).astype(np.uint8))
     fx = [x for x in A.fx.split(',') if x]
     rs = tuple(float(v) for v in A.rays_src.split(',')) if A.rays_src else None
-    n = write_video(render_shot(img, disp, None, A.move, fx, A.dur, A.fps, A.amp, A.seed, A.layers, A.subframes, rs),
+    static = load_static_mask(A.mask_static, A.w, A.h) if A.mask_static else None
+    flames, box = A.flames, None
+    if 'menorah' in A.protect.split(','):
+        box = detect_menorah(img)
+        if box is None:
+            raise SystemExit('FAIL: --protect menorah – המנורה (7 ראשי קנים בשורה) לא אותרה; יש לספק --mask_static')
+        mm = menorah_mask(img, disp, box)
+        static = mm if static is None else np.maximum(static, mm)
+        flames = flames or 7
+        print('מנורה אותרה: box=%s' % (box,))
+    lens = None
+    if A.lens:
+        import film_lens
+        lens = film_lens.parse(A.lens, A.focus, disp)
+    rep = {}
+    n = write_video(render_shot(img, disp, None, A.move, fx, A.dur, A.fps, A.amp, A.seed, A.layers, A.subframes, rs,
+                                static=static, flames=flames, flame_box=None, report=rep, red_max=A.red_max, lens=lens),
                     A.out, A.w, A.h, A.fps, A.lut)
-    print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s)' % (A.img, A.out, n, A.depth, A.move, ','.join(fx)))
+    print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
+        A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
+    fails = []
+    if flames:
+        print('נרות: נדרש %d, במקור %s, פריימים חריגים %d' % (flames, rep.get('flames_source'), len(rep['flames_bad'])))
+        if rep['flames_bad']: fails.append('מספר הנרות אינו %d: %s' % (flames, rep['flames_bad'][:6]))
+    print('אין דם: אדום רווי חדש מרבי %.4f%% (סף %.2f%%)' % (rep['red_max_seen'] * 100, A.red_max * 100))
+    if rep['red_bad']: fails.append('אפקט הוסיף אדום רווי (נראה כדם) ב-%d פריימים' % len(rep['red_bad']))
+    if A.report:
+        import json
+        json.dump(dict(rep, fails=fails, img=os.path.basename(A.img), fx=fx, lens=A.lens), open(A.report, 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
+    if fails:
+        bad = os.path.splitext(A.out)[0] + '.FAIL.mp4'
+        os.replace(A.out, bad)
+        raise SystemExit('FAIL: ' + ' | '.join(fails) + ' → ' + bad)
     if A.before:
         write_video(render_before(img, A.dur, A.fps, A.move), A.before, A.w, A.h, A.fps, A.lut)
         print('before →', A.before)
