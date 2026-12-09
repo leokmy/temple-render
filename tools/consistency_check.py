@@ -299,8 +299,10 @@ if not A.no_model and os.path.exists(A.blend):
         b0, b1 = bb(mu); segs = profile(mu, b0[0], b1[0], 45.0)
         treads = [round(w, 2) for w, z in segs]
         land = [w for w in treads if w > 2]
-        probe('M133', 'מעלות האולם – רובד ביניים', None if len(land) < 2 else min(land[:-1]), tol=0.06, how='פרופיל ray_cast ממזרח למערב: דריכות %s' % treads)
-        probe('M134', 'מעלות האולם – הרובד העליון', None if not land else land[-1], tol=0.06, how='הרובד המערבי ביותר')
+        # v52 (T-520): M133/M134 – דעת המשנה כנוסח ברטנורא, לא במודל (רמב"ם ו,ד: בלי רובדים). בודקים שאין רובדים ושכל מדרך חצי אמה.
+        probe('M039', 'מעלות האולם – אין רובדים (רמב"ם ו,ד)', float(len(land)), expected=0.0, tol=0.01, how='פרופיל ray_cast ממזרח למערב: דריכות %s' % treads)
+        small = [w for w in treads if w <= 2]
+        probe('M039', 'מעלות האולם – שלח המדרך המרבי (חצי אמה)', max(small) if small else None, expected=0.5, tol=0.06, how='המדרך הרחב ביותר')
     du = find('duchan__m_ffffff')
     if du:
         b0, b1 = bb(du); segs = profile(du, b0[0] - 0.5, b1[0] + 0.5, 45.0)

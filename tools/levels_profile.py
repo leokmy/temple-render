@@ -135,10 +135,11 @@ if mu:
     C.measure('L11', 'מעלות האולם – עומק מזרח-מערב', None if not ub else mu['x_east'] - ub[1][0], CAT.v('M039'), TOL_L, 'M039', CAT.src('M039'),
               note='מן המעלה הראשונה עד פני האולם')
     tr = mu['treads'] + ([round(mu['x_west'] - ub[1][0], 3)] if ub else [])
-    want = [1, 1, 3] * 3 + [1, 1, 4]
-    ok = len(tr) == len(want) and all(abs(p - q) <= TOL_L for p, q in zip(tr, want))
-    C.flag('L11b', 'מעלות האולם – סדר המשטחים', ok, 'נמדד %s (נדרש: אמה אמה ורובד שלש ×3, והעליון ארבע)' % ','.join(f2(t) for t in tr),
-           'M039', 'מידות ג,ו (הלשון לא אומתה מול ספריא בסבב זה)', status='PASS' if ok else 'WARN')
+    tr = [t for t in tr if t > 0.05]              # v52: המדרך העליון מגיע עד פני האולם – אין שארית
+    # v52 (T-520): כרמב"ם בית הבחירה ו,ד – "רום כל מעלה חצי אמה ושלחה חצי אמה", בלי רובדים (עד v51: אמה אמה ורובד 3 ×3, ו-4)
+    ok = len(tr) in (11, 12) and all(abs(p - 0.5) <= TOL_L for p in tr)
+    C.flag('L11b', 'מעלות האולם – שלח כל מעלה חצי אמה, בלי רובדים', ok, 'נמדד %s (נדרש: 12 × חצי אמה)' % ','.join(f2(t) for t in tr),
+           'M039', 'רמב"ם בית הבחירה ו,ד (אומת – data/texts); דעה אחרת: מידות ג,ו כנוסח ברטנורא (M133/M134 – לא במודל)', status='PASS' if ok else 'WARN')
 LV['heichal'] = lev('L12', 'רצפת ההיכל', X_HE - 10, 'M042')
 LV['ulam'] = lev('L13', 'רצפת האולם', X_HE + 9.5, 'M042', CAT.v('M042'), CAT.src('M042') + ' (שווה להיכל)')
 

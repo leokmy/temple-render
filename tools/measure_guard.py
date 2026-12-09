@@ -40,7 +40,10 @@ for nm in ['menorah__m_e0a82a_0.90_0.24_','shulchan__m_e0a82a_0.90_0.24_','mzaha
 o=bpy.data.objects['yesod__m_ffffff_0.00_1.00_tex']; vs=[o.matrix_world@v.co for v in o.data.vertices]
 chk('yesod full along north (max y)',max(v.y for v in vs),AY+16,'Middot 3,1'); chk('yesod full along west (min x)',min(v.x for v in vs),-87.0,'Middot 3,1')
 mn,mx=bb('kevesh__m_ffffff_0.00_1.00_tex'); chk('kevesh on the ground 30',AY-16-mn[1],30,'Rambam BH 2,13')
-o=bpy.data.objects['maalotUlam__m_ffffff_0.00_0.70_tex']; mn,mx=bb(o.name); chk('ulam steps depth (12 steps, 3 landings)',mx[0]-mn[0],21,'Middot 3,6'); chk('ulam steps rise total',mx[2]-mn[2],6,'Middot 3,6')
+o=bpy.data.objects['maalotUlam__m_ffffff_0.00_0.70_tex']; mn,mx=bb(o.name); chk('ulam steps depth (12 steps x 1/2 amah, no landings; v52 T-520)',mx[0]-mn[0],6,'Rambam BH 6,4 (other view: Middot 3,6 per Bartenura - 21)')
+zs=sorted(set(round((o.matrix_world@p.center).z,3) for p in o.data.polygons if (o.matrix_world.to_3x3()@p.normal).z>0.9)); chk('ulam steps: 12 treads',len(zs),12,'Rambam BH 6,4')
+tw=[round(max((o.matrix_world@o.data.vertices[i].co).x for i in p.vertices)-min((o.matrix_world@o.data.vertices[i].co).x for i in p.vertices),3) for p in o.data.polygons if (o.matrix_world.to_3x3()@p.normal).z>0.9]; chk('ulam steps: widest tread (shelach 1/2)',max(tw),0.5,'Rambam BH 6,4 "veshilcha chatzi amah"')
+_y1,_y2=bb('yesod__m_ffffff_0.00_1.00_tex'); chk('flat floor between altar and ulam steps (22-6)',_y1[0]-mx[0],16,'Rambam BH 5,12 + 6,4 (M144)'); chk('ulam steps rise total',mx[2]-mn[2],6,'Middot 3,6; Rambam BH 6,4')
 for nm in ['nikanor_door_N','nikanor_door_S']:
     d=bpy.data.objects[nm]; ok=d.data.materials[0].name=='corinthian_bronze'; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor door copper',nm,d.data.materials[0].name,'| Yoma 38a; Middot 2,3')
     mn,mx=bb(nm); chk('Nikanor door on threshold z',mn[2],13.5,'Middot 2,5 (15 steps = 7.5)')
