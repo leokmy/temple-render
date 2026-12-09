@@ -1,0 +1,223 @@
+{
+ "id": "nituach_hatamid",
+ "title": "ניתוח התמיד והולכת האיברים לכבש",
+ "parent": "tamid_shel_shachar",
+ "aliases": [
+  "הפשט ונתוח",
+  "הפשט וניתוח",
+  "הולכת האיברים",
+  "האיברים על הכבש",
+  "מליחת האיברים",
+  "הפייס השני"
+ ],
+ "model_objects": [],
+ "image": null,
+ "summary": "אחר השחיטה מפשיטים את התמיד ומנתחים אותו לנתחיו (ויקרא א,ו).\nאת האיברים מוליכים הכהנים שזכו בהם בפייס השני, כל אחד חלקו בידו.\nנותנים אותם מחצי הכבש ולמטה, במערבו, ומולחים אותם (תמיד ד,ג).\nמשם יורדים ללשכת הגזית; העלאת האיברים למזבח – בפייס אחר.\nמקור: תמיד ג,א; ד,ב–ג; רמב\"ם מעשה הקרבנות ו; תמידין ומוספין ו,ד.",
+ "measures": [
+  "M033",
+  "M034",
+  "M037"
+ ],
+ "role": "תחנה 16 בסדר התמיד: הפשט, ניתוח והולכת תשעת החלקים אל הכבש. בהדמיה – בלי דם (החלטת מיכאל), הכהנים בלי פנים מזוהות.",
+ "segula": {
+  "label": "מדרש/קבלה",
+  "items": [
+   {
+    "text": "רעיא מהימנא: הפשט העולה וניתוחה לנתחיה – האיברים מכפרים על איברי גופו ונפשו של האדם.",
+    "quote_short": "הֵם כַּפָּרַת אֵיבְרֵי הַגּוּף שֶׁלּוֹ וְנַפְשׁוֹ",
+    "source_ref": "זוהר ח\"ג, בהר, מאמר ז, פסקה י (קי.) – תרגום עברי (רעיא מהימנא)",
+    "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Behar&e=7&s=10"
+   }
+  ]
+ },
+ "chain": [
+  {
+   "level": "פסוק",
+   "ref": "ויקרא א,ו",
+   "point": "מצות הפשט העולה וניתוחה.",
+   "quote_short": "וְהִפְשִׁיט אֶת הָעֹלָה וְנִתַּח אֹתָהּ לִנְתָחֶיהָ",
+   "quote_from": "ממלכת הזוהר – בהר מאמר ז פסקה י (לשון המקרא כמובא בתרגום)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Behar&e=7&s=10"
+  },
+  {
+   "level": "פסוק",
+   "ref": "ויקרא א,ז–ט",
+   "point": "עריכת הנתחים על העצים והקטרתם – אחרי ההולכה לכבש. [לשון הפסוקים לא צוטטה – לא אומת בסבב]",
+   "url": null
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ג,א",
+   "point": "בפייס מי מעלה איברים לכבש – תשעה חלקים; עם ארבע העבודות שלפניהם – שלושה עשר כהנים (הספירה בברטנורא).",
+   "quote_short": "מי מעלה איברים לכבש, הראש והרגל, ושתי הידים, העוקץ והרגל, החזה והגרה, ושתי דפנות, והקרביים",
+   "quote_from": "ויקיטקסט – משנה תמיד ג (נוסח הרמב\"ם); data/lashon_verified.json",
+   "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ד,ב",
+   "point": "תולה, מפשיט עד החזה, חותך את הראש ונותנו למי שזכה בו; אינו שובר את הרגל.",
+   "quote_short": "היה מפשיט ויורד עד שהוא מגיע לחזה",
+   "quote_from": "mishnah.org – תמיד ד,ב; data/lashon_verified.json",
+   "url": "https://mishnah.org/?p=2635"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ד,ג",
+   "point": "הכהנים מוליכים את האיברים ונותנים אותם בחצי הכבש התחתון, בצדו המערבי, ומולחים.",
+   "quote_short": "הלכו ונתנום מחצי כבש ולמטה במערבו ומלחום",
+   "quote_from": "he.chabad.org – בבלי תמיד לא,ב; data/lashon_verified.json",
+   "url": "https://he.chabad.org/library/article_cdo/aid/5465094"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא כה,א",
+   "point": "הפייסות בלשכת הגזית – הפייס במזרחה, וזקן יושב במערבה; הפייס השני קובע את מי שמוליכים את האיברים.",
+   "quote_short": "פייס במזרחה, וזקן יושב במערבה",
+   "quote_from": "daf-yomi.com – יומא כה; data/lashon_verified.json",
+   "url": "https://files.daf-yomi.com/files/klali/lehahamik/mahori/yoma-25.pdf"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא כה,ב–כו,א",
+   "point": "בסוגיה נידון סדר הולכת האיברים ומקומם בהולכה; לשון הסוגיה לא נקראה בסבב – לא אומת. אין כאן ייחוס לתנא מסוים.",
+   "url": null
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "מעשה הקרבנות ו,א",
+   "point": "העולה: מפשיט, מנתח ומקטיר את כל הנתחים על המזבח.",
+   "quote_short": "וּמַפְשִׁיט וּמְנַתֵּחַ וּמַקְטִיר כָּל הַנְּתָחִים עַל גַּבֵּי הַמִּזְבֵּחַ",
+   "quote_from": "y2jcpa.github.io – נבדק לילה כ (סוכן ד); מספור ההלכות לפי האתר",
+   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/sacrificial-procedure/6/"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "מעשה הקרבנות ו,ד",
+   "point": "מוליכים את כל הנתחים לכבש ומולחים אותם שם.",
+   "quote_short": "מוֹלִיכִין אֶת כָּל הַנְּתָחִים לַכֶּבֶשׁ וּמוֹלְחִין אוֹתָם שָׁם",
+   "quote_from": "y2jcpa.github.io – נבדק לילה כ (סוכן ד)",
+   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/sacrificial-procedure/6/"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "מעשה הקרבנות ו,ה",
+   "point": "כיצד מנתחים את העולה – מפשיט עד שמגיע לחזה (כמשנה תמיד ד,ב).",
+   "quote_short": "כֵּיצַד מְנַתְּחִין אֶת הָעוֹלָה ... וּמַפְשִׁיט עַד שֶׁהוּא מַגִּיעַ לֶחָזֶה",
+   "quote_from": "y2jcpa.github.io – נבדק לילה כ (סוכן ד)",
+   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/sacrificial-procedure/6/"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "מעשה הקרבנות ו,יא–יב",
+   "point": "סדר ההולכה: הראשון – הראש והרגל, הראש בימינו; השני – שתי הידיים; וכן הלאה (הלכות יג–יח).",
+   "quote_short": "הָרִאשׁוֹן בָּרֹאשׁ וּבָרֶגֶל. הָרֹאשׁ בִּימִינוֹ",
+   "quote_from": "y2jcpa.github.io – נבדק לילה כ (סוכן ד)",
+   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/sacrificial-procedure/6/"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "תמידין ומוספין ו,ד",
+   "point": "אחרי שמעלים את האיברים לכבש מתכנסים כולם ללשכת הגזית.",
+   "quote_short": "ואחר שמעלין האיברים לכבש מתכנסין כולם ללשכת הגזית",
+   "quote_from": "chabad.org – תמידין ומוספין ו; data/lashon_verified.json (לילה יט)",
+   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027"
+  },
+  {
+   "level": "פוסקים",
+   "ref": "נושאי כלים על מעשה הקרבנות ו",
+   "point": "כסף משנה ומשנה למלך – לא נקראו בסבב (לא אומת); לא נכתב בשמם דבר.",
+   "url": null
+  },
+  {
+   "level": "הכרעה",
+   "ref": "המודל; M033, M034, M037; data/avoda_path.json (תחנה 16 – evarim_kevesh)",
+   "point": "האיברים מונחים בחצי התחתון של הכבש בצדו המערבי (צד הירידה – M037); בלי דם ובלי פנים מזוהות; תשעת החלקים כסדר המשנה והרמב\"ם ו,יא–יח.",
+   "url": null
+  }
+ ],
+ "disputes": [],
+ "halachot": [
+  {
+   "title": "הכבש – מקום הנחת האיברים",
+   "entry_id": "kevesh"
+  },
+  {
+   "title": "הפייס – מי זוכה באיברים",
+   "entry_id": "payis"
+  },
+  {
+   "title": "שחיטת התמיד – העבודה שלפני",
+   "entry_id": "shechitat_hatamid"
+  },
+  {
+   "title": "לשכת הגזית – לשם יורדים אחר כך",
+   "entry_id": "lishkat_hagazit"
+  },
+  {
+   "title": "מליחת האיברים",
+   "text": "מוליכים את כל הנתחים לכבש ומולחים אותם שם.",
+   "ref": "רמב\"ם מעשה הקרבנות ו,ד"
+  },
+  {
+   "title": "אין שוברים את הרגל",
+   "text": "אינו שובר את הרגל, אלא נוקבו מתוך ערכובו ותולה בו.",
+   "ref": "תמיד ד,ב"
+  }
+ ],
+ "related": [
+  "kevesh",
+  "shechitat_hatamid",
+  "payis",
+  "beit_hamitbechayim",
+  "tamid_shel_shachar",
+  "lishkat_hagazit",
+  "mizbeach",
+  "maarachot",
+  "shulchanot_hakevesh",
+  "hatavat_hanerot"
+ ],
+ "sources_checked": [
+  {
+   "ref": "ויקרא א,ו",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Behar&e=7&s=10",
+   "access": "נבדק – ממלכת הזוהר (בהר מאמר ז פסקה י, לשון הפסוק בתרגום)"
+  },
+  {
+   "ref": "משנה תמיד ג,א; ד,ב; ד,ג",
+   "url": "https://mishnah.org/?p=2635",
+   "access": "נבדק – data/lashon_verified.json (mishnah.org, ויקיטקסט, he.chabad.org)"
+  },
+  {
+   "ref": "בבלי יומא כה,א",
+   "url": "https://files.daf-yomi.com/files/klali/lehahamik/mahori/yoma-25.pdf",
+   "access": "נבדק לילה יט – daf-yomi.com"
+  },
+  {
+   "ref": "רמב\"ם מעשה הקרבנות ו",
+   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/sacrificial-procedure/6/",
+   "access": "נבדק לילה כ (סוכן ד) – y2jcpa.github.io; המספור לפי האתר"
+  },
+  {
+   "ref": "רמב\"ם תמידין ומוספין ו,ד",
+   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027",
+   "access": "נבדק לילה יט – chabad.org"
+  },
+  {
+   "ref": "בבלי יומא כה,ב–כו,א; ויקרא א,ז–ט",
+   "url": null,
+   "access": "לא אומת – הלשון לא נקראה"
+  },
+  {
+   "ref": "mishnah.org/learn/tamid/4/3",
+   "url": null,
+   "access": "חסום בסבב (PROVENANCE_REQUIRED) – לשון ד,ג לקוחה מ-he.chabad.org"
+  }
+ ],
+ "notes": [
+  "לילה כ (סוכן ד, T-437): ערך חדש לתחנה 16. בתכנית (data/avoda_path.json) התחנה עדיין מקושרת לערך kevesh – מוצע לסוכן ב/א לשנות את entry של evarim_kevesh ל-nituach_hatamid.",
+  "אין בערך תיאור דם (החלטת מיכאל)."
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-09"
+}
