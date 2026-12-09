@@ -24,7 +24,12 @@ SKIP_NAMES = ('city__m_ffffff', 'ground_', 'part__', 'fire__', 'smoke_', 'tapuac
 INFO = [
     ('moked_lishka_tlaim', 'moked_tlaim'), ('moked_lishka_lechem', 'moked_lechem'), ('moked_lishka_avanim', 'moked_avanim'),
     ('moked_lishka_tevila', 'moked_tevila'), ('moked_door_azara', 'pishpash'), ('moked_pishpash', 'pishpash'),
-    ('moked_door_chel', 'moked_door_chel'), ('moked__', 'moked'), ('moked_rovdin', 'moked_yashen'), ('yashen_', 'moked_yashen'),  # v54 (T-560): הישנים בבית המוקד ('heichal_pishpash', 'heichal_pishpash'),
+    ('moked_door_chel', 'moked_door_chel'), ('moked__', 'moked'),
+    ('moked_tavla_', 'moked_maftechot'), ('moked_maftechot_', 'moked_maftechot'), ('tavla_open_v57_', 'moked_maftechot'),  # v57 (T-633): הטבלא והמפתחות – מידות א,ט
+    ('sefel_', 'sfalim'), ('tavla_shayish', 'sfalim'),  # v55: שני הספלים והטבלא שתחת קרן המזבח – מידות ג,ג
+    ('yashen_tavla', 'moked_maftechot'),  # v57 (T-621): הכהן הישן על הטבלא – מידות א,ט "נתן כסותו עליה, ישן לו"
+    ('moked_rovdin', 'moked_yashen'), ('yashen_', 'moked_yashen'),  # v54 (T-560): הישנים בבית המוקד
+    ('heichal_pishpash', 'heichal_pishpash'),
     ('mizbeach__', 'mizbeach'), ('yesod__', 'yesod'), ('sikra__', 'sikra'), ('kranot__', 'kranot'), ('shitin__', 'shitin'),
     ('kevesh', 'kevesh'), ('kiyor', 'kiyor'), ('maalotUlam', 'maalotUlam'), ('ulamFloor', 'ulam'), ('ulam__m_e0a82a', 'ulam_gold'),
     ('ulam__', 'ulam'), ('malterah', 'ulam'), ('gefen', 'gefen'), ('heichalDoor', 'heichalDoor'), ('heichal_door', 'heichalDoor'),
@@ -40,9 +45,11 @@ INFO = [
 ]
 KEEP_PROPS = ('title_he', 'source', 'design', 'note', 'kedusha', 'side', 'version', 'T')
 
+# v57 (T-633, סיור גרסה 41): מצב "פתוח" של הטבלא (tavla_open_v57_*) מוסתר ברינדור ומוצג רק בשוט – בסיור הוא נכנס ומוסתר במתג פתוח/סגור
+SHOW_HIDDEN = ('tavla_open_v57_',)
 keep = []
 for o in D.objects:
-    if o.type != 'MESH' or o.hide_render:
+    if o.type != 'MESH' or (o.hide_render and not o.name.startswith(SHOW_HIDDEN)):
         continue
     if any(c.name.startswith(SKIP_COLS) for c in o.users_collection):
         continue
