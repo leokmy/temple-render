@@ -17,7 +17,7 @@ src, out = args[0], args[1]
 bpy.ops.wm.open_mainfile(filepath=src)
 D = bpy.data
 
-SKIP_COLS = ('archive', 'kohen_', 'levi_', '_backup', 'heichal_vessels')
+SKIP_COLS = ('archive', 'kohen_', 'levi_', '_backup', 'heichal_vessels', 'yisrael_', 'am_yisrael')  # v51: העם – בגוש amYisrael (tools/tour_am.py)
 SKIP_NAMES = ('city__m_ffffff', 'ground_', 'part__', 'fire__', 'smoke_', 'tapuach_', 'parochet', 'archived_', 'archv')
 # info key by name prefix (longest first). Keys match info.json of the tour.
 INFO = [

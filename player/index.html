@@ -118,7 +118,7 @@ video::cue{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;backgroun
 
 <div class="wrap">
 <header><div><h1>בית המקדש · נגן הטריילר</h1><p>לחצו על נקודה מוזהבת כדי לעצור ולפתוח את הערך</p></div>
-<div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button><button class="tg" id="cutBtn" aria-pressed="false" title="חתך שני: האנימטיק של תמיד של שחר (180 ש׳), שאליו מתוזמן הפסקול">חתך: טריילר</button><button class="tg" id="sndBtn" aria-pressed="false" title="פסקול זמני מסונתז לפי מפת הקול – לא מוזיקה סופית">🔊 פסקול זמני</button></div></header>
+<div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button><button class="tg" id="cutBtn" aria-pressed="false" title="חתך שני: האנימטיק של תמיד של שחר עם הפסקול הזמני v2 (T-369, 185.6 ש׳)">חתך: טריילר</button><button class="tg" id="sndBtn" aria-pressed="false" title="פסקול זמני מסונתז לפי מפת הקול – לא מוזיקה סופית">🔊 פסקול זמני</button></div></header>
 <div class="stage" id="stage">
  <video id="v" controls playsinline preload="metadata" poster="poster.jpg"></video>
  <div class="hs-layer" id="layer"></div>
@@ -310,15 +310,16 @@ try{if(localStorage.getItem('tempTrack')==='1')setSnd(true)}catch(_){}
 
 
 /* T-394 (לילה יז): חתך שני – האנימטיק של תמיד של שחר (T-231, v41, 180 ש׳), שאליו מתוזמנים רמזי הקול והפסקול הזמני.
-   ‎?video=<קובץ> בוחר חתך; ‎?video=animatic – האנימטיק. הקובץ (5.7MB) אינו בארטיפקט עדיין: אם animatic.mp4 לא נמצא ליד הדף –
+   ‎?video=<קובץ> בוחר חתך; ‎?video=animatic – האנימטיק. הקובץ (T-369, 5.6MB) צורף לארטיפקט בלילה יט; אם animatic.mp4 לא נמצא ליד הדף –
    הודעה עם קישור לקובץ בדרייב (תיקייה 12), והפסקול הזמני ממשיך לפעול על הטריילר לפי אותו שעון. */
-const CUT={anim:'animatic.mp4',drive:'https://drive.google.com/file/d/1J_iUyLGOp-IMEZIUU65WhZCN3KoezZqw/view',name:'אנימטיק תמיד של שחר (T-231, 180 ש׳)'};
+// T-394 (לילה יט): animatic.mp4 צורף לארטיפקט – T-369, אנימטיק תמיד של שחר עם הפסקול הזמני v2 (185.6 ש׳, 5.6MB; תיקייה 12 בדרייב).
+const CUT={anim:'animatic.mp4',drive:'https://drive.google.com/file/d/1bxWM-1BXPohDjRlxHo0aWLomqacLr60F/view',name:'אנימטיק תמיד של שחר עם פסקול זמני v2 (T-369, 185.6 ש׳)'};
 var cutOn=false;
 async function hasFile(u){try{const r=await fetch(u,{method:'HEAD'});return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}catch(_){return false}}
 function cutLabel(){$('#cutBtn').textContent=cutOn?'חתך: אנימטיק':'חתך: טריילר';$('#cutBtn').setAttribute('aria-pressed',String(cutOn))}
 async function setCut(on,auto){const N=$('#cutNote');const t=V.currentTime||0;
  if(on){if(await hasFile(CUT.anim)){cutOn=true;V.src=CUT.anim;N.hidden=false;N.innerHTML=`מנגן: ${esc(CUT.name)}. הנקודות החמות ושורת השוטים שייכות לטריילר; מקרא הקול והפסקול הזמני – לאנימטיק.`;if(!auto&&!sndOn)setSnd(true)}
-  else{cutOn=false;N.hidden=false;N.innerHTML=`קובץ האנימטיק עוד לא צורף לנגן (5.7MB). אפשר לצפות בו בדרייב: <a href="${CUT.drive}" target="_blank" rel="noopener">${esc(CUT.name)}</a> · הפסקול הזמני (🔊) פועל גם כאן, לפי שעון הסרט.`}}
+  else{cutOn=false;N.hidden=false;N.innerHTML=`קובץ האנימטיק לא נטען (5.6MB). אפשר לצפות בו בדרייב: <a href="${CUT.drive}" target="_blank" rel="noopener">${esc(CUT.name)}</a> · הפסקול הזמני (🔊) פועל גם כאן, לפי שעון הסרט.`}}
  else{cutOn=false;if(!V.currentSrc.endsWith('/'+H.video))V.src=H.video;N.hidden=true;try{V.currentTime=Math.min(t,V.duration||t)}catch(_){}}
  cutLabel();layer.dataset.k='';tick()}
 $('#cutBtn').addEventListener('click',()=>setCut(!cutOn));

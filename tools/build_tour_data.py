@@ -12,18 +12,21 @@
 import json, sys, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = sys.argv[sys.argv.index('--html') + 1] if '--html' in sys.argv else None
-info_in, out = [a for i, a in enumerate(sys.argv[1:], 1) if a != '--html' and sys.argv[i - 1] != '--html'][:2]
+# גרסה 37: --bundle <קובץ> – bundle של הערכים שנבנה ב-tools/build_entries_bundle.py --out (בלי לגעת ב-entries/bundle.json); ברירת מחדל entries/bundle.json
+BUNDLE = sys.argv[sys.argv.index('--bundle') + 1] if '--bundle' in sys.argv else 'entries/bundle.json'
+info_in, out = [a for i, a in enumerate(sys.argv[1:], 1) if a not in ('--html', '--bundle') and sys.argv[i - 1] not in ('--html', '--bundle')][:2]
 os.makedirs(out, exist_ok=True)
 J = lambda p: json.load(open(os.path.join(R, p)))
 
 ap = J('data/avoda_path.json'); shots = {s['name']: s for s in J('shots/avoda_path.json')}
 # גרסה 34 (לילה טו): הערך של התחנה בסיור – ערך ייעודי כשיש כזה ב-entries/ (בזיכרון בלבד; data/avoda_path.json לא משתנה),
 # ו-more – ערכים נוספים לתחנה (כפתורים בלוח). ערך שאינו ב-entries/bundle.json – מדולג (למשל magrefa עד שייכתב).
-_B = J('entries/bundle.json'); _BIDS = set(_B['entries']) if isinstance(_B.get('entries'), dict) else {e['id'] for e in _B.get('entries', [])}
-TOUR_ENTRY = {'barkai': 'zman_hatamid', 'shechita': 'shechitat_hatamid', 'shaar_heichal': 'shaar_haheichal', 'magrefa': 'magrefa',
-              'nesachim': 'nisuch_hayayin', 'tlaim': 'tamid_shel_shachar'}
+_B = J(BUNDLE); _BIDS = set(_B['entries']) if isinstance(_B.get('entries'), dict) else {e['id'] for e in _B.get('entries', [])}
+# גרסה 37 (לילה יט): ברקאי ולשכת הטלאים – הערכים הייעודיים שכבר ב-data/avoda_path.json (barkai, lishkat_hatlaim); zman_hatamid ו-tamid_shel_shachar – ל-more.
+TOUR_ENTRY = {'shechita': 'shechitat_hatamid', 'shaar_heichal': 'shaar_haheichal', 'magrefa': 'magrefa',
+              'nesachim': 'nisuch_hayayin'}
 TOUR_MORE = {'kiyor1': ['kiyor', 'ben_katin'], 'trumat_hadeshen': ['esh_hamaaracha', 'kriat_hagever'], 'maarachot': ['esh_hamaaracha'],
-             'barkai': ['tamid_shel_shachar'], 'shaar_heichal': ['heichal'], 'shechita': ['beit_hamitbechayim', 'tamid_shel_shachar'],
+             'barkai': ['zman_hatamid', 'tamid_shel_shachar'], 'tlaim': ['tamid_shel_shachar'], 'kitot': ['beit_hamoked'], 'shaar_heichal': ['heichal'], 'shechita': ['beit_hamitbechayim', 'tamid_shel_shachar'],
              'evarim_kevesh': ['kevesh', 'shechitat_hatamid'], 'machta': ['mizbeach'], 'magrefa': ['ulam'],
              'evarim_mizbeach': ['minchat_chavitin', 'kevesh'], 'nesachim': ['ben_arza', 'mizbeach', 'minchat_chavitin'], 'shir': ['shir_shel_yom', 'ben_arza', 'duchan'],
              'birkat_kohanim': ['duchan'], 'ketoret': ['mizbach_hazahav'], 'hatava5': ['hatavat_hanerot'], 'hatava2': ['hatavat_hanerot']}
@@ -37,18 +40,35 @@ for _s in ap['stations']:
     _m = [x for x in TOUR_MORE.get(_s['key'], []) if x in _BIDS and x != _s.get('entry')]
     if _m: _s['more'] = list(dict.fromkeys(_m))
 tl = J('data/avoda_timeline.json')
+# גרסה 37: מצלמה לתחנה ששוטה אינו ב-shots/avoda_path.json (3 הכתות – TF_03_kitot_a, 9 ברקאי – TF_09_barkai_a) – מכל קובץ שוטים במאגר
+import glob as _glob
+for _p in sorted(_glob.glob(os.path.join(R, 'shots', '*.json'))):
+    try: _d = json.load(open(_p))
+    except Exception: continue
+    for _s in (_d if isinstance(_d, list) else _d.get('shots', []) if isinstance(_d, dict) else []):
+        if isinstance(_s, dict) and 'loc' in _s and 'target' in _s and _s.get('name'): shots.setdefault(_s['name'], _s)
+# ברקאי: השוט b (אל הצופה שעל החומה המזרחית, T-400) – a מביט אל האופק ומסתיר את הצופה בסיור
+TOUR_SHOT = {'barkai': 'TF_09_barkai_b'}
 ENTRY_FALLBACK = {'moked': 'beit_hamoked', 'tlaim': 'beit_hamoked'}
 st = []
 for s in ap['stations']:
-    sh = shots.get(s.get('shot') or '')
+    sh = shots.get(TOUR_SHOT.get(s['key']) or s.get('shot') or '')
     st.append({k: v for k, v in dict(
         n=s['n'], key=s['key'], title=s['title'], phase=s.get('phase'), what=s.get('what'), src=s.get('src'),
         entry=s.get('entry') or ENTRY_FALLBACK.get(s['key']), note=s.get('note'), more=s.get('more'), show=s.get('show'), text_only=s.get('text_only'),
+        lr=s.get('lashon_refs'),  # גרסה 37 (T-424): מראי המקום שלשונם טרם אומתה (tools/lashon_refs.py); [] – "לשון המקורות אומתה"
         pos=s.get('pos'), cam=({'loc': sh['loc'], 'target': sh['target']} if sh else None)).items() if v is not None})
 json.dump(dict(title=ap['title'], model=ap['model'], lashon=ap['lashon'], order_source=ap['order_source'], stations=st),
           open(os.path.join(out, 'avoda_path.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 assert [s['key'] for s in tl['stations']] == [s['key'] for s in st], 'timeline and path differ'
+# גרסה 37 ("שעון אחד"): חלון הסרט של כל תחנה – מן התכנית data/tamid_film_plan.json (שורות a/b), כך שגם 3 ו-9 (שבציר הזמן אורכן 0) מקבלות חלון;
+# תחנה שאינה בתכנית – לפי ציר הזמן.
+FP = {}
+for _r in J('data/tamid_film_plan.json')['rows']:
+    _n = _r.get('station_n')
+    if _n is None: continue
+    a0, b0 = FP.get(_n, (_r['start'], _r['end'])); FP[_n] = (round(min(a0, _r['start']), 2), round(max(b0, _r['end']), 2))
 anchors = []
 for a in tl['anchors']:
     q = (a.get('lashon_src') or [{}])[0]
@@ -56,7 +76,7 @@ for a in tl['anchors']:
                     quote=q.get('quote'), qref=q.get('ref'), url=q.get('url')).items() if v is not None})
 json.dump(dict(title=tl['title'], units=tl['units'], lashon=tl['lashon'], no_blood=tl['no_blood'], film_seconds=tl['film_seconds'],
                anchors=anchors,
-               stations=[dict(n=s['n'], key=s['key'], a=s['start_min'], b=s['end_min'], fa=s['film_start'], fb=s['film_end'],
+               stations=[dict(n=s['n'], key=s['key'], a=s['start_min'], b=s['end_min'], fa=FP.get(s['n'], (s['film_start'], s['film_end']))[0], fb=FP.get(s['n'], (s['film_start'], s['film_end']))[1],
                               text_only=bool(s.get('text_only')), show=s.get('show', True), basis=s.get('basis', '')) for s in tl['stations']]),
           open(os.path.join(out, 'avoda_time.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
@@ -152,7 +172,7 @@ MANUAL_CAM = {  # אין שוט רינדור ייעודי – מצלמה של ה
 }
 fb, fn = J('data/film_board_t108.json'), J('data/narration_film_final.json')
 NF = {s['scene']: s for s in fn['scenes']}
-ENTRY_IDS = set(J('entries/bundle.json').get('entries', {}) if isinstance(J('entries/bundle.json').get('entries'), dict) else [e['id'] for e in J('entries/bundle.json').get('entries', [])])
+ENTRY_IDS = set(J(BUNDLE).get('entries', {}) if isinstance(J(BUNDLE).get('entries'), dict) else [e['id'] for e in J(BUNDLE).get('entries', [])])
 chap = []
 for sc in fb['scenes']:
     cam = MANUAL_CAM.get(sc['scene']) or SHOTS.get(SCENE_CAM.get(sc['scene'], ''))
@@ -248,13 +268,19 @@ ck_ = tour_clock_sound.build_clock(tl, ap, LVR)
 sm_ = tour_clock_sound.build_sound(J('data/sound_events.json'), J('data/sound_map_cues.json'), ap, LVR)
 json.dump(ck_, open(os.path.join(out, 'avoda_clock.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(sm_, open(os.path.join(out, 'sound_map.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+# ---- גרסה 37 (לילה יט): העם בעזרת ישראל (tools/tour_am.py → data/tour_am_yisrael.json, מודל v51) – עומדים ומשתחווים; בסיור:
+# כפתור "והשתחוו העם" בתחנת השיר (T-404; תמיד ז,ג) וערך hishtachavaya. בלי פנים (בלי עיניים), בגד צמר – לא בגדי כהונה.
+amy = J('data/tour_am_yisrael.json')
+assert all(-44.0 < f['pos'][0] < -33.0 for f in amy['figures'] if f['kind'] == 'am'), 'am outside ezrat yisrael'
+amy['entry'] = 'hishtachavaya' if 'hishtachavaya' in _BIDS else None
+json.dump(amy, open(os.path.join(out, 'am_yisrael.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('avoda clock', [x['phase'] for x in ck_['stations']].count('laila'), 'night stations; sound events', sm_['count'])
 
 if HTML:
     html = open(HTML, encoding='utf-8').read()
     BLK = {'avodaPath': 'avoda_path.json', 'avodaTime': 'avoda_time.json', 'narrationTamid': 'narration_tamid.json',
            'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json', 'figureCensus': 'figure_census.json',
-           'avodaClock': 'avoda_clock.json', 'soundMap': 'sound_map.json'}
+           'avodaClock': 'avoda_clock.json', 'soundMap': 'sound_map.json', 'amYisrael': 'am_yisrael.json'}
     def put(html, bid, txt):
         txt = txt.replace('</', '<\\/')
         pat = re.compile(r'(<script type="application/json" id="' + bid + r'">)(.*?)(</script>)', re.S)
@@ -264,6 +290,6 @@ if HTML:
         return html.replace(anchor, '<script type="application/json" id="' + bid + '">' + txt + '</script>\n' + anchor, 1), 'added'
     for bid, fn in BLK.items():
         html, how = put(html, bid, open(os.path.join(out, fn), encoding='utf-8').read()); print('html', bid, how)
-    html, how = put(html, 'entriesFallback', json.dumps(J('entries/bundle.json'), ensure_ascii=False, separators=(',', ':'))); print('html entriesFallback', how)
+    html, how = put(html, 'entriesFallback', json.dumps(J(BUNDLE), ensure_ascii=False, separators=(',', ':'))); print('html entriesFallback', how)
     html, how = put(html, 'measuresFallback', json.dumps(J('data/measures.json'), ensure_ascii=False, separators=(',', ':'))); print('html measuresFallback', how)
     open(HTML, 'w', encoding='utf-8').write(html)
