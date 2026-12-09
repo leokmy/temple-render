@@ -243,7 +243,7 @@ def scan(root, ver=None):
                                       'quote': (parent or {}).get('quote_short') or (parent or {}).get('quote'),
                                       'why': 'ערך בסטטוס "נבדק" מציג לשון מקור שסומנה "לא אומת"', 'context': it['context']})
                 items.append(it)
-    me = {'lashon_audit.py', 'test_lashon_audit.py'}
+    me = {'lashon_audit.py', 'test_lashon_audit.py', 'lashon_refs.py', 'tamid_continuity.py', 'test_tamid_continuity.py', 'continuity_strip.py'}  # כלי הבקרה עצמם
     for f in sorted(glob.glob(os.path.join(root, 'tools', '*.py')) + glob.glob(os.path.join(root, 'tools', 'model_builds', '*.py'))):
         if os.path.basename(f) in me:
             continue

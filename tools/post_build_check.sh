@@ -7,6 +7,9 @@
 # V1 FAIL ("אין דם" – כתם אדום מלא בחלון השחיטה/הזריקה; החלטת מיכאל) = קוד יציאה 1: אסור להעלות.
 # חוט הסיקרא (מידות ג,א) ופסי האבנט – קווים דקים – אינם נספרים ב-V1 (שחיקה 3×3, ראה av_sync_board.red_ratio).
 # בסוף: board.jpg (ל-png שהכלי מפיק) – להעלות לתיקייה 12 לצד הסרט.
+# T-406 (הממציא, לילה יח): אחרי V1 – בדיקות שאינן מעכבות (WARN בלבד, אינן משנות את קוד היציאה):
+#   lashon_audit (מספר מופעי "לא אומת" – כל סבב רואה אותו יורד), lashon_refs --check (השדה lashon_refs מעודכן),
+#   tamid_continuity (רצף תמיד של שחר: תכנית/קול/קריינות/ערך/מקור). הפלט ב-$OUT/lashon_audit ו-$OUT/continuity.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIND="${1:?trailer|animatic}"; VID="${2:?וידאו}"
@@ -29,5 +32,12 @@ print('POST-BUILD', 'FAIL – V1 אין דם: אסור להעלות' if v1 else 
 sys.exit(1 if v1 else 0)
 EOF
 rc=$?
+# --- בדיקות שאינן מעכבות (T-406) ---
+LA="$(python3 -I "$REPO/tools/lashon_audit.py" --no-queue --out "$OUT/lashon_audit" 2>&1 | head -1)"
+echo "WARN  lashon_audit (לא מעכב): ${LA:-לא רץ}"
+python3 -I "$REPO/tools/lashon_refs.py" --check > "$OUT/lashon_refs.log" 2>&1 \
+  || echo "WARN  lashon_refs (לא מעכב): השדה lashon_refs אינו מעודכן – python3 -I tools/lashon_refs.py"
+TC="$(python3 -I "$REPO/tools/tamid_continuity.py" --out "$OUT/continuity" 2>&1 | head -1)"
+echo "WARN  tamid_continuity (לא מעכב): ${TC:-לא רץ}"
 [ -f "$OUT/board.png" ] && ffmpeg -nostdin -v error -y -i "$OUT/board.png" -q:v 4 "$OUT/board.jpg" && echo "board: $OUT/board.jpg"
 exit $rc
