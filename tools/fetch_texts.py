@@ -25,7 +25,10 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Mishnah_Shabbat',
          # T-641 (סוכן ג, לילה לא): ברטנורא על תמיד ושקלים, רמב"ם הלכות סנהדרין, רש"י על במדבר, ספרי במדבר
          'Bartenura_on_Mishnah_Tamid', 'Bartenura_on_Mishnah_Shekalim',
-         'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Rashi_on_Numbers', 'Sifrei_Bamidbar']
+         'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Rashi_on_Numbers', 'Sifrei_Bamidbar',
+         # T-654 / T-657 / T-645 (סוכן ג, לילה לב): תפארת ישראל המלא על תמיד ושקלים; רש"י ורמב"ן על שמות; נושאי הכלים על תמידין ומוספין
+         'Yachin_on_Mishnah_Tamid', 'Boaz_on_Mishnah_Tamid', 'Yachin_on_Mishnah_Shekalim', 'Rashi_on_Exodus', 'Ramban_on_Exodus',
+         'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction': [
              'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction',
@@ -34,6 +37,8 @@ ALIAS = {'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdicti
          'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
                                                    'Mishneh_Torah,_Entrance_into_the_Sanctuary'],
          'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Prayer_and_Priestly_Blessing'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': ['Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
+                                                                                 'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings'],
          'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': ['Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
                                                                'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple'],
          'Mishneh_Torah,_Disqualified_Offerings': ['Mishneh_Torah,_Sacrifices_Rendered_Unfit', 'Mishneh_Torah,_Disqualified_Offerings',
