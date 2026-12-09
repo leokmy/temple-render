@@ -36,7 +36,7 @@
   {
    "level": "משנה",
    "ref": "תמיד ג,ח (המשך)",
-   "point": "המשנה מוסיפה את ריח פטום הקטורת, ומעשה ר' אליעזר בן דגלאי בעזים שבהרי מכוור – הלשון לא נקראה בסבב, לא אומת.",
+   "point": "המשך המשנה: \"ויש אומרים\" – אף קול כהן גדול ביום הכפורים; וריח פטום הקטורת ומעשה ר' אליעזר בן דגלאי בעזים – הלשון לא אומתה (data/lashon_round16.json), מובא במילים שלנו.",
    "url": "https://mishnah.org/?p=2632"
   },
   {
@@ -153,7 +153,8 @@
   "ben_arza",
   "shir_shel_yom",
   "ketoret",
-  "chatzotzrot"
+  "chatzotzrot",
+  "lina"
  ],
  "sources_checked": [
   {
@@ -175,6 +176,11 @@
    "ref": "data/sound_events.json",
    "url": null,
    "access": "נבדק – שישה אירועים מסומנים jericho"
+  },
+  {
+   "ref": "data/lashon_round16.json",
+   "url": null,
+   "access": "נקרא – סוכן ג, לילה טז: יומא לט,ב לא אומת; בלי מרחק"
   }
  ],
  "notes": [
