@@ -473,8 +473,9 @@
    "sources": [
     {
      "ref": "תמיד ה,ה",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "תוכן אומת מול data/texts (לילה כג) – בלשוננו, לא ציטוט",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.5.5?lang=he",
+     "note": "\"מי שזכה במחתה, נטל מחתת הכסף, ועלה לראש המזבח... וחתה. ירד וערן לתוך של זהב\""
     }
    ],
    "entry_id": "maarachot",

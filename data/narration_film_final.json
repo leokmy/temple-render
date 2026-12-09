@@ -145,8 +145,9 @@
      "words": 16,
      "source": "סוכה ה,א",
      "entry_id": "ezrat_nashim",
-     "wording": "ציטוט – לשון לא אומתה",
-     "note": null
+     "wording": "ציטוט – אומת 9.12 לילה כג מול data/texts (ספריא, Torat Emet 357)",
+     "note": null,
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.1?lang=he"
     }
    ]
   },
@@ -530,10 +531,11 @@
      "sentence": 1,
      "text": "השמן במנורה נמדד כך שידלוק מערב עד בוקר.",
      "words": 8,
-     "source": "רמב\"ם תמידין ומוספין ג,י; שמות כז,כא",
+     "source": "רמב\"ם תמידין ומוספין ג,יא; שמות כז,כא",
      "entry_id": "menorah",
      "wording": "בלשוננו – התוכן לפי המקור",
-     "note": "M140; מספר ההלכה – לא אומת"
+     "note": "M140; תוקן ג,י→ג,יא ואומת מול data/texts (לילה כג, סוכן ג): \"חצי לוג שמן... תן לו כמדה שיהיה דולק מערב עד בקר\"",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.11?lang=he"
     },
     {
      "sentence": 2,
@@ -560,8 +562,9 @@
      "words": 12,
      "source": "תמיד ו,א",
      "entry_id": "menorah",
-     "wording": "ציטוט – לשון לא אומתה",
-     "note": null
+     "wording": "צמוד ללשון – אומת 9.12 לילה כג מול data/texts: \"ומניח את המערבי דולק, שממנו היה מדליק את המנורה בין הערבים\"",
+     "note": null,
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he"
     }
    ]
   },
@@ -622,8 +625,9 @@
      "words": 10,
      "source": "אבות ה,כ",
      "entry_id": "maarachot",
-     "wording": "ציטוט – לשון לא אומתה",
-     "note": "מספור המשנה באבות פרק ה משתנה בין הדפוסים"
+     "wording": "ציטוט – אומת 9.12 לילה כג מול data/texts (Pirkei_Avot 5,20 בספריא)",
+     "note": "מספור המשנה באבות פרק ה משתנה בין הדפוסים",
+     "url": "https://www.sefaria.org/Pirkei_Avot.5.20?lang=he"
     }
    ],
    "task": "T-314 (משפט 5)"

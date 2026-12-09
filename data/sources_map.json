@@ -91,9 +91,12 @@
      "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות א,ג"
+     "text": "חמשה שערים היו להר הבית",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות א,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.1.3?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.1.3?lang=he",
+     "note": ""
     }
    ]
   },
@@ -209,9 +212,12 @@
      "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה סוכה ה,ב"
+     "text": "ירדו לעזרת נשים, ומתקנין שם תקון גדול",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה סוכה ה,ב",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
+     "note": ""
     }
    ]
   },
@@ -523,9 +529,12 @@
      "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ה,א"
+     "text": "מקום דריסת ישראל אחת עשרה אמה, מקום דריסת הכהנים אחת עשרה אמה",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ה,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he",
+     "note": ""
     }
    ]
   },
@@ -645,9 +654,12 @@
      "note": "סגולה/קבלה – בסימון נפרד"
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ג,ב"
+     "text": "ובקרן מערבית דרומית היו שני נקבים, כמין שני חטמין דקין",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ג,ב",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he",
+     "note": ""
     }
    ]
   },
@@ -702,9 +714,12 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ג,ג"
+     "text": "וכבש היה לדרומו של מזבח, שלשים ושתים על רחב שש עשרה",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ג,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
+     "note": ""
     },
     {
      "text": "כל העולים למזבח, עולין דרך ימין, ומקיפין ויורדין דרך שמאל",
@@ -856,9 +871,12 @@
      "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ה,ב"
+     "text": "מן המזבח לטבעות שמנה אמות, מקום הטבעות עשרים וארבע, מן הטבעות לשלחנות ארבע",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ה,ב",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
+     "note": ""
     }
    ]
   },
@@ -895,14 +913,20 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ג,ו"
+     "text": "ושתים עשרה מעלות היו שם, רום מעלה חצי אמה, ושלחה אמה",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ג,ו",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
+     "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "רמב\"ם בית הבחירה ו,ד"
+     "text": "ועולה משם לאולם בשתים עשרה מעלות",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 363), tools/verify_quote.py",
+     "ref": "רמב\"ם בית הבחירה ו,ד",
+     "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
+     "note": ""
     }
    ]
   },
@@ -983,9 +1007,12 @@
      "note": "בעמוד ויקיטקסט יש סימן הערה בתוך המשפט; הוסר"
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ג,ח"
+     "text": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ג,ח",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1151,9 +1178,12 @@
      "site": "ויקיטקסט – משנה תמיד ג (נוסח הרמב\"ם)"
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה תמיד ו,א"
+     "text": "מי שזכה בדשון המנורה, נכנס ומצא שני נרות מזרחיים דולקין",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה תמיד ו,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1235,14 +1265,20 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מנחות יא,ה"
+     "text": "השלחן, ארכו עשרה, ורחבו חמשה. לחם הפנים, ארכן עשרה ורחבן חמשה",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מנחות יא,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Menachot.11.5?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Menachot.11.5?lang=he",
+     "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מנחות יא,ו"
+     "text": "ארבעה סניפין של זהב היו שם, מפצלין מראשיהן",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מנחות יא,ו",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Menachot.11.6?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Menachot.11.6?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1380,14 +1416,20 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה יומא ה,א"
+     "text": "עד שמגיע לבין שתי הפרכות המבדילות בין הקדש ובין קדש הקדשים, וביניהן אמה",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה יומא ה,א",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+     "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה שקלים ח,ה"
+     "text": "פרכת עביה טפח, ועל שבעים ושתים נימין נארגת",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה שקלים ח,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1450,9 +1492,12 @@
      "note": "סגולה/קבלה – בסימון נפרד"
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה מידות ד,ז"
+     "text": "אמה טרקסין, ועשרים אמה בית קדש הקדשים",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה מידות ד,ז",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1594,14 +1639,20 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה יומא ז,ה"
+     "text": "וההדיוט בארבעה, בכתנת ומכנסים ומצנפת ואבנט",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה יומא ז,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he",
+     "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה תמיד ה,ג"
+     "text": "מסרום לחזנים, היו מפשיטין אותם את בגדיהם, ולא היו מניחין עליהם אלא מכנסים בלבד",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה תמיד ה,ג",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid.5.3?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Tamid.5.3?lang=he",
+     "note": ""
     }
    ]
   },
@@ -1659,14 +1710,20 @@
    ],
    "quotes": [
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "משנה יומא ז,ה"
+     "text": "כהן גדול משמש בשמנה כלים",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 357), tools/verify_quote.py",
+     "ref": "משנה יומא ז,ה",
+     "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishnah_Yoma.7.5?lang=he",
+     "note": ""
     },
     {
-     "text": null,
-     "status": "לא אומת – ממתין לאימות בספריא",
-     "ref": "רמב\"ם כלי המקדש ח"
+     "text": "בגדי זהב הן בגדי כהן גדול והם שמנה כלים. הארבעה של כל כהן. ומעיל ואפוד וחשן וציץ",
+     "status": "אומת 9.12.2026 לילה כג – data/texts (ספריא, Torat Emet 363), tools/verify_quote.py",
+     "ref": "רמב\"ם כלי המקדש ח,ב",
+     "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+     "verified_at": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+     "note": ""
     }
    ]
   },
