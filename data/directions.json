@@ -1,0 +1,601 @@
+{
+ "tool": "direction_check",
+ "title": "מצפן הכיוונים – רשם הכיוונים ההלכתיים",
+ "by": "הממציא, סבב לילה י, 9.12.2026",
+ "convention": "במודל: מזרח = ‎+x, מערב = ‎-x, צפון = ‎+y, דרום = ‎-y (כמו measure_guard ו-route_minimap)",
+ "rule": "במחלוקת – הרמב\"ם; הדעה האחרת מותרת בטקסט רק כשהיא מיוחסת (דפוס המשנה, נוסח, מחלוקת, דעה אחרת) או בטבלת המחלוקות/בציטוט מקור",
+ "frames": {
+  "azara": {
+   "he": "העזרה",
+   "words": [
+    "העזרה",
+    "לעזרה",
+    "בעזרה",
+    "עזרה"
+   ],
+   "prefixes": [
+    "azara"
+   ]
+  },
+  "heichal": {
+   "he": "ההיכל",
+   "words": [
+    "ההיכל",
+    "בהיכל",
+    "היכל",
+    "הבית"
+   ],
+   "prefixes": [
+    "heichal"
+   ],
+   "exact": true
+  },
+  "altar": {
+   "he": "המזבח",
+   "words": [
+    "המזבח",
+    "מזבח",
+    "למזבח"
+   ],
+   "prefixes": [
+    "mizbeach"
+   ],
+   "exact": true
+  },
+  "har": {
+   "he": "הר הבית",
+   "words": [
+    "הר הבית"
+   ],
+   "prefixes": [
+    "har"
+   ],
+   "exact": true
+  }
+ },
+ "facts": [
+  {
+   "id": "D01",
+   "subject": "לשכת הגזית",
+   "aliases": [
+    "לשכת הגזית"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "רמב\"ם בית הבחירה ה,יז (אומת ב-he.chabad.org – בודק הלכתי, לילה ו)",
+   "other": [
+    {
+     "dir": "דרום",
+     "by": "דפוס המשנה, מידות ה,ד"
+    }
+   ],
+   "measure_ids": [
+    "M126",
+    "M137"
+   ],
+   "entry": "lishkat_hagazit",
+   "model": [
+    "gazit"
+   ],
+   "pending_task": "T-315",
+   "data_points": [
+    {
+     "file": "data/route_track_tamid.json",
+     "keys": [
+      "payis1",
+      "payis2",
+      "kriat_shema"
+     ],
+     "why": "הפייס וקריאת שמע בלשכת הגזית (יומא כה,א; תמיד ה,א)",
+     "near_model": 12
+    },
+    {
+     "file": "data/avoda_path.json",
+     "keys": [
+      "payis1",
+      "payis2",
+      "kriat_shema"
+     ],
+     "why": "הפייס וקריאת שמע בלשכת הגזית",
+     "near_model": 12
+    }
+   ],
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "הגזית"
+    ]
+   }
+  },
+  {
+   "id": "D02",
+   "subject": "לשכת הגולה",
+   "aliases": [
+    "לשכת הגולה"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "רמב\"ם בית הבחירה ה,יז",
+   "other": [
+    {
+     "dir": "דרום",
+     "by": "דפוס המשנה, מידות ה,ד"
+    }
+   ],
+   "entry": "lishchot_haazara",
+   "model": [
+    "golah"
+   ],
+   "pending_task": "T-315",
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "הגולה"
+    ]
+   }
+  },
+  {
+   "id": "D03",
+   "subject": "לשכת העץ",
+   "aliases": [
+    "לשכת העץ",
+    "לשכת העצים"
+   ],
+   "exclude_before": [
+    "דיר "
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "רמב\"ם בית הבחירה ה,יז",
+   "other": [
+    {
+     "dir": "דרום",
+     "by": "דפוס המשנה, מידות ה,ד"
+    }
+   ],
+   "entry": "lishchot_haazara",
+   "model": [
+    "etz"
+   ],
+   "pending_task": "T-315",
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "העץ",
+     "העצים"
+    ]
+   }
+  },
+  {
+   "id": "D04",
+   "subject": "לשכת המלח",
+   "aliases": [
+    "לשכת המלח"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "רמב\"ם בית הבחירה ה,יז",
+   "other": [
+    {
+     "dir": "צפון",
+     "by": "דפוס המשנה, מידות ה,ג"
+    }
+   ],
+   "entry": "lishchot_haazara",
+   "model": [
+    "melach"
+   ],
+   "pending_task": "T-315",
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "המלח"
+    ]
+   }
+  },
+  {
+   "id": "D05",
+   "subject": "לשכת הפרוה",
+   "aliases": [
+    "לשכת הפרוה",
+    "לשכת הפרווה"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "רמב\"ם בית הבחירה ה,יז",
+   "other": [
+    {
+     "dir": "צפון",
+     "by": "דפוס המשנה, מידות ה,ג"
+    }
+   ],
+   "entry": "lishchot_haazara",
+   "model": [
+    "parvah"
+   ],
+   "pending_task": "T-315",
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "הפרוה",
+     "הפרווה"
+    ]
+   }
+  },
+  {
+   "id": "D06",
+   "subject": "לשכת המדיחין",
+   "aliases": [
+    "לשכת המדיחין",
+    "לשכת המדיחים"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "רמב\"ם בית הבחירה ה,יז",
+   "other": [
+    {
+     "dir": "צפון",
+     "by": "דפוס המשנה, מידות ה,ג"
+    }
+   ],
+   "entry": "lishchot_haazara",
+   "model": [
+    "madichin"
+   ],
+   "pending_task": "T-315",
+   "aliases_ctx": {
+    "requires": "לשכ",
+    "aliases": [
+     "המדיחין",
+     "המדיחים"
+    ]
+   }
+  },
+  {
+   "id": "D07",
+   "subject": "בית המוקד",
+   "aliases": [
+    "בית המוקד"
+   ],
+   "frame": "azara",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "מידות א,ד (בשערי הצפון); תמיד א,א",
+   "entry": "beit_hamoked",
+   "model": [
+    "moked"
+   ],
+   "data_points": [
+    {
+     "file": "data/route_track_tamid.json",
+     "keys": [
+      "moked",
+      "tlaim"
+     ],
+     "why": "לינה, טבילה ולשכת הטלאים – בבית המוקד",
+     "near_model": 12
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "subject": "בית המטבחיים (טבעות, שולחנות, ננסין)",
+   "aliases": [
+    "בית המטבחיים",
+    "מקום הטבעות",
+    "הטבעות",
+    "הננסין",
+    "הננסים"
+   ],
+   "frame": "altar",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "מידות ג,ה; ה,ב; רמב\"ם בית הבחירה ה,יג–טו",
+   "entry": "beit_hamitbechayim",
+   "model": [
+    "mitbach",
+    "tabaot",
+    "shulchanot",
+    "nanasim"
+   ],
+   "data_points": [
+    {
+     "file": "data/avoda_path.json",
+     "keys": [
+      "shechita"
+     ],
+     "why": "השחיטה בצפון (זבחים ה,א; תמיד ד,א)"
+    }
+   ]
+  },
+  {
+   "id": "D09",
+   "subject": "הכבש",
+   "aliases": [
+    "הכבש"
+   ],
+   "exclude_after": [
+    " הקטן",
+    " קטן",
+    "ים הקטנים"
+   ],
+   "frame": "altar",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "מידות ג,ג; רמב\"ם בית הבחירה ב,יג",
+   "entry": "kevesh",
+   "model": [
+    "kevesh"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D10",
+   "subject": "הכיור",
+   "aliases": [
+    "הכיור"
+   ],
+   "frame": "heichal",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "מידות ג,ו (\"ומשוך כלפי הדרום\")",
+   "measure_ids": [
+    "M101"
+   ],
+   "entry": "kiyor",
+   "model": [
+    "kiyor"
+   ],
+   "model_exact": true,
+   "data_points": [
+    {
+     "file": "data/route_track_tamid.json",
+     "keys": [
+      "kiyor1"
+     ],
+     "why": "קידוש ידיים ורגליים מן הכיור"
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "subject": "שולחן לחם הפנים",
+   "aliases": [
+    "שולחן לחם הפנים",
+    "השולחן",
+    "השלחן"
+   ],
+   "exclude_after": [
+    " של ",
+    "ות",
+    " החלבים",
+    " השיש",
+    " הכסף"
+   ],
+   "frame": "heichal",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "יומא לג,ב; מנחות צח,ב; רמב\"ם בית הבחירה ג,יז",
+   "measure_ids": [
+    "M066",
+    "M084"
+   ],
+   "entry": "shulchan",
+   "model": [
+    "shulchan"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D12",
+   "subject": "המנורה",
+   "aliases": [
+    "המנורה",
+    "מנורה"
+   ],
+   "frame": "heichal",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "יומא לג,ב; מנחות צח,ב; רמב\"ם בית הבחירה ג,יז",
+   "measure_ids": [
+    "M065",
+    "M089"
+   ],
+   "entry": "menorah",
+   "model": [
+    "menorah"
+   ],
+   "model_exact": true,
+   "data_points": [
+    {
+     "file": "data/route_track_tamid.json",
+     "keys": [
+      "hatava5",
+      "hatava2"
+     ],
+     "why": "הטבת הנרות – ליד המנורה"
+    }
+   ]
+  },
+  {
+   "id": "D13",
+   "subject": "הפרוכת הפנימית (פרופה)",
+   "aliases": [
+    "הפרוכת הפנימית",
+    "הפנימית"
+   ],
+   "requires": "פרוכ",
+   "frame": "heichal",
+   "axis": "ns",
+   "binding": "צפון",
+   "source": "יומא ה,א (\"והפנימית מן הצפון\")",
+   "measure_ids": [
+    "M060"
+   ],
+   "entry": "parochet",
+   "model": [
+    "parochet_inner_fold"
+   ],
+   "model_exact": true,
+   "invert_words": [
+    "סגור",
+    "סגורה",
+    "סתום"
+   ],
+   "from_ok": true
+  },
+  {
+   "id": "D14",
+   "subject": "הפרוכת החיצונה (פרופה)",
+   "aliases": [
+    "הפרוכת החיצונה",
+    "החיצונה"
+   ],
+   "requires": "פרוכ",
+   "frame": "heichal",
+   "axis": "ns",
+   "binding": "דרום",
+   "source": "יומא ה,א (\"החיצונה פרופה מן הדרום\")",
+   "measure_ids": [
+    "M060"
+   ],
+   "entry": "parochet",
+   "model": [
+    "parochet_outer_fold"
+   ],
+   "model_exact": true,
+   "invert_words": [
+    "סגור",
+    "סגורה",
+    "סתום"
+   ],
+   "from_ok": true
+  },
+  {
+   "id": "D15",
+   "subject": "שער ניקנור",
+   "aliases": [
+    "שער ניקנור",
+    "שער נקנור"
+   ],
+   "frame": "azara",
+   "axis": "ew",
+   "binding": "מזרח",
+   "source": "מידות א,ד; ב,ו",
+   "entry": "shaar_nikanor",
+   "model": [
+    "nikanor"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D16",
+   "subject": "עזרת נשים",
+   "aliases": [
+    "עזרת נשים",
+    "עזרת הנשים"
+   ],
+   "frame": "azara",
+   "axis": "ew",
+   "binding": "מזרח",
+   "source": "מידות ב,ה–ו",
+   "entry": "ezrat_nashim",
+   "model": [
+    "en"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D17",
+   "subject": "קודש הקדשים",
+   "aliases": [
+    "קודש הקדשים",
+    "קדש הקדשים",
+    "הדביר"
+   ],
+   "frame": "heichal",
+   "axis": "ew",
+   "binding": "מערב",
+   "source": "מידות ד,ז; רמב\"ם בית הבחירה ד,א",
+   "entry": "kodesh_hakodashim",
+   "model": [
+    "dvir"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D18",
+   "subject": "שער שושן (שער המזרח)",
+   "aliases": [
+    "שער שושן"
+   ],
+   "frame": "har",
+   "axis": "ew",
+   "binding": "מזרח",
+   "source": "מידות א,ג",
+   "entry": "har_habayit",
+   "model": [
+    "shushan"
+   ],
+   "model_exact": true
+  },
+  {
+   "id": "D19",
+   "subject": "המערכה השנייה (של קטורת)",
+   "aliases": [
+    "מערכה שנייה",
+    "המערכה השנייה",
+    "מערכה שניה",
+    "המערכה השניה"
+   ],
+   "frame": "altar",
+   "axis": "corner",
+   "binding": [
+    "דרום",
+    "מערב"
+   ],
+   "source": "תמיד ב,ה (\"מכנגד קרן מערבית דרומית\"); רמב\"ם תמידין ומוספין ב,ח",
+   "measure_ids": [
+    "M071"
+   ],
+   "entry": "maarachot"
+  }
+ ],
+ "patterns": [
+  {
+   "id": "R01",
+   "name": "הכבש – עולים בימין (מזרח) ויורדים בשמאל (מערב)",
+   "source": "זבחים ו,ג (\"כל העולין למזבח עולין דרך ימין… ויורדין דרך שמאל\"); M037",
+   "requires": "(?:כבש|מזבח)",
+   "bad": [
+    "(?:עולה|עולים|עולין|עלה|עלייה|עליה|העלייה|והעלייה)\\s+(?:(?!\\S*(?:יורד|ירידה|ירידת|עול|עלי|עלה))\\S+\\s+){0,2}?(?:ב|דרך\\s+|מ)ה?שמאל",
+    "(?:יורד|יורדים|יורדין|ירידה|הירידה|וירידה|ויורד|ויורדים)\\s+(?:(?!\\S*(?:יורד|ירידה|ירידת|עול|עלי|עלה))\\S+\\s+){0,2}?(?:ב|דרך\\s+|מ)ה?ימין",
+    "(?:עולים|עולה|עולין|עלייה)\\s+(?:(?!\\S*(?:יורד|ירידה|ירידת|עול|עלי|עלה))\\S+\\s+){0,2}?ב(?:חצי\\s+ה|צד\\s+ה)?מערב",
+    "(?:יורדים|יורד|יורדין|ירידה)\\s+(?:(?!\\S*(?:יורד|ירידה|ירידת|עול|עלי|עלה))\\S+\\s+){0,2}?ב(?:חצי\\s+ה|צד\\s+ה)?מזרח",
+    "ימין\\s*(?:\\(|–|-|,)?\\s*(?:כלומר\\s+)?(?:ב|ה|צד\\s+ה)?מערב"
+   ],
+   "except": "הנסכים, ניסוך המים ועולת העוף – \"עולין ויורדין על עקביהן\" (זבחים ו,ג; T-302)"
+  },
+  {
+   "id": "R02",
+   "name": "שחיטת התמיד – של שחר בקרן צפונית מערבית, של בין הערביים בקרן מזרחית צפונית",
+   "source": "תמיד ד,א (לשון לא אומתה בסבב זה)",
+   "corner_rule": true
+  },
+  {
+   "id": "R03",
+   "name": "פשפשי השער הגדול – נכנסים בצפוני; שבדרום לא נכנס בו אדם",
+   "source": "מידות ד,ב; תמיד ג,ז; M141",
+   "requires": "פשפש",
+   "bad": [
+    "(?<!לא )(?:נכנס|נכנסים|ונכנס|נכנסו|עובר|עוברים|דרך)\\s+(?:\\S+\\s+){0,2}?(?:ב|דרך\\s+)?ה?פשפש\\s+ה?(?:דרומי|שבדרום|שבצד\\s+הדרומי)"
+   ]
+  }
+ ]
+}
