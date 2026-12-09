@@ -673,9 +673,13 @@ if bpy.context.scene.get('model_version','v0')>='v54':
     _fl=[abs(bb(o.name)[0][2]-16.5)<0.02 for o in _pr]; _rv=bpy.data.objects.get('moked_rovdin')
     ok=all(_fl) and _rv is not None and abs(bb('moked_rovdin')[1][2]-17.5)<0.02 and all(abs(bb(o.name)[0][2]-17.5)<0.02 for o in _zk); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'"ish kisto ba-aretz" - perchei kehuna on the floor (16.5); elders on the stone rovdin (top 17.5)',all(_fl),'| Tamid 1,1; Tamid 26b')
-    _cov=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_kesut')]
-    ok=_cov and all(o.data.materials[0].name!='kohen_linen' for o in _cov) and all(bpy.data.objects[o.name.replace('_kesut','_begadim')].data.materials[0].name=='kohen_linen' for o in _cov); fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'sleepers covered in their own garments; bigdei kodesh folded under the head',len(_cov),'| Tamid 1,1 ("lo hayu yeshenim be-vigdei kodesh")')
+    _cov=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_kesut') and not o.name.startswith('archv')]
+    def _sep(a,b):   # T-611: gap in plan (xy) between the folded garments and the head
+        (a1,a2),(b1,b2)=bb(a),bb(b); return max(b1[0]-a2[0],a1[0]-b2[0],b1[1]-a2[1],a1[1]-b2[1])
+    _bad=[o.name for o in _cov if bpy.data.objects[o.name.replace('_kesut','_begadim')].data.materials[0].name!='kohen_linen' or o.data.materials[0].name=='kohen_linen'
+          or _sep(o.name.replace('_kesut','_begadim'),o.name.replace('_kesut','_rosh'))<0.03]
+    ok=bool(_cov) and not _bad; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'sleepers covered in their own garments; bigdei kodesh folded "keneged rasheihem" - beside the head, not under it (gap in plan >=0.03)',len(_cov),_bad,'| Tamid 1,1; Tamid 27a ("ima: neged rasheihem" - kilayim); Rambam BH 8,6 (T-611)')
     _L=bpy.data.objects['L_moked_medura']; _g=bpy.data.objects.get('fire__moked_glow')
     ok=_L.data.energy<=400 and (_g is None or _g.hide_render) and bpy.data.objects.get('moked_medura_haze') is not None; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'moked fire: doorway not burnt white (light <=400, glow plane hidden, warm haze)',_L.data.energy,'| T-561 (render fix; Tamid 1,1)')
