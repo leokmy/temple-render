@@ -298,3 +298,5 @@ K02 (שני הכהנים בכבש): `--boxes "0.607,0.538,0.665,0.69" --split "0
 - שימוש: `python3 -I tools/depth_transition.py --a A.mp4 --b B.mp4 --dur 1.6 --anchor_a 0.495,0.51 --anchor_b auto --zoom_a 3.0 --zoom_b 2.4 --protect kohanim --out AB.mp4 --before AB_xfade.mp4 --report r.json`
   (`--seg_only` – רק קטע המעבר; קלט יכול להיות גם png). בדיקות: `tools/test_depth_transition.py` (22/22).
 - הדגמה: דרייב 12 – `T-627_demo_depth_transition.mp4` (לפני: xfade; אחרי: מעבר עומק; ואז המעבר בהילוך איטי) ו-`T-627_sheet_K05_to_K17.jpg`. מפרט: `shots/T627_K05_to_K17.json`.
+
+- **מודל v57 וטריילר v38** (סוכן א, לילה ל): `tools/model_builds/v57_tavla_maftechot.py` – הטבלא של מפתחות העזרה בבית המוקד (T-621, M146; מידות א,ט) וכלי הניסוך (T-614). שוטים `shots/v57_night30.json` (ריצה 48395211016), `shots/v57_night30_keys.json` (48396218977). `build_trailer.py --frames work/v35/frames --base T-030_trailer_claude_v37.mp4 --out T-030_trailer_claude_v38.mp4 --fonts work/fonts --lut work/temple_film.cube --shots shots/trailer_v38_rebuild_titles.json --live shots/trailer_v38_rebuild_live.json --lens all`; post_build PASS. דרייב 12: 1eZ357N7WTK0WPdEh5v7ByrJbLMMVgqAi.
