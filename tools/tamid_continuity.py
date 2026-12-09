@@ -349,6 +349,12 @@ def build(root, timeline_rel=None, lashon_check=True):
     # זמן
     for a, b in zip(rows, rows[1:]):
         d = (b.get('start') or 0) - (a.get('end') or 0)
+        card = next((o for o in plan.get('overlays') or [] if o.get('card') and abs((o.get('at') or 0) - (a.get('end') or 0)) <= TOL_T
+                     and abs((o.get('at') or 0) + (o.get('dur') or 0) - (b.get('start') or 0)) <= TOL_T), None)
+        if d > TOL_T and card:   # T-447 (לילה כא): חלון של כרטיס טקסט (הזריקה) – לא חור
+            flag('INFO', 'T1', 'כרטיס טקסט %.2f ש\' בין %s ל-%s: %s' % (d, a.get('shot'), b.get('shot'), card.get('card_text') or card.get('text')),
+                 card.get('station_key'), card.get('station_n'))
+            continue
         if abs(d) > TOL_T:
             flag('WARN', 'T1', '%s %.2f ש\' בין %s ל-%s' % ('חור' if d > 0 else 'חפיפה', abs(d), a.get('shot'), b.get('shot')),
                  b.get('station_key'), b.get('station_n'))

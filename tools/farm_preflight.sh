@@ -7,6 +7,8 @@
 #   4. clock_check --shots – בודק השעון (T-353, לילה יד): אור השוט מול שעת התחנה (C1–C4); FAIL = עצירה, WARN מודפס
 #   5. tamid_continuity – רצף "תמיד של שחר" (T-408/T-426, לילה יט): מידע בלבד, אינו מעכב את השיגור (גם FAIL שלו
 #      רק מודפס – סדר העבודה נבדק בשורות התכנית, לא בשוטים); דוח ב-work/preflight/tamid/tamid_continuity.md
+#   6. rambam_order --strict (T-446, לילה כא): כשברשימה יש שוטי TF_ – סדר הרמב"ם (תמידין ומוספין ג,טז; ו,א–ט) בחמשת
+#      המקורות (avoda_path, התכנית, שעון האנימטיק, הקריינות, הקול) – הפרה = עצירה. רשימה בלי שוטי TF – מידע בלבד.
 # יציאה 0 – אפשר לדחוף ולשגר (gh api ... dispatches, ראה README).
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -39,5 +41,12 @@ python3 -I "$REPO/tools/tamid_continuity.py" --out "$OUT/tamid" > "$OUT/tamid_co
 echo "tamid_continuity (לא מעכב): $(head -1 "$OUT/tamid_continuity.log")"
 grep -E "^FAIL " "$OUT/tamid_continuity.log" | head -5
 [ $trc != 0 ] && echo "tamid_continuity: יש FAIL – לבדוק לפני הרכבת הסרט (ראה $OUT/tamid/tamid_continuity.md)"
+if python3 -c "import json,sys; sys.exit(0 if any(isinstance(s,dict) and str(s.get('name','')).startswith('TF_') for s in json.load(open(sys.argv[1],encoding='utf-8'))) else 1)" "$SHOTS" 2>/dev/null; then
+  python3 -I "$REPO/tools/rambam_order.py" --strict --out "$OUT/rambam" > "$OUT/rambam_order.log" 2>&1 \
+    && echo "rambam_order: $(head -1 "$OUT/rambam_order.log")" \
+    || { echo "rambam_order: FAIL (שוטי TF – מעכב, T-446)"; grep -E "הפרה|FAIL" "$OUT/rambam_order.log" | head -8; rc=1; }
+else
+  python3 -I "$REPO/tools/rambam_order.py" --out "$OUT/rambam" > "$OUT/rambam_order.log" 2>&1; echo "rambam_order (אין שוטי TF – לא מעכב): $(head -1 "$OUT/rambam_order.log")"
+fi
 [ $rc = 0 ] && echo "PREFLIGHT PASS – אפשר לשגר" || echo "PREFLIGHT FAIL – לא לשגר"
 exit $rc
