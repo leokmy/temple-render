@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V45_K_kevesh_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 42.6,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V45_shechita_ne_high.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 73.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.0,
+  "levels": 49,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
