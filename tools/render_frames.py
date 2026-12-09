@@ -36,6 +36,11 @@
 #   <name>_kohanim.png (לבן = הקרן הראשונה פוגעת בעצם מאוסף kohen_*; ברזולוציה "mask_w"/"mask_h", ברירת מחדל 640×360, מוגדלת
 #   לגודל הפריים) לצד <name>_depth.npy (העומק נשמר באותה רזולוציה). live_shot/build_trailer מעבירים אותה כ-mask_static להגנת הכהנים
 #   (protect "kohanim") – במקום האיתור לפי צבע, שבפריימי רינדור חלקי (TF_07 0/3). רק למצלמה חופשית (loc/target).
+#   שדה רשות "torches" (T-543, סוכן א, לילה כז): [{"object": "kohen_kita_E_1", "frames": [f0, f1, step], "local": [x,y,z]?}] – אחרי
+#   הרינדור מוטל מיקום להבת האבוקה (עצם מונפש, או מופע אוסף kohen_avuka – הלהבה avuka_flame שבתוכו) לכל פריים בטווח אל מצלמת
+#   השוט ונשמר <name>_torch_path.json: torches[i].path בפורמט "t:x:y;..." (t שניות מ-f0, x,y שברי הפריים) ו-points [t,x,y,z,גלוי].
+#   live_shot ("torch": true בקליפ) ממפה אותו לחיתוך, גוזר d מן העומק (z → disparity כמו depth_from_file) ומעביר ל-still_to_motion
+#   (torches / --torch_path). מקור: רמב"ם בית הבחירה ח,יא "ושתי אבוקות של אור בידם"; תמיד א,ג.
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -167,6 +172,55 @@ def lens_post(sh, out, D=None):
     print('lens %s %s %.1fs (focus %.2f→%.2f, menorah %s)' % (sh['name'], spec, time.time() - tl, o['f0'], o['f1'], static is not None), flush=True)
 
 
+TORCH_OCC = ('fire__', 'avuka_', 'menorah_flames')     # עצמים שאינם "מסתירים" את האבוקה (הלהבה והמקל עצמם)
+
+
+def torch_point(o, local=None):
+    """מיקום הלהבה של האבוקה בעולם: עצם רגיל – מרכז התיבה שלו; מופע אוסף (kohen_kita_*) – הלהבה שבתוך האוסף
+    (avuka_flame*, ואם אין – avuka_light*) דרך matrix_world של המופע; local מפורש גובר."""
+    mw = o.matrix_world
+    if local is not None: return mw @ Vector(local)
+    if o.instance_type == 'COLLECTION' and o.instance_collection is not None:
+        objs = list(o.instance_collection.all_objects)
+        for pre in ('avuka_flame', 'avuka_light'):
+            f = next((x for x in objs if x.name.startswith(pre)), None)
+            if f is not None:
+                ctr = sum((f.matrix_world @ Vector(c) for c in f.bound_box), Vector()) / 8 if f.type == 'MESH' else f.matrix_world.translation
+                return mw @ ctr
+        raise SystemExit('torches: במופע %s אין avuka_flame/avuka_light' % o.name)
+    return sum((mw @ Vector(c) for c in o.bound_box), Vector()) / 8 if o.type == 'MESH' else mw.translation.copy()
+
+
+def torch_paths(sh, W, H):
+    """T-543 (סוכן א, לילה כז): "torches": [{"object": name, "frames": [f0, f1, step?], "local": [x,y,z]?}] – לכל פריים בטווח
+    מוטל מיקום הלהבה אל מצלמת השוט (אותה הטלה כמו blender_depth.fire_lights). מחזיר רשימה: object, fps, path ('t:x:y;...'),
+    points [[t, x, y, z, visible], ...]. visible – קרן מן המצלמה אל הלהבה אינה נחסמת (למעט הלהבה והמקל)."""
+    loc = Vector(sh['loc']); fwd = (Vector(sh['target']) - loc).normalized()
+    q = fwd.to_track_quat('-Z', 'Y'); right = q @ Vector((1, 0, 0)); up = q @ Vector((0, 1, 0))
+    hw = 36.0 / 2 / cd.lens; hh = hw * H / W
+    fps = float(sc.render.fps) / float(sc.render.fps_base or 1)
+    out = []
+    for tq in sh['torches']:
+        o = bpy.data.objects.get(tq['object'])
+        if o is None: raise SystemExit('torches: אין עצם %r' % tq['object'])
+        fr = tq.get('frames') or [sc.frame_current, sc.frame_current]
+        f0, f1 = int(fr[0]), int(fr[1]); st = int(fr[2]) if len(fr) > 2 else max(1, (f1 - f0) // 24 or 1)
+        pts = []
+        for f in list(range(f0, f1 + 1, st)) + ([f1] if (f1 - f0) % st else []):
+            sc.frame_set(f)
+            dg = bpy.context.evaluated_depsgraph_get()
+            p = torch_point(o, tq.get('local')); v = p - loc; z = v.dot(fwd)
+            if z <= 0.05: continue
+            x, y = (v.dot(right) / z / hw + 1) / 2, (1 - v.dot(up) / z / hh) / 2
+            dist = v.length; hit, hp, _n, _i, ob, _m = sc.ray_cast(dg, loc, v.normalized(), distance=dist)
+            nm = getattr(ob, 'original', ob).name if (hit and ob is not None) else ''
+            vis = (not hit) or (hp - loc).length >= dist * 0.97 or nm.startswith(TORCH_OCC)
+            pts.append([round((f - f0) / fps, 3), round(x, 4), round(y, 4), round(z, 3), int(bool(vis))])
+        out.append(dict(object=o.name, fps=fps, frames=[f0, f1, st], points=pts,
+                        path=';'.join('%g:%g:%g' % (p[0], p[1], p[2]) for p in pts)))
+    return out
+
+
 marks = sorted([(m.frame, m.name) for m in sc.timeline_markers])
 for mk in sc.timeline_markers: mk.camera = None
 cd = bpy.data.cameras.new('rf_cam'); kc = bpy.data.objects.new('rf_cam', cd); sc.collection.objects.link(kc)
@@ -241,6 +295,17 @@ for sh in mine:
         json.dump(dict(shot=sh['name'], w=W, h=H, lens=cd.lens, lights=LT), open(os.path.join(OUT, sh['name'] + '_lights.json'), 'w'),
                   ensure_ascii=False, indent=1)
         print('lights %s %d (%d גלויים)' % (sh['name'], len(LT), sum(1 for x in LT if x['visible'])), flush=True)
+    if sh.get('torches') and 'loc' in sh:     # T-543: מסלול האבוקה מן המודל (רמב"ם בית הבחירה ח,יא "ושתי אבוקות של אור בידם")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import blender_depth as BD
+        BD._vis_for_shot({})
+        f_shot = sc.frame_current
+        TP = torch_paths(sh, W, H)
+        sc.frame_set(f_shot)
+        json.dump(dict(shot=sh['name'], w=W, h=H, lens=cd.lens, frame=f_shot, torches=TP,
+                       format='t:x:y (x,y שברי הפריים; t שניות מפריים ההתחלה); z – מרחק לאורך ציר המצלמה (אמות), ה-disparity נגזר ב-live_shot מן העומק'),
+                  open(os.path.join(OUT, sh['name'] + '_torch_path.json'), 'w'), ensure_ascii=False, indent=1)
+        print('torches %s %s' % (sh['name'], ', '.join('%s:%d נק\' (%d גלויות)' % (t['object'], len(t['points']), sum(p[4] for p in t['points'])) for t in TP)), flush=True)
     if (sh.get('depth') or sh.get('masks')) and 'loc' in sh:      # T-461 / T-484
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import blender_depth as BD, numpy as np

@@ -206,6 +206,56 @@ def model_lights(c, frames_dir, depth_dir, disp, w, h):
     return out
 
 
+def _z_to_disp(depth_npy):
+    """T-543: אותה נרמול כמו still_to_motion.depth_from_file – כדי ש-d של האבוקה יתאים ל-disparity של התמונה."""
+    z = np.load(depth_npy).astype(np.float32)
+    far = np.nanmax(z) if np.isfinite(z).any() else 1.0
+    d = 1.0 / np.maximum(np.where(np.isfinite(z), z, far * 4), 1e-3)
+    lo, hi = np.percentile(d, 0.5), np.percentile(d, 99.5)
+    return lambda zz: float(np.clip((1.0 / max(zz, 1e-3) - lo) / max(hi - lo, 1e-9), 0, 1))
+
+
+def torch_paths(c, frames_dir, depth_dir, w, h):
+    """T-543 (סוכן א, לילה כז): מסלולי האבוקות לקליפ – רשימת [(t, x, y, d|None)] בשברי התמונה אחרי crop ו-16:9.
+    "torch": true – מן <frame>_torch_path.json (render_frames "torches"); "torch_path": "t:x:y[:d];..." או רשימה – ידני.
+    d: מן z של המודל דרך <frame>_depth.npy (אם יש), אחרת None (still_to_motion לוקח מן העומק בנקודה)."""
+    import still_to_motion as S
+    raw = []
+    tp = c.get('torch_path')
+    if tp: raw += [[(t, x, y, d) for t, x, y, d in S.parse_torch_path(s)] for s in (tp if isinstance(tp, list) else [tp])]
+    if c.get('torch') and 'frame' in c:
+        for dd in (depth_dir, c.get('frames_dir', frames_dir)):
+            p = os.path.join(dd, c['frame'] + '_torch_path.json')
+            if os.path.exists(p): break
+        else:
+            raise SystemExit('live: "torch": true אבל אין %s_torch_path.json (render_frames "torches")' % c['frame'])
+        T = json.load(open(p, encoding='utf-8'))
+        fw, fh = float(T.get('w', w)), float(T.get('h', h))
+        x0, y0, x1, y1 = c.get('crop') or (0, 0, 1, 1)
+        cw, ch = (x1 - x0) * fw, (y1 - y0) * fh; r = w / h
+        if cw / ch > r: ox, oy, cw = (cw - ch * r) / 2, 0.0, ch * r
+        else: ox, oy, ch = 0.0, (ch - cw / r) / 2, cw / r
+        dn = os.path.join(depth_dir, c['frame'] + '_depth.npy')
+        zd = _z_to_disp(dn) if os.path.exists(dn) else None
+        for tr in T.get('torches', []):
+            pts = []
+            for t, u, v, z, _vis in tr['points']:
+                pts.append((float(t), ((u - x0) * fw - ox) / cw, ((v - y0) * fh - oy) / ch, zd(z) if zd else None))
+            if pts: raw.append(pts)
+    return raw
+
+
+AVODA_ONE_LIGHT = {'trumat_hadeshen'}   # T-545: "ולא נר בידו, אלא מהלך לאור המערכה" (תמיד א,ד)
+
+
+def avoda_fail(c, n_torches=0, n_fire_src=0):
+    """T-545 (סוכן א + הבודק, לילה כז): קליפ שמסומן avoda=trumat_hadeshen עם אבוקה נעה או עם יותר ממקור אור אש אחד – FAIL."""
+    if c.get('avoda') not in AVODA_ONE_LIGHT: return None
+    if n_torches: return 'תרומת הדשן עם אבוקה (%d) – "ולא נר בידו" (תמיד א,ד)' % n_torches
+    if n_fire_src > 1: return 'תרומת הדשן עם %d מקורות אור אש – "מהלך לאור המערכה" בלבד (תמיד א,ד)' % n_fire_src
+    return None
+
+
 def clip_depth_spec(c, depth_dir):
     dp = c.get('depth', 'auto')
     if dp == 'auto':
@@ -255,6 +305,13 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
         lens_o = film_lens.parse(c['lens'], c.get('focus'), disp)
     menorah_box = None
     pinfo = {}
+    torches = torch_paths(c, frames_dir, depth_dir, w, h)          # T-543
+    why = avoda_fail(c, n_torches=len(torches))                    # T-545: לפני הרינדור – אבוקה בתרומת הדשן
+    if why:
+        log('live: FAIL – %s: %s' % (os.path.basename(src), why))
+        return dict(src=src, depth=dspec, fx=fx, frames=0, red_added=0.0, ok=False, avoda_fail=why, fail_clip=None,
+                    protect=c.get('protect') or '', lens=c.get('lens') or '', torches=len(torches))
+    if c.get('avoda') in AVODA_ONE_LIGHT: c = dict(c, firelight_src_max=1)   # T-545: מקור אחד – המערכה
     if protect_list(c) and 'static' in params:
         img, pstatic, pflames, pinfo = protect_setup(img, disp, c, frames_dir, depth_dir, S, w, h)   # T-485
         menorah_box = pinfo.get('menorah')
@@ -270,6 +327,10 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
             ml = model_lights(c, frames_dir, depth_dir, disp, w, h)
             if ml: kw['firelight_src'] = ml
         if c.get('firelight_src_max') and 'firelight_src_max' in params: kw['firelight_src_max'] = int(c['firelight_src_max'])   # T-535 (לילה כו)
+        if torches and 'torches' in params:                         # T-543: אבוקה נעה מן המודל
+            kw['torches'] = [dict(path=p) for p in torches]
+            if c.get('torch_draw') is False: kw['torch_draw'] = False
+            if c.get('torch_amp') is not None: kw['torch_amp'] = float(c['torch_amp'])
         rep = {}
         if 'report' in params: kw['report'] = rep
         rs = tuple(c['rays_src']) if c.get('rays_src') else None
@@ -286,7 +347,12 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
               and float(rep.get('smoke_tilt_max', 0) or 0) <= tilt_max
               # T-534: אור האש – החשיפה לא "נושמת" ואין קצוות חדשים על הכהנים
               and float(rep.get('firelight_expo_max', 0) or 0) <= getattr(S, 'FIRELIGHT_EXPO_MAX', 1)
-              and float(rep.get('firelight_protect_hf', 0) or 0) <= getattr(S, 'FIRELIGHT_PROTECT_HF', 1))
+              and float(rep.get('firelight_protect_hf', 0) or 0) <= getattr(S, 'FIRELIGHT_PROTECT_HF', 1)
+              # T-543: האור עוקב אחרי האבוקה ואינו חזק מדי על הכהן המוגן
+              and float(rep.get('torch_track_err_max', 0) or 0) <= getattr(S, 'TORCH_TRACK_MAX', 1)
+              and float(rep.get('torch_protect_ratio', 0) or 0) <= getattr(S, 'FIRELIGHT_PROTECT_K', 1) + getattr(S, 'TORCH_PROTECT_EPS', 0))
+        av = avoda_fail(c, 0, len(rep.get('firelight_sources') or []))   # T-545: אחרי הרינדור – מספר מקורות האש בפועל
+        if av: ok = False
         r = dict(sharpen_bad=[list(x) for x in rep.get('sharpen_bad', [])][:6], sharpen_max_seen=round(float(rep.get('sharpen_max_seen', 0) or 0), 3),
                  smoke_tilt_max=round(float(rep.get('smoke_tilt_max', 0) or 0), 2), smoke_column=rep.get('smoke_column'),
                  firelight_expo_max=round(float(rep.get('firelight_expo_max', 0) or 0), 4),
@@ -296,8 +362,11 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
                  menorah_manual=bool(pinfo.get('menorah_manual')),
                  src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],
                  flames_source=rep.get('flames_source'), protect=c.get('protect') or '', menorah_box=[int(v) for v in menorah_box] if menorah_box is not None else None,
-                 lens=c.get('lens') or '', attempt=attempt + 1, ok=ok)
+                 lens=c.get('lens') or '', attempt=attempt + 1, ok=ok,
+                 torches=len(torches), torch_track_err_max=rep.get('torch_track_err_max'), torch_protect_ratio=rep.get('torch_protect_ratio'),
+                 torch_frames_visible=rep.get('torch_frames_visible'), avoda=c.get('avoda'), avoda_fail=av)
         if ok: return r
+        if av: break                                                # T-545: אין טעם לנסות שוב – זו שאלה הלכתית, לא אפקט
         log('live: %s – אדום/נרות/חידוד/נטייה נכשלו (%s) – מפיק שוב בלי אש וגצים' % (os.path.basename(src), {k: r[k] for k in ('red_added', 'flames_bad', 'sharpen_bad', 'smoke_tilt_max')}))
         fx = [x for x in fx if x not in FIRE_FX]
     # T-472: נכשל גם בלי אש – הקליפ נשמר כ-.FAIL.mp4 ואינו נכנס לטריילר

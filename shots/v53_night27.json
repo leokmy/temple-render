@@ -1,0 +1,15 @@
+[
+ {"name": "V53_moked_medura_a", "loc": [-161.0, 120.2, 20.3], "target": [-177.5, 123.8, 18.6], "lens": 22, "scene_time": "night", "exposure": 1.5, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
+  "note": "T-555 (v53): הטרקלין של בית המוקד בלילה, והאש בלשכה הצפונית-מערבית – זוהר מן הפתח (תמיד א,א; מידות א,ו ופיה\"מ לרמב\"ם וברטנורא; רמב\"ם בית הבחירה ה,יא)"},
+ {"name": "V53_moked_medura_b", "loc": [-169.5, 119.4, 19.2], "target": [-177.8, 123.9, 17.8], "lens": 30, "scene_time": "night", "exposure": 1.2, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
+  "note": "T-555: קרוב יותר אל פתח הלשכה – האש רבוצה בפנים, לא באמצע הטרקלין"},
+ {"name": "V53_kitot_E_back", "loc": [-168.5, 99.2, 20.8], "target": [-140.0, 98.8, 19.0], "lens": 30, "scene_time": "night", "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
+  "torches": [{"object": "kohen_kita_E_4", "frames": [1, 133, 6]}],
+  "note": "תמיד א,ג: כת מזרח באכסדרה, מגבם, אבוקה אחת בראש הכת (T-543 – מסלול האבוקה מן המודל)"},
+ {"name": "V53_kitot_W_back", "loc": [-171.5, 99.0, 20.8], "target": [-200.0, 98.8, 19.0], "lens": 30, "scene_time": "night", "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
+  "torches": [{"object": "kohen_kita_W_4", "frames": [1, 133, 6]}],
+  "note": "תמיד א,ג: כת מערב, מגבם, אבוקה אחת"},
+ {"name": "V53_kitot_wide", "loc": [-170.0, 90.5, 24.5], "target": [-170.0, 99.5, 18.0], "lens": 20, "scene_time": "night", "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
+  "torches": [{"object": "kohen_kita_E_4", "frames": [1, 133, 6]}, {"object": "kohen_kita_W_4", "frames": [1, 133, 6]}],
+  "note": "תמיד א,ג \"ונחלקו לשתי כתות\" – שתי אבוקות בלבד, אחת לכל כת"}
+]

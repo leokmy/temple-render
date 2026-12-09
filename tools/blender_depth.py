@@ -71,7 +71,9 @@ def ray_depth(sc, sh, W=480, H=270, dg=None, masks=None):
 # T-539 (סוכן א, לילה כו): מקורות האש מן המודל – לא לפי צבע. קידומות העצמים: המערכה הגדולה, מערכת הקטורת,
 # מערכת קיום האש (fire__volume_T104_*; רמב"ם תמידין ומוספין ב,ה), אבוקות (avuka_flame*), נרות המנורה (menorah_flames_n*).
 FIRE_KINDS = (('fire__volume_T104_gedolah', 'maaracha_gedola', 1.0), ('fire__volume_T104_ketoret', 'maaracha_ketoret', 0.6),
-              ('fire__volume_T104_kiyum', 'maaracha_kiyum', 0.5), ('avuka_flame', 'avuka', 0.45), ('menorah_flames_n', 'ner', 0.2))
+              ('fire__volume_T104_kiyum', 'maaracha_kiyum', 0.5), ('avuka_flame', 'avuka', 0.45), ('menorah_flames_n', 'ner', 0.2),
+              # T-555 (v53): מדורת בית המוקד בלשכה הצפונית-מערבית, והזוהר על משקוף הפתח לטרקלין
+              ('fire__moked_medura_flames', 'medurat_moked', 0.5), ('fire__moked_glow', 'medurat_moked_petach', 0.35))
 FIRE_OCC = ('fire__', 'avuka_', 'menorah_flames', 'makom_hadeshen')    # עצם שהקרן פוגעת בו ליד האש – אינו מסתיר
 
 

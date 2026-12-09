@@ -113,5 +113,33 @@ _, st3, fl3, info3 = L.protect_setup(img, disp, {'image': 'x.png', 'protect': 'm
 check('T-496: menorah_box ידני → flames=7 ותיבה בפיקסלים', fl3 == 7 and info3.get('menorah') == [64, 108, 256, 324] and info3.get('menorah_found'))
 _, st4, fl4, info4 = L.protect_setup(img, disp, {'image': 'x.png', 'protect': 'menorah'}, tmp, tmp, S, 640, 360)
 check('T-496: מנורה שלא אותרה → menorah_found=false', info4.get('menorah_found') is False and fl4 is None)
+
+# T-543 (סוכן א, לילה כז): מסלול האבוקה מן המודל (<frame>_torch_path.json) → שברי התמונה + d מן העומק
+zz = np.full((18, 32), 20.0, np.float32); zz[:, :16] = 5.0                   # חצי קרוב (5 אמות), חצי רחוק (20)
+np.save(os.path.join(tmp, 'FT_depth.npy'), zz)
+json.dump(dict(shot='FT', w=1280, h=720, torches=[dict(object='kohen_kita_E_1', points=[[0, 0.25, 0.5, 5.0, 1], [2.0, 0.75, 0.5, 20.0, 1]])]),
+          open(os.path.join(tmp, 'FT_torch_path.json'), 'w'))
+tp = L.torch_paths({'frame': 'FT', 'torch': True}, '/nonexistent', tmp, 1280, 720)
+check('T-543: מסלול אחד, שתי נקודות, x נשמר בלי crop', len(tp) == 1 and len(tp[0]) == 2 and abs(tp[0][0][1] - 0.25) < 1e-6 and abs(tp[0][1][1] - 0.75) < 1e-6)
+check('T-543: d מן z – הקרוב (5) גבוה מן הרחוק (20) (%.2f > %.2f)' % (tp[0][0][3], tp[0][1][3]), tp[0][0][3] > 0.9 and tp[0][1][3] < 0.1)
+tpc = L.torch_paths({'frame': 'FT', 'torch': True, 'crop': [0.5, 0, 1, 1]}, '/nonexistent', tmp, 1280, 720)
+check('T-543: crop – הנקודה 0.75 עוברת למרכז (%.3f)' % tpc[0][1][1], abs(tpc[0][1][1] - 0.5) < 0.01)
+check('T-543: torch_path ידני', len(L.torch_paths({'image': 'x', 'torch_path': '0:0.1:0.5;1:0.2:0.5'}, tmp, tmp, 640, 360)[0]) == 2)
+try:
+    L.torch_paths({'frame': 'NOPE', 'torch': True}, tmp, tmp, 640, 360); check('T-543: בלי קובץ – שגיאה', False)
+except SystemExit:
+    check('T-543: "torch": true בלי קובץ מסלול – שגיאה (לא ניחוש)', True)
+
+# T-545 (סוכן א + הבודק, לילה כז): "ולא נר בידו" – תרומת הדשן עם אבוקה או עם יותר ממקור אש אחד → FAIL
+check('T-545: תרומת הדשן + אבוקה → FAIL', L.avoda_fail({'avoda': 'trumat_hadeshen'}, n_torches=1) is not None)
+check('T-545: תרומת הדשן + 2 מקורות אש → FAIL', L.avoda_fail({'avoda': 'trumat_hadeshen'}, 0, 2) is not None)
+check('T-545: תרומת הדשן + מקור אחד (המערכה) → עובר', L.avoda_fail({'avoda': 'trumat_hadeshen'}, 0, 1) is None)
+check('T-545: שוט הכיתות עם אבוקות – אין מגבלה', L.avoda_fail({'avoda': 'kitot'}, 2, 3) is None and L.avoda_fail({}, 2, 2) is None)
+rp = L.render_clip({'image': sp, 'depth': 'heuristic', 'fx': 'dust', 'avoda': 'trumat_hadeshen', 'torch_path': '0:0.2:0.5;1:0.4:0.5'},
+                   1.0, os.path.join(tmp, 'av.mp4'), tmp, tmp, None, 320, 180, 10, log=lambda *a: None)
+check('T-545: render_clip – קליפ תרומת הדשן עם אבוקה נכשל לפני הרינדור (%s)' % rp.get('avoda_fail'), rp['ok'] is False and rp.get('avoda_fail'))
+rq = L.render_clip({'image': sp, 'depth': 'heuristic', 'fx': 'dust', 'torch_path': '0:0.35:0.55;1.0:0.45:0.55'},
+                   1.0, os.path.join(tmp, 'tq.mp4'), tmp, tmp, None, 320, 180, 10, log=lambda *a: None)
+check('T-543: render_clip עם אבוקה נעה – עובר, האור עוקב (err %.3f)' % float(rq.get('torch_track_err_max') or 0), rq['ok'] and rq['torches'] == 1)
 print('%d/%d' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)
