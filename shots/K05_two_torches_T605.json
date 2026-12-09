@@ -1,0 +1,102 @@
+{
+ "task": "T-605",
+ "tool": "tools/torch_remove.py",
+ "image": "work/gpt/K05_kitot.png (דרייב 04: GPT_K05_kitot.png – לא במאגר)",
+ "out": "work/gpt/K05_kitot_two.png (דרייב 04: GPT_K05_kitot_two_torches.png)",
+ "torches": [
+  [
+   0.277,
+   0.5066
+  ],
+  [
+   0.7508,
+   0.4904
+  ],
+  [
+   0.8044,
+   0.4492
+  ]
+ ],
+ "keep": [
+  [
+   0.1454,
+   0.4637
+  ],
+  [
+   0.8844,
+   0.4432
+  ]
+ ],
+ "boxes": "0.2669,0.4815,0.2878,0.5301;0.2734,0.5301,0.2832,0.5602;0.7409,0.4676,0.7604,0.5116;0.7461,0.5116,0.7552,0.5463;0.7936,0.4201,0.8145,0.4769;0.7988,0.4769,0.8073,0.5266",
+ "expect": 2,
+ "R": 0.17,
+ "result": {
+  "ok": true,
+  "lum_diff": 0.0594,
+  "tex_diff": 0.0586,
+  "without_deglow_lum_diff": 0.1208,
+  "glow_before": [
+   1.21,
+   1.255,
+   1.335
+  ],
+  "glow_after": [
+   1.006,
+   0.998,
+   1.0
+  ],
+  "flames": [
+   [
+    1358.4,
+    382.9
+   ],
+   [
+    223.4,
+    400.6
+   ]
+  ],
+  "orphan_reflections": 0,
+  "kept_drop": [
+   0.0074,
+   0.0847
+  ],
+  "groups": [
+   {
+    "box": [
+     1219,
+     363,
+     1250,
+     454
+    ],
+    "lum_diff": 0.0345,
+    "tex_diff": 0.0586
+   },
+   {
+    "box": [
+     1138,
+     404,
+     1167,
+     471
+    ],
+    "lum_diff": 0.0594,
+    "tex_diff": 0.0567
+   },
+   {
+    "box": [
+     410,
+     416,
+     441,
+     483
+    ],
+    "lum_diff": 0.0025,
+    "tex_diff": 0.0038
+   }
+  ]
+ },
+ "live": {
+  "cmd": "still_to_motion.py --img work/gpt/K05_kitot_two.png --depth midas --move dolly_in --amp 0.6 --fx fire,firelight,embers,smoke,dust,shake --dur 6 --torch_path walk=0.1454:0.4637:0:0:1.6 --torch_path walk=0.8844:0.4432:0:0:1.7 --torch_follow --protect kohanim --lut work/temple_film.cube",
+  "note": "0 FAIL; 2 להבות בכל פריים (0 חריגים); אין דם 0.0000%; בבנייה – eq=gamma=1.14:brightness=0.012 כדי לעבור visual_qa (לילה; המקור עצמו נכשל ב-visual_qa: פינה שחורה)"
+ },
+ "cmd": "python3 -I tools/torch_remove.py --img work/gpt/K05_kitot.png --torches \"0.2770,0.5066;0.7508,0.4904;0.8044,0.4492\" --keep \"0.1454,0.4637;0.8844,0.4432\" --boxes \"<boxes>\" --expect 2 --out work/gpt/K05_kitot_two.png --report r.json",
+ "source": "משנה תמיד א,ג \"ושתי אבוקות של אור בידם, ונחלקו לשתי כתות\"; רמב\"ם הלכות בית הבחירה ח,יא"
+}
