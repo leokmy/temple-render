@@ -22,9 +22,16 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Bartenura_on_Mishnah_Middot', 'Tosafot_Yom_Tov_on_Mishnah_Middot', 'Rambam_on_Mishnah_Middot',
          'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple', 'Radbaz_on_Mishneh_Torah,_The_Chosen_Temple',
          # T-556 (סוכן ג, לילה כו): משנה שבת – "מאחיזין את האור במדורת בית המוקד" (שבת א,יא)
-         'Mishnah_Shabbat']
+         'Mishnah_Shabbat',
+         # T-641 (סוכן ג, לילה לא): ברטנורא על תמיד ושקלים, רמב"ם הלכות סנהדרין, רש"י על במדבר, ספרי במדבר
+         'Bartenura_on_Mishnah_Tamid', 'Bartenura_on_Mishnah_Shekalim',
+         'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Rashi_on_Numbers', 'Sifrei_Bamidbar']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
+ALIAS = {'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction': [
+             'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction',
+             'Mishneh_Torah,_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_Sanhedrin'],
+         'Sifrei_Bamidbar': ['Sifrei_Bamidbar', 'Sifrei_Numbers', 'Sifre_Bamidbar'],
+         'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
                                                    'Mishneh_Torah,_Entrance_into_the_Sanctuary'],
          'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Prayer_and_Priestly_Blessing'],
          'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': ['Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
@@ -123,7 +130,10 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Bava_Batra.3b', 'Bava_Batra.4a', 'Eruvin.48a', 'Rashi_on_Berakhot.12a',
           'Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations.6', 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.5',
           # T-623 (סוכן ג, לילה ל): "טלטלה גבר" (ישעיה כב,יז) אינו ביומא כ,ב–כא,א – הדרשה בסנהדרין כו,א; ורש"י על יומא כ,ב ומה,א (T-619)
-          'Sanhedrin.26a', 'Sanhedrin.26b', 'Rashi_on_Isaiah.22.17', 'Rashi_on_Yoma.20b', 'Rashi_on_Yoma.45a', 'Rashi_on_Sanhedrin.26a']
+          'Sanhedrin.26a', 'Sanhedrin.26b', 'Rashi_on_Isaiah.22.17', 'Rashi_on_Yoma.20b', 'Rashi_on_Yoma.45a', 'Rashi_on_Sanhedrin.26a',
+          # T-641 (סוכן ג, לילה לא): תפארת ישראל (יכין/בועז) על תמיד א,ג; שקלים ו,ד; תמיד ז,ג; רש"י במדבר ח,ב; ספרי פיסקא נט–ס
+          'Yachin_on_Mishnah_Tamid.1.3', 'Boaz_on_Mishnah_Tamid.1.3', 'Yachin_on_Mishnah_Shekalim.6.4', 'Yachin_on_Mishnah_Tamid.7.3',
+          'Yachin_on_Mishnah_Tamid.3.9', 'Rashi_on_Numbers.8.2', 'Sifrei_Bamidbar.59', 'Sifrei_Bamidbar.60', 'Rashi_on_Yoma.24a', 'Rashi_on_Yoma.26b']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
