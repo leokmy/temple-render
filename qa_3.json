@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V52_birkat_far.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 134.7,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 55.6,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V52_birkat_far_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 8.9,
+  "clipped": 3.5,
+  "crushed": 96.5,
+  "std": 46.9,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (9)",
+   "פיקסלים שרופים 3.5%",
+   "פיקסלים שחורים 96.5%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

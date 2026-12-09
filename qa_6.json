@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V52_maalot_profile.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 120.3,
+  "clipped": 0.0,
+  "crushed": 3.06,
+  "std": 49.3,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 3.1%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "V52_maalot_profile_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 3.7,
+  "clipped": 1.47,
+  "crushed": 98.53,
+  "std": 30.7,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (4)",
+   "פיקסלים שחורים 98.5%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 1.5%"
+  ],
+  "ok": false
+ }
+]
