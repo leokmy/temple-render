@@ -662,7 +662,7 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
     def P(x, y): return ox + (x - X0) * s, oy + (Y1 - y) * s
     def R(b, **k):
         x1, y1 = P(b[0], b[3]); x2, y2 = P(b[1], b[2]); sv.rect(x1, y1, x2 - x1, y2 - y1, **k)
-    sv.add('<text x="%d" y="70" font-size="46" fill="%s" text-anchor="middle" direction="rtl" font-family="BA Vilna" letter-spacing="0.2em">%s</text>' % (
+    sv.add('<text x="%d" y="70" font-size="46" fill="%s" text-anchor="middle" direction="rtl" font-family="BAW Vilna, BA Vilna" letter-spacing="0.2em">%s</text>' % (
         W / 2, COL['ink'], esc('מצפן הכיוונים')))
     sv.text(W / 2, 108, 'כל צפון/דרום/מזרח/מערב וימין/שמאל בטקסטים, בנתוני המסלול ובמודל – מול ההכרעה (במחלוקת – הרמב"ם) · מודל %s' % rep['model'], 20, COL['grey'], 'middle')
     for key, fill in [('har', None), ('chel', None), ('azara', COL['stone2']), ('en', COL['stone2']), ('heichal', COL['stone']), ('ulam', COL['stone']), ('mizbeach', COL['stone'])]:

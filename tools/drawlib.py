@@ -94,7 +94,7 @@ COL = dict(bg='#ece3cf', paper='#f6f0e2', ink='#34281c', stone='#b9a98a', stone2
 
 def font_family():
     for d in [os.path.join(ROOT, 'work', 'fonts'), os.path.expanduser('~/.fonts'), os.path.expanduser('~/.local/share/fonts')]:
-        if os.path.isdir(d) and any('vilna' in f.lower() for f in os.listdir(d)): return "'BA Vilna', 'FreeSerif', 'DejaVu Sans'", True
+        if os.path.isdir(d) and any('vilna' in f.lower() for f in os.listdir(d)): return "'BAW Vilna', 'BA Vilna', 'FreeSerif', 'DejaVu Sans'", True
     return "'FreeSerif', 'DejaVu Sans', serif", False
 
 def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
@@ -151,10 +151,21 @@ class SVG:
         if png_path: return to_png(svg_path, png_path)
         return None
 
+def font_env():
+    """rsvg-convert מוצא גופנים רק דרך fontconfig – מוסיפים את work/fonts (BA Vilna פרטי, לא במאגר; שם המשפחה בקובץ: "BAW Vilna"). לילה יא."""
+    env = dict(os.environ)
+    fd = os.path.join(ROOT, 'work', 'fonts')
+    if os.path.isdir(fd) and any('vilna' in f.lower() for f in os.listdir(fd)):
+        conf = os.path.join(ROOT, 'work', 'fonts.conf')
+        open(conf, 'w').write('<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig><include ignore_missing="yes">/etc/fonts/fonts.conf</include>'
+                              '<dir>%s</dir></fontconfig>\n' % fd)
+        env['FONTCONFIG_FILE'] = conf
+    return env
+
 def to_png(svg_path, png_path):
     rs = shutil.which('rsvg-convert')
     if rs:
-        subprocess.run([rs, '-f', 'png', '-o', png_path, svg_path], check=True); return png_path
+        subprocess.run([rs, '-f', 'png', '-o', png_path, svg_path], check=True, env=font_env()); return png_path
     try:
         import cairosvg; cairosvg.svg2png(url=svg_path, write_to=png_path); return png_path
     except Exception as e:

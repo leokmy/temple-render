@@ -1,0 +1,23 @@
+{
+ "tool": "payis_roles",
+ "title": "שלושה עשר הכהנים של הפייס השני",
+ "by": "הממציא, סבב לילה יא, 9.12.2026",
+ "rule": "המקום של כל עבודה – מתחנות data/avoda_path.json ומן המודל; הזריקה – נזכרת בשמה בלבד, בלי מקום, חץ או סימון (החלטת מיכאל: אין דם; avoda_path: zrika text_only). השחיטה – רק המקום. דמויות – עיגול ממוספר מלמעלה, בלי פנים.",
+ "count_source": "תמיד ג,א (\"מי שוחט, מי זורק, מי מדשן מזבח הפנימי, מי מדשן את המנורה\" – אומת); המספר \"שלשה עשר כהנים\" – בפירוש ברטנורא שם, לא בלשון המשנה (lashon_verified, variant)",
+ "roles": [
+  {"n": 1, "id": "shochet", "he": "השוחט", "what": "שוחט את התמיד של שחר על קרן צפונית מערבית, על טבעת שנייה – במודל ובסרט רק המקום", "station": "shechita", "ref": "תמיד ד,א", "lashon_ref": "תמיד ד,א"},
+  {"n": 2, "id": "zorek", "he": "הזורק", "what": "נזכר בשמו בלבד – אין לו מקום, חץ או סימון בשרטוט (אין דם)", "station": "zrika", "text_only": true, "ref": "תמיד ג,א", "lashon_ref": "תמיד ג,א"},
+  {"n": 3, "id": "dishun_pnimi", "he": "מדשן מזבח הפנימי", "what": "נכנס להיכל ומדשן את מזבח הזהב", "station": "dishun_pnimi", "ref": "תמיד ג,א; ג,ט", "lashon_ref": "תמיד ג,א"},
+  {"n": 4, "id": "menorah", "he": "מדשן את המנורה", "what": "מטיב חמש נרות במנורה שבדרום ההיכל", "station": "hatava5", "ref": "תמיד ג,א; ג,ט", "lashon_ref": "תמיד ג,א"},
+  {"n": 5, "id": "rosh_regel", "he": "הראש והרגל", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 6, "id": "yadayim", "he": "שתי הידיים", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 7, "id": "oketz_regel", "he": "העוקץ והרגל", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 8, "id": "chaze_gera", "he": "החזה והגרה", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 9, "id": "dfanot", "he": "שתי הדפנות", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 10, "id": "kravayim", "he": "הקרביים", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 11, "id": "solet", "he": "הסולת", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 12, "id": "chavitin", "he": "החביתין", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"},
+  {"n": 13, "id": "yayin", "he": "היין", "carrier": true, "station": "evarim_kevesh", "ref": "תמיד ג,א; ד,ג", "lashon_ref": "תמיד ד,ג"}
+ ],
+ "carriers_note": "תשעת מעלי האברים לכבש – נותנים \"מחצי כבש ולמטה במערבו\" (תמיד ד,ג – אומת); רשימת תשעת החלקים בתמיד ג,א – המשך המשנה שלא נכלל בציטוט המאומת (לא אומת)."
+}
