@@ -1,0 +1,170 @@
+{
+ "task": "T-458 (v2)",
+ "title": "תמיד של שחר – רצף פוטוריאליסטי",
+ "by": "סוכן ה – במאי GPT (לילה כא, 9.12.2026) ; v2 – לפי הבודק ההלכתי (לילה כא): K12 הוצא (מעוכב – תמיד ג,ז), K13 בחיתוך בלי השולחן (שמות כה,ל)",
+ "note": "רק שמות קבצים, כותרות, מקורות ותנועה. התמונות עצמן (GPT_Kxx בדרייב, תיקייה 04) אינן במאגר הציבורי. הסדר – לפי סדר התחנות ב-data/avoda_path.json וסדר הרמב\"ם (data/rambam_order_tamid.json): אין שחיטה ואין זריקה בסרט (אין דם), והטבת חמש הנרות באה אחרי פתיחת השער הגדול, שהשחיטה תלויה בה (תמיד ג,ז) והזריקה אחריה (רמב\"ם תמידין ומוספין ו,ג).",
+ "motion_keys": {
+  "dolly_in": "דחיפה פנימה עם parallax – הקרוב גדל מהר מהרחוק",
+  "dolly_out": "משיכה לאחור",
+  "truck_left / truck_right": "הסטה צדית עם parallax",
+  "crane_up": "עלייה (המבט עולה מן הרצפה אל העשן/השמים)",
+  "fx": "fire=הבהוב אש וגצים עולים; dust=אבק בקרני אור; smoke=עשן/ערפל נגלל; rain_spark=ניצוצות מים"
+ },
+ "audio_note": "audio_at – השנייה בפסקול temp_track_v2 שממנה מתנגן השוט, כך שצלילי האירוע נופלים עליו (שער גדול 93.9, ברכת כהנים 156, שיר 174.6; data/sound_map_cues.json).",
+ "shots": [
+  {
+   "img": "K08_moked",
+   "station": "moked",
+   "title": "בבית המוקד – הכהנים ישנים",
+   "src": "תמיד א,א",
+   "move": "dolly_in",
+   "fx": [
+    "fire",
+    "smoke"
+   ],
+   "dur": 8.0,
+   "audio_at": 0.0,
+   "depth": 0.55
+  },
+  {
+   "img": "K09_payis",
+   "station": "payis1",
+   "title": "הפייס – מי תורם את המזבח",
+   "src": "תמיד א,ב; יומא כב,א",
+   "move": "crane_up",
+   "fx": [
+    "dust"
+   ],
+   "dur": 7.5,
+   "audio_at": 14.0,
+   "depth": 0.5
+  },
+  {
+   "img": "K05_kitot",
+   "station": "kitot",
+   "title": "באור האבוקות – שתי כיתות בודקות את העזרה",
+   "src": "תמיד א,ג",
+   "move": "dolly_in",
+   "fx": [
+    "fire"
+   ],
+   "dur": 7.5,
+   "audio_at": 22.0,
+   "depth": 0.6
+  },
+  {
+   "img": "K10_kiyor",
+   "station": "kiyor1",
+   "title": "קידש ידיו ורגליו מן הכיור",
+   "src": "תמיד א,ד",
+   "move": "truck_left",
+   "fx": [
+    "fire",
+    "rain_spark"
+   ],
+   "dur": 7.5,
+   "audio_at": 30.0,
+   "depth": 0.6
+  },
+  {
+   "img": "K11_trumat_hadeshen",
+   "station": "trumat_hadeshen",
+   "title": "ולא נר בידו – אלא מהלך לאור המערכה",
+   "src": "תמיד א,ד",
+   "move": "dolly_in",
+   "fx": [
+    "fire",
+    "smoke"
+   ],
+   "dur": 8.0,
+   "audio_at": 38.0,
+   "depth": 0.65
+  },
+  {
+   "img": "K02_mizbeach",
+   "station": "maarachot",
+   "title": "אש המערכה – ועמוד העשן עולה",
+   "src": "תמיד ב,ד; אבות ה,ה",
+   "move": "crane_up",
+   "fx": [
+    "fire",
+    "smoke"
+   ],
+   "dur": 7.5,
+   "audio_at": 46.0,
+   "depth": 0.5
+  },
+  {
+   "img": "K06_barkai",
+   "station": "barkai",
+   "title": "האיר פני כל המזרח",
+   "src": "תמיד ג,ב",
+   "move": "truck_right",
+   "fx": [
+    "dust"
+   ],
+   "dur": 8.0,
+   "audio_at": 60.5,
+   "depth": 0.7
+  },
+  {
+   "img": "K03_menora",
+   "station": "hatava5",
+   "title": "מטיב חמש הנרות – אחר הזריקה",
+   "src": "רמב\"ם תמידין ומוספין ו,ג",
+   "move": "truck_left",
+   "fx": [
+    "fire",
+    "dust"
+   ],
+   "dur": 7.5,
+   "audio_at": 108.0,
+   "depth": 0.45
+  },
+  {
+   "img": "K13_ketoret_crop",
+   "station": "ketoret",
+   "title": "הקטורת על מזבח הזהב",
+   "src": "תמיד ו,ג; רמב\"ם תמידין ומוספין ו,ד",
+   "move": "dolly_in",
+   "fx": [
+    "fire",
+    "smoke"
+   ],
+   "dur": 8.0,
+   "audio_at": 128.0,
+   "depth": 0.45
+  },
+  {
+   "img": "K07_nikanor",
+   "station": "am",
+   "title": "חמש עשרה מעלות, עגולות כחצי גורן",
+   "src": "מידות ב,ה",
+   "move": "crane_up",
+   "fx": [
+    "dust"
+   ],
+   "dur": 7.0,
+   "audio_at": 148.0,
+   "depth": 0.55
+  },
+  {
+   "img": "K04_duchan",
+   "station": "shir",
+   "title": "ודברו הלויים בשיר",
+   "src": "תמיד ז,ג",
+   "move": "dolly_out",
+   "fx": [
+    "dust"
+   ],
+   "dur": 9.0,
+   "audio_at": 173.0,
+   "depth": 0.6
+  }
+ ],
+ "end_card": {
+  "title": "תמיד של שחר",
+  "sub": "תמונות: GPT · סדר ומידות: לפי המשנה והרמב\"ם",
+  "dur": 4.5
+ }
+}
