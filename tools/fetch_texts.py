@@ -115,12 +115,17 @@ if not only or 'variants' in only:
 SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_on_Yoma.12b',
           'Rambam_on_Mishnah_Middot.2.3', 'Rambam_on_Mishnah_Middot.3.6', 'Bartenura_on_Mishnah_Middot.3.6',
           'Tosafot_Yom_Tov_on_Mishnah_Middot.3.6', 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.6.4']
+# T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
+if os.path.exists(f'{OUT}/single_needed.json'):
+    SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
 if only and 'single' in only:
     out = {}
     if os.path.exists(f'{OUT}/single_refs.json'): out = json.load(open(f'{OUT}/single_refs.json', encoding='utf-8'))
     for ref in SINGLE:
+        if ref in out and out[ref].get('he'): continue   # כבר הורד
         j = get1(ref)
-        if not j or not j.get('he'): print('אין טקסט', ref, file=sys.stderr); continue
+        if not j or not j.get('he'):
+            print('אין טקסט', ref, file=sys.stderr); out.setdefault(ref, {'he': None, 'version': None, 'license': None, 'missing': True}); continue
         lic = j.get('heLicense')
         out[ref] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic}
         time.sleep(0.4)

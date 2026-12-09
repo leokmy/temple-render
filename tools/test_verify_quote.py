@@ -45,10 +45,24 @@ def test_continuation_refs_and_daf():
     assert st('אביי הוה מסדר סדרא דמערכה', 'יומא לג,א') == 'אומת'
 
 
+def test_parshan_mapping():
+    # T-523: פרשן ממופה לספריא ונבדק מול single_refs; ייחוס שגוי – "נמצא אצל פרשן אחר"
+    T = dict(TEXTS, single_refs={'Rashi_on_Leviticus.1.7': {'he': ['ונתנו אש. אף על פי שהאש יורדת מן השמים מצוה להביא מן ההדיוט'], 'version': 'R'},
+                                 'Bartenura_on_Mishnah_Tamid.5.6': {'he': ['מגרפה. כלי גדול'], 'version': 'B'},
+                                 'Tosafot_Yom_Tov_on_Mishnah_Tamid.5.6': {'he': ['ורבותי פירשו מין כלי שיר'], 'version': 'T'}})
+    r = v.verify('אף על פי שהאש יורדת מן השמים', 'רש"י ויקרא א,ז', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Rashi_on_Leviticus.1.7'
+    assert v.verify('כלי גדול', 'ברטנורא, תמיד ה,ו', T)['status'] == 'אומת'
+    assert v.verify('מין כלי שיר', 'ברטנורא, תמיד ה,ו', T)['status'] == 'נמצא אצל פרשן אחר'
+    r = v.verify('דבר אחר', 'רש"י במדבר ד,יג', T)
+    assert r['status'] == 'פרשן – לא נבדק' and r['needed'] == ['Rashi_on_Numbers.4.13']
+    assert v.verify('כל שהוא', 'זוהר ח"ג קנה.', T, 'https://xn--8dbacdxfna0hp.com/x')['status'] == 'זוהר – ממלכת הזוהר'
+
+
 def test_commentator_and_missing():
     assert st('כל שהוא', 'רש"י ויקרא א,ז') == 'פרשן – לא נבדק'
     assert st('כל שהוא', 'מידות ב,ה') == 'אין טקסט'
-    assert v.verify('כל שהוא', 'זוהר ח"ג קנה.', TEXTS)['status'] == 'פרשן – לא נבדק'
+    assert v.verify('כל שהוא', 'זוהר ח"ג קנה.', TEXTS)['status'] == 'זוהר – לא נבדק'
 
 
 def test_rambam_without_prefix():

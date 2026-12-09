@@ -86,13 +86,15 @@ COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמ
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
 
 
-def parse_ref(ref, texts):
+def parse_ref(ref, texts, allow_comment=False):
     """רשימת יעדים [(file, kind, locs, label)] – kind: chapters/dafs; locs: רשימת (chapter_key, index|None)."""
     if not ref:
         return []
     r = norm_ref_text(ref)
-    if COMMENT.search(r):
+    if COMMENT.search(r) and not allow_comment:
         return 'פרשן'
+    if allow_comment:
+        r = PARSHAN_STRIP.sub(' ', r)
     # "תמיד ג,ז; ה,ו; א,ד" – המשך באותו ספר
     r = re.sub(r'(?P<book>' + _alts(set(MISHNAH) | set(TALMUD) | set(BIBLE) | set(RAMBAM)) + r')\s+(?P<rest>' + NUM + r'\s*,\s*' + NUM + r'(?:\s*[;]\s*' + NUM + r'\s*,\s*' + NUM + r')+)',
                lambda m: '; '.join(m.group('book') + ' ' + x.strip() for x in m.group('rest').split(';')), r)
@@ -242,20 +244,151 @@ def book_units(t, kind):
                 yield f'{ch}.{i}', flat(x)
 
 
-RANK = ['אומת', 'אומת (כתיב)', 'אומת בפרק (מספור הלכה שונה)', 'דומה (שינויי נוסח)', 'נמצא במקום אחר', 'לא נמצא', 'ריק']
+RANK = ['אומת', 'אומת (כתיב)', 'אומת בפרק (מספור הלכה שונה)', 'דומה (שינויי נוסח)', 'נמצא במקום אחר', 'נמצא אצל פרשן אחר', 'לא נמצא', 'ריק']
+
+# ---------------------------------------------------------------------------------------------------------
+# T-523 (סוכן ג, לילה כה): מפרשים – מיפוי מראה המקום של הפרשן לספריא ובדיקה מול data/texts/single_refs.json
+# ומול קובצי מפרשים מלאים (Bartenura_on_Mishnah_Middot.json וכו'). זוהר, תיקוני זוהר, מהר"ל, רמ"ז – אינם בספריא
+# במהדורה שמצוטטת (התרגום העברי של ממלכת הזוהר) – סטטוס נפרד "זוהר – ממלכת הזוהר" (נבדק שם, לפי quote_from).
+# פרשן שלא נמצא אצלו אבל נמצא אצל פרשן אחר על אותו מקום – "נמצא אצל פרשן אחר" (ייחוס לבדיקה).
+PARSHANIM = [  # (תבנית בשם, מפתח)
+    (r'ר\' עובדיה מברטנורא|מברטנורא|ברטנורא|הרע"ב', 'bartenura'),
+    (r'מלאכת שלמה', 'melekhet'),
+    (r'תוספות יום טוב|תוי"ט', 'tyt'),
+    (r'תפארת ישראל', 'tiferet'),
+    (r'כסף משנה', 'kesef'),
+    (r'ראב"ד|השגות הראב"ד', 'raavad'),
+    (r'רדב"ז', 'radbaz'),
+    (r'פירוש המשניות', 'pihamish'),
+    (r'רש"י', 'rashi'),
+    (r'פירוש על|פירוש ב', 'anon'),
+]
+ZOHAR = re.compile(r'זוהר|זהר|תיקוני|מהר"ל|רמ"ז|אור יקר|שולחן ערוך')
+PARSHAN_STRIP = re.compile(r'\(?(?:' + '|'.join(x for x, _ in PARSHANIM) + r'|ומלאכת שלמה|ו(?=תפארת)|ורש"י)\)?')
+MISHNAH_FAM = ['bartenura', 'tyt', 'melekhet', 'tiferet', 'pihamish']
+MT_FAM = ['kesef', 'raavad', 'radbaz']
+FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}'], 'melekhet': ['Melekhet_Shlomo_on_{m}'],
+            'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
+            'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}']}
+HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
+               'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י'}
+# שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
+FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple'}
 
 
-def verify(quote, ref, texts):
+def parshan_keys(ref, quote=''):
+    r = norm_ref_text(ref or '') + ' ' + ' '.join(re.findall(r'\(([^)]*)\)', norm_ref_text(quote or '')))
+    keys = [k for rx, k in PARSHANIM if re.search(rx, r)]
+    return keys
+
+
+def parshan_refs(ref, quote, texts):
+    """[(key, sefaria_ref)] – מועמדים: הפרשן שנזכר תחילה, ואחריו שאר פרשני אותה משפחה (לבדיקת ייחוס)."""
+    keys = parshan_keys(ref, quote)
+    if not keys:
+        return None, []
+    # "במדבר כט,לא (ורש"י כט,יח)" – הפסוק שבסוגריים הוא של רש"י; מוסיפים אותו כיעד
+    r = norm_ref_text(ref)
+    extra = re.findall(r'\(ו?רש"י\s+(' + NUM + r'\s*,\s*' + NUM + r')\)', r)
+    base = parse_ref(r, texts, allow_comment=True)
+    if extra and base and base[0][0] in BIBLE.values():
+        bk = [k for k, v in BIBLE.items() if v == base[0][0]][0]
+        base = base + parse_ref(bk + ' ' + extra[0], texts)
+    out = []
+    for file, kind, locs, label in base or []:
+        if file in BIBLE.values() or kind == 'dafs':
+            fam = ['rashi']
+        elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':
+            fam = MISHNAH_FAM
+        elif file.startswith('Mishneh_Torah'):
+            fam = MT_FAM
+        else:
+            fam = []
+        stated = [k for k in keys if k in fam]
+        if 'anon' in keys and not stated:
+            stated = fam[:]
+        order = stated + [k for k in fam if k not in stated]
+        for k in order:
+            for pat in FAM_NAME[k]:
+                book = pat.format(m=file if file != 'Pirkei_Avot' else 'Pirkei_Avot', t=SEFARIA_NAME.get(file, file).replace('Mishneh_Torah,_The_Chosen_Temple', 'Mishneh_Torah,_The_Chosen_Temple'), b=file)
+                if k == 'kesef' and 'Chosen_Temple' in file:
+                    book = 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple'
+                for ch, i in locs:
+                    sref = f'{book}.{ch}' + (f'.{i}' if i else '')
+                    out.append((k, sref, k in stated))
+    return keys, out
+
+
+def parshan_text(sref, texts):
+    sr = texts.get('single_refs', {})
+    if sref in sr:
+        return flat(sr[sref].get('he')) if sr[sref].get('he') else None, sr[sref].get('version')
+    book, _, loc = sref.rpartition('.')
+    parts = sref.split('.')
+    # ספר מלא: <book>.<ch>.<i>
+    for nparts in (2, 1):
+        bk = '.'.join(parts[:-nparts])
+        f = FILE_ALIAS.get(bk, bk)
+        if f in texts and texts[f].get('chapters'):
+            locs = parts[-nparts:]
+            v = texts[f]['chapters'].get(locs[0])
+            if v is None:
+                return None, None
+            if len(locs) == 2:
+                i = int(locs[1])
+                v = v[i - 1] if isinstance(v, list) and 0 < i <= len(v) else None
+            return (flat(v) if v else None), (texts[f].get('versions') or [[None]])[0][0]
+    return None, None
+
+
+def verify_parshan(quote, ref, texts, quote_from=''):
+    keys, cands = parshan_refs(ref, quote, texts)
+    if not keys or not cands:
+        if ZOHAR.search(norm_ref_text(ref or '')):
+            if 'ממלכת הזוהר' in (quote_from or '') or 'xn--8dbacdxfna0hp' in (quote_from or '') or 'זוהר רבא' in (ref or ''):
+                return {'status': 'זוהר – ממלכת הזוהר', 'note': 'לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם'}
+            return {'status': 'זוהר – לא נבדק'}
+        return {'status': 'פרשן – לא נבדק', 'note': 'אין מיפוי לספריא'}
+    q = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', quote)
+    pieces = [p for p in re.split(r'\s*(?:…|\.\.\.)\s*|\s+[-–—]\s+', q) if norm(p)]
+    best, needed = None, []
+    sr = texts.get('single_refs', {})
+    for k, sref, stated in cands:
+        if sref in sr and not sr[sref].get('he'):
+            continue   # אין בספריא / נוסח מוגן – לא נדרש שוב
+        txt, version = parshan_text(sref, texts)
+        if txt is None:
+            needed.append(sref)
+            continue
+        res = [check_piece(p, txt, []) for p in pieces]
+        st = max((r[0] for r in res), key=RANK.index) if res else 'ריק'
+        if not stated and st in ('אומת', 'אומת (כתיב)', 'דומה (שינויי נוסח)'):
+            st = 'נמצא אצל פרשן אחר'
+        cand = {'status': st, 'sefaria': sref, 'url': SEFARIA_URL.format(sref), 'version': version, 'parshan': HEB_PARSHAN.get(k, k)}
+        if best is None or RANK.index(cand['status']) < RANK.index(best['status']):
+            best = cand
+    if best is None or (best['status'] in ('לא נמצא', 'ריק') and needed):
+        r = {'status': 'פרשן – לא נבדק', 'note': 'חסר טקסט – להוסיף ל-fetch_texts (single)', 'needed': needed}
+        return r
+    if needed and best['status'] not in ('אומת', 'אומת (כתיב)'):
+        best['needed'] = needed
+    best['kind'] = 'פרשן'
+    return best
+
+
+
+
+def verify(quote, ref, texts, quote_from=''):
     targets = parse_ref(ref, texts)
     if targets == 'פרשן':
-        return {'status': 'פרשן – לא נבדק'}
+        return verify_parshan(quote, ref, texts, quote_from)
     if not targets:
         return {'status': 'אין מראה מקום מזוהה'}
     have = [tg for tg in targets if tg[0] in texts]
     if not have:
         return {'status': 'אין טקסט', 'books': sorted({tg[0] for tg in targets})}
     if any(COMMENT.search(x) for x in re.findall(r'\(([^)]*)\)', quote)):
-        return {'status': 'פרשן – לא נבדק'}
+        return verify_parshan(quote, ref, texts, quote_from)
     quote = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', quote)
     # "…", "..." וגם " - " / " – " (מקף מוקף רווחים) – סימני השמטה בציטוטי הפרויקט: כל קטע נבדק לחוד
     pieces = [p for p in re.split(r'\s*(?:…|\.\.\.)\s*|\s+[-–—]\s+', quote) if norm(p)]
@@ -306,7 +439,8 @@ def collect(root):
             ref = o.get('ref') or o.get('source_ref') or o.get('source')
             for k, v in o.items():
                 if QKEY.match(k) and isinstance(v, str) and v.strip():
-                    items.append({'file': os.path.relpath(f, root), 'path': f'{path}/{k}', 'ref': ref, 'quote': v})
+                    items.append({'file': os.path.relpath(f, root), 'path': f'{path}/{k}', 'ref': ref, 'quote': v,
+                                  'quote_from': ' '.join(str(o.get(x) or '') for x in ('quote_from', 'url'))})
     lv = json.load(open(os.path.join(root, 'data', 'lashon_verified.json'), encoding='utf-8'))
     for ref, o in lv.get('refs', {}).items():
         if isinstance(o, dict):
@@ -386,17 +520,27 @@ def main(argv=None):
     ap.add_argument('--texts', default=None)
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--out', default=None)
+    ap.add_argument('--write_needed', action='store_true', help='T-523: כתיבת data/texts/single_needed.json')
     a = ap.parse_args(argv)
     texts = load_texts(a.texts or os.path.join(a.root, 'data', 'texts'))
     items = collect(a.root)
     for it in items:
-        it['result'] = verify(it['quote'], it['ref'], texts)
+        it['result'] = verify(it['quote'], it['ref'], texts, it.pop('quote_from', '') or '')
     summ = collections.Counter(it['result']['status'] for it in items)
+    # T-523: מראי מקום של פרשנים שחסר להם טקסט – לרשימה של fetch_texts (מצב single)
+    need = sorted({n for it in items for n in it['result'].get('needed', [])})
+    np_ = os.path.join(a.texts or os.path.join(a.root, 'data', 'texts'), 'single_needed.json')
+    if a.write_needed:
+        with open(np_, 'w', encoding='utf-8') as fh:
+            json.dump(need, fh, ensure_ascii=False, indent=0)
+            fh.write('\n')
+    parsh = collections.Counter(it['result']['status'] for it in items if it['result'].get('kind') == 'פרשן' or
+                                it['result']['status'].startswith(('פרשן', 'זוהר')))
     by_file = collections.defaultdict(collections.Counter)
     for it in items:
         by_file[it['file'].split('/')[0] if it['file'].startswith('entries') else it['file']][it['result']['status']] += 1
     rep = {'tool': 'verify_quote (T-198)', 'generated': datetime.date.today().isoformat(), 'texts': sorted(texts),
-           'summary': dict(summ), 'by_source': {k: dict(v) for k, v in by_file.items()}, 'items': items}
+           'summary': dict(summ), 'parshanim': dict(parsh), 'single_needed': len(need), 'by_source': {k: dict(v) for k, v in by_file.items()}, 'items': items}
     with open(a.out or os.path.join(a.root, 'data', 'quote_check.json'), 'w', encoding='utf-8') as fh:
         json.dump(rep, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
@@ -411,6 +555,7 @@ def main(argv=None):
             lines.append(f"| {it['file']} | {it['path']} | {it['ref'] or ''} | {it['quote'][:60]} | {st} {it['result'].get('found_at', '')} |")
     open(os.path.join(wd, 'report.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print('verify_quote:', len(items), 'ציטוטים –', ', '.join(f'{k} {v}' for k, v in summ.most_common()))
+    print('  פרשנים וזוהר (T-523):', ', '.join(f'{k} {v}' for k, v in parsh.most_common()), f'· חסרים ב-single: {len(need)}')
     if a.apply:
         ch = apply(a.root, items)
         print('apply:', dict(ch))
