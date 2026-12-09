@@ -15,7 +15,8 @@ def check(name, cond, info=''):
         sys.exit(1)
 
 
-def mk(path=None, plan=None, cues=None, events=None, narr=None, timeline=None, verified=None, entries=('beit_hamoked', 'menorah', 'ketoret')):
+def mk(path=None, plan=None, cues=None, events=None, narr=None, timeline=None, verified=None, entries=('beit_hamoked', 'menorah', 'ketoret'),
+       fresh=True, sched=None, vtt=None, tl_name='data/animatic_t377_timeline.json'):
     T = tempfile.mkdtemp()
     for d in ('data', 'entries'):
         os.makedirs(os.path.join(T, d))
@@ -28,11 +29,18 @@ def mk(path=None, plan=None, cues=None, events=None, narr=None, timeline=None, v
     w('data/sound_events.json', {'events': EVENTS if events is None else events})
     w('data/narration_tamid_v1.json', NARR if narr is None else narr)
     if timeline is not False:
-        w('data/animatic_t377_timeline.json', timeline or TL)
+        w(tl_name, timeline or TL)
     w('data/lashon_verified.json', verified or {'refs': {'תמיד א,א': {'quote': 'x', 'url': 'u'}, 'תמיד ג,ט': {'quote': 'y', 'url': 'u'},
                                                        'תמיד ו,ב': {'quote': 'z', 'url': 'u'}}})
     for e in entries:
         w('entries/%s.json' % e, {'id': e})
+    if sched is not None:
+        w('data/narration_schedule_tamid_v1.json', {'schedule': sched})
+    if vtt is not None:
+        os.makedirs(os.path.join(T, 'player'))
+        open(os.path.join(T, 'player', 'n.he.vtt'), 'w', encoding='utf-8').write(vtt)
+    if fresh:
+        lr.apply(T)
     return T
 
 
@@ -107,7 +115,7 @@ r = tc.build(mk(cues=[{'id': 'X', 'station': 'hatava5', 't0': 25, 't1': 26}] + C
 check('T4 רמז מחוץ לחלון (בלי אנימטיק – חלונות התכנית)', any(i['code'] == 'T4' for i in r['issues']))
 
 # 7. lashon_refs: כותב רק את השדה, שומר עיצוב, --check
-T = mk()
+T = mk(fresh=False)
 before = open(os.path.join(T, 'data/tamid_film_plan.json'), encoding='utf-8').read()
 rep, stale = lr.apply(T)
 check('lashon_refs כתב לשלושת הקבצים', stale > 0 and all(x.get('items') for x in rep))
@@ -122,4 +130,31 @@ rc = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'tamid_co
                     capture_output=True, text=True)
 check('CLI: md ו-json, קוד 0', rc.returncode == 0 and os.path.exists(os.path.join(T, 'out', 'tamid_continuity.md'))
       and os.path.exists(os.path.join(T, 'out', 'tamid_continuity.json')), rc.stdout + rc.stderr)
+
+# 8. T-426: N2 קריינות בשעון האנימטיק, V1/V2 כתוביות הנגן, L1 lashon_refs
+SCHED = [{'key': 'moked', 'sentence': 1, 'text': 'א', 'start': 0.5, 'end': 4}, {'key': 'hatava5', 'sentence': 1, 'text': 'ב', 'start': 11, 'end': 15},
+         {'key': 'ketoret', 'sentence': 1, 'text': 'ג', 'start': 21, 'end': 25}, {'key': 'zrika', 'sentence': 1, 'text': 'ד', 'start': 30, 'end': 31}]
+VTT = ('WEBVTT\n\nn01-1\n00:00:00.500 --> 00:00:04.000 line:88%\nא\n\nn03-1\n00:00:11.000 --> 00:00:15.000\nב\n\n'
+       'x\n00:21.000 --> 00:25.000\nג\n')
+cues = tc.parse_vtt(VTT)
+check('parse_vtt – מזהים, זמנים (גם mm:ss)', [c['id'] for c in cues] == ['n01-1', 'n03-1', 'x'] and cues[2]['t0'] == 21.0 and cues[0]['t1'] == 4.0, cues)
+r = tc.build(mk(sched=SCHED, vtt=VTT))
+check('N2/V1 – רצף שלם PASS; זריקה INFO', r['summary']['status'] == 'PASS' and r['summary']['vtt_cues'] == 3
+      and any(i['code'] == 'N2' and i['station'] == 'zrika' and i['severity'] == 'INFO' for i in r['issues']),
+      [i for i in r['issues'] if i['severity'] != 'INFO'])
+check('V1 – כתובית לפי טקסט כשאין מזהה nNN', next(t for t in r['stations'] if t['key'] == 'ketoret')['vtt'] == 1)
+sc = copy.deepcopy(SCHED); sc[1]['start'], sc[1]['end'] = 8, 12
+r = tc.build(mk(sched=sc, vtt=VTT.replace('00:00:11.000 --> 00:00:15.000', '00:00:08.000 --> 00:00:12.000')))
+codes = {(i['code'], i['station']) for i in r['issues'] if i['severity'] == 'WARN'}
+check('N2 ו-V2 – משפט וכתובית שמתחילים לפני חלון התחנה', {('N2', 'hatava5'), ('V2', 'hatava5')} <= codes
+      and r['summary']['narration_out_of_window'] == 1 and r['summary']['vtt_out_of_window'] == 1, codes)
+r = tc.build(mk(sched=SCHED, vtt=VTT.replace('n03-1\n00:00:11.000 --> 00:00:15.000\nב\n\n', '')))
+check('V1 – תחנה בלי כתובית', any(i['code'] == 'V1' and i['station'] == 'hatava5' for i in r['issues']))
+r = tc.build(mk(sched=[x for x in SCHED if x['key'] != 'ketoret']))
+check('N2 – קריינות בלי זמן', any(i['code'] == 'N2' and i['station'] == 'ketoret' and i['severity'] == 'WARN' for i in r['issues']))
+r = tc.build(mk(fresh=False))
+check('L1 – lashon_refs לא מעודכן = WARN', any(i['code'] == 'L1' for i in r['issues']) and r['summary']['lashon_refs']['stale'] > 0)
+check('L1 – אפשר לכבות', not any(i['code'] == 'L1' for i in tc.build(mk(fresh=False), lashon_check=False)['issues']))
+T = mk(tl_name='data/animatic_t407_timeline.json')
+check('שעון ברירת מחדל – animatic_t407', tc.build(T)['summary']['clock'] == 'data/animatic_t407_timeline.json')
 print('test_tamid_continuity: %d PASS' % ok)

@@ -20,6 +20,13 @@
 #   T4 רמז קול של תחנה נופל בחלון התחנה (סבולת 0.5 ש') – לפי שעון הרמזים: data/animatic_t377_timeline.json
 #      (suggested_timing אחרי retime, כמו sound_map_cues) אם קיים; אחרת – לפי חלונות התכנית
 #   T5 שני השעונים: חלון התחנה בתכנית מול האנימטיק (סטייה מעל 1 ש' בתחילת תחנה – התכנית לא תוזמנה מחדש)
+# T-426 (הממציא, לילה יט):
+#   N2 זמני משפטי הקריינות (data/narration_schedule_tamid_v1.json, schedule[].start/end) נופלים בחלון התחנה
+#      בשעון האנימטיק (סבולת 0.5 ש'); משפט שחורג – WARN לתחנה; הזריקה – טקסט בלבד, אין לה חלון (INFO)
+#   V1 כתוביות הנגן (player/*.vtt): לכל תחנה מוצגת שיש לה קריינות – לפחות כתובית אחת (מזהה nNN-k, או טקסט
+#      זהה למשפט הקריינות); V2 – זמן הכתובית מחוץ לחלון התחנה בשעון האנימטיק (הכתוביות לא תוזמנו מחדש)
+#   L1 lashon_refs --check: השדה lashon_refs בשלושת הקבצים מעודכן מול data/lashon_verified.json (WARN אם לא)
+# שעון ברירת המחדל: data/animatic_t407_timeline.json (אנימטיק v2 מ-v51), ואם אינו קיים – animatic_t377.
 #
 # חומרה: FAIL – תחנה מוצגת בלי מקור, או סדר שגוי (O1–O3: טעות הלכתית בסדר העבודה). WARN – כל פער אחר.
 #   תחנה שאינה מוצגת (show=false) – INFO בלבד; "זריקה" – טקסט בלבד (החלטת מיכאל: אין דם), אין לה שוט ואין קול.
@@ -36,6 +43,56 @@ ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', '
          'ketoret', 'evarim', 'mincha', 'chavitin', 'nesachim']
 TEXT_ONLY_OK = {'zrika'}          # החלטת מיכאל: טקסט בלבד
 TOL_T, TOL_CUE = 0.05, 0.5
+TOL_NARR = 0.5
+TIMELINES = ['data/animatic_t407_timeline.json', 'data/animatic_t377_timeline.json']
+SCHEDULE = 'data/narration_schedule_tamid_v1.json'
+
+
+def default_timeline(root):
+    for rel in TIMELINES:
+        if os.path.exists(os.path.join(root, rel)):
+            return rel
+    return TIMELINES[0]
+
+
+def _ts(t):
+    h, m, sec = t.split(':') if t.count(':') == 2 else ('0',) + tuple(t.split(':'))
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def parse_vtt(text):
+    """[{id, t0, t1, text}] מתוך קובץ WebVTT (מזהה רשות; טקסט רב-שורתי מחובר ברווח)."""
+    out = []
+    for block in re.split(r'\n\s*\n', text.replace('\r', '')):
+        lines = [l for l in block.strip().split('\n') if l.strip()]
+        i = next((k for k, l in enumerate(lines) if '-->' in l), None)
+        if i is None:
+            continue
+        m = re.match(r'\s*([\d:.]+)\s*-->\s*([\d:.]+)', lines[i])
+        if not m:
+            continue
+        out.append({'id': lines[i - 1].strip() if i else None, 't0': _ts(m.group(1)), 't1': _ts(m.group(2)),
+                    'text': ' '.join(lines[i + 1:]).strip()})
+    return out
+
+
+def load_vtts(root):
+    d = os.path.join(root, 'player')
+    out = []
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.vtt'):
+                try:
+                    for c in parse_vtt(open(os.path.join(d, f), encoding='utf-8').read()):
+                        c['file'] = 'player/' + f
+                        out.append(c)
+                except Exception:
+                    pass
+    return out
+
+
+def _norm_txt(t):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', t or '')).strip()
 
 
 def load(root, rel):
@@ -79,7 +136,9 @@ def first_tamid(refs):
     return None, None
 
 
-def build(root, timeline_rel='data/animatic_t377_timeline.json'):
+def build(root, timeline_rel=None, lashon_check=True):
+    if timeline_rel is None:
+        timeline_rel = default_timeline(root)
     path = load(root, 'data/avoda_path.json') or {}
     plan = load(root, 'data/tamid_film_plan.json') or {}
     cues_d = load(root, 'data/sound_map_cues.json') or {}
@@ -94,6 +153,9 @@ def build(root, timeline_rel='data/animatic_t377_timeline.json'):
              if isinstance(s.get('film_start'), (int, float))}
     cues = cues_d.get('cues') or []
     events = ev_d.get('events') or []
+    sched = [x for x in ((load(root, SCHEDULE) or {}).get('schedule') or []) if isinstance(x, dict)]
+    vtts = load_vtts(root)
+    narr_text_station = {_norm_txt(x.get('text')): x.get('key') for x in sched if x.get('text')}
 
     issues = []
 
@@ -159,7 +221,36 @@ def build(root, timeline_rel='data/animatic_t377_timeline.json'):
                     if isinstance(t0, (int, float)) and (t0 < win[0] - TOL_CUE or t0 > win[1] + TOL_CUE):
                         flag('WARN', 'T4', 'רמז %s (%.2f) מחוץ לחלון התחנה %.2f–%.2f' % (c.get('id'), t0, win[0], win[1]), key, n)
                         gaps.append('רמז מחוץ לחלון')
-        table.append({'n': n, 'key': key, 'title': st.get('title'), 'show': bool(st.get('show')), 'shown': shown,
+        # N2 / V1 / V2 (T-426)
+        ssched = [x for x in sched if x.get('key') == key]
+        n2 = []
+        if ssched and key in TEXT_ONLY_OK:
+            flag('INFO', 'N2', 'קריינות בלי חלון בסרט – טקסט בלבד (אין דם)', key, n)
+        elif ssched and key in clock and shown:
+            c0, c1 = clock[key]
+            for x in ssched:
+                a0, a1 = x.get('start'), x.get('end')
+                if isinstance(a0, (int, float)) and isinstance(a1, (int, float)) and (
+                        a0 < c0 - TOL_NARR or a1 > c1 + TOL_NARR):
+                    n2.append('%s %.2f–%.2f' % (x.get('sentence'), a0, a1))
+            if n2:
+                flag('WARN', 'N2', 'משפטי קריינות מחוץ לחלון התחנה %.2f–%.2f בשעון האנימטיק: %s' % (c0, c1, '; '.join(n2)), key, n)
+                gaps.append('קריינות מחוץ לחלון (%d)' % len(n2))
+        elif sched and shown and nar and not ssched and key not in TEXT_ONLY_OK:
+            flag('WARN', 'N2', 'יש קריינות אבל אין לה זמן ב-%s' % SCHEDULE, key, n); gaps.append('קריינות בלי זמן')
+        svtt = [c for c in vtts if (c.get('id') and isinstance(n, int) and re.match(r'^n0*%d-\d+$' % n, c['id']))
+                or (not (c.get('id') and re.match(r'^n\d+-\d+$', c['id'])) and narr_text_station.get(_norm_txt(c['text'])) == key)]
+        v2 = []
+        if vtts and shown and key not in TEXT_ONLY_OK and (nar or ssched):
+            if not svtt:
+                flag('WARN', 'V1', 'אין כתובית בנגן (player/*.vtt) לתחנה שיש לה קריינות', key, n); gaps.append('אין כתובית')
+            elif key in clock:
+                c0, c1 = clock[key]
+                v2 = ['%s %.2f' % (c['id'] or '?', c['t0']) for c in svtt if c['t0'] < c0 - TOL_NARR or c['t1'] > c1 + TOL_NARR]
+                if v2:
+                    flag('WARN', 'V2', 'כתוביות מחוץ לחלון התחנה %.2f–%.2f (לא תוזמנו לשעון האנימטיק): %s' % (c0, c1, ', '.join(v2)), key, n)
+                    gaps.append('כתובית מחוץ לחלון (%d)' % len(v2))
+        table.append({'n': n, 'key': key, 'sched': len(ssched), 'narr_out': len(n2), 'vtt': len(svtt), 'vtt_out': len(v2), 'title': st.get('title'), 'show': bool(st.get('show')), 'shown': shown,
                       'plan_rows': len(srows), 'window': win, 'cues': len(scues), 'events': len(sev_), 'silence': silence,
                       'narration': len(nar), 'entry': entry, 'entry_ok': entry_ok, 'src': len(src),
                       'unverified': unv, 'gaps': gaps})
@@ -222,6 +313,21 @@ def build(root, timeline_rel='data/animatic_t377_timeline.json'):
     if stray:
         flag('WARN', 'A3', 'רמזי קול לתחנה שאינה ב-avoda_path: %s' % ', '.join(stray))
 
+    # L1 (T-426): lashon_refs --check
+    lashon = None
+    if lashon_check:
+        try:
+            lrep, stale = lr.apply(root, check=True)
+            lashon = {'stale': stale, 'files': [{k: r.get(k) for k in ('file', 'items', 'unverified_refs', 'changed', 'missing')
+                                                 if r.get(k) is not None} for r in lrep]}
+            if stale:
+                flag('WARN', 'L1', 'lashon_refs אינו מעודכן (%d שינויים ממתינים) – להריץ python3 -I tools/lashon_refs.py' % stale)
+        except Exception as e:  # הבודק אינו נופל על קובץ פגום
+            lashon = {'error': str(e)}
+            flag('WARN', 'L1', 'lashon_refs --check נכשל: %s' % e)
+    n2_total = sum(t['narr_out'] for t in table)
+    v2_total = sum(t['vtt_out'] for t in table)
+
     nf = sum(i['severity'] == 'FAIL' for i in issues)
     nw = sum(i['severity'] == 'WARN' for i in issues)
     shown = [t for t in table if t['shown']]
@@ -232,8 +338,9 @@ def build(root, timeline_rel='data/animatic_t377_timeline.json'):
                'unverified_refs': sum(len(t['unverified']) for t in shown), 'fail': nf, 'warn': nw,
                'status': 'FAIL' if nf else ('WARN' if nw else 'PASS'),
                'order': ' ← '.join('%s' % n for n in ns), 'abaye': ' ← '.join(tags), 'abaye_ok': abaye_ok,
-               'mishnah': mo}
-    return {'tool': 'tamid_continuity (T-408)', 'generated': datetime.date.today().isoformat(),
+               'mishnah': mo, 'narration_out_of_window': n2_total, 'narration_scheduled': len(sched),
+               'vtt_cues': len(vtts), 'vtt_out_of_window': v2_total, 'lashon_refs': lashon}
+    return {'tool': 'tamid_continuity (T-408, T-426)', 'generated': datetime.date.today().isoformat(),
             'summary': summary, 'stations': table, 'issues': issues}
 
 
@@ -247,12 +354,18 @@ def write_md(rep, p):
          'סדר התחנות בסרט: %s' % s['order'], '',
          'שעון הקול: %s%s' % (s['clock'], (' (סוף %.2f ש\')' % s['film_end_clock']) if s.get('film_end_clock') else ''), '',
          'סדר אביי (יומא לג,א): %s – %s' % (s['abaye'], 'תקין' if s['abaye_ok'] else 'שגוי'), '',
-         '| # | תחנה | מוצגת | תכנית | קול | קריינות | ערך | מקור | לא אומת | פערים |',
-         '|---|---|---|---|---|---|---|---|---|---|']
+         'קריינות (N2): %d משפטים מתוזמנים, %d מחוץ לחלון התחנה בשעון האנימטיק · כתוביות הנגן (V1/V2): %d כתוביות, %d מחוץ לחלון'
+         % (s['narration_scheduled'], s['narration_out_of_window'], s['vtt_cues'], s['vtt_out_of_window']), '',
+         'lashon_refs (L1): %s' % (('מעודכן' if not s['lashon_refs'].get('stale') else '%d שינויים ממתינים' % s['lashon_refs']['stale'])
+                                   + ' – ' + '; '.join('%s: %s לא מאומתים' % (f['file'], f.get('unverified_refs', '?'))
+                                                       for f in s['lashon_refs'].get('files', []))
+                                   if s.get('lashon_refs') and 'error' not in s['lashon_refs'] else 'לא נבדק'), '',
+         '| # | תחנה | מוצגת | תכנית | קול | קריינות | כתוביות | ערך | מקור | לא אומת | פערים |',
+         '|---|---|---|---|---|---|---|---|---|---|---|']
     for t in rep['stations']:
         snd = ('%d' % t['cues'] if t['cues'] else ('אירוע' if t['events'] else '—')) + (' (שקט)' if t['silence'] else '')
-        L.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
-            t['n'], t['key'], 'כן' if t['shown'] else 'לא', t['plan_rows'] or '—', snd, t['narration'] or '—',
+        L.append('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+            t['n'], t['key'], 'כן' if t['shown'] else 'לא', t['plan_rows'] or '—', snd, t['narration'] or '—', t['vtt'] or '—',
             (t['entry'] or '—') + ('' if t['entry_ok'] or not t['entry'] else ' (חסר)'), t['src'] or '—',
             ', '.join(t['unverified']) or '—', '; '.join(t['gaps']) or '✓'))
     L += ['', '## פערים', '']
@@ -268,18 +381,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--out', default=None)
-    ap.add_argument('--timeline', default='data/animatic_t377_timeline.json',
-                    help="שעון הרמזים (זמני תחנות); '' – לפי חלונות התכנית")
+    ap.add_argument('--timeline', default=None,
+                    help="שעון הרמזים (זמני תחנות); ברירת מחדל animatic_t407 (או t377); '' – לפי חלונות התכנית")
+    ap.add_argument('--no-lashon', action='store_true', help='בלי L1 (lashon_refs --check)')
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     out = a.out or os.path.join(root, 'work', 'out')
     os.makedirs(out, exist_ok=True)
-    rep = build(root, a.timeline)
+    rep = build(root, a.timeline, lashon_check=not a.no_lashon)
     json.dump(rep, open(os.path.join(out, 'tamid_continuity.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_md(rep, os.path.join(out, 'tamid_continuity.md'))
     s = rep['summary']
-    print('tamid_continuity: %s – %d/%d תחנות מוצגות שלמות, FAIL %d, WARN %d, לא אומת %d' % (
-        s['status'], s['complete'], s['shown'], s['fail'], s['warn'], s['unverified_refs']))
+    print('tamid_continuity: %s – %d/%d תחנות מוצגות שלמות, FAIL %d, WARN %d, לא אומת %d; שעון %s; '
+          'קריינות מחוץ לחלון %d, כתוביות מחוץ לחלון %d' % (
+        s['status'], s['complete'], s['shown'], s['fail'], s['warn'], s['unverified_refs'], s['clock'],
+        s['narration_out_of_window'], s['vtt_out_of_window']))
     for i in rep['issues']:
         if i['severity'] != 'INFO':
             print('%-4s %-3s %s %s' % (i['severity'], i['code'], i['station'] or '', i['msg']))
