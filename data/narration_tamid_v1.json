@@ -1038,7 +1038,118 @@
      "shot": "V57_nisuch_yayin"
     }
    ]
+  },
+  {
+   "id": "I31_gefen",
+   "task": "לילה לא (סוכן ג) – T-638: שוט V58 של סוכן א (כלונסות הארז והגפן)",
+   "shots": [
+    "V58_gefen"
+   ],
+   "station": 20,
+   "key": "maalot",
+   "entry_id": "gefen_zahav",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "בעלייה במעלות האולם נראית הגפן על פתח ההיכל. בלי מידה (אין מידה לגפן ולכלונסות במשנה). שם השוט – זמני, עד שסוכן א יקבע.",
+   "sentences": [
+    {
+     "text": "כלונסות של ארז קבועין מכתלו של היכל לכתלו של אולם, כדי שלא יבעט.",
+     "words": 13,
+     "source": "מידות ג,ח",
+     "sources": [
+      {
+       "ref": "מידות ג,ח",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he"
+      }
+     ],
+     "shot": "V58_gefen"
+    },
+    {
+     "text": "וגפן של זהב עומדת על פתחו של היכל, ומדלה על גבי כלונסות.",
+     "words": 12,
+     "source": "מידות ג,ח",
+     "sources": [
+      {
+       "ref": "מידות ג,ח",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he"
+      }
+     ],
+     "shot": "V58_gefen"
+    }
+   ]
+  },
+  {
+   "id": "I31_kuz",
+   "task": "לילה לא (סוכן ג) – T-638: שוט V58 של סוכן א (הכוז על האבן שלפני המנורה)",
+   "shots": [
+    "V58_kuz"
+   ],
+   "station": 15,
+   "key": "hatava5",
+   "entry_id": "even_hamenorah",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "הטבת חמש נרות: הכהן עומד על האבן (M090 – שלש מעלות) ומניח את הכוז על המעלה השנייה; בהטבת שתי הנרות נוטלו (I31_kuz_netila). 7 נרות, קנים עגולים.",
+   "sentences": [
+    {
+     "text": "ואבן היתה לפני המנורה, ובה שלש מעלות, שעליה הכהן עומד ומטיב את הנרות.",
+     "words": 13,
+     "source": "תמיד ג,ט; מנחות כט,א",
+     "sources": [
+      {
+       "ref": "תמיד ג,ט",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
+      }
+     ],
+     "shot": "V58_kuz"
+    },
+    {
+     "text": "והניח את הכוז על מעלה שניה, ויצא.",
+     "words": 7,
+     "source": "תמיד ג,ט",
+     "sources": [
+      {
+       "ref": "תמיד ג,ט",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
+      }
+     ],
+     "shot": "V58_kuz"
+    }
+   ]
+  },
+  {
+   "id": "I31_kuz_netila",
+   "task": "לילה לא (סוכן ג) – T-638: המשך הכוז בהטבת שתי הנרות",
+   "shots": [
+    "V58_kuz"
+   ],
+   "station": 22,
+   "key": "hatava2",
+   "entry_id": "even_hamenorah",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "אותו שוט או המשכו – בתחנת הטבת שתי הנרות.",
+   "sentences": [
+    {
+     "text": "ובהטבת שתי הנרות – נטל את הכוז ממעלה שניה, והשתחוה ויצא.",
+     "words": 10,
+     "source": "תמיד ו,א",
+     "sources": [
+      {
+       "ref": "תמיד ו,א",
+       "lashon": "אומת",
+       "url": "https://www.mishnah.org/?p=2643"
+      }
+     ],
+     "shot": "V58_kuz"
+    }
+   ]
   }
  ],
- "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק."
+ "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק.",
+ "date_night31": "9.12.2026 לילה לא (סוכן ג): T-638 – inserts I31_gefen (מידות ג,ח), I31_kuz (תמיד ג,ט), I31_kuz_netila (תמיד ו,א); לשון אומתה מול data/texts."
 }
