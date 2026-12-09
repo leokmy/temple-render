@@ -10,6 +10,10 @@
 import argparse
 ap=argparse.ArgumentParser(); ap.add_argument('--frames'); ap.add_argument('--base'); ap.add_argument('--out')
 ap.add_argument('--fonts',default='work/fonts'); ap.add_argument('--lut',default='work/temple_film.cube'); ap.add_argument('--shots',default='shots/trailer_v13_titles.json')
+# T-463 (סוכן א, לילה כב): --live <json> – חלונות "חיים": במקום פריים סטטי/zoompan, קליפים של tools/still_to_motion.py
+# (פרלקסה לפי עומק Blender/MiDaS, אש, גצים, עשן, קרניים, אבק, רעד, טשטוש תנועה) – הפורמט והכללים ב-tools/live_shot.py.
+# הכותרות עדיין מ---shots. --live_cache: מטמון הקליפים (לפי מפתח של המפרט והמקור). דוח: <out>_live.json.
+ap.add_argument('--live',default=None); ap.add_argument('--live_cache',default='work/live_cache')
 A=ap.parse_args()
 import subprocess, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -50,8 +54,18 @@ def gpt_shot(k,x):
     fc=(f"[0:v]scale={W*3}:-1,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s={W}x{H}:fps={FPS}{flick},lut3d=file='{LUT}',noise=alls=6:allf=t,vignette=PI/5[v];"
         f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay,format=yuv420p')
     run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-i',img,'-loop','1','-i',O+f'/t{k}.png','-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
+LIVE={}; LIVE_REP=[]
+if A.live:
+    import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import live_shot
+    LV=live_shot.load_live(A.live); LIVE=live_shot.live_by_t0(LV)
+def live_slot(k,spec):
+    reps=live_shot.build_slot(spec,SD,O+f'/l{k}.mp4',R,LV['depth_dir'],LUT,A.live_cache,W,H,FPS)
+    LIVE_REP.append({'t0':spec['t0'],'clips':reps})
+    fc=f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[0:v][t]overlay,format=yuv420p'
+    run(['ffmpeg','-nostdin','-v','error','-y','-i',O+f'/l{k}.mp4','-loop','1','-i',O+f'/t{k}.png','-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
 for k,(t0,a,b,t,s,x) in enumerate(NEW):
     text_img([(t,MED,46,255),(s,REG,24,215)] if t else [],O+f'/t{k}.png')
+    if round(float(t0),2) in LIVE: live_slot(k,LIVE[round(float(t0),2)]); continue
     if x is not None: gpt_shot(k,x); continue
     z=lambda inp,lab: f"[{inp}]lut3d=file='{LUT}',scale={W*2}:{H*2},zoompan=z='1.0+0.07*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]"
     fc=';'.join([z(0,'A'),z(1,'B'),f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.25)/0.5)))+B*min(1,max(0,(N/{n}-0.25)/0.5))'[v]",
@@ -65,4 +79,8 @@ for k,(t0,*_) in enumerate(NEW):  # noqa
 run(['ffmpeg','-nostdin','-v','error','-y','-i',A.base,*sum([['-i',O+f'/n{k}.mp4'] for k in range(len(NEW))],[]),
      '-filter_complex',';'.join(fc)+f';[{prev}]format=yuv420p[vo]','-map','[vo]','-map','0:a','-c:v','libx264','-preset','veryfast','-crf','25',
      '-c:a','copy','-movflags','+faststart',A.out])
+if A.live:
+    miss=[t0 for t0,*_ in NEW if round(float(t0),2) not in LIVE]
+    json.dump({'live':A.live,'slots':LIVE_REP,'static_slots':miss},open(os.path.splitext(A.out)[0]+'_live.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    print('live: %d חלונות חיים, %d סטטיים %s' % (len(LIVE_REP),len(miss),miss))
 print('OK',os.path.getsize(A.out))

@@ -17,6 +17,9 @@
 #   סדר הקדימות: "exposure" מפורש > "scene_time" > קידומת שם (S09/FIRE) > "auto" לפי גובה השמש בפריים (מעל 8° – ‎-4 כמו קודם).
 #   שדה רשות "lamps_state" (T-393, מודל v50 ומעלה): before | hatava5 | 5of7 | hatava2 | 7of7 – מצב שבעת הנרות לפי סדר אביי
 #   (יומא לג,א; תמיד ג,ט; ו,א): נר שטרם הוטב – להבה קטנה ואור עמום (sc['lamps_spec']: dim_scale, dim_energy, two). בלי השדה – כל השבע במלואן.
+#   שדה רשות "depth": true (T-461, לילה כב) – אחרי הרינדור נשמר גם <name>_depth.npy (מרחק לאורך ציר המצלמה; NaN = שמיים)
+#   בהטלת קרניים (tools/blender_depth.ray_depth) עם אותן הסתרות/חיתוך, ברזולוציה נמוכה ("depth_w"/"depth_h", ברירת מחדל 320×180),
+#   כך שפריים החווה הופך לשוט חי ב-build_trailer --live (still_to_motion) עם עומק אמיתי. רק למצלמה חופשית (loc/target).
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -150,6 +153,14 @@ for sh in mine:
         print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
+    if sh.get('depth') and 'loc' in sh:      # T-461
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import blender_depth as BD, numpy as np
+        BD._vis_for_shot({})                # hide_render (אחרי hide/show של השוט) → נראות לתצוגה, ש-ray_cast רואה
+        td = time.time()
+        D = BD.ray_depth(sc, sh, int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
+        np.save(os.path.join(OUT, sh['name'] + '_depth.npy'), D)
+        print('depth %s %.1fs hit %.1f%%' % (sh['name'], time.time() - td, 100 * np.isfinite(D).mean()), flush=True)
     for o, d in swapped: m = o.data; o.data = d; bpy.data.meshes.remove(m)
     for o in hidden: o.hide_render = False
     for o in shown: o.hide_render = True

@@ -1,0 +1,43 @@
+[
+ {
+  "name": "D461_TF_04_kiyor1_a",
+  "loc": [
+   -82.77,
+   11.0,
+   21.0
+  ],
+  "target": [
+   -94.77,
+   11.0,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "src_list": "tamid_film_v1",
+  "exposure": 3.0,
+  "t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 34 FAIL; מקומית 74)",
+  "depth": true,
+  "note": "T-461 בדיקה: פריים + <name>_depth.npy מן החווה (סוכן א, לילה כב)"
+ },
+ {
+  "name": "D461_ULAM_full_a",
+  "loc": [
+   -48,
+   12,
+   38
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 28,
+  "frame": 9500,
+  "fix_T261": "v38: הוזזה דרומה – עמוד העשן הסתיר את מרכז הפריים (shot_audit 15)",
+  "src_shot": "V49_ULAM_full_a",
+  "model_min": "v51",
+  "note": "T-461 בדיקה: פריים + <name>_depth.npy מן החווה (סוכן א, לילה כב)",
+  "depth": true
+ }
+]
