@@ -544,4 +544,30 @@ if bpy.data.collections.get('payis_v42'):
     _bz=[(o.matrix_world@Vector(c)).z for o in _cb.objects if o.type=='MESH' for c in o.bound_box]; _hk=max(_bz)-min(_bz)
     ok=abs(_hk-3.5)<0.25; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'standing kohen height ~3.5 amot (Michael)',round(_hk,2))
+# --- v45 (T-320): the morning tamid lamb before shechita - head south, face west, shochet east facing west (Tamid 4,1; Rambam T"M 1,10-11) ---
+if bpy.data.collections.get('tamid_shechita_v45'):
+    _t=bpy.data.objects['tale_tamid']; _mw=_t.matrix_world
+    _hd=_mw@Vector(_t['head_local']); _mz=_mw@Vector(_t['muzzle_local']); _bd=_mw@Vector(_t['body_local'])
+    _a1,_a2=bb('yesod__m_ffffff_0.00_1.00_tex'); _acx,_acy=(_a1[0]+_a2[0])/2,(_a1[1]+_a2[1])/2; _m1,_m2=bb('mitbach__m_ffffff_0.00_0.70_tex')
+    ok=_m1[0]<_t.location.x<_m2[0] and _m1[1]<_t.location.y<_m2[1] and _t.location.x<_acx and _t.location.y>_acy and _t.location.x<(_m1[0]+_m2[0])/2 and abs(_t.location.z-_m1[2]-0.02)<0.05; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'tamid lamb in makom hatabaot, west half, north-west of the altar centre, on the floor',tuple(round(v,2) for v in _t.location[:2]),'| Tamid 4,1 "keren tzefonit maaravit"; R02')
+    ok=_hd.y<_bd.y-0.8; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamb: head to the south',round(_hd.y-_bd.y,2),'| Tamid 4,1 "rosho ladarom"')
+    ok=_mz.x<_hd.x-0.2; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamb: face to the west',round(_mz.x-_hd.x,2),'| Tamid 4,1 "vefanav lamaarav"')
+    _tb=bpy.data.objects['tabaot__m_444444_0.60_0.50_']; _tv=[_tb.matrix_world@v.co for v in _tb.data.vertices]; _rc=[]
+    for v in _tv:
+        if not any(abs(v.y-r)<1.5 for r in _rc): _rc.append(v.y)
+    _rc=sorted(_rc); _near=[v for v in _tv if math.hypot(v.x-_hd.x,v.y-_hd.y)<0.8]
+    _row=min(range(len(_rc)),key=lambda i:abs(_rc[i]-_hd.y)) if _rc else -1
+    _wx=min(v.x for v in _tv if abs(v.y-_hd.y)<1.5) if _near else 0
+    ok=bool(_near) and len(_rc)>=4 and abs(sorted({round(v.y,0) for v in _tv if abs(v.y-_hd.y)<1.5})[0]-_hd.y)<1.5 and _row==1 and abs(min(v.x for v in _near)-_wx)<0.3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamb head on the second ring: second row from the south, westmost ring (model assumption of avoda_path)',_row+1,len(_near),'| Tamid 4,1 "al tabaat shniya"')
+    _s=bpy.data.objects['kohen_shochet_tamid']; _fx,_fy=math.sin(_s.rotation_euler[2]),-math.cos(_s.rotation_euler[2])
+    ok=_s.location.x>_hd.x+0.8 and abs(_s.location.y-_hd.y)<1.5 and _fx<-0.95 and _s.instance_collection.name=='kohen_omed'; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'shochet stands east of the lamb\'s neck, facing west (3.5-amah kohen_omed)',round(_fx,2),'| Tamid 4,1 "hashochet omed bamizrach ufanav lamaarav"')
+    _ms={m.name.lower() for ob in bpy.data.collections['tamid_shechita_v45'].all_objects if ob.type=='MESH' for m in ob.data.materials if m}
+    _red=[m for ob in bpy.data.collections['tamid_shechita_v45'].all_objects if ob.type=='MESH' for m in ob.data.materials if m and m.node_tree and 'Principled BSDF' in m.node_tree.nodes and (lambda c:c[0]>0.5 and c[0]>2*c[1] and c[0]>2*c[2])(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)]
+    ok=not any(k in n for n in _ms for k in ('dam','blood','knife','sakin')) and not _red; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no blood, no knife, no red material in the shechita group',sorted(_ms),'| Michael: no blood')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
