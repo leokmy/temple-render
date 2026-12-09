@@ -18,12 +18,13 @@ bpy.ops.wm.open_mainfile(filepath=src)
 D = bpy.data
 
 SKIP_COLS = ('archive', 'kohen_', 'levi_', '_backup', 'heichal_vessels', 'yisrael_', 'am_yisrael')  # v51: העם – בגוש amYisrael (tools/tour_am.py)
-SKIP_NAMES = ('city__m_ffffff', 'ground_', 'part__', 'fire__', 'smoke_', 'tapuach_', 'parochet', 'archived_', 'archv')
+SKIP_NAMES = ('city__m_ffffff', 'ground_', 'part__', 'fire__', 'smoke_', 'tapuach_', 'parochet', 'archived_', 'archv',
+              'moked_medura_haze')  # v54: נפח אובך – הסיור בונה את המדורה בעצמו (addMoked, סיור גרסה 40)
 # info key by name prefix (longest first). Keys match info.json of the tour.
 INFO = [
     ('moked_lishka_tlaim', 'moked_tlaim'), ('moked_lishka_lechem', 'moked_lechem'), ('moked_lishka_avanim', 'moked_avanim'),
     ('moked_lishka_tevila', 'moked_tevila'), ('moked_door_azara', 'pishpash'), ('moked_pishpash', 'pishpash'),
-    ('moked_door_chel', 'moked_door_chel'), ('moked__', 'moked'), ('heichal_pishpash', 'heichal_pishpash'),
+    ('moked_door_chel', 'moked_door_chel'), ('moked__', 'moked'), ('moked_rovdin', 'moked_yashen'), ('yashen_', 'moked_yashen'),  # v54 (T-560): הישנים בבית המוקד ('heichal_pishpash', 'heichal_pishpash'),
     ('mizbeach__', 'mizbeach'), ('yesod__', 'yesod'), ('sikra__', 'sikra'), ('kranot__', 'kranot'), ('shitin__', 'shitin'),
     ('kevesh', 'kevesh'), ('kiyor', 'kiyor'), ('maalotUlam', 'maalotUlam'), ('ulamFloor', 'ulam'), ('ulam__m_e0a82a', 'ulam_gold'),
     ('ulam__', 'ulam'), ('malterah', 'ulam'), ('gefen', 'gefen'), ('heichalDoor', 'heichalDoor'), ('heichal_door', 'heichalDoor'),
