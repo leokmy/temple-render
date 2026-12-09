@@ -242,11 +242,20 @@ def leg(p, q):
 
 CUT_L, CUT_MIN = 150.0, 2.5    # T-303: מעל 150 אמה (בית המוקד ← לשכת הגזית, 200) – מעבר-חתך במקום ריצה; משך המעבר לפחות 2.5 ש'
 # לילה יח (סוכן א): תחנה עם route=false (ברקאי – הצופה על החומה המזרחית הוא אדם אחר, לא הכהן ההולך) אינה במסלול ההליכה
-SHOWN = [n for n in sorted(STN) if STN[n].get('pos') and STN[n].get('show', True) and STN[n].get('route', True) and n in WIN and WIN[n][1] > WIN[n][0]]
+# לילה כ (סוכן ב, T-444): תחנה עם route=false נכנסת למסלול כ"צופה" (marker='watch') – סמן משלה, בלי רגל הליכה, והכהן ההולך נשאר
+# בתחנה הקודמת; מקום מחוץ לגבולות המפה (ברקאי על החומה המזרחית, x=247) – נצמד לשפת המפה עם true_pos ו-offmap.
+SHOWN = [n for n in sorted(STN) if STN[n].get('pos') and STN[n].get('show', True) and n in WIN and WIN[n][1] > WIN[n][0]]
 TRACK = []
 prev = None
 for n in SHOWN:
     s = STN[n]; w0, w1 = WIN[n][0], WIN[n][1]
+    if not s.get('route', True):
+        x, y = s['pos'][:2]; cx, cy = min(max(x, X0 + 22), X1 - 10), min(max(y, Y0 + 14), Y1 - 10)   # בתוך חלון הציור (VX0..VX1)
+        TRACK.append(dict(n=n, key=s['key'], title=s['title'], src=s['src'], zone=s.get('zone'), kind='watch', pos=[round(cx, 2), round(cy, 2)],
+                          true_pos=[round(x, 2), round(y, 2)], offmap=(cx, cy) != (x, y), note=s.get('route_note'),
+                          start=round(w0, 2), end=round(w1, 2), walk_end=round(w0, 2), walk_need=0.0, length=0.0, legs=[], poly=[],
+                          minute=(WIN[n][2][0].get('minute') or [None])[0], scene_time=WIN[n][2][0].get('scene_time'), marker='watch', transition='none'))
+        continue
     segs = leg(prev, s) if prev else []
     poly = []
     for pts, k in segs:
@@ -278,7 +287,7 @@ def state(t):
     """(רשומת התחנה הנוכחית, מיקום, חלק ההליכה)."""
     cur = TRACK[0]
     for tr in TRACK:
-        if tr['start'] <= t + 1e-6: cur = tr
+        if tr['start'] <= t + 1e-6 and tr['marker'] != 'watch': cur = tr   # T-444: הצופה אינו מזיז את הכהן ההולך
     if t >= cur['walk_end'] or not cur['poly']: return cur, tuple(cur['pos']), 1.0
     f = ease((t - cur['start']) / max(cur['walk_end'] - cur['start'], 1e-6))
     if cur.get('transition') == 'cut': return cur, (cur['poly'][0] if f < 0.5 else cur['poly'][-1]), f
@@ -495,6 +504,14 @@ def frame(t):
     else:
         rr = (8 + 3 * pulse) * SS; d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=(176, 128, 30, int(120 + 100 * (1 - pulse))), width=2 * SS)
         rr = 4.5 * SS; d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(250, 220, 120, 255), outline=ink, width=SS)
+    # T-444: הצופה (route=false, ברקאי) – משולש בשפת המפה בזמן חלונו; הכהן ההולך נשאר במקומו
+    for tw_ in TRACK:
+        if tw_['marker'] == 'watch' and tw_['start'] <= t < tw_['end']:
+            wx, wy = P(*tw_['pos']); rr = 7 * SS
+            d.polygon([(wx + rr, wy), (wx - rr, wy - rr), (wx - rr, wy + rr)], fill=(233, 199, 122, 255), outline=ink)
+            lbl = 'הצופה על החומה המזרחית →' if tw_.get('offmap') else 'הצופה'
+            fL = F(BODYB, 11 * SS); wl = d.textlength(lbl, font=fL, direction='rtl')
+            d.text((wx - rr - 4 * SS - wl, wy - 7 * SS), lbl, font=fL, fill=ink, direction='rtl')
     # כותרת
     xr = W_ - PAD - 2 * SS
     num = '%d' % cur['n']; fN = F(BODYB, 22 * SS); wN = d.textlength(num, font=fN)
