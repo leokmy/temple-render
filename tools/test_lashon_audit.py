@@ -19,6 +19,12 @@ check('דברי הימים ב', [r[2] for r in la.find_refs('דברי הימים
 check('גימטריה', la.gem('טו') == 15 and la.gem('קעו') == 176 and la.gem('של') == 330 and la.gem('לש') is None)
 check('מפתחות lashon_verified', {'יומא ג,א', 'יומא כח,א'} <= la.ref_variants('יומא ג,א (כח,א)')
       and 'רמב"ם תמידין ומוספין א,י' in la.ref_variants('רמב"ם תמידין ומוספין א,י–יא'))
+# "אומת: X | לא אומת: Y" – הסימון חל על Y (T-399, לילה יח)
+_t = 'אומת: תמיד ג,ב | לא אומת: יומא כח,א, תמיד ה,ב'
+_v, _ = la.load_verified('/nonexistent')
+_v = {'תמיד ג,ב': {'key': 'תמיד ג,ב'}, 'יומא כח,א': {'key': 'יומא כח,א'}}
+check('רשימה אחרי "לא אומת:" – הראשון שלא אומת', la.locate(_t, la.MARK.search(_t), '', _v)[2] == 'תמיד ה,ב',
+      la.locate(_t, la.MARK.search(_t), '', _v))
 
 # 2. מאגר זעיר
 T = tempfile.mkdtemp()

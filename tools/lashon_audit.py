@@ -183,6 +183,15 @@ def classify(text, m):
 def locate(text, m, fallback='', ver=None):
     """המקור הקרוב: האחרון שלפני הסימון (עד 260 תווים), אחרת הראשון שאחריו (עד 80), אחרת בטקסט כולו, אחרת ב-fallback."""
     refs = find_refs(text)
+    # "לא אומת: יומא כה,א, רמב"ם ..." (רשימה אחרי נקודתיים, כמו "אומת: X | לא אומת: Y") – הסימון חל על מה שאחריו,
+    #   עד הקו המפריד הבא; לוקחים את הראשון שלא אומת ברשימה (T-399, סוכן ג, לילה יח).
+    if re.match(r'\s*:', text[m.end():m.end() + 3]):
+        stop = text.find('|', m.end())
+        stop = len(text) if stop < 0 else stop
+        lst = [r for r in refs if m.end() <= r[0] < stop]
+        if lst:
+            unv = [r for r in lst if not verified_key(r[2], ver or {})]
+            return (unv or lst)[0]
     before = [r for r in refs if r[1] <= m.start() and m.start() - r[1] <= 260]
     if before:
         return before[-1]
