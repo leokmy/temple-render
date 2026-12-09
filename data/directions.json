@@ -278,7 +278,7 @@
    "frame": "azara",
    "axis": "ns",
    "binding": "צפון",
-   "source": "מידות א,ד (בשערי הצפון); תמיד א,א",
+   "source": "מידות א,ה (בשערי הצפון); א,ו; תמיד א,א",
    "entry": "beit_hamoked",
    "model": [
     "moked"
