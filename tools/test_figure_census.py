@@ -195,5 +195,20 @@ for f in d['figures']:
     if f['name'] == 'levi_kinor_9': f['loc'][0] = -10.0
 case('F17 – כינור מחוץ לדוכן אינו נספר (8 על הדוכן) – FAIL', f17(d, SND), ['FAIL'])
 
+# F18 (v51, T-405): העם רק בעזרת ישראל / נשים, לא בעזרת כהנים (כלים א,ח)
+def am_data(xs):
+    d = base(); d['bounds']['ezratIsr'] = [-44.0, -33.0, -22.5, 112.5, 13.5, 13.5]; d['bounds']['en'] = [-28.0, 112.0, -27.5, 117.5, 6.0, 31.0]
+    d['am'] = [dict(name='yisrael_am_%02d' % i, col='yisrael_A', loc=[x, 30.0 + i, 13.5], rz=-90.0, hidden=False,
+                    bbox=[x - 0.8, x + 0.33, 29.3 + i, 30.7 + i]) for i, x in enumerate(xs)]
+    return d
+case('F18 – העם בעזרת ישראל, פניהם למערב – PASS', st(run(am_data([-40.0, -36.0]))[0], 'F18'), ['PASS'])
+case('F18 – אחד מן העם בעזרת כהנים – FAIL', st(run(am_data([-40.0, -50.0]))[0], 'F18'), ['FAIL'])
+case('F18 – גבו חוצה את קו שער ניקנור (‎-33) – FAIL', st(run(am_data([-33.2]))[0], 'F18'), ['FAIL'])
+d = am_data([-40.0]); d['am'][0]['col'] = 'kohen_omed'
+case('F18 – ישראל בפרוטוטיפ של כהן (בגדי כהונה) – FAIL', st(run(d)[0], 'F18'), ['FAIL'])
+d = am_data([-40.0]); d['am'][0]['rz'] = 90.0
+case('F18 – העם פונים למזרח – WARN', st(run(d)[0], 'F18'), ['WARN'])
+case('F18 – אין קהל – INFO', st(run(base())[0], 'F18'), ['INFO'])
+
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)

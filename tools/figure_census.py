@@ -27,6 +27,8 @@
 #   F17 מנין הלויים והכלים על הדוכן (T-380) – בתחום הדוכן בלבד: שרים 12 ומעלה (ערכין ב,ו "אין פוחתין משנים עשר" – מינימום),
 #       כינורות 9 ומעלה, נבלים 2–6, צלצל אחד (ערכין ב,ג; ב,ה); ומה שרואים = מה ששומעים: מספר הכינורות/הנבלים/הצלצל = שכבת השיר
 #       בפסקול (assets/audio/temp_track_v2_report.json, shir_layers; T-369/T8) – אי-התאמה WARN.
+#   F18 (v51, T-405) העם (yisrael_am_/yisrael_hisht_) – כל הדמות (תיבת הגבול, גם המשתחווה השוכב) בעזרת ישראל או בעזרת נשים, לא בעזרת
+#       כהנים (כלים א,ח – אומת: ישראל אינם נכנסים לעזרת כהנים אלא לצורך) – FAIL; לא בפרוטוטיפ של כהן/לוי – FAIL; בעזרת ישראל פניהם למערב – WARN.
 #   F14 "בלי פנים מזוהות" – עיניים בפרוטוטיפים (נקודות קטנות) – INFO לבדיקה בתקריב (החלטת מיכאל).
 #
 # שימוש:
@@ -99,7 +101,16 @@ def gather_bpy(blend):
             e = o.matrix_world.to_euler(); sc = o.matrix_world.to_scale()
             figs.append(dict(name=o.name, col=o.instance_collection.name, loc=[round(v, 3) for v in o.matrix_world.translation],
                              rz=round(math.degrees(e.z), 2), sz=round(sc.z, 4), props={k: str(o[k]) for k in o.keys() if not k.startswith('_')}))
-    return dict(bounds={k: [round(v, 3) for v in b] for k, b in bounds.items()}, figures=sorted(figs, key=lambda f: f['name']), protos=protos)
+    # F18 (v51, T-405): העם – דמויות ישראל (yisrael_am_/yisrael_hisht_), גם המוסתרות כברירת מחדל (המשתחווים מוצגים בשדה show של שוט)
+    am = []
+    for o in bpy.data.objects:
+        if o.type == 'EMPTY' and o.instance_collection and o.name.startswith('yisrael_'):
+            vs = [v for ob in o.instance_collection.all_objects if ob.type == 'MESH' for v in (o.matrix_world @ (ob.matrix_world @ Vector(c)) for c in ob.bound_box)]
+            am.append(dict(name=o.name, col=o.instance_collection.name, loc=[round(v, 3) for v in o.matrix_world.translation],
+                           rz=round(math.degrees(o.matrix_world.to_euler().z), 2), hidden=bool(o.hide_render),
+                           bbox=[round(min(v.x for v in vs), 3), round(max(v.x for v in vs), 3), round(min(v.y for v in vs), 3), round(max(v.y for v in vs), 3)] if vs else None))
+    return dict(bounds={k: [round(v, 3) for v in b] for k, b in bounds.items()}, figures=sorted(figs, key=lambda f: f['name']), protos=protos,
+                am=sorted(am, key=lambda f: f['name']))
 
 
 # ---------------- גאומטריה ----------------
@@ -353,6 +364,27 @@ def checks(data, stations, table, reg):
             add('F10', 'WARN', 'מזרק בקרן מזרחית צפונית', '%s ב-(%.1f, %.1f) – מקום תמיד של בין הערביים; בשוטי "תמיד של שחר" להסתיר או להעביר לצפון-מערב' % (
                 f['name'], f['loc'][0], f['loc'][1]), 'תמיד ד,א (אומת): של שחר – קרן צפונית מערבית; של בין הערביים – קרן מזרחית צפונית', f['name'], f['loc'][:2])
         else: add('F10', 'PASS', 'מזרק – לא במקום של בין הערביים', '%s: %s' % (f['name'], ' '.join(cr)), 'תמיד ד,א', f['name'])
+    # F18 העם רק בעזרת ישראל או בעזרת נשים, לא בעזרת כהנים (כלים א,ח – אומת); לא בבגדי כהונה; בעזרת ישראל – פניהם למערב, אל המזבח
+    am = data.get('am')
+    if am is None or not am:
+        add('F18', 'INFO', 'העם בעזרת ישראל', 'אין במודל דמויות ישראל (yisrael_*)', 'כלים א,ח')
+    else:
+        ei = B.get('ezratIsr'); en = B.get('en'); ek = B.get('ezratKohanim')
+        bad = []; west = []; priestly = []
+        for f in am:
+            bx = f.get('bbox') or [f['loc'][0]] * 2 + [f['loc'][1]] * 2
+            def within(b, m=0.05): return b and bx[0] >= b[0] - m and bx[1] <= b[1] + m and bx[2] >= b[2] - m and bx[3] <= b[3] + m
+            if not (within(ei) or within(en)): bad.append('%s x %.2f–%.2f' % (f['name'], bx[0], bx[1]))
+            elif ek and not within(ei) and bx[0] < ek[1] - 0.05: bad.append('%s בעזרת כהנים' % f['name'])
+            if f['col'].startswith(('kohen_', 'levi_')): priestly.append(f['name'])
+            if within(ei) and abs(((f['rz'] + 90 + 180) % 360) - 180) > 20: west.append('%s rz=%.0f' % (f['name'], f['rz']))
+        st = 'FAIL' if bad or priestly else ('WARN' if west else 'PASS')
+        nh = sum(1 for f in am if f.get('hidden'))
+        det = '; '.join(x for x in (('מחוץ לעזרת ישראל/נשים: ' + ', '.join(bad[:5])) if bad else '', ('בבגדי כהונה: ' + ', '.join(priestly[:5])) if priestly else '',
+                                    ('לא פונים למערב: ' + ', '.join(west[:5])) if west else '') if x) or \
+            '%d דמויות (%d עומדים, %d משתחווים – מוסתרים כברירת מחדל), כולן בתחום עזרת ישראל (x %.1f–%.1f), פניהן למערב' % (
+                len(am), len(am) - nh, nh, ei[0] if ei else 0, ei[1] if ei else 0)
+        add('F18', st, 'העם רק בעזרת ישראל ובעזרת נשים, לא בעזרת כהנים', det, 'כלים א,ח; תמיד ז,ג (והשתחוו העם); החלטת מיכאל: בלי פנים מזוהות')
     # F11 קודש הקדשים
     hb = B2.get('heichal'); dv = B2.get('dvir')
     bad = []

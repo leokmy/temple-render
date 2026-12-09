@@ -1,0 +1,8 @@
+[
+{"name": "TF_26_shir_a", "loc": [-35.0, 39.0, 18.5], "target": [-45.0, 39.0, 16.2], "lens": 30, "scene_time": "morning", "lamps_state": "7of7", "station": "shir"},
+{"name": "TF_26_shir_b", "loc": [-33.22, 44.49, 18.91], "target": [-45.0, 39.0, 16.2], "lens": 30, "scene_time": "morning", "lamps_state": "7of7", "station": "shir"},
+{"loc": [-14.0, 45.0, 21.5], "target": [-60.0, 45.0, 16.0], "lens": 30, "model_min": "v51", "name": "TF_26_shir_c", "scene_time": "morning", "lamps_state": "7of7", "station": "shir"},
+{"loc": [-38.0, -10.0, 36.0], "target": [-40.0, 45.0, 14.0], "lens": 30, "model_min": "v51", "show": ["yisrael_hisht_"], "hide": ["yisrael_am_"], "name": "TF_26_shir_d", "scene_time": "morning", "lamps_state": "7of7", "station": "shir"},
+{"name": "V51_shir_am_south", "loc": [-38.0, -10.0, 36.0], "target": [-40.0, 45.0, 14.0], "lens": 30, "scene_time": "morning", "model_min": "v51", "station": "shir", "lamps_state": "7of7"},
+{"name": "V51_shir_hisht_gate", "loc": [-14.0, 45.0, 21.5], "target": [-60.0, 45.0, 16.0], "lens": 30, "scene_time": "morning", "model_min": "v51", "station": "shir", "lamps_state": "7of7", "show": ["yisrael_hisht_"], "hide": ["yisrael_am_"]}
+]
