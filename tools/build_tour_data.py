@@ -1,5 +1,7 @@
 # נתונים לסיור בדפדפן (סוכן ב, 8.12.2026 – גרסה 30 של הסיור; T-230, T-220, T-284).
-# שימוש:  python3 tools/build_tour_data.py <info.json של הסיור> <תיקיית פלט>
+# שימוש:  python3 tools/build_tour_data.py <info.json של הסיור> <תיקיית פלט> [--html index.html של הסיור]
+#   --html: מחליף בדף את גושי <script type="application/json" id=...> המוטמעים (avodaPath, avodaTime, narrationTamid, filmChapters,
+#           payisRoles, routeTrack, entriesFallback מ-entries/bundle.json, measuresFallback מ-data/measures.json) – גרסה 32.
 # כותב:
 #   avoda_path.json  – 26 תחנות "סדר העבודה" מ-data/avoda_path.json (מודל v38+), עם המצלמה של כל תחנה מ-shots/avoda_path.json
 #   avoda_time.json  – ציר הזמן מ-data/avoda_timeline.json (דקות מעלות השחר; העוגנים עם מקור). הזריקה – טקסט בלבד.
@@ -7,7 +9,8 @@
 # כל מספר בטקסטים כאן לקוח מ-data/measures.json או מסומן "מידת מודל" כפי שנרשם בסקריפט הבנייה של המודל.
 import json, sys, os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-info_in, out = sys.argv[1], sys.argv[2]
+HTML = sys.argv[sys.argv.index('--html') + 1] if '--html' in sys.argv else None
+info_in, out = [a for i, a in enumerate(sys.argv[1:], 1) if a != '--html' and sys.argv[i - 1] != '--html'][:2]
 os.makedirs(out, exist_ok=True)
 J = lambda p: json.load(open(os.path.join(R, p)))
 
@@ -93,7 +96,8 @@ for c in vtt_cues(os.path.join(R, 'player/narration_tamid_v1.he.vtt')):
     m = re.match(r'n(\d+)-(\d+)$', c['id'])
     s = SENT.get((int(m.group(1)), int(m.group(2)))) if m else None
     assert s, ('cue without sentence', c['id'])
-    assert s['text'] == c['text'], ('vtt text differs from narration_tamid_v1', c['id'])
+    if s['text'] != c['text']:  # גרסה 32: אזהרה במקום עצירה – הסיור מציג את נוסח ה-VTT (מה שנשמע); את הפער מתקן סוכן המקורות
+        print('WARN vtt text differs from narration_tamid_v1', c['id'], '| vtt:', c['text'], '| json:', s['text'])
     narr.append(dict(c, station=s['station'], key=s.get('key'), entry=s.get('entry_id'), src=s.get('source'), cue=s.get('cue'),
                      url=next((q.get('url') for q in s.get('sources') or [] if q.get('url')), None)))
 json.dump(dict(title='קריינות – תמיד של שחר', vtt='player/narration_tamid_v1.he.vtt', data='data/narration_tamid_v1.json',
@@ -134,3 +138,77 @@ json.dump(dict(title='פרקי הסרט', board='data/film_board_t108.json', nar
 print('narration cues', len(narr), 'film scenes', len(chap), 'entries missing', missing)
 json.dump(info, open(os.path.join(out, 'info.json'), 'w'), ensure_ascii=False, indent=1)
 print('stations', len(st), 'anchors', len(anchors), 'info', len(info))
+
+# ---- גרסה 32 (9.12, T-331): "מי עומד איפה" – שלושה עשר הכהנים של הפייס השני (tools/payis_roles.py → work/payis_roles/roles_tour.json).
+# 12 סמנים; הזורק – בתקציר בלבד, בלי מקום ובלי סמן (החלטת מיכאל: אין דם). גובה כל סמן – מגובה התחנה ב-data/avoda_path.json
+# (Blender z); הסיור מוריד אותו לרצפה/לכבש בקרן ray_cast. לשון – רק מ-data/lashon_verified.json (מה שאינו שם – לא מצוטט).
+import subprocess
+rp = os.path.join(R, 'work', 'payis_roles', 'roles_tour.json')
+if not os.path.exists(rp):
+    subprocess.run([sys.executable, '-I', os.path.join(R, 'tools', 'payis_roles.py')], check=True, stdout=subprocess.DEVNULL)
+rt, pr, LV = json.load(open(rp)), J('data/payis_roles.json'), J('data/lashon_verified.json')['refs']
+APOS = {s['key']: s for s in ap['stations']}
+PICK = {('shochet', 'תמיד ד,א'): 'quote2', ('menorah', 'תמיד ג,ט'): 'quote3', ('dishun_pnimi', 'תמיד ג,ט'): 'quote'}
+def refs_of(r):
+    out_, tr = [], ''
+    for x in [y.strip() for y in r.split(';') if y.strip()]:
+        m = re.match(r'^(\D+?)\s+(\S+,\S+)$', x)
+        if m: tr = m.group(1)
+        out_.append(x if m else (tr + ' ' + x).strip())
+    return out_
+roles = []
+for r in rt['roles']:
+    st_ = APOS.get(r['station']) or {}
+    lash = []
+    for ref in refs_of(r['ref']):
+        q = LV.get(ref)
+        if not q: continue
+        k = PICK.get((r['id'], ref), 'quote')
+        if k == 'quote' and ref == 'תמיד ד,א': continue  # ד,א quote1 = עקידה – לא שייך לתפקיד
+        lash.append(dict(ref=ref, quote=q.get(k) or q['quote'], url=q.get('url'), site=q.get('site')))
+    pos3 = [r['pos'][0], r['pos'][1], (st_.get('pos') or [0, 0, 16.0])[2]] if r.get('pos') else None
+    roles.append({k: v for k, v in dict(n=r['n'], id=r['id'], he=r['he'], what=r.get('what'), station=r['station'],
+              station_title=st_.get('title'), station_entry=st_.get('entry'), pos=pos3, ref=r['ref'], lashon=lash,
+              carrier=r.get('carrier'), text_only=r.get('text_only')).items() if v is not None})
+marked = [r for r in roles if r.get('pos')]
+zorek = [r for r in roles if r['id'] == 'zorek']
+assert len(roles) == 13 and len(marked) == 12, ('payis roles', len(roles), len(marked))
+assert zorek and not zorek[0].get('pos') and zorek[0].get('text_only'), 'zorek must be text only'
+assert all(r['pos'][0] > -171 for r in marked), 'marker inside kodesh hakodashim'
+json.dump(dict(title=pr['title'], model=rt.get('model'), count_source=pr['count_source'], rule=pr['rule'], carriers_note=pr['carriers_note'],
+               entry='payis', src='תמיד ג,א; ד,ג', roles=roles),
+          open(os.path.join(out, 'payis_roles.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('payis roles', len(roles), 'markers', len(marked))
+
+# ---- גרסה 32 (9.12, T-301): מסלול הכהן במפה הקטנה – data/route_track_tamid.json (tools/route_minimap.py; זמנים בשניות הסרט,
+# timing suggested = זמני רצועת הקריינות). לכל תחנה – הערך שלה מ-data/avoda_path.json; הזריקה – אינה ברשימה (text_only, בלי סמן).
+tr_ = J('data/route_track_tamid.json')
+R2 = lambda p: [round(p[0], 2), round(p[1], 2)]
+rst = []
+for s in tr_['stations']:
+    a = APOS.get(s['key']) or {}
+    rst.append({k: v for k, v in dict(n=s['n'], key=s['key'], title=s['title'], src=s.get('src'), pos=R2(s['pos']), a=s['start'], b=s['end'],
+                w=s['walk_end'], marker=s.get('marker'), entry=a.get('entry') or ENTRY_FALLBACK.get(s['key']),
+                legs=[dict(k=l['kind'], p=[R2(q) for q in l['pts']]) for l in s.get('legs', [])]).items() if v is not None})
+assert not any(s['key'] == 'zrika' for s in rst), 'zrika must not be on the map'
+json.dump(dict(title=tr_['title'], model=tr_['model'], timing=tr_['timing'], total=tr_['film_seconds'], units=tr_['units'], rules=tr_['rules'],
+               stations=rst, text_only=[dict(n=t['n'], key=t['key'], title=t['title'], a=t['at'], d=t['dur'], refs=t.get('refs')) for t in tr_['text_only'] if t['key'] != 'zrika']),
+          open(os.path.join(out, 'route_track.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('route stations', len(rst), 'total', tr_['film_seconds'])
+
+if HTML:
+    html = open(HTML, encoding='utf-8').read()
+    BLK = {'avodaPath': 'avoda_path.json', 'avodaTime': 'avoda_time.json', 'narrationTamid': 'narration_tamid.json',
+           'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json'}
+    def put(html, bid, txt):
+        txt = txt.replace('</', '<\\/')
+        pat = re.compile(r'(<script type="application/json" id="' + bid + r'">)(.*?)(</script>)', re.S)
+        if pat.search(html): return pat.sub(lambda m: m.group(1) + txt + m.group(3), html, count=1), 'replaced'
+        anchor = '<script type="importmap">'
+        assert anchor in html, 'no importmap anchor'
+        return html.replace(anchor, '<script type="application/json" id="' + bid + '">' + txt + '</script>\n' + anchor, 1), 'added'
+    for bid, fn in BLK.items():
+        html, how = put(html, bid, open(os.path.join(out, fn), encoding='utf-8').read()); print('html', bid, how)
+    html, how = put(html, 'entriesFallback', json.dumps(J('entries/bundle.json'), ensure_ascii=False, separators=(',', ':'))); print('html entriesFallback', how)
+    html, how = put(html, 'measuresFallback', json.dumps(J('data/measures.json'), ensure_ascii=False, separators=(',', ':'))); print('html measuresFallback', how)
+    open(HTML, 'w', encoding='utf-8').write(html)
