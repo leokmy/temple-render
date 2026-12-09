@@ -1,0 +1,85 @@
+{
+ "shot": "V59_ashan_wide_a",
+ "w": 1280,
+ "h": 720,
+ "lens": 30.0,
+ "lights": [
+  {
+   "name": "menorah_flames_n1",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.5061,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n2",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.508,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n3",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.5098,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n5",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.5123,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n6",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.5141,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n7",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.516,
+   "v": 0.8449,
+   "z": 112.944,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  },
+  {
+   "name": "menorah_flames_n4",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.5111,
+   "v": 0.8447,
+   "z": 113.027,
+   "wu": 0.0001,
+   "visible": false,
+   "blocker": "smoke_column_T104"
+  }
+ ]
+}

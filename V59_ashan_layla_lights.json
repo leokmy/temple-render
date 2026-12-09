@@ -1,0 +1,41 @@
+{
+ "shot": "V59_ashan_layla",
+ "w": 1280,
+ "h": 720,
+ "lens": 28.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.8976,
+   "v": 0.1126,
+   "z": 32.066,
+   "wu": 0.3135,
+   "visible": true,
+   "blocker": ""
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.4804,
+   "v": 0.0557,
+   "z": 36.178,
+   "wu": 0.0859,
+   "visible": true,
+   "blocker": ""
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.7057,
+   "v": -0.0338,
+   "z": 43.111,
+   "wu": 0.058,
+   "visible": true,
+   "blocker": ""
+  }
+ ]
+}

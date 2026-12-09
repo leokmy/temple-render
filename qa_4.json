@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V59_ashan_layla_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.5,
+  "clipped": 0.29,
+  "crushed": 1.66,
+  "std": 59.8,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V59_ashan_layla_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 1.1,
+  "clipped": 0.42,
+  "crushed": 99.58,
+  "std": 16.4,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (1)",
+   "פיקסלים שחורים 99.6%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

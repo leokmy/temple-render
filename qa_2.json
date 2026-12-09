@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V59_ashan_wide_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 106.7,
+  "clipped": 0.41,
+  "crushed": 1.15,
+  "std": 74.1,
+  "levels": 64,
+  "black_corners": [
+   "tl"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פינה שחורה: tl"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V59_ashan_wide_c_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 2.4,
+  "clipped": 0.96,
+  "crushed": 99.04,
+  "std": 24.8,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (2)",
+   "פיקסלים שחורים 99.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
