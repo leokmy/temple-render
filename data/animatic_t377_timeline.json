@@ -1,0 +1,145 @@
+{
+ "tool": "T-377 (סוכן א, לילה יז)",
+ "note": "זמני התחנות המוצגות לפי narration_schedule_tamid_v1.json → suggested_timing (אחרי retime): כמו זמני הרמזים ב-sound_map_cues.json; לאנימטיק build_animatic --timeline … --no-intro",
+ "film_seconds": 184.91,
+ "stations": [
+  {
+   "key": "moked",
+   "n": 1,
+   "film_start": 0.0,
+   "film_end": 7.64
+  },
+  {
+   "key": "payis1",
+   "n": 2,
+   "film_start": 7.64,
+   "film_end": 18.59
+  },
+  {
+   "key": "kiyor1",
+   "n": 4,
+   "film_start": 18.59,
+   "film_end": 32.5
+  },
+  {
+   "key": "trumat_hadeshen",
+   "n": 5,
+   "film_start": 32.5,
+   "film_end": 38.78
+  },
+  {
+   "key": "makom_hadeshen",
+   "n": 6,
+   "film_start": 38.78,
+   "film_end": 45.06
+  },
+  {
+   "key": "maarachot",
+   "n": 7,
+   "film_start": 45.06,
+   "film_end": 53.75
+  },
+  {
+   "key": "payis2",
+   "n": 8,
+   "film_start": 53.75,
+   "film_end": 61.31
+  },
+  {
+   "key": "tlaim",
+   "n": 10,
+   "film_start": 61.31,
+   "film_end": 80.0
+  },
+  {
+   "key": "shaar_heichal",
+   "n": 11,
+   "film_start": 80.0,
+   "film_end": 96.18
+  },
+  {
+   "key": "dishun_pnimi",
+   "n": 12,
+   "film_start": 96.18,
+   "film_end": 101.56
+  },
+  {
+   "key": "hatava5",
+   "n": 13,
+   "film_start": 101.56,
+   "film_end": 107.02
+  },
+  {
+   "key": "shechita",
+   "n": 14,
+   "film_start": 107.02,
+   "film_end": 112.4
+  },
+  {
+   "key": "evarim_kevesh",
+   "n": 16,
+   "film_start": 112.4,
+   "film_end": 119.44
+  },
+  {
+   "key": "kriat_shema",
+   "n": 17,
+   "film_start": 119.44,
+   "film_end": 128.22
+  },
+  {
+   "key": "machta",
+   "n": 18,
+   "film_start": 128.22,
+   "film_end": 134.04
+  },
+  {
+   "key": "magrefa",
+   "n": 19,
+   "film_start": 134.04,
+   "film_end": 141.06
+  },
+  {
+   "key": "maalot",
+   "n": 20,
+   "film_start": 141.06,
+   "film_end": 144.7
+  },
+  {
+   "key": "hatava2",
+   "n": 21,
+   "film_start": 144.7,
+   "film_end": 151.39
+  },
+  {
+   "key": "ketoret",
+   "n": 22,
+   "film_start": 151.39,
+   "film_end": 156.34
+  },
+  {
+   "key": "birkat_kohanim",
+   "n": 23,
+   "film_start": 156.34,
+   "film_end": 163.46
+  },
+  {
+   "key": "evarim_mizbeach",
+   "n": 24,
+   "film_start": 163.46,
+   "film_end": 167.97
+  },
+  {
+   "key": "nesachim",
+   "n": 25,
+   "film_start": 167.97,
+   "film_end": 174.57
+  },
+  {
+   "key": "shir",
+   "n": 26,
+   "film_start": 174.57,
+   "film_end": 184.91
+  }
+ ]
+}

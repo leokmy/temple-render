@@ -30,6 +30,8 @@ ap.add_argument('--board'); ap.add_argument('--scene-video', action='append', de
 # הנתונה של הסרטון (לפני התחנה שאחריה), במשך הנתון; הסצנה מתארכת בהתאם (בלי LUT – זו גרפיקה, לא פריים מן המודל).
 ap.add_argument('--scene-insert', action='append', default=[])
 ap.add_argument('--board-shot', type=float, default=7.0); ap.add_argument('--board-max', type=int, default=6)
+# T-377 (לילה יז): --no-intro – בלי כרטיס פתיחה: התחנה הראשונה מתחילה ב-0, כמו זמני הרמזים ב-data/sound_map_cues.json (הפסקול הזמני)
+ap.add_argument('--no-intro', action='store_true')
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
 O = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(O, exist_ok=True)
@@ -162,9 +164,10 @@ st = [s for s in D['stations'] if s.get('show')][:A.n]
 segs = []
 # כרטיס פתיחה
 text_img([(A.title, 60, 255, 0.2), (A.subtitle, 26, 220, 0.2), ('אנימטיק – מודל ' + A.model, 20, 180, 0.2)], O + '/t_intro.png', bottom=False)
-run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=3', '-loop', '1', '-i', O + '/t_intro.png',
-     '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '3', '-r', str(FPS), O + '/s00.mp4'])
-segs.append((O + '/s00.mp4', 3.0))
+if not A.no_intro:
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=3', '-loop', '1', '-i', O + '/t_intro.png',
+         '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '3', '-r', str(FPS), O + '/s00.mp4'])
+    segs.append((O + '/s00.mp4', 3.0))
 # T-300: --insert <פריים>:<n> לתחנה מוצגת (לא כתובית) – מחליף את פריימי התחנה (הראשון → a, השני → b), למשל שוט הפייס T-283 בתחנה 2
 _PLAN_OV = {o['station_n'] for o in json.load(open(A.plan or 'data/tamid_film_plan.json', encoding='utf-8')).get('overlays', [])} if A.insert else set()
 REPL = {}
@@ -190,7 +193,7 @@ for k, s in enumerate(st, 1):
     if A.vtt:   # עם קריינות – כרטיס מקוצר בראש הפריים; התיאור נשמע בקול ונכתב למטה
         text_img([('%d. %s' % (s['n'], s['title']), 28, 240, 0.2), (' · '.join(tamid), 16, 200, 0.2)], O + '/t%02d.png' % k, top=True, band_alpha=70)
     else:
-        lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(s['what'])] + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
+        lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(' '.join(x for x in re.split(r'(?<=\.)\s+', s['what']) if not x.startswith('במודל')))]   # T-389: הערת הפקה אינה מוצגת + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
         text_img(lines, O + '/t%02d.png' % k)
     lut = f"lut3d=file='{LUT}'," if LUT else ''
     z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={W*2}:{H*2},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
@@ -208,7 +211,7 @@ ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][
 for i in range(1, len(segs)):
     off = t - XF; fc.append(f'[{prev}][{i}:v]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]'); prev = f'x{i}'; t = off + segs[i][1]
 fc.append(f'[{prev}]fade=out:st={t-0.6:.3f}:d=0.6,format=yuv420p[vo]')
-OFF = A.vtt_offset if A.vtt_offset is not None else segs[0][1] - XF   # תחילת התחנה הראשונה בסרטון
+OFF = A.vtt_offset if A.vtt_offset is not None else (0.0 if A.no_intro else segs[0][1] - XF)   # תחילת התחנה הראשונה בסרטון
 
 def parse_vtt(path):
     def sec(x):
