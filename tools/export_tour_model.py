@@ -34,7 +34,7 @@ INFO = [
     ('g-50', 'g-50'), ('g-65', 'g-65'), ('g-80', 'g-80'), ('g-90', 'g-90'), ('g-165', 'g-165'),
     ('nezirim', 'ln_nezirim'), ('etzim', 'ln_etzim'), ('metzoraim', 'ln_metzoraim'), ('shmanya', 'ln_shmanya'),
     ('engate', 'ezratNashim'), ('en__', 'ezratNashim'), ('gizuztra', 'ezratNashim'), ('maalot15', 'maalot15'),
-    ('soreg', 'soreg'), ('chel__', 'chel'), ('har__', 'har'), ('hbwall', 'har'), ('stav', 'har'), ('city__', 'har'),
+    ('soreg', 'soreg'), ('chel_choma', 'chel'), ('chel__', 'chel'), ('har__', 'har'), ('hbwall', 'har'), ('stav', 'har'), ('city__', 'har'),
     ('chulda', 'har'), ('kiponus', 'har'), ('shushan', 'har'), ('tadi', 'har'),
 ]
 KEEP_PROPS = ('title_he', 'source', 'design', 'note', 'kedusha', 'side', 'version', 'T')
