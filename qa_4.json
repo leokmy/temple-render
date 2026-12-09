@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T312_kevesh_ascent_04.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 110.4,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 28.7,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T312_kevesh_ascent_16.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 120.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 34.6,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "T312_kevesh_ascent_00.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 103.2,
+  "clipped": 0.0,
+  "crushed": 0.12,
+  "std": 31.4,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T312_kevesh_ascent_12.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 117.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 29.4,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T320_maalot15_v44_front_eye.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 176.7,
+  "clipped": 0.0,
+  "crushed": 0.16,
+  "std": 29.6,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
