@@ -30,6 +30,14 @@
 אבק + רעד – להמונים. "אין דם": כל קליפ נבדק – שבר האדום הרווי שנוסף מעבר למקור ≤ RED_MAX; נכשל – מופק שוב בלי
 אש וגצים, ואם עדיין נכשל – שגיאה (אסור להעלות).
 """
+# T-484/T-485/T-496 (סוכן א, לילה כד):
+# - protect: "kohanim" / "menorah,kohanim" – דרך S.apply_protect (ראשי הכהנים מרוככים, הגוף זז כגוף אחד בלי אפקטים).
+#   מסכת הכהנים מן המודל: "mask_static": <png>, או אוטומטית <depth_dir|frames_dir>/<frame>_kohanim.png (render_frames "masks") –
+#   התיבות לריכוך הראש נגזרות מרכיבי המסכה; בלי מסכה – האיתור לפי צבע של still_to_motion.
+# - "menorah_box": [x0,y0,x1,y1] בשברים של הפריים (אחרי crop) – תיבה ידנית כשה-detect_menorah אינו מאתר (V51_menorah_*, K13);
+#   מנורה מוגנת שלא אותרה ואין לה תיבה – menorah_found=false בדוח (WARN).
+# - FAIL גם על sharpen_bad (האזור המוגן חודד – פנים) ועל smoke_tilt_max > S.SMOKE_TILT_MAX (העמוד נוטה, אבות ה,ה).
+# - "pillar" מוחלף ב-"smoke_column" (גרסה אחת עם בדיקת נטייה; pillar גולל רעש עם תפר – ממצא לילה כג).
 import os, sys, json, hashlib, subprocess, inspect
 import numpy as np
 import cv2
@@ -49,7 +57,69 @@ def effective(c, defaults=None):
     for k, v in (defaults or {}).items():
         if v is not None: c.setdefault(k, v)
     if 'protect' not in c and MENORAH_RE.search(str(c.get('frame') or '')): c['protect'] = 'menorah'
+    fx = fx_list(c)
+    if 'pillar' in fx:                                          # T-485: גרסה אחת – smoke_column
+        fx = [('smoke_column' if x == 'pillar' else x) for x in fx]
+        c['fx'] = ','.join(dict.fromkeys(fx))
     return c
+
+
+def protect_list(c):
+    p = c.get('protect') or ''
+    return [x.strip() for x in (p.split(',') if isinstance(p, str) else p) if x.strip()]
+
+
+def kohanim_mask_path(c, frames_dir, depth_dir):
+    """T-484: מסכת הכהנים מן המודל לקליפ (mask_static מפורש, או <frame>_kohanim.png ליד העומק/הפריים)."""
+    if c.get('mask_static'): return c['mask_static']
+    if 'frame' not in c: return None
+    for d in (depth_dir, c.get('frames_dir', frames_dir)):
+        p = os.path.join(d, c['frame'] + '_kohanim.png')
+        if os.path.exists(p): return p
+    return None
+
+
+def prep_mask(path, c, w, h):
+    """המסכה באותו חיתוך של prep_image (crop ואז 16:9) – 0..1."""
+    m = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    if m is None: return None
+    m = m.astype(np.float32) / 255
+    if c.get('crop'):
+        x0, y0, x1, y1 = c['crop']; ih, iw = m.shape[:2]
+        m = m[int(y0 * ih):int(y1 * ih), int(x0 * iw):int(x1 * iw)]
+    ih, iw = m.shape[:2]; r = w / h
+    if iw / ih > r: cc = int(ih * r); m = m[:, (iw - cc) // 2:(iw - cc) // 2 + cc]
+    else: cc = int(iw / r); m = m[(ih - cc) // 2:(ih - cc) // 2 + cc]
+    m = cv2.resize(m, (w, h), interpolation=cv2.INTER_LINEAR)
+    return cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)), (0, 0), 1.0)
+
+
+def mask_boxes(m, min_px=40):
+    """תיבות הדמויות מרכיבי המסכה (לריכוך הראש ב-soften_heads)."""
+    n, _l, st, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8))
+    return [(int(x), int(y), int(x + bw), int(y + bh)) for x, y, bw, bh, a in st[1:] if a >= min_px]
+
+
+def protect_setup(img, disp, c, frames_dir, depth_dir, S, w, h):
+    """T-485: static/flames/img לפי protect. מחזיר (img, static, flames, info)."""
+    prot = protect_list(c); info = {}
+    static, flames = None, None
+    if 'menorah' in prot and c.get('menorah_box'):
+        x0, y0, x1, y1 = c['menorah_box']; box = (int(x0 * w), int(y0 * h), int(x1 * w), int(y1 * h))
+        static = S.menorah_mask(img, disp, box); flames = 7; info['menorah'] = list(box); info['menorah_manual'] = True
+        prot = [p for p in prot if p != 'menorah']
+    km = None
+    if 'kohanim' in prot:
+        mp = kohanim_mask_path(c, frames_dir, depth_dir)
+        if mp: km = prep_mask(mp, c, w, h); info['kohanim_mask'] = mp
+    if prot:
+        kb = mask_boxes(km) if km is not None else None
+        img, st2, fl2, inf2 = S.apply_protect(img, disp, ','.join(prot), static=km, kohanim_boxes=kb)
+        if st2 is not None: static = st2 if static is None else np.maximum(static, st2)
+        flames = flames or fl2; info.update({k: (list(map(int, v)) if k == 'menorah' and v is not None else v) for k, v in inf2.items()})
+        if 'kohanim' in info: info['kohanim'] = [list(map(int, b)) for b in info['kohanim']]
+    if 'menorah' in protect_list(c): info['menorah_found'] = info.get('menorah') is not None
+    return img, static, flames, info
 
 
 def load_live(path):
@@ -156,18 +226,15 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
         import film_lens
         lens_o = film_lens.parse(c['lens'], c.get('focus'), disp)
     menorah_box = None
+    pinfo = {}
+    if protect_list(c) and 'static' in params:
+        img, pstatic, pflames, pinfo = protect_setup(img, disp, c, frames_dir, depth_dir, S, w, h)   # T-485
+        menorah_box = pinfo.get('menorah')
     for attempt in range(2):
         kw = {}
-        if c.get('protect') == 'menorah' and 'static' in params and hasattr(S, 'detect_menorah'):
-            box = S.detect_menorah(img)
-            menorah_box = box
-            if box is not None:
-                if hasattr(S, 'menorah_mask'):
-                    kw['static'] = S.menorah_mask(img, disp, box)          # T-462/T-472: צללית הזהב והנרות, לא מלבן
-                else:
-                    m = np.zeros((h, w), np.float32); x0, y0, x1, y1 = [int(v) for v in box]; m[y0:y1, x0:x1] = 1
-                    kw['static'] = cv2.GaussianBlur(m, (0, 0), 3)
-                kw['flames'] = 7
+        if pinfo:
+            if pstatic is not None: kw['static'] = pstatic
+            if pflames: kw['flames'] = pflames
         if lens_o is not None: kw['lens'] = lens_o
         rep = {}
         if 'report' in params: kw['report'] = rep
@@ -180,12 +247,18 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
                 if i % 6 == 0: worst[0] = max(worst[0], red_added(src8, fr))
                 yield fr
         n = S.write_video(watch(gen), out, w, h, fps, lut)
-        ok = worst[0] <= RED_MAX and not rep.get('red_bad') and not rep.get('flames_bad')
-        r = dict(src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],
+        tilt_max = getattr(S, 'SMOKE_TILT_MAX', 2.0)
+        ok = (worst[0] <= RED_MAX and not rep.get('red_bad') and not rep.get('flames_bad') and not rep.get('sharpen_bad')
+              and float(rep.get('smoke_tilt_max', 0) or 0) <= tilt_max)
+        r = dict(sharpen_bad=[list(x) for x in rep.get('sharpen_bad', [])][:6], sharpen_max_seen=round(float(rep.get('sharpen_max_seen', 0) or 0), 3),
+                 smoke_tilt_max=round(float(rep.get('smoke_tilt_max', 0) or 0), 2), smoke_column=rep.get('smoke_column'),
+                 kohanim=pinfo.get('kohanim'), kohanim_mask=pinfo.get('kohanim_mask'), menorah_found=pinfo.get('menorah_found'),
+                 menorah_manual=bool(pinfo.get('menorah_manual')),
+                 src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],
                  flames_source=rep.get('flames_source'), protect=c.get('protect') or '', menorah_box=[int(v) for v in menorah_box] if menorah_box is not None else None,
                  lens=c.get('lens') or '', attempt=attempt + 1, ok=ok)
         if ok: return r
-        log('live: %s – אדום/נרות נכשלו (%s) – מפיק שוב בלי אש וגצים' % (os.path.basename(src), {k: r[k] for k in ('red_added', 'flames_bad')}))
+        log('live: %s – אדום/נרות/חידוד/נטייה נכשלו (%s) – מפיק שוב בלי אש וגצים' % (os.path.basename(src), {k: r[k] for k in ('red_added', 'flames_bad', 'sharpen_bad', 'smoke_tilt_max')}))
         fx = [x for x in fx if x not in FIRE_FX]
     # T-472: נכשל גם בלי אש – הקליפ נשמר כ-.FAIL.mp4 ואינו נכנס לטריילר
     bad = out[:-4] + '.FAIL.mp4'

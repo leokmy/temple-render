@@ -90,5 +90,28 @@ check('T-472: V51_menorah_7of7 → protect=menorah', L.effective({'frame': 'V51_
 check('T-472: שוט רגיל – בלי הגנת מנורה', 'protect' not in L.effective({'frame': 'V51_K_kevesh'}, {'lens': 'all'}))
 check('T-472: "lens": "" בקליפ גובר על ברירת המחדל', L.effective({'frame': 'X', 'lens': ''}, {'lens': 'all'})['lens'] == '')
 check('T-472: "protect": "" מבטל במפורש', L.effective({'frame': 'TF_15_hatava5_a', 'protect': ''})['protect'] == '')
+
+# T-484/T-485 (לילה כד): מסכת כהנים מן המודל, protect דרך apply_protect, pillar → smoke_column, FAIL על חידוד/נטייה
+check('T-485: pillar מוחלף ב-smoke_column', L.fx_list(L.effective({'frame': 'X', 'fx': 'fire,pillar,smoke_column'})) == ['fire', 'smoke_column'])
+check('T-485: protect_list', L.protect_list({'protect': 'menorah, kohanim'}) == ['menorah', 'kohanim'] and L.protect_list({}) == [])
+km = np.zeros((720, 1280), np.uint8); km[300:500, 200:260] = 255; km[320:520, 900:950] = 255; km[10:12, 10:12] = 255
+cv2.imwrite(os.path.join(tmp, 'FK_kohanim.png'), km)
+check('T-484: מסכת המודל נמצאת ליד העומק', L.kohanim_mask_path({'frame': 'FK'}, '/nonexistent', tmp) == os.path.join(tmp, 'FK_kohanim.png'))
+check('T-484: mask_static מפורש גובר', L.kohanim_mask_path({'frame': 'FK', 'mask_static': 'a.png'}, tmp, tmp) == 'a.png')
+m = L.prep_mask(os.path.join(tmp, 'FK_kohanim.png'), {}, 640, 360)
+bx = L.mask_boxes(m)
+check('T-484: שתי דמויות מן המסכה (רעש קטן מסונן) – %s' % bx, len(bx) == 2 and abs(bx[0][0] - 100) <= 3)
+mc = L.prep_mask(os.path.join(tmp, 'FK_kohanim.png'), {'crop': [0.5, 0, 1, 1]}, 640, 360)
+check('T-484: המסכה נחתכת כמו התמונה (crop)', len(L.mask_boxes(mc)) == 1)
+import still_to_motion as S
+img = np.full((360, 640, 3), 0.35, np.float32); img[150:250, 100:130] = 0.95; img[160:260, 450:475] = 0.95
+disp = np.tile(np.linspace(0.2, 0.8, 360)[:, None], (1, 640)).astype(np.float32)
+im2, st, fl, info = L.protect_setup(img, disp, {'frame': 'FK', 'protect': 'kohanim'}, '/nonexistent', tmp, S, 640, 360)
+check('T-485: protect kohanim עם מסכת המודל → static מכסה את שתי הדמויות', st is not None and st[200, 115] > 0.5 and st[210, 462] > 0.5 and st[50, 50] < 0.1 and info.get('kohanim_mask'))
+check('T-485: ראשי הכהנים רוככו (img שונה רק באזור הדמויות)', np.abs(im2 - img)[:140].max() < 1e-6)
+_, st3, fl3, info3 = L.protect_setup(img, disp, {'image': 'x.png', 'protect': 'menorah', 'menorah_box': [0.1, 0.3, 0.4, 0.9]}, tmp, tmp, S, 640, 360)
+check('T-496: menorah_box ידני → flames=7 ותיבה בפיקסלים', fl3 == 7 and info3.get('menorah') == [64, 108, 256, 324] and info3.get('menorah_found'))
+_, st4, fl4, info4 = L.protect_setup(img, disp, {'image': 'x.png', 'protect': 'menorah'}, tmp, tmp, S, 640, 360)
+check('T-496: מנורה שלא אותרה → menorah_found=false', info4.get('menorah_found') is False and fl4 is None)
 print('%d/%d' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)

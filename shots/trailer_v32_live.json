@@ -1,0 +1,275 @@
+{
+ "note": "טריילר v32 (סוכן א, לילה כד): כמו v31, ועוד: T-484 – מסכת כהנים מן המודל (<frame>_kohanim.png מריצת החווה) לכל פריים מודל; T-485 – protect \"kohanim\"/\"menorah,kohanim\" דרך S.apply_protect, smoke_column (עמוד ישר, אבות ה,ה) במקום smoke בשוטי המזבח (K02, K11, TF_23, TF_25), FAIL על חידוד/נטייה; T-496 – menorah_box ידני ל-K13; T-497 – כהן על ראש המזבח ב-TF_23.",
+ "depth_dir": "work/v32/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד בלילה → פרחי כהונה ישנים (תמיד א,א) → שתי כיתות באבוקות (תמיד א,ג)",
+   "clips": [
+    {
+     "frame": "TF_01_moked_b",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.8,
+     "seed": 11,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K08_moked.png",
+     "depth": "midas",
+     "gamma": 0.72,
+     "move": "dolly_in",
+     "fx": "fire,embers,smoke,dust",
+     "w": 1.0,
+     "seed": 12
+    },
+    {
+     "image": "work/gpt/K05_kitot.png",
+     "depth": "midas",
+     "move": "dolly_in",
+     "fx": "fire,embers,rays,smoke",
+     "rays_src": [
+      0.355,
+      0.09
+     ],
+     "w": 1.4,
+     "seed": 13,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 10.5,
+   "note": "קידוש ידיים ורגליים מן הכיור (תמיד א,ד) → מהלך לאור המערכה (תמיד א,ד) → אש המערכה ועמוד העשן",
+   "clips": [
+    {
+     "frame": "TF_04_kiyor1_a",
+     "move": "orbit_left",
+     "fx": "dust,shake",
+     "w": 0.9,
+     "seed": 21,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K11_trumat_hadeshen.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke_column",
+     "w": 1.0,
+     "seed": 22,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K02_mizbeach.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke_column",
+     "w": 1.3,
+     "seed": 23,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 15.5,
+   "clips": [
+    {
+     "image": "work/gpt/K07_nikanor.png",
+     "depth": "midas",
+     "move": "dolly_in",
+     "fx": "rays,dust,shake",
+     "rays_src": [
+      0.03,
+      0.33
+     ],
+     "seed": 31
+    }
+   ]
+  },
+  {
+   "t0": 20.5,
+   "clips": [
+    {
+     "image": "work/gpt/K06_barkai.png",
+     "depth": "midas",
+     "move": "truck_left",
+     "fx": "rays,dust",
+     "seed": 41,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 25.5,
+   "clips": [
+    {
+     "frame": "V51_gazit_north_ext",
+     "move": "dolly_in",
+     "fx": "dust",
+     "seed": 51,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V51_payis_high_b",
+     "move": "crane_up",
+     "fx": "dust,shake",
+     "seed": 52,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 30.5,
+   "clips": [
+    {
+     "frame": "V51_shechita_ne_high",
+     "move": "truck_right",
+     "fx": "dust",
+     "seed": 61,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V51_shechita_north",
+     "move": "dolly_in",
+     "fx": "dust,shake",
+     "seed": 62,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 35.5,
+   "note": "T-479 (בודק הלכתי): הטבת חמש נרות → קטורת (K13, בחיתוך בלי השולחן) → הטבת שתי נרות – רמב\"ם תמידין ומוספין ו,ד. כתובית משנה על K13.",
+   "clips": [
+    {
+     "frame": "V51_menorah_5of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 71
+    },
+    {
+     "image": "work/gpt/K13_ketoret.png",
+     "depth": "midas",
+     "crop": [
+      0.0,
+      0.06,
+      0.75,
+      0.8
+     ],
+     "move": "dolly_in",
+     "fx": "rays,dust",
+     "protect": "menorah,kohanim",
+     "w": 1.1,
+     "seed": 73,
+     "caption": "וקטורת – תמיד ו,ג; רמב\"ם תמידין ומוספין ו,ד",
+     "menorah_box": [
+      0.05,
+      0.35,
+      0.34,
+      1.0
+     ]
+    },
+    {
+     "frame": "V51_menorah_7of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 72
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "note": "T-478 (לילה כג): העלאת האברים מן הכבש למזבח – רמב\"ם תמידין ומוספין ו,ה (קודם לברכת כהנים). כהנים בכבש (V51_K_kevesh), ואחר כך ראש המזבח ואש המערכה (TF_23_evarim_mizbeach_a, ריצה 48309340301, עומק Blender). אין דם: האברים אינם מוצגים מקרוב.",
+   "clips": [
+    {
+     "frame": "V51_K_kevesh",
+     "move": "crane_up",
+     "fx": "dust",
+     "w": 1.0,
+     "seed": 81,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "TF_23_evarim_mizbeach_a",
+     "move": "dolly_in",
+     "fx": "fire,embers,smoke_column",
+     "w": 1.2,
+     "seed": 83,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 45.5,
+   "note": "T-478 (לילה כג): ברכת כהנים על מעלות האולם, אחרי העלאת האברים – רמב\"ם תמידין ומוספין ו,ה (הדעה האחרת: משנה תמיד ז,ב). כהנים מגבם (V31_birkat_back) ומרחוק (V31_birkat_far) – בלי פנים מזוהות; דמויות זמניות לשוט (render_frames figures).",
+   "clips": [
+    {
+     "frame": "V31_birkat_back",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.3,
+     "seed": 91,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V31_birkat_far",
+     "move": "truck_left",
+     "fx": "dust",
+     "w": 1.0,
+     "seed": 92,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 50.5,
+   "note": "לילה כג: הניסוך (תמיד ז,ג; רמב\"ם ו,ה–ז) ואחריו השיר על הדוכן (K04) – \"אין אומרים שירה אלא על היין\".",
+   "clips": [
+    {
+     "frame": "TF_25_nesachim_a",
+     "move": "dolly_in",
+     "fx": "fire,embers,smoke_column",
+     "w": 1.0,
+     "seed": 101,
+     "caption": "ניסוך היין – תמיד ז,ג",
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K04_duchan.png",
+     "depth": "midas",
+     "move": "dolly_out",
+     "fx": "rays,dust,shake",
+     "rays_src": [
+      0.07,
+      0.02
+     ],
+     "w": 1.2,
+     "seed": 102
+    }
+   ]
+  },
+  {
+   "t0": 55.5,
+   "clips": [
+    {
+     "frame": "V51_shir_hisht_gate",
+     "move": "truck_left",
+     "fx": "dust,shake",
+     "w": 1.0,
+     "seed": 111,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V51_ULAM_full_a",
+     "move": "crane_up",
+     "fx": "rays,dust",
+     "w": 1.1,
+     "seed": 112,
+     "protect": "kohanim"
+    }
+   ]
+  }
+ ]
+}
