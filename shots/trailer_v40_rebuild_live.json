@@ -1,0 +1,10 @@
+{"note": "טריילר v40 – נבנה מעל v39 (סוכן א, לילה לב), חלונות 40.5 ו-55.5. 40.5: מתוך האולם – שריגי גפן הזהב מודלים על גבי מוטות הדלית (T-647, מודל v59; מידות ג,ח; תוי\"ט) ← קרוב, השריגים עולים מראש הגפן. 55.5: עמוד העשן בלילה (T-646): המערכה הגדולה והעמוד הזקוף ← הכבש וכהן עולה מגבו. בכל חלון כותרת אחת בלבד – בלי כתוביות משנה (הערת הבודק). פריימים: ריצות 48414343275 ו-48415498562 (shots/v59_night32*.json).",
+ "depth_dir": "/tmp/claude-0/agent_a/frames",
+ "shots": [
+  {"t0": 40.5, "note": "האולם → הגפן על גבי הדלית", "clips": [
+    {"frame": "V59_gefen_dalit_a", "move": "crane_up", "fx": "dust,rays", "w": 1.1, "seed": 401},
+    {"frame": "V59_gefen_dalit_b", "move": "dolly_in", "fx": "dust,rays", "w": 1.0, "seed": 402}]},
+  {"t0": 55.5, "note": "עמוד העשן בלילה", "clips": [
+    {"frame": "V59_ashan_wide_c3", "move": "crane_up", "fx": "dust,firelight", "w": 1.1, "seed": 551, "protect": "kohanim"},
+    {"frame": "V59_ashan_layla_b", "move": "dolly_in", "fx": "dust,firelight", "w": 1.0, "seed": 552, "protect": "kohanim"}]}
+ ]}
