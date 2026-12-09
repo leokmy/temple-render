@@ -2069,6 +2069,14 @@
    "site": "ספריא – data/texts (Torat Emet 363)",
    "task": "T-486",
    "verified_on": "2026-12-09 (לילה כד)"
+  },
+  "רמב\"ם בית הבחירה ו,ד": {
+   "quote": "ועולה משם לאולם בשתים עשרה מעלות. רום כל מעלה חצי אמה ושלחה חצי אמה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
+   "site": "ספריא (Torat Emet 363) – data/texts",
+   "task": "T-520",
+   "verified_on": "2026-12-09 (לילה כה, סוכן ג – verify_quote)",
+   "variant": "דעה אחרת: מידות ג,ו כנוסח ברטנורא – \"ושלחה אמה\" ורובדים; הכרעה כרמב\"ם – data/decision_t500.md"
   }
  },
  "not_verified": {
