@@ -114,12 +114,12 @@
   {
    "ref": "יומא לג,ב; מנחות צח,ב",
    "url": "https://www.sefaria.org/Yoma.33b",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, William Davidson Edition - Vocalized Aramaic) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
    "ref": "רמב\"ם בית הבחירה ג,יז",
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.17",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "רמב\"ם בית הבחירה ג,יז",

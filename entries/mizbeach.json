@@ -393,12 +393,12 @@
   {
    "ref": "משנה מידות ג,א; ג,ד",
    "url": "https://www.sefaria.org/Mishnah_Middot.3.1",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 3 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "משנה תמיד ב,ב–ה",
    "url": "https://www.sefaria.org/Mishnah_Tamid.2.2",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "משנה יומא ד,ו",
@@ -428,7 +428,7 @@
   {
    "ref": "רמב\"ם תמידין ומוספין ב,ד",
    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.4",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
    "ref": "רמב\"ם בית הבחירה ב,ה–ח",
@@ -438,12 +438,12 @@
   {
    "ref": "משנה מידות ה,ב",
    "url": "https://www.sefaria.org/Mishnah_Middot.5.2",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (M120); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "רמב\"ם בית הבחירה ה,יג–טו",
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.13",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (M120–M123); לשון 'ששים ומחצה' לא אומתה מילה במילה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "יומא טז",

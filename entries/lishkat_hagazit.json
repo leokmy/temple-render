@@ -243,12 +243,12 @@
   {
    "ref": "משנה תמיד ד,ג; ה,א",
    "url": "https://fgh.perseids.org/read/ancJewLit/mishnah/tamid/p179204/4.3.248-5.1.22",
-   "access": "ד,ג – אומת 9.12.2026 (perseids, בודק הלכתי); ה,ב – לא אומת"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "בבלי יומא כה,א",
    "url": "https://files.daf-yomi.com/files/klali/lehahamik/mahori/yoma-25.pdf",
-   "access": "נבדק לילה יט – daf-yomi.com (תחילת הסוגיה; data/lashon_verified.json); ההמשך – לא אומת"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, William Davidson Edition - Vocalized Aramaic) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "בבלי עבודה זרה ח,ב",
@@ -258,7 +258,7 @@
   {
    "ref": "רמב\"ם בית הבחירה ה,יז; ז,ו; סנהדרין יד,יב–יג",
    "url": "https://he.chabad.org/library/article_cdo/aid/3729591",
-   "access": "ה,יז וז,ו – אומתו 9.12.2026 ב-he.chabad.org (בודק הלכתי); סנהדרין יד – לא אומת"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   }
  ],
  "notes": [

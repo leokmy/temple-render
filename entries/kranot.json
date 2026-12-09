@@ -237,12 +237,12 @@
   {
    "ref": "משנה מידות ג,ב; זבחים ה,ג",
    "url": "https://www.sefaria.org/Mishnah_Zevachim.5.3?lang=he",
-   "access": "לא נגיש בסבב 8.12.2026 (ספריא, ויקיטקסט, mechon-mamre ו-he.chabad.org חסומים בפרוקסי המכולה) – לא אומת"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "משנה כלים יז,י",
    "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M127, mishnah.org)"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "בבלי מנחות צז,ב",
@@ -257,7 +257,7 @@
   {
    "ref": "רמב\"ם בית הבחירה ב,ח; ב,י",
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.8?lang=he",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M025, M028, M031); ב,ו–ז נבדקו ע\"י הבודק ההלכתי 8.12 ב-he.chabad.org"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 2 ציטוטי הערך ממקור זה אומתו"
   }
  ],
  "notes": [

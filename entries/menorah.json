@@ -203,7 +203,7 @@
   {
    "ref": "מנחות כח,ב; צח,ב; יומא לג,ב",
    "url": "https://www.sefaria.org/Menachot.98b",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, William Davidson Edition - Vocalized Aramaic) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
    "ref": "תמיד ג,ט",

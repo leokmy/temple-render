@@ -252,17 +252,17 @@
   {
    "ref": "משנה מידות ה,ב",
    "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M116–M120)"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "משנה זבחים ה,א; תמיד ד,א; פסחים ה,ט",
    "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-   "access": "לא נגיש בסבב 8.12.2026 (ספריא, ויקיטקסט, mechon-mamre ו-he.chabad.org חסומים בפרוקסי המכולה) – לא אומת; פסחים ה,ט – דרך ציטוט בזוהר רבא"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 3 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "בבלי סוטה מח,א",
    "url": "https://www.sefaria.org/Sotah.48a?lang=he",
-   "access": "לא נגיש בסבב 8.12.2026 (ספריא, ויקיטקסט, mechon-mamre ו-he.chabad.org חסומים בפרוקסי המכולה) – לא אומת"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, William Davidson Edition - Vocalized Aramaic) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
    "ref": "תוספות יום טוב מידות ג,ה",
@@ -272,7 +272,7 @@
   {
    "ref": "רמב\"ם בית הבחירה ה,יג–טו",
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.13?lang=he",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה (M120–M123: he.chabad.org, בודק 8.12 ערב)"
+   "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 363) – verify_quote, 9.12.2026 לילה כב (סוכן ג); 1 ציטוטי הערך ממקור זה אומתו"
   },
   {
    "ref": "רמב\"ם מעשה הקרבנות ה",
