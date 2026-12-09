@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# test_still_to_motion.py – בדיקות למנוע "תמונה חיה" (T-459, הממציא, לילה כא; T-462 מנורה, T-464 אין דם, T-470 עדשה ואוויר – לילה כב). רץ על תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
+# test_still_to_motion.py – בדיקות (+ T-489 heat, T-487 rain, T-485 pillar – לילה כד) למנוע "תמונה חיה" (T-459, הממציא, לילה כא; T-462 מנורה, T-464 אין דם, T-470 עדשה ואוויר – לילה כב). רץ על תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
 # שימוש: python3 -I tools/test_still_to_motion.py
 import os, sys, tempfile, subprocess
 import numpy as np, cv2
@@ -235,6 +235,64 @@ check('CLI --protect kohanim --lens all: עובר, 2 כהנים בדוח, תמו
 
 im_ap, st_ap, fl_ap, inf_ap = S.apply_protect(ks, disp_k, 'menorah,kohanim')
 check('apply_protect: כהנים מוגנים, אין מנורה בסצנה (flames=None)', len(inf_ap['kohanim']) >= 2 and inf_ap['menorah'] is None and fl_ap is None and st_ap[220, 200] > 0.5)
+
+
+# ---------------- T-489 (לילה כד): אוויר רועד מעל המערכה – 0 מתחת לאש ובאזור המוגן
+alt_h = big_fire.copy()
+cv2.rectangle(alt_h, (300, 290), (340, 345), (0.80, 0.84, 0.86), -1)               # "כהן" מתחת לאש (לא מוגן) – בדיקת 0 מתחת
+cv2.rectangle(alt_h, (330, 40), (350, 110), (0.80, 0.84, 0.86), -1)                # "כהן" מעל האש – מוגן
+fm_h = S.fire_mask(alt_h)
+reg_h, yb_h = S.heat_region(fm_h)
+check('T-489 אזור האוויר הרועד: מעל האש כן (%.2f), מתחת לתחתית האש בדיוק 0' % reg_h[100, 320],
+      yb_h is not None and reg_h[100, 320] > 0.2 and float(reg_h[yb_h + 1:].max()) == 0.0)
+small = np.full((Hb, Wb, 3), (0.12, 0.14, 0.18), np.float32); cv2.ellipse(small, (300, 200), (3, 6), 0, 0, 360, (0.25, 0.70, 1.0), -1)
+check('T-489 נר/אבוקה קטנה – אין אוויר רועד', float(S.heat_region(S.fire_mask(small))[0].max()) == 0.0)
+hs_ = S.HeatShimmer(Wb, Hb, 1.0, 1)
+st_h = np.zeros((Hb, Wb), np.float32); st_h[40:110, 330:350] = 1
+zone_h = S.protect_zone(st_h, hs_.A)
+dxh, dyh = hs_.field(0.3, reg_h, zone_h)
+mag_h = np.hypot(dxh, dyh)
+check('T-489 שדה ההזזה: עדין (מרבי %.2f פ\' ≤ %.1f), 0 באזור המוגן המורחב, 0 מתחת לאש' % (mag_h.max(), 2 * hs_.A),
+      0.3 < mag_h.max() <= 2 * hs_.A and float(mag_h[zone_h].max()) == 0.0 and float(mag_h[yb_h + 1:].max()) == 0.0)
+dxh2, _ = hs_.field(0.3 + 4 / 25, reg_h, zone_h)
+sh_ = [np.abs(dxh2[60:200, 200:440] - np.roll(dxh[60:200, 200:440], -k, axis=0)).mean() for k in range(0, 40)]
+check('T-489 הרעש עולה (ההתאמה הטובה בהזזה כלפי מעלה של %d שורות)' % int(np.argmin(sh_)), 10 <= int(np.argmin(sh_)) <= 30)
+def _run(fxs, stat=None, **kw):
+    r = {}; fr = list(S.render_shot(alt_h, np.full((Hb, Wb), 0.4, np.float32), None, 'crane_up', fxs, dur=0.6, fps=10, layers_n=2,
+                                    report=r, static=stat, **kw)); return fr, r
+f0, r0 = _run(['fire'], st_h); f1, r1 = _run(['fire', 'heat'], st_h)
+d_ = [np.abs(a.astype(int) - b.astype(int)) for a, b in zip(f0, f1)]
+yb_run = max(int(np.nonzero(S.fire_mask(alt_h) > 0.5)[0].max()), 0)
+check('T-489 בשוט: מעל האש התמונה רועדת (הפרש ממוצע %.2f), דוח: מתחת לאש %.3f, מוגן %.3f, %d/6 פריימים' % (
+      np.mean([d[60:200, 230:420].mean() for d in d_]), r1['heat_below_fire_max'], r1['heat_protect_max'], r1['heat_frames']),
+      np.mean([d[60:200, 230:420].mean() for d in d_]) > 0.3 and r1['heat_below_fire_max'] == 0 and r1['heat_protect_max'] == 0 and r1['heat_frames'] == 6)
+check('T-489 מתחת לאש ובכהן המוגן – התמונה זהה לשוט בלי heat (≤ 1 רמה; מרבי %d / %d)' % (
+      max(int(d[yb_run + 20:].max()) for d in d_), max(int(d[45:105, 335:345].max()) for d in d_)),
+      max(int(d[yb_run + 20:].max()) for d in d_) <= 1 and max(int(d[45:105, 335:345].max()) for d in d_) <= 1 and not r1['red_bad'])
+_, rsh = _run(['fire', 'smoke_column', 'heat'])
+check('T-489 גם בתוך עמוד העשן, והעמוד עדיין ישר (%.2f°)' % rsh['smoke_tilt_max'], rsh['heat_px_max'] > 0.3 and rsh['smoke_tilt_max'] < S.SMOKE_TILT_MAX)
+# ---------------- T-487: גשם שאינו מכבה (אבות ה,ה)
+f2, r2 = _run(['fire', 'rain'], st_h)
+check('T-487 גשם: האש לא נחלשה (%.3f ≥ %.2f), אין טיפות באזור המוגן (%.4f), %d טיפות' % (
+      r2['rain_fire_ratio_min'], S.RAIN_FIRE_MIN, r2['rain_protect_max'], r2['rain_drops']),
+      r2['rain_fire_ratio_min'] >= S.RAIN_FIRE_MIN and r2['rain_protect_max'] == 0 and r2['rain_drops'] > 200 and not r2['red_bad'])
+d2 = [np.abs(a.astype(int) - b.astype(int)) for a, b in zip(f0, f2)]
+check('T-487 הגשם נראה (הפרש ממוצע %.2f) ונע כלפי מטה' % np.mean([d.mean() for d in d2]), np.mean([d.mean() for d in d2]) > 0.2)
+rn = S.Rain(Wb, Hb, 1); rn.d[:] = 0.2                                              # כל הטיפות רחוקות
+dw_near = np.full((Hb, Wb), 0.2, np.float32); dw_near[:, :320] = 0.9               # חצי שמאלי – קיר קרוב
+lr_ = rn.layer(0.2, 25, dw_near)
+check('T-487 טיפה רחוקה מוסתרת מאחורי עצם קרוב (מאחורי הקיר %.3f, בפתוח %.1f)' % (lr_[:, :315].sum(), lr_[:, 325:].sum()),
+      lr_[:, :315].sum() == 0 and lr_[:, 325:].sum() > 1)
+# ---------------- T-485: pillar = כינוי ל-smoke_column (גרסה אחת עם בדיקת נטייה)
+_, rpl = _run(['fire', 'pillar'])
+check('T-485 pillar → smoke_column: עמוד נוצר, נבדקה נטייה (%.2f°), דוח pillar נשמר לתאימות' % rpl.get('smoke_tilt_max', -1),
+      isinstance(rpl.get('smoke_column'), dict) and rpl['pillar'].get('alias') == 'smoke_column' and rpl['smoke_tilt_max'] < S.SMOKE_TILT_MAX)
+hp_ = os.path.join(tmp, 'heat.png'); cv2.imwrite(hp_, (alt_h * 255).astype(np.uint8))
+rc3 = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', hp_,
+                      '--depth', 'heuristic', '--fx', 'fire,smoke_column,heat,rain', '--dur', '0.4', '--fps', '10', '--w', '640', '--h', '360',
+                      '--lens', 'all', '--out', os.path.join(tmp, 'ht.mp4'), '--report', os.path.join(tmp, 'ht.json')], capture_output=True, text=True)
+check('CLI --fx fire,smoke_column,heat,rain --lens all: עובר, דוח (rc=%d)' % rc3.returncode,
+      rc3.returncode == 0 and 'אוויר רועד' in rc3.stdout and 'גשם' in rc3.stdout and os.path.exists(os.path.join(tmp, 'ht.json')))
 
 print('%d/%d עברו' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)

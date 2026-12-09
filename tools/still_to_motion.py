@@ -31,6 +31,10 @@
       שאף אפקט (עדשה, הילה) לא חידד את האזור המוגן מעבר למקורו (--sharpen_max, 1.15). אפשר לשלב: --protect menorah,kohanim.
   T-477: --fx ...,smoke_column [--smoke_src x,y] – עמוד עשן ישר מעל אש המערכה, שאינו נוטה ברוח (אבות ה,ה); נבדקת נטייתו.
   T-471: fire_mask לא תופס כתם אור חם על קיר/רצפה (משטח חלק בלי ניגוד מקומי) – ראה drop_lit_surfaces.
+  T-489 (לילה כד): --fx ...,heat [--heat_amp 1.0] – אוויר רועד (עיוות שבירה עדין, רעש עולה) מעל אש המערכה ובתוך עמוד
+      העשן; 0 מתחת לאש ובאזור המוגן (נמדד בכל פריים → אחרת FAIL). רמב"ם תמידין ומוספין ב,א "אש יקודה על המזבח תמיד".
+  T-487: --fx ...,rain [--rain_density 1.0] – גשם שאינו מכבה (אבות ה,ה): בהירות האש אחרי הגשם ≥ 97%, אין טיפות על המוגן.
+  T-485: 'pillar' = כינוי ל-'smoke_column' (גרסה אחת, עם בדיקת נטייה).
 """
 import argparse, os, sys, subprocess, math
 import numpy as np
@@ -449,6 +453,119 @@ def smoke_tilt(alpha, axis):
     return abs(math.degrees(math.atan(k) - math.atan(k0)))
 
 
+# ---------------------------------------------------------------- T-489 (לילה כד): אוויר רועד מעל המערכה
+# "אש יקודה על המזבח תמיד" (רמב"ם תמידין ומוספין ב,א) – האש בוערת בכל שוט של המזבח, והאוויר שמעליה רועד: עיוות שבירה
+# עדין (רעש עולה) רק מעל אש גדולה (המערכה – לא נרות ולא אבוקות קטנות) ובתוך עמוד העשן. מתחת לתחתית האש העיוות = 0,
+# ובאזור המוגן (מנורה, כהנים) ובשוליו העיוות = 0 – הם לא "רועדים" בתוך עצמם. נמדד בכל פריים (heat_below_fire_max,
+# heat_protect_max) וכל ערך > 0 → FAIL.
+HEAT_PX = 3.2            # עיוות מרבי בפיקסלים ב-1280 רוחב (--heat_amp מכפיל)
+HEAT_MIN_AREA = 0.001    # רכיב אש קטן מזה (שבר מן הפריים) – נר/אבוקה, בלי אוויר רועד
+
+
+def protect_zone(k_st, reach):
+    """האזור המוגן מורחב ב-reach פיקסלים: פיקסל מחוצה לו, גם אחרי הזזה של reach, לא דוגם מתוך האזור המוגן."""
+    z = (k_st > 0.02).astype(np.uint8)
+    if not z.any(): return z.astype(bool)
+    r = int(math.ceil(reach)) + 2
+    return cv2.dilate(z, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0
+
+
+def heat_region(m, smoke_a=None, min_area=HEAT_MIN_AREA, decay=0.22):
+    """עוצמת האוויר הרועד 0..1 (h,w): מעל אש גדולה בלבד – סכום חד-כיווני כלפי מעלה (כל שורה מקבלת רק מאש שמתחתיה),
+    דועך exp(-מרחק/(decay·h)); ובתוך עמוד העשן (smoke_a). מתחת לתחתית האש – 0 בדיוק. מחזיר (region, y_bottom|None)."""
+    h, w = m.shape
+    n, lab, st, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8))
+    keep = [i for i in range(1, n) if st[i, 4] >= min_area * h * w]
+    reg = np.zeros((h, w), np.float32); ybot = None
+    if keep:
+        src = np.isin(lab, keep).astype(np.float32)
+        ybot = int(max(st[i, 1] + st[i, 3] for i in keep)) - 1
+        sc = 0.25; hs, ws = max(8, int(h * sc)), max(8, int(w * sc))
+        s = cv2.resize(src, (ws, hs), interpolation=cv2.INTER_AREA)
+        s = cv2.GaussianBlur(s, (0, 0), sigmaX=max(1.0, ws / 200), sigmaY=0.01)
+        L = max(2.0, decay * hs); K = int(3 * L)
+        ker = np.zeros((2 * K + 1, 1), np.float32); ker[K:, 0] = np.exp(-np.arange(K + 1) / L)   # רק שורות מתחת (y+j)
+        up = cv2.filter2D(s, -1, ker, anchor=(0, K), borderType=cv2.BORDER_CONSTANT)
+        up = 1 - np.exp(-up / max(2.0, 0.03 * hs))
+        reg = cv2.resize(up.astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    if smoke_a is not None:
+        reg = np.maximum(reg, np.clip(smoke_a * 1.3, 0, 0.8))
+    if ybot is not None:
+        reg[ybot + 1:] = 0               # מתחת לאש – אין אוויר רועד
+    elif smoke_a is None:
+        reg[:] = 0
+    return np.clip(reg, 0, 1).astype(np.float32), ybot
+
+
+class HeatShimmer:
+    """רעש עולה (שדה גבוה שנדגם בהיסט כלפי מעלה, עם התפתחות איטית) → שדה הזזה (dx, dy) מוכפל ב-region."""
+    def __init__(self, w, h, dur, seed, amp=1.0, rise=0.30):
+        self.w, self.h = w, h
+        self.A = HEAT_PX * amp * w / 1280.0
+        self.rise = rise * h
+        Ht = h + int(self.rise * (dur + 0.5)) + 4
+        sc = max(4, w // 96)
+        self.f = [noise_field(Ht, w, k, seed + 31 + 7 * j, scale=sc, oct=2) for j in range(2) for k in (0, 1)]
+        self.X, self.Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+
+    def field(self, ts, region, zone=None):
+        o = int(self.rise * ts); e = 0.5 - 0.5 * math.cos(ts * 0.9)
+        nx = self.f[0][o:o + self.h] * (1 - e) + self.f[1][o:o + self.h] * e
+        ny = self.f[2][o:o + self.h] * (1 - e) + self.f[3][o:o + self.h] * e
+        r = region
+        if zone is not None and zone.any():
+            soft = cv2.GaussianBlur(zone.astype(np.float32), (0, 0), 3)
+            r = region * np.clip(1 - soft, 0, 1); r[zone] = 0
+        dx = (self.A * 2.0 * (nx - 0.5) * r).astype(np.float32)
+        dy = (self.A * 1.2 * (ny - 0.5) * r).astype(np.float32)
+        return dx, dy
+
+    def apply(self, col, dx, dy):
+        return cv2.remap(col, self.X + dx, self.Y + dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+# ---------------------------------------------------------------- T-487 (לילה כד): גשם שאינו מכבה
+# משנה אבות ה,ה: "ולא כבו גשמים אש של עצי המערכה" (אומת ב-data/texts). טיפות בעומק (קרוב = מהיר, ארוך ועבה יותר),
+# מוסתרות מאחורי מה שקרוב מהן, נוצצות באור האבוקות (צבע הסביבה המטושטש). הגשם רק מוסיף אור – לעולם לא מחשיך את האש:
+# בכל פריים נבדק שבהירות מסכת האש אחרי הגשם ≥ 97% ממנה לפניו (rain_fire_ratio_min), ושאין טיפה באזור המוגן.
+RAIN_FIRE_MIN = 0.97
+
+
+class Rain:
+    def __init__(self, w, h, seed, density=1.0, slant=0.06):
+        r = np.random.RandomState(seed + 57)
+        n = int(1100 * density * (w * h) / (1280 * 720))
+        self.n, self.w, self.h = n, w, h
+        self.d = 0.05 + 0.95 * r.rand(n) ** 1.6                    # רוב הטיפות רחוקות
+        self.vy = (0.9 + 2.2 * self.d) * h                          # פיקסלים לשנייה
+        self.vx = slant * self.vy                                   # נטייה קבועה ומתונה
+        self.x0, self.y0 = r.rand(n) * w, r.rand(n) * h
+        self.a = 0.035 + 0.06 * self.d * r.rand(n)
+        self.th = np.where(self.d > 0.7, 2, 1)
+        self.bins = (0.0, 0.3, 0.6, 1.01)
+
+    def layer(self, ts, fps, dwarp, warper=None, cam=None):
+        h, w = self.h, self.w
+        span = h * 1.15
+        y = (self.y0 + self.vy * ts) % span - 0.1 * h
+        x = (self.x0 + self.vx * ts) % w
+        sh = 0.55 / fps
+        out = np.zeros((h, w), np.float32)
+        for b0, b1 in zip(self.bins[:-1], self.bins[1:]):
+            sel = np.nonzero((self.d >= b0) & (self.d < b1))[0]
+            if not len(sel): continue
+            L = np.zeros((h * 1, w * 1), np.float32)
+            for i in sel:
+                x1, y1 = x[i], y[i]
+                if warper is not None and cam is not None: x1, y1 = warper.point(x1, y1, self.d[i] * 0.6, cam)
+                x0_, y0_ = x1 - self.vx[i] * sh, y1 - self.vy[i] * sh
+                cv2.line(L, (int(x0_ * 4), int(y0_ * 4)), (int(x1 * 4), int(y1 * 4)), float(self.a[i]), int(self.th[i]), cv2.LINE_AA, shift=2)
+            if b1 > 0.6: L = cv2.GaussianBlur(L, (0, 0), 0.9)          # הקרובות – מחוץ למיקוד
+            vis = np.clip((b1 + 0.05 - dwarp) * 12, 0, 1)                # מוסתרת מאחורי מה שקרוב ממנה
+            out += L * vis
+        return out
+
+
 # ---------------------------------------------------------------- T-464: אין דם
 RED_MAX = 0.002      # שבר מן הפריים: אדום רווי חדש שהאפקטים הוסיפו מעבר לזה – FAIL
 
@@ -674,18 +791,25 @@ def get_depth(spec, img):
 
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
-                red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX):
+                red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
     lens: מילון אפשרויות ל-film_lens.apply (ערפל אווירי, מיקוד, הילה) – ראה tools/film_lens.py.
     T-477: fx 'smoke_column' – עמוד עשן ישר מעל אש המערכה (smoke_src=(x,y) בפיקסלים, או אוטומטי ממסכת האש);
-    rep['smoke_tilt_max'] – הנטייה המרבית (מעלות). T-474: rep['sharpen_max_seen'] – יחס החדות באזור המוגן מול מקורו."""
+    rep['smoke_tilt_max'] – הנטייה המרבית (מעלות). T-474: rep['sharpen_max_seen'] – יחס החדות באזור המוגן מול מקורו.
+    T-489 (לילה כד): fx 'heat' – אוויר רועד מעל אש המערכה ובתוך עמוד העשן (heat_amp); rep['heat_below_fire_max'],
+    rep['heat_protect_max'] (פיקסלי עיוות – חייבים 0), rep['heat_px_max']. T-487: fx 'rain' (rain_density);
+    rep['rain_fire_ratio_min'] (≥ 0.97), rep['rain_protect_max'] (= 0). 'pillar' הוא כינוי ל-'smoke_column' (T-485)."""
     h, w = img.shape[:2]
     rep = report if report is not None else {}
+    fx = list(fx)
+    pillar_alias = 'pillar' in fx
+    if pillar_alias:                 # T-485 (לילה כד): גרסה אחת לעמוד העשן – עם בדיקת נטייה ותנועה עם המצלמה
+        fx = [x for x in fx if x != 'pillar'] + ([] if 'smoke_column' in fx else ['smoke_column'])
     rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames,
                sharpen_bad=[], sharpen_max_seen=0.0)
-    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column'} & set(fx)) else np.zeros((h, w), np.float32)
+    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column', 'heat', 'rain'} & set(fx)) else np.zeros((h, w), np.float32)
     if static is not None:
         static = np.clip(static.astype(np.float32), 0, 1)
         disp = rigidify(disp, static)
@@ -720,15 +844,6 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         # אזור העשן: מעל האש – הצטברות כלפי מעלה של מסכת האש
         up = np.flipud(np.maximum.accumulate(np.flipud(cv2.GaussianBlur(fm, (0, 0), 30) * 4), axis=0))
         smoke_reg = np.clip(0.55 * np.clip(up, 0, 1) + 0.25 * (1 - Yn) * (1 - Yn), 0, 1)
-    pillar_reg = None
-    if 'pillar' in fx and fm.sum() > 20:
-        # T-460 v3: עמוד העשן של המערכה עולה ישר כמקל – "ולא נצחה הרוח את עמוד העשן" (אבות ה,ה; יומא כא,א).
-        # עמוד צר מעל ראש האש, תנועה אנכית בלבד (בלי סחיפה לצדדים), מתרחב מעט כלפי מעלה.
-        ys, xs = np.nonzero(fm > 0.5); top = int(np.percentile(ys, 5)); cx = float(np.median(xs[ys < top + max(8, h // 40)]))
-        yy = np.arange(h, dtype=np.float32)[:, None]; xx = np.arange(w, dtype=np.float32)[None, :]
-        sig = w * 0.022 * (1 + 0.6 * np.clip((top - yy) / max(top, 1), 0, 1))
-        pillar_reg = (np.exp(-0.5 * ((xx - cx) / sig) ** 2) * np.clip((top + 6 - yy) / 30.0, 0, 1)).astype(np.float32)
-        rep['pillar'] = dict(x=round(cx / w, 3), top=round(top / h, 3))
     col_src = None
     if 'smoke_column' in fx:
         if smoke_src is not None:
@@ -742,7 +857,14 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             fw = float(st_[1 + int(np.argmax(st_[1:, 4])), 2]) if n_ > 1 else 0.02 * w
             col_w = float(np.clip(0.22 * fw, 0.008 * w, 0.04 * w))
             rep['smoke_column'] = dict(x=round(col_src[0], 1), y=round(col_src[1], 1), width=round(col_w, 1))
+            if pillar_alias: rep['pillar'] = dict(x=round(col_src[0] / w, 3), top=round(col_src[1] / h, 3), alias='smoke_column')
         rep['smoke_tilt_max'] = 0.0
+    hs = None
+    if 'heat' in fx:
+        hs = HeatShimmer(w, h, dur, seed, heat_amp)
+        rep.update(heat_below_fire_max=0.0, heat_protect_max=0.0, heat_px_max=0.0, heat_frames=0)
+    rain = Rain(w, h, seed, rain_density) if 'rain' in fx else None
+    if rain is not None: rep.update(rain_fire_ratio_min=1.0, rain_protect_max=0.0, rain_drops=rain.n)
     acc_a, acc_ax = None, []
     vy, vx = np.ogrid[:h, :w]
     vig = (1 - 0.24 * (((vx - w / 2) / (w / 2)) ** 2 + ((vy - h / 2) / (h / 2)) ** 2)).astype(np.float32)[..., None]
@@ -778,11 +900,6 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             sn = np.roll(sn, -sh, axis=0)
             a = np.clip((sn - 0.42) * 2.2, 0, 1) * smoke_reg * 0.28
             col = col * (1 - a[..., None]) + a[..., None] * np.array([0.42, 0.44, 0.47], np.float32) * (0.5 + col.mean(axis=2, keepdims=True))
-        if pillar_reg is not None:
-            pn = noise_field(h, w, ts * 0.35, seed + 11, scale=60)
-            pn = np.roll(pn, -int(ts * 48) % h, axis=0)     # עולה ישר – גלילה אנכית בלבד
-            a = np.clip((pn - 0.30) * 1.8, 0, 1) * pillar_reg * 0.55
-            col = col * (1 - a[..., None]) + a[..., None] * np.array([0.80, 0.82, 0.86], np.float32) * (0.45 + 0.55 * col.mean(axis=2, keepdims=True))
         if col_src is not None:      # T-477: עמוד העשן – ישר, נע עם המצלמה כגוף המזבח, המרקם עולה בלבד
             pb = W.point(col_src[0], col_src[1], col_src[2], cam)
             pt = W.point(col_src[0], -0.25 * h, col_src[2], cam)
@@ -795,6 +912,31 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             sc = (warm * np.exp(-tt * 5) + grey * (1 - np.exp(-tt * 5))) * (0.55 + 0.45 * np.clip(col.mean(axis=2, keepdims=True) * 2, 0, 1))
             a = (a * 0.55)[..., None]
             col = col * (1 - a) + sc * a
+            smoke_a_now = a[..., 0]
+        else:
+            smoke_a_now = None
+        if hs is not None:           # T-489: אוויר רועד – רק מעל אש גדולה ובתוך העשן; 0 מתחת לאש ובאזור המוגן
+            reg, ybot = heat_region(m, smoke_a_now)
+            zone = protect_zone(k_st[..., 0], hs.A)
+            dxh, dyh = hs.field(ts, reg, zone)
+            mag = np.hypot(dxh, dyh)
+            if ybot is not None and ybot + 1 < h:
+                rep['heat_below_fire_max'] = max(rep['heat_below_fire_max'], float(mag[ybot + 1:].max()))
+            if zone.any(): rep['heat_protect_max'] = max(rep['heat_protect_max'], float(mag[zone].max()))
+            rep['heat_px_max'] = max(rep['heat_px_max'], float(mag.max()))
+            if float(mag.max()) > 0: rep['heat_frames'] += 1
+            col = hs.apply(col, dxh, dyh)
+        if rain is not None:         # T-487: גשם שאינו מכבה – מוסיף אור בלבד; לא באזור המוגן
+            rl = rain.layer(ts, fps, dwarp, W, cam)
+            zone_r = protect_zone(k_st[..., 0], 2)
+            rl[zone_r] = 0
+            rep['rain_protect_max'] = max(rep['rain_protect_max'], float(rl[zone_r].max()) if zone_r.any() else 0.0)
+            glint = cv2.GaussianBlur(col, (0, 0), 25) * 2.2 + 0.06
+            fsel = m > 0.5
+            pre = float(col[fsel].mean()) if fsel.any() else None
+            col = col + rl[..., None] * glint
+            if pre:
+                rep['rain_fire_ratio_min'] = min(rep['rain_fire_ratio_min'], float(col[fsel].mean()) / pre)
         part = np.zeros((h, w, 3), np.float32)
         if du is not None:
             light = cv2.GaussianBlur(col.max(axis=2), (0, 0), 20)
@@ -883,6 +1025,9 @@ def main(argv=None):
     ap.add_argument('--kohanim_png', default=None, help='שמירת תמונת בקרה: מסכת הכהנים ואזורי הראש על התמונה')
     ap.add_argument('--smoke_src', default=None, help='T-477 מקור עמוד העשן x,y (שבר 0..1); ברירת מחדל – ראש אש המערכה')
     ap.add_argument('--sharpen_max', type=float, default=SHARPEN_MAX, help='T-474 יחס חדות מרבי באזור המוגן מול מקורו')
+    # T-489 / T-487 (לילה כד)
+    ap.add_argument('--heat_amp', type=float, default=1.0, help='T-489 עוצמת האוויר הרועד (1.0 = %.1f פיקסלים ב-1280)' % HEAT_PX)
+    ap.add_argument('--rain_density', type=float, default=1.0, help='T-487 צפיפות הגשם (1.0 ≈ 1100 טיפות ב-1280×720)')
     A = ap.parse_args(argv)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
@@ -925,7 +1070,8 @@ def main(argv=None):
     n = write_video(render_shot(img, disp, None, A.move, fx, A.dur, A.fps, A.amp, A.seed, A.layers, A.subframes, rs,
                                 static=static, flames=flames, flame_box=None, report=rep, red_max=A.red_max, lens=lens,
                                 smoke_src=(tuple(float(v) * d for v, d in zip(A.smoke_src.split(','), (A.w, A.h)))
-                                           if A.smoke_src else None), sharpen_max=A.sharpen_max),
+                                           if A.smoke_src else None), sharpen_max=A.sharpen_max,
+                                heat_amp=A.heat_amp, rain_density=A.rain_density),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
@@ -938,9 +1084,19 @@ def main(argv=None):
     if static is not None:
         print('אזור מוגן: יחס חדות מרבי %.3f (סף %.2f)' % (rep['sharpen_max_seen'], A.sharpen_max))
         if rep['sharpen_bad']: fails.append('האזור המוגן (כהנים/מנורה) חודד ב-%d פריימים – פנים לא יחודדו' % len(rep['sharpen_bad']))
-    if 'smoke_column' in fx:
+    if 'smoke_column' in fx or 'pillar' in fx:
         print('עמוד העשן: %s, נטייה מרבית %.2f° (סף %.1f°)' % (rep.get('smoke_column'), rep.get('smoke_tilt_max', 0), SMOKE_TILT_MAX))
         if rep.get('smoke_tilt_max', 0) > SMOKE_TILT_MAX: fails.append('עמוד העשן נוטה (%.1f°) – "ולא נצחה הרוח את עמוד העשן"' % rep['smoke_tilt_max'])
+    if 'heat' in fx:
+        print('אוויר רועד: עיוות מרבי %.2f פ\' (%d פריימים), מתחת לאש %.3f, באזור המוגן %.3f (חייבים 0)' % (
+            rep['heat_px_max'], rep['heat_frames'], rep['heat_below_fire_max'], rep['heat_protect_max']))
+        if rep['heat_below_fire_max'] > 0: fails.append('אוויר רועד מתחת לאש (%.3f פ\')' % rep['heat_below_fire_max'])
+        if rep['heat_protect_max'] > 0: fails.append('אוויר רועד על האזור המוגן (%.3f פ\')' % rep['heat_protect_max'])
+    if 'rain' in fx:
+        print('גשם: %d טיפות, בהירות האש אחרי הגשם ≥ %.3f מן המקור (סף %.2f), טיפות באזור המוגן %.4f' % (
+            rep['rain_drops'], rep['rain_fire_ratio_min'], RAIN_FIRE_MIN, rep['rain_protect_max']))
+        if rep['rain_fire_ratio_min'] < RAIN_FIRE_MIN: fails.append('הגשם החליש את האש – "ולא כבו גשמים אש של עצי המערכה"')
+        if rep['rain_protect_max'] > 0: fails.append('טיפות גשם על האזור המוגן')
     if kboxes is not None: rep['kohanim'] = kboxes
     if A.report:
         import json
