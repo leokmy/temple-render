@@ -33,7 +33,9 @@ ALIAS = {'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_int
                                                    'Mishneh_Torah,_Offerings_Rendered_Unfit']}
 TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit',
           # T-501 (לילה כד)
-          'Chagigah', 'Shabbat', 'Chullin', 'Meilah', 'Avodah_Zarah']
+          'Chagigah', 'Shabbat', 'Chullin', 'Meilah', 'Avodah_Zarah',
+          # T-623 (סוכן ג, לילה ל): סנהדרין כו,א – "טלטולא דגברא" (ישעיה כב,יז)
+          'Sanhedrin']
 START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:

@@ -44,7 +44,8 @@ MISHNAH = {'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומ�
            'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
 TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
-          'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah'}
+          'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah',
+          'סנהדרין': 'Sanhedrin'}   # T-623 (לילה ל)
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
