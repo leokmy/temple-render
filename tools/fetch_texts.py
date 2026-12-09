@@ -13,8 +13,18 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
 TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
 START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
+# לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
+OPEN_HE = ['Torat Emet 357', 'Mishnah, ed. Romm, Vilna 1913', 'Torat Emet 363', 'Miqra according to the Masorah']
 def get(ref):
-    u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + '?lang=he&context=0&pad=0&commentary=0'
+    j = get1(ref)
+    if j and j.get('heLicense') == 'Copyright':
+        for v in OPEN_HE:
+            k = get1(ref, v)
+            if k and k.get('he') and k.get('heLicense') != 'Copyright': return k
+        print('אין נוסח פתוח', ref, file=sys.stderr); return None
+    return j
+def get1(ref, version=None):
+    u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + ('/he/' + urllib.parse.quote(version.replace(' ', '_')) if version else '') + '?lang=he&context=0&pad=0&commentary=0'
     for k in range(4):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r:
@@ -35,6 +45,7 @@ for b in BOOKS:
         if not j or not j.get('he'): break
         he = j['he'] if isinstance(j['he'], list) else [j['he']]
         d['chapters'][str(ch)] = [clean(x) for x in he]; ver(d, j); ch += 1; time.sleep(0.4)
+    if not d['chapters']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['chapters']))
 for b in TALMUD:
     if only and b not in only: continue
@@ -45,4 +56,5 @@ for b in TALMUD:
             if not j or not j.get('he'): miss += 1; continue
             miss = 0; d['dafs'][f'{n}{s}'] = [clean(x) for x in j['he']]; ver(d, j); time.sleep(0.4)
         n += 1
+    if not d['dafs']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['dafs']))
