@@ -197,11 +197,7 @@
   "bigdei_kohen_hedyot",
   "tamid_shel_shachar",
   "nisuch_hayayin",
-  {
-   "id": "azarat_kohanim",
-   "title": "עזרת כהנים",
-   "status": "מתוכנן"
-  },
+  "azarat_kohanim",
   "ben_arza",
   "chatzotzrot",
   "shir_shel_yom",
@@ -260,7 +256,8 @@
   "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\").",
   "9.12.2026 לילה יא (סוכן ד): related – nisuch_hayayin נכתב (לא עוד \"מתוכנן\").",
   "9.12.2026 לילה יד (סוכן ד): related – נוסף ben_arza (ערך חדש).",
-  "(9.12.2026 לילה יז, סוכן ד) נושאים קשורים: נוספו klei_hashir (ערכים חדשים, T-379/T-385/T-397)."
+  "(9.12.2026 לילה יז, סוכן ד) נושאים קשורים: נוספו klei_hashir (ערכים חדשים, T-379/T-385/T-397).",
+  "9.12.2026 לילה כז (סוכן ד): related – azarat_kohanim נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"

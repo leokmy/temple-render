@@ -185,11 +185,7 @@
   "kiyor",
   "chamesh_esre_maalot",
   "ezrat_nashim",
-  {
-   "id": "azarat_kohanim",
-   "title": "עזרת כהנים",
-   "status": "מתוכנן"
-  },
+  "azarat_kohanim",
   "minchat_chavitin"
  ],
  "sources_checked": [
@@ -237,7 +233,8 @@
  "notes": [
   "לבודק: הייחוס לתוספות בשאלת זיהוי השער ומקור דין קדושת השער (פסחים צב,א) – לא אומתו בסבב; הלשון בשרשרת היא סיכום במילים שלנו.",
   "9.12.2026 לילה י (סוכן ד): related – soreg_vechel / chamesh_esre_maalot נכתבו (לא עוד \"מתוכנן\").",
-  "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337)."
+  "9.12.2026 לילה יג (סוכן ד): related – נוסף minchat_chavitin (T-337).",
+  "9.12.2026 לילה כז (סוכן ד): related – azarat_kohanim נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"

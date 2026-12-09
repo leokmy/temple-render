@@ -219,11 +219,7 @@
   "kranot",
   "kevesh",
   "kiyor",
-  {
-   "id": "azarat_kohanim",
-   "title": "עזרת כהנים",
-   "status": "מתוכנן"
-  },
+  "azarat_kohanim",
   "tamid_shel_shachar",
   "shechitat_hatamid",
   "nituach_hatamid"
@@ -285,7 +281,8 @@
   "אין דם במודל ובסרט (החלטת מיכאל) – בית המטבחיים מוצג ריק מקרבנות.",
   "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\").",
   "9.12.2026 לילה יד (סוכן ד): related – נוסף shechitat_hatamid (ערך חדש).",
-  "T-434 (9.12.2026 לילה כ, סוכן ג): לשון מידות ג,ה שבערך אומתה מחדש ב-mishnah.org; המספרים זהים ל-data/measures.json."
+  "T-434 (9.12.2026 לילה כ, סוכן ג): לשון מידות ג,ה שבערך אומתה מחדש ב-mishnah.org; המספרים זהים ל-data/measures.json.",
+  "9.12.2026 לילה כז (סוכן ד): related – azarat_kohanim נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "טיוטה",
  "updated": "2026-12-09"
