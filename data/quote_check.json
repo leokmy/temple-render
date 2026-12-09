@@ -45,6 +45,7 @@
   "Mishnah_Parah",
   "Mishnah_Pesachim",
   "Mishnah_Rosh_Hashanah",
+  "Mishnah_Shabbat",
   "Mishnah_Shekalim",
   "Mishnah_Sotah",
   "Mishnah_Sukkah",
@@ -68,6 +69,7 @@
   "Psalms",
   "Rambam_on_Mishnah_Middot",
   "Rosh_Hashanah",
+  "Shabbat",
   "Sotah",
   "Sukkah",
   "Taanit",
@@ -81,36 +83,36 @@
   "variants"
  ],
  "summary": {
-  "אומת": 688,
+  "אומת": 707,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
   "דומה (שינויי נוסח)": 2,
-  "פרשן – לא בספריא": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1,
+  "זוהר – ממלכת הזוהר": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 32,
+  "אומת": 36,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 4,
   "דומה (שינויי נוסח)": 2,
-  "פרשן – לא בספריא": 2,
-  "זוהר – אומת (מראה מקום תוקן)": 1
+  "זוהר – אומת (מראה מקום תוקן)": 1,
+  "זוהר – ממלכת הזוהר": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 458,
+   "אומת": 475,
    "זוהר – אומת": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
    "דומה (שינויי נוסח)": 1,
-   "פרשן – לא בספריא": 2,
-   "זוהר – אומת (מראה מקום תוקן)": 1
+   "זוהר – אומת (מראה מקום תוקן)": 1,
+   "זוהר – ממלכת הזוהר": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 230,
+   "אומת": 232,
    "אומת (כתיב)": 57,
    "דומה (שינויי נוסח)": 1,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -935,7 +937,20 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/12/quote_short",
+   "ref": "משנה שבת א,יא",
+   "quote": "ומאחיזין את האור במדורת בית המוקד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shabbat.1.11",
+    "url": "https://www.sefaria.org/Mishnah_Shabbat.1.11?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "משנה שבת א,יא"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/14/quote_short",
    "ref": "תמיד כו,א; ברכות סב,ב",
    "quote": "ומדורה היתה שם, ובית הכסא של כבוד",
    "result": {
@@ -948,7 +963,20 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
+   "ref": "בבלי שבת כ,א",
+   "quote": "בכל מושבותיכם אי אתה מבעיר, אבל אתה מבעיר במדורת בית המוקד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.20a",
+    "url": "https://www.sefaria.org/Shabbat.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי שבת כ,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/16/quote_short",
    "ref": "פירוש המשניות לרמב\"ם, מידות א,ו",
    "quote": "והלשכה שיש בה מדורת האש ששם מתחמם מי שטבל",
    "result": {
@@ -962,7 +990,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "ברטנורא, מידות א,ו (ד\"ה בה יורדין לבית הטבילה)",
    "quote": "ושם מדורה שמתחמם בה הכהן לאחר שטבל ועלה ונסתפג, ולשכת המוקד היא קרויה",
    "result": {
@@ -976,7 +1004,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "בית הבחירה ה,יא",
    "quote": "הַיּוֹרֵד לְבֵית הַטְּבִילָה מִלִּשְׁכָּה זוֹ הָיָה הוֹלֵךְ בַּמְּסִבָּה הַהוֹלֶכֶת תַּחַת הַמִּקְדָּשׁ כֻּלּוֹ",
    "result": {
@@ -989,7 +1017,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "בית הבחירה ח,א",
    "quote": "שמירת המקדש מצות עשה. ואף על פי שאין שם פחד מאויבים ולא מלסטים",
    "result": {
@@ -1002,7 +1030,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "בית הבחירה ח,ה",
    "quote": "בית המוקד כפה ובית גדול היה ... ומפתחות העזרה בידם",
    "result": {
@@ -1015,7 +1043,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "בית הבחירה ח,ו",
    "quote": "לֹא הָיוּ הַכֹּהֲנִים הַשּׁוֹמְרִין יְשֵׁנִים בְּבִגְדֵי כְּהֻנָּה, אֶלָּא מְקַפְּלִין אוֹתָן וּמַנִּיחִין אוֹתָן כְּנֶגֶד רָאשֵׁיהֶן",
    "result": {
@@ -1028,7 +1056,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "בית הבחירה ח,ז",
    "quote": "שֶׁהַמְּחִלּוֹת הַפְּתוּחוֹת לְהַר הַבַּיִת לֹא נִתְקַדְּשׁוּ",
    "result": {
@@ -1041,7 +1069,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "בית הבחירה ח,יא",
    "quote": "יָבֹא הַמְמֻנֶּה שֶׁל מִקְדָּשׁ... וְיִדְפֹּק עַל הַכֹּהֲנִים שֶׁבְּבֵית הַמּוֹקֵד",
    "result": {
@@ -1720,16 +1748,12 @@
    "ref": "מלאכת שלמה, תמיד ז,ג",
    "quote": "ושלשה פוסקים היה בשיר שהן מפסיקים בו ועל כל פרק ופרק תקיעה ותרועה ותקיעה",
    "result": {
-    "status": "פרשן – לא בספריא",
-    "note": "הפרשן שנזכר אינו בספריא; הלשון אינה אצל פרשני ספריא על המקום (לפי quote_from – נבדק במקור אחר)",
-    "checked": [
-     "Melekhet_Shlomo_on_Mishnah_Tamid.7.3",
-     "Bartenura_on_Mishnah_Tamid.7.3",
-     "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3",
-     "Yachin_on_Mishnah_Tamid.7.3",
-     "Boaz_on_Mishnah_Tamid.7.3",
-     "Rambam_on_Mishnah_Tamid.7.3"
-    ]
+    "status": "אומת",
+    "sefaria": "Melekhet_Shlomo_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Melekhet_Shlomo_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "מלאכת שלמה",
+    "kind": "פרשן"
    }
   },
   {
@@ -3334,16 +3358,12 @@
    "ref": "מלאכת שלמה, תמיד ז,ג",
    "quote": "ושלשה פוסקים היה בשיר שהן מפסיקים בו ועל כל פרק ופרק תקיעה ותרועה ותקיעה",
    "result": {
-    "status": "פרשן – לא בספריא",
-    "note": "הפרשן שנזכר אינו בספריא; הלשון אינה אצל פרשני ספריא על המקום (לפי quote_from – נבדק במקור אחר)",
-    "checked": [
-     "Melekhet_Shlomo_on_Mishnah_Tamid.7.3",
-     "Bartenura_on_Mishnah_Tamid.7.3",
-     "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3",
-     "Yachin_on_Mishnah_Tamid.7.3",
-     "Boaz_on_Mishnah_Tamid.7.3",
-     "Rambam_on_Mishnah_Tamid.7.3"
-    ]
+    "status": "אומת",
+    "sefaria": "Melekhet_Shlomo_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Melekhet_Shlomo_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "מלאכת שלמה",
+    "kind": "פרשן"
    }
   },
   {
@@ -8190,6 +8210,190 @@
    }
   },
   {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה כ (רנח:)",
+   "quote": "ואת הדם יצק אל יסוד המזבח לאצקא בה ההוא יסוד",
+   "result": {
+    "status": "זוהר – ממלכת הזוהר",
+    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם",
+    "zohar_check": {
+     "status": "לא נבדק"
+    }
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "בבלי זבחים נג,ב–נד,א",
+   "quote": "והיה בנימין הצדיק מצטער עליה בכל יום לנוטלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי זבחים נג,ב–נד"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא ד,ז",
+   "quote": "ואת כל דם הפר ישפך אל יסוד מזבח העלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.4.7",
+    "url": "https://www.sefaria.org/Leviticus.4.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ד,ז"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/1/quote_short",
+   "ref": "שמות כט,יב",
+   "quote": "ואת כל הדם תשפך אל יסוד המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.29.12",
+    "url": "https://www.sefaria.org/Exodus.29.12?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כט,יב"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ג,א",
+   "quote": "והיסוד היה מהלך על פני כל הצפון ועל פני כל המערב, ואוכל בדרום אמה אחת, ובמזרח אמה אחת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,א"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/3/quote_short",
+   "ref": "זבחים ה,א; ה,ג",
+   "quote": "שירי הדם היה שופך על יסוד מערבי של מזבח החיצון. אם לא נתן, לא עכב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ה,א"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/4/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "וקרן מזרחית דרומית לא היה לה יסוד. מאי טעמא? אמר רבי אלעזר: לפי שלא היתה בחלקו של טורף",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/5/quote_short",
+   "ref": "זבחים נד,א",
+   "quote": "מאי לא היה לה יסוד? רב אמר: בבנין, לוי אמר: בדמים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.54a",
+    "url": "https://www.sefaria.org/Zevachim.54a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נד,א"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/6/quote_short",
+   "ref": "זבחים נג,א",
+   "quote": "רבי ישמעאל אומר: זה וזה יסוד מערבי. רבי שמעון בן יוחאי אומר: זה וזה יסוד דרומי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53a",
+    "url": "https://www.sefaria.org/Zevachim.53a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,א"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/7/quote_short",
+   "ref": "ברטנורא מידות ג,א",
+   "quote": "היה מביא דפוס מרבע עשוי מארבע קרשים, כל קרש ארכו שלשים ושתים אמות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.3.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.3.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ב,ז",
+   "quote": "עלה חמשה טפחים וכנס חמשה טפחים זהו יסוד. נמצא רחב שלשים אמה ושני טפחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,ז"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/10/quote_short",
+   "ref": "בית הבחירה ב,י",
+   "quote": "וקרן דרומית מזרחית לא היה לה יסוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,י"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/11/quote_short",
+   "ref": "מעשה הקרבנות ה,י–יא; ה,יז",
+   "quote": "ושירי הדם שופכן על יסוד המערבי של מזבח החיצון שהוא פוגע בו תחלה בצאתו מן ההיכל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות ה,י–יא"
+   }
+  },
+  {
+   "file": "entries/yesod_hamizbeach.json",
+   "path": "chain/12/quote_short",
+   "ref": "כסף משנה בית הבחירה ב,י",
+   "quote": "ופסק רבינו כרב משום דפשטא דמתניתין כוותיה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.10",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.10?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/zman_hatamid.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"א, ויחי, מאמר סט, פסקה כא (רמד.)",
@@ -12110,6 +12314,32 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם בית הבחירה ו,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שבת א,יא/quote",
+   "ref": "שבת א,יא",
+   "quote": "ומאחיזין את האור במדורת בית המוקד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shabbat.1.11",
+    "url": "https://www.sefaria.org/Mishnah_Shabbat.1.11?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שבת א,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/בבלי שבת כ,א/quote",
+   "ref": "בבלי שבת כ,א",
+   "quote": "בכל מושבותיכם אי אתה מבעיר, אבל אתה מבעיר במדורת בית המוקד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.20a",
+    "url": "https://www.sefaria.org/Shabbat.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי שבת כ,א"
    }
   }
  ]

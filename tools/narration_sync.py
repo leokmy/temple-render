@@ -232,7 +232,12 @@ def host_of(plan, W, n):
     """התחנה המוצגת שהקול של תחנה n נשמע מעליה (לכתובית בלי דימוי – התחנה של השוט שמתחתיה)."""
     if W[n]['kind'] == 'shots': return n
     # T-453 (סוכן ג, לילה כא): כרטיס טקסט בלי שוט מתחתיו (over_shot=null, T-447) – התחנה של השוט שבזמן הכרטיס
-    r = next((r for r in plan['rows'] if r['shot'] == W[n]['shots'][0]), None) or shot_at(plan, W[n]['t0'])
+    r = next((r for r in plan['rows'] if r['shot'] == W[n]['shots'][0]), None)
+    if r is None:
+        # T-554 (לילה כז): כרטיס ברווח בין שוטים (הזריקה, 106.04–108.04) – הרווח עצמו מארח את הקול; לא נזקף לשום תחנה
+        # (קודם shot_at נפל לשוט האחרון בסרט, ותחנה 26 "גדלה" בגלל משפט הזריקה)
+        if not any(x['start'] - 1e-6 <= W[n]['t0'] < x['end'] for x in plan['rows']): return None
+        r = shot_at(plan, W[n]['t0'])
     return r['station_n']
 
 
@@ -247,10 +252,13 @@ def suggest(plan, W, S, wps):
     need = {}
     for s in S:
         if s['station'] not in W: continue
-        h = host_of(plan, W, s['station']); need.setdefault(h, -GAP)
+        h = host_of(plan, W, s['station'])
+        if h is None: continue   # T-554: קול שנשמע ברווח משלו (כרטיס) – אורך הרווח קבוע
+        need.setdefault(h, -GAP)
         need[h] += len(words(s['text'])) / wps + GAP + float(s.get('pause_after', 0) or 0)
     new = {n: max(h, need[n] + TAIL) if n in need else h for n, k, h in rows}
-    extra = sum(new.values()) - total
+    fixed = max(0.0, total - sum(h for _, _, h in rows))   # T-554: רווחים בתסריט (חלון כרטיס הזריקה) – נשמרים כמות שהם
+    extra = sum(new.values()) + fixed - total
     donors = [n for n, k, h in rows if n not in need]
     room = sum(max(0, new[n] - MIN_STATION) for n in donors)
     take = min(extra, room) if extra > 0 else 0
@@ -258,21 +266,30 @@ def suggest(plan, W, S, wps):
         if room > 0: new[n] -= take * max(0, new[n] - MIN_STATION) / room
     out = [dict(station=n, key=k, film_seconds_now=round(h, 2), film_seconds_suggested=round(new[n], 2), narrated=n in need,
                 narration_seconds=round(need[n] + TAIL, 2) if n in need else 0) for n, k, h in rows]
-    return dict(total_now=round(total, 2), total_suggested=round(sum(new.values()), 2), over=round(max(0, extra - room), 2), stations=out)
+    return dict(total_now=round(total, 2), total_suggested=round(sum(new.values()) + fixed, 2), over=round(max(0, extra - room), 2), stations=out)
 
 
 def retime(plan, W, S, sug, wps):
     """עותק של התסריט בזמני המסך המוצעים: כל שוט נמתח/מתכווץ באותו יחס של התחנה שלו; כתובית בלי דימוי זזה עם השוט שמתחתיה,
     ואורכה לפחות כאורך הקריינות שלה (ולא יותר מסוף התחנה)."""
     f = {s['station']: s['film_seconds_suggested'] / max(s['film_seconds_now'], 1e-6) for s in sug['stations']}
-    P = json.loads(json.dumps(plan)); t, old = 0.0, {}
+    P = json.loads(json.dumps(plan)); t, old, prev_end = 0.0, {}, None
+    gaps = []   # T-554 (לילה כז): רווח בתסריט בין שוטים (חלון הכרטיס של הזריקה, 106.04–108.04) נשמר באורכו ולא נבלע
     for r in P['rows']:
+        if prev_end is not None and r['start'] - prev_end > 1e-3:
+            gaps.append((prev_end, r['start'], t)); t += r['start'] - prev_end
+        prev_end = r['end']
         old[r['shot']] = r['start']; d = r['dur'] * f[r['station_n']]
         r['start'], r['end'], r['dur'] = round(t, 3), round(t + d, 3), round(d, 3); t += d
     ends = {}
     for r in P['rows']: ends[r['station_n']] = max(ends.get(r['station_n'], 0), r['end'])
     for o in P.get('overlays', []):
         r = next((x for x in P['rows'] if x['shot'] == o['over_shot']), None)
+        g = next((g for g in gaps if g[0] - 1e-3 <= o['at'] < g[1]), None) if r is None else None
+        if g is not None:   # T-554: כרטיס בתוך רווח – נשאר ברווח (ההיסט מתחילת הרווח, בלי מתיחה), ולא נצמד לשוט אחר
+            o['at'] = round(g[2] + (o['at'] - g[0]), 3)
+            o['dur'] = round(min(o['dur'], g[1] - g[0] - (o['at'] - g[2])), 3)
+            continue
         if r is None:   # T-453: כרטיס בלי שוט מתחתיו (over_shot=null) – לפי השוט שבזמן הכרטיס בתסריט הישן
             r0 = shot_at(plan, o['at']); r = next(x for x in P['rows'] if x['shot'] == r0['shot']); base = old[r0['shot']]
         else:

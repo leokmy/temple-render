@@ -41,7 +41,7 @@ MISHNAH = {'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומ�
            'אבות': 'Pirkei_Avot', 'כלים': 'Mishnah_Kelim', 'מגילה': 'Mishnah_Megillah', 'ברכות': 'Mishnah_Berakhot',
            'פסחים': 'Mishnah_Pesachim', 'סוטה': 'Mishnah_Sotah', 'עדויות': 'Mishnah_Eduyot', 'ראש השנה': 'Mishnah_Rosh_Hashanah',
            'חגיגה': 'Mishnah_Chagigah', 'תענית': 'Mishnah_Taanit', 'מעילה': 'Mishnah_Meilah', 'פרה': 'Mishnah_Parah',
-           'חולין': 'Mishnah_Chullin', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
+           'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
 TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
           'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah'}
@@ -75,7 +75,7 @@ def _alts(names):
 
 
 RX_RAMBAM = re.compile(r'(?:רמב"ם\s*,?\s*)?(?:הלכות\s+|הל\'\s*)?(?P<h>' + _alts(RAMBAM) + r')\s+(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?')
-RX_BOOK = re.compile(r'(?<![א-ת])(?:משנה\s+|בבלי\s+|מסכת\s+)?(?P<book>' + _alts(set(MISHNAH) | set(TALMUD) | set(BIBLE)) + r')\s+(?P<c>' + NUM + r')\s*(?:(?P<amud>[.:])|[,]\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?)')
+RX_BOOK = re.compile(r'(?<![א-ת])(?P<pre>משנה\s+|בבלי\s+|מסכת\s+)?(?P<book>' + _alts(set(MISHNAH) | set(TALMUD) | set(BIBLE)) + r')\s+(?P<c>' + NUM + r')\s*(?:(?P<amud>[.:])|[,]\s*(?P<a>' + NUM + r')(?:\s*[–-]\s*(?P<b>' + NUM + r'))?)')
 
 
 def norm_ref_text(s):
@@ -124,7 +124,7 @@ def parse_ref(ref, texts, allow_comment=False):
             continue
         mfile = MISHNAH.get(book)
         nch = max(len(texts.get(mfile, {}).get('chapters', {})) if mfile in texts else 0, NCH.get(book, 0)) or 99
-        is_daf = book in TALMUD and c > nch
+        is_daf = book in TALMUD and (c > nch or (m.group('pre') or '').startswith('בבלי'))  # לילה כז (T-556): "בבלי" מפורש – דף
         if is_daf and m.group('a') in ('א', 'ב'):
             locs = [(f"{c}{'a' if m.group('a') == 'א' else 'b'}", None)]
             if b == 2 and m.group('a') == 'א':

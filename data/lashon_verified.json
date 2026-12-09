@@ -2095,6 +2095,18 @@
     "version": "Torat Emet 363",
     "on": "9.12.2026 (verify_quote, לילה כא)"
    }
+  },
+  "שבת א,יא": {
+   "quote": "ומאחיזין את האור במדורת בית המוקד",
+   "url": "https://www.sefaria.org/Mishnah_Shabbat.1.11",
+   "site": "ספריא – משנה שבת א,יא (Torat Emet 357, data/texts)",
+   "note": "T-556 (לילה כז): אומת מול data/texts. בערך beit_hamoked."
+  },
+  "בבלי שבת כ,א": {
+   "quote": "בכל מושבותיכם אי אתה מבעיר, אבל אתה מבעיר במדורת בית המוקד",
+   "url": "https://www.sefaria.org/Shabbat.20a",
+   "site": "ספריא – בבלי שבת כ,א (William Davidson, data/texts)",
+   "note": "T-556 (לילה כז): דרשת רב הונא; רב חסדא דוחה (\"אי הכי, אפילו בשבת נמי?\") ומפרש שהפסוק בא להתיר אברים ופדרים."
   }
  },
  "not_verified": {
