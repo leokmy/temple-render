@@ -16,7 +16,7 @@ def check(name, cond, info=''):
 
 
 def mk(path=None, plan=None, cues=None, events=None, narr=None, timeline=None, verified=None, entries=('beit_hamoked', 'menorah', 'ketoret'),
-       fresh=True, sched=None, vtt=None, tl_name='data/animatic_t377_timeline.json'):
+       fresh=True, sched=None, vtt=None, vtt_name='n.he.vtt', tl_name='data/animatic_t377_timeline.json'):
     T = tempfile.mkdtemp()
     for d in ('data', 'entries'):
         os.makedirs(os.path.join(T, d))
@@ -38,7 +38,7 @@ def mk(path=None, plan=None, cues=None, events=None, narr=None, timeline=None, v
         w('data/narration_schedule_tamid_v1.json', {'schedule': sched})
     if vtt is not None:
         os.makedirs(os.path.join(T, 'player'))
-        open(os.path.join(T, 'player', 'n.he.vtt'), 'w', encoding='utf-8').write(vtt)
+        open(os.path.join(T, 'player', vtt_name), 'w', encoding='utf-8').write(vtt)
     if fresh:
         lr.apply(T)
     return T
@@ -157,4 +157,25 @@ check('L1 – lashon_refs לא מעודכן = WARN', any(i['code'] == 'L1' for i
 check('L1 – אפשר לכבות', not any(i['code'] == 'L1' for i in tc.build(mk(fresh=False), lashon_check=False)['issues']))
 T = mk(tl_name='data/animatic_t407_timeline.json')
 check('שעון ברירת מחדל – animatic_t407', tc.build(T)['summary']['clock'] == 'data/animatic_t407_timeline.json')
+
+# 9. T-439 (הממציא, לילה כ): V3 – טקסט הכתובית = משפט הקריינות; "אומת" = מראה מקום ב-lashon_verified
+N3 = {'stations': [{'station': 1, 'key': 'moked', 'sentence': 1, 'text': 'בלילה שומרים  הכהנים.',
+                    'sources': [{'ref': 'תמיד א,א', 'lashon': 'אומת'}]},
+                   {'station': 3, 'key': 'hatava5', 'sentence': 1, 'text': 'ב',
+                    'sources': [{'ref': 'תמיד ג,ט', 'lashon': 'אומת'}, {'ref': 'יומא לג,א', 'lashon': 'לא אומת'}]},
+                   {'station': 5, 'key': 'ketoret', 'sentence': 1, 'text': 'ג', 'sources': [{'ref': 'תמיד ו,ב–ג', 'lashon': 'אומת'}]}]}
+V3 = ('WEBVTT\n\nn01-1\n00:00:00.500 --> 00:00:04.000\nבלילה שומרים\nהכהנים.\n\nn03-1\n00:00:11.000 --> 00:00:15.000\nב\n')
+VN = 'narration_tamid_v1.he.vtt'
+r = tc.build(mk(narr=N3, vtt=V3, vtt_name=VN))
+s3 = r['summary']
+check('V3 – כתובית רב-שורתית זהה למשפט; "לא אומת" אינו נבדק', s3['vtt_checked'] == 2 and s3['vtt_text_mismatch'] == 0
+      and s3['vtt_orphan'] == 0 and s3['narration_claimed_unverified'] == 1 and not any(i['code'] == 'V3' and 'n03' in i['msg'] for i in r['issues']), s3)
+check('V3 – טווח ו,ב–ג בלי ו,ג מאומת = "אומת" בלי מקור', any(i['code'] == 'V3' and 'ו,ב–ג' in i['msg'] for i in r['issues']), r['issues'])
+r = tc.build(mk(narr=N3, vtt=V3.replace('\nב\n', '\nבב\n') + '\nn09-1\n00:00:20.000 --> 00:00:21.000\nז\n', vtt_name=VN,
+                verified={'refs': {'תמיד א,א': {}, 'תמיד ג,ט': {}, 'תמיד ו,ב': {}, 'תמיד ו,ג': {}}}))
+s3 = r['summary']
+check('V3 – כתובית שונה ממשפט, כתובית בלי משפט; טווח מאומת', s3['vtt_text_mismatch'] == 1 and s3['vtt_orphan'] == 1
+      and s3['narration_claimed_unverified'] == 0, s3)
+r = tc.build(mk(narr=N3, vtt=V3))
+check('V3 – רק קובץ הנגן של תמיד נבדק', r['summary']['vtt_checked'] == 0)
 print('test_tamid_continuity: %d PASS' % ok)

@@ -25,6 +25,10 @@
 #      בשעון האנימטיק (סבולת 0.5 ש'); משפט שחורג – WARN לתחנה; הזריקה – טקסט בלבד, אין לה חלון (INFO)
 #   V1 כתוביות הנגן (player/*.vtt): לכל תחנה מוצגת שיש לה קריינות – לפחות כתובית אחת (מזהה nNN-k, או טקסט
 #      זהה למשפט הקריינות); V2 – זמן הכתובית מחוץ לחלון התחנה בשעון האנימטיק (הכתוביות לא תוזמנו מחדש)
+#   V3 (T-439, הממציא, לילה כ) – תוכן ולא רק זמן: (א) טקסט כל כתובית nNN-k ב-player/narration_tamid_v1.he.vtt
+#      זהה (אחרי נרמול רווחים ותגיות) למשפט k של תחנה NN ב-data/narration_tamid_v1.json; כתובית שאין לה משפט – WARN;
+#      (ב) כל מקור שמסומן "lashon": "אומת" במשפט קריינות נשען על מראה מקום שב-data/lashon_verified.json
+#      (lashon_audit.verified_key, כולל טווח ששני קצותיו אומתו) – אחרת הכתובית מציגה לשון שלא אומתה כאילו אומתה.
 #   L1 lashon_refs --check: השדה lashon_refs בשלושת הקבצים מעודכן מול data/lashon_verified.json (WARN אם לא)
 # שעון ברירת המחדל: data/animatic_t407_timeline.json (אנימטיק v2 מ-v51), ואם אינו קיים – animatic_t377.
 #
@@ -134,6 +138,54 @@ def first_tamid(refs):
         if m:
             return (la.gem(m.group(1)), la.gem(m.group(2))), r
     return None, None
+
+
+NARR_VTT = 'player/narration_tamid_v1.he.vtt'
+NARR_JSON = 'data/narration_tamid_v1.json'
+
+
+def narration_sentences(doc):
+    """{(תחנה, משפט): {text, key, sources}} מכל אובייקט ב-narration_tamid_v1.json שיש בו station, sentence, text."""
+    out = {}
+    for o in walk(doc or {}):
+        if isinstance(o.get('station'), int) and isinstance(o.get('sentence'), int) and isinstance(o.get('text'), str):
+            out.setdefault((o['station'], o['sentence']), {'text': o['text'], 'key': o.get('key'), 'sources': o.get('sources') or []})
+    return out
+
+
+def v3_check(root, vtts, ver):
+    """T-439: כתובית = משפט הקריינות; "אומת" = מראה מקום ב-lashon_verified."""
+    sent = narration_sentences(load(root, NARR_JSON))
+    res = {'issues': [], 'mismatch': 0, 'orphan': 0, 'claimed': 0, 'checked': 0}
+    for c in vtts:
+        if c.get('file') != NARR_VTT:
+            continue
+        m = re.match(r'^n0*(\d+)-(\d+)$', c.get('id') or '')
+        if not m:
+            continue
+        res['checked'] += 1
+        k = (int(m.group(1)), int(m.group(2)))
+        x = sent.get(k)
+        if not x:
+            res['orphan'] += 1
+            res['issues'].append({'n': k[0], 'msg': 'כתובית %s בלי משפט קריינות מתאים ב-%s' % (c['id'], NARR_JSON)})
+        elif _norm_txt(c['text']) != _norm_txt(x['text']):
+            res['mismatch'] += 1
+            a, b = _norm_txt(c['text']), _norm_txt(x['text'])
+            i = next((j for j in range(min(len(a), len(b))) if a[j] != b[j]), min(len(a), len(b)))
+            res['issues'].append({'n': k[0], 'key': x['key'], 'msg': 'כתובית %s שונה ממשפט הקריינות (מתו %d): "…%s…" ≠ "…%s…"' % (
+                c['id'], i, a[max(0, i - 12):i + 18], b[max(0, i - 12):i + 18])})
+    for (n, k), x in sorted(sent.items()):
+        for src in x['sources']:
+            if not isinstance(src, dict) or src.get('lashon') != 'אומת':
+                continue
+            refs = lr.refs_of([src.get('ref') or '']) or [src.get('ref')]
+            bad = [r for r in refs if not la.verified_key(r, ver)]
+            if bad:
+                res['claimed'] += 1
+                res['issues'].append({'n': n, 'key': x['key'], 'msg': 'משפט %d-%d מסמן "אומת" על %s – אין לו מראה מקום ב-lashon_verified.json' % (
+                    n, k, ', '.join(str(b) for b in bad))})
+    return res
 
 
 def build(root, timeline_rel=None, lashon_check=True):
@@ -325,6 +377,10 @@ def build(root, timeline_rel=None, lashon_check=True):
         except Exception as e:  # הבודק אינו נופל על קובץ פגום
             lashon = {'error': str(e)}
             flag('WARN', 'L1', 'lashon_refs --check נכשל: %s' % e)
+    # V3 (T-439)
+    v3 = v3_check(root, vtts, ver)
+    for x in v3['issues']:
+        flag('WARN', 'V3', x['msg'], x.get('key'), x.get('n'))
     n2_total = sum(t['narr_out'] for t in table)
     v2_total = sum(t['vtt_out'] for t in table)
 
@@ -339,7 +395,9 @@ def build(root, timeline_rel=None, lashon_check=True):
                'status': 'FAIL' if nf else ('WARN' if nw else 'PASS'),
                'order': ' ← '.join('%s' % n for n in ns), 'abaye': ' ← '.join(tags), 'abaye_ok': abaye_ok,
                'mishnah': mo, 'narration_out_of_window': n2_total, 'narration_scheduled': len(sched),
-               'vtt_cues': len(vtts), 'vtt_out_of_window': v2_total, 'lashon_refs': lashon}
+               'vtt_cues': len(vtts), 'vtt_out_of_window': v2_total, 'lashon_refs': lashon,
+               'vtt_text_mismatch': v3['mismatch'], 'vtt_orphan': v3['orphan'], 'narration_claimed_unverified': v3['claimed'],
+               'vtt_checked': v3['checked']}
     return {'tool': 'tamid_continuity (T-408, T-426)', 'generated': datetime.date.today().isoformat(),
             'summary': summary, 'stations': table, 'issues': issues}
 
@@ -356,6 +414,8 @@ def write_md(rep, p):
          'סדר אביי (יומא לג,א): %s – %s' % (s['abaye'], 'תקין' if s['abaye_ok'] else 'שגוי'), '',
          'קריינות (N2): %d משפטים מתוזמנים, %d מחוץ לחלון התחנה בשעון האנימטיק · כתוביות הנגן (V1/V2): %d כתוביות, %d מחוץ לחלון'
          % (s['narration_scheduled'], s['narration_out_of_window'], s['vtt_cues'], s['vtt_out_of_window']), '',
+         'תוכן הכתוביות (V3): %d כתוביות נבדקו מול המשפט – %d שונות, %d בלי משפט; %d מקורות מסומנים "אומת" בלי מראה מקום ב-lashon_verified'
+         % (s['vtt_checked'], s['vtt_text_mismatch'], s['vtt_orphan'], s['narration_claimed_unverified']), '',
          'lashon_refs (L1): %s' % (('מעודכן' if not s['lashon_refs'].get('stale') else '%d שינויים ממתינים' % s['lashon_refs']['stale'])
                                    + ' – ' + '; '.join('%s: %s לא מאומתים' % (f['file'], f.get('unverified_refs', '?'))
                                                        for f in s['lashon_refs'].get('files', []))
@@ -393,9 +453,10 @@ def main(argv=None):
     write_md(rep, os.path.join(out, 'tamid_continuity.md'))
     s = rep['summary']
     print('tamid_continuity: %s – %d/%d תחנות מוצגות שלמות, FAIL %d, WARN %d, לא אומת %d; שעון %s; '
-          'קריינות מחוץ לחלון %d, כתוביות מחוץ לחלון %d' % (
+          'קריינות מחוץ לחלון %d, כתוביות מחוץ לחלון %d; V3 כתובית≠משפט %d, "אומת" בלי מקור %d' % (
         s['status'], s['complete'], s['shown'], s['fail'], s['warn'], s['unverified_refs'], s['clock'],
-        s['narration_out_of_window'], s['vtt_out_of_window']))
+        s['narration_out_of_window'], s['vtt_out_of_window'], s['vtt_text_mismatch'] + s['vtt_orphan'],
+        s['narration_claimed_unverified']))
     for i in rep['issues']:
         if i['severity'] != 'INFO':
             print('%-4s %-3s %s %s' % (i['severity'], i['code'], i['station'] or '', i['msg']))

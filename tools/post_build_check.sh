@@ -10,6 +10,7 @@
 # T-406 (הממציא, לילה יח): אחרי V1 – בדיקות שאינן מעכבות (WARN בלבד, אינן משנות את קוד היציאה):
 #   lashon_audit (מספר מופעי "לא אומת" – כל סבב רואה אותו יורד), lashon_refs --check (השדה lashon_refs מעודכן),
 #   tamid_continuity (רצף תמיד של שחר: תכנית/קול/קריינות/ערך/מקור). הפלט ב-$OUT/lashon_audit ו-$OUT/continuity.
+#   T-438: director_board --check (פריימים מגרסת מודל קודמת וכו') – $OUT/director_board.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIND="${1:?trailer|animatic}"; VID="${2:?וידאו}"
@@ -39,5 +40,9 @@ python3 -I "$REPO/tools/lashon_refs.py" --check > "$OUT/lashon_refs.log" 2>&1 \
   || echo "WARN  lashon_refs (לא מעכב): השדה lashon_refs אינו מעודכן – python3 -I tools/lashon_refs.py"
 TC="$(python3 -I "$REPO/tools/tamid_continuity.py" --out "$OUT/continuity" 2>&1 | head -1)"
 echo "WARN  tamid_continuity (לא מעכב): ${TC:-לא רץ}"
+# T-438 (הממציא, לילה כ): לוח הבמאי כבדיקה – פריים מגרסת מודל קודמת (D1), שוט בלי פריים (D2), QA (D3),
+#   תחנה מוצגת בלי שוט (D4), שוט בלי הגדרה ב-shots/ (D5). לא מעכב; הפירוט ב-$OUT/director_board/director_board_check.json.
+DB="$(python3 -I "$REPO/tools/director_board.py" --check --out "$OUT/director_board" 2>&1 | head -1)"
+echo "WARN  director_board (לא מעכב): ${DB:-לא רץ}"
 [ -f "$OUT/board.png" ] && ffmpeg -nostdin -v error -y -i "$OUT/board.png" -q:v 4 "$OUT/board.jpg" && echo "board: $OUT/board.jpg"
 exit $rc

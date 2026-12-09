@@ -15,7 +15,16 @@
 #   frames/<run_id> האחרונים מן המאגר (git fetch --depth 1 + git archive) ל-work/frames_board/<run_id>.
 #   לכל שוט נבחר הפריים מן הריצה החדשה ביותר שבה עבר visual_qa (אם אין – החדשה ביותר, מסומן "נכשל").
 # פלט: work/out/director_board.html (+ director_board.json). שימוש:
-#   python3 -I tools/director_board.py [--fetch 6] [--frames work/frames_board] [--out work/out]
+#   python3 -I tools/director_board.py [--fetch 6] [--frames work/frames_board] [--out work/out] [--check [--strict]]
+#
+# T-438 (הממציא, לילה כ): --check – הלוח כבדיקה (שורה ראשונה = סיכום; director_board_check.json):
+#   D1 WARN  פריים מגרסת מודל קודמת – תאריך יצירת הריצה (gh api actions/runs/<id>, cache ב-runs_meta.json)
+#            מוקדם מן הקומיט האחרון ששינה את models/VERSION (git log; במאגר רדוד – fetch --deepen עד שנמצא).
+#   D2 WARN  שוט בתכנית (data/tamid_film_plan.json) בלי פריים בשום ריצה.
+#   D3 WARN  פריים שנבחר לא עבר visual_qa (או אין לו QA).
+#   D4 WARN  תחנה מוצגת (show) בלי שוט בתכנית – חוץ מתחנות "טקסט בלבד" (הזריקה – אין דם).
+#   D5 WARN  שוט בתכנית שאינו מוגדר באף קובץ ב-shots/ (אין ממה לרנדר אותו מחדש).
+#   קוד יציאה 0 תמיד (בדיקה לא מעכבת, post_build_check.sh), אלא אם --strict ויש D1–D5.
 import os, re, io, sys, json, glob, base64, argparse, subprocess, datetime, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +74,80 @@ def index_frames(frames_dir):
     return best
 
 
+def repo_slug(root):
+    url = subprocess.run(['git', '-C', root, 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout.strip()
+    m = re.search(r'github\.com[:/]([^/]+/[^/.]+?)(?:\.git)?$', url) or re.search(r'/git/([^/]+/[^/.]+?)(?:\.git)?$', url)
+    return m.group(1) if m else 'leokmy/temple-render'
+
+
+def model_version(root):
+    """(גרסה, תאריך ISO של הקומיט האחרון ששינה את models/VERSION, sha)."""
+    try:
+        ver = open(os.path.join(root, 'models', 'VERSION'), encoding='utf-8').read().strip()
+    except OSError:
+        return None, None, None
+    for _ in range(4):
+        out = subprocess.run(['git', '-C', root, 'log', '-1', '--format=%H %cI', '--', 'models/VERSION'],
+                             capture_output=True, text=True).stdout.split()
+        if len(out) == 2:
+            # במאגר רדוד הקומיט הראשון שנראה יכול להיות גבול הרדידות – לוודא שהגרסה שבו שונה מן ההורה
+            par = subprocess.run(['git', '-C', root, 'show', out[0] + '^:models/VERSION'], capture_output=True, text=True)
+            if par.returncode == 0 and par.stdout.strip() != ver:
+                return ver, out[1], out[0][:7]
+            if par.returncode == 0:
+                out = []
+        if subprocess.run(['git', '-C', root, 'fetch', '-q', '--deepen', '50', 'origin'], capture_output=True).returncode:
+            break
+    return ver, (out[1] if len(out) == 2 else None), (out[0][:7] if len(out) == 2 else None)
+
+
+def run_dates(root, runs, cache_path):
+    """{run_id: created_at ISO} – gh api, עם cache; בלי רשת – תאריך הקומיט של ענף frames/<run>."""
+    try:
+        cache = json.load(open(cache_path, encoding='utf-8'))
+    except Exception:
+        cache = {}
+    slug = repo_slug(root)
+    for r in sorted(runs):
+        k = str(r)
+        if not r or cache.get(k):
+            continue
+        d = subprocess.run(['gh', 'api', 'repos/%s/actions/runs/%s' % (slug, r), '--jq', '.created_at'],
+                           capture_output=True, text=True).stdout.strip()
+        if not d:
+            d = subprocess.run(['git', '-C', root, 'log', '-1', '--format=%cI', 'origin/frames/%s' % r],
+                               capture_output=True, text=True).stdout.strip()
+        if d:
+            cache[k] = d
+    try:
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        json.dump(cache, open(cache_path, 'w', encoding='utf-8'), indent=1)
+    except OSError:
+        pass
+    return {int(k): v for k, v in cache.items()}
+
+
+def iso(d):
+    try:
+        return datetime.datetime.fromisoformat(d.replace('Z', '+00:00'))
+    except Exception:
+        return None
+
+
+def shot_origins(root):
+    """{shot: [קובצי shots/ שמגדירים אותו]}"""
+    m = {}
+    for f in sorted(glob.glob(os.path.join(root, 'shots', '*.json'))):
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        for x in (d if isinstance(d, list) else d.get('shots') or []):
+            if isinstance(x, dict) and x.get('name'):
+                m.setdefault(x['name'], []).append(os.path.relpath(f, root))
+    return m
+
+
 def thumb(path, w=360):
     try:
         from PIL import Image
@@ -89,6 +172,10 @@ def build(root, frames_dir=None, timeline=None):
     clock = {s['key']: (s['film_start'], s['film_end']) for s in tl.get('stations') or [] if isinstance(s.get('film_start'), (int, float))}
     total = tl.get('film_seconds') or max([e for _, e in clock.values()] or [plan.get('film_seconds') or 1])
     frames = index_frames(frames_dir)
+    mver, mdate, msha = model_version(root)
+    rdates = run_dates(root, {f['run'] for f in frames.values()},
+                       os.path.join(frames_dir or os.path.join(root, 'work', 'frames_board'), 'runs_meta.json'))
+    origins = shot_origins(root)
     cont = {t['key']: t for t in rep['stations']}
     iss = {}
     for i in rep['issues']:
@@ -102,7 +189,10 @@ def build(root, frames_dir=None, timeline=None):
         shots = []
         for r in rows:
             f = frames.get(r.get('shot'))
-            shots.append({'shot': r.get('shot'), 'plan': [r.get('start'), r.get('end')], 'lens': r.get('lens'),
+            rd = rdates.get(f['run']) if f else None
+            stale = bool(f and rd and mdate and iso(rd) and iso(mdate) and iso(rd) < iso(mdate))
+            shots.append({'run_date': rd, 'stale': stale, 'origin': origins.get(r.get('shot')) or [],
+                          'qa_ok': bool(f and f['ok']), 'shot': r.get('shot'), 'plan': [r.get('start'), r.get('end')], 'lens': r.get('lens'),
                           'scene_time': r.get('scene_time'), 'line': (r.get('card') or {}).get('line'),
                           'img': thumb(f['path']) if f else None, 'run': f['run'] if f else None,
                           'qa': (('עבר' if f['ok'] else 'נכשל: ' + ', '.join(f['fail'])) if f and f['qa'] else ('אין QA' if f else 'לא רונדר'))})
@@ -133,10 +223,36 @@ def build(root, frames_dir=None, timeline=None):
                     'gaps': c.get('gaps') or [], 'issues': iss.get(key, [])})
     s = rep['summary']
     return {'tool': 'director_board', 'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'clock': timeline,
-            'total': total, 'summary': {k: s.get(k) for k in ('status', 'fail', 'warn', 'shown', 'complete', 'unverified_refs',
+            'total': total, 'model': {'version': mver, 'date': mdate, 'sha': msha}, 'summary': {k: s.get(k) for k in ('status', 'fail', 'warn', 'shown', 'complete', 'unverified_refs',
                                                               'narration_out_of_window', 'narration_scheduled', 'vtt_out_of_window')},
             'frames_found': sum(1 for x in out for sh in x['shots'] if sh['img']),
             'shots_total': sum(len(x['shots']) for x in out), 'stations': out}
+
+
+def check(board):
+    """T-438 – רשימת ממצאים D1–D5 (WARN, לא מעכב)."""
+    out = []
+    m = board.get('model') or {}
+    for st in board['stations']:
+        lab = '%s. %s' % (st['n'], st['title'])
+        if st['show'] and not st['text_only'] and not st['shots']:
+            out.append({'code': 'D4', 'station': st['key'], 'shot': None, 'msg': 'תחנה מוצגת בלי שוט בתכנית – ' + lab})
+        for x in st['shots']:
+            if x['run'] is None:
+                out.append({'code': 'D2', 'station': st['key'], 'shot': x['shot'], 'msg': 'אין פריים באף ריצה – ' + lab})
+                continue
+            if x['stale']:
+                out.append({'code': 'D1', 'station': st['key'], 'shot': x['shot'], 'run': x['run'],
+                            'msg': 'פריים מריצה %s (%s) – לפני %s (%s)' % (x['run'], x['run_date'], m.get('version'), m.get('date'))})
+            if not x['qa_ok']:
+                out.append({'code': 'D3', 'station': st['key'], 'shot': x['shot'], 'run': x['run'], 'msg': 'QA: ' + x['qa']})
+            if not x['origin']:
+                out.append({'code': 'D5', 'station': st['key'], 'shot': x['shot'], 'msg': 'השוט אינו מוגדר באף קובץ ב-shots/'})
+    cnt = {}
+    for i in out:
+        cnt[i['code']] = cnt.get(i['code'], 0) + 1
+    return {'tool': 'director_board --check', 'model': m, 'status': 'WARN' if out else 'PASS', 'counts': cnt, 'issues': out,
+            'stale_shots': sorted({i['shot'] for i in out if i['code'] == 'D1'})}
 
 
 PAGE = r'''<title>לוח הבמאי – תמיד של שחר</title>
@@ -215,7 +331,7 @@ const S=D.summary, shown=D.stations.filter(s=>s.show);
 const nOut=S.narration_out_of_window, unv=S.unverified_refs;
 document.getElementById('lede').textContent=`${S.complete} מתוך ${S.shown} התחנות המוצגות שלמות (שוט, קול, קריינות, ערך, מקור) על שעון אחד של ${f(T)} שניות. `+(nOut?`${nOut} משפטי קריינות עדיין על השעון הישן ומקדימים את התחנה שלהם – זה הפער הגדול שנותר.`:'הקריינות כולה בתוך חלונות התחנות.');
 const qaBad=D.stations.flatMap(s=>s.shots).filter(x=>x.img&&!/^עבר/.test(x.qa)).length;
-const figs=[[S.shown,'תחנות מוצגות',''],[D.frames_found+'/'+D.shots_total,'שוטים עם פריים',''],[nOut,'משפטי קריינות מחוץ לחלון',nOut?'bad':'ok'],[S.vtt_out_of_window,'כתוביות מחוץ לחלון',S.vtt_out_of_window?'bad':'ok'],[unv,'מראי מקום שלשונם לא אומתה',unv?'':'ok'],[S.fail,'FAIL ברצף',S.fail?'bad':'ok']];
+const figs=[[S.shown,'תחנות מוצגות',''],[D.frames_found+'/'+D.shots_total,'שוטים עם פריים',''],[nOut,'משפטי קריינות מחוץ לחלון',nOut?'bad':'ok'],[S.vtt_out_of_window,'כתוביות מחוץ לחלון',S.vtt_out_of_window?'bad':'ok'],[unv,'מראי מקום שלשונם לא אומתה',unv?'':'ok'],[S.fail,'FAIL ברצף',S.fail?'bad':'ok'],[(D.check&&D.check.counts.D1)||0,'פריימים מגרסת מודל קודמת'+(D.model&&D.model.version?' (לפני '+D.model.version+')':''),(D.check&&D.check.counts.D1)?'bad':'ok']];
 document.getElementById('figs').innerHTML=figs.map(([v,l,c])=>`<div class="fg ${c}"><b>${E(v)}</b><span>${E(l)}</span></div>`).join('');
 const tod=s=>{const st=(s.shots[0]||{}).scene_time||'';return /night|לילה/.test(st)?'night':(/dawn|שחר|predawn/.test(st)?'dawn':'day')};
 const W=shown.filter(s=>s.win);
@@ -229,7 +345,7 @@ document.getElementById('lanes').innerHTML=L;
 let ax='';for(let t=0;t<=T;t+=30)ax+=`<span style="right:${pc(t)}">${t}″</span>`;document.getElementById('axis').innerHTML=ax;
 const card=s=>{
  const pill=s.text_only?'<span class="pill t">טקסט בלבד – אין דם</span>':(!s.show?'<span class="pill t">לא מוצגת</span>':(s.issues.length?`<span class="pill w">${s.issues.length} פערים</span>`:'<span class="pill ok">שלמה</span>'));
- const shots=s.shots.map(x=>`<div class="shot"><figure>${x.img?`<img loading="lazy" alt="${E(x.shot)}" src="${x.img}">`:`<div class="ph">${E(x.qa)}</div>`}<figcaption><bdi>${E(x.shot)}</bdi>${x.lens?' · עדשה <bdi>'+E(x.lens)+'</bdi>':''}${x.run?' · ריצה <bdi>'+E(x.run)+'</bdi>':''}<br><span class="${/^עבר/.test(x.qa)?'':'bad'}">QA: ${E(x.qa)}</span></figcaption></figure></div>`).join('');
+ const shots=s.shots.map(x=>`<div class="shot"><figure>${x.img?`<img loading="lazy" alt="${E(x.shot)}" src="${x.img}">`:`<div class="ph">${E(x.qa)}</div>`}<figcaption><bdi>${E(x.shot)}</bdi>${x.lens?' · עדשה <bdi>'+E(x.lens)+'</bdi>':''}${x.run?' · ריצה <bdi>'+E(x.run)+'</bdi>':''}${x.stale?' · <span class="bad">גרסת מודל קודמת</span>':''}<br><span class="${/^עבר/.test(x.qa)?'':'bad'}">QA: ${E(x.qa)}</span></figcaption></figure></div>`).join('');
  const cues=s.cues.map(c=>`<div><bdi>${E(c.id)}</bdi> <span class="tm">${f(c.t[0])}–${f(c.t[1])}</span> · ${E(c.kind||'')}${c.inst?' ('+E(c.inst)+')':''} – ${E(c.label||'')}</div>`).join('')||'<div>—</div>';
  const nar=s.narr.map(x=>`<div class="nar ${x.inside===false?'x':''}">${E(x.text)}<span class="tm">${f(x.t[0])}–${f(x.t[1])}${x.inside===false?' · מחוץ לחלון התחנה':''} · ${E(x.src||'')}</span></div>`).join('')||'<div>—</div>';
  const refs=s.refs.map(r=>`<span class="${r.ok?'':'u'}" title="${r.ok?'הלשון אומתה ממקור פתוח':'לשון לא אומתה'}">${E(r.r)}${r.ok?' ✓':''}</span>`).join('');
@@ -264,6 +380,8 @@ def main(argv=None):
     ap.add_argument('--fetch', type=int, default=0, help='למשוך את N ענפי frames/<run> האחרונים')
     ap.add_argument('--timeline', default=None)
     ap.add_argument('--out', default=None)
+    ap.add_argument('--check', action='store_true', help='T-438: לוח הבמאי כבדיקה (D1–D5)')
+    ap.add_argument('--strict', action='store_true', help='עם --check: קוד יציאה 1 כשיש ממצא')
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     frames = a.frames or os.path.join(root, 'work', 'frames_board')
@@ -272,6 +390,15 @@ def main(argv=None):
     out = a.out or os.path.join(root, 'work', 'out')
     os.makedirs(out, exist_ok=True)
     b = build(root, frames, a.timeline)
+    chk = check(b)
+    b['check'] = {'status': chk['status'], 'counts': chk['counts']}
+    if a.check:
+        json.dump(chk, open(os.path.join(out, 'director_board_check.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        names = {'D1': 'פריים מגרסה קודמת', 'D2': 'שוט בלי פריים', 'D3': 'לא עבר QA', 'D4': 'תחנה בלי שוט', 'D5': 'שוט בלי הגדרה'}
+        print('director_board --check: %s – מודל %s (%s) | %s' % (chk['status'], (chk['model'] or {}).get('version'),
+              (chk['model'] or {}).get('date'), ', '.join('%s %s ×%d' % (k, names[k], v) for k, v in sorted(chk['counts'].items())) or 'הכל מעודכן'))
+        for i in chk['issues']:
+            print('WARN  %s %-22s %s' % (i['code'], i.get('shot') or i['station'], i['msg']))
     slim = json.loads(json.dumps(b))
     for s in slim['stations']:
         for x in s['shots']:
@@ -283,7 +410,7 @@ def main(argv=None):
     print('director_board: %d תחנות, %d/%d שוטים עם פריים, קריינות מחוץ לחלון %s, רצף %s → %s (%.0f KB)' % (
         len(b['stations']), b['frames_found'], b['shots_total'], s['narration_out_of_window'], s['status'], p,
         os.path.getsize(p) / 1024))
-    return 0
+    return 1 if (a.check and a.strict and chk['issues']) else 0
 
 
 if __name__ == '__main__':
