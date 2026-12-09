@@ -109,3 +109,19 @@ if not only or 'variants' in only:
                        'text': clean(t) if lic and lic != 'Copyright' else window(t, key), 'window_only': not (lic and lic != 'Copyright')})
         out[ref] = vs
     json.dump(out, open(f'{OUT}/variants.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('variants', {k: len(v) for k, v in out.items()})
+
+# T-399 (סוכן ג, לילה כד): מראי מקום בודדים (פרשנים, טור, דף בודד) – לאימות שורות "לא אומת" בשרשראות הערכים.
+# פלט: data/texts/single_refs.json = {ref: {"he": ..., "version": ..., "license": ...}}; נוסח מוגן – לא נשמר (רק סימון).
+SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_on_Yoma.12b',
+          'Rambam_on_Mishnah_Middot.2.3', 'Rambam_on_Mishnah_Middot.3.6', 'Bartenura_on_Mishnah_Middot.3.6',
+          'Tosafot_Yom_Tov_on_Mishnah_Middot.3.6', 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.6.4']
+if only and 'single' in only:
+    out = {}
+    if os.path.exists(f'{OUT}/single_refs.json'): out = json.load(open(f'{OUT}/single_refs.json', encoding='utf-8'))
+    for ref in SINGLE:
+        j = get1(ref)
+        if not j or not j.get('he'): print('אין טקסט', ref, file=sys.stderr); continue
+        lic = j.get('heLicense')
+        out[ref] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic}
+        time.sleep(0.4)
+    json.dump(out, open(f'{OUT}/single_refs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('single', len(out))
