@@ -13,14 +13,25 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # סוכן ג, לילה כב: ספרים שמצוטטים בערכים ועדיין "אין טקסט"
          'Isaiah', 'I_Samuel', 'Job', 'Lamentations',
          # T-481 (סוכן ג, לילה כג): הלכות תפילה ונשיאת כפיים (פרק יד – ברכת כהנים במקדש) והלכות פסולי המוקדשין
-         'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Disqualified_Offerings']
+         'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Disqualified_Offerings',
+         # T-501 (סוכן ג, לילה כד): ספרים שיש להם מיפוי ב-verify_quote ואין להם קובץ
+         'Mishnah_Chagigah', 'Mishnah_Taanit', 'Mishnah_Meilah', 'Mishnah_Parah', 'Mishnah_Chullin', 'Mishnah_Bekhorot',
+         'Mishnah_Kinnim', 'Mishnah_Avodah_Zarah', 'Genesis', 'II_Kings', 'Jeremiah', 'II_Samuel', 'Malachi', 'Ezra', 'Nehemiah',
+         'Joel', 'Proverbs',
+         # T-500 (סוכן ג, לילה כד): מפרשי מידות ג,ו ובית הבחירה ו,ד – רק נוסח פתוח (get מדלג על Copyright)
+         'Bartenura_on_Mishnah_Middot', 'Tosafot_Yom_Tov_on_Mishnah_Middot', 'Rambam_on_Mishnah_Middot',
+         'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple', 'Radbaz_on_Mishneh_Torah,_The_Chosen_Temple']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
                                                    'Mishneh_Torah,_Entrance_into_the_Sanctuary'],
          'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Prayer_and_Priestly_Blessing'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': ['Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
+                                                               'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple'],
          'Mishneh_Torah,_Disqualified_Offerings': ['Mishneh_Torah,_Sacrifices_Rendered_Unfit', 'Mishneh_Torah,_Disqualified_Offerings',
                                                    'Mishneh_Torah,_Offerings_Rendered_Unfit']}
-TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
+TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit',
+          # T-501 (לילה כד)
+          'Chagigah', 'Shabbat', 'Chullin', 'Meilah', 'Avodah_Zarah']
 START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
@@ -42,7 +53,9 @@ def get1(ref, version=None):
         except Exception as e:
             if k == 3: print('נכשל', ref, e, file=sys.stderr); return None
             time.sleep(3 * (k + 1))
-def clean(s): return re.sub(r'<[^>]+>', '', s) if isinstance(s, str) else s
+def clean(s):
+    if isinstance(s, list): return [clean(x) for x in s]   # מפרשים: רשימה בתוך רשימה
+    return re.sub(r'<[^>]+>', '', s) if isinstance(s, str) else s
 def ver(d, j):
     v = [j.get('heVersionTitle'), j.get('heLicense')]
     if v[0] and v not in d['versions']: d['versions'].append(v)
@@ -71,3 +84,28 @@ for b in TALMUD:
         n += 1
     if not d['dafs']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['dafs']))
+
+# T-500 (סוכן ג, לילה כד): כל הנוסחים העבריים שבספריא להלכה אחת (בדיקת שינויי נוסח). נוסח מוגן – רק חלון של עד 25 מילים סביב מילת המפתח.
+VARIANTS = {'Mishneh_Torah,_The_Chosen_Temple.6.4': 'שלחה', 'Mishneh_Torah,_The_Chosen_Temple.6.3': 'שלחה'}
+NIQ = re.compile(r'[\u0591-\u05C7]')
+def window(txt, key, n=12):
+    w = clean(txt).split(); k = [i for i, x in enumerate(w) if key in NIQ.sub('', x)]
+    if not k: return ' '.join(w[:25])
+    return ' '.join(w[max(0, k[0] - n):k[0] + n])
+if not only or 'variants' in only:
+    out = {}
+    for ref, key in VARIANTS.items():
+        u = 'https://www.sefaria.org/api/v3/texts/' + urllib.parse.quote(ref) + '?version=hebrew%7Call'
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r: j = json.load(r)
+        except Exception as e:
+            print('נכשל', ref, e, file=sys.stderr); continue
+        vs = []
+        for v in j.get('versions', []):
+            if v.get('actualLanguage', v.get('language')) != 'he': continue
+            t = v.get('text'); t = flat_t = (' '.join(t) if isinstance(t, list) else t) or ''
+            lic = v.get('license')
+            vs.append({'versionTitle': v.get('versionTitle'), 'license': lic, 'source': v.get('versionSource'),
+                       'text': clean(t) if lic and lic != 'Copyright' else window(t, key), 'window_only': not (lic and lic != 'Copyright')})
+        out[ref] = vs
+    json.dump(out, open(f'{OUT}/variants.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('variants', {k: len(v) for k, v in out.items()})
