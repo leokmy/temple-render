@@ -1,0 +1,46 @@
+[
+{
+"name": "V59_ashan_wide_c2",
+"loc": [
+-30,
+40,
+55
+],
+"target": [
+-66,
+39,
+33
+],
+"lens": 30,
+"scene_time": "night",
+"lamps_state": "before",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"lights": true,
+"note": "v59 (T-646): תיקון V59_ashan_wide_c (פינה שחורה tl – צל הדרום של האולם) – הוזז צפונה; המערכה הגדולה ועמוד העשן (תמיד ב,ד; יומא כא,ב; אבות ה,ה)"
+},
+{
+"name": "V59_ashan_wide_c3",
+"loc": [
+-32,
+42,
+52
+],
+"target": [
+-66,
+37,
+34
+],
+"lens": 32,
+"scene_time": "night",
+"lamps_state": "before",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"lights": true,
+"note": "v59 (T-646): תיקון V59_ashan_wide_c (פינה שחורה tl – צל הדרום של האולם) – הוזז צפונה; המערכה הגדולה ועמוד העשן (תמיד ב,ד; יומא כא,ב; אבות ה,ה)"
+}
+]
