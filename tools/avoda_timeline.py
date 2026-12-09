@@ -107,8 +107,8 @@ C.flag('B1', 'סדר התחנות זהה ל-avoda_path', [s['n'] for s in ST] ==
 C.flag('B2', 'תרומת הדשן לפני עלות השחר', T['trumat_hadeshen'][1] <= 0, 'מסתיימת ' + rel(T['trumat_hadeshen'][1]), None, 'יומא א,ח; תמיד א,ב')
 C.flag('B3', 'השחיטה אחרי ברקאי', T['shechita'][0] >= T['barkai'][0], 'השחיטה ' + rel(T['shechita'][0]), None, 'תמיד ג,ב; יומא ג,א')
 C.flag('B4', 'השחיטה אחרי קול השער', T['shechita'][0] >= T['shaar_heichal'][1], 'השער: %s; השחיטה: %s' % (rel(T['shaar_heichal'][1]), rel(T['shechita'][0])), None, 'תמיד ג,ז')
-ab = ['shechita', 'hatava5', 'hatava2', 'ketoret', 'evarim_mizbeach', 'nesachim']   # T-440: רמב"ם ו,ג
-C.flag('B5', 'רמב"ם ו,ג: דם התמיד ← חמש נרות ← שתי נרות ← קטורת ← אברים ← נסכים (אביי – דעה אחרת)', all(T[ab[i]][1] <= T[ab[i + 1]][0] for i in range(len(ab) - 1)),
+ab = ['shechita', 'hatava5', 'ketoret', 'hatava2', 'evarim_mizbeach', 'birkat_kohanim', 'nesachim']   # T-440: רמב"ם ו,ג; T-465/T-478: ו,ד–ה
+C.flag('B5', 'רמב"ם ו,ג–ה: דם התמיד ← חמש נרות ← קטורת ← שתי נרות ← אברים ← ברכת כהנים ← נסכים (אביי ומשנה תמיד ו–ז – דעה אחרת)', all(T[ab[i]][1] <= T[ab[i + 1]][0] for i in range(len(ab) - 1)),
        ' ← '.join('%.0f' % T[k][0] for k in ab) + ' (דקות אחרי עלות השחר)', None, 'רמב"ם תמידין ומוספין ו,ג; יומא לג,א (אביי – דעה אחרת)')
 C.flag('B6', 'סוף העבודה לפני ארבע שעות', T['shir'][1] < FOUR_HOURS, 'שיר הלוים מסתיים ' + rel(T['shir'][1]), None, 'עדויות ו,א; ברכות כז,א')
 zr = next(s for s in ST if s['key'] == 'zrika')

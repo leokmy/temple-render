@@ -160,21 +160,22 @@ ST = [
  dict(key='maalot', title='עולים במעלות האולם', phase='קודם הקטורת',
       what='מתחילים לעלות במעלות האולם; הזוכים בדישון מזבח הפנימי ובמנורה מקדימים לפניהם.',
       src=['תמיד ו,א'], entry='ulam', where=(ctr(maal)[0], ctr(maal)[1] - 6.0, 40), zone='maalot'),
- dict(key='hatava2', title='הטבת שתי נרות', phase='קודם הקטורת', figure='none',
-      what='הזוכה במנורה נכנס ומטיב את שתי הנרות הנותרות – אחר דם התמיד וקודם לקטורת.',
-      src=['יומא לג,א (אביי)', 'תמיד ו,א'], entry='menorah',
-      where=(O['even'][1][0] + 0.8, ctr(men)[1] + 1.0, 30), zone='heichal', abaye=['hatava2']),
+ # T-465+T-478 (לילה כג): רמב"ם ו,ד – הקטורת ואחר כך הטבת שתי הנרות; ו,ה – האברים ואחר כך ברכת כהנים (משנה תמיד ו–ז, אביי – דעה אחרת)
  dict(key='ketoret', title='הקטרת הקטורת על מזבח הזהב', phase='הקטורת', figure='none',
       what='הזוכה בקטורת צובר את הגחלים במחתה על מזבח הזהב ומקטיר; העם פורשים מן האולם ומבין האולם ולמזבח.',
       src=['שמות ל,ז', 'תמיד ו,ב–ג', 'יומא לג,א (אביי)', RAMBAM6], entry='ketoret',
       where=(mz[1][0] + 1.5, ctr(mz)[1] - 1.0, 30), zone='heichal', abaye=['ketoret']),
- dict(key='birkat_kohanim', title='ברכת כהנים על מעלות האולם', phase='אחר הקטורת',
-      what='באים ועומדים על מעלות האולם ומברכים את העם ברכה אחת; במקדש – בשם המפורש.',
-      src=['תמיד ז,ב', 'סוטה ז,ו'], entry='birkat_kohanim', where=(maal[1][0] - 3.0, ctr(maal)[1] + 4.0, 40), zone='maalot'),
+ dict(key='hatava2', title='הטבת שתי נרות', phase='אחר הקטורת', figure='none',
+      what='הזוכה במנורה נכנס ומטיב את שתי הנרות הנותרות – אחר הקטורת, כרמב"ם (תמידין ומוספין ו,ד).',
+      src=['רמב"ם תמידין ומוספין ו,ד', 'יומא יד,ב (חכמים)', 'תמיד ו,א (דעה אחרת)', 'יומא לג,א (אביי – דעה אחרת)'], entry='menorah',
+      where=(O['even'][1][0] + 0.8, ctr(men)[1] + 1.0, 30), zone='heichal', abaye=['hatava2']),
  dict(key='evarim_mizbeach', title='העלאת האברים, המנחה והחביתין', phase='אחר הקטורת',
       what='מעלים את האברים מן הכבש למזבח ומקטירים; אחריהם המנחה והחביתין (לפי סדר אביי).',
       src=['תמיד ז,ג', 'יומא לג,א (אביי)', RAMBAM6], entry='mizbeach',
       where=(ALT[0] - 6.0, ALT[1] + 8.0, 40), zone='altar_top', abaye=['evarim', 'mincha', 'chavitin']),
+ dict(key='birkat_kohanim', title='ברכת כהנים על מעלות האולם', phase='אחר העלאת האברים',
+      what='באים ועומדים על מעלות האולם ומברכים את העם ברכה אחת; במקדש – בשם המפורש.',
+      src=['תמיד ז,ב', 'סוטה ז,ו'], entry='birkat_kohanim', where=(maal[1][0] - 3.0, ctr(maal)[1] + 4.0, 40), zone='maalot'),
  dict(key='nesachim', title='ניסוך היין – קרן מערבית דרומית', phase='אחר הקטורת',
       what='עולה בכבש לנסך וחוזר על עקביו – שלא כדרך כל העולים, שעולים דרך ימין ויורדים דרך שמאל; הסגן מניף בסודרין, ובן ארזא מקיש בצלצל.',  # T-323: זבחים ו,ג
       src=['תמיד ז,ג', 'זבחים ו,ג', 'יומא לג,א (אביי)', 'סוכה ד,ט (הספלים במערב המזבח)'], entry='mizbeach',
@@ -185,7 +186,7 @@ ST = [
 ]
 # T-440 (לילה כ): סדר הרמב"ם (תמידין ומוספין ו,ג – "ואחר שזורקין… מטיב… חמש הנרות"; כרבנן ביומא יד,ב–טו,א): דם התמיד ← חמש נרות.
 # דעה אחרת – אבא שאול/אביי (יומא לג,א): חמש נרות ← דם התמיד. השם ABAYE נשמר לתאימות; data/decision_lamps_order.md
-ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'hatava2', 'ketoret', 'evarim', 'mincha', 'chavitin', 'nesachim']
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'ketoret', 'hatava2', 'evarim', 'mincha', 'chavitin', 'nesachim']
 
 ZONES = dict(
     azara=lambda p: (in_box2(p, O['ezratKohanim']) or in_box2(p, O['ezratIsr'])) and not in_ulam(p) and not in_heichal(p) and not in_dvir(p),
@@ -217,7 +218,7 @@ idx = [seq.index(t) if t in seq else None for t in ABAYE]
 order_ok = None not in idx and idx == sorted(idx)
 C.flag('ABAYE', 'סדר המערכה (רמב"ם ו; אביי – חוץ מהטבת חמש נרות) נשמר (12 שלבים)', order_ok, ' ← '.join(ABAYE) if order_ok else 'סדר שגוי: %s' % seq, None, 'יומא לג,א')
 k5, kd, k2, kk = [next(s['n'] for s in ST if t in s.get('abaye', [])) for t in ('hatava5', 'dam_tamid', 'hatava2', 'ketoret')]
-C.flag('MENORA', 'דם התמיד ← הטבת חמש נרות ← הטבת שתי נרות ← קטורת (רמב"ם ו,ג–ד)', kd < k5 < k2 < kk, 'תחנות %d ← %d ← %d ← %d' % (kd, k5, k2, kk), None, 'רמב"ם תמידין ומוספין ו,ג; יומא יד,ב–טו,א (רבנן); אביי – דעה אחרת')
+C.flag('MENORA', 'דם התמיד ← הטבת חמש נרות ← קטורת ← הטבת שתי נרות (רמב"ם ו,ג–ד)', kd < k5 < kk < k2, 'תחנות %d ← %d ← %d ← %d' % (kd, k5, kk, k2), None, 'רמב"ם תמידין ומוספין ו,ג; יומא יד,ב–טו,א (רבנן); אביי – דעה אחרת')
 zr = next(s for s in ST if s['key'] == 'zrika')
 C.flag('NODAM', 'הזריקה – טקסט בלבד: אין מצלמה, אין דימוי, אין סימון בשרטוט', not zr['show'] and zr['where'] is None, 'show=%s, where=%s' % (zr['show'], zr['where']), None, 'החלטת מיכאל: אין דם')
 

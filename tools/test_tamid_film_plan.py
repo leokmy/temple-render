@@ -49,7 +49,10 @@ case('"דם התמיד" בקריינות', lambda s, p: p['rows'][20].update(nar
 case('"הדם" בכתובית', lambda s, p: p['overlays'][0].update(text='זריקת הדם'), ['N-dam'])
 case('"קודם", "אדם", "דמות" – לא דם', lambda s, p: p['rows'][3]['card'].update(line='קודם לכן אדם בדמות'), [])
 case('שוט מאוחר לפני מוקדם (סדר תמיד)', lambda s, p: swap(s, 'TF_04_', 'TF_02_'), ['O1'])
-case('קטורת לפני הטבת חמש נרות (אביי)', lambda s, p: swap(s, 'TF_22_ketoret_a', 'TF_15_hatava5_a'), ['O1', 'O2', 'O3'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
+case('קטורת לפני הטבת חמש נרות', lambda s, p: swap(s, 'TF_21_ketoret_a', 'TF_15_hatava5_a'), ['O1', 'O2', 'O3'])
+# T-465/T-478 (לילה כג): סדר אבא שאול/המשנה – הטבת שתי נרות לפני הקטורת, וברכת כהנים לפני האברים – נגד הרמב"ם ו,ד–ה
+case('הטבת שתי נרות לפני הקטורת (אבא שאול, לא כרמב"ם ו,ד)', lambda s, p: swap(s, 'TF_22_hatava2_a', 'TF_21_ketoret_a'), ['O1', 'O2', 'O3'])
+case('ברכת כהנים לפני העלאת האברים (משנה ז,ב, לא כרמב"ם ו,ה)', lambda s, p: swap(s, 'TF_24_birkat_kohanim_a', 'TF_23_evarim_mizbeach_a'), ['O1', 'O3b'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
 case('שחיטה לפני פתיחת השער', lambda s, p: swap(s, 'TF_13_shechita_a', 'TF_11_shaar_heichal_a'), ['O1', 'O4'])
 def add_zrika(s, p):
     i = next(k for k, x in enumerate(s) if x['name'] == 'TF_13_shechita_b'); s.insert(i + 1, dict(s[i], name='TF_14_zrika_a'))

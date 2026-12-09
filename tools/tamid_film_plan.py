@@ -28,7 +28,8 @@ from drawlib import Checks, open_model, argv_get, model_version
 
 # T-440 (לילה כ): סדר הרמב"ם (תמידין ומוספין ו,ג – "ואחר שזורקין… מטיב… חמש הנרות"; כרבנן ביומא יד,ב–טו,א): דם התמיד ← חמש נרות.
 # דעה אחרת – אבא שאול/אביי (יומא לג,א): חמש נרות ← דם התמיד. השם ABAYE נשמר לתאימות; data/decision_lamps_order.md
-ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'hatava2', 'ketoret',
+# T-465/T-478 (לילה כג): רמב"ם ו,ד – הקטורת ואחר כך הטבת שתי הנרות; ו,ה – האברים ואחר כך ברכת כהנים (אבא שאול/אביי ומשנה תמיד ו–ז – דעה אחרת)
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'ketoret', 'hatava2',
          'evarim', 'mincha', 'chavitin', 'nesachim']
 TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4}
 RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_time', 'interior', 'fire_ok', 'hide', 'cut', 'clip_start',
@@ -157,14 +158,17 @@ def check_order(shots, stations, C, label='', plan=None):
     ok = idx == sorted(idx)
     C.flag('O2', pre + 'סדר המערכה – רמב"ם ו (אביי, ובהטבת חמש נרות – כרבנן; %d מתוך 12 שלבים בסרט)' % len(idx), ok, ' ← '.join(t for t in tags if t in ABAYE) if ok else 'סדר שגוי: %s' % tags,
            None, 'יומא לג,א')
-    # חמש נרות ← דם התמיד ← שתי נרות ← קטורת
+    # T-465/T-478: חמש נרות ← קטורת ← שתי נרות (רמב"ם ו,ד); אברים ← ברכת כהנים (רמב"ם ו,ה)
     key_first = {}
     for i, (_, st) in enumerate(seq): key_first.setdefault(st['key'], i)
-    k = [key_first.get(x) for x in ('hatava5', 'hatava2', 'ketoret')]
+    k = [key_first.get(x) for x in ('hatava5', 'ketoret', 'hatava2')]
     if None not in k:
-        C.flag('O3', pre + 'הטבת חמש נרות ← שתי נרות ← קטורת', k[0] < k[1] < k[2], 'מקומות %s' % k, None, 'יומא לג,א; יומא יד,ב–טו,א')
+        C.flag('O3', pre + 'הטבת חמש נרות ← קטורת ← שתי נרות (רמב"ם ו,ד)', k[0] < k[1] < k[2], 'מקומות %s' % k, None, 'רמב"ם תמידין ומוספין ו,ד; יומא יד,ב (חכמים); יומא לג,א – דעה אחרת')
     else:
-        C.flag('O3', pre + 'הטבת חמש נרות ← שתי נרות ← קטורת', True, 'לא כל השלבים ברשימה (%s)' % k, status='INFO')
+        C.flag('O3', pre + 'הטבת חמש נרות ← קטורת ← שתי נרות (רמב"ם ו,ד)', True, 'לא כל השלבים ברשימה (%s)' % k, status='INFO')
+    kb = [key_first.get(x) for x in ('evarim_mizbeach', 'birkat_kohanim')]
+    if None not in kb:
+        C.flag('O3b', pre + 'העלאת האברים ← ברכת כהנים (רמב"ם ו,ה)', kb[0] < kb[1], 'מקומות %s' % kb, None, 'רמב"ם תמידין ומוספין ו,ה; משנה תמיד ז,ב–ג – דעה אחרת')
     # אין שחיטה לפני ברקאי וקול השער
     ksh = key_first.get('shechita')
     if ksh is not None:
@@ -223,10 +227,10 @@ def check_lamps(plan, C):
     seq = [order.index(r['lamps_state']) for r in rows]
     mono = all(a <= b for a, b in zip(seq, seq[1:]))
     sh = [r['shot'] for r in rows if r['station_key'] == 'shechita' and r['lamps_state'] != 'before']   # T-440: השחיטה לפני הטבת חמש (רמב"ם ו,ג)
-    k2 = [r['shot'] for r in rows if r['station_key'] == 'ketoret' and r['lamps_state'] != '7of7']
+    k2 = [r['shot'] for r in rows if r['station_key'] == 'ketoret' and r['lamps_state'] != '5of7']   # T-465: הקטורת לפני הטבת שתיים (רמב"ם ו,ד)
     ok = bool(rows) and mono and not sh and not k2
-    C.flag('L1', 'מצב הנרות לפי סדר הרמב"ם (דם התמיד ← חמש ← שתיים ← קטורת)', ok,
-           '%d שוטים; בשחיטה – לפני ההטבה (רמב"ם ו,ג), מן הקטורת 7/7' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
+    C.flag('L1', 'מצב הנרות לפי סדר הרמב"ם (דם התמיד ← חמש ← קטורת ← שתיים)', ok,
+           '%d שוטים; בשחיטה – לפני ההטבה (רמב"ם ו,ג), בקטורת 5/7, אחרי הטבת שתיים 7/7 (ו,ד)' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
            None, 'יומא לג,א; תמיד ג,ט; ו,א (לא אומת)')
 
 

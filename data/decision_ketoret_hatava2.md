@@ -37,3 +37,6 @@
 2. להחליף את תחנות 21 ו-22 בקבצים data/avoda_path.json, data/avoda_timeline.json, data/tamid_film_plan.json, data/animatic_t407_timeline.json, data/narration_tamid_v1.json ו-narration_schedule, data/sound_map_cues.json, data/route_track_tamid.json וב-shots/tamid_film_v1.json. ההחלפה כוללת את הסדר, את השעון ואת מילות הקישור בקריינות ("ואחר כך").
 3. להריץ tools/rambam_order.py --strict, tools/tamid_continuity.py ו-narration_sync. כולם צריכים לעבור ב-PASS עם 0 הפרות.
 4. בסיור, גרסה 39: להחליף את סדר התחנות ולהציג תג "מחלוקת" בהטבת שתי הנרות.
+
+## ביצוע (סוכן א, לילה כג, 9.12.2026)
+T-465 ו-T-478 בוצעו: 19 המגרפה ← 20 מעלות האולם ← 21 הקטורת ← 22 הטבת שתי הנרות ← 23 העלאת האברים ← 24 ברכת כהנים ← 25 הניסוך ← 26 השיר, בקבצים avoda_path, avoda_timeline, tamid_film_plan, animatic_t407_timeline, sound_map_cues, route_track_tamid ו-shots/tamid_film_v1 (השוטים שונו לשמות TF_21_ketoret, TF_22_hatava2, TF_23_evarim_mizbeach, TF_24_birkat_kohanim; המצלמות לא השתנו; בשוטי הקטורת lamps_state=5of7). ב-rambam_order_tamid נוספו R11 (ketoret ← hatava2), R12 (magrefa ← ketoret) ו-R13 (evarim_mizbeach ← birkat_kohanim, רמב"ם ו,ה; הדעה האחרת: משנה תמיד ז,ב–ג). rambam_order --strict: 13 אילוצים, 0 הפרות; tamid_continuity: PASS, בלי FAIL ובלי WARN.
