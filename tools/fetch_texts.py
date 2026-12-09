@@ -11,6 +11,7 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Deuteronomy', 'I_Kings', 'Ezekiel', 'I_Chronicles', 'Mishnah_Berakhot', 'Mishnah_Pesachim', 'Mishnah_Sotah',
          'Mishnah_Eduyot', 'Mishnah_Rosh_Hashanah', 'Mishneh_Torah,_Entering_the_Sanctuary', 'Mishneh_Torah,_Sacrificial_Procedure']
 TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
+START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 def get(ref):
     u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + '?lang=he&context=0&pad=0&commentary=0'
@@ -37,7 +38,7 @@ for b in BOOKS:
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['chapters']))
 for b in TALMUD:
     if only and b not in only: continue
-    d = {'ref': b, 'dafs': {}, 'versions': []}; miss = 0; n = 2
+    d = {'ref': b, 'dafs': {}, 'versions': []}; miss = 0; n = START.get(b, 2)
     while miss < 4 and n < 200:
         for s in 'ab':
             j = get(f'{b}.{n}{s}')
