@@ -17,6 +17,8 @@
 #   סדר הקדימות: "exposure" מפורש > "scene_time" > קידומת שם (S09/FIRE) > "auto" לפי גובה השמש בפריים (מעל 8° – ‎-4 כמו קודם).
 #   שדה רשות "lamps_state" (T-393, מודל v50 ומעלה): before | hatava5 | 5of7 | hatava2 | 7of7 – מצב שבעת הנרות לפי סדר אביי
 #   (יומא לג,א; תמיד ג,ט; ו,א): נר שטרם הוטב – להבה קטנה ואור עמום (sc['lamps_spec']: dim_scale, dim_energy, two). בלי השדה – כל השבע במלואן.
+#   שדה רשות "lights": true (T-539, לילה כו) – נשמר <name>_lights.json: מקורות האש מן המודל (המערכות, אבוקות, נרות) –
+#   u/v בפריים, z, גלוי/מוסתר (tools/blender_depth.fire_lights); live_shot מעביר אותם ל-firelight במקום האיתור לפי צבע.
 #   שדה רשות "depth": true (T-461, לילה כב) – אחרי הרינדור נשמר גם <name>_depth.npy (מרחק לאורך ציר המצלמה; NaN = שמיים)
 #   בהטלת קרניים (tools/blender_depth.ray_depth) עם אותן הסתרות/חיתוך, ברזולוציה נמוכה ("depth_w"/"depth_h", ברירת מחדל 320×180),
 #   כך שפריים החווה הופך לשוט חי ב-build_trailer --live (still_to_motion) עם עומק אמיתי. רק למצלמה חופשית (loc/target).
@@ -231,6 +233,14 @@ for sh in mine:
         print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
+    if sh.get('lights') and 'loc' in sh:      # T-539: מקורות האש מן המודל ל-firelight (במקום איתור לפי צבע)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import blender_depth as BD
+        BD._vis_for_shot({})
+        LT = BD.fire_lights(sc, dict(sh, lens=cd.lens), W, H)
+        json.dump(dict(shot=sh['name'], w=W, h=H, lens=cd.lens, lights=LT), open(os.path.join(OUT, sh['name'] + '_lights.json'), 'w'),
+                  ensure_ascii=False, indent=1)
+        print('lights %s %d (%d גלויים)' % (sh['name'], len(LT), sum(1 for x in LT if x['visible'])), flush=True)
     if (sh.get('depth') or sh.get('masks')) and 'loc' in sh:      # T-461 / T-484
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import blender_depth as BD, numpy as np

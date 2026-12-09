@@ -1006,7 +1006,7 @@ def get_depth(spec, img):
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
                 red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0, firelight_amp=FIRELIGHT_AMP,
-                firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True):
+                firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -1046,7 +1046,10 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             rep['flames_bad'].append((-1, n0))      # תמונת המקור עצמה – לא 7
     fl_maps = []
     if 'firelight' in fx:            # T-534: מפות האור – בחלל המקור, נעות עם המצלמה כשכבות (ערוצים נוספים)
-        fl_src = firelight_sources(fm, img, disp, max_n=int(firelight_src_max))
+        if firelight_src:
+            fl_src = [dict(s_) for s_ in firelight_src][:int(firelight_src_max)]; rep['firelight_from'] = 'model'
+        else:
+            fl_src = firelight_sources(fm, img, disp, max_n=int(firelight_src_max)); rep['firelight_from'] = 'color'
         fl_maps = firelight_maps(disp, fl_src, fm)
         firelight_amp, fl_pred = firelight_autolimit(img, fl_maps, firelight_amp) if fl_maps else (firelight_amp, 0.0)
         rep['firelight_amp'] = round(firelight_amp, 4)

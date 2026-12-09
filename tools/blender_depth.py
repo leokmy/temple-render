@@ -68,6 +68,47 @@ def ray_depth(sc, sh, W=480, H=270, dg=None, masks=None):
     return (D, M) if masks else D
 
 
+# T-539 (סוכן א, לילה כו): מקורות האש מן המודל – לא לפי צבע. קידומות העצמים: המערכה הגדולה, מערכת הקטורת,
+# מערכת קיום האש (fire__volume_T104_*; רמב"ם תמידין ומוספין ב,ה), אבוקות (avuka_flame*), נרות המנורה (menorah_flames_n*).
+FIRE_KINDS = (('fire__volume_T104_gedolah', 'maaracha_gedola', 1.0), ('fire__volume_T104_ketoret', 'maaracha_ketoret', 0.6),
+              ('fire__volume_T104_kiyum', 'maaracha_kiyum', 0.5), ('avuka_flame', 'avuka', 0.45), ('menorah_flames_n', 'ner', 0.2))
+FIRE_OCC = ('fire__', 'avuka_', 'menorah_flames', 'makom_hadeshen')    # עצם שהקרן פוגעת בו ליד האש – אינו מסתיר
+
+
+def fire_lights(sc, sh, W=1280, H=720, dg=None):
+    """רשימת מקורות האש הגלויים לשוט: name, kind, rel, u/v (0..1 בפריים המלא), z (מרחק לאורך ציר המצלמה, אמות),
+    wu (רוחב יחסי בפריים), visible (קרן מן המצלמה אל מרכז האש אינה נחסמת). מניח שהסצנה כבר במצב השוט."""
+    import bpy
+    from mathutils import Vector
+    if dg is None: dg = bpy.context.evaluated_depsgraph_get()
+    loc = Vector(sh['loc']); fwd = (Vector(sh['target']) - loc).normalized()
+    q = fwd.to_track_quat('-Z', 'Y'); right = q @ Vector((1, 0, 0)); up = q @ Vector((0, 1, 0))
+    lens = float(sh.get('lens', 35)); hw = 36.0 / 2 / lens; hh = hw * H / W
+    def proj(p):
+        v = p - loc; z = v.dot(fwd)
+        if z <= 0.05: return None
+        return ((v.dot(right) / z / hw + 1) / 2, (1 - v.dot(up) / z / hh) / 2, z)
+    out = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.hide_render or not o.visible_get(): continue
+        kind = next(((k, r) for pre, k, r in FIRE_KINDS if o.name.startswith(pre)), None)
+        if not kind: continue
+        cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        ctr = sum(cs, Vector()) / 8
+        pc = proj(ctr)
+        if pc is None: continue
+        us = [pp[0] for pp in (proj(c) for c in cs) if pp]
+        if not (-0.05 <= pc[0] <= 1.05 and -0.05 <= pc[1] <= 1.05): continue
+        dist = (ctr - loc).length; d = (ctr - loc).normalized()
+        hit, hp, _n, _i, ob, _m = sc.ray_cast(dg, loc, d, distance=dist)
+        nm = getattr(ob, 'original', ob).name if (hit and ob is not None) else ''
+        vis = (not hit) or (hp - loc).length >= dist * 0.9 or nm.startswith(FIRE_OCC)
+        out.append(dict(name=o.name, kind=kind[0], rel=kind[1], u=round(pc[0], 4), v=round(pc[1], 4), z=round(pc[2], 3),
+                        wu=round(max(us) - min(us), 4) if us else 0.0, visible=bool(vis), blocker='' if vis else nm))
+    out.sort(key=lambda s: (-s['rel'], s['z']))
+    return out
+
+
 def _vis_for_shot(sh):
     """הסתרות של השוט – כמו ב-render_frames.py (hide/show); ray_cast רואה עצמים הגלויים בתצוגה."""
     import bpy

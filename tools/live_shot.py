@@ -178,6 +178,34 @@ def clip_source(c, frames_dir):
     return os.path.join(d, c['frame'] + '.jpg')
 
 
+def model_lights(c, frames_dir, depth_dir, disp, w, h):
+    """T-539 (סוכן א, לילה כו): מקורות האש מן המודל – <frame>_lights.json (render_frames "lights": true) – ממופים
+    לחיתוך של prep_image (crop ואז 16:9). רק גלויים ובתוך התמונה. d – ה-disparity של התמונה במקום המקור."""
+    if 'frame' not in c or c.get('firelight_model') is False: return None
+    for d in (depth_dir, c.get('frames_dir', frames_dir)):
+        p = os.path.join(d, c['frame'] + '_lights.json')
+        if os.path.exists(p): break
+    else:
+        return None
+    L = json.load(open(p, encoding='utf-8'))
+    fw, fh = float(L.get('w', w)), float(L.get('h', h))
+    x0, y0, x1, y1 = c.get('crop') or (0, 0, 1, 1)
+    cw, ch = (x1 - x0) * fw, (y1 - y0) * fh; r = w / h
+    if cw / ch > r: ox, oy, cw = (cw - ch * r) / 2, 0.0, ch * r
+    else: ox, oy, ch = 0.0, (ch - cw / r) / 2, cw / r
+    out = []
+    for s in L.get('lights', []):
+        if not s.get('visible'): continue
+        x = ((s['u'] - x0) * fw - ox) / cw * w; y = ((s['v'] - y0) * fh - oy) / ch * h
+        if not (0 <= x < w and 0 <= y < h): continue
+        out.append(dict(x=float(x), y=float(y), d=float(disp[int(y), int(x)]), w=max(float(s.get('wu', 0)) * fw / cw * w, 4.0),
+                        rel=float(s.get('rel', 1.0)), name=s.get('name', ''), kind=s.get('kind', '')))
+    if not out: return None
+    top = max(s['rel'] for s in out)
+    for s in out: s['rel'] = s['rel'] / top
+    return out
+
+
 def clip_depth_spec(c, depth_dir):
     dp = c.get('depth', 'auto')
     if dp == 'auto':
@@ -238,6 +266,9 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
             if pflames and pinfo.get('menorah') is not None and 'flame_box' in params:
                 kw['flame_box'] = tuple(pinfo['menorah'])     # לילה כד: ספירת הנרות בתיבת המנורה בלבד – לא במסכת הכהנים המאוחדת (K13: 8)
         if lens_o is not None: kw['lens'] = lens_o
+        if 'firelight' in fx and 'firelight_src' in params:
+            ml = model_lights(c, frames_dir, depth_dir, disp, w, h)
+            if ml: kw['firelight_src'] = ml
         if c.get('firelight_src_max') and 'firelight_src_max' in params: kw['firelight_src_max'] = int(c['firelight_src_max'])   # T-535 (לילה כו)
         rep = {}
         if 'report' in params: kw['report'] = rep
@@ -260,7 +291,7 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
                  smoke_tilt_max=round(float(rep.get('smoke_tilt_max', 0) or 0), 2), smoke_column=rep.get('smoke_column'),
                  firelight_expo_max=round(float(rep.get('firelight_expo_max', 0) or 0), 4),
                  firelight_protect_hf=round(float(rep.get('firelight_protect_hf', 0) or 0), 5),
-                 firelight_sources=rep.get('firelight_sources'), firelight_amp=rep.get('firelight_amp'),
+                 firelight_sources=rep.get('firelight_sources'), firelight_amp=rep.get('firelight_amp'), firelight_from=rep.get('firelight_from'),
                  kohanim=pinfo.get('kohanim'), kohanim_mask=pinfo.get('kohanim_mask'), menorah_found=pinfo.get('menorah_found'),
                  menorah_manual=bool(pinfo.get('menorah_manual')),
                  src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],
