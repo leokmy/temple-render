@@ -10,6 +10,10 @@
   "II_Chronicles",
   "I_Chronicles",
   "I_Kings",
+  "I_Samuel",
+  "Isaiah",
+  "Job",
+  "Lamentations",
   "Leviticus",
   "Megillah",
   "Menachot",
@@ -47,18 +51,16 @@
   "Zevachim"
  ],
  "summary": {
-  "אומת": 552,
-  "פרשן – לא נבדק": 110,
+  "אומת": 582,
+  "פרשן – לא נבדק": 113,
   "אומת (כתיב)": 116,
-  "אין טקסט": 5,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "by_source": {
   "entries": {
-   "אומת": 329,
-   "פרשן – לא נבדק": 108,
-   "אומת (כתיב)": 59,
-   "אין טקסט": 5
+   "אומת": 359,
+   "פרשן – לא נבדק": 111,
+   "אומת (כתיב)": 59
   },
   "data/lashon_verified.json": {
    "אומת": 223,
@@ -875,7 +877,7 @@
    "file": "entries/birkat_kohanim.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ז,ב",
-   "quote": "באו ועמדו על מעלות האולם",
+   "quote": "באו ועמדו על מעלות האולם. עמדו הראשונים לדרום אחיהם הכהנים, וחמשה כלים בידם",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
@@ -888,13 +890,78 @@
    "file": "entries/birkat_kohanim.json",
    "path": "chain/3/quote_short",
    "ref": "סוטה ז,ו",
-   "quote": "במדינה אומרים אותה שלש ברכות, ובמקדש ברכה אחת",
+   "quote": "במדינה כהנים נושאים את ידיהן כנגד כתפיהן, ובמקדש על גבי ראשיהן",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/4/quote_short",
+   "ref": "סוטה ז,ו",
+   "quote": "רבי יהודה אומר, אף כהן גדול מגביה ידיו למעלה מן הציץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוטה ז,ו"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/5/quote_short",
+   "ref": "סוטה לח,א",
+   "quote": "״כה תברכו את בני ישראל״ — בשם המפורש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/6/quote_short",
+   "ref": "סוטה מ,ב",
+   "quote": "מנין שאין עונין ״אמן״ במקדש — שנאמר: ״קומו ברכו את ה׳ אלהיכם מן העולם עד העולם״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.40b",
+    "url": "https://www.sefaria.org/Sotah.40b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה מ,ב"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/7/quote_short",
+   "ref": "תענית טז,ב",
+   "quote": "והן עונין אחריו: ״ברוך שם כבוד מלכותו לעולם ועד״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Taanit.16b",
+    "url": "https://www.sefaria.org/Taanit.16b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תענית טז,ב"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/8/quote_short",
+   "ref": "תמידין ומוספין ו,ה",
+   "quote": "ואחר שמעלין את האיברים. מתחילין אלו שעל מעלות האולם ומברכין ברכת כהנים ברכה אחת בשם המפרש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ה"
    }
   },
   {
@@ -1659,6 +1726,141 @@
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, פנחס, מאמר מ, פסקה ג (רכד:) – תרגום עברי",
+   "quote": "אִם זָכוּ - הָיָה יוֹרֵד כְּאַרְיֵה שֶׁל אֵשׁ לֶאֱכֹל הַקָּרְבָּנוֹת",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) – תרגום עברי",
+   "quote": "וְנִרְאֶה כְּמוֹ אַרְיֵה גָּדוֹל רוֹבֵץ עַל הַקָּרְבָּן",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא א,ט",
+   "quote": "והקטיר הכהן את הכל המזבחה עלה אשה ריח ניחוח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.9",
+    "url": "https://www.sefaria.org/Leviticus.1.9?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ט"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא א,יג",
+   "quote": "והקריב הכהן את הכל והקטיר המזבחה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.13",
+    "url": "https://www.sefaria.org/Leviticus.1.13?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,יג"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/2/quote_short",
+   "ref": "תמיד ד,ג",
+   "quote": "הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,ג"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ה,ב",
+   "quote": "חדשים עם ישנים באו והפיסו, מי מעלה אברים מן הכבש למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.5.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ה,ב"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד ז,ג",
+   "quote": "הושיט לו הראשון הראש והרגל, וסמך עליהן וזרקן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא כו,א",
+   "quote": "והרביעי: חדשים עם ישנים — מי מעלה אברים מן הכבש למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26a",
+    "url": "https://www.sefaria.org/Yoma.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,א"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא לג,א",
+   "quote": "וקטורת קודם לאברים, ואברים למנחה, ומנחה לחביתין, וחביתין לנסכין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/7/quote_short",
+   "ref": "תמידין ומוספין ד,ח",
+   "quote": "הפיס הרביעי מתקבצין כלן ומפיסין לידע מי מעלה איברים מן הכבש למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ד,ח"
+   }
+  },
+  {
+   "file": "entries/haalaat_haevarim.json",
+   "path": "chain/8/quote_short",
+   "ref": "תמידין ומוספין ו,ה",
+   "quote": "ואחר כך מעלה זה שזכה באיברים את האיברים מן הכבש למזבח. ואחר שמעלין את האיברים. מתחילין אלו שעל מעלות האולם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ה"
    }
   },
   {
@@ -2530,6 +2732,158 @@
    }
   },
   {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, אמור, מאמר מט, פסקה יא (קו:) – תרגום עברי",
+   "quote": "מֹשֶׁה, עַד כָּאן אֵינְךְ כְּדַאי לְהִשְׁתַּמֵּשׁ בִּכְבוֹדִי שַׁל נְעָלֶיךְ",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/0/quote_short",
+   "ref": "שמות ג,ה",
+   "quote": "של נעליך מעל רגליך כי המקום אשר אתה עומד עליו אדמת קדש הוא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.3.5",
+    "url": "https://www.sefaria.org/Exodus.3.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות ג,ה"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/1/quote_short",
+   "ref": "זבחים ב,א",
+   "quote": "יושב, עומד על גבי כלים, על גבי בהמה, על גבי רגלי חברו, פסל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.2.1",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.2.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ב,א"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/2/quote_short",
+   "ref": "ברכות ט,ה",
+   "quote": "לא יכנס להר הבית במקלו, ובמנעלו, ובפנדתו, ובאבק שעל רגליו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Berakhot.9.5",
+    "url": "https://www.sefaria.org/Mishnah_Berakhot.9.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ברכות ט,ה"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/3/quote_short",
+   "ref": "זבחים כד,א",
+   "quote": "מה כלי שרת – לא יהא דבר חוצץ בינו לבין כלי שרת, אף רצפה – לא יהא דבר חוצץ בינו לבין הרצפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.24a",
+    "url": "https://www.sefaria.org/Zevachim.24a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים כד,א"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/4/quote_short",
+   "ref": "זבחים כד,א",
+   "quote": "כל שאילו ינטל הכלי ותנטל האבן, יכול לעמוד על רגלו אחת ויעבוד – עבודתו כשירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.24a",
+    "url": "https://www.sefaria.org/Zevachim.24a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים כד,א"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/5/quote_short",
+   "ref": "זבחים כד,א",
+   "quote": "לעולם פשיטא ליה דעד ארעית תהומא קדיש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.24a",
+    "url": "https://www.sefaria.org/Zevachim.24a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים כד,א"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/6/quote_short",
+   "ref": "שקלים ה,א",
+   "quote": "בן אחיה על חולי מעים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ה,א"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/7/quote_short",
+   "ref": "בית הבחירה ז,ב",
+   "quote": "לא יכנס אדם להר הבית במקלו או במנעל שברגליו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,ב"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/8/quote_short",
+   "ref": "כלי המקדש י,ו",
+   "quote": "מלמד שלא יהיה דבר חוצץ בין בשרו לבגדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש י,ו"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/9/quote_short",
+   "ref": "כלי המקדש י,ח",
+   "quote": "כרך על בשרו בגד שלא במקום בגדים כגון שכרכו על אצבעו או על עקבו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש י,ח"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/10/quote_short",
+   "ref": "תמידין ומוספין ו,ג",
+   "quote": "ואף על פי שהמלח חוצץ בין רגליהם ובין הכבש הואיל ואין ההולכה הזאת עבודה אינן חוששין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ג"
+   }
+  },
+  {
    "file": "entries/kolot_yericho.json",
    "path": "chain/0/quote_short",
    "ref": "תמיד ג,ח",
@@ -2736,10 +3090,11 @@
    "ref": "איוב לח,לו",
    "quote": "אוֹ מִי נָתַן לַשֶּׂכְוִי בִינָה",
    "result": {
-    "status": "אין טקסט",
-    "books": [
-     "Job"
-    ]
+    "status": "אומת",
+    "sefaria": "Job.38.36",
+    "url": "https://www.sefaria.org/Job.38.36?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "איוב לח,לו"
    }
   },
   {
@@ -2748,10 +3103,11 @@
    "ref": "ישעיה כב,יז",
    "quote": "הִנֵּה יְהוָה מְטַלְטֶלְךָ טַלְטֵלָה גָּבֶר",
    "result": {
-    "status": "אין טקסט",
-    "books": [
-     "Isaiah"
-    ]
+    "status": "אומת",
+    "sefaria": "Isaiah.22.17",
+    "url": "https://www.sefaria.org/Isaiah.22.17?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ישעיה כב,יז"
    }
   },
   {
@@ -3959,10 +4315,11 @@
    "ref": "ישעיה יב,ג",
    "quote": "וּשְׁאַבְתֶּם־מַ֖יִם בְּשָׂשׂ֑וֹן מִמַּעַיְנֵ֖י הַיְשׁוּעָֽה",
    "result": {
-    "status": "אין טקסט",
-    "books": [
-     "Isaiah"
-    ]
+    "status": "אומת",
+    "sefaria": "Isaiah.12.3",
+    "url": "https://www.sefaria.org/Isaiah.12.3?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ישעיה יב,ג"
    }
   },
   {
@@ -4350,10 +4707,11 @@
    "ref": "שמואל א טו,ד",
    "quote": "וַיְשַׁמַּע שָׁאוּל אֶת־הָעָם וַיִּפְקְדֵם בַּטְּלָאִים",
    "result": {
-    "status": "אין טקסט",
-    "books": [
-     "I_Samuel"
-    ]
+    "status": "אומת",
+    "sefaria": "I_Samuel.15.4",
+    "url": "https://www.sefaria.org/I_Samuel.15.4?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמואל א טו,ד"
    }
   },
   {
@@ -5576,10 +5934,11 @@
    "ref": "איכה ב,ח",
    "quote": "וַיַּאֲבֶל חֵל וְחוֹמָה יַחְדָּו אֻמְלָלוּ",
    "result": {
-    "status": "אין טקסט",
-    "books": [
-     "Lamentations"
-    ]
+    "status": "אומת",
+    "sefaria": "Lamentations.2.8",
+    "url": "https://www.sefaria.org/Lamentations.2.8?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "איכה ב,ח"
    }
   },
   {

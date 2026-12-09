@@ -1,0 +1,285 @@
+{
+ "tool": "narration_gpt_seq_v1",
+ "task": "T-458 (קריינות לרצף), לילה כב",
+ "by": "סוכן ג – מקורות וקריינות (לילה כב, 9.12.2026)",
+ "for": "shots/gpt_tamid_seq_v1.json – הרצף הפוטוריאליסטי 'תמיד של שחר' (תמונות GPT)",
+ "rules": "משפט אחד קצר לכל שוט, בחלון השוט (התחלה = סכום (dur − xfade) של השוטים הקודמים, xfade 1.0 ש' כמו ב-tools/gpt_sequence.py) ועד 2.3 מילים לשנייה; offset – השהיה מתחילת השוט (קול חזק שאסור שיישמע מתחת לקריינות: השער הגדול 93.9 בפסקול). כל משפט עם מקור; quote – הלשון שנאמרת כפי שהיא במקור, ונבדקת ב-tools/narration_gpt_seq.py מול data/texts (verify_quote). אין בקול: דם, זורק, זריקה, שחיטה, שוחט. הזריקה אינה בסרט (כרטיס טקסט בלבד, החלטת מיכאל).",
+ "wps": 2.3,
+ "xfade": 1.0,
+ "lines": [
+  {
+   "img": "K08_moked",
+   "text": "בבית המוקד – וזקני בית אב ישנים שם, ומפתחות העזרה בידם.",
+   "offset": 0.6,
+   "quotes": [
+    {
+     "ref": "תמיד א,א",
+     "quote": "וזקני בית אב ישנים שם, ומפתחות העזרה בידם",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he"
+    }
+   ],
+   "entry_id": "beit_hamoked",
+   "words": 10,
+   "start": 0.6,
+   "end": 4.95
+  },
+  {
+   "img": "K09_payis",
+   "text": "הממונה בא ודופק עליהם: מי שטבל – יבוא ויפיס.",
+   "offset": 0.4,
+   "quotes": [
+    {
+     "ref": "תמיד א,ב",
+     "quote": "הממנה בא ודופק עליהם",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he"
+    },
+    {
+     "ref": "תמיד א,ב",
+     "quote": "מי שטבל יבא ויפיס",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he"
+    }
+   ],
+   "entry_id": "payis",
+   "words": 8,
+   "start": 7.4,
+   "end": 10.88
+  },
+  {
+   "img": "K05_kitot",
+   "text": "ושתי אבוקות של אור בידם; ונחלקו לשתי כיתות, ובודקין את העזרה.",
+   "offset": 0.4,
+   "quotes": [
+    {
+     "ref": "תמיד א,ג",
+     "quote": "ושתי אבוקות של אור בידם ... ונחלקו לשתי כתות",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he"
+    }
+   ],
+   "entry_id": "kitot",
+   "words": 11,
+   "start": 13.9,
+   "end": 18.68
+  },
+  {
+   "img": "K10_kiyor",
+   "text": "אומרים לו: הזהר שמא תגע בכלי, עד שתקדש ידיך ורגליך מן הכיור.",
+   "offset": 0.3,
+   "quotes": [
+    {
+     "ref": "תמיד א,ד",
+     "quote": "הזהר שמא תגע בכלי, עד שתקדש ידיך ורגליך מן הכיור",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he"
+    }
+   ],
+   "entry_id": "kiyor",
+   "words": 12,
+   "start": 20.3,
+   "end": 25.52
+  },
+  {
+   "img": "K11_trumat_hadeshen",
+   "text": "אין אדם נכנס עמו, ולא נר בידו – אלא מהלך לאור המערכה.",
+   "offset": 0.5,
+   "quotes": [
+    {
+     "ref": "תמיד א,ד",
+     "quote": "אין אדם נכנס עמו, ולא נר בידו, אלא מהלך לאור המערכה",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he"
+    }
+   ],
+   "entry_id": "trumat_hadeshen",
+   "words": 11,
+   "start": 27.0,
+   "end": 31.78
+  },
+  {
+   "img": "K02_mizbeach",
+   "text": "סידר המערכה הגדולה מזרחה – ולא נצחה הרוח את עמוד העשן.",
+   "offset": 0.5,
+   "quotes": [
+    {
+     "ref": "תמיד ב,ד",
+     "quote": "סדר המערכה גדולה מזרחה",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.2.4?lang=he"
+    },
+    {
+     "ref": "אבות ה,ה",
+     "quote": "ולא נצחה הרוח את עמוד העשן",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Pirkei_Avot.5.5?lang=he"
+    }
+   ],
+   "entry_id": "maarachot",
+   "words": 10,
+   "start": 34.0,
+   "end": 38.35
+  },
+  {
+   "img": "K06_barkai",
+   "text": "הרואה אומר: ברקאי! האיר פני כל המזרח עד שבחברון? והוא אומר: הין.",
+   "offset": 0.4,
+   "quotes": [
+    {
+     "ref": "תמיד ג,ב",
+     "quote": "הרואה אומר, ברקאי ... האיר פני כל המזרח",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he"
+    },
+    {
+     "ref": "תמיד ג,ב",
+     "quote": "והוא אומר, הין",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he"
+    }
+   ],
+   "note": "\"האיר פני כל המזרח\" – לשון מתיא בן שמואל במשנה; כך נוהג הסרט, כמו ביומא ג,א.",
+   "entry_id": "barkai",
+   "words": 12,
+   "start": 40.4,
+   "end": 45.62
+  },
+  {
+   "img": "K12_shaar_heichal",
+   "text": "ומיריחו היו שומעין קול שער הגדול שנפתח.",
+   "offset": 3.4,
+   "quotes": [
+    {
+     "ref": "תמיד ג,ח",
+     "quote": "מיריחו היו שומעין קול שער הגדול שנפתח",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he"
+    }
+   ],
+   "note": "offset 3.4 – אחרי קול השער בפסקול (93.9; השוט מתחיל ב-audio_at 91.5).",
+   "entry_id": "shaar_haheichal",
+   "words": 7,
+   "start": 50.4,
+   "end": 53.44
+  },
+  {
+   "img": "K03_menora",
+   "text": "לאור המנורה, הכהן שבהיכל מטיב חמש נרות – ויוצא.",
+   "offset": 0.5,
+   "quotes": [
+    {
+     "ref": "רמב\"ם תמידין ומוספין ו,ג",
+     "quote": "מטיב זה שבהיכל חמש נרות ויוצאין",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he"
+    }
+   ],
+   "note": "הכותרת אומרת \"אחר הזריקה\" – הקול אינו מזכיר אותה.",
+   "entry_id": "hatavat_hanerot",
+   "words": 8,
+   "start": 54.5,
+   "end": 57.98
+  },
+  {
+   "img": "K13_ketoret",
+   "text": "לא היה המקטיר מקטיר עד שהממנה אומר לו: הקטר. פרשו העם, והקטיר.",
+   "offset": 0.4,
+   "quotes": [
+    {
+     "ref": "תמיד ו,ג",
+     "quote": "לא היה המקטיר מקטיר עד שהממנה אומר לו, הקטר",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he"
+    },
+    {
+     "ref": "תמיד ו,ג",
+     "quote": "פרשו העם, והקטיר",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he"
+    }
+   ],
+   "entry_id": "ketoret",
+   "words": 12,
+   "start": 60.9,
+   "end": 66.12
+  },
+  {
+   "img": "K07_nikanor",
+   "text": "חמש עשרה מעלות, כנגד חמש עשרה מעלות שבתהלים, שעליהן הלוים אומרים בשיר.",
+   "offset": 0.3,
+   "quotes": [
+    {
+     "ref": "מידות ב,ה",
+     "quote": "כנגד חמש עשרה מעלות שבתהלים, שעליהן הלוים אומרים בשיר",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he"
+    }
+   ],
+   "entry_id": "chamesh_esre_maalot",
+   "words": 12,
+   "start": 67.8,
+   "end": 73.02
+  },
+  {
+   "img": "K04_duchan",
+   "text": "תקעו והריעו ותקעו; והקיש בן ארזא בצלצל, ודברו הלוים בשיר.",
+   "offset": 0.2,
+   "quotes": [
+    {
+     "ref": "תמיד ז,ג",
+     "quote": "תקעו והריעו ותקעו ... והקיש בן ארזא בצלצל, ודברו הלוים בשיר",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he"
+    }
+   ],
+   "note": "השיר בפסקול נכנס ב-174.6 (1.6 ש' לתוך השוט) – להנמיך את הפסקול מתחת לקול (ducking).",
+   "entry_id": "shir_shel_yom",
+   "words": 10,
+   "start": 73.7,
+   "end": 78.05
+  }
+ ],
+ "pending": [
+  {
+   "img": "K14_birkat_kohanim",
+   "for": "סוכן ה – ההפקה מחדש של K14 (בלי פסלים ובלי כבש בתמונה); מקומה ברצף: אחרי K13 (קטורת) ולפני K07/K04 – סדר הרמב\"ם (תמידין ומוספין ו,ה: ברכת כהנים אחרי הקטרת האיברים, לפני הנסכים והשיר).",
+   "suggested_dur": 8.5,
+   "title": "ברכת כהנים על מעלות האולם",
+   "subtitle": "ובמקדש ... על גבי ראשיהן",
+   "subtitle_src": "סוטה ז,ו; תמיד ז,ב",
+   "text": "באו ועמדו על מעלות האולם, וברכו את העם ברכה אחת; ובמקדש – ידיהם על גבי ראשיהן.",
+   "offset": 0.4,
+   "quotes": [
+    {
+     "ref": "תמיד ז,ב",
+     "quote": "באו ועמדו על מעלות האולם",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he"
+    },
+    {
+     "ref": "תמיד ז,ב",
+     "quote": "וברכו את העם ברכה אחת",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he"
+    },
+    {
+     "ref": "סוטה ז,ו",
+     "quote": "ובמקדש ... על גבי ראשיהן",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he"
+    },
+    {
+     "ref": "תמיד ז,ב",
+     "quote": "ובמקדש על גבי ראשיהן",
+     "lashon": "אומת",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he"
+    }
+   ],
+   "image_constraints": "כהנים מגבם, ידיים מורמות מעל הראש (ולא כהן גדול – שאינו מגביה למעלה מן הציץ); בלי פנים מזוהות; בלי פסלים ובלי דמויות מכונפות; הכבש אינו בתמונה (מידות ג,ג – בדרום המזבח).",
+   "entry_id": "birkat_kohanim",
+   "words": 15,
+   "subtitle_lashon": "אומת"
+  }
+ ]
+}
