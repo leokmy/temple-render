@@ -10,7 +10,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ap = argparse.ArgumentParser()
 ap.add_argument('--imgs'); ap.add_argument('--fonts'); ap.add_argument('--lut'); ap.add_argument('--out')
 ap.add_argument('--audio', default='assets/audio/temp_track_v2.m4a')
+ap.add_argument('--live', action='store_true', help='T-460: כל שוט מן מנוע "תמונה חיה" (still_to_motion.py) במקום zoompan')
+ap.add_argument('--shots', default='shots/gpt_teaser_v2_live.json', help='רשימת השוטים למצב --live')
+ap.add_argument('--jobs', type=int, default=2)
 A = ap.parse_args()
+if A.live:
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from gpt_teaser_live import run_live
+    run_live(A); raise SystemExit(0)
 W, H, FPS, D, X = 1920, 1080, 25, 7.0, 1.0   # משך שוט ומעבר
 MED = A.fonts + '/vilna-medium.ttf'
 # (קובץ, כותרת, מקור, תנועה, אש?)

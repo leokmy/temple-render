@@ -1,0 +1,130 @@
+# -*- coding: utf-8 -*-
+"""T-460 – טיזר GPT v2 "חי" (סוכן ה – במאי GPT, לילה כב, 9.12.2026).
+במקום zoompan על שקופית (gpt_teaser.py v1), כל שוט מופק במנוע "תמונה חיה" tools/still_to_motion.py:
+פרלקסה 2.5D לפי עומק MiDaS, הבהוב אש מקומי, גצים, עשן, קרני אור, אבק ורעד יד – לפי מפת אפקטים לכל תמונה
+(shots/gpt_teaser_v2_live.json). בתמונות המנורה (K03, K13) – fire_soft: הבהוב עדין עם רצפה 0.9, כך שאף נר
+מן השבעה אינו נעלם; אם המנוע תומך ב---protect menorah (T-462) – גם המנורה עצמה מוקפאת.
+אחר כך: כותרת BA Vilna (ריווח 0.2) עם מקור, מעברי עמעום, כרטיס סיום, ופסקול temp_track_v2 שהשיר נופל על שוט הדוכן.
+ה-LUT מוחל פעם אחת – בתוך still_to_motion. התמונות עצמן אינן במאגר (work/gpt, מן הדרייב תיקייה 04).
+שימוש:
+  python3 -I tools/gpt_teaser.py --live --imgs work/gpt --fonts work/fonts --lut work/temple_film.cube \
+      --shots shots/gpt_teaser_v2_live.json --out work/t460/T-460_gpt_teaser_v2_live.mp4
+"""
+import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W, H, FPS = 1280, 720, 25
+
+
+def _track(d, t, f, x, y, fill, shadow=None):
+    trk = 0.2 * f.size
+    for ch in t:
+        wd = d.textlength(ch, font=f, direction='rtl', features=['-kern'])
+        x -= wd
+        if shadow is not None: shadow.text((x + 2, y + 2), ch, font=f, fill=(0, 0, 0, 190))
+        d.text((x, y), ch, font=f, fill=fill)
+        x -= trk
+    return x
+
+
+def _width(d, t, f):
+    return sum(d.textlength(ch, font=f, direction='rtl', features=['-kern']) for ch in t) + 0.2 * f.size * (len(t) - 1)
+
+
+def title_png(med, txt, src, path):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    y = H - 140
+    for t, size, a in ((txt, 38, 255), (src, 23, 210)):
+        f = ImageFont.truetype(med, size)
+        _track(d, t, f, W - 74, y, (245, 236, 214, a), ds)
+        y += size * 1.55
+    Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3)), im).save(path)
+
+
+def end_png(med, lines, path):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 255)); d = ImageDraw.Draw(im)
+    for i, (t, s) in enumerate(lines):
+        f = ImageFont.truetype(med, s)
+        x = (W + _width(d, t, f)) / 2
+        _track(d, t, f, x, H / 2 - 60 + i * 95, (236, 214, 160, 255))
+    im.convert('RGB').save(path)
+
+
+def run_live(A):
+    cfg = json.load(open(A.shots, encoding='utf-8'))
+    shots = cfg['shots']; X = float(cfg.get('xfade', 1.0))
+    med = os.path.join(A.fonts, 'vilna-medium.ttf')
+    tmp = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(tmp, exist_ok=True)
+    s2m = os.path.join(HERE, 'still_to_motion.py')
+    helptxt = subprocess.run([sys.executable, '-I', s2m, '--help'], capture_output=True, text=True).stdout
+    has_protect = '--protect' in helptxt
+
+    def one(i):
+        sh = shots[i]; key = sh['img'] + ('_crop' if sh.get('crop') else '')
+        raw = f'{tmp}/raw_{key}.mp4'; out = f'{tmp}/s{i:02d}.mp4'
+        src = f"{A.imgs}/{sh['img']}.png"
+        if sh.get('crop'):     # חיתוך (שברים 0–1) – להוציא מן הפריים פרט שנפסל (למשל שולחן בלי לחם הפנים)
+            im = Image.open(src); x0, y0, x1, y1 = sh['crop']
+            src = f'{tmp}/{key}.png'
+            im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height))).save(src)
+        if not os.path.exists(raw):
+            cmd = [sys.executable, '-I', s2m, '--img', src, '--depth', 'midas',
+                   '--move', sh['move'], '--amp', str(sh.get('amp', 1.0)), '--fx', ','.join(sh['fx']),
+                   '--dur', str(sh['dur']), '--seed', str(i + 3), '--out', raw]
+            if A.lut: cmd += ['--lut', A.lut]
+            if sh.get('rays_src'): cmd += ['--rays_src', sh['rays_src']]
+            if sh.get('protect') and has_protect: cmd += ['--protect', sh['protect']]
+            r = subprocess.run(cmd)
+            if r.returncode and '--protect' in cmd:    # המנורה לא אותרה/לא נספרו 7 – בלי הקפאה, ההבהוב נשאר fire_soft
+                print('protect נכשל ב-%s – בלי הקפאה' % key, flush=True)
+                k = cmd.index('--protect'); cmd = cmd[:k] + cmd[k + 2:]; r = subprocess.run(cmd)
+            if r.returncode: raise SystemExit('still_to_motion נכשל: ' + key)
+            print(' '.join(cmd[2:]), flush=True)
+        tp = f'{tmp}/t{i:02d}.png'; title_png(med, sh['title'], sh['src'], tp)
+        D = sh['dur']
+        fc = (f"[1:v]format=rgba,fade=in:st=0.8:d=0.8:alpha=1,fade=out:st={D-1.6}:d=0.8:alpha=1[tt];"
+              f"[0:v][tt]overlay=0:0,format=yuv420p[v]")
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', raw, '-loop', '1', '-t', str(D), '-i', tp,
+                        '-filter_complex', fc, '-map', '[v]', '-t', str(D), '-c:v', 'libx264', '-preset', 'veryfast',
+                        '-crf', '17', out], check=True)
+        print('שוט', i + 1, sh['img'], 'מוכן', flush=True)
+        return out
+
+    with ThreadPoolExecutor(max(1, A.jobs)) as ex:
+        parts = list(ex.map(one, range(len(shots))))
+    ec = f'{tmp}/end.png'
+    end_png(med, [('בית המקדש השני', 56), ('תמונות מפתח: GPT · תנועה ואור: מנוע "תמונה חיה" · מידות והכרעה: לפי המקורות', 21)], ec)
+    END = 4.0
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-loop', '1', '-t', str(END), '-i', ec, '-vf',
+                    f'fps={FPS},fade=in:st=0:d=1,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', f'{tmp}/end.mp4'], check=True)
+    parts.append(f'{tmp}/end.mp4')
+    durs = [s['dur'] for s in shots] + [END]
+    ins = sum([['-i', p] for p in parts], []); fc = ''; last = '[0:v]'; off = 0.0; starts = [0.0]
+    for j in range(1, len(parts)):
+        off += durs[j - 1] - X; starts.append(off)
+        fc += f"{last}[{j}:v]xfade=transition=fade:duration={X}:offset={off:.2f}[x{j}];"; last = f'[x{j}]'
+    total = off + durs[-1]
+    cue_i = next((k for k, s in enumerate(shots) if s.get('song_cue')), len(shots) - 1)
+    a0 = float(cfg.get('song_at', 174.5)) - starts[cue_i] - 0.5        # השיר נכנס עם שוט הדוכן
+    a0 = max(a0, 0.0)
+    fc += f"[{len(parts)}:a]atrim={a0:.2f}:{a0+total:.2f},asetpts=PTS-STARTPTS,afade=in:d=1.5,afade=out:st={total-3}:d=3[a]"
+    subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *ins, '-i', A.audio, '-filter_complex', fc,
+                    '-map', last, '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-c:a', 'aac',
+                    '-b:a', '160k', '-movflags', '+faststart', A.out], check=True)
+    # גיליון מגע: פריים מאמצע כל שוט
+    sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; tiles = []
+    for k, st in enumerate(starts[:-1]):
+        fp = f'{tmp}/mid{k:02d}.jpg'
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', f'{st + durs[k] / 2:.2f}', '-i', A.out,
+                        '-frames:v', '1', fp], check=True)
+        tiles.append(fp)
+    cols = 4; rows = (len(tiles) + cols - 1) // cols; tw, th = 480, 270
+    cs = Image.new('RGB', (cols * tw, rows * th), (0, 0, 0))
+    for k, fp in enumerate(tiles):
+        cs.paste(Image.open(fp).resize((tw, th)), ((k % cols) * tw, (k // cols) * th))
+    cs.save(sheet, quality=88)
+    print(json.dumps({'out': A.out, 'contact': sheet, 'seconds': round(total, 2), 'shots': len(shots),
+                      'protect_menorah': has_protect, 'mid_frames': tiles}, ensure_ascii=False))
