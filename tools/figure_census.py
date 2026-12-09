@@ -46,6 +46,21 @@ INSTR = {'chatzotzra': ('חצוצרות', 2, 120, 'ערכין ב,ה; 120 – ר�
 
 
 # ---------------- איסוף ----------------
+def face_relief(o, off):
+    """T-346: תבליט הפנים – בפס הראש (0.45–0.05 מתחת לראש הגוף), בחצי הקדמי (‎-y): ביצה לפי תיבת הראש, והפרש האחוזונים 95–10
+    של הרדיוס המנורמל. פנים מפוסלים (אף, גבות, פה) – ‎≥0.15; ראש חלק (v47) – ‎<0.1."""
+    import math as _m
+    vs = [o.matrix_world @ v.co - off for v in o.data.vertices]
+    if not vs: return None
+    zt = max(v.z for v in vs); band = [v for v in vs if zt - 0.45 <= v.z <= zt - 0.05]
+    if len(band) < 20: return None
+    lo = [min(v[i] for v in band) for i in range(3)]; hi = [max(v[i] for v in band) for i in range(3)]
+    c = [(a + b) / 2 for a, b in zip(lo, hi)]; r = [max(1e-4, (b - a) / 2) for a, b in zip(lo, hi)]
+    rn = sorted(_m.sqrt(sum(((v[i] - c[i]) / r[i]) ** 2 for i in range(3))) for v in band if v.y < c[1] - 0.3 * r[1] and abs(v.z - c[2]) < 0.6 * r[2])
+    if len(rn) < 10: return None
+    return round(rn[int(0.95 * (len(rn) - 1))] - rn[int(0.10 * (len(rn) - 1))], 3)
+
+
 def gather_bpy(blend):
     """פותח את המודל לקריאה בלבד ומחזיר {'bounds': {בסיס: [x0,x1,y0,y1,z0,z1]}, 'figures': [...], 'protos': {...}}."""
     import bpy
@@ -64,16 +79,17 @@ def gather_bpy(blend):
     protos = {}
     for c in bpy.data.collections:
         if not c.name.startswith(('kohen_', 'levi_')): continue
-        off = c.instance_offset; zs = []; items = []; eyes = 0
+        off = c.instance_offset; zs = []; items = []; eyes = 0; relief = None
         for o in c.all_objects:
             if o.type != 'MESH': continue
+            if o.name.startswith('body_') and relief is None: relief = face_relief(o, off)
             bb = [o.matrix_world @ Vector(v) - off for v in o.bound_box]
             if o.name.startswith('eye_'): eyes += 1
             held = o.name.startswith(('t164_', 't166_', 'log', 'avuka_'))
             if not held: zs += [p.z for p in bb]          # הגובה – בלי הכלי שבידיים (האבוקה מתנשאת מעל הראש)
             if held:
                 items.append(dict(name=o.name.split('.')[0], y=round(sum(p.y for p in bb) / 8, 3), x=round(sum(p.x for p in bb) / 8, 3)))
-        if zs: protos[c.name] = dict(z0=round(min(zs), 3), z1=round(max(zs), 3), items=items, eyes=eyes)
+        if zs: protos[c.name] = dict(z0=round(min(zs), 3), z1=round(max(zs), 3), items=items, eyes=eyes, face_relief=relief)
     figs = []
     for o in bpy.data.objects:
         if o.type == 'EMPTY' and o.instance_collection and o.name.startswith(('kohen_', 'levi_')) and not o.hide_render:
@@ -330,8 +346,16 @@ def checks(data, stations, table, reg):
     # F14 עיניים
     eyes = sorted(k for k, p in P.items() if p.get('eyes'))
     used = sorted({f['col'] for f in figs if f['col'] in eyes})
-    add('F14', 'INFO' if used else 'PASS', 'בלי פנים מזוהות', ('עיניים נקודתיות ב-%d פרוטוטיפים (%s) – לבדוק בתקריב' % (len(used), ', '.join(used[:4]) + ('…' if len(used) > 4 else ''))) if used else 'אין עיניים',
-        'החלטת מיכאל (בלי פנים מזוהות)')
+    usedc = sorted({f['col'] for f in figs})
+    rel = {k: P[k].get('face_relief') for k in usedc if P.get(k, {}).get('face_relief') is not None}
+    sculpt = sorted(k for k, v in rel.items() if v >= 0.15)
+    if rel:   # T-346: בדיקת גאומטריה – תבליט הפנים בגוף אב-הטיפוס
+        add('F14', 'FAIL' if sculpt else 'PASS', 'בלי פנים מזוהות – ראש חלק',
+            ('פנים מפוסלים (תבליט ‎≥0.15): ' + ', '.join('%s %.2f' % (k, rel[k]) for k in sculpt)) if sculpt else
+            'תבליט הפנים ‎<0.15 בכל %d אבות-הטיפוס (מרבי %.2f)' % (len(rel), max(rel.values())), 'החלטת מיכאל (בלי פנים מזוהות); T-346')
+    else:
+        add('F14', 'INFO' if used else 'PASS', 'בלי פנים מזוהות', ('עיניים נקודתיות ב-%d פרוטוטיפים (%s) – לבדוק בתקריב' % (len(used), ', '.join(used[:4]) + ('…' if len(used) > 4 else ''))) if used else 'אין עיניים',
+            'החלטת מיכאל (בלי פנים מזוהות)')
     return res, sta
 
 
