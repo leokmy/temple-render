@@ -226,7 +226,10 @@
      "by": "דפוס המשנה, מידות ה,ג"
     }
    ],
-   "entry": "lishchot_haazara",
+   "entry": [
+    "lishchot_haazara",
+    "beit_haparvah"
+   ],
    "model": [
     "parvah"
    ],
