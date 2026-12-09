@@ -1,7 +1,7 @@
 {
  "tool": "route_minimap",
  "title": "מסלול הכהן – תמיד של שחר (מפה מונפשת)",
- "model": "v42",
+ "model": "v43",
  "timing": "suggested",
  "film_seconds": 177.43999999999994,
  "units": "אמות; x מזרח +, y צפון +; זמנים בשניות הסרט",
@@ -52,14 +52,14 @@
    "zone": "azara",
    "kind": "ground",
    "pos": [
-    -39.0,
-    -14.37
+    -95.0,
+    104.37
    ],
    "start": 7.64,
    "end": 18.59,
-   "walk_end": 12.09,
-   "walk_need": 0.0,
-   "length": 200.1,
+   "walk_end": 9.31,
+   "walk_need": 1.67,
+   "length": 75.1,
    "legs": [
     {
      "kind": "ground",
@@ -69,16 +69,8 @@
        100.75
       ],
       [
-       -108.75,
-       95.75
-      ],
-      [
-       -53.25,
-       53.25
-      ],
-      [
-       -38.75,
-       -14.25
+       -94.75,
+       104.25
       ]
      ]
     }
@@ -86,7 +78,7 @@
    "minute": -57,
    "scene_time": "night",
    "marker": "kohen",
-   "transition": "cut"
+   "transition": "walk"
   },
   {
    "n": 4,
@@ -105,20 +97,16 @@
    ],
    "start": 18.59,
    "end": 30.41,
-   "walk_end": 20.1,
-   "walk_need": 1.51,
-   "length": 68.2,
+   "walk_end": 20.66,
+   "walk_need": 2.07,
+   "length": 93.0,
    "legs": [
     {
      "kind": "ground",
      "pts": [
       [
-       -38.75,
-       -14.25
-      ],
-      [
-       -79.75,
-       -11.25
+       -94.75,
+       104.25
       ],
       [
        -94.75,
@@ -346,14 +334,14 @@
    "zone": "azara",
    "kind": "ground",
    "pos": [
-    -36.0,
-    -14.37
+    -92.0,
+    104.37
    ],
    "start": 51.66,
    "end": 59.22,
-   "walk_end": 53.66,
-   "walk_need": 2.0,
-   "length": 89.8,
+   "walk_end": 55.44,
+   "walk_need": 0.0,
+   "length": 172.1,
    "legs": [
     {
      "kind": "kevesh_down",
@@ -384,8 +372,20 @@
        -11.5
       ],
       [
-       -35.75,
-       -14.25
+       -79.75,
+       -11.25
+      ],
+      [
+       -80.25,
+       -10.75
+      ],
+      [
+       -88.25,
+       19.75
+      ],
+      [
+       -91.75,
+       104.25
       ]
      ]
     }
@@ -393,7 +393,7 @@
    "minute": -15,
    "scene_time": "night",
    "marker": "kohen",
-   "transition": "walk"
+   "transition": "cut"
   },
   {
    "n": 10,
@@ -411,24 +411,16 @@
    ],
    "start": 59.22,
    "end": 77.91,
-   "walk_end": 63.86,
-   "walk_need": 0.0,
-   "length": 208.8,
+   "walk_end": 61.13,
+   "walk_need": 1.91,
+   "length": 86.1,
    "legs": [
     {
      "kind": "ground",
      "pts": [
       [
-       -35.75,
-       -14.25
-      ],
-      [
-       -53.25,
-       53.25
-      ],
-      [
-       -108.75,
-       95.75
+       -91.75,
+       104.25
       ],
       [
        -177.75,
@@ -440,7 +432,7 @@
    "minute": 0.0,
    "scene_time": "dawn",
    "marker": "kohen",
-   "transition": "cut"
+   "transition": "walk"
   },
   {
    "n": 11,
@@ -732,14 +724,14 @@
    "zone": "azara",
    "kind": "ground",
    "pos": [
-    -41.0,
-    -14.37
+    -97.0,
+    104.37
    ],
    "start": 115.95,
    "end": 124.73,
-   "walk_end": 116.94,
-   "walk_need": 0.99,
-   "length": 44.4,
+   "walk_end": 118.88,
+   "walk_need": 2.93,
+   "length": 131.9,
    "legs": [
     {
      "kind": "kevesh_down",
@@ -766,8 +758,20 @@
        -11.5
       ],
       [
-       -40.75,
-       -14.25
+       -79.75,
+       -11.25
+      ],
+      [
+       -80.25,
+       -10.75
+      ],
+      [
+       -88.25,
+       19.75
+      ],
+      [
+       -96.75,
+       104.25
       ]
      ]
     }
@@ -792,16 +796,28 @@
    ],
    "start": 124.73,
    "end": 130.55,
-   "walk_end": 126.51,
-   "walk_need": 1.78,
-   "length": 80.0,
+   "walk_end": 127.64,
+   "walk_need": 0.0,
+   "length": 183.5,
    "legs": [
     {
      "kind": "ground",
      "pts": [
       [
-       -40.75,
-       -14.25
+       -96.75,
+       104.25
+      ],
+      [
+       -88.25,
+       19.25
+      ],
+      [
+       -80.25,
+       -10.75
+      ],
+      [
+       -79.75,
+       -11.25
       ],
       [
        -67.0,
@@ -834,7 +850,7 @@
    "minute": 58.0,
    "scene_time": "morning",
    "marker": "kohen",
-   "transition": "walk"
+   "transition": "cut"
   },
   {
    "n": 19,

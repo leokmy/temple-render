@@ -218,6 +218,11 @@ for z in zs[1:]:
     r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-z)<1e-3 and v.x>-27.99]; rr.append(max(r)-min(r))
 ok=max(rr)<0.01; fails+=not ok; print(('PASS' if ok else 'FAIL'),'Nikanor steps round (each step a half circle on the gate axis)',round(max(rr),4),'| Middot 2,5 "כחצי גורן עגולה"')
 r=[_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-zs[-1])<1e-3 and v.x>-27.99]; chk('top Nikanor step spans the gate opening (radius = 10/2)',min(r),5.0,'Middot 2,3 (gate 10 wide); T-099a')
+# v44: shelach (tread depth) of each of the 15 steps = 1/2 amah (Middot 2,3 "ושלחה חצי אמה"; Rambam BH 6,2; M143)
+_rad=[max(_m.hypot(v.x+28,v.y-45) for v in vs if abs(v.z-z)<1e-3 and v.x>-27.99) for z in zs[1:]]
+_tr=[round(a-b,3) for a,b in zip(_rad,_rad[1:])]
+ok=len(_tr)==14 and all(abs(t-0.5)<0.01 for t in _tr); fails+=not ok
+print(('PASS' if ok else 'FAIL'),'15 steps: shelach (tread) of each step 1/2 amah',sorted(set(_tr)),'| Middot 2,3; Rambam BH 6,2 (M143)')
 # --- round 25 (T-160/T-161/T-162: Heichal vessels v25; 1 unit = 1 amah, tefach = 1/6) ---
 def islands(nm):
     me=bpy.data.objects[nm].data; par=list(range(len(me.vertices)))
