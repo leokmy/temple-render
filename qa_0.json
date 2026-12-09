@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T108_1_S01_0.1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.2,
+  "clipped": 0.0,
+  "crushed": 0.12,
+  "std": 51.2,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "T108_6a_K_kevesh_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 42.6,
+  "levels": 58,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

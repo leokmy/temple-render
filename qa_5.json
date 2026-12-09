@@ -1,0 +1,18 @@
+[
+ {
+  "file": "T108_4_T101_S04_move.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 161.9,
+  "clipped": 0.0,
+  "crushed": 1.05,
+  "std": 43.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
