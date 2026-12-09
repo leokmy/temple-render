@@ -1,0 +1,41 @@
+{
+ "shot": "V54_trumat_maaracha",
+ "w": 1280,
+ "h": 720,
+ "lens": 32.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.6059,
+   "v": 0.5262,
+   "z": 48.671,
+   "wu": 0.1872,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.2764,
+   "v": 0.4846,
+   "z": 40.554,
+   "wu": 0.0747,
+   "visible": false,
+   "blocker": "mizbeach__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.3868,
+   "v": 0.567,
+   "z": 54.948,
+   "wu": 0.0403,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  }
+ ]
+}

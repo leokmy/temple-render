@@ -1,0 +1,19 @@
+{
+ "shot": "V54_moked_yeshenim_high",
+ "w": 1280,
+ "h": 720,
+ "lens": 16.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.5265,
+   "v": 0.2342,
+   "z": 16.733,
+   "wu": 0.0359,
+   "visible": false,
+   "blocker": "moked_medura_haze"
+  }
+ ]
+}

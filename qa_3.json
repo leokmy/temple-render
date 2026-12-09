@@ -1,0 +1,48 @@
+[
+ {
+  "file": "V54_kitot_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 55.0,
+  "clipped": 0.01,
+  "crushed": 0.0,
+  "std": 29.2,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V54_kitot_wide_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 3.9,
+  "clipped": 1.53,
+  "crushed": 98.47,
+  "std": 31.3,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (4)",
+   "פיקסלים שחורים 98.5%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 1.5%"
+  ],
+  "ok": false
+ }
+]

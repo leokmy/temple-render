@@ -1,0 +1,19 @@
+{
+ "shot": "V54_kitot_wide",
+ "w": 1280,
+ "h": 720,
+ "lens": 16.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.4005,
+   "v": 0.228,
+   "z": 42.195,
+   "wu": 0.016,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  }
+ ]
+}
