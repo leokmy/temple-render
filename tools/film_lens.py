@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""film_lens.py (T-465, הממציא, לילה כב) – "עדשה ואוויר": שכבת צילום קולנועית מונחית-עומק לפריימי רינדור ולתמונות GPT.
+"""film_lens.py (T-470, הממציא, לילה כב) – "עדשה ואוויר": שכבת צילום קולנועית מונחית-עומק לפריימי רינדור ולתמונות GPT.
 
 למה: פריים Blender ב-32 דגימות נראה "חד בכל מקום, בלי אוויר" – כמו מודל, לא כמו מקום. מצלמת קולנוע אמיתית רואה אחרת:
   haze  – פרספקטיבה אווירית: האוויר בין המצלמה לרחוק (עשן המערכה, אבק העזרה, אובך הבוקר) מבהיר ומרכך את הרחוק,
@@ -102,8 +102,9 @@ def focus(col, disp, f, coc_max, keep=None, levels=(0, 1.2, 2.5, 4.2, 6.5, 9.5))
 
 def bloom(col, amt):
     h, w = col.shape[:2]
-    hi = np.clip(col - 0.72, 0, None)
-    b = cv2.GaussianBlur(hi, (0, 0), w * 0.006) * 0.6 + cv2.GaussianBlur(hi, (0, 0), w * 0.025) * 0.9
+    hi = cv2.resize(np.clip(col - 0.72, 0, None), (w // 4, h // 4), interpolation=cv2.INTER_AREA)   # רבע רזולוציה – מהיר
+    b = cv2.GaussianBlur(hi, (0, 0), w * 0.0015) * 0.6 + cv2.GaussianBlur(hi, (0, 0), w * 0.00625) * 0.9
+    b = cv2.resize(b, (w, h), interpolation=cv2.INTER_LINEAR)
     tint = np.array([0.80, 0.93, 1.0], np.float32)                  # BGR: כתום-חם, לא אדום (T-464)
     return col + b * amt * 2.2 * tint
 
@@ -146,7 +147,7 @@ def main(argv=None):
     import argparse
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import still_to_motion as S
-    ap = argparse.ArgumentParser(description='film_lens – עדשה ואוויר לפריים בודד (T-465)')
+    ap = argparse.ArgumentParser(description='film_lens – עדשה ואוויר לפריים בודד (T-470)')
     ap.add_argument('--img', required=True); ap.add_argument('--depth', default='midas'); ap.add_argument('--out', required=True)
     ap.add_argument('--lens', default='all'); ap.add_argument('--focus', default=None); ap.add_argument('--t', type=float, default=1.0)
     ap.add_argument('--w', type=int, default=1280); ap.add_argument('--h', type=int, default=720)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# test_still_to_motion.py – בדיקות למנוע "תמונה חיה" (T-459, הממציא, לילה כא; T-462 מנורה, T-464 אין דם, T-465 עדשה ואוויר – לילה כב). רץ על תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
+# test_still_to_motion.py – בדיקות למנוע "תמונה חיה" (T-459, הממציא, לילה כא; T-462 מנורה, T-464 אין דם, T-470 עדשה ואוויר – לילה כב). רץ על תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
 # שימוש: python3 -I tools/test_still_to_motion.py
 import os, sys, tempfile, subprocess
 import numpy as np, cv2
@@ -130,20 +130,20 @@ rc = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.
                      '--protect', 'menorah', '--lens', 'all', '--out', os.path.join(tmp, 'mn.mp4'), '--report', os.path.join(tmp, 'mn.json')]
                     if cv2.imwrite(os.path.join(tmp, 'menorah.png'), (mi * 255).astype(np.uint8)) else [], capture_output=True, text=True)
 check('CLI --protect menorah --lens all: עובר, 7 נרות, דוח נכתב (rc=%d)' % rc.returncode, rc.returncode == 0 and os.path.exists(os.path.join(tmp, 'mn.json')) and 'נדרש 7, במקור 7, פריימים חריגים 0' in rc.stdout)
-# ---------------- T-465: עדשה ואוויר
+# ---------------- T-470: עדשה ואוויר
 dl = np.tile(np.linspace(0, 1, W, dtype=np.float32), (H, 1))
 tex = np.random.RandomState(3).rand(H, W, 3).astype(np.float32)
 o = film_lens.parse('focus', '1.0,1.0')
 fo = film_lens.apply(tex, dl, 0.0, 1.0, o)
 sharp = lambda a: float(np.abs(np.diff(a, axis=1)).mean())
-check('T-465 מיקוד: הקרוב (בפוקוס) חד, הרחוק מטושטש', sharp(fo[:, -40:]) > 3 * sharp(fo[:, :40]))
+check('T-470 מיקוד: הקרוב (בפוקוס) חד, הרחוק מטושטש', sharp(fo[:, -40:]) > 3 * sharp(fo[:, :40]))
 ho = film_lens.haze(np.zeros((H, W, 3), np.float32) + 0.2, dl, 0.0, 0.4, 1)
-check('T-465 ערפל אווירי: הרחוק מקבל יותר אוויר מן הקרוב', abs(ho[:, :20].mean() - 0.2) > 3 * abs(ho[:, -20:].mean() - 0.2))
+check('T-470 ערפל אווירי: הרחוק מקבל יותר אוויר מן הקרוב', abs(ho[:, :20].mean() - 0.2) > 3 * abs(ho[:, -20:].mean() - 0.2))
 kp = np.zeros((H, W), np.float32); kp[:, :60] = 1
 fk = film_lens.focus(tex, dl, 1.0, 0.0075, keep=kp)
-check('T-465 האזור המוגן נשאר חד גם כשהמיקוד רחוק ממנו', sharp(fk[:, 10:50]) > 0.8 * sharp(tex[:, 10:50]))
+check('T-470 האזור המוגן נשאר חד גם כשהמיקוד רחוק ממנו', sharp(fk[:, 10:50]) > 0.8 * sharp(tex[:, 10:50]))
 bl = film_lens.bloom(np.dstack([np.zeros((H, W))] * 3).astype(np.float32) + np.pad(np.ones((10, 10, 3), np.float32), ((85, 85), (155, 155), (0, 0))), 0.3)
-check('T-465 הילה חמה ולא אדומה (אין דם)', bl[90, 175, 2] > bl[90, 175, 0] > 0 and not S.red_mask(np.clip(bl, 0, 1)).any())
+check('T-470 הילה חמה ולא אדומה (אין דם)', bl[90, 175, 2] > bl[90, 175, 0] > 0 and not S.red_mask(np.clip(bl, 0, 1)).any())
 
 print('%d/%d עברו' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)

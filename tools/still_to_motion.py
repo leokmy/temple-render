@@ -25,14 +25,14 @@
       (--flames N לשינוי). מקור הנרות 7: שמות כה,לז; רמב"ם בית הבחירה ג,ב ו-ג,ז (אומת ב-data/texts); החלטת מיכאל 3+1+3.
   T-464: אין דם – בכל פריים נבדק שהאפקטים לא הוסיפו אדום רווי (גוון 0–8°/352–360°, S>0.7) מעבר ל---red_max (0.2%).
   כשל באחת הבדיקות: הקובץ נשמר כ-<out>.FAIL.mp4 וקוד יציאה ≠ 0. --report <json> – דוח הבדיקות.
-  T-465: --lens all|haze,focus,bloom,ca,weave [--focus d0,d1] – "עדשה ואוויר" (tools/film_lens.py).
+  T-470: --lens all|haze,focus,bloom,ca,weave [--focus d0,d1] – "עדשה ואוויר" (tools/film_lens.py).
 """
 import argparse, os, sys, subprocess, math
 import numpy as np
 import cv2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))      # film_lens (T-465) גם תחת python3 -I
+sys.path.insert(0, os.path.join(ROOT, 'tools'))      # film_lens (T-470) גם תחת python3 -I
 MIDAS = os.path.join(ROOT, 'work', 'depthmodel', 'model-small.onnx')
 MIDAS_URL = 'https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx'
 
@@ -596,12 +596,12 @@ def main(argv=None):
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--rays_src', default=None)
     ap.add_argument('--lut', default=None); ap.add_argument('--out', required=True)
     ap.add_argument('--before', default=None); ap.add_argument('--depth_png', default=None, help='שמירת מפת העומק לבדיקה')
-    # T-462 / T-464 / T-465
+    # T-462 / T-464 / T-470
     ap.add_argument('--mask_static', default=None, help='png: לבן = אזור קפוא (מנורה, כהנים) – זז עם המצלמה כגוף אחד, בלי אפקטים')
     ap.add_argument('--protect', default='', help='menorah – איתור אוטומטי של המנורה (7 ראשי קנים בשורה) והקפאתה; גם בודק 7 נרות')
     ap.add_argument('--flames', type=int, default=None, help='מספר הנרות הנדרש בכל פריים (ברירת מחדל עם --protect menorah: 7)')
     ap.add_argument('--red_max', type=float, default=RED_MAX, help='אין דם: שבר מרבי של אדום רווי חדש שהאפקטים הוסיפו')
-    ap.add_argument('--lens', default='', help='T-465 עדשה קולנועית: haze,focus,bloom,ca,weave או "all" (tools/film_lens.py)')
+    ap.add_argument('--lens', default='', help='T-470 עדשה קולנועית: haze,focus,bloom,ca,weave או "all" (tools/film_lens.py)')
     ap.add_argument('--focus', default=None, help='מיקוד נודד: d0,d1 (disparity 0..1 בתחילת השוט ובסופו; ברירת מחדל אוטומטית)')
     ap.add_argument('--report', default=None, help='כתיבת דוח הבדיקות ל-json')
     A = ap.parse_args(argv)
