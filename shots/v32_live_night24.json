@@ -1,0 +1,526 @@
+[
+ {
+  "name": "TF_01_moked_b",
+  "loc": [
+   -148.0,
+   99.0,
+   44.0
+  ],
+  "target": [
+   -172.0,
+   113.0,
+   36.0
+  ],
+  "lens": 24,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "src_list": "tamid_film_v1",
+  "exposure": 4.0,
+  "t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 25 FAIL; מקומית 57)",
+  "note": " | T-430 (לילה כ): המצלמה מ-shots/v50_tamid_fix3.json (T-377 – עברה visual_qa בריצה 48251769283) הועתקה לרשימה הראשית",
+  "t430_v51": "לילה כא: v51 חשוך מדי (30/31) בחשיפה 3.0 – חשיפה 4.0",
+  "_from": "shots/tf_v51_motion.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "TF_04_kiyor1_a",
+  "loc": [
+   -82.77,
+   11.0,
+   21.0
+  ],
+  "target": [
+   -94.77,
+   11.0,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "src_list": "tamid_film_v1",
+  "exposure": 4.0,
+  "t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 34 FAIL; מקומית 74)",
+  "note": " | T-430 (לילה כ): המצלמה מ-shots/v50_tamid_fix3.json (T-377 – עברה visual_qa בריצה 48251769283) הועתקה לרשימה הראשית",
+  "t430_v51": "לילה כא: v51 חשוך מדי (30/31) בחשיפה 3.0 – חשיפה 4.0",
+  "_from": "shots/tf_v51_motion.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_gazit_north_ext",
+  "loc": [
+   -78.0,
+   84.0,
+   42.0
+  ],
+  "target": [
+   -101.0,
+   111.0,
+   26.0
+  ],
+  "lens": 24,
+  "frame": 8641,
+  "note": "לשכת הגזית בצפון העזרה (רמב\"ם בית הבחירה ה,יז), חציה בקודש וחציה בחול (יומא כה.) – מן העזרה, פתח הקודש | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V49_gazit_north_ext",
+  "model_min": "v51",
+  "station": "payis",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_payis_high_b",
+  "loc": [
+   -91.9,
+   109.3,
+   23.5
+  ],
+  "target": [
+   -96.6,
+   109.3,
+   16.4
+  ],
+  "lens": 20,
+  "scene_time": "night",
+  "interior": true,
+  "note": "עיגול הפייס בלשכת הגזית שבצפון (v43) – מלמעלה; תמיד א,ב; ג,א; יומא כה,א | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V49_payis_high_b",
+  "model_min": "v51",
+  "station": "payis",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_shechita_ne_high",
+  "loc": [
+   -73.42,
+   79.05,
+   25.0
+  ],
+  "target": [
+   -83.02,
+   69.65,
+   17.0
+  ],
+  "lens": 38,
+  "scene_time": "morning",
+  "station": "shechita",
+  "note": "T-320: רגע ההכנה – הטלה מעוקד, ראשו לדרום ופניו למערב; השוחט במזרח ופניו למערב; קרן צפונית מערבית, טבעת שנייה (תמיד ד,א; רמב\"ם תמידין ומוספין א,י–יא). בלי דם, בלי סכין בתקריב, בלי פנים מזוהות. | טריילר v23 (T-292); T-338: kohen_12 (מזרק בקרן מזרחית צפונית – מקום תמיד של בין הערביים) מוסתר בשוט של שחר (תמיד ד,א). | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V49_shechita_ne_high",
+  "hide": [
+   "kohen_12_"
+  ],
+  "model_min": "v51",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_shechita_north",
+  "loc": [
+   -79.92,
+   83.05,
+   21.5
+  ],
+  "target": [
+   -83.02,
+   68.05,
+   17.0
+  ],
+  "lens": 34,
+  "scene_time": "morning",
+  "station": "shechita",
+  "note": "T-320: רגע ההכנה – הטלה מעוקד, ראשו לדרום ופניו למערב; השוחט במזרח ופניו למערב; קרן צפונית מערבית, טבעת שנייה (תמיד ד,א; רמב\"ם תמידין ומוספין א,י–יא). בלי דם, בלי סכין בתקריב, בלי פנים מזוהות. מצפון: המזבח ברקע (דרום). | טריילר v23 (T-292); T-338: kohen_12 (מזרק בקרן מזרחית צפונית – מקום תמיד של בין הערביים) מוסתר בשוט של שחר (תמיד ד,א). | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V49_shechita_north",
+  "hide": [
+   "kohen_12_"
+  ],
+  "model_min": "v51",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_menorah_5of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "5of7",
+  "station": "hatava5",
+  "model_min": "v51",
+  "note": "T-393 (v50): חמש נרות מוטבות ושתיים (3,4) עמומות – אחרי הטבת חמש וקודם לזריקת התמיד (יומא לג,א; תמיד ג,ט; ו,א); מנורה בקנים עגולים | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V50_menorah_5of7",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_menorah_7of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "7of7",
+  "station": "hatava2",
+  "model_min": "v51",
+  "note": "T-393 (v50): שבע הנרות מוטבות – אחר הטבת שתי נרות (תמיד ו,א) | טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "src_shot": "V50_menorah_7of7",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_K_kevesh",
+  "loc": [
+   -58.0,
+   -17.0,
+   21.0
+  ],
+  "target": [
+   -70.0,
+   7.5,
+   21.0
+  ],
+  "lens": 32,
+  "frame": 7000,
+  "src_shot": "V49_K_kevesh",
+  "model_min": "v51",
+  "station": "kevesh",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_shir_hisht_gate",
+  "loc": [
+   -14.0,
+   45.0,
+   21.5
+  ],
+  "target": [
+   -60.0,
+   45.0,
+   16.0
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "model_min": "v51",
+  "station": "shir",
+  "lamps_state": "7of7",
+  "show": [
+   "yisrael_hisht_"
+  ],
+  "hide": [
+   "yisrael_am_"
+  ],
+  "src_shot": "V51_shir_hisht_gate",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_ULAM_full_a",
+  "loc": [
+   -48,
+   12,
+   38
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 28,
+  "frame": 9500,
+  "fix_T261": "v38: הוזזה דרומה – עמוד העשן הסתיר את מרכז הפריים (shot_audit 15)",
+  "src_shot": "V49_ULAM_full_a",
+  "model_min": "v51",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "_from": "shots/trailer_v27.json",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "TF_23_evarim_mizbeach_a",
+  "loc": [
+   -86.4,
+   40.58,
+   29.33
+  ],
+  "target": [
+   -77.0,
+   44.0,
+   26.03
+  ],
+  "lens": 26,
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "_from": "shots/v31_live_night23.json",
+  "masks": [
+   "kohanim"
+  ],
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -72.5,
+     41.0,
+     24.8
+    ],
+    "rot": 90
+   }
+  ],
+  "t497": "T-497 (לילה כד): כהן על ראש המזבח, מגבו, ליד המערכה – רמב\"ם תמידין ומוספין ו,ה; תמיד ד,ג. בלי דם. אין עדיין אב-טיפוס של אברים ביד – הכהן עומד בלבד"
+ },
+ {
+  "name": "V31_birkat_back",
+  "loc": [
+   -107.5,
+   45.0,
+   25.6
+  ],
+  "target": [
+   -75.0,
+   45.0,
+   15.5
+  ],
+  "lens": 24,
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "figures": [
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     35
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     37.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     40
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     42.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     47.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     50
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     52.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     55
+    ],
+    "rot": 90
+   }
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front"
+  ],
+  "_from": "shots/v31_live_night23.json",
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V31_birkat_far",
+  "loc": [
+   -70.0,
+   75.0,
+   26.0
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   21.5
+  ],
+  "lens": 35,
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "figures": [
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     35
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     37.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     40
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     42.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     47.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     50
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -99.5,
+     52.5
+    ],
+    "rot": 90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -101.0,
+     55
+    ],
+    "rot": 90
+   }
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front"
+  ],
+  "_from": "shots/v31_live_night23.json",
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "TF_25_nesachim_a",
+  "loc": [
+   -92.57,
+   20.41,
+   29.33
+  ],
+  "target": [
+   -83.17,
+   23.83,
+   26.03
+  ],
+  "lens": 26,
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "_from": "shots/v31_live_night23.json",
+  "masks": [
+   "kohanim"
+  ]
+ }
+]

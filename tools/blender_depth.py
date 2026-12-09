@@ -15,8 +15,35 @@ import numpy as np
 SCENE_FRAME = {'dawn': 961, 'morning': 8641, 'noon': 10801, 'sunset': 13700, 'night': 1}
 
 
-def ray_depth(sc, sh, W=480, H=270, dg=None):
-    """מפת עומק (H×W, float32, NaN = שמיים/החטאה) למצלמה החופשית של השוט (loc/target/lens). מניח שהסצנה כבר במצב השוט."""
+# T-484 (סוכן א, לילה כד): מסכות מן המודל באותה הטלת קרניים – בלי רינדור נוסף. כל מחלקה = קידומות של שמות אוספים
+# (האוסף של העצם שנפגע; גם במופע של אוסף – ray_cast מחזיר את העצם המקורי שבאוסף) או של שמות עצמים.
+MASK_CLASSES = {
+    'kohanim': ('kohen',),                                   # kohen_A/B, kohen_omed, kohen_avuka, kohen_ketoret... (בגדי כהונה)
+    'people': ('kohen', 'levi', 'yisrael', 'am_yisrael', 'duchan_leviim'),
+}
+MASK_OBJ_PREFIX = {'kohanim': ('kohen_', 'body_kohen', 'ketonet_top_kohen', 'ketonet_skirt_kohe', 'migbaat_band_kohen', 'avnet_kohen',
+                               'avnet_knot_kohen', 'hair_kohen', 'eye_l_kohen', 'eye_r_kohen', 'mikhnasayim_kohen')}
+
+
+def mask_lookup(classes):
+    """{שם עצם: set(מחלקות)} לכל העצמים שבאוספים/בשמות של המחלקות."""
+    import bpy
+    lut = {}
+    for cl in classes:
+        if cl not in MASK_CLASSES: raise SystemExit('masks: מחלקה לא מוכרת %r (מותר: %s)' % (cl, ', '.join(MASK_CLASSES)))
+        pre = MASK_CLASSES[cl]
+        for col in bpy.data.collections:
+            if col.name.lower().startswith(pre):
+                for o in col.all_objects: lut.setdefault(o.name, set()).add(cl)
+        op = MASK_OBJ_PREFIX.get(cl, ())
+        for o in bpy.data.objects:
+            if o.name.lower().startswith(pre + op): lut.setdefault(o.name, set()).add(cl)
+    return lut
+
+
+def ray_depth(sc, sh, W=480, H=270, dg=None, masks=None):
+    """מפת עומק (H×W, float32, NaN = שמיים/החטאה) למצלמה החופשית של השוט (loc/target/lens). מניח שהסצנה כבר במצב השוט.
+    T-484: masks=["kohanim", ...] – מחזיר (D, {מחלקה: uint8 H×W}) – פיקסל שהקרן הראשונה שלו פוגעת בעצם של המחלקה."""
     import bpy
     from mathutils import Vector
     if dg is None: dg = bpy.context.evaluated_depsgraph_get()
@@ -25,14 +52,20 @@ def ray_depth(sc, sh, W=480, H=270, dg=None):
     lens = float(sh.get('lens', 35)); sensor = 36.0      # sensor_fit AUTO, רוחב 36 מ"מ – כמו מצלמת ברירת המחדל של render_frames
     hw = sensor / 2 / lens; hh = hw * H / W
     D = np.full((H, W), np.nan, np.float32)
+    lut = mask_lookup(masks) if masks else {}
+    M = {cl: np.zeros((H, W), np.uint8) for cl in (masks or [])}
     for j in range(H):
         v = (1 - 2 * (j + 0.5) / H) * hh
         for i in range(W):
             u = (2 * (i + 0.5) / W - 1) * hw
             d = (fwd + right * u + up * v).normalized()
-            hit, p, *_ = sc.ray_cast(dg, loc, d, distance=5000.0)
-            if hit: D[j, i] = (p - loc).dot(fwd)
-    return D
+            hit, p, _n, _ix, ob, _mx = sc.ray_cast(dg, loc, d, distance=5000.0)
+            if hit:
+                D[j, i] = (p - loc).dot(fwd)
+                if lut and ob is not None:
+                    nm = getattr(ob, 'original', ob).name
+                    for cl in lut.get(nm, ()): M[cl][j, i] = 255
+    return (D, M) if masks else D
 
 
 def _vis_for_shot(sh):

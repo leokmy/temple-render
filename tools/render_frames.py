@@ -29,6 +29,10 @@
 #   שדה רשות "figures" (לילה כג, ברכת כהנים בטריילר v31): דמויות לרינדור השוט הזה בלבד – מופעים זמניים של אוסף קיים במודל
 #   [{"coll": "kohen_omed", "loc": [x, y] או [x, y, z], "rot": 90}, ...] (z חסר – בקרן אל הרצפה; rot במעלות, 90 = פניו מזרחה).
 #   המודל אינו משתנה ואינו נשמר; המופעים נמחקים אחרי השוט. רק אוספי דמויות שכבר עברו בדיקה (בגדי כהונה, יחפים, 3.5 אמות).
+#   שדה רשות "masks": ["kohanim"] (T-484, לילה כד; גם "people") – באותה הטלת קרניים של העומק (בלי רינדור נוסף) נשמרת מסכה מן המודל
+#   <name>_kohanim.png (לבן = הקרן הראשונה פוגעת בעצם מאוסף kohen_*; ברזולוציה "mask_w"/"mask_h", ברירת מחדל 640×360, מוגדלת
+#   לגודל הפריים) לצד <name>_depth.npy (העומק נשמר באותה רזולוציה). live_shot/build_trailer מעבירים אותה כ-mask_static להגנת הכהנים
+#   (protect "kohanim") – במקום האיתור לפי צבע, שבפריימי רינדור חלקי (TF_07 0/3). רק למצלמה חופשית (loc/target).
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -222,12 +226,20 @@ for sh in mine:
         print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
-    if sh.get('depth') and 'loc' in sh:      # T-461
+    if (sh.get('depth') or sh.get('masks')) and 'loc' in sh:      # T-461 / T-484
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import blender_depth as BD, numpy as np
         BD._vis_for_shot({})                # hide_render (אחרי hide/show של השוט) → נראות לתצוגה, ש-ray_cast רואה
         td = time.time()
-        D = BD.ray_depth(sc, dict(sh, lens=cd.lens), int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
+        if sh.get('masks'):
+            D, MK = BD.ray_depth(sc, dict(sh, lens=cd.lens), int(sh.get('mask_w', 640)), int(sh.get('mask_h', 360)), masks=list(sh['masks']))
+            cv2 = _cv2()
+            for cl, m in MK.items():
+                big = cv2.resize(m, (W, H), interpolation=cv2.INTER_NEAREST)
+                cv2.imwrite(os.path.join(OUT, '%s_%s.png' % (sh['name'], cl)), big)
+                print('mask %s %s %.2f%%' % (sh['name'], cl, 100 * (m > 0).mean()), flush=True)
+        else:
+            D = BD.ray_depth(sc, dict(sh, lens=cd.lens), int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
         np.save(os.path.join(OUT, sh['name'] + '_depth.npy'), D)
         print('depth %s %.1fs hit %.1f%%' % (sh['name'], time.time() - td, 100 * np.isfinite(D).mean()), flush=True)
     if film_lens_of(sh) and 'loc' in sh:     # T-475: עדשה ואוויר עם עומק אמיתי
