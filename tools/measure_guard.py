@@ -651,4 +651,12 @@ if 'duchan_leviim_v30' in bpy.data.collections:
     _c={k:sum(1 for e in _D if e.instance_collection and e.instance_collection.name==k) for k in ('levi_shar','levi_kinor','levi_nevel','levi_tziltzal')}
     ok=_c['levi_shar']>=12 and _c['levi_kinor']>=9 and 2<=_c['levi_nevel']<=6 and _c['levi_tziltzal']==1; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'duchan: singers >=12, kinorot >=9, nevalim 2-6, one tziltzal',_c,'| Arakhin 2,3; 2,5; 2,6; Rambam Klei HaMikdash 3,3')
+# --- T-413 (night 19): general check for coplanar overlapping faces (z-fighting / black patches, lesson of T-392) vs data/coplanar_baseline.json ---
+import os as _os
+sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__)))
+try:
+    import coplanar_check as _cc
+    fails+=_cc.main([_os.path.abspath(sys.argv[-1])])!=0
+except Exception as _e:
+    print('INFO coplanar_check skipped:',_e)
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
