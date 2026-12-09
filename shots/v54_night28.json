@@ -1,16 +1,167 @@
 [
- {"name": "V54_moked_medura_a", "loc": [-161.0, 120.2, 20.3], "target": [-177.5, 123.8, 18.6], "lens": 22, "scene_time": "night", "exposure": 1.6, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
-  "note": "T-561 (v54): הפתח אינו לבן שרוף – הלהבות הנמוכות נראות דרך פתח הלשכה הצפונית-מערבית; T-560: פרחי כהונה ישנים על הרצפה (תמיד א,א; מידות א,ו ופיה\"מ לרמב\"ם וברטנורא)"},
- {"name": "V54_moked_yeshenim_high", "loc": [-163.6, 121.2, 24.5], "target": [-172.0, 122.0, 16.5], "lens": 16, "scene_time": "night", "exposure": 1.9, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
-  "note": "T-560: \"ופרחי כהונה איש כסתו בארץ\", וזקני בית אב על רובדי האבן; מכוסים בכסות עצמן, בגדי הקודש מקופלים תחת ראשיהם (תמיד א,א) – מלמעלה, בלי פנים"},
- {"name": "V54_moked_yeshenim_low", "loc": [-162.6, 121.0, 17.5], "target": [-176.0, 123.6, 17.3], "lens": 24, "scene_time": "night", "exposure": 1.8, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
-  "note": "T-560: בגובה הרצפה, לאורך הישנים אל זוהר המדורה (תמיד א,א)"},
- {"name": "V54_kitot_wide", "loc": [-170.0, 81.0, 30.0], "target": [-170.0, 99.0, 17.0], "lens": 16, "scene_time": "night", "exposure": 2.0, "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
-  "torches": [{"object": "kohen_kita_E_4", "frames": [1, 133, 6]}, {"object": "kohen_kita_W_4", "frames": [1, 133, 6]}],
-  "note": "T-562: תמיד א,ג \"ונחלקו לשתי כתות\" – שתי האבוקות בפריים (מצלמה גבוהה ורחוקה מן הפשפש); רמב\"ם בית הבחירה ח,יא"},
- {"name": "V54_trumat_maaracha", "loc": [-71.0, -12.0, 18.2], "target": [-71.0, 30.0, 26.0], "lens": 32, "scene_time": "night", "lamps_state": "before", "depth": true, "masks": ["kohanim"], "lights": true,
-  "hide": ["kohen_0"], "figures": [{"coll": "kohen_omed", "loc": [-71.0, 8.0], "rot": 180}],
-  "note": "T-564: תמיד א,ד \"ולא נר בידו, אלא מהלך לאור המערכה\" – כהן אחד עולה בכבש מגבו, בלי אבוקה; האור מן המערכה"},
- {"name": "V54_keren_bela_yesod", "loc": [-46.0, 11.0, 17.5], "target": [-58.0, 23.0, 18.3], "lens": 20, "scene_time": "morning", "depth": true, "hide": ["kohen_"],
-  "note": "T-576: קרן דרומית-מזרחית בלא יסוד – היסוד רק בצפון ובמערב, ואוכל אמה בדרום ובמזרח (מידות ג,א; זבחים נג,ב; רמב\"ם בית הבחירה ב,י); בלי דם ובלי כהנים"}
+ {
+  "name": "V54_moked_medura_a",
+  "loc": [
+   -163.9,
+   119.4,
+   19.6
+  ],
+  "target": [
+   -177.5,
+   123.8,
+   18.0
+  ],
+  "lens": 22,
+  "scene_time": "night",
+  "exposure": 3.0,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "T-561 (v54): הפתח אינו לבן שרוף – הלהבות הנמוכות נראות דרך פתח הלשכה הצפונית-מערבית; T-560: פרחי כהונה ישנים על הרצפה (תמיד א,א; מידות א,ו ופיה\"מ לרמב\"ם וברטנורא)"
+ },
+ {
+  "name": "V54_moked_yeshenim_high",
+  "loc": [
+   -164.2,
+   119.2,
+   23.5
+  ],
+  "target": [
+   -172.0,
+   122.5,
+   16.5
+  ],
+  "lens": 16,
+  "scene_time": "night",
+  "exposure": 3.0,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "T-560: \"ופרחי כהונה איש כסתו בארץ\", וזקני בית אב על רובדי האבן; מכוסים בכסות עצמן, בגדי הקודש מקופלים תחת ראשיהם (תמיד א,א) – מלמעלה, בלי פנים"
+ },
+ {
+  "name": "V54_moked_yeshenim_low",
+  "loc": [
+   -163.9,
+   119.6,
+   17.6
+  ],
+  "target": [
+   -176.0,
+   123.6,
+   17.3
+  ],
+  "lens": 24,
+  "scene_time": "night",
+  "exposure": 3.2,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "T-560: בגובה הרצפה, לאורך הישנים אל זוהר המדורה (תמיד א,א)"
+ },
+ {
+  "name": "V54_kitot_wide",
+  "loc": [
+   -170.0,
+   81.0,
+   30.0
+  ],
+  "target": [
+   -170.0,
+   99.0,
+   17.0
+  ],
+  "lens": 16,
+  "scene_time": "night",
+  "exposure": 2.0,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "torches": [
+   {
+    "object": "kohen_kita_E_4",
+    "frames": [
+     1,
+     133,
+     6
+    ]
+   },
+   {
+    "object": "kohen_kita_W_4",
+    "frames": [
+     1,
+     133,
+     6
+    ]
+   }
+  ],
+  "note": "T-562: תמיד א,ג \"ונחלקו לשתי כתות\" – שתי האבוקות בפריים (מצלמה גבוהה ורחוקה מן הפשפש); רמב\"ם בית הבחירה ח,יא"
+ },
+ {
+  "name": "V54_trumat_maaracha",
+  "loc": [
+   -71.0,
+   -12.0,
+   18.0
+  ],
+  "target": [
+   -71.0,
+   30.0,
+   23.0
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "hide": [
+   "kohen_0"
+  ],
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -71.0,
+     8.0
+    ],
+    "rot": 0
+   }
+  ],
+  "note": "T-564: תמיד א,ד \"ולא נר בידו, אלא מהלך לאור המערכה\" – כהן אחד עולה בכבש מגבו, בלי אבוקה; האור מן המערכה (fix: rot 0 – מגבו; פחות שמיים)"
+ },
+ {
+  "name": "V54_keren_bela_yesod",
+  "loc": [
+   -46.0,
+   11.0,
+   17.5
+  ],
+  "target": [
+   -58.0,
+   23.0,
+   18.3
+  ],
+  "lens": 20,
+  "scene_time": "morning",
+  "depth": true,
+  "hide": [
+   "kohen_"
+  ],
+  "note": "T-576: קרן דרומית-מזרחית בלא יסוד – היסוד רק בצפון ובמערב, ואוכל אמה בדרום ובמזרח (מידות ג,א; זבחים נג,ב; רמב\"ם בית הבחירה ב,י); בלי דם ובלי כהנים"
+ }
 ]
