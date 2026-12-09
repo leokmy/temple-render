@@ -9,7 +9,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Exodus', 'Leviticus', 'Numbers', 'Psalms', 'II_Chronicles',
          # T-198 (סוכן ג, לילה כא): ספרים שמצוטטים בערכים ולא היו ברשימה
          'Deuteronomy', 'I_Kings', 'Ezekiel', 'I_Chronicles', 'Mishnah_Berakhot', 'Mishnah_Pesachim', 'Mishnah_Sotah',
-         'Mishnah_Eduyot', 'Mishnah_Rosh_Hashanah', 'Mishneh_Torah,_Entering_the_Sanctuary', 'Mishneh_Torah,_Sacrificial_Procedure']
+         'Mishnah_Eduyot', 'Mishnah_Rosh_Hashanah', 'Mishneh_Torah,_Entering_the_Sanctuary', 'Mishneh_Torah,_Sacrificial_Procedure',
+         # סוכן ג, לילה כב: ספרים שמצוטטים בערכים ועדיין "אין טקסט"
+         'Isaiah', 'I_Samuel', 'Job', 'Lamentations']
 TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
 START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)

@@ -49,7 +49,7 @@ BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Levitic
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
          'ירמיהו': 'Jeremiah', 'שמואל א': 'I_Samuel', 'שמואל ב': 'II_Samuel', 'מלאכי': 'Malachi', 'עזרא': 'Ezra',
-         'נחמיה': 'Nehemiah', 'יואל': 'Joel', 'משלי': 'Proverbs'}
+         'נחמיה': 'Nehemiah', 'יואל': 'Joel', 'משלי': 'Proverbs', 'איוב': 'Job', 'איכה': 'Lamentations'}
 RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           'כלי המקדש': 'Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
           'תמידין ומוספין': 'Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
