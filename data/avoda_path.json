@@ -45,7 +45,8 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP01_moked"
+   "shot": "AP01_moked",
+   "lashon_refs": []
   },
   {
    "key": "payis1",
@@ -72,7 +73,12 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP02_payis1"
+   "shot": "AP02_payis1",
+   "lashon_refs": [
+    "יומא ב,א–ב",
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "key": "kitot",
@@ -92,7 +98,8 @@
    "lashon": "לא אומת",
    "pos": null,
    "floor_obj": null,
-   "shot": null
+   "shot": null,
+   "lashon_refs": []
   },
   {
    "key": "kiyor1",
@@ -117,7 +124,11 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP04_kiyor1"
+   "shot": "AP04_kiyor1",
+   "lashon_refs": [
+    "שמות ל,יט",
+    "זבחים יט,ב"
+   ]
   },
   {
    "key": "trumat_hadeshen",
@@ -142,7 +153,10 @@
     24.83
    ],
    "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
-   "shot": "AP05_trumat_hadeshen"
+   "shot": "AP05_trumat_hadeshen",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "key": "makom_hadeshen",
@@ -167,7 +181,10 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP06_makom_hadeshen"
+   "shot": "AP06_makom_hadeshen",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "key": "maarachot",
@@ -197,7 +214,11 @@
     24.83
    ],
    "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
-   "shot": "AP07_maarachot"
+   "shot": "AP07_maarachot",
+   "lashon_refs": [
+    "תמיד ב,א–ה",
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "key": "payis2",
@@ -223,7 +244,11 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP08_payis2"
+   "shot": "AP08_payis2",
+   "lashon_refs": [
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "key": "barkai",
@@ -243,7 +268,8 @@
    "lashon": "לא אומת",
    "pos": null,
    "floor_obj": null,
-   "shot": null
+   "shot": null,
+   "lashon_refs": []
   },
   {
    "key": "tlaim",
@@ -268,7 +294,8 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP10_tlaim"
+   "shot": "AP10_tlaim",
+   "lashon_refs": []
   },
   {
    "key": "shaar_heichal",
@@ -292,7 +319,8 @@
     22.0
    ],
    "floor_obj": "bayit__m_ffffff_0.00_0.60_tex",
-   "shot": "AP11_shaar_heichal"
+   "shot": "AP11_shaar_heichal",
+   "lashon_refs": []
   },
   {
    "key": "dishun_pnimi",
@@ -319,7 +347,8 @@
     22.03
    ],
    "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
-   "shot": "AP12_dishun_pnimi"
+   "shot": "AP12_dishun_pnimi",
+   "lashon_refs": []
   },
   {
    "key": "hatava5",
@@ -349,7 +378,11 @@
     22.03
    ],
    "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
-   "shot": "AP13_hatava5"
+   "shot": "AP13_hatava5",
+   "lashon_refs": [
+    "יומא יד,ב–טו,א",
+    "רמב\"ם תמידין ומוספין ג"
+   ]
   },
   {
    "key": "shechita",
@@ -374,7 +407,10 @@
     16.02
    ],
    "floor_obj": "mitbach__m_ffffff_0.00_0.70_tex",
-   "shot": "AP14_shechita"
+   "shot": "AP14_shechita",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין א"
+   ]
   },
   {
    "key": "zrika",
@@ -398,7 +434,8 @@
    "lashon": "לא אומת",
    "pos": null,
    "floor_obj": null,
-   "shot": null
+   "shot": null,
+   "lashon_refs": []
   },
   {
    "key": "evarim_kevesh",
@@ -421,7 +458,8 @@
     18.23
    ],
    "floor_obj": "kevesh__m_ffffff_0.00_1.00_tex",
-   "shot": "AP16_evarim_kevesh"
+   "shot": "AP16_evarim_kevesh",
+   "lashon_refs": []
   },
   {
    "key": "kriat_shema",
@@ -446,7 +484,12 @@
     16.0
    ],
    "floor_obj": "ezratKohanim__m_ffffff_0.00_0.70_tex",
-   "shot": "AP17_kriat_shema"
+   "shot": "AP17_kriat_shema",
+   "lashon_refs": [
+    "תמיד ה,א–ב",
+    "יומא כו,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "key": "machta",
@@ -469,7 +512,10 @@
     24.83
    ],
    "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
-   "shot": "AP18_machta"
+   "shot": "AP18_machta",
+   "lashon_refs": [
+    "תמיד ה,ה"
+   ]
   },
   {
    "key": "magrefa",
@@ -494,7 +540,8 @@
     17.0
    ],
    "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
-   "shot": "AP19_magrefa"
+   "shot": "AP19_magrefa",
+   "lashon_refs": []
   },
   {
    "key": "maalot",
@@ -517,7 +564,10 @@
     19.5
    ],
    "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
-   "shot": "AP20_maalot"
+   "shot": "AP20_maalot",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "key": "hatava2",
@@ -544,7 +594,10 @@
     22.03
    ],
    "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
-   "shot": "AP21_hatava2"
+   "shot": "AP21_hatava2",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "key": "ketoret",
@@ -573,7 +626,12 @@
     22.03
    ],
    "floor_obj": "heichal__m_ffffff_0.00_0.70_tex",
-   "shot": "AP22_ketoret"
+   "shot": "AP22_ketoret",
+   "lashon_refs": [
+    "שמות ל,ז",
+    "תמיד ו,ב–ג",
+    "רמב\"ם תמידין ומוספין ו"
+   ]
   },
   {
    "key": "birkat_kohanim",
@@ -597,7 +655,11 @@
     17.5
    ],
    "floor_obj": "maalotUlam__m_ffffff_0.00_0.70_tex",
-   "shot": "AP23_birkat_kohanim"
+   "shot": "AP23_birkat_kohanim",
+   "lashon_refs": [
+    "תמיד ז,ב",
+    "סוטה ז,ו"
+   ]
   },
   {
    "key": "evarim_mizbeach",
@@ -627,7 +689,10 @@
     24.83
    ],
    "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
-   "shot": "AP24_evarim_mizbeach"
+   "shot": "AP24_evarim_mizbeach",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ו"
+   ]
   },
   {
    "key": "nesachim",
@@ -656,7 +721,10 @@
     24.83
    ],
    "floor_obj": "mizbeach__m_ffffff_0.00_1.00_tex",
-   "shot": "AP25_nesachim"
+   "shot": "AP25_nesachim",
+   "lashon_refs": [
+    "סוכה ד,ט"
+   ]
   },
   {
    "key": "shir",
@@ -681,7 +749,8 @@
     15.0
    ],
    "floor_obj": "duchan__m_ffffff_0.00_0.70_tex",
-   "shot": "AP26_shir"
+   "shot": "AP26_shir",
+   "lashon_refs": []
   }
  ],
  "shots_file": "shots/avoda_path.json",
@@ -1159,5 +1228,6 @@
    "note": ""
   }
  ],
- "svg": "work/drawings/avoda_path.svg"
+ "svg": "work/drawings/avoda_path.svg",
+ "lashon_refs_note": "lashon_refs – מחושב ב-tools/lashon_refs.py (T-406): מראי המקום של התחנה שלשונם טרם אומתה (המקורות פחות data/lashon_verified.json). אין לערוך ידנית – להריץ את הכלי שוב."
 }

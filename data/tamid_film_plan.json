@@ -41,7 +41,8 @@
    "narration_draft": "הכהנים לנים בבית המוקד ושומרים; מי שרוצה לתרום את המזבח משכים וטובל לפני בוא הממונה.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_01_moked_b",
@@ -74,7 +75,8 @@
    "narration_draft": "הכהנים לנים בבית המוקד ושומרים; מי שרוצה לתרום את המזבח משכים וטובל לפני בוא הממונה.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_02_payis1_a",
@@ -107,7 +109,11 @@
    "narration_draft": "פייס מי תורם את המזבח. הפייס נתקן אחרי שנדחפו בכבש (יומא ב,ב). מקום הפייסות – לשכת הגזית.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "יומא ב,א–ב",
+    "יומא כה,א"
+   ]
   },
   {
    "shot": "TF_02_payis1_b",
@@ -140,7 +146,11 @@
    "narration_draft": "פייס מי תורם את המזבח. הפייס נתקן אחרי שנדחפו בכבש (יומא ב,ב). מקום הפייסות – לשכת הגזית.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "יומא ב,א–ב",
+    "יומא כה,א"
+   ]
   },
   {
    "shot": "TF_04_kiyor1_a",
@@ -173,7 +183,11 @@
    "narration_draft": "הזוכה בתרומת הדשן מקדש ידיו ורגליו מן הכיור ונוטל את מחתת הכסף.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "שמות ל,יט",
+    "זבחים יט,ב"
+   ]
   },
   {
    "shot": "TF_04_kiyor1_b",
@@ -206,7 +220,11 @@
    "narration_draft": "הזוכה בתרומת הדשן מקדש ידיו ורגליו מן הכיור ונוטל את מחתת הכסף.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "שמות ל,יט",
+    "זבחים יט,ב"
+   ]
   },
   {
    "shot": "TF_05_trumat_hadeshen_a",
@@ -239,7 +257,10 @@
    "narration_draft": "עולה בכבש לראש המזבח, מפנה את הגחלים אילך ואילך וחותה מן המאוכלות הפנימיות.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_05_trumat_hadeshen_b",
@@ -272,7 +293,10 @@
    "narration_draft": "עולה בכבש לראש המזבח, מפנה את הגחלים אילך ואילך וחותה מן המאוכלות הפנימיות.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_06_makom_hadeshen_a",
@@ -304,7 +328,10 @@
    "narration_draft": "יורד לרצפה, הופך פניו לצפון, הולך במזרח הכבש כעשר אמות וצובר את הגחלים על הרצפה, רחוק מן הכבש שלשה טפחים.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_06_makom_hadeshen_b",
@@ -336,7 +363,10 @@
    "narration_draft": "יורד לרצפה, הופך פניו לצפון, הולך במזרח הכבש כעשר אמות וצובר את הגחלים על הרצפה, רחוק מן הכבש שלשה טפחים.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_07_maarachot_a",
@@ -369,7 +399,11 @@
    "narration_draft": "אחיו מקדשים מן הכיור, עולים במגריפות וצינורות, מעלים את הדשן לתפוח, מסדרים מערכה גדולה, מערכה שניה לקטורת ומעלים שני גזירי עצים.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "תמיד ב,א–ה",
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_07_maarachot_b",
@@ -402,7 +436,11 @@
    "narration_draft": "אחיו מקדשים מן הכיור, עולים במגריפות וצינורות, מעלים את הדשן לתפוח, מסדרים מערכה גדולה, מערכה שניה לקטורת ומעלים שני גזירי עצים.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "תמיד ב,א–ה",
+    "רמב\"ם תמידין ומוספין ב"
+   ]
   },
   {
    "shot": "TF_08_payis2_a",
@@ -435,7 +473,11 @@
    "narration_draft": "הממונה אומר: באו והפיסו – מי שוחט, מי זורק, מי מדשן מזבח הפנימי, מי מדשן את המנורה, ומי מעלה אברים לכבש.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "shot": "TF_08_payis2_b",
@@ -468,7 +510,11 @@
    "narration_draft": "הממונה אומר: באו והפיסו – מי שוחט, מי זורק, מי מדשן מזבח הפנימי, מי מדשן את המנורה, ומי מעלה אברים לכבש.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": [
+    "יומא כה,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "shot": "TF_10_tlaim_a",
@@ -500,7 +546,8 @@
    "narration_draft": "מוציאים את הטלה מלשכת הטלאים ואת כלי השרת מלשכת הכלים, ומשקים את התמיד בכוס של זהב.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_10_tlaim_b",
@@ -532,7 +579,8 @@
    "narration_draft": "מוציאים את הטלה מלשכת הטלאים ואת כלי השרת מלשכת הכלים, ומשקים את התמיד בכוס של זהב.",
    "figure": "allowed",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_11_shaar_heichal_a",
@@ -563,7 +611,8 @@
    "narration_draft": "הזוכים בדישון מזבח הפנימי ובמנורה עולים, ופותחים את השער הגדול. לא היה השוחט שוחט עד ששמע קול השער שנפתח.",
    "figure": "none",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_11_shaar_heichal_b",
@@ -594,7 +643,8 @@
    "narration_draft": "הזוכים בדישון מזבח הפנימי ובמנורה עולים, ופותחים את השער הגדול. לא היה השוחט שוחט עד ששמע קול השער שנפתח.",
    "figure": "none",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_12_dishun_pnimi_a",
@@ -626,7 +676,8 @@
    "narration_draft": "הזוכה בדישון מזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
    "figure": "none",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_12_dishun_pnimi_b",
@@ -658,7 +709,8 @@
    "narration_draft": "הזוכה בדישון מזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
    "figure": "none",
    "lamps_state": "before",
-   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב"
+   "lamps_state_he": "לפני ההטבה – שבעת הנרות כפי שהם מן הערב",
+   "lashon_refs": []
   },
   {
    "shot": "TF_13_hatava5_a",
@@ -691,7 +743,10 @@
    "narration_draft": "הזוכה במנורה נכנס ומטיב חמש נרות (לפי סדר אביי – קודם לזריקת התמיד).",
    "figure": "none",
    "lamps_state": "hatava5",
-   "lamps_state_he": "בהטבת חמש נרות"
+   "lamps_state_he": "בהטבת חמש נרות",
+   "lashon_refs": [
+    "יומא יד,ב–טו,א"
+   ]
   },
   {
    "shot": "TF_13_hatava5_b",
@@ -725,7 +780,10 @@
    "figure": "none",
    "verified": true,
    "lamps_state": "hatava5",
-   "lamps_state_he": "בהטבת חמש נרות"
+   "lamps_state_he": "בהטבת חמש נרות",
+   "lashon_refs": [
+    "יומא יד,ב–טו,א"
+   ]
   },
   {
    "shot": "TF_14_shechita_a",
@@ -758,7 +816,10 @@
    "figure": "allowed",
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "production_note": "במודל ובסרט – רק המקום, בלי שחיטה ובלי דם."
+   "production_note": "במודל ובסרט – רק המקום, בלי שחיטה ובלי דם.",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין א"
+   ]
   },
   {
    "shot": "TF_14_shechita_b",
@@ -792,7 +853,10 @@
    "verified": true,
    "lamps_state": "5of7",
    "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
-   "production_note": "במודל ובסרט – רק המקום, בלי שחיטה ובלי דם."
+   "production_note": "במודל ובסרט – רק המקום, בלי שחיטה ובלי דם.",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין א"
+   ]
   },
   {
    "shot": "TF_16_evarim_kevesh_a",
@@ -823,7 +887,8 @@
    "narration_draft": "מפשיטים ומנתחים, ונותנים את האברים על חצי הכבש ממטה במערבו ומולחים אותם.",
    "figure": "allowed",
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": []
   },
   {
    "shot": "TF_16_evarim_kevesh_b",
@@ -855,7 +920,8 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": []
   },
   {
    "shot": "TF_17_kriat_shema_a",
@@ -888,7 +954,12 @@
    "narration_draft": "יורדים ללשכת הגזית לקרות את שמע; \"חדשים לקטורת באו והפיסו\", ואחריו פייס מי מעלה אברים מן הכבש למזבח.",
    "figure": "allowed",
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ה,א–ב",
+    "יומא כו,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "shot": "TF_17_kriat_shema_b",
@@ -922,7 +993,12 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ה,א–ב",
+    "יומא כו,א",
+    "רמב\"ם תמידין ומוספין ד"
+   ]
   },
   {
    "shot": "TF_18_machta_a",
@@ -953,7 +1029,10 @@
    "narration_draft": "הזוכה במחתה עולה לראש המזבח, נוטל גחלים מן המערכה השנייה וחותה לתוך מחתה של זהב.",
    "figure": "allowed",
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ה,ה"
+   ]
   },
   {
    "shot": "TF_18_machta_b",
@@ -985,7 +1064,10 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ה,ה"
+   ]
   },
   {
    "shot": "TF_19_magrefa_a",
@@ -1017,7 +1099,8 @@
    "narration_draft": "בין האולם ולמזבח זורקים את המגריפה, וקולה נשמע – סימן לכהנים להשתחוות וללוים לשיר.",
    "figure": "allowed",
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": []
   },
   {
    "shot": "TF_19_magrefa_b",
@@ -1050,7 +1133,8 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": []
   },
   {
    "shot": "TF_20_maalot_a",
@@ -1081,7 +1165,10 @@
    "narration_draft": "מתחילים לעלות במעלות האולם; הזוכים בדישון מזבח הפנימי ובמנורה מקדימים לפניהם.",
    "figure": "allowed",
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "shot": "TF_20_maalot_b",
@@ -1113,7 +1200,10 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "5of7",
-   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)"
+   "lamps_state_he": "חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "shot": "TF_21_hatava2_a",
@@ -1145,7 +1235,10 @@
    "narration_draft": "הזוכה במנורה נכנס ומטיב את שתי הנרות הנותרות – אחר זריקת התמיד וקודם לקטורת.",
    "figure": "none",
    "lamps_state": "hatava2",
-   "lamps_state_he": "בהטבת שתי הנרות"
+   "lamps_state_he": "בהטבת שתי הנרות",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "shot": "TF_21_hatava2_b",
@@ -1178,7 +1271,10 @@
    "figure": "none",
    "verified": true,
    "lamps_state": "hatava2",
-   "lamps_state_he": "בהטבת שתי הנרות"
+   "lamps_state_he": "בהטבת שתי הנרות",
+   "lashon_refs": [
+    "תמיד ו,א"
+   ]
   },
   {
    "shot": "TF_22_ketoret_a",
@@ -1211,7 +1307,11 @@
    "narration_draft": "הזוכה בקטורת צובר את הגחלים במחתה על מזבח הזהב ומקטיר; העם פורשים מן האולם ומבין האולם ולמזבח.",
    "figure": "none",
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "שמות ל,ז",
+    "תמיד ו,ב–ג"
+   ]
   },
   {
    "shot": "TF_22_ketoret_b",
@@ -1245,7 +1345,11 @@
    "figure": "none",
    "verified": true,
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "שמות ל,ז",
+    "תמיד ו,ב–ג"
+   ]
   },
   {
    "shot": "TF_23_birkat_kohanim_a",
@@ -1277,7 +1381,11 @@
    "narration_draft": "באים ועומדים על מעלות האולם ומברכים את העם ברכה אחת; במקדש – בשם המפורש.",
    "figure": "allowed",
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "תמיד ז,ב",
+    "סוטה ז,ו"
+   ]
   },
   {
    "shot": "TF_23_birkat_kohanim_b",
@@ -1310,7 +1418,11 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "תמיד ז,ב",
+    "סוטה ז,ו"
+   ]
   },
   {
    "shot": "TF_24_evarim_mizbeach_a",
@@ -1343,7 +1455,10 @@
    "narration_draft": "מעלים את האברים מן הכבש למזבח ומקטירים; אחריהם המנחה והחביתין (לפי סדר אביי).",
    "figure": "allowed",
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ו"
+   ]
   },
   {
    "shot": "TF_24_evarim_mizbeach_b",
@@ -1377,7 +1492,10 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": [
+    "רמב\"ם תמידין ומוספין ו"
+   ]
   },
   {
    "shot": "TF_25_nesachim_a",
@@ -1410,7 +1528,8 @@
    "narration_draft": "עולה בכבש לנסך וחוזר על עקביו – שלא כדרך כל העולים, שעולים דרך ימין ויורדים דרך שמאל; הסגן מניף בסודרין, ובן ארזא מקיש בצלצל.",
    "figure": "allowed",
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": []
   },
   {
    "shot": "TF_25_nesachim_b",
@@ -1444,7 +1563,8 @@
    "figure": "allowed",
    "verified": true,
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": []
   },
   {
    "shot": "TF_26_shir_a",
@@ -1477,7 +1597,8 @@
    "narration_draft": "הלוים אומרים שיר על הדוכן; בכל פרק תוקעים ובכל תקיעה משתחוים.",
    "figure": "allowed",
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": []
   },
   {
    "shot": "TF_26_shir_b",
@@ -1515,7 +1636,8 @@
     "why": "T-367: השהיה של 2 ש' – שהתקיעה השלישית של השיר (S26_tekiot_prakim#3) תישמע עד סופה; תמיד ז,ג"
    },
    "lamps_state": "7of7",
-   "lamps_state_he": "כל השבע מוטבות"
+   "lamps_state_he": "כל השבע מוטבות",
+   "lashon_refs": []
   }
  ],
  "overlays": [
@@ -1733,5 +1855,6 @@
   }
  ],
  "film_seconds_timeline": 177.46,
- "retime_note": "T-367 (לילה טז): TAIL_HOLD – TF_26_shir_b +2 ש' (tools/tamid_film_plan.py); עודכן במקום, בלי לבנות מחדש את shots/tamid_film_v1.json (שערוך ידני של T-318 נשמר)"
+ "retime_note": "T-367 (לילה טז): TAIL_HOLD – TF_26_shir_b +2 ש' (tools/tamid_film_plan.py); עודכן במקום, בלי לבנות מחדש את shots/tamid_film_v1.json (שערוך ידני של T-318 נשמר)",
+ "lashon_refs_note": "lashon_refs – מחושב ב-tools/lashon_refs.py (T-406): מראי המקום של התחנה שלשונם טרם אומתה (המקורות פחות data/lashon_verified.json). אין לערוך ידנית – להריץ את הכלי שוב."
 }
