@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V48_kiyor_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 120.7,
+  "clipped": 0.05,
+  "crushed": 1.02,
+  "std": 51.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_kriat_shema_in_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 40.1,
+  "clipped": 0.26,
+  "crushed": 1.95,
+  "std": 29.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

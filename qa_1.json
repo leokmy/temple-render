@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V48_S02_soreg_chel.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 126.6,
+  "clipped": 0.0,
+  "crushed": 0.32,
+  "std": 25.9,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_ULAM_full_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 184.6,
+  "clipped": 0.0,
+  "crushed": 0.62,
+  "std": 48.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

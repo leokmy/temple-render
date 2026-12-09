@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V48_kiyor.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 126.2,
+  "clipped": 0.0,
+  "crushed": 1.49,
+  "std": 49.3,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_shir_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 96.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 56.5,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

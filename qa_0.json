@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V48_AP04_kiyor1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 83.5,
+  "clipped": 0.06,
+  "crushed": 0.31,
+  "std": 55.2,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_ULAM_full_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.0,
+  "clipped": 0.0,
+  "crushed": 0.27,
+  "std": 46.0,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_chel_high.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 130.2,
+  "clipped": 0.0,
+  "crushed": 0.88,
+  "std": 34.8,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

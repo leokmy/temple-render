@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V48_gazit_north_ext.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 121.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 40.2,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V48_shechita_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 30.3,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
