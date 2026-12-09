@@ -35,6 +35,8 @@
       העשן; 0 מתחת לאש ובאזור המוגן (נמדד בכל פריים → אחרת FAIL). רמב"ם תמידין ומוספין ב,א "אש יקודה על המזבח תמיד".
   T-487: --fx ...,rain [--rain_density 1.0] – גשם שאינו מכבה (אבות ה,ה): בהירות האש אחרי הגשם ≥ 97%, אין טיפות על המוגן.
   T-485: 'pillar' = כינוי ל-'smoke_column' (גרסה אחת, עם בדיקת נטייה).
+  T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
+      בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
 """
 import argparse, os, sys, subprocess, math
 import numpy as np
@@ -812,6 +814,116 @@ def torch_autolimit(img, disp, torches, amp, fps, dur, target=None):
     return (amp * target / worst, worst) if worst > target else (amp, worst)
 
 
+# ---------------------------------------------------------------- T-542 (הממציא, לילה כז): "הלהבה הולכת עם האור"
+# עד T-537 רק האור של האבוקה נע – הלהבה המצוירת בתמונת GPT נשארה במקומה. follow: הלהבה עצמה נגזרת מן התמונה (רכיב
+# fire_mask הקרוב לנקודת ההתחלה של המסלול), מקומה ממולא מן הסביבה (inpaint), והיא מודבקת בכל פריים במיקום הנוכחי
+# (חיבור "עודף האור": מקור = רקע ממולא + עודף, ולכן בפריים 0 התמונה זהה למקור) עם הבהוב – מתיחה אנכית, נטייה והבהרה.
+# בדיקות: מספר הלהבות בסביבת המסלול קבוע (אין להבה כפולה – "רוח" במקום המקורי), ואין "חור": כשהלהבה רחוקה, בהירות
+# המקום המקורי שונה מן הטבעת שסביבו ב-≤ 5% (FOLLOW_HOLE_MAX). מקור: משנה תמיד א,ג "ושתי אבוקות של אור בידם".
+# walk: מסלול "צעידה" – נדנוד האבוקה ביד בקצב הצעדים (gait_hz) – ורשימת זמני הצעדים (torch_steps) לפס הקול (T-546).
+FOLLOW_HOLE_MAX = 0.05
+FOLLOW_SEARCH = 0.05          # רדיוס החיפוש של הלהבה סביב נקודת ההתחלה (שבר מן הרוחב)
+
+
+def walk_path(x, y, dur, vx=0.0, vy=0.0, gait_hz=1.7, bob=0.004, sway=0.003, dt=0.02):
+    """מסלול אבוקה בידי כהן הולך: נקודת התחלה (x,y שברים), מהירות (שברים לשנייה), נדנוד אנכי בקצב הצעדים (שפל בכל צעד)
+    וטלטול צדדי בחצי הקצב (צעד ימין/שמאל). מחזיר (path, steps): path ברשימת (t,x,y,None) צפופה, steps – זמני השפל (שניות)."""
+    pts = []
+    n = int(math.ceil(dur / dt)) + 1
+    for k in range(n):
+        t = k * dt
+        ph = 2 * math.pi * gait_hz * t
+        pts.append((round(t, 4), x + vx * t + sway * math.sin(ph / 2), y + vy * t + bob * math.cos(ph), None))
+    steps = [round(k / gait_hz, 4) for k in range(int(dur * gait_hz) + 1) if k / gait_hz <= dur]   # cos(ph)=1 → y מרבי בתמונה = שפל (מגע העקב)
+    return pts, steps
+
+
+def parse_torch_spec(spec, dur):
+    """'t:x:y[:d];...' (T-537) או 'walk=x:y[:vx:vy[:hz[:bob]]]' (T-542). מחזיר dict(path, steps|None)."""
+    s = (spec or '').strip()
+    if s.startswith('walk='):
+        v = [float(a) for a in s[5:].split(':') if a != '']
+        if len(v) < 2: raise ValueError('walk=: נדרש x:y')
+        x, y = v[0], v[1]; vx = v[2] if len(v) > 2 else 0.0; vy = v[3] if len(v) > 3 else 0.0
+        hz = v[4] if len(v) > 4 else 1.7; bob = v[5] if len(v) > 5 else 0.004
+        p, st = walk_path(x, y, dur, vx, vy, hz, bob)
+        return dict(path=p, steps=st, gait_hz=hz)
+    return dict(path=parse_torch_path(s), steps=None)
+
+
+def _fire_components(fm, min_px=6):
+    n, lab, st, cen = cv2.connectedComponentsWithStats((fm > 0.5).astype(np.uint8))
+    return [(i, st[i], cen[i]) for i in range(1, n) if st[i, 4] >= min_px], lab
+
+
+def extract_flame(img, fm, x, y, search=FOLLOW_SEARCH):
+    """הלהבה הקרובה ל-(x,y) (פיקסלים): הרכיב של fire_mask שתיבתו הקרובה ביותר, בתוך search·w. מחזיר (img_ממולא, sprite) או
+    (img, None). sprite: excess (עודף האור, h×w×3), R (האזור שמולא), cx, cy (מרכז), bx, by (בסיס הלהבה), size, area."""
+    h, w = img.shape[:2]
+    comps, lab = _fire_components(fm)
+    best, bd = None, search * w
+    for i, s_, c_ in comps:
+        x0, y0, bw, bh = s_[:4]
+        dd = math.hypot(max(x0 - x, 0, x - (x0 + bw)), max(y0 - y, 0, y - (y0 + bh)))
+        if dd < bd or (dd == bd == 0 and best is not None and s_[4] > best[1][4]): best, bd = (i, s_, c_), dd
+    if best is None: return img, None
+    i, s_, c_ = best
+    size = float(max(s_[2], s_[3]))
+    comp = (lab == i).astype(np.uint8)
+    k = 2 * int(round(max(2, 0.35 * size))) + 1
+    R = cv2.dilate(comp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    i8 = np.clip(img * 255, 0, 255).astype(np.uint8)
+    inp = cv2.inpaint(i8, R, max(3.0, 0.4 * size), cv2.INPAINT_TELEA).astype(np.float32) / 255
+    Rf = np.clip(cv2.GaussianBlur(R.astype(np.float32), (0, 0), 1.0) * 1.2, 0, 1)[..., None]
+    out = img * (1 - Rf) + inp * Rf
+    # מאט: מקור = a·F + (1−a)·רקע + זוהר. ליבת הלהבה (a≈1 על הרכיב) נשמרת בצבעה (פולטת אור – לא "דוהה" על רקע כהה),
+    # והזוהר סביבה (עודף האור מחוץ לליבה) מתווסף. בפריים 0, במקום המקורי: inp(1−a) + img·a + (img−inp)(1−a) = img.
+    a = np.clip(cv2.GaussianBlur(comp.astype(np.float32), (0, 0), 0.8) * 1.4, 0, 1)[..., None]
+    excess = (np.clip(img - out, 0, None) * (1 - a)).astype(np.float32)
+    F = (img * a).astype(np.float32)
+    ys, xs = np.nonzero(comp)
+    return out.astype(np.float32), dict(excess=excess, F=F, a=a[..., 0].astype(np.float32), R=R, cx=float(c_[0]), cy=float(c_[1]),
+                                        bx=float(c_[0]), by=float(ys.max()),
+                                        size=size, area=int(s_[4]), box=tuple(int(v) for v in s_[:4]))
+
+
+def flame_affine(sp, dx, dy, d, cam, W, f, j):
+    """מטריצת 2×3: מתיחה/נטייה סביב בסיס הלהבה (הבהוב), הזזה במסלול (dx,dy במקור), ואז ההטלה של המצלמה בעומק d."""
+    bx, by = sp['bx'], sp['by']
+    sy, sx, sh = 1 + 0.12 * f, 1 - 0.05 * f, 0.18 * (j - 0.5)
+    # מקור → מקור: x' = bx + sx(x-bx) + sh(by-y) + dx (ראש הלהבה נוטה); y' = by + sy(y-by) + dy
+    A = np.array([[sx, -sh, bx - sx * bx + sh * by + dx], [0, sy, by - sy * by + dy], [0, 0, 1]], np.float64)
+    tx, ty, tz, roll = cam
+    s = W.z0 * (1 + tz * d)
+    c, si = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+    Rm = np.array([[c * s, -si * s], [si * s, c * s]])
+    t = np.array([W.cx, W.cy]) - Rm @ np.array([W.cx, W.cy]) + np.array([tx * d, ty * d])
+    P = np.array([[Rm[0, 0], Rm[0, 1], t[0]], [Rm[1, 0], Rm[1, 1], t[1]], [0, 0, 1]])
+    return (P @ A)[:2].astype(np.float32), s
+
+
+def flame_count(img8, centers, radius, amin, zone=None):
+    """מספר הלהבות (רכיבי fire_mask ששטחם ≥ amin) שנוגעים באחד העיגולים (centers, radius) או במסכה zone – כל רכיב פעם אחת."""
+    fm = fire_mask(img8.astype(np.float32) / 255 if img8.dtype == np.uint8 else img8)
+    fm = cv2.morphologyEx((fm > 0.5).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(np.float32)  # להבה אחת שנקרעה לשניים
+    comps, lab = _fire_components(fm, max(3, int(amin)))
+    h, w = fm.shape
+    yy, xx = np.ogrid[:h, :w]
+    zone = np.zeros((h, w), bool) if zone is None else zone.copy()
+    for cx, cy in centers: zone |= (xx - cx) ** 2 + (yy - cy) ** 2 <= radius * radius
+    return len({i for i, s_, c_ in comps if zone[lab == i].any()})
+
+
+def hole_ratio(col, R_dst, ring_px):
+    """|בהירות האזור שמולא − בהירות הטבעת שסביבו| / בהירות הטבעת (בפריים הפלט, האזור אחרי עיוות המצלמה)."""
+    Rb = R_dst > 0.5
+    if Rb.sum() < 4: return 0.0
+    ring = cv2.dilate(Rb.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ring_px + 1,) * 2)).astype(bool) & ~Rb
+    v = col.mean(axis=2) if col.ndim == 3 else col
+    mr = float(v[ring].mean()) if ring.any() else 0.0
+    return abs(float(v[Rb].mean()) - mr) / max(mr, 1e-3)
+
+
 RED_MAX = 0.002     # שבר מן הפריים: אדום רווי חדש שהאפקטים הוסיפו מעבר לזה – FAIL
 
 
@@ -1052,7 +1164,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     T-535 (סוכן א, לילה כו): firelight_src_max – מספר מקורות האור המרבי (1 = המערכה בלבד, תמיד א,ד "מהלך לאור המערכה").
     T-537 (הממציא, לילה כו): torches – רשימת מסלולים [(t,x,y,d|None),...] או dict(path=..., rel=...) – אבוקות נעות
     (torch_amp, torch_draw – לצייר את הלהבה כשאינה מוסתרת); rep['torch_track_err_max'], rep['torch_protect_ratio'],
-    rep['torch_frames_visible'], rep['torch_amp']."""
+    rep['torch_frames_visible'], rep['torch_amp']. T-542 (לילה כז): torch dict עם follow=True – הלהבה המצוירת נגזרת ונעה
+    (rep['torch_follow'], rep['torch_flames_ref'], rep['torch_flames_bad'], rep['torch_hole_max']); steps – זמני צעדים לדוח."""
     h, w = img.shape[:2]
     rep = report if report is not None else {}
     fx = list(fx)
@@ -1061,6 +1174,21 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         fx = [x for x in fx if x != 'pillar'] + ([] if 'smoke_column' in fx else ['smoke_column'])
     rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames,
                sharpen_bad=[], sharpen_max_seen=0.0)
+    follow = []                      # T-542: הלהבות שנגזרות מן התמונה ונעות עם המסלול
+    if torches and any(isinstance(tq, dict) and tq.get('follow') for tq in torches):
+        fm0 = fire_mask(img)
+        rep.update(torch_follow=[], torch_follow_missing=0, torch_flames_bad=[], torch_hole_max=0.0, torch_hole_n=0)
+        for i_, tq in enumerate(torches):
+            if not (isinstance(tq, dict) and tq.get('follow')): continue
+            x_, y_, d_ = torch_at(tq['path'], 0.0, w, h, disp)
+            img, sp = extract_flame(img, fm0, x_, y_); img = img.astype(np.float32)
+            if sp is None:
+                rep['torch_follow_missing'] += 1; continue
+            sp.update(i=i_, x0=x_, y0=y_, d=d_)
+            follow.append(sp)
+            rep['torch_follow'].append(dict(i=i_, box=sp['box'], area=sp['area'], size=sp['size']))
+    for tq in (torches or []):
+        if isinstance(tq, dict) and tq.get('steps'): rep.setdefault('torch_steps', []).append(tq['steps'])
     fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column', 'heat', 'rain', 'firelight'} & set(fx)) else np.zeros((h, w), np.float32)
     if static is not None:
         static = np.clip(static.astype(np.float32), 0, 1)
@@ -1086,7 +1214,9 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         rep['firelight_amp'] = round(firelight_amp, 4)
         rep.update(firelight_sources=[dict(x=round(s_['x'], 1), y=round(s_['y'], 1), d=round(s_['d'], 3), rel=round(s_['rel'], 3))
                                       for s_ in fl_src], firelight_expo_max=0.0, firelight_protect_hf=0.0, firelight_px_max=0.0)
-    layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp] + fl_maps))
+    # T-542: אזור המילוי של כל להבה נגזרת – ערוץ נוסף שעובר את אותו עיוות שכבות (כדי למדוד "חור" בדיוק במקומו בפלט)
+    layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp] + fl_maps + [sp['R'].astype(np.float32) for sp in follow]))
+    for k_, sp in enumerate(follow): sp['ch'] = 6 + len(fl_maps) + k_
     W = Warper(w, h)
     mts = []
     if torches:                      # T-537: אבוקות נעות
@@ -1266,8 +1396,27 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             pre = float(col.mean())
             lum_l = cv2.GaussianBlur(col.mean(axis=2), (0, 0), 3)[..., None]
             col = col * (1 + torch_amp * tl[..., None] * FIRELIGHT_TINT) + (TORCH_LIFT * torch_amp / TORCH_AMP) * tl[..., None] * FIRELIGHT_TINT * np.clip(0.3 + lum_l, 0, 1)
+            fl_info = []; col_nf = col.copy() if follow else None
+            for sp in follow:            # T-542: הלהבה עצמה במיקום הנוכחי – מודבקת כ"עודף אור" עם הבהוב, מוסתרת מאחורי עצם קרוב
+                x_, y_, d_ = torch_at(mts[sp['i']].path, ts, w, h, disp)
+                f_, j_ = firelight_flicker(ts, 7 + sp['i'], seed)
+                M_, s_ = flame_affine(sp, x_ - sp['x0'], y_ - sp['y0'], sp['d'], cam, W, f_, j_)
+                ex = cv2.warpAffine(sp['excess'], M_, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+                Fw = cv2.warpAffine(sp['F'], M_, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+                aw = cv2.warpAffine(sp['a'], M_, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+                vis = cv2.GaussianBlur((dwarp <= sp['d'] + 0.04).astype(np.float32), (0, 0), 1.0)
+                av = (aw * vis)[..., None]; fk = 0.95 + 0.10 * f_
+                col = col * (1 - av) + Fw * vis[..., None] * fk + ex * vis[..., None] * (0.9 + 0.2 * f_)
+                ex = np.maximum(ex, Fw)
+                M0, _ = flame_affine(sp, 0.0, 0.0, sp['d'], cam, W, 0.0, 0.5)
+                pc = M_ @ np.array([sp['cx'], sp['cy'], 1.0]); po = M0 @ np.array([sp['cx'], sp['cy'], 1.0])
+                Rd = acc[..., sp['ch']]
+                seen = float((vis * (ex.max(axis=2) > 0.05)).sum()) / max(float((ex.max(axis=2) > 0.05).sum()), 1.0)
+                if seen > 0.5: vis_n += 1
+                fl_info.append((sp, s_, (float(pc[0]), float(pc[1])), (float(po[0]), float(po[1])), Rd, seen > 0.5))
             if torch_draw:
                 for i_, mt in enumerate(mts):
+                    if any(sp['i'] == i_ for sp in follow): continue
                     x_, y_, d_ = torch_at(mt.path, ts, w, h, disp)
                     p_ = W.point(x_, y_, d_, cam)
                     if mt.draw(col, p_, d_, dwarp, ts, i_): vis_n += 1
@@ -1275,6 +1424,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             rep['torch_n_maps'] = sum(mt.n_maps for mt in mts); rep['torch_n_exact'] = sum(mt.n_exact for mt in mts)
             rep['firelight_expo_max'] = max(rep['firelight_expo_max'], abs(float(col.mean()) / max(pre, 1e-4) - 1))
             rep['firelight_px_max'] = max(rep['firelight_px_max'], float(tl.max() * torch_amp))
+        col_pl = col.copy() if follow else None    # T-542: הספירה – אחרי ההדבקה ולפני העדשה (הילה/ערפל מורידים רוויה – לא כפילות)
         if lens:                     # T-470: העדשה והאוויר חלים על כל הפריים (גם על המנורה – בלי "חלון"); המיקוד לא מטשטש אותה
             import film_lens
             col = film_lens.apply(col, dwarp, ts, dur, lens, seed=seed, static=k_st[..., 0])
@@ -1293,6 +1443,36 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         rg = red_growth(np.clip(base * vig * gain * 255, 0, 255).astype(np.uint8), out8)
         rep['red_max_seen'] = max(rep['red_max_seen'], rg)
         if rg > red_max: rep['red_bad'].append((f, round(rg, 5)))
+        if follow and mts:           # T-542: מספר הלהבות בסביבת המסלול קבוע; אין "חור" במקום המקורי כשהלהבה רחוקה ממנו
+            # הצפי: הלהבות הקבועות באותה סביבה (פריים בלי ההדבקה – אבוקות אחרות שהמסלול עובר לידן) + הלהבות הנעות הגלויות
+            cen = []; rad = 0.0; amin = 1e9
+            for sp, s_, pc, po, Rd, sn in fl_info:
+                cen += [pc, po]; rad = max(rad, 1.2 * sp['size'] * s_); amin = min(amin, 0.15 * sp['area'] * s_ * s_)
+            pl8 = np.clip(col_pl * gain * 255, 0, 255).astype(np.uint8)   # בלי וינייטה: בשולי הפריים היא מורידה את הלהבה מתחת לסף הצבע
+            nfl = flame_count(pl8, cen, rad, amin)
+            n_bg = flame_count(np.clip(col_nf * gain * 255, 0, 255).astype(np.uint8), cen, rad, amin)
+            exp_ = n_bg + sum(1 for x_ in fl_info if x_[5])
+            fm_bg = None; n_merge = 0
+            for sp, s_, pc, po, Rd, sn in fl_info:   # להבה נעה שנוגעת ברכיב חם קבוע (להבה אחרת, עשן מואר) – מתמזגים לאחד (לא חסר)
+                if sn:
+                    if fm_bg is None: fm_bg = fire_mask(np.clip(col_nf * gain, 0, 1)) > 0.5
+                    yy_, xx_ = np.ogrid[:h, :w]
+                    if fm_bg[(xx_ - pc[0]) ** 2 + (yy_ - pc[1]) ** 2 <= (0.8 * sp['size'] * s_) ** 2].any(): n_merge += 1
+            ok_ = exp_ - n_merge <= nfl <= exp_
+            rep['torch_flames_ref'] = rep.get('torch_flames_ref') or len(fl_info)
+            if not ok_: rep['torch_flames_bad'].append((f, nfl, exp_))
+            # החור נמדד על הפריים אחרי עיוות המצלמה ולפני האפקטים (base): שדה האור של האבוקה משתנה בכוונה בין האזור לטבעת
+            # (צל, מרחק) – כך נמדד המילוי עצמו, כמו שהיה נראה גם בתמונה בלי להבה. אור האבוקה חל על שניהם באותה מידה.
+            o32 = base * vig * gain
+            for sp, s_, pc, po, Rd, sn in fl_info:
+                if math.hypot(pc[0] - po[0], pc[1] - po[1]) > 1.5 * sp['size'] * s_:
+                    # "רוח": להבה שנשארה במקום המקורי (במסכת המילוי אחרי העיוות) כשהלהבה הנעה כבר רחוקה ממנו
+                    ng = flame_count(pl8, [], 0, amin, zone=Rd > 0.5)
+                    if ng: rep['torch_flames_bad'].append((f, 'ghost', ng)); rep['torch_ghost_frames'] = rep.get('torch_ghost_frames', 0) + 1
+                    hr = hole_ratio(o32, Rd, max(3, int(round(0.15 * sp['size'] * s_))))
+                    rep['torch_hole_out_max'] = max(rep.get('torch_hole_out_max', 0.0),          # מידע: בפלט, כולל אור האבוקה
+                                                    hole_ratio(out8.astype(np.float32) / 255, Rd, max(3, int(round(0.15 * sp['size'] * s_)))))
+                    rep['torch_hole_max'] = max(rep['torch_hole_max'], hr); rep['torch_hole_n'] += 1
         # T-462: 7 נרות בכל פריים
         if flames and k_st.max() > 0.5:
             ys, xs = np.nonzero(k_st[..., 0] > 0.5)
@@ -1364,6 +1544,9 @@ def main(argv=None):
     ap.add_argument('--torch_amp', type=float, default=TORCH_AMP, help='T-537 עוצמת האבוקה הנעה')
     ap.add_argument('--torch_nodraw', action='store_true', help='T-537 בלי לצייר את הלהבה (רק האור – אבוקה מחוץ לפריים)')
     ap.add_argument('--torch_track_max', type=float, default=TORCH_TRACK_MAX, help='T-537 סף מרחק מרכז האור מן האבוקה (שבר מן הרוחב)')
+    ap.add_argument('--torch_follow', action='store_true',
+                    help='T-542 הלהבה המצוירת בתמונה (הקרובה לנקודת ההתחלה) נגזרת, מקומה ממולא, והיא נעה עם המסלול')
+    ap.add_argument('--torch_hole_max', type=float, default=FOLLOW_HOLE_MAX, help='T-542 סף "החור" במקום המקורי של הלהבה')
     A = ap.parse_args(argv)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
@@ -1408,7 +1591,8 @@ def main(argv=None):
                                 smoke_src=(tuple(float(v) * d for v, d in zip(A.smoke_src.split(','), (A.w, A.h)))
                                            if A.smoke_src else None), sharpen_max=A.sharpen_max,
                                 heat_amp=A.heat_amp, rain_density=A.rain_density, firelight_amp=A.firelight_amp,
-                                torches=[parse_torch_path(s_) for s_ in A.torch_path] or None, torch_amp=A.torch_amp,
+                                torches=[dict(parse_torch_spec(s_, A.dur), follow=A.torch_follow) for s_ in A.torch_path] or None,
+                                torch_amp=A.torch_amp,
                                 torch_draw=not A.torch_nodraw),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
@@ -1453,6 +1637,15 @@ def main(argv=None):
             fails.append('האבוקה משנה את חשיפת הפריים כולו (%.3f)' % rep['firelight_expo_max'])
         if rep.get('firelight_protect_hf', 0) > FIRELIGHT_PROTECT_HF and 'firelight' not in fx:
             fails.append('אור האבוקה יצר קצוות על האזור המוגן (%.4f)' % rep['firelight_protect_hf'])
+        if A.torch_follow:           # T-542
+            print('הלהבה הולכת עם האור: %d להבות נגזרו (%d לא נמצאו), להבות בסביבת המסלול %s בכל פריים (חריגים %d), '
+                  '"חור" במקום המקורי ≤ %.3f (%d פריימים, סף %.2f)' % (
+                      len(rep.get('torch_follow', [])), rep.get('torch_follow_missing', 0), rep.get('torch_flames_ref'),
+                      len(rep.get('torch_flames_bad', [])), rep.get('torch_hole_max', 0), rep.get('torch_hole_n', 0), A.torch_hole_max))
+            if rep.get('torch_follow_missing'): fails.append('לא נמצאה להבה ליד נקודת ההתחלה של %d מסלולים' % rep['torch_follow_missing'])
+            if rep.get('torch_flames_bad'): fails.append('מספר הלהבות השתנה (להבה כפולה/חסרה) ב-%d פריימים' % len(rep['torch_flames_bad']))
+            if rep.get('torch_hole_max', 0) > A.torch_hole_max: fails.append('"חור" במקום המקורי של הלהבה (%.3f)' % rep['torch_hole_max'])
+        if rep.get('torch_steps'): print('צעדים (לפס הקול, T-546): %s' % [len(s_) for s_ in rep['torch_steps']])
         rep.pop('torch_path_px', None) if len(rep.get('torch_path_px', [])) > 2000 else None
     if kboxes is not None: rep['kohanim'] = kboxes
     if A.report:
