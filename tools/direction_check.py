@@ -19,6 +19,14 @@
 #        [--extra tour/info.json,tour/index.html]  (קבצים נוספים, למשל של הסיור בדפדפן) [--dump-objects objs.json]
 #   פלט: report.json, report.html (עצמאי, RTL), compass.svg/png (מפת העזרה: ירוק – כמו ההכרעה, אדום – הפוך, מקווקו – המקום לפי ההכרעה).
 #   קוד יציאה 1 אם יש FAIL. אינו משנה שום קובץ במאגר ואינו שומר את המודל.
+#
+# הרחבת לילה יא (T-321, T-322):
+#   * פינות (axis "corner" עם corner_words): ארבע לשכות עזרת נשים (מידות ב,ה) – בטקסט "(דרום-מזרח)" / "דרומית מזרחית" ליד שם הלשכה,
+#     ובמודל – מרכז הלשכה מול מרכז עזרת נשים בשני הצירים, ו-title_he של האובייקט מול הרשם.
+#   * "סמוכין למערב" (axis "near"): כל שער צפוני/דרומי במחצית המערבית של העזרה; אין מידה ממוספרת – PENDING עם משימה (T-326).
+#   * שכבת "רשם": לכל עובדה עם lashon_refs – "אומת" רק כשהמקור רשום ב-data/lashon_verified.json (סוכן המקורות); אחרת "לא אומת" (INFO).
+#   * שכבת "שוטים" (--shots shots/a.json,shots/b.json | --shots all): שוט שמזהה התחנה/המקום בשמו (payis, gazit, kiyor, shechita,
+#     kevesh_up...), בשדה station, או בכותרת שלו (*_titles.json), מכוון את המצלמה (target) או מציב דמות (figures) בצד הלא נכון – FAIL.
 import os, sys, re, json, glob, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +35,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 DIRS = {'צפון': ('ns', 1), 'דרום': ('ns', -1), 'מזרח': ('ew', 1), 'מערב': ('ew', -1)}
 ROOTS = [('צפון', r'צפו[נן]'), ('דרום', r'דרו[םמ]'), ('מזרח', r'מזרח'), ('מערב', r'מערב')]
 PREFIX_OK = re.compile(r'^(?:ו?ש?[בלמה]?ה?|ו?מ[ןן]?ה?|ו?כ?ש?)$')
-FRAME_FALLBACK = {'azara': (-126.5, 45.0), 'heichal': (-161.5, 45.0), 'altar': (-71.0, 36.0), 'har': (0.0, 0.0), 'kevesh': (-71.0, 5.8)}
+FRAME_FALLBACK = {'ezrat_nashim': (39.5, 45.0), 'azara': (-126.5, 45.0), 'heichal': (-161.5, 45.0), 'altar': (-71.0, 36.0), 'har': (0.0, 0.0), 'kevesh': (-71.0, 5.8)}
 ATTRIB = re.compile(r'דפוס|נוסח|נ"א|לפי המשנה|לשון המשנה|במשנה|דעה|דעת|שיטת|מחלוקת|לעומת|ראב"ד|רש"י|תוספות|תוי"ט|תוספות יום טוב|'
                     r'בטעות|הפוך|הופך|הפוכ|יש להעביר|להעביר|יועבר|לשעבר|עד v\d|במודל|המודל|v3\d|v4\d|T-\d{3}|סטייה|אחרים אומרים|יש אומרים|ויש')
 CTX_INFO = ('disputes', 'quote_short', 'quote', 'sources_checked', 'notes', 'changes_vs_drafts', 'note', 'lashon', 'history')
@@ -136,6 +144,11 @@ def pair_direction(clause, hs, he, toks, f, other_aliases):
     if op > cl:
         head = [t for t in cand if t[1] <= op and op - t[1] <= 12]
         if head: return inv(head[-1]), 'high'
+        # תווית בסוגריים בלי ראש כיוון ("עצים למערכה (שער הדלק), ... לשחיטה בצפון") – הכיוון שמחוץ לסוגריים שייך לביטוי אחר (לילה יא)
+        ce = clause.find(')', he); ce = len(clause) if ce < 0 else ce
+        inside = [t for t in cand if t[0] > op and t[1] <= ce]
+        if not inside: return None
+        cand = inside
     # 2. אותו מקטע בין פסיקים
     a = max(clause.rfind(',', 0, hs), clause.rfind('،', 0, hs)) + 1
     b = clause.find(',', he); b = len(clause) if b < 0 else b
@@ -146,6 +159,25 @@ def pair_direction(clause, hs, he, toks, f, other_aliases):
     if len({inv(t) for t in cand}) == 1: return inv(cand[0]), 'high'
     best = min(cand, key=lambda t: (min(abs(t[0] - he), abs(hs - t[1])), 0 if t[0] >= he else 1))
     return inv(best), 'low'
+
+
+def corner_pair(clause, hits, toks):
+    """T-321: זוג מילות כיוון צמודות משני צירים ("דרום-מזרח", "דרומית מזרחית") – הפינה של המקום. (כיוונים, ביטחון) או None."""
+    pairs = []
+    for a, b in zip(toks, toks[1:]):
+        if DIRS[a[2]][0] != DIRS[b[2]][0] and re.fullmatch(r'\s*[-–־]?\s*', clause[a[1]:b[0]]):
+            pairs.append((a[0], b[1], [a[2], b[2]]))
+    if not pairs: return None
+    if len(pairs) == 1 and len(hits) == 1: return pairs[0][2], 'high'
+    hs, he = hits[0]
+    # אותו מקטע (בין פסיקים/סוגריים) – ביטחון גבוה; אחרת הקרוב ביותר – נמוך
+    def seg(i):
+        a = max(clause.rfind(',', 0, i), clause.rfind(';', 0, i), clause.rfind('–', 0, i - 1) if i > 1 else -1)
+        return a
+    same = [p for p in pairs if seg(p[0]) == seg(hs) or (clause.rfind('(', 0, p[0]) > he - 1 and p[0] - he <= 3)]
+    if len(same) == 1: return same[0][2], 'high'
+    best = min(pairs, key=lambda p: min(abs(p[0] - he), abs(hs - p[1])))
+    return best[2], 'low'
 
 
 def scan_text(text, reg, where, entry_id=None, path='', ref=None):
@@ -182,6 +214,14 @@ def scan_text(text, reg, where, entry_id=None, path='', ref=None):
                                 'מובלע (שם הערך)', f['source'], f.get('pending_task'))
             for fid, (f, hits) in mentions.items():
                 attr = attributed or ref_attributes(f, ref)
+                if f['axis'] == 'near': continue
+                if f['axis'] == 'corner' and f.get('corner_words'):          # T-321: "(דרום-מזרח)", "מקצועה דרומית מזרחית"
+                    r = corner_pair(clause, hits, toks)
+                    if r:
+                        cl, conf = r
+                        add(classify(cl, f, attr, conf, ctx_info), fid, f['subject'], ' '.join(cl), ' '.join(f['binding']), clause,
+                            'פינה' + (' – שיוך לפי קרבה' if conf == 'low' else ''), f['source'], f.get('pending_task'))
+                    continue
                 if f['axis'] == 'corner':
                     cm = re.search(r'קרן\s+(\S+?)[\s\-־–]+(\S+)', sent)
                     if not cm: continue
@@ -269,10 +309,14 @@ def model_bounds_bpy(blend):
     bpy.ops.wm.open_mainfile(filepath=blend)
     out = {}
     for o in bpy.data.objects:
+        if o.type == 'EMPTY' and o.instance_collection and not o.hide_render and o.name.startswith(('kohen_', 'levi_')):   # T-322: דמויות
+            out.setdefault('__figures__', {})[o.name] = [round(v, 3) for v in o.matrix_world.translation] + [str(o.get('station', ''))]
+            continue
         if o.type != 'MESH' or o.hide_render: continue
         if any(c.name.startswith('archive') for c in o.users_collection): continue
         base = o.name.split('__')[0]
         if o.get('side'): out.setdefault('__sides__', {}).setdefault(base, str(o.get('side')))    # תיוג side (T-263)
+        if o.get('title_he'): out.setdefault('__titles__', {}).setdefault(base, str(o.get('title_he')))   # T-321: "(דרום-מזרח)" בכותרת
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
         b = [min(v.x for v in bb), max(v.x for v in bb), min(v.y for v in bb), max(v.y for v in bb)]
         if base in out:
@@ -295,10 +339,62 @@ def side_of(pt, fc, axis, tol=0.5):
     dv = pt[0] - fc[0]; return ('מזרח' if dv > tol else 'מערב' if dv < -tol else None), dv
 
 
+def corner_of(pt, fc, tol=0.5):
+    return [d for d in (side_of(pt, fc, 'ns', tol)[0], side_of(pt, fc, 'ew', tol)[0]) if d]
+
+
+def same_dirs(a, b):
+    a = [a] if isinstance(a, str) else list(a); b = [b] if isinstance(b, str) else list(b)
+    return set(a) == set(b)
+
+
+def title_dirs(title, axis):
+    """כיווני המיקום שבכותרת אובייקט ("לשכת הנזירים (דרום-מזרח)"), לפי הציר; פינה – כל הכיוונים."""
+    m = re.search(r'\(([^)]*)\)', title or '')
+    if not m: return []
+    ds = [t[2] for t in dir_tokens(m.group(1).replace('-', ' '))]
+    return ds if axis == 'corner' else [d for d in ds if DIRS[d][0] == axis]
+
+
+def bbox_of(bounds, names):
+    bs = [bounds[p] for p in names if p in bounds and not p.startswith('__')]
+    if not bs: return None
+    return [min(x[0] for x in bs), max(x[1] for x in bs), min(x[2] for x in bs), max(x[3] for x in bs)]
+
+
 def check_model(reg, bounds):
     res = []
     for f in reg['facts']:
-        if not f.get('model') or f['axis'] == 'corner': continue
+        if not f.get('model'): continue
+        for p in f['model']:                                            # T-321: כותרת האובייקט מול הרשם
+            td = title_dirs((bounds.get('__titles__') or {}).get(p), f['axis'])
+            if td and not same_dirs(td, f['binding']):
+                res.append(dict(layer='מודל', status='FAIL', fact=f['id'], subject=f['subject'] + ' – כותרת', claim=' '.join(td),
+                                binding=' '.join(f['binding']) if isinstance(f['binding'], list) else f['binding'],
+                                text='title_he של %s: "%s"' % (p, bounds['__titles__'][p]), source=f['source'], pending=f.get('pending_task')))
+        if f['axis'] == 'corner':
+            b = bbox_of(bounds, f['model'])
+            if not b:
+                res.append(dict(layer='מודל', status='WARN', fact=f['id'], subject=f['subject'], claim='—', binding=' '.join(f['binding']),
+                                text='אובייקט חסר במודל: ' + ', '.join(f['model']), source=f['source'], pending=f.get('pending_task'))); continue
+            fc = frame_center(reg, bounds, f['frame']); got = corner_of(center(b), fc)
+            st = 'OK' if same_dirs(got, f['binding']) else ('PENDING' if f.get('pending_task') else 'FAIL')
+            res.append(dict(layer='מודל', status=st, fact=f['id'], subject=f['subject'], claim=' '.join(got) or 'במרכז', binding=' '.join(f['binding']),
+                            text='מרכז %s (%.1f, %.1f) מול מרכז %s (%.1f, %.1f)' % ('/'.join(f['model']), center(b)[0], center(b)[1],
+                                 reg['frames'][f['frame']]['he'], fc[0], fc[1]), source=f['source'], pending=f.get('pending_task'), bbox=b, frame=f['frame'], axis='corner'))
+            continue
+        if f['axis'] == 'near':                                          # "סמוכין למערב" – כל אובייקט לחוד
+            fc = frame_center(reg, bounds, f['frame'])
+            for p in f['model']:
+                if p not in bounds: continue
+                b = bounds[p]; got, dv = side_of(center(b), fc, 'ew')
+                ok = got == f['binding']
+                tt = (bounds.get('__titles__') or {}).get(p, p)
+                res.append(dict(layer='מודל', status='OK' if ok else ('PENDING' if f.get('pending_task') else 'FAIL'), fact=f['id'], subject='%s – %s' % (f['subject'], tt),
+                                claim='במחצית ה%s' % (got or 'אמצע'), binding='סמוך ל' + f['binding'],
+                                text='%s: מרכז x=%.1f מול אמצע %s x=%.1f (%+.1f אמה)%s' % (p, center(b)[0], reg['frames'][f['frame']]['he'], fc[0], dv,
+                                     '' if ok else ' – ' + f.get('note', '')[:90]), source=f['source'], pending=f.get('pending_task'), bbox=b, frame=f['frame'], axis='near'))
+            continue
         bs = [bounds[p] for p in f['model'] if p in bounds and p != '__sides__']
         if not bs:
             res.append(dict(layer='מודל', status='WARN', fact=f['id'], subject=f['subject'], claim='—', binding=f['binding'],
@@ -313,7 +409,7 @@ def check_model(reg, bounds):
                                 text='התכונה side של %s היא "%s" (המקום בפועל: %s) – התיוג לא עודכן' % (p, tag, got), source=f['source'], pending=f.get('pending_task')))
         res.append(dict(layer='מודל', status=st, fact=f['id'], subject=f['subject'], claim=got or 'על הציר', binding=f['binding'],
                         text='מרכז %s (%.1f, %.1f) מול מרכז %s (%.1f, %.1f): הפרש %.1f אמה' % ('/'.join(f['model']), center(b)[0], center(b)[1],
-                             reg['frames'][f['frame']]['he'], fc[0], fc[1], dv), source=f['source'], pending=f.get('pending_task'), bbox=b, frame=f['frame']))
+                             reg['frames'][f['frame']]['he'], fc[0], fc[1], dv), source=f['source'], pending=f.get('pending_task'), bbox=b, frame=f['frame'], axis=f['axis']))
     return res
 
 
@@ -370,6 +466,165 @@ def check_data(reg, bounds, root=ROOT):
     return res
 
 
+# ---------------- רשם: אימות לשון (T-321) ----------------
+def norm_ref(r): return re.sub(r'[\s"״׳\']+', '', r or '')
+
+
+def check_lashon(reg, root=ROOT):
+    """לכל עובדה/כלל עם lashon_refs: "אומת" רק כשהמקור רשום ב-data/lashon_verified.json; אחרת "לא אומת" (INFO, אינו מעכב)."""
+    p = os.path.join(root, 'data', 'lashon_verified.json')
+    refs = {}
+    if os.path.exists(p):
+        try: refs = {norm_ref(k): v for k, v in json.load(open(p, encoding='utf-8')).get('refs', {}).items()}
+        except Exception: refs = {}
+    res = []
+    for f in reg['facts'] + reg.get('patterns', []):
+        for r in f.get('lashon_refs', []):
+            v = refs.get(norm_ref(r))
+            res.append(dict(layer='רשם', status='OK' if v else 'INFO', fact=f['id'], subject=f.get('subject', f.get('name', '')), claim='אומת' if v else 'לא אומת',
+                            binding=r, where='data/lashon_verified.json', text=(v.get('quote', '')[:120] + ' – ' + v.get('url', '')[:90]) if isinstance(v, dict) else
+                            'המקור עדיין אינו ב-lashon_verified.json – הלשון לא אומתה (סוכן המקורות)', source=f.get('source', ''), pending=None))
+    return res
+
+
+# ---------------- שוטים (T-322) ----------------
+def shot_files(spec, root=ROOT):
+    if spec in ('all', '*'): return sorted(glob.glob(os.path.join(root, 'shots', '*.json')))
+    out = []
+    for x in spec.split(','):
+        x = x.strip()
+        if not x: continue
+        out += sorted(glob.glob(x if os.path.isabs(x) else os.path.join(root, x))) or [os.path.join(root, x)]
+    return out
+
+
+def shot_hits(name, reg, station=None):
+    """[(רשומת shot_keys, from_) ...] לפי מזהי התחנה/המקום בשם השוט (מופרדים ב-_), או בשדה station."""
+    n = '_' + (station or name).lower() + '_'
+    out = []
+    for sk in reg.get('shot_keys', []):
+        for k in sk['keys']:
+            m = re.search(r'_(from_)?' + re.escape(k) + r'\d*(?=_)', n)
+            if not m: continue
+            if any(n[m.end():].startswith('_' + x) for x in sk.get('exclude_after', [])): continue
+            out.append((sk, bool(m.group(1)))); break
+    # "kevesh_up" כולל גם "kevesh": הכלל המפורט גובר
+    if any(sk.get('rule', '').startswith('R01') for sk, _ in out): out = [(sk, fr) for sk, fr in out if sk.get('fact') != 'D09']
+    return out
+
+
+def judge_point(reg, bounds, sk, pt, name):
+    """(מצב, נמצא, מחייב, טקסט, מרכז האובייקט) לנקודה אחת (מטרת המצלמה, מקומה, או דמות)."""
+    facts = {f['id']: f for f in reg['facts']}
+    if sk.get('rule') == 'R02':
+        ac = frame_center(reg, bounds, 'altar')
+        erev = bool(re.search(r'erev|bein|arbayim|haarbayim', name.lower()))
+        want = ['מזרח', 'צפון'] if erev else ['צפון', 'מערב']
+        got = corner_of(pt, ac)
+        return ('OK' if same_dirs(got, want) else 'FAIL'), ' '.join(got), ' '.join(want), 'מול מרכז המזבח (%.1f, %.1f); %s' % (
+            ac[0], ac[1], 'תמיד של בין הערביים' if erev else 'תמיד של שחר'), ac
+    if sk.get('rule', '').startswith('R01'):
+        kc = center(bounds['kevesh']) if bounds and 'kevesh' in bounds else FRAME_FALLBACK['kevesh']
+        up = sk['rule'] == 'R01up'; got = 'מזרח' if pt[0] > kc[0] else 'מערב'; want = 'מזרח' if up else 'מערב'
+        return ('OK' if got == want else 'FAIL'), got, want, '%s: x=%.1f מול מרכז הכבש %.1f (זבחים ו,ג)' % ('עלייה בימין' if up else 'ירידה בשמאל', pt[0], kc[0]), kc
+    f = facts[sk['fact']]
+    fc = frame_center(reg, bounds, f['frame'])
+    got = corner_of(pt, fc) if f['axis'] == 'corner' else [d for d in [side_of(pt, fc, f['axis'])[0]] if d]
+    mb = bbox_of(bounds, f.get('model', [])) if bounds else None
+    ok = same_dirs(got, f['binding'])
+    txt = 'מול מרכז %s (%.1f, %.1f)' % (reg['frames'][f['frame']]['he'], fc[0], fc[1])
+    if not ok:
+        model_ok = bool(mb) and same_dirs(corner_of(center(mb), fc) if f['axis'] == 'corner' else [side_of(center(mb), fc, f['axis'])[0]], f['binding'])
+        st = 'PENDING' if (f.get('pending_task') and not model_ok) else 'FAIL'
+        if not got: st = 'WARN'
+        if mb: txt += '; %s במודל ב-(%.1f, %.1f)' % ('/'.join(f['model']), center(mb)[0], center(mb)[1])
+        fr = bbox_of(bounds, reg['frames'][f['frame']].get('prefixes', [])) if (bounds and sk.get('frame_inside_warn')) else None
+        if st == 'FAIL' and fr and fr[0] <= pt[0] <= fr[1] and fr[2] <= pt[1] <= fr[3]:
+            st = 'WARN'; txt += '; המטרה על %s עצמו (לא על המקום)' % reg['frames'][f['frame']]['he']
+    else:
+        st = 'OK'
+        if mb and sk.get('near'):
+            dx = max(mb[0] - pt[0], 0, pt[0] - mb[1]); dy = max(mb[2] - pt[1], 0, pt[1] - mb[3]); dist = (dx * dx + dy * dy) ** 0.5
+            if dist > sk['near']: st = 'WARN'; txt += '; רחוק %.1f אמה מ-%s' % (dist, f['model'][0])
+    return st, ' '.join(got) or 'על הציר', ' '.join(f['binding']) if isinstance(f['binding'], list) else f['binding'], txt, center(mb) if mb else None
+
+
+def load_shot_list(p):
+    try: d = json.load(open(p, encoding='utf-8'))
+    except Exception: return None
+    if isinstance(d, dict): d = d.get('shots', [])
+    return d if isinstance(d, list) else None
+
+
+def check_shots(reg, bounds, files, root=ROOT):
+    """שכבת השוטים: מזהה בשם/station/כותרת → המקום ברשם; target (או loc ב-from_, או figures) בצד הלא נכון – FAIL."""
+    res = []; skipped = 0
+    facts = {f['id']: f for f in reg['facts']}
+    index = {}                                       # שם שוט → (שוט, קובץ) מכל רשימות השוטים במאגר (לפענוח הכותרות)
+    for p in sorted(glob.glob(os.path.join(root, 'shots', '*.json'))) + list(files):
+        if 'titles' in os.path.basename(p): continue
+        for s in load_shot_list(p) or []:
+            if isinstance(s, dict) and s.get('name'): index.setdefault(s['name'], (s, p))
+    def emit(sk, s, pt, kind, rel, via, multi):
+        st, got, want, txt, mc = judge_point(reg, bounds, sk, pt, s['name'])
+        if st == 'FAIL' and s.get('direction_exempt'): st = 'INFO'; txt += ' – direction_exempt: ' + str(s['direction_exempt'])[:80]
+        elif st == 'FAIL' and multi: st = 'WARN'; txt += ' – כמה מקומות בשם השוט (שוט רחב?)'
+        fid = sk.get('fact') or sk.get('rule')[:3]
+        subj = facts[sk['fact']]['subject'] if sk.get('fact') else {'R02': 'שחיטת התמיד', 'R01up': 'הכבש – עלייה בימין', 'R01down': 'הכבש – ירידה בשמאל'}[sk['rule']]
+        src = facts[sk['fact']]['source'] if sk.get('fact') else ('תמיד ד,א' if sk['rule'] == 'R02' else 'זבחים ו,ג; M037')
+        res.append(dict(layer='שוטים', status=st, fact=fid, subject=subj, claim=got, binding=want, where=rel, path='/' + s['name'],
+                        text='%s %s (%.1f, %.1f) %s [%s]' % (kind, s['name'], pt[0], pt[1], txt, via), source=src,
+                        pending=facts[sk['fact']].get('pending_task') if sk.get('fact') else None, pos=list(pt[:2]),
+                        cam=list(s['loc'][:2]) if s.get('loc') else None, model_center=list(mc) if mc else None))
+    for p in files:
+        rel = os.path.relpath(p, root); rel = rel if not rel.startswith('..') else os.path.basename(p)
+        lst = load_shot_list(p)
+        if lst is None: continue
+        if 'titles' in os.path.basename(p):          # [זמן, שוט ראשון, שוט אחרון, כותרת, מקור]
+            for row in lst:
+                if not (isinstance(row, list) and len(row) >= 4 and isinstance(row[3], str)): continue
+                ment = []
+                for f in reg['facts']:
+                    if f['axis'] == 'near' or not f['aliases']: continue
+                    fx = dict(f, aliases=f['aliases'] + f.get('aliases_ctx', {}).get('aliases', [])) if f.get('aliases_ctx') and 'לשכ' in row[3] else f
+                    if find_aliases(row[3], fx): ment.append(f['id'])
+                if len(ment) != 1: continue          # כותרת של כמה מקומות – לא מכריעה על שוט אחד
+                sk = next((k for k in reg.get('shot_keys', []) if k.get('fact') == ment[0]), {'fact': ment[0]})
+                for nm in {row[1], row[2]}:
+                    s = index.get(nm, (None,))[0]
+                    if not s: continue
+                    if not s.get('target'): skipped += 1; continue
+                    emit(sk, s, s['target'], 'מטרת המצלמה של', rel, 'כותרת: ' + row[3][:40], False)
+            continue
+        for s in lst:
+            if not isinstance(s, dict) or not s.get('name'): continue
+            hits = shot_hits(s['name'], reg, s.get('station'))
+            if not hits: continue
+            if not s.get('target') and not s.get('figures'): skipped += 1; continue
+            multi = len({sk.get('fact') or sk.get('rule') for sk, _ in hits}) > 1
+            for sk, from_ in hits:
+                if from_ and s.get('loc'): emit(sk, s, s['loc'], 'מקום המצלמה (from_) של', rel, 'שם', multi)
+                elif s.get('target'): emit(sk, s, s['target'], 'מטרת המצלמה של', rel, 'station' if s.get('station') else 'שם', multi)
+                for fg in s.get('figures') or []:
+                    pt = fg.get('pos') if isinstance(fg, dict) else fg
+                    if pt: emit(sk, s, pt, 'דמות (%s) בשוט' % (fg.get('role', '') if isinstance(fg, dict) else ''), rel, 'figures', multi)
+    return res, skipped
+
+
+def check_figures(reg, bounds):
+    """T-322: דמויות במודל (kohen_*/levi_*) ששמן מזהה תחנה/מקום (kohen_06_kevesh_up_east, kohen_payis_01, kohen_10_azara_kiyor) – בצד הנכון."""
+    res = []
+    for name, v in sorted(((bounds or {}).get('__figures__') or {}).items()):
+        hits = shot_hits(name, reg, v[3] if len(v) > 3 and v[3] else None)
+        multi = len({sk.get('fact') or sk.get('rule') for sk, _ in hits}) > 1
+        for sk, _ in hits:
+            st, got, want, txt, mc = judge_point(reg, bounds, sk, v[:3], name)
+            if st == 'FAIL' and multi: st = 'WARN'
+            res.append(dict(layer='דמויות', status=st, fact=sk.get('fact') or sk['rule'][:3], subject=name, claim=got, binding=want, where='model',
+                            path='/' + name, text='דמות %s ב-(%.1f, %.1f) %s' % (name, v[0], v[1], txt), source='', pending=None, pos=v[:2]))
+    return res
+
+
 # ---------------- פלט ----------------
 def summarize(items):
     s = {}
@@ -423,11 +678,19 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
         cx, cy = P(*center(b))
         if it['status'] != 'OK':
             fc = frame_center(reg, bounds, it['frame'])
-            if it['claim'] in ('צפון', 'דרום'): mb = [b[0], b[1], 2 * fc[1] - b[3], 2 * fc[1] - b[2]]
+            if it.get('axis') == 'near': mb = None                     # "סמוכין למערב" – אין מקום מחייב מדויק
+            elif it.get('axis') == 'corner':
+                mb = list(b)
+                if not same_dirs([d for d in it['claim'].split() if DIRS.get(d, ('',))[0] == 'ns'], [d for d in it['binding'].split() if DIRS[d][0] == 'ns']):
+                    mb[2], mb[3] = 2 * fc[1] - b[3], 2 * fc[1] - b[2]
+                if not same_dirs([d for d in it['claim'].split() if DIRS.get(d, ('',))[0] == 'ew'], [d for d in it['binding'].split() if DIRS[d][0] == 'ew']):
+                    mb[0], mb[1] = 2 * fc[0] - b[1], 2 * fc[0] - b[0]
+            elif it['claim'] in ('צפון', 'דרום'): mb = [b[0], b[1], 2 * fc[1] - b[3], 2 * fc[1] - b[2]]
             else: mb = [2 * fc[0] - b[1], 2 * fc[0] - b[0], b[2], b[3]]
-            R(mb, fill='none', stroke=c, sw=2.5, dash='8,5')
-            mx, my = P(*center(mb)); sv.line(cx, cy, mx, my, c, 2.5, '4,4'); sv.circle(mx, my, 5, c)
-        lab = SHORT.get(it['fact'], it['subject'].replace('לשכת ', ''))
+            if mb:
+                R(mb, fill='none', stroke=c, sw=2.5, dash='8,5')
+                mx, my = P(*center(mb)); sv.line(cx, cy, mx, my, c, 2.5, '4,4'); sv.circle(mx, my, 5, c)
+        lab = '' if it.get('axis') == 'near' else SHORT.get(it['fact'], it['subject'].replace('לשכת ', '').replace('שער ', ''))
         if lab: sv.text(cx, cy + 5 - LOFF.get(it['fact'], 0) * (1 if it['fact'] != 'D12' else -1) * (1 if it['fact'] == 'D11' else 1), lab, 15, COL['ink'], 'middle', 'bold')
     # תחנות המסלול שנבדקו: עיגול ירוק/אדום, וחץ מן התחנה השגויה אל המקום במודל
     for it in rep['items']:
@@ -437,10 +700,18 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
         if it['status'] != 'OK' and it.get('model_center'):
             qx, qy = P(*it['model_center']); sv.line(px, py, qx, qy, c, 2.5, '10,6')
         sv.circle(px, py, 7 if it['status'] != 'OK' else 5, c, '#fff')
-    bad = [it for it in rep['items'] if it['layer'] == 'נתונים' and it['status'] == 'FAIL' and it.get('pos')]
-    if bad:
-        px, py = P(*bad[0]['pos'])
-        sv.text(px + 10, py + 72, 'תחנות הפייס וקריאת שמע ב-route_track – עדיין בדרום (ליד לשכת המדיחין של v43)', 17, COL['red'], 'middle', 'bold')
+    # T-322: שוטים שנכשלו – קו מן המצלמה אל המטרה השגויה (משולש = מצלמה, ריבוע = מטרה)
+    seen_pt = set()
+    for it in rep['items']:
+        if it['layer'] != 'שוטים' or it['status'] != 'FAIL' or not it.get('pos'): continue
+        k = (round(it['pos'][0]), round(it['pos'][1]))
+        if k in seen_pt: continue
+        seen_pt.add(k)
+        px, py = P(*it['pos'])
+        if it.get('cam'):
+            qx, qy = P(*it['cam']); sv.line(qx, qy, px, py, COL['red'], 1.5, '3,3')
+            sv.add('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" opacity="0.8"/>' % (qx, qy - 6, qx - 5, qy + 4, qx + 5, qy + 4, COL['red']))
+        sv.rect(px - 4, py - 4, 8, 8, fill=COL['red'], stroke='#fff', sw=1)
     # שושנת רוחות
     rx, ry = 95, 1000
     sv.line(rx, ry - 45, rx, ry + 45, COL['ink'], 2); sv.line(rx - 45, ry, rx + 45, ry, COL['ink'], 2)
@@ -468,15 +739,20 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
     return sv.save(out_svg, out_png)
 
 
-def run(reg=None, bounds=None, model_label='בלי מודל', root=ROOT, extra=()):
+def run(reg=None, bounds=None, model_label='בלי מודל', root=ROOT, extra=(), shots=()):
     reg = reg or load_registry()
     items, n = scan_repo(reg, root, extra)
     if bounds: items += check_model(reg, bounds)
     items += check_data(reg, bounds, root)
+    items += check_lashon(reg, root)
+    if bounds: items += check_figures(reg, bounds)
+    sh_skip = 0
+    if shots:
+        sh, sh_skip = check_shots(reg, bounds, shots, root); items += sh
     import datetime
     ver = open(os.path.join(root, 'models', 'VERSION')).read().strip() if os.path.exists(os.path.join(root, 'models', 'VERSION')) else '?'
     return dict(tool='direction_check', model=ver if bounds else model_label, date=datetime.date.today().isoformat(), convention=reg['convention'], rule=reg['rule'],
-                texts_scanned=n, summary=summarize(items), items=items)
+                texts_scanned=n, shot_files=[os.path.relpath(p, root) for p in shots], shots_unresolved=sh_skip, summary=summarize(items), items=items)
 
 
 def main(a):
@@ -490,11 +766,12 @@ def main(a):
             blend = arg('--blend', os.path.join(ROOT, 'work', 'model.blend'))
             if os.path.exists(blend): bounds = model_bounds_bpy(blend)
         if bounds and arg('--dump-objects'): json.dump(bounds, open(arg('--dump-objects'), 'w'), indent=0)
-    rep = run(reg, bounds, extra=[x for x in (arg('--extra') or '').split(',') if x])
+    rep = run(reg, bounds, extra=[x for x in (arg('--extra') or '').split(',') if x], shots=shot_files(arg('--shots')) if arg('--shots') else ())
     json.dump(rep, open(os.path.join(out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_html(rep, os.path.join(out, 'report.html'))
     if '--no-png' not in a: draw_compass(rep, reg, bounds, os.path.join(out, 'compass.svg'), os.path.join(out, 'compass.png'))
     for lay, d in rep['summary'].items(): print(lay, d)
+    if rep.get('shot_files'): print('שוטים: %d קבצים, %d שוטי סמן/בלי מטרה לא נבדקו' % (len(rep['shot_files']), rep['shots_unresolved']))
     for it in rep['items']:
         if it['status'] in ('FAIL', 'PENDING', 'WARN'):
             print(it['status'], it['layer'], it['fact'], it['subject'], '| נאמר:', it['claim'], '| מחייב:', it['binding'], '|', it.get('where', ''), it.get('path', ''), '|', it['text'][:140])

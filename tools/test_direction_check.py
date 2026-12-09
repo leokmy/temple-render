@@ -84,5 +84,65 @@ case('נתונים: שחיטה מזרחית למזבח – FAIL; בית המטב
 rep = dc.run(REG, None)
 case('ריצה על המאגר – יש טקסטים ושכבת נתונים', (rep['texts_scanned'] > 1000, 'נתונים' in rep['summary']), (True, True))
 
+# ---------------- לילה יא: T-321 (פינות עזרת נשים, שערים, "סמוכין למערב", רשם הלשון) ----------------
+r = dc.scan_text('ארבע לשכות בפינות: דרומית מזרחית – לשכת הנזירים; מזרחית צפונית – לשכת דיר העצים; צפונית מערבית – לשכת המצורעים; מערבית דרומית – לשכת בית שמניה.', REG, 't', path='/text')
+case('T-321 ארבע הלשכות בפינות – OK', sorted((x['fact'], x['status']) for x in r), [('D20', 'OK'), ('D21', 'OK'), ('D22', 'OK'), ('D23', 'OK')])
+case('T-321 כותרת "(דרום-מזרח)" – OK', st('לשכת הנזירים (דרום-מזרח)', fact='D20'), ['OK'])
+case('T-321 הנזירים בצפון-מזרח – FAIL', st('לשכת הנזירים בפינה הצפונית מזרחית של עזרת נשים.', fact='D20'), ['FAIL'])
+case('T-321 "של עזרת נשים" אינו טענה על עזרת נשים', st('לשכת הנזירים בפינה הדרומית מזרחית של עזרת נשים.', fact='D16'), [])
+case('T-321 לשכת דיר העצים אינה לשכת העץ (גם במצב פינה)', st('לשכת דיר העצים בצפון-מזרח.', fact='D03'), [])
+case('T-321 שער המים בדרום – OK; שער הקרבן בדרום – FAIL', (st('שער המים בדרום העזרה.', fact='D26'), st('שער הקרבן בדרום העזרה.', fact='D28')), (['OK'], ['FAIL']))
+case('T-321 תווית בסוגריים בלי ראש – אין טענה', st('מכניסים עצים למערכה (שער הדלק), וקדשי קדשים לשחיטה בצפון (שער הקרבן).', fact='D24'), [])
+case('T-321 סמוכין למזרח – FAIL (R04)', st('שלושת שערי הדרום סמוכין למזרח.', fact='R04'), ['FAIL'])
+case('T-321 סמוכין למערב – תקין', st('שלושה בצפון סמוכין למערב ושלושה בדרום סמוכין למערב.', fact='R04'), [])
+BE = dict(B, en=[-28, 107, -22.5, 112.5], nezirim=[67, 107, -22.5, 17.5], etzim=[67, 107, 72.5, 112.5], metzoraim=[67, 107, 72.5, 112.5],
+          shmanya=[-28, 12, -22.5, 17.5], **{'g-165': [-175, -155, -37, -22], 'g-65': [-75, -55, -37, -22], 'g-80': [-90, -70, -37, -22]},
+          __titles__={'nezirim': 'לשכת הנזירים (צפון-מזרח)', 'shmanya': 'לשכת בית שמניה (דרום-מערב)'})
+m = dc.check_model(REG, BE)
+def mst(f, sub=None): return [x['status'] for x in m if x['fact'] == f and (sub is None or sub in x['subject'])]
+case('T-321 מודל: המצורעים בצפון-מזרח FAIL, שמניה OK', (mst('D22'), mst('D23')), (['FAIL'], ['OK']))
+case('T-321 מודל: title_he "(צפון-מזרח)" ללשכת הנזירים – FAIL על הכותרת', mst('D20', 'כותרת'), ['FAIL'])
+case('T-321 מודל: שער הקרבן בדרום – FAIL', mst('D28'), ['FAIL'])
+case('T-321 מודל: סמוכין למערב – הדלק OK, המים PENDING (T-326)', (mst('D29', 'הדלק') or mst('D29', 'g-165'), [x['status'] for x in m if x['fact'] == 'D29' and 'g-65' in x['text']]), (['OK'], ['PENDING']))
+tmp2 = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp2, 'data'))
+json.dump({'refs': {'מידות ב,ה': {'quote': 'ארבע לשכות היו בארבע מקצעותיה', 'url': 'https://he.wikisource.org/x'}}}, open(os.path.join(tmp2, 'data', 'lashon_verified.json'), 'w'))
+L = dc.check_lashon(REG, tmp2)
+case('T-321 רשם: מידות ב,ה אומת → OK; רמב"ם ה,ד לא רשום → "לא אומת"', ({x['claim'] for x in L if x['binding'] == 'מידות ב,ה'}, {x['claim'] for x in L if x['binding'] == 'רמב"ם בית הבחירה ה,ד'}), ({'אומת'}, {'לא אומת'}))
+# ---------------- לילה יא: T-322 (שכבת השוטים) ----------------
+tmp3 = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp3, 'shots'))
+shots = [{'name': 'X_02_payis1_a', 'loc': [-39, 1, 18], 'target': [-39, -14.4, 14]},            # הפייס בדרום – FAIL
+         {'name': 'X_02_payis1_b', 'loc': [-95, 88, 21], 'target': [-95, 104, 17]},              # בצפון ליד הגזית – OK
+         {'name': 'X_14_shechita_a', 'loc': [-60, 70, 20], 'target': [-60, 66, 17]},             # מזרחית למזבח – FAIL
+         {'name': 'X_14_shechita_bein_haarbayim', 'loc': [-60, 70, 20], 'target': [-60, 66, 17]},  # בין הערביים – מזרחית צפונית OK
+         {'name': 'X_kevesh_up', 'loc': [-90, -20, 10], 'target': [-75, 0, 10]},                 # עלייה במערב – FAIL
+         {'name': 'X_kevesh_down', 'loc': [-90, -20, 10], 'target': [-75, 0, 10]},               # ירידה במערב – OK
+         {'name': 'X_from_nikanor', 'loc': [-180, 45, 10], 'target': [-30, 45, 5]},              # from_: המצלמה במערב – FAIL
+         {'name': 'X_kiyor_kevesh_altar', 'loc': [-90, 60, 30], 'target': [-100, 60, 10]},       # כמה מקומות – WARN
+         {'name': 'X_gazit_old', 'loc': [-40, 0, 20], 'target': [-40, -20, 10], 'direction_exempt': 'ארכיון v42'},
+         {'name': 'X_station', 'station': 'nezirim', 'loc': [0, 0, 20], 'target': [30, 100, 5]},  # station → הנזירים; בצפון-מערב – FAIL
+         {'name': 'X_fig', 'station': 'menorah', 'loc': [-150, 45, 20], 'target': [-161, 37.5, 20], 'figures': [{'role': 'כהן', 'pos': [-161, 53, 0]}]},
+         {'name': 'S04_nikanor_0.3', 'marker': 'S04_nikanor', 'at': 0.3}]
+json.dump(shots, open(os.path.join(tmp3, 'shots', 'x.json'), 'w'))
+json.dump([[1.0, 'X_02_payis1_b', 'X_02_payis1_b', 'לשכת הגזית – חציה קודש וחציה חול', 'יומא כה.'],
+           [2.0, 'X_fig', 'X_fig', 'השולחן והמנורה', 'שמות כה']], open(os.path.join(tmp3, 'shots', 'x_titles.json'), 'w'))
+res, skipped = dc.check_shots(REG, BE, [os.path.join(tmp3, 'shots', 'x.json'), os.path.join(tmp3, 'shots', 'x_titles.json')], tmp3)
+def sh(name, f=None): return [x['status'] for x in res if x['path'] == '/' + name and (f is None or x['fact'] == f) and x['where'].endswith('x.json')]
+case('T-322 פייס בדרום FAIL, ליד הגזית OK', (sh('X_02_payis1_a'), sh('X_02_payis1_b')), (['FAIL'], ['OK']))
+case('T-322 שחיטה של שחר מזרחית FAIL; בין הערביים מזרחית צפונית OK', (sh('X_14_shechita_a'), sh('X_14_shechita_bein_haarbayim')), (['FAIL'], ['OK']))
+case('T-322 kevesh_up במערב FAIL, kevesh_down במערב OK (ולא נבדק גם כ-D09)', (sh('X_kevesh_up'), sh('X_kevesh_down')), (['FAIL'], ['OK']))
+case('T-322 from_nikanor – מקום המצלמה במערב FAIL', sh('X_from_nikanor'), ['FAIL'])
+case('T-322 כמה מקומות בשם – WARN ולא FAIL', 'FAIL' in sh('X_kiyor_kevesh_altar'), False)
+case('T-322 direction_exempt – INFO', sh('X_gazit_old'), ['INFO'])
+case('T-322 station=nezirim בצפון-מזרח – FAIL', sh('X_station'), ['FAIL'])
+case('T-322 דמות בצפון ההיכל בתחנת המנורה – FAIL; המטרה OK', sorted(sh('X_fig')), ['FAIL', 'OK'])
+case('T-322 שוט סמן – לא נבדק (נספר)', (sh('S04_nikanor_0.3'), skipped), ([], 1))
+tt = [x for x in res if x['where'].endswith('x_titles.json')]
+case('T-322 כותרת עם מקום אחד – נבדקת; כותרת עם שני מקומות – לא', [(x['path'], x['status']) for x in tt], [('/X_02_payis1_b', 'OK')])
+BF = dict(BE, __figures__={'kohen_06_kevesh_up_east': [-75, 0, 18, ''], 'kohen_payis_01': [-95, 108, 16, ''], 'kohen_x': [0, 0, 0, 'shechita']})
+fg = {x['subject']: x['status'] for x in dc.check_figures(REG, BF)}
+case('T-322 דמויות: עולה בכבש במערב FAIL, כהן בפייס בצפון OK, station=shechita במזרח FAIL', (fg['kohen_06_kevesh_up_east'], fg['kohen_payis_01'], fg['kohen_x']), ('FAIL', 'OK', 'FAIL'))
+rep2 = dc.run(REG, None, shots=dc.shot_files('all'))
+case('T-322 ריצה על כל shots/ – שכבת שוטים קיימת', ('שוטים' in rep2['summary'], len(rep2['shot_files']) > 20), (True, True))
+
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)
