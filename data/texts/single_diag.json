@@ -127,5 +127,29 @@
    "Tosafot Yom Tov on Mishnah Yoma",
    "Yachin on Mishnah Yoma"
   ]
+ },
+ "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7": {
+  "base": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+  "hits": [],
+  "commentaries": [
+   "Har HaMoriyah on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Maaseh Rokeach on Daily Offerings and Additional Offerings",
+   "Mishneh LaMelech on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Ohr Sameach on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Steinsaltz on Mishneh Torah, Daily Offerings and Additional Offerings"
+  ]
+ },
+ "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7": {
+  "base": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.10.7",
+  "hits": [
+   "Lechem Mishneh on Mishneh Torah, Sacrificial Procedure 2:1:1"
+  ],
+  "commentaries": [
+   "Har HaMoriyah on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Maaseh Rokeach on Daily Offerings and Additional Offerings",
+   "Mishneh LaMelech on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Ohr Sameach on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Steinsaltz on Mishneh Torah, Daily Offerings and Additional Offerings"
+  ]
  }
 }
