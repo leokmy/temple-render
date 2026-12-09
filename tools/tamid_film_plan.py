@@ -611,7 +611,18 @@ li.FAIL{color:#b02a1e}li.WARN{color:#b0751a}ul{padding-right:18px}.wrap{overflow
     open(path, 'w', encoding='utf-8').write(doc)
 
 
+def usage():
+    """T-595 (סוכן א, לילה כט): ‎-h / ‎--help / הרצה בלי פרמטרים – מדפיס את ההסבר ויוצא, בלי לבנות ובלי לכתוב קובץ
+    (קודם לכן ‎-h בנה מחדש את התכנית ודרס את shots/tamid_film_v1.json ואת data/tamid_film_plan.json)."""
+    with open(os.path.abspath(__file__), encoding='utf-8') as f:
+        lines = f.read().split('\n')
+    print('\n'.join(l[2:] if l.startswith('# ') else l.lstrip('#') for l in lines[1:40] if l.startswith('#')))
+    print('\nלבנייה מחדש (כותב shots/tamid_film_v1.json ו-data/tamid_film_plan.json): ‎--blend <model> או ‎--rebuild.')
+
+
 def main(argv):
+    if not argv or any(a in ('-h', '--help', 'help') for a in argv):
+        usage(); return 0
     out = argv_get(argv, '--out', os.path.join(ROOT, 'work', 'tamid_film'))
     os.makedirs(out, exist_ok=True)
     # T-416: --timeline מקבל גם שעון אנימטיק (data/animatic_t407_timeline.json – תחנות בלי start_min): אז ציר הזמן של העבודה

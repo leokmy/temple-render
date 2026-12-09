@@ -691,4 +691,11 @@ if bpy.data.objects.get('tavla_shayish') is not None:
     _w,_e=bb('sefel_mayim'),bb('sefel_yayin'); _k1,_k2=bb('kranot__m_ffffff_0.00_1.00_tex')
     ok=(_w[0][0]+_w[1][0])<(_e[0][0]+_e[1][0]) and abs(_w[0][2]-_k1[2])<0.05 and max(_w[1][0],_e[1][0])<(_k1[0]+_k2[0])/2 and max(_w[1][1],_e[1][1])<(_k1[1]+_k2[1])/2 and bpy.data.objects['sefel_yayin']['hole_r']>bpy.data.objects['sefel_mayim']['hole_r']; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'two silver sfalim on the altar top at the SW corner, water west / wine east, wine hole thicker','| Sukkah 4,9; Rambam Temidin 10,7')
+# --- v56 (T-586, T-584, סוכן א, לילה כט) ---
+if bpy.data.objects.get('yashen_perach_1_kafal') is not None:
+    _rs=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_rosh')]
+    ok=all(bpy.data.objects.get(o.name[:-5]+'_kafal') is not None and bb(o.name[:-5]+'_kafal')[1][2]>=bb(o.name)[1][2] and bpy.data.objects[o.name[:-5]+'_kafal'].data.materials[0].name!='kohen_linen' for o in _rs); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'sleepers\' heads covered by a fold of their own garment (no face)',len(_rs),'| Tamid 1,1 ("u-mitkasin bi-ksut atzman")')
+    _fm=bpy.data.objects['fire__moked_medura_flames'].data.materials[0]; ok=_fm.name=='moked_medura_flame_v56' and any(n.type=='BSDF_TRANSPARENT' for n in _fm.node_tree.nodes); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'moked flames: gradient emission with transparent tip (not white spikes)',_fm.name,'| T-584 (render fix; Tamid 1,1)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

@@ -24,8 +24,10 @@ from mathutils import Vector
 f = sys.argv[-1]
 bpy.ops.wm.open_mainfile(filepath=f)
 D = bpy.data; sc = bpy.context.scene
-if sc.get('model_version') == 'v55': print('already v55'); sys.exit(0)
-assert sc.get('model_version') == 'v54', sc.get('model_version')
+# לילה כט: במקביל נדחף v55 אחר (T-611, tools/model_builds/v55_begadim_keneged.py, מ-v54) שדרס את ה-v55 הזה במאגר.
+# לכן הסקריפט רץ גם על ה-v55 ההוא (בלי ספלים) – ואחריו v56_kesut_lehavot.py; התוצאה המאוחדת היא v56.
+if D.objects.get('sefel_mayim') is not None: print('sfalim already in model'); sys.exit(0)
+assert sc.get('model_version') in ('v54', 'v55'), sc.get('model_version')
 
 TOP = 24.833   # ראש המזבח (מקום המערכה) – 16 + 53 טפחים
 FLOOR = 16.0
