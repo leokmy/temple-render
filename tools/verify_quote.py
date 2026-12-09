@@ -188,9 +188,14 @@ def segments(t, file, kind, locs):
     return ' '.join(res)
 
 
+# T-481: שם הקובץ במאגר ← שם הספר בספריא, כשהם שונים (הקובץ נשמר בשם הישן, ה-ref שבתוכו הוא השם בספריא)
+SEFARIA_NAME = {'Mishneh_Torah,_Entering_the_Sanctuary': 'Mishneh_Torah,_Admission_into_the_Sanctuary',
+                'Mishneh_Torah,_Disqualified_Offerings': 'Mishneh_Torah,_Sacrifices_Rendered_Unfit'}
+
+
 def sefaria_ref(file, kind, locs):
     ch, i = locs[0]
-    return f'{file}.{ch}' + (f'.{i}' if i else '')
+    return f'{SEFARIA_NAME.get(file, file)}.{ch}' + (f'.{i}' if i else '')
 
 
 def heb_num(n):
