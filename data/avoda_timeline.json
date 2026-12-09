@@ -178,7 +178,7 @@
    ],
    "entry": "kitot",
    "shot": null,
-   "show": false,
+   "show": true,
    "text_only": false,
    "start_min": -52,
    "end_min": -42,
@@ -194,7 +194,8 @@
      "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
     }
    ],
-   "lashon_refs": []
+   "lashon_refs": [],
+   "film_note": "T-407/T-400 (לילה יח): מוצגת; זמן המסך נגזר מתחילת התחנה הבאה (tamid_film_plan.CARVE) – film_start/film_end כאן נשארים עוגן"
   },
   {
    "n": 4,
@@ -374,7 +375,7 @@
    ],
    "entry": null,
    "shot": null,
-   "show": false,
+   "show": true,
    "text_only": false,
    "start_min": 0.0,
    "end_min": 0.0,
@@ -390,7 +391,8 @@
      "url": "https://www.mishnah.org/?p=2626"
     }
    ],
-   "lashon_refs": []
+   "lashon_refs": [],
+   "film_note": "T-407/T-400 (לילה יח): מוצגת; זמן המסך נגזר מתחילת התחנה הבאה (tamid_film_plan.CARVE) – film_start/film_end כאן נשארים עוגן"
   },
   {
    "n": 10,

@@ -30,13 +30,41 @@ ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', '
          'evarim', 'mincha', 'chavitin', 'nesachim']
 TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4}
 RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_time', 'interior', 'fire_ok', 'hide', 'cut', 'clip_start',
-                 'marker', 'at', 'ortho_scale', 'lamps_state', 'model_min'}   # lamps_state – T-393 (render_frames, מודל v50)
+                 'marker', 'at', 'ortho_scale', 'lamps_state', 'model_min', 'show'}   # lamps_state – T-393 (render_frames, מודל v50)
 NAME_RE = re.compile(r'^(?:[A-Z][A-Z0-9]*_(\d{2})|[A-Z]+(\d{2}))_')   # TF_13_x_a / T266_04_x_b / AP13_x
 CARD_MAX_WORDS = 25
 MIN_SHOT = 1.5
 # T-367 (לילה טז): השהיה בסוף שוט – התקיעה השלישית של השיר (S26_tekiot_prakim#3) נחתכה בסוף הסרט (temp_track T7, av_sync_board V5).
 # "על כל פרק – תקיעה" (תמיד ז,ג; סוכה ה,ה "ותשע לתמיד של שחר"): שלוש תקיעות שלמות. השוט האחרון מתארך; אורך הסרט גדל באותה מידה.
 TAIL_HOLD = {'TF_26_shir_b': (2.0, 'T-367: השהיה של 2 ש\' – שהתקיעה השלישית של השיר (S26_tekiot_prakim#3) תישמע עד סופה; תמיד ז,ג')}
+# T-407 / T-400 (לילה יח, מודל v51): תחנות 3 (הכתות) ו-9 (ברקאי) – מוצגות. אין להן זמן מסך בציר הזמן (film_start = film_end),
+# ולכן הן "גוזרות" את זמנן מתחילת התחנה המוצגת שאחריהן – באותו חלון שבו הייתה הכתובית שלהן (הכיור / לשכת הטלאים), כך שהקריינות,
+# מפת הקול ואורך הסרט אינם זזים. המצלמות קבועות: הכתות – V46_kitot_night_a/b (T-272, v41/v46); ברקאי – הצופה kohen_tzofe_barkai
+# על ראש החומה המזרחית (v51), פניו מזרחה ודרומה – "עד שבחברון". line – הכתובית שעל המסך (במילים שלנו + לשון המשנה שאומתה).
+CARVE = {
+    'kitot': dict(secs=5.52, model_min='v46',
+                  a=dict(loc=[-170.0, 86.0, 31.0], target=[-170.0, 101.5, 17.5], lens=22),
+                  b=dict(loc=[-171.0, 95.0, 22.5], target=[-150.0, 99.5, 18.5], lens=28),
+                  line='שתי כתות יוצאות באבוקות, אלו במזרח ואלו במערב; נפגשות: "שלום, הכל שלום"'),
+    'barkai': dict(secs=5.0, model_min='v51',
+                   a=dict(loc=[240.5, 73.5, 26.5], target=[300.0, 20.0, 26.0], lens=32),
+                   b=dict(loc=[243.0, 84.0, 26.0], target=[252.0, 66.0, 24.5], lens=28),
+                   line='"צאו וראו אם הגיע זמן השחיטה" – והצופה משיב: "האיר פני כל המזרח"'),
+}
+# T-403 / T-405 (לילה יח, v51): אחרי שני שוטי השיר – העם בעזרת ישראל: "הגיעו לפרק, תקעו, והשתחוו העם" (תמיד ז,ג – אומת).
+# c – העם עומדים (מבעד לשער ניקנור), d – משתחווים (yisrael_hisht_, שדה show ב-render_frames). הסרט מתארך בסכום שלהם,
+# כך שסוף הסרט ≥ סוף הרמז האחרון במפת הקול + שנייה (P10).
+SHIR_EXTRA = [
+    dict(ab='c', secs=3.6, cam=dict(loc=[-14.0, 45.0, 21.5], target=[-60.0, 45.0, 16.0], lens=30, model_min='v51'),
+         line='העם בעזרת ישראל, מאחורי הדוכן, פניהם אל המזבח וההיכל', refs=['תמיד ז,ג', 'כלים א,ח', 'מידות ב,ו']),
+    dict(ab='d', secs=3.6, cam=dict(loc=[-38.0, -10.0, 36.0], target=[-40.0, 45.0, 14.0], lens=30, model_min='v51',
+                                    show=['yisrael_hisht_'], hide=['yisrael_am_']),
+         line='על כל פרק תקיעה, ועל כל תקיעה השתחויה', refs=['תמיד ז,ג', 'אבות ה,ה']),
+]
+SOUND_CUES = os.path.join(ROOT, 'data', 'sound_map_cues.json')
+TAIL_PAD = 1.0
+
+
 # T-389: "אין דם" – אין המילה "דם" (גם לא "הדם", "בדם", "ודם"...) בשום טקסט שנאמר או מוצג: line, narration_draft, title, כתוביות.
 # אין חריג של "בלי דם" – הערת הפקה אינה נאמרת; משפט שמתחיל ב"במודל" (הערת הפקה) מוסר מן הנאמר ונשמר ב-production_note.
 DAM_RE = re.compile(r'(?<![א-ת])[ובכלמהש]{0,3}דם(?:ו|ה|ם|ים)?(?![א-ת])')
@@ -253,6 +281,11 @@ def check_plan(plan, shots, film_seconds, C):
     C.flag('P7', 'הזריקה – כתובית בלבד, בלי מצלמה ובלי זמן מסך משלה', ok, 'כתובית מעל השוט הבא' if ok else 'שגוי', None, 'החלטת מיכאל: אין דם; תמיד ד,א')
     misse = [r['card']['entry'] for r in rows if r['card']['entry'] and not os.path.exists(os.path.join(ROOT, 'entries', r['card']['entry'] + '.json'))]
     C.flag('P8', 'הערכים המקושרים קיימים ב-entries/', not misse, 'תקין' if not misse else ', '.join(sorted(set(misse))))
+    le = last_cue_end()
+    if le is not None:
+        endf = max(r['end'] for r in rows)
+        C.flag('P10', 'סוף הסרט ≥ סוף הרמז האחרון במפת הקול + %.0f ש\'' % TAIL_PAD, endf >= le + TAIL_PAD - 1e-6,
+               'סוף הסרט %.2f, הרמז האחרון (עם ההשתחוויה) %.2f' % (endf, le), None, 'תמיד ז,ג (על כל תקיעה השתחויה); T-403')
     unv = [s['shot'] for s in plan['rows'] if s.get('verified') is False]
     C.flag('P9', 'שוטי b חדשים נבדקו במודל (מרווח, קו ראייה, תחום)', not unv, 'כולם' if not unv else '%d לא נבדקו (בלי --blend)' % len(unv),
            status=None if not unv else 'WARN')
@@ -333,9 +366,14 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
         if m and s['name'][-2:] in ('_a', '_b'): reuse.setdefault(int(m.group(1) or m.group(2)), {})[s['name'][-1]] = s
     shots, rows, overlays, notes = [], [], [], []
     pending = []   # כתוביות שממתינות לשוט הבא
+    carve = 0.0    # T-407/T-400: זמן שתחנה בלי זמן מסך גזרה מתחילת התחנה המוצגת הבאה
     for st in TL['stations']:
         p = paths[st['n']]
         st = dict(st, abaye=p.get('abaye'), zone=p.get('zone'), what=p.get('what', ''))
+        if st['show'] and st['key'] in CARVE and st['film_end'] - st['film_start'] < 0.01:
+            cv = CARVE[st['key']]; st['film_end'] = round(st['film_start'] + cv['secs'], 2)
+        elif st['show'] and carve:
+            st['film_start'] = round(st['film_start'] + carve, 2); carve = 0.0
         if not st['show']:
             txt = TEXT_CARDS.get(st['key'], st['title'])
             ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src']), image=None,
@@ -347,7 +385,9 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
         src_ab = reuse.get(st['n'], {})
         for ab in ('a', 'b'):
             name = '%s_%02d_%s_%s' % (prefix, st['n'], st['key'], ab); verified = None; how = ''
-            if ab in src_ab:
+            if st['key'] in CARVE:
+                cv = CARVE[st['key']]; s0 = dict(cv[ab], model_min=cv['model_min']); how = 'מצלמה קבועה (CARVE, לילה יח)'
+            elif ab in src_ab:
                 s0 = dict(src_ab[ab]); how = 'מן האנימטיק T-266 (%s)' % s0['name']
             elif ab == 'a' and st.get('shot') in base:
                 s0 = dict(base[st['shot']]); how = 'מצלמת התחנה %s (avoda_path)' % st['shot']
@@ -366,6 +406,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
                 s0.pop('frame', None); s0.pop('exposure', None); s0['scene_time'] = stime
             pair.append((s0, verified, how))
         f0, f1 = st['film_start'], st['film_end']; mid = round((f0 + f1) / 2, 2)
+        if st['key'] in CARVE: carve = CARVE[st['key']]['secs']
         entry = st.get('entry')
         etitle = None
         if entry and os.path.exists(os.path.join(ROOT, 'entries', entry + '.json')):
@@ -377,7 +418,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
                        start=round(t0, 2), end=round(t1, 2), dur=round(t1 - t0, 2), minute=[st['start_min'], st['end_min']],
                        scene_time=s0.get('scene_time', 'interior'), lens=s0.get('lens'), origin=how,
                        card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src']),
-                                 line=clip_words(said), entry=entry, entry_title=etitle,
+                                 line=clip_words(CARVE[st['key']]['line'] if st['key'] in CARVE else said), entry=entry, entry_title=etitle,
                                  lashon='תיאור במילים שלנו; לשון המקורות לא אומתה'),
                        narration_draft=said, figure=p.get('figure'))
             if pnote: row['production_note'] = pnote
@@ -392,7 +433,29 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
                 for i, ov in enumerate(pending): ov['at'] = round(row['start'] + i * ov['dur'], 2)
                 pending = []
             rows.append(row)
-    return shots, dict(rows=rows, overlays=overlays, notes=notes)
+        if st['key'] == 'shir':
+            t = f1
+            for x in SHIR_EXTRA:
+                s0 = dict(x['cam'], name='%s_%02d_%s_%s' % (prefix, st['n'], st['key'], x['ab']), scene_time=stime)
+                shots.append(s0)
+                rows.append(dict(rows[-1], shot=s0['name'], start=round(t, 2), end=round(t + x['secs'], 2), dur=x['secs'], lens=s0['lens'],
+                                 scene_time=stime, origin='T-403/T-405: העם בעזרת ישראל (v51)', narration_draft=x['line'],
+                                 card=dict(rows[-1]['card'], refs=list(x['refs']), line=x['line'])))
+                rows[-1].pop('verified', None); rows[-1].pop('production_note', None)
+                t += x['secs']
+    extra = round(sum(x['secs'] for x in SHIR_EXTRA), 2) if any(r['station_key'] == 'shir' for r in rows) else 0.0
+    return shots, dict(rows=rows, overlays=overlays, notes=notes, extra_seconds=extra)
+
+
+def last_cue_end(path=SOUND_CUES):
+    """סוף הרמז האחרון במפת הקול, כולל ההשתחוויה שאחרי כל תקיעת פרק (temp_track T9: 1.2 ש' מסוף התקיעה); None אם אין מפה."""
+    try:
+        cues = load(path)['cues']
+    except Exception:
+        return None
+    ends = [float(c['t1']) for c in cues if c.get('t1') is not None]
+    ends += [float(c['t1']) + 1.2 for c in cues if str(c.get('id', '')).startswith('S26_tekiot_prakim')]
+    return max(ends) if ends else None
 
 
 # ---------------------------------------------------------------- פלטים
@@ -472,7 +535,7 @@ def main(argv):
     geo = Geo(argv_get(argv, '--blend'))
     shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
     check_order(shots, stations, C, plan=plan)
-    FS = apply_hold(plan, TL['film_seconds'])
+    FS = apply_hold(plan, TL['film_seconds'] + plan.get('extra_seconds', 0.0))
     lamps_states(plan, shots)
     check_plan(plan, shots, FS, C)
     check_lamps(plan, C)

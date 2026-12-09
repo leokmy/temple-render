@@ -241,7 +241,8 @@ def leg(p, q):
     return segs
 
 CUT_L, CUT_MIN = 150.0, 2.5    # T-303: מעל 150 אמה (בית המוקד ← לשכת הגזית, 200) – מעבר-חתך במקום ריצה; משך המעבר לפחות 2.5 ש'
-SHOWN = [n for n in sorted(STN) if STN[n].get('pos') and STN[n].get('show', True) and n in WIN and WIN[n][1] > WIN[n][0]]
+# לילה יח (סוכן א): תחנה עם route=false (ברקאי – הצופה על החומה המזרחית הוא אדם אחר, לא הכהן ההולך) אינה במסלול ההליכה
+SHOWN = [n for n in sorted(STN) if STN[n].get('pos') and STN[n].get('show', True) and STN[n].get('route', True) and n in WIN and WIN[n][1] > WIN[n][0]]
 TRACK = []
 prev = None
 for n in SHOWN:
@@ -355,7 +356,7 @@ def placed_schedule():
 if SC:
     mis = []
     for s in placed_schedule():
-        if s['station'] not in STN or not STN[s['station']].get('pos'): continue
+        if s['station'] not in STN or not STN[s['station']].get('pos') or not STN[s['station']].get('route', True): continue   # route=false – לא במסלול
         cur, _, _ = state(s['start'] + LEAD)
         if cur['n'] != s['station']: mis.append('תחנה %d משפט %d ב-%.1f ש\' – המפה בתחנה %d' % (s['station'], s['sentence'], s['start'], cur['n']))
         elif s['end'] > WIN[s['station']][1] + LEAD: mis.append('תחנה %d משפט %d נגמר ב-%.1f ש\' – אחרי סוף התחנה (%.1f)' % (s['station'], s['sentence'], s['end'], WIN[s['station']][1]))

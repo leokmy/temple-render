@@ -25,7 +25,7 @@ def make(predawn='night'):
 
 
 def run(shots, plan):
-    C = Checks('t'); T.check_order(shots, ST, C, plan=plan); T.check_plan(plan, shots, TL['film_seconds'], C)
+    C = Checks('t'); T.check_order(shots, ST, C, plan=plan); T.check_plan(plan, shots, T.apply_hold(plan, TL['film_seconds'] + plan.get('extra_seconds', 0.0)), C)
     return {c['id']: c['status'] for c in C.items}
 
 
@@ -64,15 +64,26 @@ case('רווח בזמנים', lambda s, p: p['rows'][3].update(start=p['rows'][3
 case('כרטיס ארוך מ-25 מילים', lambda s, p: p['rows'][2]['card'].update(line=' '.join(['מילה'] * 30)), ['P5'])
 case('שוט בלי מראה מקום', lambda s, p: p['rows'][2]['card'].update(refs=[]), ['P6'])
 case('לזריקה ניתן דימוי', lambda s, p: next(o for o in p['overlays'] if o['station_key'] == 'zrika').update(image='x.jpg'), ['P7'])
+# T-403: סוף הסרט ≥ הרמז האחרון במפת הקול + 1 ש'
+def cut_tail(s, p):
+    p['rows'][-1].update(end=p['rows'][-1]['end'] - 1.5, dur=p['rows'][-1]['dur'] - 1.5)
+case('הסרט נגמר לפני ההשתחוויה האחרונה', cut_tail, ['P4', 'P10'])
 case('ערך שאינו קיים', lambda s, p: p['rows'][2]['card'].update(entry='no_such_entry'), ['P8'])
 
 # בדיקות מבנה
 n += 1
 shots, plan = make()
 show = [s for s in ST if s['show']]
-if len(shots) != 2 * len(show): fails.append('מספר השוטים %d, צפוי %d' % (len(shots), 2 * len(show)))
+if len(shots) != 2 * len(show) + len(T.SHIR_EXTRA): fails.append('מספר השוטים %d, צפוי %d' % (len(shots), 2 * len(show) + len(T.SHIR_EXTRA)))
 if not all(o.get('over_shot') for o in plan['overlays']): fails.append('כתובית בלי שוט')
-if [o['station_key'] for o in plan['overlays']] != ['kitot', 'barkai', 'zrika']: fails.append('כתוביות: %s' % [o['station_key'] for o in plan['overlays']])
+if [o['station_key'] for o in plan['overlays']] != ['zrika']: fails.append('כתוביות: %s' % [o['station_key'] for o in plan['overlays']])
+# לילה יח: הכתות (3) וברקאי (9) מוצגות בזמן שנגזר מן התחנה הבאה – הכיור ולשכת הטלאים מתחילים אחריהן, והסרט לא זז
+R = {r['shot']: r for r in plan['rows']}
+for a, b in (('TF_03_kitot_b', 'TF_04_kiyor1_a'), ('TF_09_barkai_b', 'TF_10_tlaim_a')):
+    if a not in R or abs(R[a]['end'] - R[b]['start']) > 0.011: fails.append('%s לא נצמד ל-%s' % (a, b))
+if 'האיר פני כל המזרח' not in R.get('TF_09_barkai_a', {}).get('card', {}).get('line', ''): fails.append('ברקאי בלי הכתובית "האיר פני כל המזרח"')
+if R.get('TF_26_shir_d', {}).get('card', {}).get('line') != 'על כל פרק תקיעה, ועל כל תקיעה השתחויה': fails.append('שוט ההשתחוויה בלי הכתובית')
+if not any(s['name'] == 'TF_26_shir_d' and s.get('show') == ['yisrael_hisht_'] for s in shots): fails.append('TF_26_shir_d אינו מציג את המשתחווים')
 n += 1
 shots_d, _ = make('dawn')
 if any(s.get('scene_time') == 'night' for s in shots_d): fails.append('--predawn dawn עדיין נותן לילה')

@@ -3,6 +3,8 @@
 {"name": "TF_01_moked_b", "loc": [-148.0, 99.0, 44.0], "target": [-172.0, 113.0, 36.0], "lens": 24, "scene_time": "night", "lamps_state": "before"},
 {"name": "TF_02_payis1_a", "loc": [-95.0, 88.37, 21.0], "target": [-95.0, 104.37, 17.2], "lens": 30, "scene_time": "night", "_v42_loc": [-39.0, 1.63, 18.5], "_v42_target": [-39.0, -14.37, 14.7], "note": " | T-318 (לילה יא): שוקף עם לשכת הגזית לצפון כמו shots/t315_payis_v43.json – (x−56, 90−y, z+2.5): רמב\"ם בית הבחירה ה,יז; יומא כה,א", "model_min": "v43", "lamps_state": "before"},
 {"name": "TF_02_payis1_b", "loc": [-93.0, 82.0, 23.5], "target": [-100.0, 106.0, 18.5], "lens": 26, "scene_time": "night", "_v42_loc": [-37.0, 8.0, 21.0], "_v42_target": [-44.0, -16.0, 16.0], "note": " | T-318 (לילה יא): שוקף עם לשכת הגזית לצפון כמו shots/t315_payis_v43.json – (x−56, 90−y, z+2.5): רמב\"ם בית הבחירה ה,יז; יומא כה,א", "model_min": "v43", "lamps_state": "before"},
+{"loc": [-170.0, 86.0, 31.0], "target": [-170.0, 101.5, 17.5], "lens": 22, "model_min": "v46", "name": "TF_03_kitot_a", "scene_time": "night", "lamps_state": "before"},
+{"loc": [-171.0, 95.0, 22.5], "target": [-150.0, 99.5, 18.5], "lens": 28, "model_min": "v46", "name": "TF_03_kitot_b", "scene_time": "night", "lamps_state": "before"},
 {"name": "TF_04_kiyor1_a", "loc": [-82.77, 11.0, 21.0], "target": [-94.77, 11.0, 17.2], "lens": 30, "scene_time": "night", "lamps_state": "before"},
 {"name": "TF_04_kiyor1_b", "loc": [-84.0, 2.0, 19.5], "target": [-95.0, 12.0, 18.0], "lens": 35, "scene_time": "night", "lamps_state": "before"},
 {"name": "TF_05_trumat_hadeshen_a", "loc": [-82.4, 26.58, 29.33], "target": [-73.0, 30.0, 26.03], "lens": 26, "scene_time": "night", "fire_ok": true, "lamps_state": "before"},
@@ -13,6 +15,8 @@
 {"name": "TF_07_maarachot_b", "loc": [-90.0, 58.0, 38.0], "target": [-73.0, 36.0, 26.0], "lens": 28, "scene_time": "night", "fire_ok": true, "lamps_state": "before"},
 {"name": "TF_08_payis2_a", "loc": [-92.0, 88.37, 21.0], "target": [-92.0, 104.37, 17.2], "lens": 30, "scene_time": "night", "_v42_loc": [-36.0, 1.63, 18.5], "_v42_target": [-36.0, -14.37, 14.7], "note": " | T-318 (לילה יא): שוקף עם לשכת הגזית לצפון כמו shots/t315_payis_v43.json – (x−56, 90−y, z+2.5): רמב\"ם בית הבחירה ה,יז; יומא כה,א", "model_min": "v43", "lamps_state": "before"},
 {"name": "TF_08_payis2_b", "loc": [-80.0, 92.0, 26.0], "target": [-98.0, 106.0, 22.5], "lens": 28, "scene_time": "night", "_v42_loc": [-60.0, 6.0, 26.0], "_v42_target": [-42.0, -16.0, 20.0], "note": " | T-318 (לילה יא): שוקף עם לשכת הגזית לצפון כמו shots/t315_payis_v43.json – (x−56, 90−y, z+2.5): רמב\"ם בית הבחירה ה,יז; יומא כה,א; המצלמה המשוקפת (-116, 84) נפלה בתוך האולם – הועברה ל-(-80, 92, 26) בעזרת כהנים", "model_min": "v43", "lamps_state": "before"},
+{"loc": [240.5, 73.5, 26.5], "target": [300.0, 20.0, 26.0], "lens": 32, "model_min": "v51", "name": "TF_09_barkai_a", "scene_time": "dawn", "lamps_state": "before"},
+{"loc": [243.0, 84.0, 26.0], "target": [252.0, 66.0, 24.5], "lens": 28, "model_min": "v51", "name": "TF_09_barkai_b", "scene_time": "dawn", "lamps_state": "before"},
 {"name": "TF_10_tlaim_a", "loc": [-152.0, 82.0, 26.0], "target": [-180.0, 104.0, 24.0], "lens": 28, "scene_time": "dawn", "lamps_state": "before"},
 {"name": "TF_10_tlaim_b", "loc": [-162.0, 92.0, 21.0], "target": [-178.0, 103.0, 21.0], "lens": 30, "scene_time": "dawn", "lamps_state": "before"},
 {"name": "TF_11_shaar_heichal_a", "loc": [-105.0, 45.0, 23.0], "target": [-127.0, 45.0, 23.2], "lens": 32, "scene_time": "morning", "lamps_state": "before"},
@@ -44,5 +48,7 @@
 {"name": "TF_25_nesachim_a", "loc": [-92.57, 20.41, 29.33], "target": [-83.17, 23.83, 26.03], "lens": 26, "scene_time": "morning", "lamps_state": "7of7"},
 {"name": "TF_25_nesachim_b", "loc": [-90.24, 16.76, 29.33], "target": [-83.17, 23.83, 26.03], "lens": 26, "scene_time": "morning", "lamps_state": "7of7"},
 {"name": "TF_26_shir_a", "loc": [-35.0, 39.0, 18.5], "target": [-45.0, 39.0, 16.2], "lens": 30, "scene_time": "morning", "lamps_state": "7of7"},
-{"name": "TF_26_shir_b", "loc": [-33.22, 44.49, 18.91], "target": [-45.0, 39.0, 16.2], "lens": 30, "scene_time": "morning", "lamps_state": "7of7"}
+{"name": "TF_26_shir_b", "loc": [-33.22, 44.49, 18.91], "target": [-45.0, 39.0, 16.2], "lens": 30, "scene_time": "morning", "lamps_state": "7of7"},
+{"loc": [-14.0, 45.0, 21.5], "target": [-60.0, 45.0, 16.0], "lens": 30, "model_min": "v51", "name": "TF_26_shir_c", "scene_time": "morning", "lamps_state": "7of7"},
+{"loc": [-38.0, -10.0, 36.0], "target": [-40.0, 45.0, 14.0], "lens": 30, "model_min": "v51", "show": ["yisrael_hisht_"], "hide": ["yisrael_am_"], "name": "TF_26_shir_d", "scene_time": "morning", "lamps_state": "7of7"}
 ]
