@@ -149,5 +149,9 @@ case('T-322 דמויות: עולה בכבש במערב FAIL, כהן בפייס �
 rep2 = dc.run(REG, None, shots=dc.shot_files('all'))
 case('T-322 ריצה על כל shots/ – שכבת שוטים קיימת', ('שוטים' in rep2['summary'], len(rep2['shot_files']) > 20), (True, True))
 
+# בודק הלכתי (לילה טו): "ראשו לדרום" – כיוון גוף הטלה (תמיד ד,א), לא מקום בית המטבחיים; "בדרום" עדיין נבדק
+case('לילה טו – ראשו לדרום ליד מקום הטבעות אינו FAIL', [x['status'] for x in dc.scan_text('הטלה על הטבעת המערבית בשורה השנייה של מקום הטבעות, ראשו לדרום ופניו למערב', REG, 't', path='/chain/14/point') if x['fact'] == 'D08'], [])
+case('לילה טו – מקום הטבעות בדרום עדיין FAIL', [x['status'] for x in dc.scan_text('מקום הטבעות בדרום המזבח', REG, 't', path='/chain/1/point') if x['fact'] == 'D08'], ['FAIL'])
+
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)

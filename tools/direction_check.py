@@ -61,7 +61,7 @@ def dir_tokens(text):
             if d == 'מערב' and (re.match(r'\s+(?:עד|ועד|שבת|יום|יו"ט|פסח)', text[e:e + 8]) or suf.startswith('ב')): continue  # "מערב עד בוקר"
             if suf == 'ה' and pre in ('', 'ו'): continue                                  # צפונה/מזרחה – תנועה
             before = text[max(0, s - 14):s]
-            if pre.startswith(('ל', 'ול')) and re.search(r'(?:פני\w*|פונ\w*|פנה|פנו|הופך|הפך)\s+$', before): continue   # "הופך פניו לצפון"
+            if pre.startswith(('ל', 'ול')) and re.search(r'(?:פני\w*|פונ\w*|פנה|פנו|הופך|הפך|ראש[והםן]|רגלי\w*|אחורי\w*)\s+$', before): continue   # "הופך פניו לצפון"; "ראשו לדרום" (תמיד ד,א) – כיוון גוף, לא מקום (בודק הלכתי, לילה טו)
             adj = pre.endswith('ה') and suf in ('י', 'ית', 'יים', 'יות', 'ים')            # "לפשפש הצפוני" – תואר של שם אחר
             out.append([s, e, d, w, adj])
     out.sort()
@@ -367,6 +367,7 @@ def check_model(reg, bounds):
     res = []
     for f in reg['facts']:
         if not f.get('model'): continue
+        if f['axis'] == 'facing' or not isinstance(f['model'], list): continue   # כיוון פנים (D30) – figure_census F16; 'model' שם הוא הערת מצב (בודק הלכתי, לילה טו)
         for p in f['model']:                                            # T-321: כותרת האובייקט מול הרשם
             td = title_dirs((bounds.get('__titles__') or {}).get(p), f['axis'])
             if td and not same_dirs(td, f['binding']):
