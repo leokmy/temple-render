@@ -1,0 +1,166 @@
+{
+ "id": "shnei_haseflim",
+ "title": "שני הספלים והטבלא של שיש",
+ "parent": "mizbeach",
+ "aliases": [
+  "הספלים",
+  "ספלי הכסף",
+  "ספל המים",
+  "ספל היין",
+  "הטבלא של שיש שבקרן",
+  "מקום אמה על אמה"
+ ],
+ "model_objects": [
+  "sefel_mayim",
+  "sefel_yayin",
+  "tavla_shayish"
+ ],
+ "image": null,
+ "summary": "שני ספלים של כסף בראש המזבח בקרן המערבית-דרומית: המערבי של מים, המזרחי של יין.\nמנוקבים כמין שני חוטמין דקין, כדי ששניהם יכלו בבת אחת; הנסכים יורדים לשיתין.\nלמטה ברצפה באותה קרן – מקום אמה על אמה, טבלא של שיש וטבעת, שבו יורדים לשית ומנקים אותו.\nבמודל (v55): sefel_mayim, sefel_yayin, tavla_shayish; גודל הספלים – הנחת מודל.\nמקור: סוכה ד,ט; מידות ג,ג; רמב\"ם תמידין ומוספין י,ז; בית הבחירה ב,יב.",
+ "measures": [
+  "M145"
+ ],
+ "role": "בכל בוקר, בתמיד של שחר, מנסכים את יין הנסכים בראש המזבח בקרן המערבית-דרומית (ניסוך היין), ובחג – גם את המים. העולה בכבש פונה לשמאלו – למערב – ומגיע לקרן; שם הספלים, ומהם יורדים הנסכים לשיתין. הטבלא שברצפה מתחת לאותה קרן היא פתח הירידה לניקוי השית.",
+ "segula": null,
+ "chain": [
+  {
+   "level": "משנה",
+   "ref": "סוכה ד,ט",
+   "point": "ניסוך המים: עולה בכבש ופונה לשמאלו, ושם שני ספלים של כסף.",
+   "quote_short": "עלה בכבש ופנה לשמאלו, שני ספלים של כסף היו שם",
+   "quote_from": "ספריא (data/texts, Mishnah_Sukkah 4,9) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9"
+  },
+  {
+   "level": "משנה",
+   "ref": "סוכה ד,ט",
+   "point": "הנקבים: אחד מעובה ואחד דק, כדי ששניהם יכלו בבת אחת; המערבי של מים והמזרחי של יין; ואם ערה זה לתוך זה – יצא.",
+   "quote_short": "ומנקבין כמין שני חטמין דקין, אחד מעבה ואחד דק, כדי שיהו שניהם כלין בבת אחת. מערבי של מים, מזרחי של יין",
+   "quote_from": "ספריא (data/texts, Mishnah_Sukkah 4,9) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9"
+  },
+  {
+   "level": "משנה",
+   "ref": "מידות ג,ג",
+   "point": "הטבלא שברצפה מתחת לקרן – פתח הירידה לשית לניקויו.",
+   "quote_short": "למטה ברצפה באותה הקרן, מקום היה שם אמה על אמה, וטבלא של שיש, וטבעת היתה קבועה בה",
+   "quote_from": "ספריא (data/texts, Mishnah_Middot 3,3) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.3"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "תמידין ומוספין י,ז",
+   "point": "הרמב\"ם פוסק: הספלים של כסף, המערבי למים והמזרחי ליין, ונקב של מים דק משל יין – שיכלו כאחד.",
+   "quote_short": "ושני ספלים של כסף היו שם. מערבי היה בו המים. ומזרחי היה בו היין של נסך",
+   "quote_from": "ספריא (data/texts, Mishneh Torah, Daily Offerings and Additional Offerings 10,7) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.7"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "תמידין ומוספין י,ז",
+   "point": "פירוט המשנה \"אחד מעובה ואחד דק\": של מים – הדק.",
+   "quote_short": "ושל מים היה נקב שלו דק משל יין כדי שיכלה המים עם היין כאחד",
+   "quote_from": "ספריא (data/texts, Mishneh Torah, Daily Offerings and Additional Offerings 10,7) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.7"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "בית הבחירה ב,יב",
+   "point": "הטבלא בהלכות בית הבחירה כלשון המשנה (בחלק מן המהדורות – ב,יא).",
+   "quote_short": "ולמטה ברצפה באותו הקרן היה מקום אמה על אמה וטבלא של שיש וטבעת קבועה בה",
+   "quote_from": "ספריא (data/texts, Mishneh Torah, The Chosen Temple 2,12) – 9.12.2026 לילה כט (סוכן ד)",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_The_Chosen_Temple.2.12"
+  },
+  {
+   "level": "הכרעה",
+   "ref": "המודל v55 (T-597, סוכן א); M145",
+   "point": "שני ספלי כסף ליד הקרן המערבית-דרומית בראש המזבח – sefel_mayim במערב, sefel_yayin במזרח; הנקב של היין רחב יותר (כרמב\"ם). tavla_shayish – אמה על אמה ברצפה מתחת לאותה קרן, עם טבעת (tavla_shayish_tabaat). גודל הספלים ומקום הטבלא בתוך 'אותה הקרן' – הנחות מודל. אין נוזל במודל.",
+   "url": null
+  }
+ ],
+ "disputes": [
+  {
+   "question": "ממה היו הספלים – כסף או סיד?",
+   "views": [
+    {
+     "who": "תנא קמא",
+     "view": "שני ספלים של כסף",
+     "ref": "סוכה ד,ט"
+    },
+    {
+     "who": "רבי יהודה",
+     "view": "של סיד היו, אלא שהיו משחירים פניהם מפני היין",
+     "ref": "סוכה ד,ט"
+    }
+   ],
+   "model_decision": "ספלי כסף (silver_sefel_v55).",
+   "why": "כתנא קמא וכרמב\"ם תמידין ומוספין י,ז (\"שני ספלים של כסף\")."
+  }
+ ],
+ "halachot": [
+  {
+   "title": "ערה של מים לתוך של יין – יצא",
+   "text": "אם החליף ושפך המים לספל היין או להפך – יצא.",
+   "ref": "סוכה ד,ט; רמב\"ם תמידין ומוספין י,ז"
+  },
+  {
+   "title": "\"הגבה ידך\" – המנסך מגביה ידו שיראו שהוא שופך לספל",
+   "text": "לפי שפעם אחת ניסך אחד על גבי רגליו.",
+   "ref": "סוכה ד,ט"
+  },
+  {
+   "title": "ניסוך המים",
+   "entry_id": "nisuch_hamayim"
+  },
+  {
+   "title": "ניסוך היין",
+   "entry_id": "nisuch_hayayin"
+  },
+  {
+   "title": "השיתין",
+   "entry_id": "shitin"
+  }
+ ],
+ "related": [
+  "mizbeach",
+  "kranot",
+  "shitin",
+  "nisuch_hamayim",
+  "nisuch_hayayin",
+  "kevesh",
+  "tamid_shel_shachar",
+  "maftechot_haazara"
+ ],
+ "sources_checked": [
+  {
+   "ref": "משנה סוכה ד,ט",
+   "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9",
+   "access": "נבדק במקור – data/texts (ספריא)"
+  },
+  {
+   "ref": "משנה מידות ג,ג",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.3",
+   "access": "נבדק במקור – data/texts (ספריא)"
+  },
+  {
+   "ref": "רמב\"ם תמידין ומוספין י,ז",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.7",
+   "access": "נבדק במקור – data/texts (ספריא)"
+  },
+  {
+   "ref": "רמב\"ם בית הבחירה ב,יב",
+   "url": "https://www.sefaria.org/Mishneh_Torah%2C_The_Chosen_Temple.2.12",
+   "access": "נבדק במקור – data/texts (ספריא); ב,יא בחלק מן המהדורות"
+  },
+  {
+   "ref": "זוהר – ממלכת הזוהר",
+   "url": null,
+   "access": "חיפוש 'ניסוך המים' / 'נסוכא דמיא' – אין מאמר על הספלים עצמם; לא נוספה סגולה"
+  }
+ ],
+ "notes": [
+  "(9.12.2026 לילה כט (סוכן ד)) ערך חדש לפי הבריף (shnei_haseflim) ולמודל v55 של סוכן א (T-597; M145). הטבלא של מידות ג,ג (בקרן המזבח) שונה מן הטבלא של מידות א,ט (מפתחות העזרה בבית המוקד) – ראו maftechot_haazara. M145 נוסף ב-data/measures.json על ידי סוכן א בסבב זה."
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-09"
+}

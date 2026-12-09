@@ -23,8 +23,10 @@
   {
    "level": "פסוק",
    "ref": "במדבר י,י",
-   "point": "תקיעת חצוצרות על העולות – יסוד התקיעות במקדש. [לשון הפסוק לא צוטטה – לא אומת בסבב]",
-   "url": null
+   "point": "תקיעת חצוצרות על העולות – יסוד התקיעות במקדש.",
+   "url": "https://www.sefaria.org/Numbers.10.10",
+   "quote_short": "ותקעתם בחצצרת על עלתיכם ועל זבחי שלמיכם",
+   "quote_from": "ספריא (data/texts, Numbers 10,10) – אומת ב-verify_quote 9.12.2026 לילה כט (סוכן ד, T-593)"
   },
   {
    "level": "משנה",
@@ -208,7 +210,8 @@
  "notes": [
   "לילה כ (סוכן ד, T-436): ערך חדש. model_objects ריק בכוונה – הלחיצה על השערים פותחת את shaarei_haazara ו-shaar_haheichal, וערך זה נפתח מהם ומתחנת השחיטה.",
   "המשימה ציינה \"רמב\"ם כלי המקדש ז,ה – מספר לא אומת\"; בפועל אומת בלילה טו לפי עמוד chabad.org (data/lashon_verified.json).",
-  "תחנה 11 (shaar_heichal) מקושרת היום לערך heichal – מוצע לקשר אותה ל-ptichat_shaarei_haazara או ל-shaar_haheichal."
+  "תחנה 11 (shaar_heichal) מקושרת היום לערך heichal – מוצע לקשר אותה ל-ptichat_shaarei_haazara או ל-shaar_haheichal.",
+  "(9.12.2026 לילה כט (סוכן ד, T-593)) סנכרון \"לא אומת\": הוסף ציטוט מ-data/texts (ספריא) שאומת ב-verify_quote, והוסר הסימון בפריט המתאים."
  ],
  "status": "טיוטה",
  "updated": "2026-12-09"
