@@ -74,12 +74,22 @@ DAM_RE = re.compile(r'(?<![א-ת])[ובכלמהש]{0,3}דם(?:ו|ה|ם|ים)?(?!
 # T-552 (סוכן א, לילה כז): סימון הלשון נבנה מ-data/lashon_verified.json (כמו T-533 / avoda_path.lashon_of) – לא "לא אומת" גורף.
 _LVP = os.path.join(ROOT, 'data', 'lashon_verified.json')
 _LV = json.load(open(_LVP, encoding='utf-8')).get('refs', {}) if os.path.exists(_LVP) else {}
+try:   # לילה כח (סוכן ג): אותו זיהוי כמו lashon_audit/lashon_refs – טווחים ("ב,י–יב") ומפתחות עם סוגריים
+    import lashon_refs as _LR
+    _VER = _LR.la.load_verified(_LVP)[0]
+except Exception:
+    _LR, _VER = None, {}
+def _is_verified(r, base):
+    if base in _LV: return True
+    if _LR is None: return False
+    rs = _LR.refs_of([str(r)])
+    return bool(rs) and all(_LR.la.verified_key(x, _VER) for x in rs)
 def lashon_of(src, prefix='במילים שלנו'):
     """prefix + מה שאומת ב-lashon_verified ומה שלא (לפי שם המקור בלי הסוגריים)."""
     ok, no = [], []
     for r in (src or []):
         base = str(r).split(' (')[0].strip()
-        (ok if base in _LV else no).append(base)
+        (ok if _is_verified(r, base) else no).append(base)
     if not ok: return prefix + ' – לשון המקורות לא אומתה'
     return prefix + ' – אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
 
@@ -92,7 +102,12 @@ def spoken(text):
 TEXT_CARDS = {
     'kitot': 'שתי כתות יוצאות באבוקות, זו במזרח וזו במערב, ובודקות את העזרה עד מקום עשיית החביתין',
     'barkai': '"האיר פני כל המזרח" – הממונה שואל, והצופה משיב: ברקאי. מעתה כשרה שחיטת התמיד',
-    'zrika': 'זריקת התמיד על המזבח – שתי מתנות שהן ארבע',   # T-389: בלי המילה "דם" (החלטת מיכאל)
+    # T-574 (לילה כח): לשון הרמב"ם המאומתת (data/texts, ו,ג) – "ואחר שזורקין [את הדם]…"; המילה "דם" מושמטת (T-389, החלטת מיכאל)
+    'zrika': 'הזריקה, ואחריה הטבת חמש הנרות: "ואחר שזורקין… מטיב זה שבהיכל חמש נרות ויוצאין" (רמב"ם תמידין ומוספין ו,ג; תמיד ד,א)',
+}
+# T-574: שדה lashon לכרטיסי טקסט שהלשון שלהם מצוטטת ואומתה (במקום "במילים שלנו")
+TEXT_CARD_LASHON = {
+    'zrika': 'לשון המקור – אומת מול data/texts (T-574): רמב"ם תמידין ומוספין ו,ג ("ואחר שזורקין… מטיב זה שבהיכל חמש נרות"), תמיד ד,א; המילה "דם" הושמטה במכוון (החלטת מיכאל)',
 }
 
 
@@ -208,7 +223,7 @@ def check_order(shots, stations, C, label='', plan=None):
 
 
 # T-368 (לילה טז): מצב הנרות בכל שוט לפי סדר אביי – "חמש נרות קודמות לדם התמיד, ודם התמיד קודם להטבת שתי נרות"
-# (יומא לג,א; תמיד ג,ט; ו,א – לשון לא אומתה). המצב נגזר מן התחנות שכבר עברו בסרט (הטבה = ניקוי והדלקה מחדש).
+# (יומא לג,א; תמיד ג,ט; ו,א – אומת). המצב נגזר מן התחנות שכבר עברו בסרט (הטבה = ניקוי והדלקה מחדש).
 LAMPS = {'before': 'לפני ההטבה – שבעת הנרות כפי שהם מן הערב',
          'hatava5': 'בהטבת חמש נרות',
          '5of7': 'חמש מוטבות, שתיים עדיין לא (אחרי הטבת חמש ולפני הטבת שתיים)',
@@ -243,7 +258,7 @@ def check_lamps(plan, C):
     ok = bool(rows) and mono and not sh and not k2
     C.flag('L1', 'מצב הנרות לפי סדר הרמב"ם (דם התמיד ← חמש ← קטורת ← שתיים)', ok,
            '%d שוטים; בשחיטה – לפני ההטבה (רמב"ם ו,ג), בקטורת 5/7, אחרי הטבת שתיים 7/7 (ו,ד)' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
-           None, 'יומא לג,א; תמיד ג,ט; ו,א (לא אומת)')
+           None, 'יומא לג,א; תמיד ג,ט; ו,א (אומת)')
 
 
 def retime_to_clock(plan, clock):
@@ -456,7 +471,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
         if not st['show']:
             txt = TEXT_CARDS.get(st['key'], st['title'])
             ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src']), image=None,
-                      lashon=lashon_of(st['src']))
+                      lashon=TEXT_CARD_LASHON.get(st['key']) or lashon_of(st['src']))
             overlays.append(ov); pending.append(ov); continue
         stime = scene_time_for(st['start_min'], predawn)
         interior = st['zone'] == 'heichal'

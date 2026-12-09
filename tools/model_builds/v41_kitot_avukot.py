@@ -92,7 +92,7 @@ for side, F in FORM.items():
         e.location = (x, y, z); e.rotation_euler = (0, 0, F['rot'] + (0.06 if i % 2 else -0.05))
         e['T'] = 'T-272'; e['version'] = 'v41'; e['holds'] = 'kohen_avuka'
         e['title_he'] = 'הכת %s – בודקים באבוקות עד מקום עושי חביתין' % ('המזרחית' if side == 'E' else 'המערבית')
-        e['source'] = 'תמיד א,ג (לשון לא אומתה); מספר הכהנים בכת – הנחת מודל'
+        e['source'] = 'תמיד א,ג (אומת); מספר הכהנים בכת – הנחת מודל'
         e['height_amot'] = 3.5; e['floor_obj'] = ob or ''
         kc.objects.link(e); placed.append((e.name, round(x, 2), round(y, 2), round(z, 2), ob))
 for p in placed: print('KITA', p)

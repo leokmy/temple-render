@@ -75,7 +75,9 @@ case('parse "שלושים ושתים אמה"', abs(NS.parse_numbers('שלושי�
 P = copy.deepcopy(P0)
 for r in P['rows']:
     if r['station_n'] == 1: r['scene_time'] = 'morning'
-case('N7 night words over morning shot', has(statuses(P=P)[0], 'N7', 'WARN', 'תחנה 1'))
+N = copy.deepcopy(N0); s1 = st(N, 'moked')   # לילה כח: המשפט האמיתי כבר אינו פותח ב"בלילה" – מזריקים אותו לבדיקה
+if 'בלילה' not in s1['text']: s1['text'] = 'בלילה ' + s1['text']
+case('N7 night words over morning shot', has(statuses(N, P)[0], 'N7', 'WARN', 'תחנה 1'))
 # 10. כיסוי
 N = copy.deepcopy(N0); N['stations'] = [s for s in N['stations'] if s['key'] != 'shir']
 case('N9 lists unnarrated stations', any(i['id'] == 'N9' and 'shir' in i['detail'] for i in statuses(N)[0].items))

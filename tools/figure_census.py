@@ -330,7 +330,7 @@ def checks(data, stations, table, reg):
             if mis: st = 'WARN'; det += '; לא תואם לפסקול: ' + ', '.join('%s – במודל %d, בשמע %d' % m for m in mis)
             else: det += '; תואם לשכבת השיר בפסקול (%s)' % ', '.join('%s %d' % kv for kv in snd.items())
         add('F17', st, 'מנין הלויים והכלים על הדוכן', ('; '.join(bad) + '. ' + det) if bad else det,
-            'ערכין ב,ג; ב,ה; ב,ו; מידות ב,ו (הדוכן); רמב"ם כלי המקדש ג,ג (לא אומת)')
+            'ערכין ב,ג; ב,ה; ב,ו; מידות ב,ו (הדוכן); רמב"ם כלי המקדש ג,ג (אומת)')
     # F7 על הדוכן
     du = B.get('duchan'); bad = []
     musicians = [f for f in figs if kind(f) in ('nevel', 'kinor', 'tziltzal', 'shar', 'levi')]
