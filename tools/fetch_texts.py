@@ -11,7 +11,15 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Deuteronomy', 'I_Kings', 'Ezekiel', 'I_Chronicles', 'Mishnah_Berakhot', 'Mishnah_Pesachim', 'Mishnah_Sotah',
          'Mishnah_Eduyot', 'Mishnah_Rosh_Hashanah', 'Mishneh_Torah,_Entering_the_Sanctuary', 'Mishneh_Torah,_Sacrificial_Procedure',
          # סוכן ג, לילה כב: ספרים שמצוטטים בערכים ועדיין "אין טקסט"
-         'Isaiah', 'I_Samuel', 'Job', 'Lamentations']
+         'Isaiah', 'I_Samuel', 'Job', 'Lamentations',
+         # T-481 (סוכן ג, לילה כג): הלכות תפילה ונשיאת כפיים (פרק יד – ברכת כהנים במקדש) והלכות פסולי המוקדשין
+         'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Disqualified_Offerings']
+# T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
+ALIAS = {'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
+                                                   'Mishneh_Torah,_Entrance_into_the_Sanctuary'],
+         'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Mishneh_Torah,_Prayer_and_the_Priestly_Blessing', 'Mishneh_Torah,_Prayer_and_Priestly_Blessing'],
+         'Mishneh_Torah,_Disqualified_Offerings': ['Mishneh_Torah,_Sacrifices_Rendered_Unfit', 'Mishneh_Torah,_Disqualified_Offerings',
+                                                   'Mishneh_Torah,_Offerings_Rendered_Unfit']}
 TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
 START = {'Tamid': 25, 'Meilah': 15}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
@@ -41,12 +49,15 @@ def ver(d, j):
 only = set(sys.argv[1:])
 for b in BOOKS:
     if only and b not in only: continue
-    d = {'ref': b, 'chapters': {}, 'versions': []}; ch = 1
-    while ch < 200:
-        j = get(f'{b}.{ch}')
-        if not j or not j.get('he'): break
-        he = j['he'] if isinstance(j['he'], list) else [j['he']]
-        d['chapters'][str(ch)] = [clean(x) for x in he]; ver(d, j); ch += 1; time.sleep(0.4)
+    for src in ALIAS.get(b, [b]):
+        d = {'ref': src, 'chapters': {}, 'versions': []}; ch = 1
+        while ch < 200:
+            j = get(f'{src}.{ch}')
+            if not j or not j.get('he'): break
+            he = j['he'] if isinstance(j['he'], list) else [j['he']]
+            d['chapters'][str(ch)] = [clean(x) for x in he]; ver(d, j); ch += 1; time.sleep(0.4)
+        if d['chapters']: break
+        print('אין טקסט בשם', src, file=sys.stderr)
     if not d['chapters']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['chapters']))
 for b in TALMUD:
