@@ -1151,8 +1151,58 @@
      "shot": "V58_kuz_maala_shniya"
     }
    ]
+  },
+  {
+   "id": "I33_ashan",
+   "task": "לילה לג (סוכן ג) – קטע חסר: עמוד העשן בלילה, שוטי v59 של סוכן א (T-646)",
+   "shots": [
+    "V59_ashan_wide_a",
+    "V59_ashan_layla",
+    "V59_ashan_layla_b",
+    "V59_ashan_wide_c2"
+   ],
+   "station": 7,
+   "key": "maarachot",
+   "entry_id": "mizbeach",
+   "scene_time": "night",
+   "max_words": 25,
+   "note": "עשן המערכה – מן האש שמביאים בני אדם (\"כי קא אמרינן – בדהדיוט\", יומא כא,ב); האש שירדה מן השמים \"אינה מעלה עשן\". \"נוטה ושב כדקל\" – פירוש שלנו ל\"דאזיל ואתי כדיקלי\" (העמוד מתנועע כדקל ואינו מתפזר); לא ציטוט. בלי מידה.",
+   "sentences": [
+    {
+     "text": "ועשן המערכה – כל הרוחות שבעולם באות ומנשבות בו, ואין מזיזות אותו ממקומו.",
+     "words": 12,
+     "source": "יומא כא,א; אבות ה,ה",
+     "sources": [
+      {
+       "ref": "יומא כא,א",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Yoma.21a?lang=he"
+      },
+      {
+       "ref": "אבות ה,ה",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Pirkei_Avot.5.5?lang=he"
+      }
+     ],
+     "shot": "V59_ashan_wide_a"
+    },
+    {
+     "text": "עולה, נוטה ושב כדקל – ואינו מתפזר.",
+     "words": 6,
+     "source": "יומא כא,ב",
+     "sources": [
+      {
+       "ref": "יומא כא,ב",
+       "lashon": "תרגום שלנו – \"דאזיל ואתי כדיקלי, ואבדורי לא הוה מיבדר\"",
+       "url": "https://www.sefaria.org/Yoma.21b?lang=he"
+      }
+     ],
+     "shot": "V59_ashan_layla"
+    }
+   ]
   }
  ],
  "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק.",
- "date_night31": "9.12.2026 לילה לא (סוכן ג): T-638 – inserts I31_gefen (מידות ג,ח), I31_kuz (תמיד ג,ט), I31_kuz_netila (תמיד ו,א); לשון אומתה מול data/texts."
+ "date_night31": "9.12.2026 לילה לא (סוכן ג): T-638 – inserts I31_gefen (מידות ג,ח), I31_kuz (תמיד ג,ט), I31_kuz_netila (תמיד ו,א); לשון אומתה מול data/texts.",
+ "date_night33": "10.12.2026 לילה לג (סוכן ג): insert I33_ashan – עמוד העשן בלילה (יומא כא,א–ב; אבות ה,ה) לשוטי V59_ashan_*."
 }
