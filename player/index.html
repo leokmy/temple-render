@@ -12,6 +12,7 @@
    T-197 lesson mode: a guided path, one stop per shot, below the screen like a page turned in a sefer; #shot-N / #lesson-N deep links; VTT source references
    v15 (8.12): trailer T-030 v15 – Levites on the duchan, the kiyor, the shulchan with lechem hapanim; captions file follows H.version
    T-191 hotspots: computed from the model (hotspots_auto.json), the hand-placed ones as fallback
+   T-394 (9.12 night 17): second cut – the tamid animatic (button / ?video=animatic; Drive link while the file is not attached); temp track v2 (full shir layer)
    T-373 (9.12 night 16): "פסקול זמני" – the temp track (assets/audio/temp_track_v1.m4a) follows the video clock, with a live legend from data/sound_map_cues.json; ?video=<file> plays another cut (the animatic the track was timed to)
    LAYOUT laptop: title row, screen, shot strip, index; phone: same order, card becomes a bottom sheet, panel full screen */
 :root{color-scheme:light dark;--bg:light-dark(#f4eee2,#12100c);--panel:light-dark(#fffaf0,#1d1913);--ink:light-dark(#221c12,#efe6d2);--mute:light-dark(#6c5f49,#b3a688);--gold:light-dark(#9a6f12,#d8b056);--goldbg:light-dark(#f3e4bd,#3a2e16);--line:light-dark(#dccfb2,#3a3326);--cu:light-dark(#8a4a24,#d48a5c)}
@@ -117,13 +118,14 @@ video::cue{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:20px;backgroun
 
 <div class="wrap">
 <header><div><h1>בית המקדש · נגן הטריילר</h1><p>לחצו על נקודה מוזהבת כדי לעצור ולפתוח את הערך</p></div>
-<div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button><button class="tg" id="sndBtn" aria-pressed="false" title="פסקול זמני מסונתז לפי מפת הקול – לא מוזיקה סופית">🔊 פסקול זמני</button></div></header>
+<div class="tools"><button class="tg main" id="lessonBtn" aria-pressed="false">שיעור</button><button class="tg" id="ccBtn" aria-pressed="false">מראי מקום</button><button class="tg" id="cutBtn" aria-pressed="false" title="חתך שני: האנימטיק של תמיד של שחר (180 ש׳), שאליו מתוזמן הפסקול">חתך: טריילר</button><button class="tg" id="sndBtn" aria-pressed="false" title="פסקול זמני מסונתז לפי מפת הקול – לא מוזיקה סופית">🔊 פסקול זמני</button></div></header>
 <div class="stage" id="stage">
  <video id="v" controls playsinline preload="metadata" poster="poster.jpg"></video>
  <div class="hs-layer" id="layer"></div>
 </div>
 <div id="cardSlot"></div>
 <section class="snd" id="snd" hidden aria-live="polite"></section>
+<p class="note cutn" id="cutNote" hidden></p>
 <section class="lesson" id="lesson" hidden aria-live="polite"></section>
 <nav class="strip" id="strip" aria-label="שוטים"></nav>
 <p class="note" id="note">השוטים לפי מידות, תמיד, יומא, זבחים, מנחות והרמב״ם.</p>
@@ -157,7 +159,7 @@ const shotEnd=i=>H.shots[i+1]?H.shots[i+1].t0:H.shots[i].t0+5.5;
 function shotIdx(t){for(let i=H.shots.length-1;i>=0;i--)if(t>=H.shots[i].t0-0.05)return i;return -1}
 function curShot(){return V.paused&&forced>=0?forced:shotIdx(effT())}
 function drawHotspots(){
- const t=effT();const cur=H.hotspots.filter(h=>t>=h.t0&&t<=h.t1);const fo=L?H.shots[L.i]?.focus:'';
+ const t=effT();const cur=cutOn?[]:H.hotspots.filter(h=>t>=h.t0&&t<=h.t1);const fo=L?H.shots[L.i]?.focus:'';
  const key=fo+'|'+cur.map(h=>h.id+h.t0).join();if(layer.dataset.k===key)return;layer.dataset.k=key;
  layer.innerHTML=cur.map((h,i)=>`<button class="hs${fo?(h.id===fo?' focus':' dim'):''}" style="left:${h.x*100}%;top:${h.y*100}%" data-i="${H.hotspots.indexOf(h)}" aria-label="${esc(title(E(h.id)))}"><span>${esc(title(E(h.id)))}</span></button>`).join('');
 }
@@ -265,7 +267,8 @@ let ccOn=false;try{ccOn=localStorage.getItem('cc')==='1'}catch(_){}setCC(ccOn);
    ומקרא חי מתוך data/sound_map_cues.json: התווית, המקור, "עיצוב קול" ו"נשמע עד יריחו" של הרמז הנוכחי.
    בתחנות השחיטה והזריקה – "שקט" בלבד, בלי תווית ובלי מקור (החלטת מיכאל). בנגן אין טקסט הלכתי משלו – רק מה שבנתונים. */
 const SB=$('#snd'),A=new Audio();A.preload='none';let SC=null,sndOn=false,vMuted=false,aSrcI=0,aLast='';
-const A_SRC=['temp_track_v1.m4a','../assets/audio/temp_track_v1.m4a'];
+/* T-394 (לילה יז): פסקול זמני v2 – שכבת השיר המלאה (12 קולות, 9 כינורות, 2 נבלים, צלצל אחד), 185 ש׳, מתוזמן ל-sound_map_cues הנוכחי; v1 כגיבוי */
+const A_SRC=['temp_track_v2.mp3','temp_track_v2.m4a','../assets/audio/temp_track_v2.m4a','temp_track_v1.m4a','../assets/audio/temp_track_v1.m4a'];
 const SILENT_ONLY=new Set(['shechita','zrika']);
 const SK={'קריאה':'📣','דיבור':'🗣','כלי':'🎺','קול עבודה':'⚒','אווירה':'〰','שקט':'∅'};
 const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -292,7 +295,7 @@ function drawSnd(){if(!sndOn)return;const t=effT(),cur=cuesAt(t);
  const D=Math.max(V.duration||0,(SC||[]).reduce((m,c)=>Math.max(m,c.t1),0))||1;
  const bars=(SC||[]).map(c=>`<i class="${c.kind==='שקט'?'s':''}" style="right:${(c.t0/D*100).toFixed(2)}%;width:${Math.max(.3,(cueEnd(c)-c.t0)/D*100).toFixed(2)}%"></i>`).join('');
  const dur=isFinite(A.duration)?A.duration:null,vd=V.duration;
- const fn=dur&&vd&&Math.abs(dur-vd)>2?`הפסקול מתוזמן לאנימטיק של תמיד של שחר (${Math.round(dur)} ש׳); הסרט כאן ${Math.round(vd)} ש׳ – הרמזים מתארים את האנימטיק לפי אותו שעון.`:'פסקול זמני מסונתז (tools/temp_track.py) – לא מוזיקה סופית; בלי חליל (יום חול).';
+ const fn=dur&&vd&&Math.abs(dur-vd)>2?`הפסקול מתוזמן לאנימטיק של תמיד של שחר (${Math.round(dur)} ש׳); הסרט כאן ${Math.round(vd)} ש׳ – הרמזים מתארים את האנימטיק לפי אותו שעון.`:'פסקול זמני v2 מסונתז (tools/temp_track.py) – לא מוזיקה סופית; בשיר: 12 קולות, 9 כינורות, 2 נבלים וצלצל אחד (ערכין ב,ג–ו), בלי חליל (יום חול).';
  SB.innerHTML=`<div class="k">🔊 פסקול זמני · מה נשמע עכשיו <span class="tm">${mmss(t)}</span></div>${head}${body}<div class="tl" aria-hidden="true">${bars}<b style="right:${(Math.min(t,D)/D*100).toFixed(2)}%"></b></div><p class="fn">${esc(fn)}</p>`}
 async function setSnd(on){sndOn=on;$('#sndBtn').setAttribute('aria-pressed',String(on));SB.hidden=!on;aLast='';
  if(on){await loadCues();if(!sndOn)return;if(!A.src){aSrcI=0;A.src=A_SRC[0]}vMuted=V.muted;V.muted=true;syncA(true);drawSnd()}
@@ -305,6 +308,23 @@ V.addEventListener('timeupdate',drawSnd);
 window.__tt={A,cuesAt,setSnd};
 try{if(localStorage.getItem('tempTrack')==='1')setSnd(true)}catch(_){}
 
+
+/* T-394 (לילה יז): חתך שני – האנימטיק של תמיד של שחר (T-231, v41, 180 ש׳), שאליו מתוזמנים רמזי הקול והפסקול הזמני.
+   ‎?video=<קובץ> בוחר חתך; ‎?video=animatic – האנימטיק. הקובץ (5.7MB) אינו בארטיפקט עדיין: אם animatic.mp4 לא נמצא ליד הדף –
+   הודעה עם קישור לקובץ בדרייב (תיקייה 12), והפסקול הזמני ממשיך לפעול על הטריילר לפי אותו שעון. */
+const CUT={anim:'animatic.mp4',drive:'https://drive.google.com/file/d/1J_iUyLGOp-IMEZIUU65WhZCN3KoezZqw/view',name:'אנימטיק תמיד של שחר (T-231, 180 ש׳)'};
+var cutOn=false;
+async function hasFile(u){try{const r=await fetch(u,{method:'HEAD'});return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')}catch(_){return false}}
+function cutLabel(){$('#cutBtn').textContent=cutOn?'חתך: אנימטיק':'חתך: טריילר';$('#cutBtn').setAttribute('aria-pressed',String(cutOn))}
+async function setCut(on,auto){const N=$('#cutNote');const t=V.currentTime||0;
+ if(on){if(await hasFile(CUT.anim)){cutOn=true;V.src=CUT.anim;N.hidden=false;N.innerHTML=`מנגן: ${esc(CUT.name)}. הנקודות החמות ושורת השוטים שייכות לטריילר; מקרא הקול והפסקול הזמני – לאנימטיק.`;if(!auto&&!sndOn)setSnd(true)}
+  else{cutOn=false;N.hidden=false;N.innerHTML=`קובץ האנימטיק עוד לא צורף לנגן (5.7MB). אפשר לצפות בו בדרייב: <a href="${CUT.drive}" target="_blank" rel="noopener">${esc(CUT.name)}</a> · הפסקול הזמני (🔊) פועל גם כאן, לפי שעון הסרט.`}}
+ else{cutOn=false;if(!V.currentSrc.endsWith('/'+H.video))V.src=H.video;N.hidden=true;try{V.currentTime=Math.min(t,V.duration||t)}catch(_){}}
+ cutLabel();layer.dataset.k='';tick()}
+$('#cutBtn').addEventListener('click',()=>setCut(!cutOn));
+function initCut(){const qv=new URLSearchParams(location.search).get('video');
+ if(qv==='animatic'){V.src=H.video;setCut(true,true);return}
+ V.src=(qv&&/^[\w.\-\/]+\.(mp4|webm)$/.test(qv)&&!qv.includes('..'))?qv:H.video;if(qv&&V.src.indexOf(H.video)<0){cutOn=true;cutLabel()}}
 /* נקודות חמות: המחושבות מן המודל (T-191), והידניות כגיבוי – לחלון שלא חושב, או למקום שהחישוב לא מצא בחלון */
 function mergeHot(man,auto){
  if(!auto||!auto.hotspots?.length)return man.hotspots.map(h=>({...h,src:'ידני'}));
@@ -317,7 +337,7 @@ function mergeHot(man,auto){
 Promise.all([getJ('hotspots.json'),getJ('info.json'),getJ('measures.json'),getJ('entries_bundle.json'),getJ('hotspots_auto.json')]).then(([h,i,m,b,au])=>{
  if(!h){$('#note').textContent='קובץ הנקודות החמות לא נטען.';return}
  H=h;AUTO=au;H.entries={...(au?.entries||{}),...h.entries};H.hotspots=mergeHot(h,au);INFO=i||{};(m||[]).forEach(x=>M[x.id]=x);B=normBundle(b);
- const qv=new URLSearchParams(location.search).get('video');V.src=(qv&&/^[\w.\-\/]+\.(mp4|webm)$/.test(qv)&&!qv.includes('..'))?qv:H.video;const na=H.hotspots.filter(x=>x.src==='מודל').length;$('#note').textContent=`${H.hotspots.length} נקודות חמות על ${new Set(H.hotspots.map(x=>x.id)).size} מקומות וכלים (${na} חושבו מן המודל ${esc(AUTO?.source_model||'')}, ${H.hotspots.length-na} ידניות) · ערכים מלאים מן המחלקה העיונית: ${Object.keys(B).length} · טריילר ${H.version}`;
+ initCut();const na=H.hotspots.filter(x=>x.src==='מודל').length;$('#note').textContent=`${H.hotspots.length} נקודות חמות על ${new Set(H.hotspots.map(x=>x.id)).size} מקומות וכלים (${na} חושבו מן המודל ${esc(AUTO?.source_model||'')}, ${H.hotspots.length-na} ידניות) · ערכים מלאים מן המחלקה העיונית: ${Object.keys(B).length} · טריילר ${H.version}`;
  $('#strip').innerHTML=H.shots.map((s,k)=>`<button data-shot="${k}" title="${esc(s.ref)}"><b>${esc(s.title)}</b></button>`).join('');
  drawChips();tick();readHash();loadCC();document.documentElement.dataset.ready='1';
 });
