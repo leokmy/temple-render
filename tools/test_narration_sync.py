@@ -79,6 +79,15 @@ case('N7 night words over morning shot', has(statuses(P=P)[0], 'N7', 'WARN', 'ת
 # 10. כיסוי
 N = copy.deepcopy(N0); N['stations'] = [s for s in N['stations'] if s['key'] != 'shir']
 case('N9 lists unnarrated stations', any(i['id'] == 'N9' and 'shir' in i['detail'] for i in statuses(N)[0].items))
+# 11. N10 – כפילות סצנה 11 של הסרט המלא מול התחנות (T-308)
+F0 = L('data', 'narration_film_final.json')
+ff = lambda F: NS.film_final_check(F, N0, NS.C())
+case('N10 real film_final passes', not any(i['id'] == 'N10' and i['status'] == 'FAIL' for i in ff(F0).items))
+F = copy.deepcopy(F0); s11 = next(s for s in F['scenes'] if s.get('station_narration'))
+s11['sentences'].append(dict(sentence=2, text=st(N0, 'barkai')['text'] if 'barkai' in [x['key'] for x in N0['stations']] else N0['stations'][0]['text']))
+case('N10 duplicated station sentence in bridge scene', has(ff(F), 'N10', 'FAIL'))
+F = copy.deepcopy(F0); F['scenes'][0]['sentences'][0]['text'] += ' ודם.'
+case('N10 blood in full film', has(ff(F), 'N10', 'FAIL', 'סרט מלא – סצנה 1'))
 
 print('OK %d/%d' % (ok, ok + fail) if not fail else 'FAILED %d/%d' % (fail, ok + fail))
 sys.exit(1 if fail else 0)

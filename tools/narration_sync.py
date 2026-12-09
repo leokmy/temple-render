@@ -14,6 +14,9 @@
 #   N8  קצב: קריינות במהירות 2.3 מילים לשנייה (‎--wps), הפסקה 0.35 ש' בין משפטים. משפט שמתחיל אחרי שהתמונה של התחנה שלו
 #       כבר עברה – FAIL; גלישה של יותר מ-1.5 ש' לתחנה הבאה – WARN. צפיפות התחנה (מילים לשנייה בחלון שלה) מעל 3.2 – FAIL.
 #   N9  כיסוי: תחנות שמוצגות בסרט בלי קריינות – INFO (רשימת עבודה לסוכן המקורות).
+#   N10 נוסח אחד לסרט המלא (T-308, 9.12 לילה י): ב-data/narration_film_final.json סצנה שמסומנת station_narration (סצנה 11)
+#       – משפט מעבר בלבד, עד BRIDGE_MAX מילים (FAIL מעבר לזה), ובלי משפט שחוזר על תחנה (FAIL); בסצנות אחרות משפט שחופף
+#       תחנה ב-60% ממילותיו – WARN. דם בקול בכל הסרט המלא – FAIL. משפט עד 25 מילים; ספירת words נכונה.
 # תוצרים: <out>/report.json, <out>/report.html (RTL); ‎--publish כותב גם:
 #   data/narration_schedule_tamid_v1.json – לוח זמנים לכל משפט (התחלה/סוף בסרט, השוט שמתחת), והצעת זמני מסך חדשים לכל תחנה
 #     (מה שהקריינות דורשת; התוספת נלקחת מתחנות בלי קריינות, עד 3 ש' לתחנה מוצגת) – ל-build_animatic ‎--timeline של סוכן א.
@@ -25,6 +28,7 @@ import os, sys, json, re, html, argparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WPS, GAP, LEAD, SPILL, DENSE_FAIL, MAX_WORDS, MIN_STATION = 2.3, 0.35, 0.3, 1.5, 3.2, 25, 3.0
+BRIDGE_MAX, DUP_FRAC = 20, 0.6
 NIQ = re.compile('[֑-ׇ]')
 BLOOD = {'דם', 'הדם', 'בדם', 'ודם', 'לדם', 'מדם', 'זורק', 'הזורק', 'זריקה', 'זריקת', 'זרק', 'וזרק'}
 NIGHT_W = {'בלילה', 'לילה', 'באבוקות', 'אבוקות', 'אבוקה'}
@@ -197,6 +201,30 @@ def run(N, plan, path, LV, measures, entry_ids, wps=WPS):
     return c, sched, suggest(plan, W, S, wps), missing
 
 
+def film_final_check(F, N, c):
+    """N10 – הכפילות בין הקריינות של הסרט המלא לקריינות התחנות (T-308)."""
+    st = [(s['station'], s['key'], {skel(w) for w in words(s['text'])}) for s in sentences(N)]
+    for sc in F.get('scenes', []):
+        sents = sc.get('sentences', []); tot = sum(len(words(x['text'])) for x in sents)
+        bridge = bool(sc.get('station_narration'))
+        if bridge:
+            c.add('N10', 'PASS' if tot <= BRIDGE_MAX else 'FAIL', 'סצנה עם קריינות תחנות – משפט מעבר בלבד',
+                  '%d מילים (עד %d); הקריינות המלאה – %s' % (tot, BRIDGE_MAX, sc['station_narration']), 'T-308', 'סרט מלא – סצנה %s' % sc['scene'])
+        for x in sents:
+            where = 'סרט מלא – סצנה %s.%s' % (sc['scene'], x.get('sentence'))
+            ws = words(x['text']); sk = [skel(w) for w in ws if len(norm(w)) > 1]
+            blood = [w for w in ws if norm(w) in BLOOD]
+            c.add('N10', 'FAIL' if blood else 'PASS', 'אין דם בקול בסרט המלא', ' '.join(blood), 'החלטת מיכאל: אין דם', where)
+            c.add('N10', 'PASS' if len(ws) <= MAX_WORDS else 'WARN', 'משפט עד %d מילים' % MAX_WORDS, str(len(ws)), where=where)
+            if 'words' in x: c.add('N10', 'PASS' if x['words'] == len(ws) else 'WARN', 'ספירת מילים', 'רשום %s, נספר %d' % (x['words'], len(ws)), where=where)
+            if not sk: continue
+            best = max(((sum(1 for w in sk if w in S) / len(sk), n, k) for n, k, S in st), default=(0, 0, ''))
+            if best[0] >= DUP_FRAC:
+                c.add('N10', 'FAIL' if bridge else 'WARN', 'משפט שחוזר על קריינות תחנה', '%.0f%% ממילותיו בתחנה %d (%s)' % (100 * best[0], best[1], best[2]),
+                      x.get('source'), where)
+    return c
+
+
 def host_of(plan, W, n):
     """התחנה המוצגת שהקול של תחנה n נשמע מעליה (לכתובית בלי דימוי – התחנה של השוט שמתחתיה)."""
     if W[n]['kind'] == 'shots': return n
@@ -284,6 +312,7 @@ def main(argv=None):
     ap.add_argument('--plan', default=os.path.join(ROOT, 'data', 'tamid_film_plan.json'))
     ap.add_argument('--out', default=os.path.join(ROOT, 'work', 'narration_sync'))
     ap.add_argument('--wps', type=float, default=WPS)
+    ap.add_argument('--film-final', default=os.path.join(ROOT, 'data', 'narration_film_final.json'))
     ap.add_argument('--publish', action='store_true')
     A = ap.parse_args(argv); meta_wps[0] = A.wps
     N, plan = load(A.narration), load(A.plan)
@@ -291,6 +320,7 @@ def main(argv=None):
     measures = load(os.path.join(ROOT, 'data', 'measures.json'))
     entry_ids = {f[:-5] for f in os.listdir(os.path.join(ROOT, 'entries')) if f.endswith('.json') and f not in ('schema.json', 'bundle.json')}
     c, sched, sug, missing = run(N, plan, path, LV, measures, entry_ids, A.wps)
+    if A.film_final and os.path.exists(A.film_final): film_final_check(load(A.film_final), N, c)
     # בדיקה חוזרת על התסריט בזמני המסך המוצעים
     P2 = retime(plan, station_windows(plan), sentences(N), sug, A.wps)
     c2, sched2, _, _ = run(N, P2, path, LV, measures, entry_ids, A.wps)
