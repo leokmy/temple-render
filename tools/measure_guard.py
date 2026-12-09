@@ -679,4 +679,12 @@ if bpy.context.scene.get('model_version','v0')>='v54':
     _L=bpy.data.objects['L_moked_medura']; _g=bpy.data.objects.get('fire__moked_glow')
     ok=_L.data.energy<=400 and (_g is None or _g.hide_render) and bpy.data.objects.get('moked_medura_haze') is not None; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'moked fire: doorway not burnt white (light <=400, glow plane hidden, warm haze)',_L.data.energy,'| T-561 (render fix; Tamid 1,1)')
+# --- v55 (T-597, סוכן א, לילה כט): הספלים והטבלא של שיש ---
+if bpy.data.objects.get('tavla_shayish') is not None:
+    mn,mx=bb('tavla_shayish'); chk('tavla shel shayish x (amah)',mx[0]-mn[0],1,'Middot 3,3; Rambam BH 2,12 (M145)'); chk('tavla shel shayish y (amah)',mx[1]-mn[1],1,'Middot 3,3 (M145)')
+    _y1,_y2=bb('yesod__m_ffffff_0.00_1.00_tex'); ok=abs(mx[2]-16.0)<0.05 and mx[0]<=_y1[0]+0.01 and mx[1]<=_y1[1]+0.01 and bpy.data.objects.get('tavla_shayish_tabaat') is not None; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'tavla on the floor under the SW corner, outside the yesod, with fixed ring','| Middot 3,3 ("lemata ba-ritzpa be-ota ha-keren")')
+    _w,_e=bb('sefel_mayim'),bb('sefel_yayin'); _k1,_k2=bb('kranot__m_ffffff_0.00_1.00_tex')
+    ok=(_w[0][0]+_w[1][0])<(_e[0][0]+_e[1][0]) and abs(_w[0][2]-_k1[2])<0.05 and max(_w[1][0],_e[1][0])<(_k1[0]+_k2[0])/2 and max(_w[1][1],_e[1][1])<(_k1[1]+_k2[1])/2 and bpy.data.objects['sefel_yayin']['hole_r']>bpy.data.objects['sefel_mayim']['hole_r']; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'two silver sfalim on the altar top at the SW corner, water west / wine east, wine hole thicker','| Sukkah 4,9; Rambam Temidin 10,7')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
