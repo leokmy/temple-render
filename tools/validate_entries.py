@@ -118,6 +118,14 @@ for eid, d in entries.items():
         theirs = {(o.get('dir'), o.get('by')) for o in fact.get('other') or []}
         if {x[0] for x in mine} != {x[0] for x in theirs}:
             err(f, f'direction/{i}: {fid} – הדעה האחרת ({sorted(x[0] for x in mine)}) שונה מן הרשם ({sorted(x[0] for x in theirs)})')
+        if fact.get('axis') == 'facing':   # T-365: כיוון פנים – axis, bearing ו-phrase זהים לרשם
+            exp_b = {'צפון': 0, 'מזרח': 90, 'דרום': 180, 'מערב': 270}.get(fact.get('binding'))
+            if it.get('axis') != 'facing':
+                err(f, f'direction/{i}: {fid} – כיוון פנים בלי axis "facing" (יוצג כמקום)')
+            if exp_b is not None and it.get('bearing') != exp_b:
+                err(f, f"direction/{i}: {fid} – bearing {it.get('bearing')} במקום {exp_b} ({fact.get('phrase') or fact.get('binding')})")
+            if fact.get('phrase') and it.get('phrase') != fact['phrase']:
+                err(f, f"direction/{i}: {fid} – phrase \"{it.get('phrase')}\" שונה מן הרשם (\"{fact['phrase']}\")")
         if fact.get('entry') and fact['entry'] != eid:
             warns.append(f"{f}: direction {fid} שייך ברשם לערך {fact['entry']}")
     for fid, fact in directions.items():

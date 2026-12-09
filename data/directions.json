@@ -837,9 +837,8 @@
    "frame": "azara",
    "axis": "facing",
    "binding": "מערב",
-   "status": "pending",
-   "pending_task": "T-349",
-   "decision": "data/decision_t343.md (T-343, סוכן ג, לילה יג): פניהם למערב, אל המזבח וההיכל – הכרעה מנומקת, ממתינה לבודק ההלכתי",
+   "phrase": "פניהם למערב",
+   "decision": "data/decision_t343.md (T-343, סוכן ג, לילה יג): פניהם למערב, אל המזבח וההיכל – נבדק ע\"י הבודק ההלכתי (לילה יג); סיבוב 27 הדמויות במודל – T-349 (סוכן א)",
    "source": "הכרעת מודל מנומקת (T-343): סוכה ה,ד (\"אחוריהם אל היכל ה' ופניהם קדמה\" – גנאי); רמב\"ם בית הבחירה ז,ד (\"אינו יוצא ואחוריו להיכל\"); אין מקור מפורש לכיוון הלויים",
    "lashon_refs": [
     "סוכה ה,ד",
@@ -852,9 +851,9 @@
      "by": "הכרעת המודל עד v45 – אל העם (בלי מקור)"
     }
    ],
-   "entry_pending": "duchan",
-   "check": "figure_census F16 – כיוון פנים של כל דמות בשיר (לא מקום); WARN כל עוד status=pending, FAIL אחרי שהבודק ההלכתי יאשר (למחוק status ו-pending_task)",
-   "note": "axis \"facing\" – כיוון פנים של דמויות; direction_check אינו בודק אותו בשכבות הטקסט/המודל/הנתונים (אין aliases, model או data_points). השדה entry יתווסף (ו-fill_entry_directions ימלא את duchan) רק אחרי האישור – עד אז entry_pending."
+   "check": "figure_census F16 – כיוון פנים של כל דמות בשיר (לא מקום); מאושר – FAIL על כל דמות שאינה פונה למערב (T-365, לילה טו)",
+   "note": "axis \"facing\" – כיוון פנים של דמויות; direction_check אינו בודק אותו בשכבות הטקסט/המודל/הנתונים. fill_entry_directions ממלא את duchan עם axis ו-phrase; validate_entries בודק bearing 270.",
+   "entry": "duchan"
   }
  ],
  "patterns": [

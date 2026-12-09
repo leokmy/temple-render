@@ -25,6 +25,8 @@
         "properties": {
           "id": {"type": "string", "pattern": "^D[0-9]{2,3}$", "description": "מזהה העובדה ב-data/directions.json"},
           "subject": {"type": "string"},
+          "axis": {"const": "facing", "description": "T-365: כיוון פנים של דמויות (לא מקום) – למשל D30, הלויים על הדוכן: bearing 270"},
+          "phrase": {"type": "string", "description": "T-365: נוסח התצוגה לכיוון פנים, למשל \"פניהם למערב\""},
           "binding": {"description": "הכיוון המחייב, או זוג כיוונים לקרן/פינה (למשל [\"דרום\", \"מערב\"])",
                       "oneOf": [{"$ref": "#/$defs/dir"}, {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/dir"}}]},
           "relative_to": {"type": "string", "description": "ביחס למה: העזרה, ההיכל, המזבח, הר הבית, עזרת נשים"},

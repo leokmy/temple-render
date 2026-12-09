@@ -2,7 +2,9 @@
 """T-324: ממלא את השדה direction בערכי entries/ מתוך הרשם data/directions.json (כל עובדה שיש לה entry).
 שימוש: python3 -I tools/fill_entry_directions.py [HEAD|WORK]  – HEAD (ברירת מחדל): הרשם כפי שהוא בקומיט האחרון; WORK: הקובץ בתיקייה.
 מחליף את direction כולו בכל ערך שהרשם מפנה אליו; שומר על סדר השדות (אחרי measures) ועל שורת הסיום של הקובץ.
-bearing: 0 צפון, 90 מזרח, 180 דרום, 270 מערב; קרן – אמצע (225 = מערבית דרומית)."""
+bearing: 0 צפון, 90 מזרח, 180 דרום, 270 מערב; קרן – אמצע (225 = מערבית דרומית).
+T-365 (לילה טו): axis "facing" – כיוון פנים של דמויות (D30: לויים על הדוכן, bearing 270): לפריט נוספים axis ו-phrase
+("פניהם למערב"), כדי שהסיור והערך לא יציגו אותו כ"מקום במערב"."""
 import json, collections, sys
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +23,10 @@ for f in reg['facts']:
     item = {'id': f['id'], 'subject': f['subject'], 'binding': f['binding'],
             'relative_to': reg['frames'][f['frame']]['he'], 'bearing': bearing(f['binding']),
             'source': f['source'], 'other': [{'dir': o['dir'], 'by': o['by']} for o in (f.get('other') or [])]}
+    if f.get('axis') == 'facing':
+        b = f['binding'] if isinstance(f['binding'], str) else '–'.join(f['binding'])
+        item = {**{k: item[k] for k in ('id', 'subject')}, 'axis': 'facing',
+                'phrase': f.get('phrase') or f'פניהם ל{b}', **{k: v for k, v in item.items() if k not in ('id', 'subject')}}
     by_entry[f['entry']].append(item)
 for eid, items in by_entry.items():
     p = f'{ROOT}/entries/{eid}.json'
