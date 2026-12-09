@@ -780,7 +780,7 @@
    "verified_on": "2026-12-09 (לילה יג)",
    "note": "אין בעמוד דבר על כיוון פני הלויים – ראו data/decision_t343.md",
    "sefaria_check": {
-    "status": "פרשן – לא נבדק",
+    "status": "אומת",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"
@@ -886,7 +886,7 @@
    "verified_on": "2026-12-09 (לילה יד)",
    "note": "הקשר לתמיד של שחר – ברטנורא שם ועדויות ו,א (\"על תמיד של שחר שקרב בארבע שעות\", אומת). את לשון הגמרא בכו,ב–כז,א לא קראתי במקור ראשוני: ויקיטקסט (ביאור:בבלי ברכות דף כז) url_not_found. ב-yeshiva.org.il (פרשני:בבלי:ברכות כז א) יש ביאור שמשלב לשון: \"והעיד על תמיד של שחר, שקרב בארבע שעות\"; \"הלכה כרבי יהודה\" (רב כהנא) – לא נוסח דפוס",
    "sefaria_check": {
-    "status": "פרשן – לא נבדק",
+    "status": "דומה (שינויי נוסח)",
     "url": "https://www.sefaria.org/Mishnah_Berakhot.4.1?lang=he",
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"

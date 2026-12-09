@@ -353,9 +353,11 @@ def verify_parshan(quote, ref, texts, quote_from=''):
     pieces = [p for p in re.split(r'\s*(?:…|\.\.\.)\s*|\s+[-–—]\s+', q) if norm(p)]
     best, needed = None, []
     sr = texts.get('single_refs', {})
+    stated_seen = False
     for k, sref, stated in cands:
         if sref in sr and not sr[sref].get('he'):
             continue   # אין בספריא / נוסח מוגן – לא נדרש שוב
+        stated_seen = stated_seen or stated
         txt, version = parshan_text(sref, texts)
         if txt is None:
             needed.append(sref)
@@ -370,6 +372,10 @@ def verify_parshan(quote, ref, texts, quote_from=''):
     if best is None or (best['status'] in ('לא נמצא', 'ריק') and needed):
         r = {'status': 'פרשן – לא נבדק', 'note': 'חסר טקסט – להוסיף ל-fetch_texts (single)', 'needed': needed}
         return r
+    if not stated_seen and best['status'] in ('לא נמצא', 'ריק') and not needed:
+        # הפרשן שנזכר (למשל מלאכת שלמה, בועז) אינו בספריא, והלשון אינה אצל פרשני ספריא על אותו מקום
+        return {'status': 'פרשן – לא בספריא', 'note': 'הפרשן שנזכר אינו בספריא; הלשון אינה אצל פרשני ספריא על המקום (לפי quote_from – נבדק במקור אחר)',
+                'checked': [c[1] for c in cands]}
     if needed and best['status'] not in ('אומת', 'אומת (כתיב)'):
         best['needed'] = needed
     best['kind'] = 'פרשן'
