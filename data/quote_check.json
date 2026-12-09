@@ -83,7 +83,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 707,
+  "אומת": 723,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
@@ -93,7 +93,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 36,
+  "אומת": 38,
   "זוהר – אומת": 87,
   "אומת (כתיב)": 4,
   "דומה (שינויי נוסח)": 2,
@@ -103,7 +103,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 475,
+   "אומת": 491,
    "זוהר – אומת": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
@@ -560,6 +560,177 @@
    "quote": "הלכה כרבי עקיבא מחבירו, וכרבי יוסי מחבריו, וכרבי מחבירו",
    "result": {
     "status": "אין מראה מקום מזוהה"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/0/quote_short",
+   "ref": "דברי הימים ב ד,ט",
+   "quote": "ויעש חצר הכהנים והעזרה הגדולה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "II_Chronicles.4.9",
+    "url": "https://www.sefaria.org/II_Chronicles.4.9?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים ב ד,ט"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/1/quote_short",
+   "ref": "מידות ב,ו",
+   "quote": "וראשי פספסין מבדילין בין עזרת ישראל לעזרת הכהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ב,ו"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ב,ו",
+   "quote": "נמצאת עזרת הכהנים גבוהה מעזרת ישראל שתי אמות ומחצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ב,ו"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/3/quote_short",
+   "ref": "מידות ה,א",
+   "quote": "מקום דריסת ישראל אחת עשרה אמה, מקום דריסת הכהנים אחת עשרה אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ה,א"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/4/quote_short",
+   "ref": "כלים א,ח",
+   "quote": "עזרת הכהנים מקדשת ממנה, שאין ישראל נכנסים לשם אלא בשעת צרכיהם, לסמיכה לשחיטה ולתנופה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Kelim.1.8",
+    "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "כלים א,ח"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא טז,א",
+   "quote": "אמר רב הונא: מאן תנא מדות — רבי אליעזר בן יעקב היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.16a",
+    "url": "https://www.sefaria.org/Yoma.16a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טז,א"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/6/quote_short",
+   "ref": "זבחים כ,א; יומא לו,א",
+   "quote": "רבי מוסיף: אף מקום דריסת רגלי הכהנים ומקום דריסת רגלי ישראל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.20a",
+    "url": "https://www.sefaria.org/Zevachim.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים כ,א"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/7/quote_short",
+   "ref": "ברטנורא מידות ב,ו",
+   "quote": "ראשי קורות בולטים ויוצאים מן הכתל להבדיל בין עזרת ישראל לעזרת כהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.2.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.2.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/8/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם מידות ב,ו",
+   "quote": "ומקום זה הוא שחייבין על זדונו כרת ועל שגגתו חטאת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.2.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.2.6?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ה,יב",
+   "quote": "מקום דריסת רגלי ישראל והוא הנקרא עזרת ישראל אחת עשרה אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,יב"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/10/quote_short",
+   "ref": "בית הבחירה ו,ג",
+   "quote": "ועולה ממנו לעזרת הכהנים במעלה גבוהה אמה ועליה דוכן יש בו שלש מעלות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ו,ג"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/11/quote_short",
+   "ref": "בית הבחירה ז,יח–יט",
+   "quote": "שאין ישראל נכנסין לשם אלא בשעת צרכיהם לסמיכה ולכפרה ולשחיטה ולתנופה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.18",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.18?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,יח–יט"
+   }
+  },
+  {
+   "file": "entries/azarat_kohanim.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ה,טו–טז",
+   "quote": "כל המרבע הזה הוא הנקרא צפון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.15",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.15?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,טו–טז"
    }
   },
   {
@@ -4644,6 +4815,19 @@
   },
   {
    "file": "entries/kriat_shema_bamikdash.json",
+   "path": "chain/1/quote_short",
+   "ref": "תמיד ד,ג (סוף)",
+   "quote": "וירדו ובאו להם ללשכת הגזית, לקרות את שמע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,ג"
+   }
+  },
+  {
+   "file": "entries/kriat_shema_bamikdash.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ה,א",
    "quote": "אמר להם הממנה, ברכו ברכה אחת, והן ברכו",
@@ -4657,8 +4841,34 @@
   },
   {
    "file": "entries/kriat_shema_bamikdash.json",
+   "path": "chain/3/quote_short",
+   "ref": "ברכות יא,ב–יב,א",
+   "quote": "אתו שיילוהו לרב יהודה. אמר להו: הכי אמר שמואל, \"אהבה רבה\"",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Berakhot.11b",
+    "url": "https://www.sefaria.org/Berakhot.11b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ברכות יא,ב–יב"
+   }
+  },
+  {
+   "file": "entries/kriat_shema_bamikdash.json",
+   "path": "chain/4/quote_short",
+   "ref": "ברכות יב,א",
+   "quote": "אף בגבולין בקשו לקרות כן, אלא שכבר בטלום מפני תרעומת המינין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Berakhot.12a",
+    "url": "https://www.sefaria.org/Berakhot.12a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ברכות יב,א"
+   }
+  },
+  {
+   "file": "entries/kriat_shema_bamikdash.json",
    "path": "chain/6/quote_short",
-   "ref": "רמב\"ם תמידין ומוספין ו,ד; קריאת שמע (לא אומת)",
+   "ref": "רמב\"ם תמידין ומוספין ו,ד",
    "quote": "והן פותחין וקורין אהבת עולם ועשרת הדברות ושמע והיה אם שמוע ויאמר",
    "result": {
     "status": "אומת",
