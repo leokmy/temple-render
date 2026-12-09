@@ -235,6 +235,8 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
         if pinfo:
             if pstatic is not None: kw['static'] = pstatic
             if pflames: kw['flames'] = pflames
+            if pflames and pinfo.get('menorah') is not None and 'flame_box' in params:
+                kw['flame_box'] = tuple(pinfo['menorah'])     # לילה כד: ספירת הנרות בתיבת המנורה בלבד – לא במסכת הכהנים המאוחדת (K13: 8)
         if lens_o is not None: kw['lens'] = lens_o
         rep = {}
         if 'report' in params: kw['report'] = rep

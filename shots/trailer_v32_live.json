@@ -207,10 +207,11 @@
     {
      "frame": "TF_23_evarim_mizbeach_a",
      "move": "dolly_in",
-     "fx": "fire,embers,smoke_column",
+     "fx": "fire,embers",
      "w": 1.2,
      "seed": 83,
-     "protect": "kohanim"
+     "protect": "kohanim",
+     "note": "לילה כד: smoke_column בדולי נטה (TF_23 6.18°, TF_25 3.35° > 2°) – FAIL; אש וגצים בלבד עד תיקון המנוע (T-485 המשך)"
     }
    ]
   },
@@ -243,11 +244,12 @@
     {
      "frame": "TF_25_nesachim_a",
      "move": "dolly_in",
-     "fx": "fire,embers,smoke_column",
+     "fx": "fire,embers",
      "w": 1.0,
      "seed": 101,
      "caption": "ניסוך היין – תמיד ז,ג",
-     "protect": "kohanim"
+     "protect": "kohanim",
+     "note": "לילה כד: smoke_column בדולי נטה (TF_23 6.18°, TF_25 3.35° > 2°) – FAIL; אש וגצים בלבד עד תיקון המנוע (T-485 המשך)"
     },
     {
      "image": "work/gpt/K04_duchan.png",
