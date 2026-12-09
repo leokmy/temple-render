@@ -1,0 +1,20 @@
+[
+ {
+  "file": "TF_04_kiyor1_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 30.7,
+  "clipped": 0.0,
+  "crushed": 2.38,
+  "std": 22.8,
+  "levels": 44,
+  "black_corners": [],
+  "fail": [
+   "חשוך מדי (31)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "file": "TF_01_moked_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 37.7,
+  "clipped": 0.0,
+  "crushed": 56.4,
+  "std": 53.2,
+  "levels": 60,
+  "black_corners": [
+   "tr",
+   "bl",
+   "br"
+  ],
+  "fail": [
+   "פיקסלים שחורים 56.4%",
+   "פינה שחורה: tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
