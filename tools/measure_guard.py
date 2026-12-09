@@ -719,4 +719,17 @@ if bpy.data.objects.get('klonsaot_arez_S') is not None:
     print(('PASS' if ok else 'FAIL'),'kuz on the second of the three steps before the menorah (shot-only)',round(mn[2],3),'| Tamid 3,9; 6,1; Rambam Temidin u-Musafin 3,17')
     ok=all(bpy.data.objects[n].hide_render for n in ('nisuch_v58_chotem','nisuch_v58_nekev','nisuch_v58_tiftuf')) and bpy.data.objects['nisuch_v58_tiftuf'].data.materials[0].name.startswith('yayin_nesech'); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'v58 sefel yayin nose + drip to the shitin hole (dark wine, shot-only)','| Sukkah 4,9; Rambam Temidin u-Musafin 10,7')
+# --- v59 (סוכן א, לילה לב): שריגי הגפן על גבי הדלית (T-647), עמוד העשן (T-646) ---
+if bpy.data.objects.get('gefen_v59_sarigim') is not None:
+    _sm,_sx=bb('gefen_v59_sarigim'); _g1,_g2=bb('gefen__m_e0a82a_0.90_0.24_'); _d1=bb('klonsaot_dalit_1'); _d7=bb('klonsaot_dalit_7')
+    _o=bpy.data.objects['gefen_v59_sarigim']; _vz=[(_o.matrix_world@v.co) for v in _o.data.vertices]
+    _onpole=[v for v in _vz if _d1[0][0]<=v.x<=_d1[1][0] or _d7[0][0]<=v.x<=_d7[1][0]]
+    ok=(_sm[0]>=-125.0 and _sx[0]<=_d7[1][0]+0.05 and _sx[0]>=_d7[0][0] and _sm[1]>=35.0 and _sx[1]<=55.0 and abs(_sm[2]-(_g2[2]-0.15))<0.1
+        and len(_onpole)>0 and min(v.z for v in _onpole)>=_d1[1][2]-0.01 and bb('gefen__m_e0a82a_0.90_0.24_')[1][2]==_g2[2]); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'gefen shoots rise from the vine top and rest ON the dalit poles (no pole intersection), between the two klonsaot',round(min(v.z for v in _onpole),3) if _onpole else None,'| Middot 3,8 ("u-mudleh al gabei klonsaot"); Tosafot Yom Tov')
+    _a=bb('gefen_v59_alim'); _e=bb('gefen_v59_eshkolot')
+    ok=_a[0][1]>=34.4 and _a[1][1]<=55.6 and _e[1][2]<=_d1[1][2]+0.06 and all(bpy.data.objects[n].data.materials[0]==bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].data.materials[0] for n in ('gefen_v59_sarigim','gefen_v59_alim','gefen_v59_eshkolot')); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'gefen leaves and hanging clusters in gold, within the trellis','| Middot 3,8 ("ale o gargir o eshkol ... ve-tole bah")')
+    _m=bpy.data.materials['smoke_maarachah_T104']; ok=0.6<=_m.node_tree.nodes['Noise Texture.001'].inputs['Scale'].default_value<=0.9 and 'v59_base_density' in _m.node_tree.nodes; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'smoke column cloud noise 0.6-0.9 and lower base density (render-only)','| T-646; Avot 5,5; Yoma 21b')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
