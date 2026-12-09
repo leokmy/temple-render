@@ -48,7 +48,10 @@
   "T-452",
   "T-198",
   "T-594",
-  "T-598"
+  "T-598",
+  "T-637",
+  "T-638",
+  "T-641"
  ],
  "verified_on": "2026-12-08",
  "by": "סוכן מקורות וקריינות (סבב 8.12 לילה ו)",
@@ -2964,6 +2967,149 @@
    },
    "quote2": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות",
    "quote2_note": "לילה לא (סוכן ג) – אומת מול data/texts (ספריא)"
+  },
+  "ברטנורא תמיד א,ג": {
+   "quote": "והיו מתחלקים לשתי כתות, כדי שיהיו בודקים ורואים כל כלי שרת שיהיו כלן במקומן בשלום",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.1.3?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.1.3?lang=he",
+    "version": "ספריא – ברטנורא (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "ברטנורא תמיד ז,ג": {
+   "quote": "שתי שלחנות היו במערבו של כבש, אחד שלחן של כסף שבו נותנין כלי שרת, ואחד שלחן של שיש שבו נותנים האברין, והוא נקרא שלחן החלבים",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "ספריא – ברטנורא (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "ברטנורא שקלים ו,ד": {
+   "quote": "ועל של כסף כלי שרת. שמוציאין בכל בקר תשעים ושלשה כלי שרת",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.6.4?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.6.4?lang=he",
+    "version": "ספריא – ברטנורא (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רמב\"ם בית הבחירה ב,טו": {
+   "quote": "ושני שלחנות היו במערב הכבש אחד של שיש שנותנין עליו את האיברים ואחד של כסף שנותנין עליו כלי השרת",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
+   "site": "ספריא – Torat Emet 363 (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
+    "version": "ספריא – Torat Emet 363 (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רמב\"ם סנהדרין יד,יב": {
+   "quote": "בית דין הגדול יושבין בלשכת הגזית שהיתה בעזרת ישראל והמקום שהיו יושבין בו חל היה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.12?lang=he",
+   "site": "ספריא – Torat Emet 363 (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.12?lang=he",
+    "version": "ספריא – Torat Emet 363 (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רמב\"ם סנהדרין יד,יא": {
+   "quote": "אין דנין דיני נפשות אלא בפני הבית והוא שיהיה בית דין הגדול שם בלשכה שבמקדש",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.11?lang=he",
+   "site": "ספריא – Torat Emet 363 (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.11?lang=he",
+    "version": "ספריא – Torat Emet 363 (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "ספרי בהעלותך, פיסקא ס": {
+   "quote": "העלה נרותיה עשה לה מעלה. מכאן אמרו אבן היתה לפני המנורה ובה שלש מעלות",
+   "url": "https://www.sefaria.org/Sifrei_Bamidbar.60?lang=he",
+   "site": "ספריא – ספרי במדבר (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Sifrei_Bamidbar.60?lang=he",
+    "version": "ספריא – ספרי במדבר (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רש\"י במדבר ח,ב": {
+   "quote": "ועוד דרשו רבותינו מכאן שמעלה היתה לפני המנורה, שעליה הכהן עומד ומטיב",
+   "url": "https://www.sefaria.org/Rashi_on_Numbers.8.2?lang=he",
+   "site": "ספריא – רש\"י על התורה (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Rashi_on_Numbers.8.2?lang=he",
+    "version": "ספריא – רש\"י על התורה (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רמב\"ם תמידין ומוספין ב,ג": {
+   "quote": "שני גזרים של בין הערבים מעלין אותן שני כהנים",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3?lang=he",
+   "site": "ספריא – Torat Emet 363 (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3?lang=he",
+    "version": "ספריא – Torat Emet 363 (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "רמב\"ם תמידין ומוספין ד,יא": {
+   "quote": "ואחר קרבן המוספין מקטירין שני הבזיכין. ושני כהנים מקריבין את שני הבזיכין",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.11?lang=he",
+   "site": "ספריא – Torat Emet 363 (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.11?lang=he",
+    "version": "ספריא – Torat Emet 363 (data/texts)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "כסף משנה תמידין ומוספין ד,ח": {
+   "quote": "ואע\"ג דשני גזרים של שחר היו בכהן אחד ושל בין הערבים היו בשני כהנים כדתנן בפרק הנזכר",
+   "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+   "site": "ספריא – כסף משנה (single_refs)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "ספריא – כסף משנה (single_refs)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "ברטנורא יומא ב,ה": {
+   "quote": "עצמו. בכל יום תשעה. ששה לאברים ולקרבים, כדאמרינן לעיל, ואחד לסלת. ואחד לחבתין ואחד ליין",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.2.5?lang=he",
+   "site": "ספריא – ברטנורא (single_refs)",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "ספריא – ברטנורא (single_refs)",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
+  },
+  "תוספות יום טוב יומא ב,ה": {
+   "quote": "דהעומד אחר י\"ג כהנים הי\"ד זוכה בבזך אחד. והט\"ו זוכה בבזך השני",
+   "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.2.5?lang=he",
+   "site": "ספריא – תוספות יום טוב (single_refs), בשם כסף משנה והריטב\"א",
+   "sefaria_check": {
+    "status": "אומת",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "ספריא – תוספות יום טוב (single_refs), בשם כסף משנה והריטב\"א",
+    "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
+   }
   }
  },
  "not_verified": {
@@ -3031,5 +3177,6 @@
   "פסחים נט,א": "\"אין לך דבר שמתאחר לתמיד של בין הערבים אלא קטורת ונרות\" – עמוד ויקיטקסט פסחים נט א לא נפתח (url_not_found) בסבב 9.12 לילה י. בקריינות סצנה 12 משפט 5 – התוכן בלבד.",
   "שמות ל,ח": "\"ובהעלת אהרן את הנרות בין הערבים יקטירנה\" – לא נפתח מקור פתוח בסבב לילה י (חיפוש בלבד).",
   "יומא לט,ב": "לילה טז (T-372): לא אומת – ויקיטקסט חסום (WebFetch: הרשאה לא נענתה; curl: 000). לא לצטט ולא להביא מרחק."
- }
+ },
+ "note_night31": "לילה לא (סוכן ג): +24 מראי מקום/ציטוטים מאומתים מול data/texts – פסחים נט,א (T-637), במדבר י,ב; י,י; ח,ב (רש\"י); ספרי בהעלותך פיסקא ס; תמיד ג,א; ג,ב; א,ג; ג,ח; ג,ט; ו,א; מידות ג,ח; יומא לט,ב; ברטנורא תמיד א,ג; ז,ג; שקלים ו,ד; יומא ב,ה; תוי\"ט יומא ב,ה; רמב\"ם בית הבחירה ב,טו; סנהדרין יד,יא–יב; תמידין ומוספין ב,ג; ד,יא; ביאת מקדש ה,יד; כסף משנה ד,ח."
 }
