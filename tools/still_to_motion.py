@@ -1255,7 +1255,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 tl += Li
             raw = tl
             if k_st.max() > 0.01:
-                kz = cv2.GaussianBlur(k_st[..., 0], (0, 0), 3)
+                kz = np.clip(cv2.GaussianBlur(cv2.dilate(np.ascontiguousarray(k_st[..., 0]), np.ones((9, 9), np.uint8)), (0, 0), 3) * 1.3, 0, 1)
                 soft = np.minimum(cv2.GaussianBlur(tl, (0, 0), 6) * FIRELIGHT_PROTECT_K, TORCH_PROTECT_GAIN / max(torch_amp, 1e-4))
                 tl = tl * (1 - kz) + soft * kz
                 zsel = k_st[..., 0] > 0.5
