@@ -44,6 +44,10 @@ def swap(lst, a, b):
 
 
 case('התכנית האמיתית עוברת', lambda s, p: None, [])
+# T-389: N-dam – אין "דם" בנאמר ובמוצג
+case('"דם התמיד" בקריינות', lambda s, p: p['rows'][20].update(narration_draft='קודם לזריקת דם התמיד'), ['N-dam'])
+case('"הדם" בכתובית', lambda s, p: p['overlays'][0].update(text='זריקת הדם'), ['N-dam'])
+case('"קודם", "אדם", "דמות" – לא דם', lambda s, p: p['rows'][3]['card'].update(line='קודם לכן אדם בדמות'), [])
 case('שוט מאוחר לפני מוקדם (סדר תמיד)', lambda s, p: swap(s, 'TF_04_', 'TF_02_'), ['O1'])
 case('קטורת לפני הטבת חמש נרות (אביי)', lambda s, p: swap(s, 'TF_22_ketoret_a', 'TF_13_hatava5_a'), ['O1', 'O2', 'O3'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
 case('שחיטה לפני פתיחת השער', lambda s, p: swap(s, 'TF_14_shechita_a', 'TF_11_shaar_heichal_a'), ['O1', 'O4'])

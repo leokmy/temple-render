@@ -24,6 +24,9 @@
 #   F15 השוחט עומד במזרח הטלה ופניו למערב (תמיד ד,א) – כשבמודל tale_tamid ודמות ששמה shochet (T-320).
 #   F16 לויים על הדוכן – פניהם למערב, אל המזבח וההיכל (T-357; הכרעת T-343, data/decision_t343.md: סוכה ה,ד; רמב"ם בית הבחירה ז,ד).
 #       עובדה D30 ברשם: status=pending – WARN בלבד (המודל עד v45 – למזרח; הסיבוב ב-T-349 אחרי הבודק ההלכתי); מאושרת – FAIL; חסרה – INFO.
+#   F17 מנין הלויים והכלים על הדוכן (T-380) – בתחום הדוכן בלבד: שרים 12 ומעלה (ערכין ב,ו "אין פוחתין משנים עשר" – מינימום),
+#       כינורות 9 ומעלה, נבלים 2–6, צלצל אחד (ערכין ב,ג; ב,ה); ומה שרואים = מה ששומעים: מספר הכינורות/הנבלים/הצלצל = שכבת השיר
+#       בפסקול (assets/audio/temp_track_v2_report.json, shir_layers; T-369/T8) – אי-התאמה WARN.
 #   F14 "בלי פנים מזוהות" – עיניים בפרוטוטיפים (נקודות קטנות) – INFO לבדיקה בתקריב (החלטת מיכאל).
 #
 # שימוש:
@@ -159,6 +162,20 @@ def assign_stations(figs, stations, table):
 
 
 # ---------------- בדיקות ----------------
+AUDIO_REPORT = os.path.join(ROOT, 'assets', 'audio', 'temp_track_v2_report.json')
+
+
+def audio_layers(path=None):
+    """F17: מספר הכלים בכל שכבה של השיר בפסקול הזמני (shir_layers) – {'קול': 12, 'כינור': 9, ...}; None אם אין דוח."""
+    try: r = json.load(open(path or AUDIO_REPORT, encoding='utf-8'))
+    except Exception: return None
+    out = {}
+    for blk in r.get('shir_layers') or []:
+        for l in blk.get('layers', []): out[l['layer']] = max(out.get(l['layer'], 0), int(l.get('n', 0)))
+        break
+    return out or None
+
+
 F16_FACT = 'D30'
 F16_KINDS = ('shar', 'nevel', 'kinor', 'tziltzal', 'levi', 'chatzotzra')
 
@@ -284,6 +301,25 @@ def checks(data, stations, table, reg):
         c = cnt.get(k, 0); det.append('%s %d' % (he, c))
         if c < lo or (hi is not None and c > hi): bad.append('%s: %d (%s%s; %s)' % (he, c, lo, ('–%d' % hi) if hi is not None else ' ומעלה', src))
     add('F6', 'FAIL' if bad else 'PASS', 'מספר כלי השיר והלויים', ('; '.join(bad)) if bad else ', '.join(det), 'ערכין ב,ג–ו; רמב"ם כלי המקדש ג,ג–ד (אומת)')
+    # F17 מנין הלויים והכלים על הדוכן (T-380) ומה ששומעים בפסקול (T8)
+    du17 = B.get('duchan')
+    if du17:
+        on = [f for f in figs if kind(f) in ('shar', 'kinor', 'nevel', 'tziltzal') and inside(du17, f['loc'][0], f['loc'][1], 0.6)]
+        c17 = {k: sum(1 for f in on if kind(f) == k) for k in ('shar', 'kinor', 'nevel', 'tziltzal')}
+        bad = []
+        if c17['shar'] < 12: bad.append('שרים %d < 12 (ערכין ב,ו)' % c17['shar'])
+        if c17['kinor'] < 9: bad.append('כינורות %d < 9 (ערכין ב,ה)' % c17['kinor'])
+        if not 2 <= c17['nevel'] <= 6: bad.append('נבלים %d – לא 2–6 (ערכין ב,ג)' % c17['nevel'])
+        if c17['tziltzal'] != 1: bad.append('צלצל %d – לא אחד (ערכין ב,ה "והצלצל לבד")' % c17['tziltzal'])
+        det = 'על הדוכן: %d שרים, %d כינורות, %d נבלים, %d צלצל (סה"כ %d לויים)' % (c17['shar'], c17['kinor'], c17['nevel'], c17['tziltzal'], len(on))
+        st = 'FAIL' if bad else 'PASS'
+        snd = audio_layers()
+        if snd and not bad:
+            mis = [(he, c17[k], snd.get(he)) for k, he in (('kinor', 'כינור'), ('nevel', 'נבל'), ('tziltzal', 'צלצל')) if snd.get(he) is not None and snd.get(he) != c17[k]]
+            if mis: st = 'WARN'; det += '; לא תואם לפסקול: ' + ', '.join('%s – במודל %d, בשמע %d' % m for m in mis)
+            else: det += '; תואם לשכבת השיר בפסקול (%s)' % ', '.join('%s %d' % kv for kv in snd.items())
+        add('F17', st, 'מנין הלויים והכלים על הדוכן', ('; '.join(bad) + '. ' + det) if bad else det,
+            'ערכין ב,ג; ב,ה; ב,ו; מידות ב,ו (הדוכן); רמב"ם כלי המקדש ג,ג (לא אומת)')
     # F7 על הדוכן
     du = B.get('duchan'); bad = []
     musicians = [f for f in figs if kind(f) in ('nevel', 'kinor', 'tziltzal', 'shar', 'levi')]

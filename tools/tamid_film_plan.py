@@ -30,18 +30,26 @@ ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', '
          'evarim', 'mincha', 'chavitin', 'nesachim']
 TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4}
 RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_time', 'interior', 'fire_ok', 'hide', 'cut', 'clip_start',
-                 'marker', 'at', 'ortho_scale'}
+                 'marker', 'at', 'ortho_scale', 'lamps_state', 'model_min'}   # lamps_state – T-393 (render_frames, מודל v50)
 NAME_RE = re.compile(r'^(?:[A-Z][A-Z0-9]*_(\d{2})|[A-Z]+(\d{2}))_')   # TF_13_x_a / T266_04_x_b / AP13_x
 CARD_MAX_WORDS = 25
 MIN_SHOT = 1.5
 # T-367 (לילה טז): השהיה בסוף שוט – התקיעה השלישית של השיר (S26_tekiot_prakim#3) נחתכה בסוף הסרט (temp_track T7, av_sync_board V5).
 # "על כל פרק – תקיעה" (תמיד ז,ג; סוכה ה,ה "ותשע לתמיד של שחר"): שלוש תקיעות שלמות. השוט האחרון מתארך; אורך הסרט גדל באותה מידה.
 TAIL_HOLD = {'TF_26_shir_b': (2.0, 'T-367: השהיה של 2 ש\' – שהתקיעה השלישית של השיר (S26_tekiot_prakim#3) תישמע עד סופה; תמיד ז,ג')}
+# T-389: "אין דם" – אין המילה "דם" (גם לא "הדם", "בדם", "ודם"...) בשום טקסט שנאמר או מוצג: line, narration_draft, title, כתוביות.
+# אין חריג של "בלי דם" – הערת הפקה אינה נאמרת; משפט שמתחיל ב"במודל" (הערת הפקה) מוסר מן הנאמר ונשמר ב-production_note.
+DAM_RE = re.compile(r'(?<![א-ת])[ובכלמהש]{0,3}דם(?:ו|ה|ם|ים)?(?![א-ת])')
+def spoken(text):
+    """(הנאמר, הערת ההפקה): משפטים שמתחילים ב"במודל" – הערת הפקה, לא נאמרים ולא מוצגים."""
+    parts = re.split(r'(?<=\.)\s+', text.strip())
+    keep = [x for x in parts if not x.startswith('במודל')]; note = [x for x in parts if x.startswith('במודל')]
+    return ' '.join(keep), ' '.join(note)
 # כתוביות לתחנות שאין להן דימוי (במילים שלנו; לשון המקורות לא אומתה)
 TEXT_CARDS = {
     'kitot': 'שתי כתות יוצאות באבוקות, זו במזרח וזו במערב, ובודקות את העזרה עד מקום עשיית החביתין',
     'barkai': '"האיר פני כל המזרח" – הממונה שואל, והצופה משיב: ברקאי. מעתה כשרה שחיטת התמיד',
-    'zrika': 'זריקת דם התמיד על המזבח – שתי מתנות שהן ארבע',
+    'zrika': 'זריקת התמיד על המזבח – שתי מתנות שהן ארבע',   # T-389: בלי המילה "דם" (החלטת מיכאל)
 }
 
 
@@ -162,7 +170,7 @@ LAMPS = {'before': 'לפני ההטבה – שבעת הנרות כפי שהם מ
          '7of7': 'כל השבע מוטבות'}
 
 
-def lamps_states(plan):
+def lamps_states(plan, shots=None):
     """shot.lamps_state לכל שורה בתכנית, לפי מקום השורה ביחס לתחנות hatava5 ו-hatava2."""
     seen5 = seen2 = False
     for r in plan['rows']:
@@ -173,6 +181,9 @@ def lamps_states(plan):
         elif seen5: st = '5of7'
         else: st = 'before'
         r['lamps_state'] = st; r['lamps_state_he'] = LAMPS[st]
+        if shots is not None:   # T-393: גם בשוט עצמו – render_frames (v50) מעמעם את הנרות שטרם הוטבו
+            for s in shots:
+                if s['name'] == r['shot']: s['lamps_state'] = st
 
 
 def check_lamps(plan, C):
@@ -202,7 +213,21 @@ def apply_hold(plan, film_seconds):
     return round(film_seconds + shift, 2)
 
 
+def check_no_blood(plan, C):
+    """N-dam (T-389): אין המילה "דם" בשום טקסט שנאמר או מוצג – שורות (title, card.title, card.line, narration_draft) וכתוביות."""
+    hits = []
+    for r in plan.get('rows', []):
+        c = r.get('card') or {}
+        for k, t in (('title', r.get('title')), ('card.title', c.get('title')), ('card.line', c.get('line')), ('narration_draft', r.get('narration_draft'))):
+            if t and DAM_RE.search(t): hits.append('%s.%s' % (r['shot'], k))
+    for o in plan.get('overlays', []):
+        for k in ('title', 'text'):
+            if o.get(k) and DAM_RE.search(o[k]): hits.append('overlay %s.%s' % (o.get('station_key'), k))
+    C.flag('N-dam', 'אין "דם" בנאמר ובמוצג', not hits, 'אין' if not hits else ', '.join(hits[:5]), None, 'החלטת מיכאל "אין דם"; יומא לג,א – הסדר בלשון הגמרא בלבד')
+
+
 def check_plan(plan, shots, film_seconds, C):
+    check_no_blood(plan, C)
     names = [s['name'] for s in shots]
     dup = sorted({n for n in names if names.count(n) > 1})
     C.flag('P1', 'שמות שוטים ייחודיים', not dup, '%d שוטים' % len(names) if not dup else 'כפולים: %s' % dup)
@@ -347,13 +372,15 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
             etitle = load(os.path.join(ROOT, 'entries', entry + '.json')).get('title')
         for (s0, verified, how), (t0, t1) in zip(pair, [(f0, mid), (mid, f1)]):
             shots.append(s0)
+            said, pnote = spoken(st['what'])
             row = dict(shot=s0['name'], station_n=st['n'], station_key=st['key'], title=st['title'], phase=st['phase'],
                        start=round(t0, 2), end=round(t1, 2), dur=round(t1 - t0, 2), minute=[st['start_min'], st['end_min']],
                        scene_time=s0.get('scene_time', 'interior'), lens=s0.get('lens'), origin=how,
                        card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src']),
-                                 line=clip_words(st['what']), entry=entry, entry_title=etitle,
+                                 line=clip_words(said), entry=entry, entry_title=etitle,
                                  lashon='תיאור במילים שלנו; לשון המקורות לא אומתה'),
-                       narration_draft=st['what'], figure=p.get('figure'))
+                       narration_draft=said, figure=p.get('figure'))
+            if pnote: row['production_note'] = pnote
             if verified is not None: row['verified'] = verified
             if pending and s0['name'].endswith('_a'):
                 for ov in pending:
@@ -446,7 +473,7 @@ def main(argv):
     shots, plan = build(TL, PATH, BASE, REUSE, geo, predawn)
     check_order(shots, stations, C, plan=plan)
     FS = apply_hold(plan, TL['film_seconds'])
-    lamps_states(plan)
+    lamps_states(plan, shots)
     check_plan(plan, shots, FS, C)
     check_lamps(plan, C)
     [c.update(detail=c.get('detail') or '—') for c in C.items]; C.printout(); print(C.summary())

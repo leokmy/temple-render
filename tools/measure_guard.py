@@ -423,7 +423,8 @@ if _vf:
         print(('PASS' if ok else 'FAIL'),'smoke column material is final (not previs)',_sm.active_material.name,'| T-171 12')
 _ln=[o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type=='LIGHT' and not o.hide_render]
 if _ln:
-    fl=bpy.data.objects['menorah_flames']; f1,f2=bb('menorah_flames')
+    _fn=[o.name for o in bpy.data.objects if o.name.startswith('menorah_flames') and o.type=='MESH' and not o.hide_render]   # v50: n1..n7
+    _fb=[bb(n) for n in _fn]; f1=[min(b[0][i] for b in _fb) for i in range(3)]; f2=[max(b[1][i] for b in _fb) for i in range(3)]
     ok=len(_ln)==7 and all(f1[1]-0.05<=o.location.y<=f2[1]+0.05 and abs(o.location.x-(f1[0]+f2[0])/2)<0.2 and 0<o.location.z-f1[2]<0.3 for o in _ln); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'seven lamps lit, a small light at each of the seven nerot',len(_ln),'| Shemot 25,37; Tamid 3,9; Rambam T"M 3,10-12')
 _mm=bpy.data.materials.get('bayit_marble_white')
@@ -617,4 +618,37 @@ if bpy.data.objects.get('chel_choma__m_ffffff_0.00_0.90_tex'):
     _op+=[('moked_door_chel',-170.0,_w2[1]-0.5),('en east gate',_w2[0]-0.5,45.0),('en south gate',40.0,_w1[1]+0.5),('en north gate',40.0,_w2[1]-0.5)]
     _bad=[(n,round(x,1),round(y,1)) for n,x,y in _op if _blocked(x,y)]; ok=not _bad and len(_op)>=9; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'chel wall open opposite every inner gate (%d openings)'%len(_op),_bad,'| Middot 1,4-5; 1,7; 2,6 (gates of the azara, beit hamoked, ezrat nashim)')
+# --- v50 (T-393): seven separate flames, one over each ner (lamps_state in render; Yoma 33a; Tamid 3,9; 6,1) ---
+_f7=sorted([o for o in bpy.data.objects if o.name.startswith('menorah_flames_n') and o.type=='MESH' and not o.hide_render],key=lambda o:o.name)
+if _f7 or bpy.context.scene.get('model_version','v0')>='v50':
+    _lt={o.get('ner'):o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type=='LIGHT'}
+    _bad=[o.name for o in _f7 if o.get('ner') not in _lt or abs(_lt[o.get('ner')].location.y-o.location.y)>0.05]
+    ok=len(_f7)==7 and not _bad and not bpy.data.objects.get('menorah_flames'); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'seven separate flames, each over its own ner (lamps_state can dim 2 of 7)',len(_f7),_bad,'| Yoma 33a; Tamid 3,9; 6,1 (T-393)')
+    import json as _js
+    _sp=_js.loads(bpy.context.scene.get('lamps_spec','{}')); ok=len(_sp.get('two',[]))==2 and set(_sp.get('states',{}))=={'before','hatava5','5of7','hatava2','7of7'}; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamps_spec: two lamps left for the second hatava, five states',_sp.get('two'),'| Yoma 33a (Abaye: 5 nerot, dam, 2 nerot)')
+# --- v50 (T-390): the chol door of beit hamoked opens onto the chel floor (height 6), not onto the 12 steps ---
+if bpy.data.objects.get('moked_door_chel') and bpy.data.objects.get('chel_choma__m_ffffff_0.00_0.90_tex'):
+    b1,b2=bb('moked_door_chel'); _dg=bpy.context.evaluated_depsgraph_get(); _x=(b1[0]+b2[0])/2
+    _hit=bpy.context.scene.ray_cast(_dg,Vector((_x,b2[1]+0.3,30.0)),Vector((0,0,-1)))
+    _z=_hit[1].z if _hit[0] else -1; _nm=_hit[4].name if _hit[0] else None
+    ok=abs(b1[2]-6.0)<0.05 and abs(_z-6.0)<0.05 and _nm and _nm.startswith('chel__m_ffffff_0.00_0.70'); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit hamoked chol door: sill at 6 and the ground just outside is the chel floor (6), not a step',round(b1[2],2),round(_z,2),_nm,'| Middot 1,7; Rambam BH 5,3; 6,1 (T-390)')
+# --- v50 (T-392): no floor face coincident with the azara wall face (coplanar faces rendered black beside the gatehouses) ---
+if bpy.context.scene.get('model_version','v0')>='v50':
+    _co=0
+    for _nm in ('azara__m_ffffff_0.00_0.70_tex','ezratKohanim__m_ffffff_0.00_0.70_tex'):
+        _o=bpy.data.objects[_nm]; _M=_o.matrix_world
+        for _p in _o.data.polygons:
+            _ws=[_M@_o.data.vertices[i].co for i in _p.vertices]
+            if any(all(abs(w.y-_wy)<0.02 for w in _ws) for _wy in (-27.5,117.5)): _co+=1
+    ok=_co==0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no azara floor face coplanar with the azara wall face (black voids beside the gates)',_co,'| render fix T-392 (Middot 2,3; Rambam BH 6,1) - no measure changed')
+# --- v50 (T-380): the duchan - Levites and instruments (Arakhin 2,3-6) ---
+if 'duchan_leviim_v30' in bpy.data.collections:
+    _D=[o for o in bpy.data.collections['duchan_leviim_v30'].objects if o.type=='EMPTY' and not o.hide_render]
+    _c={k:sum(1 for e in _D if e.instance_collection and e.instance_collection.name==k) for k in ('levi_shar','levi_kinor','levi_nevel','levi_tziltzal')}
+    ok=_c['levi_shar']>=12 and _c['levi_kinor']>=9 and 2<=_c['levi_nevel']<=6 and _c['levi_tziltzal']==1; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'duchan: singers >=12, kinorot >=9, nevalim 2-6, one tziltzal',_c,'| Arakhin 2,3; 2,5; 2,6; Rambam Klei HaMikdash 3,3')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

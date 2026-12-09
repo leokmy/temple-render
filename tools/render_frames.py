@@ -14,6 +14,8 @@
 #   במקום תיקון ידני לכל שוט (שוטי השקיעה נכשלו "חשוך מדי" ב-‎-4 ותוקנו ידנית ל-‎-2.3). שוט חופשי בלי "frame" מקבל גם את
 #   פריים התאורה של אותה שעה (SCENE_FRAME). שדה רשות "interior": true (בתוך ההיכל/האולם) מוסיף +2 (‎-4 → ‎-2, כמו שוטי ההיכל).
 #   סדר הקדימות: "exposure" מפורש > "scene_time" > קידומת שם (S09/FIRE) > "auto" לפי גובה השמש בפריים (מעל 8° – ‎-4 כמו קודם).
+#   שדה רשות "lamps_state" (T-393, מודל v50 ומעלה): before | hatava5 | 5of7 | hatava2 | 7of7 – מצב שבעת הנרות לפי סדר אביי
+#   (יומא לג,א; תמיד ג,ט; ו,א): נר שטרם הוטב – להבה קטנה ואור עמום (sc['lamps_spec']: dim_scale, dim_energy, two). בלי השדה – כל השבע במלואן.
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -82,6 +84,25 @@ def expo(sh):
             if p != 'default' and sh['name'].startswith(p): return v, 'prefix ' + p
     e = sun_elev(); return round(auto_exp(e) + add, 2), 'auto (sun %.1f°)' % e
 
+# T-393: מצב הנרות לשוט (lamps_state). המודל (v50+) נושא את המפתח ב-sc['lamps_spec'] ושבע להבות menorah_flames_n1..n7.
+LSPEC = json.loads(sc.get('lamps_spec', '{}') or '{}')
+FLAMES = {o['ner']: o for o in bpy.data.objects if o.name.startswith('menorah_flames_n') and 'ner' in o}
+NER_L = {o['ner']: o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type == 'LIGHT' and 'ner' in o}
+NER_E0 = {i: o.data.energy for i, o in NER_L.items()}
+def set_lamps(state):
+    """מחזיר את רשימת הנרות העמומים (לרישום); None = כל השבע במלואן."""
+    for i, o in FLAMES.items(): o.scale = (1, 1, 1)
+    for i, o in NER_L.items(): o.data.energy = NER_E0[i]
+    if not state or not LSPEC or len(FLAMES) != 7: return []
+    mode = LSPEC['states'].get(state)
+    if mode is None: raise SystemExit('lamps_state לא מוכר: %r (מותר: %s)' % (state, ', '.join(LSPEC['states'])))
+    dim = list(range(1, 8)) if mode == 'all_dim' else (list(LSPEC['two']) if mode == 'five' else [])
+    k = float(LSPEC['dim_scale'])
+    for i in dim:
+        FLAMES[i].scale = (k, k, k)
+        if i in NER_L: NER_L[i].data.energy = NER_E0[i] * float(LSPEC['dim_energy'])
+    return dim
+
 marks = sorted([(m.frame, m.name) for m in sc.timeline_markers])
 for mk in sc.timeline_markers: mk.camera = None
 cd = bpy.data.cameras.new('rf_cam'); kc = bpy.data.objects.new('rf_cam', cd); sc.collection.objects.link(kc)
@@ -103,6 +124,8 @@ for sh in mine:
         kc.location = sh['loc']
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cd.lens = sh.get('lens', 35); sc.camera = kc
+    dim = set_lamps(sh.get('lamps_state'))
+    if sh.get('lamps_state'): print('lamps %s %s: dim %s' % (sh['name'], sh['lamps_state'], dim), flush=True)
     ev, why = expo(sh); sc.view_settings.exposure = ev
     print('exposure %s %.2f (%s)' % (sh['name'], ev, why), flush=True)
     cd.clip_start = float(sh.get('clip_start', 0.1))

@@ -41,10 +41,14 @@ def base():
 
 
 TABLE = {'figures': {}}
+# D30 אושרה (לילה יג–טז); הבסיס הסינתטי פונה למזרח, ולכן הבדיקות רצות מול עותק של הרשם שבו D30 "ממתינה" – כמו כשנכתבו (T-357).
+REGP = copy.deepcopy(dc.load_registry())
+for _f in REGP['facts']:
+    if _f['id'] == 'D30': _f['status'] = 'pending'; _f['pending_task'] = 'T-349'
 
 
 def run(d, table=TABLE):
-    res, sta = fc.run(d, table)
+    res, sta = fc.run(d, table, REGP)
     return res, sta
 
 
@@ -143,10 +147,10 @@ with tempfile.TemporaryDirectory() as t:
 
 # 23: F16 – לויים על הדוכן פניהם למערב (T-357; הכרעת T-343, D30 ממתינה)
 def f16(d, reg=None):
-    return [(r['status']) for r in fc.run(d, TABLE, reg)[0] if r['id'] == 'F16']
+    return [(r['status']) for r in fc.run(d, TABLE, reg or REGP)[0] if r['id'] == 'F16']
 REG = dc.load_registry()
 d30 = next(f for f in REG['facts'] if f['id'] == 'D30')
-case('D30 ברשם – מערב, ממתין, axis facing', (d30['binding'], d30.get('status'), d30['axis']), ('מערב', 'pending', 'facing'))
+case('D30 ברשם – מערב, מאושרת (לא ממתינה), axis facing', (d30['binding'], d30.get('status') != 'pending', d30['axis']), ('מערב', True, 'facing'))
 case('F16 – בסיס (כולם למזרח), D30 ממתינה – WARN ולא FAIL', f16(base()), ['WARN'])
 def west(d):
     for f in d['figures']:
@@ -160,7 +164,7 @@ case('F16 – כולם למערב: F5 עם הערות מוחלפות – PASS', 
 case('F16 – כולם למערב: אין FAIL', [r['id'] for r in run(west(base()))[0] if r['status'] == 'FAIL'], [])
 reg2 = copy.deepcopy(REG)
 for f in reg2['facts']:
-    if f['id'] == 'D30': f.pop('status'); f.pop('pending_task')
+    if f['id'] == 'D30': f.pop('status', None); f.pop('pending_task', None)
 case('F16 – D30 מאושרת ולוי אחד למזרח – FAIL', f16((lambda d: (d['figures'][5].__setitem__('rz', 90), d)[1])(west(base())), reg2), ['FAIL'])
 reg3 = copy.deepcopy(REG); reg3['facts'] = [f for f in reg3['facts'] if f['id'] != 'D30']
 case('F16 – בלי D30 ברשם – INFO', f16(base(), reg3), ['INFO'])
@@ -169,6 +173,27 @@ case('F16 – אין דמויות שיר – אין בדיקה', f16(d), [])
 d = west(base()); d['figures'].append(F('kohen_azara_x', 'kohen_A', -60, 45, 90))
 case('F16 – כהן בעזרה (לא על הדוכן) פניו למזרח – לא נספר', f16(d), ['PASS'])
 case('direction_check – D30 אינו מייצר ממצאים בשכבת המודל', [x for x in dc.check_model(REG, {k: v[:4] for k, v in base()['bounds'].items()}) if x.get('fact') == 'D30'], [])
+
+# F17 – מנין הלויים והכלים על הדוכן (T-380) ותיאום לפסקול
+def f17(d, snd=None):
+    old = fc.audio_layers
+    if snd is not None: fc.audio_layers = lambda path=None: snd
+    try: return [r['status'] for r in fc.run(d, TABLE, REGP)[0] if r['id'] == 'F17']
+    finally: fc.audio_layers = old
+SND = {'קול': 12, 'כינור': 9, 'נבל': 2, 'צלצל': 1}
+case('F17 – בסיס 12/9/2/1 תואם לפסקול – PASS', f17(base(), SND), ['PASS'])
+d = base(); d['figures'] = [f for f in d['figures'] if f['name'] != 'levi_shar_12']
+case('F17 – 11 שרים – FAIL', f17(d, SND), ['FAIL'])
+d = base(); d['figures'].append(F('levi_kinor_10', 'levi_kinor', -45.13, 40.0, 90))
+case('F17 – 10 כינורות (כשר) ובפסקול 9 – WARN', f17(d, SND), ['WARN'])
+d = base(); d['figures'].append(F('levi_tziltzal_2', 'levi_tziltzal', -45.13, 41.0, 90))
+case('F17 – שני צלצלים – FAIL', f17(d, SND), ['FAIL'])
+d = base(); d['figures'] += [F('levi_shar_%02d' % i, 'levi_shar', -46.0, 60 + i, 90) for i in range(13, 26)]
+case('F17 – 25 שרים (מעל המינימום) – PASS', f17(d, SND), ['PASS'])
+d = base()
+for f in d['figures']:
+    if f['name'] == 'levi_kinor_9': f['loc'][0] = -10.0
+case('F17 – כינור מחוץ לדוכן אינו נספר (8 על הדוכן) – FAIL', f17(d, SND), ['FAIL'])
 
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)
