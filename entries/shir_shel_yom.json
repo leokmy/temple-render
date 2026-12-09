@@ -203,7 +203,9 @@
   "tamid_shel_shachar",
   "mizbeach",
   "chatzotzrot",
-  "kolot_yericho"
+  "kolot_yericho",
+  "klei_hashir",
+  "hishtachavaya"
  ],
  "sources_checked": [
   {
@@ -252,7 +254,8 @@
   "המספרים בתקציר: 12 (M104), 2 חצוצרות (M103); ימי השבוע – במילים.",
   "ממצא: ברשימת שבעת המזמורים הלשון נבדקה בבבלי תמיד לג,ב (he.chabad.org); ב-data/lashon_verified.json תמיד ז,ד רשום עדיין 'לא אומת' (לילה ח) – אפשר לעדכן.",
   "הצעה לסוכן א/ג: לקבוע יום בשבוע לסרט ולהתאים את מזמור הלויים (ראו טבלת המחלוקת).",
-  "model_objects ריק: הקידומת levi_ שייכת לערך duchan; לחיצה על לוי פותחת את duchan, ו-shir_shel_yom מקושר משם."
+  "model_objects ריק: הקידומת levi_ שייכת לערך duchan; לחיצה על לוי פותחת את duchan, ו-shir_shel_yom מקושר משם.",
+  "(9.12.2026 לילה יז, סוכן ד) נושאים קשורים: נוספו klei_hashir, hishtachavaya (ערכים חדשים, T-379/T-385/T-397)."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"

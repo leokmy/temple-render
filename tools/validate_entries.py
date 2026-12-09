@@ -11,6 +11,8 @@
  7. תקציר – עד 5 שורות.
  8. (T-324) direction: כל מזהה Dxx קיים ב-data/directions.json, ו-binding/other זהים לרשם;
     אזהרה כשעובדה ברשם מפנה לערך (entry) וחסרה בו, או כשהערך מפנה לעובדה של ערך אחר.
+    T-396: entry ברשם יכול להיות מזהה אחד או רשימת מזהים (עובדה אחת לכמה ערכים, למשל D30: duchan ו-chatzotzrot);
+    כל מזהה ברשימה חייב להיות ערך קיים.
 יציאה בקוד 1 על כל שגיאה.
 שימוש: python3 tools/validate_entries.py [entries_dir]
 """
@@ -101,6 +103,15 @@ for eid, d in entries.items():
     for i, s in enumerate((d.get('segula') or {}).get('items', [])):
         if not s.get('url'): err(f, f'segula/{i}: בלי url')
 
+def fact_entries(fact):
+    """T-396: entry – מחרוזת או רשימה"""
+    e = fact.get('entry')
+    return [e] if isinstance(e, str) else list(e or [])
+
+for fid, fact in directions.items():
+    for e in fact_entries(fact):
+        if e not in entries: errors.append(f'data/directions.json: {fid} – entry \'{e}\' אינו ערך קיים')
+
 def as_set(b):
     return frozenset([b] if isinstance(b, str) else (b or []))
 
@@ -126,10 +137,10 @@ for eid, d in entries.items():
                 err(f, f"direction/{i}: {fid} – bearing {it.get('bearing')} במקום {exp_b} ({fact.get('phrase') or fact.get('binding')})")
             if fact.get('phrase') and it.get('phrase') != fact['phrase']:
                 err(f, f"direction/{i}: {fid} – phrase \"{it.get('phrase')}\" שונה מן הרשם (\"{fact['phrase']}\")")
-        if fact.get('entry') and fact['entry'] != eid:
-            warns.append(f"{f}: direction {fid} שייך ברשם לערך {fact['entry']}")
+        if fact_entries(fact) and eid not in fact_entries(fact):
+            warns.append(f"{f}: direction {fid} שייך ברשם לערך {', '.join(fact_entries(fact))}")
     for fid, fact in directions.items():
-        if fact.get('entry') == eid and fid not in have:
+        if eid in fact_entries(fact) and fid not in have:
             warns.append(f'{f}: ברשם הכיוונים {fid} ({fact.get("subject")}) מפנה לערך – חסר בשדה direction')
 
 for w in warns: print('אזהרה:', w)

@@ -4,7 +4,8 @@
 מחליף את direction כולו בכל ערך שהרשם מפנה אליו; שומר על סדר השדות (אחרי measures) ועל שורת הסיום של הקובץ.
 bearing: 0 צפון, 90 מזרח, 180 דרום, 270 מערב; קרן – אמצע (225 = מערבית דרומית).
 T-365 (לילה טו): axis "facing" – כיוון פנים של דמויות (D30: לויים על הדוכן, bearing 270): לפריט נוספים axis ו-phrase
-("פניהם למערב"), כדי שהסיור והערך לא יציגו אותו כ"מקום במערב"."""
+("פניהם למערב"), כדי שהסיור והערך לא יציגו אותו כ"מקום במערב".
+T-396 (לילה יז): entry ברשם – מזהה אחד או רשימה; עובדה אחת נכתבת לכל הערכים שברשימה (D30: duchan, chatzotzrot)."""
 import json, collections, sys
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,8 @@ for f in reg['facts']:
         b = f['binding'] if isinstance(f['binding'], str) else '–'.join(f['binding'])
         item = {**{k: item[k] for k in ('id', 'subject')}, 'axis': 'facing',
                 'phrase': f.get('phrase') or f'פניהם ל{b}', **{k: v for k, v in item.items() if k not in ('id', 'subject')}}
-    by_entry[f['entry']].append(item)
+    for e in ([f['entry']] if isinstance(f['entry'], str) else f['entry']):
+        by_entry[e].append(item)
 for eid, items in by_entry.items():
     p = f'{ROOT}/entries/{eid}.json'
     raw = open(p, encoding='utf-8').read(); nl = raw.endswith('\n')

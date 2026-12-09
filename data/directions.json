@@ -852,8 +852,11 @@
     }
    ],
    "check": "figure_census F16 – כיוון פנים של כל דמות בשיר (לא מקום); מאושר – FAIL על כל דמות שאינה פונה למערב (T-365, לילה טו)",
-   "note": "axis \"facing\" – כיוון פנים של דמויות; direction_check אינו בודק אותו בשכבות הטקסט/המודל/הנתונים. fill_entry_directions ממלא את duchan עם axis ו-phrase; validate_entries בודק bearing 270.",
-   "entry": "duchan",
+   "note": "axis \"facing\" – כיוון פנים של דמויות; direction_check אינו בודק אותו בשכבות הטקסט/המודל/הנתונים. fill_entry_directions ממלא את duchan עם axis ו-phrase; validate_entries בודק bearing 270. T-396 (לילה יז, סוכן ד): entry רשימה – duchan ו-chatzotzrot; fill_entry_directions כותב את העובדה לשניהם, validate_entries בודק כל אחד.",
+   "entry": [
+    "duchan",
+    "chatzotzrot"
+   ],
    "model": "v48 (T-349, סוכן א, לילה טו): 27 הדמויות סובבו – פניהן למערב; kohen_chatzotzra_2 (צפון) \"לימינו\", kohen_chatzotzra_1 (דרום) \"לשמאלו\"; F5+F16 PASS"
   }
  ],

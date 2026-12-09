@@ -206,7 +206,7 @@ def scan_text(text, reg, where, entry_id=None, path='', ref=None):
                 if h: mentions[f['id']] = (fx, h)
             # שיוך מובלע: בערך של המקום עצמו – "בדרום העזרה" בלי שם המקום
             if not mentions and entry_id and parts[-1] == 'summary':
-                own = [f for f in facts if f.get('entry') == entry_id]
+                own = [f for f in facts if entry_id in ([f['entry']] if isinstance(f.get('entry'), str) else (f.get('entry') or []))]   # T-396: entry – מזהה או רשימה
                 if len(own) == 1 and own[0]['axis'] != 'corner':
                     f = own[0]; fr = frames[f['frame']]
                     for (s, e, d, w, adj) in toks:
