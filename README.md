@@ -12,7 +12,7 @@
 | `tools/visual_qa.py` | בדיקת איכות לכל פריים: בהירות, פיקסלים שרופים ושחורים, פריים ריק, פינות שחורות |
 | `tools/measure_guard.py` | בדיקת המידות ההלכתיות – חובה לפני כל רינדור |
 | `.github/workflows/render.yml` | חוות הרינדור: עד 20 מחשבים במקביל, התמונות חוזרות כ-artifact בשם `frames` |
-| `entries/` | המחלקה העיונית: ערך JSON לכל כלי ומקום (`schema.json`, `bundle.json`); בדיקה ב-`tools/validate_entries.py`, איחוד ב-`tools/build_entries_bundle.py` |
+| `entries/` | המחלקה העיונית: ערך JSON לכל כלי ומקום (`schema.json`, `bundle.json`); בדיקה ב-`tools/validate_entries.py`, איחוד ב-`tools/build_entries_bundle.py`; שדה `direction` (T-324) – הכיוון המחייב מן `data/directions.json` (מזהה Dxx, binding, bearing לחץ המצפן, הדעה האחרת), ממולא ב-`tools/fill_entry_directions.py` ונבדק מול הרשם ב-validate_entries |
 | `shots/` | רשימות שוטים קבועות; `queue/` – רשימה שנדחפת לכאן מרונדרת אוטומטית |
 
 גופני BA Vilna פרטיים ואינם במאגר.

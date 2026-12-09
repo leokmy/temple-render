@@ -15,6 +15,28 @@
     "image": {"type": ["string", "null"], "description": "נתיב לפריים מהחווה; null עד שיש פריים מאושר"},
     "summary": {"type": "string", "minLength": 1, "description": "עד 5 שורות (מופרדות ב-\\n): מידות, מקום, תפקיד, מקור אחד. כל מספר זהה ל-data/measures.json"},
     "measures": {"type": "array", "items": {"type": "string", "pattern": "^M[0-9]{3}$"}},
+    "direction": {
+      "type": "array",
+      "description": "T-324: הכיוון המחייב של המקום/הכלי – לחץ המצפן בתקציר הסיור. כל פריט הוא עובדה מן הרשם data/directions.json (מזהה Dxx); binding ו-other זהים לרשם (validate_entries בודק). במחלוקת – הרמב\"ם; הדעה האחרת ב-other עם מי שאומר אותה.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "subject", "binding", "relative_to", "bearing", "source", "other"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^D[0-9]{2,3}$", "description": "מזהה העובדה ב-data/directions.json"},
+          "subject": {"type": "string"},
+          "binding": {"description": "הכיוון המחייב, או זוג כיוונים לקרן/פינה (למשל [\"דרום\", \"מערב\"])",
+                      "oneOf": [{"$ref": "#/$defs/dir"}, {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/dir"}}]},
+          "relative_to": {"type": "string", "description": "ביחס למה: העזרה, ההיכל, המזבח, הר הבית, עזרת נשים"},
+          "bearing": {"type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "זווית חץ המצפן: 0 צפון, 90 מזרח, 180 דרום, 270 מערב; קרן – אמצע (למשל 225 = מערבית דרומית). במודל צפון = +y, מזרח = +x"},
+          "source": {"type": "string"},
+          "other": {"type": "array", "description": "הדעה האחרת (אם יש) ומי אומר אותה", "items": {
+            "type": "object", "additionalProperties": false, "required": ["dir", "by"],
+            "properties": {"dir": {"$ref": "#/$defs/dir"}, "by": {"type": "string"}}
+          }}
+        }
+      }
+    },
     "role": {"type": "string"},
     "segula": {
       "type": ["object", "null"],
@@ -101,6 +123,7 @@
     "updated": {"type": "string"}
   },
   "$defs": {
+    "dir": {"enum": ["צפון", "דרום", "מזרח", "מערב"]},
     "source_point": {
       "type": "object",
       "additionalProperties": false,

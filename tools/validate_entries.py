@@ -9,6 +9,8 @@
  5. כל related מצביע על ערך קיים, או מסומן {"status":"מתוכנן"}; כל halachot.entry_id ו-parent – ערך קיים.
  6. כל ציטוט (quote_short) – עד 25 מילים.
  7. תקציר – עד 5 שורות.
+ 8. (T-324) direction: כל מזהה Dxx קיים ב-data/directions.json, ו-binding/other זהים לרשם;
+    אזהרה כשעובדה ברשם מפנה לערך (entry) וחסרה בו, או כשהערך מפנה לעובדה של ערך אחר.
 יציאה בקוד 1 על כל שגיאה.
 שימוש: python3 tools/validate_entries.py [entries_dir]
 """
@@ -20,6 +22,7 @@ SKIP = {'schema.json', 'bundle.json'}
 MAX_QUOTE_WORDS = 25
 NUM = re.compile(r'(?<![A-Za-z])\d+(?:\.\d+)?')
 
+directions = {f['id']: f for f in json.load(open(ROOT / 'data' / 'directions.json', encoding='utf-8')).get('facts', [])}
 measures = {m['id']: m for m in json.load(open(ROOT / 'data' / 'measures.json', encoding='utf-8'))}
 schema = json.load(open(ED / 'schema.json', encoding='utf-8'))
 files = sorted(p for p in ED.glob('*.json') if p.name not in SKIP)
@@ -97,6 +100,29 @@ for eid, d in entries.items():
         if c.get('quote_short') and not c.get('url'): err(f, f'chain/{i}: ציטוט בלי קישור')
     for i, s in enumerate((d.get('segula') or {}).get('items', [])):
         if not s.get('url'): err(f, f'segula/{i}: בלי url')
+
+def as_set(b):
+    return frozenset([b] if isinstance(b, str) else (b or []))
+
+for eid, d in entries.items():
+    f = eid + '.json'
+    have = set()
+    for i, it in enumerate(d.get('direction') or []):
+        fid = it.get('id'); have.add(fid)
+        fact = directions.get(fid)
+        if not fact:
+            err(f, f'direction/{i}: {fid} אינו קיים ב-data/directions.json'); continue
+        if as_set(it.get('binding')) != as_set(fact.get('binding')):
+            err(f, f"direction/{i}: {fid} – binding {it.get('binding')} שונה מן הרשם ({fact.get('binding')})")
+        mine = {(o.get('dir'), o.get('by')) for o in it.get('other') or []}
+        theirs = {(o.get('dir'), o.get('by')) for o in fact.get('other') or []}
+        if {x[0] for x in mine} != {x[0] for x in theirs}:
+            err(f, f'direction/{i}: {fid} – הדעה האחרת ({sorted(x[0] for x in mine)}) שונה מן הרשם ({sorted(x[0] for x in theirs)})')
+        if fact.get('entry') and fact['entry'] != eid:
+            warns.append(f"{f}: direction {fid} שייך ברשם לערך {fact['entry']}")
+    for fid, fact in directions.items():
+        if fact.get('entry') == eid and fid not in have:
+            warns.append(f'{f}: ברשם הכיוונים {fid} ({fact.get("subject")}) מפנה לערך – חסר בשדה direction')
 
 for w in warns: print('אזהרה:', w)
 for e in errors: print('שגיאה:', e)

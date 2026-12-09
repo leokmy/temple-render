@@ -178,11 +178,7 @@
   "shaar_nikanor",
   "bigdei_kohen_hedyot",
   "tamid_shel_shachar",
-  {
-   "id": "nisuch_hayayin",
-   "title": "ניסוך היין",
-   "status": "מתוכנן"
-  },
+  "nisuch_hayayin",
   {
    "id": "azarat_kohanim",
    "title": "עזרת כהנים",
@@ -239,7 +235,8 @@
  "notes": [
   "model_objects: \"duchan\" (הבמה) ו-\"levi_\" – קידומת הלויים וכלי השיר במודל v40 (levi_shar_01–12, levi_kinor_*, levi_nevel_*, levi_tziltzal_ben_arza). תוקן 9.12.2026 (T-275): הקידומת \"DUCHAN_\" לא קיימת במודל. הכהנים התוקעים (kohen_chatzotzra_*) לא שויכו לערך – הם עומדים על שולחן החלבים (תמיד ז,ג), לא על הדוכן.",
   "בודק הלכתי 8.12.2026 (ערב): פוצל המקור: כינורות – ערכין ב,ה (M105); נבלים – ערכין ב,ג (M106).",
-  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\")."
+  "9.12.2026 (סוכן ד): related – tamid_shel_shachar נכתב (לא עוד \"מתוכנן\").",
+  "9.12.2026 לילה יא (סוכן ד): related – nisuch_hayayin נכתב (לא עוד \"מתוכנן\")."
  ],
  "status": "נבדק",
  "updated": "2026-12-09"
