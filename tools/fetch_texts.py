@@ -20,7 +20,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Joel', 'Proverbs',
          # T-500 (סוכן ג, לילה כד): מפרשי מידות ג,ו ובית הבחירה ו,ד – רק נוסח פתוח (get מדלג על Copyright)
          'Bartenura_on_Mishnah_Middot', 'Tosafot_Yom_Tov_on_Mishnah_Middot', 'Rambam_on_Mishnah_Middot',
-         'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple', 'Radbaz_on_Mishneh_Torah,_The_Chosen_Temple']
+         'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple', 'Radbaz_on_Mishneh_Torah,_The_Chosen_Temple',
+         # T-556 (סוכן ג, לילה כו): משנה שבת – "מאחיזין את האור במדורת בית המוקד" (שבת א,יא)
+         'Mishnah_Shabbat']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_Entering_the_Sanctuary': ['Mishneh_Torah,_Admission_into_the_Sanctuary', 'Mishneh_Torah,_Entering_the_Sanctuary',
                                                    'Mishneh_Torah,_Entrance_into_the_Sanctuary'],
