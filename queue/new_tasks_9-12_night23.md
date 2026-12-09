@@ -90,6 +90,6 @@
   ב-data/quote_check.json, ובסטטוס "זוהר – אומת". מקור: חוזה הסבב (סעיף 4ד – "זוהר דרך מחבר ממלכת הזוהר"; ציטוט עד 25 מילים).
 - **T-532** [סוכן ג] **מלאכת שלמה ובועז בספריא**: fetch_texts single – כל "Melekhet_Shlomo_on_Mishnah_*" ו-Boaz על תמיד/סוכה/ערכין חזרו ריקים;
   לבדוק את שם הספר בספריא (ALIAS כמו ב-T-481) ולשגר שוב. מקור: data/texts/single_refs.json (missing: true).
-- **T-533** [מודל וסרט – סוכן א, אחרי T-494] **שדה lashon ב-avoda_path**: הטקסט "אומת: … | לא אומת: …" נבנה ב-tools/avoda_path.py מתוך lashon_verified,
+- ✓ (לילה כו, סוכן א) **T-533** [מודל וסרט – סוכן א, אחרי T-494] **שדה lashon ב-avoda_path**: הטקסט "אומת: … | לא אומת: …" נבנה ב-tools/avoda_path.py מתוך lashon_verified,
   שגדל בסבב זה (130 sefaria_check, ו,ד, מידות ב,ה) – להריץ avoda_path ו-avoda_timeline מחדש כדי שהסימונים יתעדכנו (כ-15 מופעים ב-lashon_audit).
   מקור: data/lashon_verified.json; tools/lashon_refs.py (כבר מעודכן).

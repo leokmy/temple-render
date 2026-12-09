@@ -1,0 +1,120 @@
+{
+ "note": "טריילר v33 – חלונות שנבנים מחדש מעל v32 בלבד (לילה כו): 5.5/10.5 – firelight (T-535); 45.5 – ברכת כהנים על מעלות v52; 55.5 – השיר וההשתחוויה מול מעלות האולם של v52. שאר החלונות – כמו ב-v32 (אותו מפרט בדיוק; שינויי v52 אינם נראים בהם). המפרט המלא: shots/trailer_v33_live.json.",
+ "depth_dir": "work/v33/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד בלילה → פרחי כהונה ישנים (תמיד א,א) → שתי כיתות באבוקות (תמיד א,ג)",
+   "clips": [
+    {
+     "frame": "TF_01_moked_b",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 0.8,
+     "seed": 11,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K08_moked.png",
+     "depth": "midas",
+     "gamma": 0.72,
+     "move": "dolly_in",
+     "fx": "fire,embers,smoke,dust,firelight",
+     "w": 1.0,
+     "seed": 12
+    },
+    {
+     "image": "work/gpt/K05_kitot.png",
+     "depth": "midas",
+     "move": "dolly_in",
+     "fx": "fire,embers,rays,smoke,firelight",
+     "rays_src": [
+      0.355,
+      0.09
+     ],
+     "w": 1.4,
+     "seed": 13,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 10.5,
+   "note": "קידוש ידיים ורגליים מן הכיור (תמיד א,ד) → מהלך לאור המערכה (תמיד א,ד) → אש המערכה ועמוד העשן",
+   "clips": [
+    {
+     "frame": "TF_04_kiyor1_a",
+     "move": "orbit_left",
+     "fx": "dust,shake",
+     "w": 0.9,
+     "seed": 21,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K11_trumat_hadeshen.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,firelight",
+     "w": 1.0,
+     "seed": 22,
+     "protect": "kohanim",
+     "note": "לילה כד: smoke_column נטה 2.13° (>2°) – FAIL; בתמונה כבר יש עשן, לכן אש וגצים בלבד",
+     "firelight_src_max": 1,
+     "firelight_note": "תמיד א,ד \"מהלך לאור המערכה\" – מקור אור אחד בלבד"
+    },
+    {
+     "image": "work/gpt/K02_mizbeach.png",
+     "depth": "midas",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke_column,firelight",
+     "w": 1.3,
+     "seed": 23,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 45.5,
+   "note": "T-521/T-491 (לילה כה): ברכת כהנים על מעלות האולם (רמב\"ם תמידין ומוספין ו,ה; בית הבחירה ו,ד – מעלות של חצי אמה), מגבם, ידיים מעל הראש (רמב\"ם תפילה יד,ט–י), פנים מזרחה אל העם; בלי פנים מזוהות.",
+   "clips": [
+    {
+     "frame": "V52_birkat_back_low",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.3,
+     "seed": 91,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V52_birkat_side",
+     "move": "truck_left",
+     "fx": "dust",
+     "w": 1.0,
+     "seed": 92,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 55.5,
+   "clips": [
+    {
+     "frame": "V51_shir_hisht_gate",
+     "move": "truck_left",
+     "fx": "dust,shake",
+     "w": 1.0,
+     "seed": 111,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V51_ULAM_full_a",
+     "move": "crane_up",
+     "fx": "rays,dust",
+     "w": 1.1,
+     "seed": 112,
+     "protect": "kohanim"
+    }
+   ]
+  }
+ ]
+}
