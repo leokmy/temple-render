@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V54_trumat_maaracha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 50.7,
+  "clipped": 0.0,
+  "crushed": 0.05,
+  "std": 37.1,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V54_trumat_maaracha_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 2.3,
+  "clipped": 0.89,
+  "crushed": 99.11,
+  "std": 24.0,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (2)",
+   "פיקסלים שחורים 99.1%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
