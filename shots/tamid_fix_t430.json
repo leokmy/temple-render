@@ -1,0 +1,6 @@
+[
+{"name": "TF_01_moked_a", "loc": [-125.0, 165.0, 85.0], "target": [-170.0, 113.0, 34.0], "lens": 30, "scene_time": "night", "lamps_state": "before", "exposure": 2.5, "note": " | T-430 (לילה כ): visual_qa נכשל בריצה 48276670474 (חשוך מדי) – חשיפה מפורשת"},
+{"name": "TF_01_moked_a2", "loc": [-140.0, 140.0, 55.0], "target": [-172.0, 113.0, 30.0], "lens": 26, "scene_time": "night", "lamps_state": "before", "exposure": 1.8, "note": " | T-430 (לילה כ): visual_qa נכשל בריצה 48276670474 (חשוך מדי) – חשיפה מפורשת"},
+{"name": "TF_01_moked_b", "loc": [-148.0, 99.0, 44.0], "target": [-172.0, 113.0, 36.0], "lens": 24, "scene_time": "night", "lamps_state": "before", "exposure": 1.4, "note": " | T-430 (לילה כ): visual_qa נכשל בריצה 48276670474 (חשוך מדי) – חשיפה מפורשת"},
+{"name": "TF_04_kiyor1_a", "loc": [-82.77, 11.0, 21.0], "target": [-94.77, 11.0, 17.2], "lens": 30, "scene_time": "night", "lamps_state": "before", "exposure": 0.8, "note": " | T-430 (לילה כ): visual_qa נכשל בריצה 48276670474 (חשוך מדי) – חשיפה מפורשת"}
+]
