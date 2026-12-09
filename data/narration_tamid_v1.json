@@ -941,7 +941,8 @@
    "task": "לילה ל (סוכן ג) – שוטי v57 של סוכן א (T-621)",
    "shots": [
     "V57_tavla_open",
-    "V57_tavla_yashen"
+    "V57_tavla_yashen",
+    "V58_tavla_yashen"
    ],
    "station": 1,
    "key": "moked",
@@ -992,7 +993,8 @@
    "id": "I30_nisuch",
    "task": "לילה ל (סוכן ג) – שוט v57 של סוכן א (T-614/T-618)",
    "shots": [
-    "V57_nisuch_yayin"
+    "V57_nisuch_yayin",
+    "V58_nisuch_yayin"
    ],
    "station": 25,
    "key": "nesachim",
@@ -1043,14 +1045,15 @@
    "id": "I31_gefen",
    "task": "לילה לא (סוכן ג) – T-638: שוט V58 של סוכן א (כלונסות הארז והגפן)",
    "shots": [
-    "V58_gefen"
+    "V58_klonsaot_ulam",
+    "V58_klonsaot_pesach"
    ],
    "station": 20,
    "key": "maalot",
    "entry_id": "gefen_zahav",
    "scene_time": "morning",
    "max_words": 25,
-   "note": "בעלייה במעלות האולם נראית הגפן על פתח ההיכל. בלי מידה (אין מידה לגפן ולכלונסות במשנה). שם השוט – זמני, עד שסוכן א יקבע.",
+   "note": "בעלייה במעלות האולם נראית הגפן על פתח ההיכל. בלי מידה (אין מידה לגפן ולכלונסות במשנה).",
    "sentences": [
     {
      "text": "כלונסות של ארז קבועין מכתלו של היכל לכתלו של אולם, כדי שלא יבעט.",
@@ -1063,7 +1066,7 @@
        "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he"
       }
      ],
-     "shot": "V58_gefen"
+     "shot": "V58_klonsaot_ulam"
     },
     {
      "text": "וגפן של זהב עומדת על פתחו של היכל, ומדלה על גבי כלונסות.",
@@ -1076,7 +1079,7 @@
        "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he"
       }
      ],
-     "shot": "V58_gefen"
+     "shot": "V58_klonsaot_pesach"
     }
    ]
   },
@@ -1084,7 +1087,7 @@
    "id": "I31_kuz",
    "task": "לילה לא (סוכן ג) – T-638: שוט V58 של סוכן א (הכוז על האבן שלפני המנורה)",
    "shots": [
-    "V58_kuz"
+    "V58_kuz_maala_shniya"
    ],
    "station": 15,
    "key": "hatava5",
@@ -1104,7 +1107,7 @@
        "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
       }
      ],
-     "shot": "V58_kuz"
+     "shot": "V58_kuz_maala_shniya"
     },
     {
      "text": "והניח את הכוז על מעלה שניה, ויצא.",
@@ -1117,7 +1120,7 @@
        "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he"
       }
      ],
-     "shot": "V58_kuz"
+     "shot": "V58_kuz_maala_shniya"
     }
    ]
   },
@@ -1125,7 +1128,7 @@
    "id": "I31_kuz_netila",
    "task": "לילה לא (סוכן ג) – T-638: המשך הכוז בהטבת שתי הנרות",
    "shots": [
-    "V58_kuz"
+    "V58_kuz_maala_shniya"
    ],
    "station": 22,
    "key": "hatava2",
@@ -1145,7 +1148,7 @@
        "url": "https://www.mishnah.org/?p=2643"
       }
      ],
-     "shot": "V58_kuz"
+     "shot": "V58_kuz_maala_shniya"
     }
    ]
   }
