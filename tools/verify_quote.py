@@ -80,7 +80,7 @@ def norm_ref_text(s):
 
 
 COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
-                     r'זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
+                     r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
 
 
 def parse_ref(ref, texts):
@@ -127,6 +127,11 @@ def parse_ref(ref, texts):
             out.append((TALMUD[book], 'dafs', locs, m.group(0)))
         elif mfile:
             out.append((mfile, 'chapters', [(str(c), i) for i in range(a, (b or a) + 1)] if (not b or b >= a) else [(str(c), a)], m.group(0)))
+    # לילה כב: פרק שלם במקרא בלי פסוק ("תהלים כד") – כל הפרק
+    if not out:
+        m = re.search(r'(?<![א-ת])(?P<book>' + _alts(set(BIBLE)) + r')\s+(?P<c>' + NUM + r')\s*$', r.strip())
+        if m and gem(m.group('c')):
+            out.append((BIBLE[m.group('book')], 'chapters', [(str(gem(m.group('c'))), None)], m.group(0)))
     return out
 
 
@@ -135,6 +140,10 @@ NIQQUD = re.compile(r'[֑-ֽֿ-ׇ]')
 
 def norm(s, ktiv=False):
     s = re.sub(r'<[^>]+>', ' ', s or '')
+    # לילה כב: סוגריים עגולים – כתיב במקרא "(מחצצרים) [מחצרים]" ומראי מקום "(איכה ב ח)" ברמב"ם – אינם חלק מן הלשון
+    s = re.sub(r'\*?\([^()]{0,80}\)', ' ', s)
+    # לילה כב: שם ה' בכתובית ("ה'", "לה'", "בה'") = יהוה בנוסח ספריא
+    s = re.sub(r"(?<![א-ת])([ולבמכש]?)ה['׳](?![א-ת])", r'\1יהוה', s)
     s = s.replace('־', ' ').replace('־', ' ')
     s = NIQQUD.sub('', s)
     s = s.translate(FINALS)

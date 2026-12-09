@@ -120,9 +120,10 @@
    "level": "רמב\"ם",
    "ref": "כלי המקדש ג,ג",
    "point": "עיקר השירה בפה, והיא העבודה; הכלים מלווים. ושנים עשר לויים לפחות על הדוכן.",
-   "quote_short": "שֶׁעִיקַר הַשִּׁירָה, שֶׁהִיא עֲבוֹדָתָה, בַּפֶּה",
-   "quote_from": "chabad.org – משנה תורה, כלי המקדש ג (אומת לילה טו; ראו entries/shir_shel_yom.json)",
-   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=4%2F29%2F2027"
+   "quote_short": "ואין אומרין שירה אלא בפה בלא כלי שעקר השירה שהיא עבודתם בפה",
+   "quote_from": "ספריא (data/texts) – הוחלף ללשון המקור הפתוח, אומת ב-verify_quote 9.12.2026 (סוכן ג, לילה כב)",
+   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=4%2F29%2F2027",
+   "quote_prev": "שֶׁעִיקַר הַשִּׁירָה, שֶׁהִיא עֲבוֹדָתָה, בַּפֶּה"
   },
   {
    "level": "רמב\"ם",
