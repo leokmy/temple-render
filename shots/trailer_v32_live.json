@@ -54,10 +54,11 @@
      "image": "work/gpt/K11_trumat_hadeshen.png",
      "depth": "midas",
      "move": "crane_up",
-     "fx": "fire,embers,smoke_column",
+     "fx": "fire,embers",
      "w": 1.0,
      "seed": 22,
-     "protect": "kohanim"
+     "protect": "kohanim",
+     "note": "לילה כד: smoke_column נטה 2.13° (>2°) – FAIL; בתמונה כבר יש עשן, לכן אש וגצים בלבד"
     },
     {
      "image": "work/gpt/K02_mizbeach.png",
@@ -146,7 +147,13 @@
      "move": "dolly_in",
      "fx": "dust",
      "protect": "menorah",
-     "seed": 71
+     "seed": 71,
+     "menorah_box": [
+      0.27,
+      0.2,
+      0.75,
+      1.0
+     ]
     },
     {
      "image": "work/gpt/K13_ketoret.png",
@@ -175,7 +182,13 @@
      "move": "dolly_in",
      "fx": "dust",
      "protect": "menorah",
-     "seed": 72
+     "seed": 72,
+     "menorah_box": [
+      0.27,
+      0.2,
+      0.75,
+      1.0
+     ]
     }
    ]
   },
