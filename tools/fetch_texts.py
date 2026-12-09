@@ -116,7 +116,10 @@ if not only or 'variants' in only:
 # פלט: data/texts/single_refs.json = {ref: {"he": ..., "version": ..., "license": ...}}; נוסח מוגן – לא נשמר (רק סימון).
 SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_on_Yoma.12b',
           'Rambam_on_Mishnah_Middot.2.3', 'Rambam_on_Mishnah_Middot.3.6', 'Bartenura_on_Mishnah_Middot.3.6',
-          'Tosafot_Yom_Tov_on_Mishnah_Middot.3.6', 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.6.4']
+          'Tosafot_Yom_Tov_on_Mishnah_Middot.3.6', 'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.6.4',
+          # T-570–T-573 (סוכן ג, לילה כז): בניין הורדוס (heichal), קומת אדם (M111), טעם ביטול עשרת הדברים, אבן משכית (hishtachavaya)
+          'Bava_Batra.3b', 'Bava_Batra.4a', 'Eruvin.48a', 'Rashi_on_Berakhot.12a',
+          'Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations.6', 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.5']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
