@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V49_K_kevesh.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 44.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V49_maalot15_west.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 154.1,
+  "clipped": 0.0,
+  "crushed": 0.28,
+  "std": 38.8,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

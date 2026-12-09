@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V49_ULAM_full_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 184.6,
+  "clipped": 0.0,
+  "crushed": 0.62,
+  "std": 48.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V49_chel_maalot_east.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 168.9,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 39.2,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
