@@ -115,6 +115,10 @@ def run_live(A):
                 if sh.get('kohanim_boxes'): cmd += ['--kohanim_boxes', sh['kohanim_boxes']]
                 if 'kohanim' in prot: cmd += ['--kohanim_png', f'{tmp}/kohanim_{key}.png']
             if sh.get('smoke_src'): cmd += ['--smoke_src', sh['smoke_src']]   # v4 (T-477/T-485): מקור עמוד העשן
+            for tp_ in sh.get('torch_path', []):              # v7 (לילה כז; T-544/T-547): אבוקה נעה – מסלול t:x:y[:d] בשברי התמונה (אחרי החיתוך)
+                cmd += ['--torch_path', tp_]
+            if sh.get('torch_nodraw'): cmd += ['--torch_nodraw']
+            if sh.get('torch_amp'): cmd += ['--torch_amp', str(sh['torch_amp'])]
             lens = sh.get('lens', cfg.get('lens'))          # v3 (T-470): עדשה ואוויר – ערפל אווירי, הילה, ריקוד פילם
             if lens: cmd += ['--lens', lens]
             cmd += ['--report', f'{tmp}/rep_{key}.json']    # v3: דוח בדיקות לכל שוט (7 נרות, אין דם, עמוד העשן)
@@ -130,6 +134,11 @@ def run_live(A):
                 print('protect menorah נכשל ב-%s – ממשיכים עם %s' % (key, rest or 'בלי הקפאה'), flush=True)
                 cmd = cmd[:k] + (['--protect', ','.join(rest)] if rest else []) + cmd[k + 2:]; r = subprocess.run(cmd)
             if r.returncode: raise SystemExit('still_to_motion נכשל: ' + key)
+            tx = sh.get('torch_expect')                     # v7: מספר האבוקות הנעות בשוט – בדיוק כמספר המסלולים (תמיד א,ג "ושתי אבוקות" – אחת לכל כת)
+            if tx is not None:
+                rp = json.load(open(f'{tmp}/rep_{key}.json', encoding='utf-8')); got = len({i_ for (_f, i_, _x, _y) in rp.get('torch_path_px') or []})
+                print('אבוקות נעות ב-%s: %d (נדרש %d), track_err_max %s' % (key, got, tx, rp.get('torch_track_err_max')), flush=True)
+                if got != int(tx) or rp.get('fails'): os.replace(raw, raw[:-4] + '.FAIL.mp4'); raise SystemExit('FAIL אבוקות: ' + key)
             want = sh.get('firelight_expect')               # v6 (T-535/T-536): ספירת מקורות האור – למשל 1 ב-K11 ("מהלך לאור המערכה")
             if want is not None:
                 rp = json.load(open(f'{tmp}/rep_{key}.json', encoding='utf-8')); got = len(rp.get('firelight_sources') or [])
