@@ -5,8 +5,8 @@
  "model": "v41",
  "wps": 2.3,
  "summary": {
-  "PASS": 507,
-  "INFO": 12
+  "PASS": 509,
+  "INFO": 10
  },
  "schedule": [
   {
@@ -815,8 +815,8 @@
    }
   ],
   "recheck_summary": {
-   "PASS": 344,
-   "INFO": 12
+   "PASS": 346,
+   "INFO": 10
   },
   "recheck_problems": [],
   "schedule_after_retime": [
