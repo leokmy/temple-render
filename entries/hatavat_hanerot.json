@@ -302,6 +302,10 @@
    "title": "סדר ההטבה בתוך סדר התמיד",
    "text": "שחיטה ← זריקה (טקסט בלבד) ← הטבת חמש ← הולכת האיברים לכבש ← לשכת הגזית ← הטבת שתיים עם הקטורת.",
    "ref": "רמב\"ם תמידין ומוספין ו,א–ד"
+  },
+  {
+   "title": "הטבת שתי הנרות – אחרי הקטורת",
+   "entry_id": "hatavat_shtei_haneirot"
   }
  ],
  "related": [
@@ -317,7 +321,8 @@
   "lishkat_hagazit",
   "nituach_hatamid",
   "seder_haavoda_rambam",
-  "dishun_mizbach_hapnimi"
+  "dishun_mizbach_hapnimi",
+  "hatavat_shtei_haneirot"
  ],
  "sources_checked": [
   {

@@ -33,7 +33,9 @@
   "Mishnah_Yoma",
   "Mishnah_Zevachim",
   "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+  "Mishneh_Torah,_Disqualified_Offerings",
   "Mishneh_Torah,_Entering_the_Sanctuary",
+  "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
   "Mishneh_Torah,_Sacrificial_Procedure",
   "Mishneh_Torah,_Service_on_the_Day_of_Atonement",
   "Mishneh_Torah,_The_Chosen_Temple",
@@ -51,15 +53,15 @@
   "Zevachim"
  ],
  "summary": {
-  "אומת": 582,
-  "פרשן – לא נבדק": 113,
+  "אומת": 613,
+  "פרשן – לא נבדק": 117,
   "אומת (כתיב)": 116,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "by_source": {
   "entries": {
-   "אומת": 359,
-   "פרשן – לא נבדק": 111,
+   "אומת": 390,
+   "פרשן – לא נבדק": 115,
    "אומת (כתיב)": 59
   },
   "data/lashon_verified.json": {
@@ -252,6 +254,180 @@
    "quote": "ולפי זה נשמטו שני הנסים שהוזכרו בגירסתנו במשנה",
    "result": {
     "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ב, פקודי, מאמר כד, פסקה ג (רלב:) — אור יקר",
+   "quote": "מצנפת מצד י׳ חכמה, אבנט מצדהבינה ה/ כתונת מצד תפארת ו/ מכנסים מצד המלכות",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "זוהר ח\"ג, קדושים, מאמר יט, פסקה א (פז.) — אור החמה",
+   "quote": "שני מיני אבנט היו א' של כל ימי החול והיה של צמר ופשתים",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/0/quote_short",
+   "ref": "שמות לט,כט",
+   "quote": "וְאֶת הָאַבְנֵט שֵׁשׁ מָשְׁזָר וּתְכֵלֶת וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי מַעֲשֵׂה רֹקֵם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.39.29",
+    "url": "https://www.sefaria.org/Exodus.39.29?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות לט,כט"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא טז,ד",
+   "quote": "וּבְאַבְנֵט בַּד יַחְגֹּר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.16.4",
+    "url": "https://www.sefaria.org/Leviticus.16.4?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא טז,ד"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/2/quote_short",
+   "ref": "יחזקאל מד,יז–יח",
+   "quote": "לֹא יַחְגְּרוּ בַּיָּזַע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.44.17",
+    "url": "https://www.sefaria.org/Ezekiel.44.17?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מד,יז–יח"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/4/quote_short",
+   "ref": "יומא יב,ב (רב דימי)",
+   "quote": "אַבְנֵטוֹ שֶׁל כֹּהֵן הֶדְיוֹט, רַבִּי וְרַבִּי אֶלְעָזָר בְּרַבִּי שִׁמְעוֹן, חַד אָמַר: שֶׁל כִּלְאַיִם, וְחַד אָמַר: שֶׁל בּוּץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.12b",
+    "url": "https://www.sefaria.org/Yoma.12b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יב,ב"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא יב,ב (רבין)",
+   "quote": "שֶׁרַבִּי אוֹמֵר: שֶׁל כִּלְאַיִם, וְרַבִּי אֶלְעָזָר בְּרַבִּי שִׁמְעוֹן אוֹמֵר: שֶׁל בּוּץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.12b",
+    "url": "https://www.sefaria.org/Yoma.12b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יב,ב"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא ו. (דף ו,א)",
+   "quote": "אַבְנֵטוֹ שֶׁל כֹּהֵן גָּדוֹל זֶהוּ אַבְנֵטוֹ שֶׁל כֹּהֵן הֶדְיוֹט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.6a",
+    "url": "https://www.sefaria.org/Yoma.6a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא ו."
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא סט,א",
+   "quote": "וְתִיפּוֹק לִי מִשּׁוּם כִּלְאַיִם — דְּהָא אִיכָּא אַבְנֵט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.69a",
+    "url": "https://www.sefaria.org/Yoma.69a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא סט,א"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/9/quote_short",
+   "ref": "כלי המקדש ח,א",
+   "quote": "וְאַרְבָּעָתָן שֶׁל פִּשְׁתָּן לְבָנִים וְחוּטָן כָּפוּל שִׁשָּׁה. וְהָאַבְנֵט לְבַדּוֹ רָקוּם בְּצֶמֶר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ח,א"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/10/quote_short",
+   "ref": "כלי המקדש ח,ב–ג",
+   "quote": "וְאַבְנֵטוֹ שֶׁל כֹּהֵן גָּדוֹל מַעֲשֶׂה רֹקֵם הוּא וְהוּא דּוֹמֶה בְּמַעֲשָׂיו לְאַבְנֵט כֹּהֵן הֶדְיוֹט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ח,ב–ג"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/11/quote_short",
+   "ref": "כלי המקדש ח,יא",
+   "quote": "חוּץ מִן הָאַבְנֵט מִפְּנֵי שֶׁהוּא שַׁעַטְנֵז",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ח,יא"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/12/quote_short",
+   "ref": "כלי המקדש ח,יט",
+   "quote": "וְהָאַבְנֵט רָחְבּוֹ כְּמוֹ שָׁלֹשׁ אֶצְבָּעוֹת וְאָרְכּוֹ שְׁנַיִם וּשְׁלֹשִׁים אַמָּה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ח,יט"
+   }
+  },
+  {
+   "file": "entries/avnet.json",
+   "path": "chain/13/quote_short",
+   "ref": "כלי המקדש י,א–ב",
+   "quote": "וְאַחַר כָּךְ חוֹגֵר אֶת הָאַבְנֵט כְּנֶגֶד אַצִּילֵי יָדָיו וּמַקִּיפוֹ כֶּרֶךְ עַל כֶּרֶךְ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש י,א–ב"
    }
   },
   {
@@ -962,6 +1138,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,ה"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/9/quote_short",
+   "ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט–י; יד,יד",
+   "quote": "ומגביהין ידיהם למעלה על גבי ראשיהן ואצבעותיהן פשוטות. חוץ מכהן גדול שאין מגביה ידיו למעלה מן הציץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט–י"
    }
   },
   {
@@ -2156,6 +2345,206 @@
    }
   },
   {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+   "quote": "דְּהָא כַּחֲדָא אִתְעָבִיד עַל יְדָא דְּכַהֲנָא תְּרֵין פּוּלְחָנִין. דְּאִינּוּן קִשּׁוּרָא חֲדָא",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "זוהר רבא, שמות מ,כז",
+   "quote": "שַׁחֲרִית וְעַרְבִית, כְּמוֹ שֶׁנֶּאֱמַר בַּבֹּקֶר בַּבֹּקֶר בְּהֵיטִיבוֹ אֶת הַנֵּרוֹת",
+   "result": {
+    "status": "פרשן – לא נבדק"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/0/quote_short",
+   "ref": "שמות ל,ז",
+   "quote": "בַּבֹּקֶר בַּבֹּקֶר בְּהֵיטִיבוֹ אֶת הַנֵּרֹת יַקְטִירֶנָּה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.30.7",
+    "url": "https://www.sefaria.org/Exodus.30.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות ל,ז"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/1/quote_short",
+   "ref": "שמות כז,כא",
+   "quote": "יַעֲרֹךְ אֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב עַד בֹּקֶר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.27.21",
+    "url": "https://www.sefaria.org/Exodus.27.21?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כז,כא"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/2/quote_short",
+   "ref": "תמיד ג,ט",
+   "quote": "וְהִנִּיחַ אֶת הַכּוּז עַל מַעֲלָה שְׁנִיָּה וְיָצָא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ט"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ו,א",
+   "quote": "מְדַשֵּׁן אֶת הַמִּזְרָחִי, וּמַנִּיחַ אֶת הַמַּעֲרָבִי דוֹלֵק",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.6.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ו,א"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד ז,ב",
+   "quote": "וְהַכּוּז בְּיַד אֶחָד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא יד,ב (ברייתא)",
+   "quote": "לֹא יֵיטִיב אֶת הַנֵּרוֹת וְאַחַר כָּךְ יַקְטִיר, אֶלָּא יַקְטִיר וְאַחַר כָּךְ יֵיטִיב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.14b",
+    "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יד,ב"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא יד,ב–טו,א",
+   "quote": "בְּעִידָּן הֲטָבָה תְּהֵא מִקְּטַר קְטוֹרֶת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.14b",
+    "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יד,ב–טו"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא יד,ב (אביי); טו,א (רב פפא)",
+   "quote": "כָּאן בַּהֲטָבַת שְׁתֵּי נֵרוֹת, כָּאן בַּהֲטָבַת חָמֵשׁ נֵרוֹת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.14b",
+    "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יד,ב"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/8/quote_short",
+   "ref": "יומא לג,א (אביי, אליבא דאבא שאול)",
+   "quote": "וַהֲטָבַת שְׁתֵּי נֵרוֹת קוֹדֵם לִקְטוֹרֶת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/9/quote_short",
+   "ref": "תמידין ומוספין ג,טז",
+   "quote": "מֵטִיב חֲמִשָּׁה נֵרוֹת וּמַפְסִיק וְעוֹשִׂין עֲבוֹדָה אַחֶרֶת וְאַחַר כָּךְ נִכְנָס וּמֵטִיב הַשְּׁנַיִם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.16",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.16?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ג,טז"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/10/quote_short",
+   "ref": "תמידין ומוספין ג,יז",
+   "quote": "וְאַחַר כָּךְ נִכְנָס וּמֵטִיב שְׁנֵי הַנֵּרוֹת וְנוֹטֵל הַכּוּז בְּיָדוֹ וּמִשְׁתַּחֲוֶה וְיוֹצֵא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ג,יז"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/11/quote_short",
+   "ref": "תמידין ומוספין ג,יב–יג",
+   "quote": "וְהַדְלָקַת הַנֵּרוֹת הִיא הֲטָבָתָם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ג,יב–יג"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/12/quote_short",
+   "ref": "תמידין ומוספין ו,ד",
+   "quote": "וְאַחַר כָּךְ נִכְנַס זֶה שֶׁזָּכָה בְּדִשּׁוּן הַמְּנוֹרָה וּמֵטִיב שְׁתֵּי הַנֵּרוֹת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ד"
+   }
+  },
+  {
+   "file": "entries/hatavat_shtei_haneirot.json",
+   "path": "chain/13/quote_short",
+   "ref": "תמידין ומוספין ו,ה",
+   "quote": "וְאַחַר שֶׁמַּעֲלִין אֶת הָאֵיבָרִים. מַתְחִילִין אֵלּוּ שֶׁעַל מַעֲלוֹת הָאוּלָם וּמְבָרְכִין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ה"
+   }
+  },
+  {
    "file": "entries/heichal.json",
    "path": "chain/2/quote_short",
    "ref": "מידות ד,א",
@@ -2388,7 +2777,33 @@
   },
   {
    "file": "entries/ketoret.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/6/quote_short",
+   "ref": "יומא יד,ב (ברייתא)",
+   "quote": "לֹא יֵיטִיב אֶת הַנֵּרוֹת וְאַחַר כָּךְ יַקְטִיר, אֶלָּא יַקְטִיר וְאַחַר כָּךְ יֵיטִיב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.14b",
+    "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יד,ב"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא לג,א (אביי, אליבא דאבא שאול)",
+   "quote": "וַהֲטָבַת שְׁתֵּי נֵרוֹת קוֹדֵם לִקְטוֹרֶת, וּקְטוֹרֶת קוֹדֵם לְאֵבָרִים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
+   "path": "chain/9/quote_short",
    "ref": "תמידין ומוספין ג,א; כלי המקדש ב,ג",
    "quote": "מצות עשה להקטיר הקטרת על מזבח הזהב שבהיכל פעמים בכל יום",
    "result": {
@@ -2397,6 +2812,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ג,א"
+   }
+  },
+  {
+   "file": "entries/ketoret.json",
+   "path": "chain/10/quote_short",
+   "ref": "תמידין ומוספין ו,ד",
+   "quote": "וְזוֹכֶה בַּקְּטֹרֶת מִי שֶׁזָּכָה וְנִכְנַס וּמַקְטִיר. וְאַחַר כָּךְ נִכְנַס זֶה שֶׁזָּכָה בְּדִשּׁוּן הַמְּנוֹרָה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ד"
    }
   },
   {
@@ -2881,6 +3309,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,ג"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/11/quote_short",
+   "ref": "רמב\"ם ביאת מקדש ה,יז",
+   "quote": "ואם היה דבר חוצץ בינו ובין הקרקע כגון שעמד על גבי כלים או בהמה או על רגלי חברו פסל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Admission_into_the_Sanctuary.5.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Admission_into_the_Sanctuary.5.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם ביאת מקדש ה,יז"
    }
   },
   {
