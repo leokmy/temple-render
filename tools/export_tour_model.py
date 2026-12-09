@@ -30,6 +30,8 @@ INFO = [
     ('yashen_tavla', 'moked_maftechot'),  # v57 (T-621): הכהן הישן על הטבלא – מידות א,ט "נתן כסותו עליה, ישן לו"
     ('moked_rovdin', 'moked_yashen'), ('yashen_', 'moked_yashen'),  # v54 (T-560): הישנים בבית המוקד
     ('heichal_pishpash', 'heichal_pishpash'),
+    ('klonsaot_', 'klonsaot'),  # v58 (T-640א, סיור 42 T-648): כלונסות הארז והדלית – מידות ג,ח; ← gefen_zahav
+    ('kuz_v58_', 'kuz'),  # v58 (T-640ב, סיור 42 T-648): הכוז על המעלה השנייה – תמיד ג,ט; ← kuz (גם בערך: even_hamenorah)
     ('mizbeach__', 'mizbeach'), ('yesod__', 'yesod'), ('sikra__', 'sikra'), ('kranot__', 'kranot'), ('shitin__', 'shitin'),
     ('kevesh', 'kevesh'), ('kiyor', 'kiyor'), ('maalotUlam', 'maalotUlam'), ('ulamFloor', 'ulam'), ('ulam__m_e0a82a', 'ulam_gold'),
     ('ulam__', 'ulam'), ('malterah', 'ulam'), ('gefen', 'gefen'), ('heichalDoor', 'heichalDoor'), ('heichal_door', 'heichalDoor'),
@@ -46,7 +48,7 @@ INFO = [
 KEEP_PROPS = ('title_he', 'source', 'design', 'note', 'kedusha', 'side', 'version', 'T')
 
 # v57 (T-633, סיור גרסה 41): מצב "פתוח" של הטבלא (tavla_open_v57_*) מוסתר ברינדור ומוצג רק בשוט – בסיור הוא נכנס ומוסתר במתג פתוח/סגור
-SHOW_HIDDEN = ('tavla_open_v57_',)
+SHOW_HIDDEN = ('tavla_open_v57_', 'kuz_v58_')  # v58: הכוז מוסתר ברינדור; בסיור – רק בתחנות שבין הטבת חמש נרות לשתיים (סיור 42)
 keep = []
 for o in D.objects:
     if o.type != 'MESH' or (o.hide_render and not o.name.startswith(SHOW_HIDDEN)):

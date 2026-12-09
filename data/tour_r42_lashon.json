@@ -1,0 +1,110 @@
+{
+ "title": "סיור גרסה 42 – לשון המקורות",
+ "tasks": [
+  "T-648",
+  "T-651",
+  "T-668"
+ ],
+ "checked": "9.12.2026 (verify_quote.norm מול data/texts)",
+ "quotes": [
+  {
+   "key": "tamid13_a",
+   "quote": "נטל את המפתח ופתח את הפשפש, ונכנס מבית המוקד לעזרה",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 10,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "tamid13_b",
+   "quote": "ונכנסו אחריו ושתי אבוקות של אור בידם",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 7,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "tamid13_c",
+   "quote": "ונחלקו לשתי כתות, אלו הולכים באכסדרא דרך המזרח, ואלו הולכים באכסדרא דרך המערב",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "tamid13_d",
+   "quote": "היו בודקין והולכין עד שמגיעין למקום בית עושי חבתים",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 9,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "tamid13_e",
+   "quote": "הגיעו אלו ואלו, אמרו שלום, הכל שלום",
+   "ref": "תמיד א,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
+   "words": 7,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 1,3"
+  },
+  {
+   "key": "middot19_a",
+   "quote": "הגביה את הטבלא בטבעת ונטל את המפתחות מן השלשלת",
+   "ref": "מידות א,ט",
+   "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
+   "words": 9,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 1,9"
+  },
+  {
+   "key": "middot17_a",
+   "quote": "זה שהיה פתוח לעזרה, פשפש קטן היה לו, שבו נכנסין לבלש את העזרה",
+   "ref": "מידות א,ז",
+   "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 1,7"
+  },
+  {
+   "key": "middot14_a",
+   "quote": "שער נקנור, ושתי לשכות היו לו, אחת מימינו ואחת משמאלו, אחת לשכת פנחס המלביש, ואחת לשכת עושי חבתין",
+   "ref": "מידות א,ד",
+   "url": "https://www.sefaria.org/Mishnah_Middot.1.4?lang=he",
+   "words": 18,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 1,4"
+  },
+  {
+   "key": "middot38_a",
+   "quote": "וכלונסות של ארז היו קבועין מכתלו של היכל לכתלו של אולם, כדי שלא יבעט",
+   "ref": "מידות ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+   "words": 14,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 3,8"
+  },
+  {
+   "key": "middot38_b",
+   "quote": "גפן של זהב היתה עומדת על פתחו של היכל, ומדלה על גבי כלונסות",
+   "ref": "מידות ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Middot.json 3,8"
+  },
+  {
+   "key": "tamid39_a",
+   "quote": "והניח את הכוז על מעלה שניה ויצא",
+   "ref": "תמיד ג,ט",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
+   "words": 7,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 3,9"
+  }
+ ]
+}
