@@ -1,0 +1,394 @@
+{
+ "task": "T-460/T-659/T-670/T-671/T-672",
+ "title": "טיזר GPT v13 – חי: חזרו דישון מזבח הפנימי והסגן בסודרין עם מצנפת (K29, K30), המנסך בראש המזבח (K31), המחתה מן המערכה השנייה על אבני המזבח (K32)",
+ "by": "סוכן ה – במאי התמונות (לילה לב, 9.12.2026)",
+ "note": "v13: 16 שוטים. נוספו K29 (במקום K26), K32 (במקום K27 שנפסל), K31 (במקום K21 – המנסך במדף נמוך), K30 (במקום K24). הוצא K28 (השמש ממערב – T-661) וK21. שוטי v12 קוצרו ל-5.5 ש׳ לכל היותר כדי לעמוד ב-7MB. הסדר: תמיד ג,ט (דישון הפנימי, הטבת הנרות) ← ה,ה (מחתה) ← ו,ג (קטורת) ← ז,ב (ברכת כהנים) ← ז,ג (ניסוך, סודרין, חצוצרות).",
+ "lens": "haze,bloom,weave",
+ "fx_keys": {
+  "fire": "הבהוב אש מקומי וזוהר",
+  "fire_soft": "הבהוב עדין לנרות המנורה – רצפה 0.9",
+  "embers": "גצים עולים",
+  "smoke": "עשן נגלל",
+  "pillar": "עמוד עשן צר העולה ישר מעל ראש האש, בלי סחיפה לצדדים (אבות ה,ה)",
+  "rays": "קרני אור נפחיות",
+  "dust": "אבק באור",
+  "shake": "רעד יד עדין",
+  "smoke_column": "T-477: עמוד עשן ישר מעל אש המערכה, נע עם המצלמה, נטייה ≤ 2° (אבות ה,ה)",
+  "heat": "T-489: אוויר רועד מעל אש גדולה ובתוך עמוד העשן; 0 מתחת לאש ובאזור המוגן",
+  "rain": "T-487: גשם שאינו מכבה – בהירות האש ≥ 97%, אין טיפות על המוגן (אבות ה,ה)",
+  "firelight": "T-534: אור האש מאיר את הסביבה לפי עומק עם צל רך והבהוב; חשיפת הפריים ±סף, 0 קצוות על המוגן"
+ },
+ "xfade": 1.0,
+ "song_at": 174.5,
+ "shots": [
+  {
+   "img": "K23_neilat_azara",
+   "title": "נותן כסותו עליה – וישן לו",
+   "src": "מידות א,ט",
+   "move": "dolly_in",
+   "amp": 0.6,
+   "fx": [
+    "fire",
+    "firelight",
+    "dust",
+    "shake"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.10,0.06,0.47,0.88",
+   "firelight_src_max": 1,
+   "note": "K23 (T-642): K22 מחדש – הכהן בכתונת בלי אבנט, השלשלת בטבעת שבטבלת השיש, הכסות על הטבלא"
+  },
+  {
+   "img": "K08_moked",
+   "title": "בבית המוקד – הכהנים ישנים",
+   "src": "תמיד א,א",
+   "move": "dolly_in",
+   "fx": [
+    "fire",
+    "firelight",
+    "smoke_column",
+    "shake"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "smoke_src": "0.498,0.55",
+   "kohanim_boxes": "0.05,0.25,0.19,0.63;0.77,0.24,0.92,0.62",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K09_payis",
+   "title": "הפייס – מי תורם את המזבח",
+   "src": "תמיד א,ב; יומא כב,א",
+   "move": "crane_up",
+   "fx": [
+    "dust",
+    "shake"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.36,0.27,0.72,0.47;0.20,0.36,0.40,0.81;0.40,0.60,0.66,0.90;0.62,0.28,0.82,0.80",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K15_shtei_kitot",
+   "title": "ושתי אבוקות של אור בידם – ונחלקו לשתי כתות",
+   "src": "תמיד א,ג; רמב\"ם בית הבחירה ח,יא",
+   "move": "dolly_in",
+   "amp": 0.7,
+   "fx": [
+    "fire",
+    "firelight",
+    "dust",
+    "shake"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.12,0.36,0.32,0.74;0.68,0.42,0.86,0.71",
+   "firelight_src_max": 2,
+   "torches_visual": 2,
+   "note": "K15 – תמונת GPT חדשה (לילה כט, צומת 7:2): שתי הכיתות מגבן, אבוקה אחת בראש כל כת – בדיוק שתיים בכל התמונה (T-536). firelight מוגבל לשני מקורות.",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K11_trumat_hadeshen",
+   "title": "ולא נר בידו – אלא מהלך לאור המערכה",
+   "src": "תמיד א,ד",
+   "move": "dolly_in",
+   "fx": [
+    "fire",
+    "firelight",
+    "embers",
+    "smoke_column",
+    "heat"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.355,0.36,0.43,0.65",
+   "fallback_fx": [
+    "fire",
+    "firelight",
+    "embers",
+    "heat"
+   ],
+   "firelight_src_max": 1,
+   "firelight_expect": 1,
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K17_esh_hamaaracha_n",
+   "title": "החלו מעלין בגזרין לסדר אש המערכה",
+   "src": "תמיד ב,ג; ויקרא ו,ה",
+   "move": "crane_up",
+   "amp": 0.7,
+   "fx": [
+    "fire",
+    "firelight",
+    "embers",
+    "smoke_column",
+    "heat"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.615,0.50,0.695,0.68",
+   "smoke_src": "0.375,0.42",
+   "fallback_fx": [
+    "fire",
+    "firelight",
+    "embers",
+    "heat"
+   ],
+   "firelight_src_max": 1,
+   "firelight_expect": 1,
+   "note": "K17 – תמונת GPT חדשה (לילה כט, צומת 7:7): המזבח מדרום-מזרח, כבש חלק בדרום בלי מדרגות, אש נמוכה ורחבה ועמוד עשן ישר (יומא כא,ב; אבות ה,ה), שני כהנים מגבם עולים בכבש. נרמול חשיפה ללילה (gamma 0.72 ×1.08, ממוצע 28→52) – בלי זה visual_qa: חשוך מדי (32<35).",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K06_barkai",
+   "title": "האיר פני כל המזרח",
+   "src": "תמיד ג,ב",
+   "move": "truck_right",
+   "fx": [
+    "rays",
+    "dust"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.14,0.16,0.27,0.72",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K25_shaar_heichal_n",
+   "title": "העביר את הנגר ואת הפותחות – ופתחו",
+   "src": "תמיד ג,ז",
+   "move": "dolly_in",
+   "amp": 0.6,
+   "fx": [
+    "rays",
+    "dust"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.34,0.47,0.44,0.84",
+   "note": "K25: השער הגדול נפתח מבפנים – כהן אחד, דלתות זהב חלקות",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K29_gpt",
+   "title": "נטל את הטני – והיה חופן ונותן לתוכו",
+   "src": "תמיד ג,ט",
+   "move": "dolly_in",
+   "amp": 0.6,
+   "fx": [
+    "dust",
+    "shake"
+   ],
+   "dur": 6.0,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.15,0.10,0.50,0.95",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   },
+   "note": "K29 (T-670): K26 מחדש – עם מצנפת פשתן. GPT_K29_dishun_mizbeach_hapnimi_mitznefet.png (חיתוך x≥0.10 – הוצא מעמד הנר בשמאל)"
+  },
+  {
+   "img": "K19_hatavat_nerot_r",
+   "title": "הטבת חמש נרות",
+   "src": "תמיד ג,ט; רמב\"ם תמידין ומוספין ג,יב",
+   "move": "dolly_in",
+   "amp": 0.6,
+   "fx": [
+    "fire_soft",
+    "dust"
+   ],
+   "dur": 5.5,
+   "protect": "menorah,kohanim",
+   "kohanim_boxes": "0.59,0.21,0.74,0.91",
+   "lamps_visual": 7,
+   "note": "T-625: count_lamps (detect_menorah) = 7 בפריים המלא לפני הקבלה; רוויית האדום בפרוכת הופחתה ×0.72 לפני התנועה – הבדיקה \"אין דם\" נכשלה פעמיים (0.30% ו-0.2x%) בגלל הפרוכת הארגמנית תחת ה-bloom, לא בגלל דם",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K32_gpt",
+   "title": "המחתה – גחלים מן המערכה השנייה",
+   "src": "תמיד ה,ה; רמב\"ם תמידין ומוספין ב,ה",
+   "move": "dolly_in",
+   "amp": 0.7,
+   "fx": [
+    "fire",
+    "firelight",
+    "embers",
+    "shake"
+   ],
+   "dur": 6.0,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.02,0.04,0.31,0.81",
+   "firelight_src_max": 2,
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   },
+   "note": "K32 (T-672): K27 מחדש – המערכה השנייה עצים ישירות על אבני המזבח, בלי כלי מתכת; מחתה של כסף"
+  },
+  {
+   "img": "K13_ketoret",
+   "title": "הקטורת על מזבח הזהב",
+   "src": "תמיד ו,ג; רמב\"ם תמידין ומוספין ו,ד",
+   "move": "dolly_in",
+   "fx": [
+    "fire_soft",
+    "smoke"
+   ],
+   "dur": 5.5,
+   "crop": [
+    0.0,
+    0.16,
+    0.76,
+    0.92
+   ],
+   "amp": 0.8,
+   "mask_box": [
+    62,
+    202,
+    457,
+    650
+   ],
+   "lamps_visual": 7,
+   "protect": "menorah,kohanim",
+   "kohanim_boxes": "0.574,0.278,0.715,1.0",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K14_birkat_kohanim",
+   "crop": [
+    0.13,
+    0.27,
+    0.87,
+    1.0
+   ],
+   "crop_tag": "noh",
+   "title": "וברכו את העם – ובמקדש על גבי ראשיהם",
+   "src": "תמיד ז,ב; סוטה ז,ו; רמב\"ם תפילה יד,ט",
+   "move": "dolly_in",
+   "amp": 0.5,
+   "fx": [
+    "fire",
+    "dust"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.0,0.24,1.0,0.90",
+   "note": "K14 ניסיון 4 (צומת 5:2) – הורד בסבב כט. הכהנים מגבם על מעלות האולם, פניהם אל העם (מזרחה), ידיים מעל הראש. החיתוך (y≥0.27, x 0.13–0.87) מוציא את רכס ההר עם הבתים באופק ואת השמש. סדר: אחרי הטבת שתי נרות ולפני האברים – משנה תמיד ז,ב–ג.",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  },
+  {
+   "img": "K31_gpt",
+   "title": "עלה בכבש ופנה לשמאלו – ונסך",
+   "src": "סוכה ד,ט; תמיד ז,ג; רמב\"ם תמידין ומוספין י,ז",
+   "move": "crane_up",
+   "amp": 0.6,
+   "fx": [
+    "rays",
+    "dust"
+   ],
+   "dur": 6.0,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.34,0.36,0.45,0.74;0.68,0.16,0.74,0.30;0.04,0.62,0.14,0.92",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   },
+   "note": "K31 (T-659): המנסך עומד על ראש המזבח בקרן (באותו מפלס של האש), שני ספלי כסף; הסגן בקרן שכנגד עם הסודרין"
+  },
+  {
+   "img": "K30_gpt",
+   "title": "והניף הסגן בסודרין",
+   "src": "תמיד ז,ג",
+   "move": "dolly_in",
+   "amp": 0.5,
+   "fx": [
+    "rays",
+    "dust"
+   ],
+   "dur": 6.0,
+   "protect": "kohanim",
+   "kohanim_boxes": "0.655,0.20,0.74,0.33;0.30,0.57,0.44,0.87;0.76,0.57,1.0,0.77",
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   },
+   "note": "K30 (T-671): K24 מחדש – הסגן על הקרן עם מצנפת; שני כהנים בחצוצרות למטה; הלוויים על הדוכן"
+  },
+  {
+   "img": "K20_chatzotzrot_hishtachavaya",
+   "title": "על כל תקיעה – השתחוויה",
+   "src": "תמיד ז,ג; רמב\"ם כלי המקדש ז,ה",
+   "move": "dolly_in",
+   "amp": 0.5,
+   "fx": [
+    "fire",
+    "smoke_column",
+    "dust"
+   ],
+   "dur": 5.5,
+   "protect": "kohanim",
+   "smoke_src": "0.235,0.23",
+   "kohanim_boxes": "0.32,0.11,0.45,0.86;0.73,0.12,0.87,0.86;0.50,0.47,0.65,1.0",
+   "fallback_fx": [
+    "fire",
+    "dust"
+   ],
+   "song_cue": true,
+   "transition_in": {
+    "mode": "depth",
+    "anchor_a": "auto",
+    "anchor_b": "auto"
+   }
+  }
+ ]
+}

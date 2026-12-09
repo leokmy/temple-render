@@ -1,0 +1,17 @@
+{
+ "task": "T-663",
+ "image": "GPT_K29_dishun_mizbeach_hapnimi_mitznefet.png (דרייב 04, 1536×864 – לא במאגר)",
+ "src": "תמיד ג,ט",
+ "note": "תיבות הכהנים בשברים 0..1 (x0,y0,x1,y1), מסומנות בעין – סוכן ה, לילה לב",
+ "kohanim_boxes": [
+  [
+   0.15,
+   0.1,
+   0.5,
+   0.95
+  ]
+ ],
+ "usage": {
+  "still_to_motion": "--protect kohanim --kohanim_boxes \"0.15,0.10,0.50,0.95\""
+ }
+}

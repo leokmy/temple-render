@@ -1,0 +1,17 @@
+{
+ "task": "T-663",
+ "image": "GPT_K32_machta_maaracha_shniya.png (דרייב 04, 1536×864 – לא במאגר)",
+ "src": "תמיד ה,ה",
+ "note": "תיבות הכהנים בשברים 0..1 (x0,y0,x1,y1), מסומנות בעין – סוכן ה, לילה לב",
+ "kohanim_boxes": [
+  [
+   0.02,
+   0.04,
+   0.31,
+   0.81
+  ]
+ ],
+ "usage": {
+  "still_to_motion": "--protect kohanim --kohanim_boxes \"0.02,0.04,0.31,0.81\""
+ }
+}
