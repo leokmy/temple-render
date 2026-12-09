@@ -198,16 +198,27 @@ def detect_menorah(img):
 
 
 def menorah_mask(img, disp, box):
-    """מסכה למנורה בתוך box: הפיקסלים שקרובים לפחות כמו ראשי הנרות (לפי העומק), מורחבים, ועוד הרצועה העליונה של הנרות."""
+    """מסכה למנורה בתוך box: פיקסלים "זהב" (חמים, רוויים ובהירים מן הרקע המקומי) או נרות בהירים, ואם העומק מבחין –
+    גם קרובים לפחות כמו ראשי הנרות; מורחבים מעט. נופל למלבן רק כשאין הבחנה (כך אין "חלון" חד סביב המנורה)."""
     h, w = disp.shape; x0, y0, x1, y1 = box
     m = np.zeros((h, w), np.float32)
+    c = img[y0:y1, x0:x1]
+    c8 = c if c.dtype == np.uint8 else np.clip(c * 255, 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(c8, cv2.COLOR_BGR2HSV).astype(np.float32)
+    v = hsv[..., 2] / 255
+    loc = cv2.GaussianBlur(v, (0, 0), max(4, (x1 - x0) / 12))
+    gold = (hsv[..., 0] >= 8) & (hsv[..., 0] <= 32) & (hsv[..., 1] > 70) & (v > loc + 0.06)
+    bright = v >= max(0.62, float(np.quantile(v, 0.995)) * 0.8)
     top = disp[y0:min(y1, y0 + max(6, (y1 - y0) // 8)), x0:x1]
     ref = float(np.quantile(top, 0.5)) if top.size else 0.0
-    sub = (disp[y0:y1, x0:x1] >= ref - 0.06).astype(np.uint8)
-    if sub.mean() > 0.92 or sub.mean() < 0.05: sub[:] = 1      # העומק לא מבחין – כל המלבן
-    m[y0:y1, x0:x1] = cv2.dilate(sub, np.ones((7, 7), np.uint8))
-    m[y0:y0 + max(6, (y1 - y0) // 6), x0:x1] = 1
-    return cv2.GaussianBlur(m, (0, 0), 1.5)
+    near = disp[y0:y1, x0:x1] >= ref - 0.06
+    sub = gold | bright
+    if 0.05 < near.mean() < 0.6: sub = sub | (near & (v > loc))
+    sub = sub.astype(np.uint8)
+    if sub.mean() < 0.02: sub[:] = 1                              # לא הובחן – כל המלבן
+    sub = cv2.morphologyEx(sub, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    m[y0:y1, x0:x1] = cv2.dilate(sub, np.ones((5, 5), np.uint8))
+    return cv2.GaussianBlur(m, (0, 0), 1.2)
 
 
 def rigidify(disp, static):
@@ -534,15 +545,15 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             em.draw(part, W, ts, 1 / fps, cam_at(move, max(f - 1, 0) / max(N - 1, 1), amp, shake, seed, w), cam)
         if part.any():
             col = col + cv2.GaussianBlur(part, (0, 0), 1.6) * 1.4 + cv2.GaussianBlur(part, (0, 0), 6) * 0.8
-        if lens:
+        if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אש/עשן/גצים/קרניים/אבק
+            col = col * (1 - k_st) + base * k_st
+        if lens:                     # T-470: העדשה והאוויר חלים על כל הפריים (גם על המנורה – בלי "חלון"); המיקוד לא מטשטש אותה
             import film_lens
             col = film_lens.apply(col, dwarp, ts, dur, lens, seed=seed, static=k_st[..., 0])
         col = col * vig
         if gain is None:     # T-459: שמירת החשיפה של המקור – מקדם קבוע מן הפריים הראשון (בלי "נשימת" חשיפה)
             gain = float(np.clip(src_mean / max(float(col.mean()), 1e-4), 1.0, 1.6))
         col = col * gain
-        if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אפקטים
-            col = col * (1 - k_st) + base * vig * gain * k_st
         g = rng.normal(0, 0.018, (h // 2, w // 2)).astype(np.float32)
         col = col + cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * (0.4 + 0.6 * (1 - col.mean(axis=2, keepdims=True)))
         out8 = np.clip(col * 255, 0, 255).astype(np.uint8)
