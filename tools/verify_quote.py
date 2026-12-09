@@ -489,8 +489,8 @@ def apply(root, items):
                 qf = o.get('quote_from', '')
                 if isinstance(qf, str) and re.search(r'לא\s+אומת', qf):
                     o['quote_from'] = f"ספריא ({it['result'].get('version') or 'נוסח ספריא'}) – אומת מול data/texts, {TODAY} (verify_quote)"
-                    if not o.get('url') or 'sefaria' not in o.get('url', ''):
-                        o.setdefault('url_sefaria', it['result']['url'])
+                    if not o.get('url'):   # לילה כה: url_sefaria אינו בסכמת הערכים (validate_entries) – רק url ריק מתמלא
+                        o['url'] = it['result']['url']
                     n += 1
         elif f == 'data/sources_map.json':
             for it in its:
