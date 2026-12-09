@@ -249,15 +249,15 @@ if 'lechem_hapanim' in bpy.data.objects:
         chk('loaf laid out (developed) 10 tefachim, folded 2 each side (M113)',_dev,10*T,'Menachot 11,4 "ארכן עשרה"; 11,5 (R. Meir) = Rambam Temidin 5 "וכופל טפחיים מכאן וטפחיים מכאן"')
         _ys=[v.y for v in _w]; chk('folded loaf stays within table width 6 (M113)',max(_ys)-min(_ys),6*T,'Menachot 11,5; Rambam Temidin 5')
         _bz=bpy.data.objects['bazichin']; _qz=[(_bz.matrix_world@v.co) for v in _bz.data.vertices]; _x0=(b1[0]+b2[0])/2
-        _top=[_lo.matrix_world@v.co for v in me.vertices if abs((_lo.matrix_world@v.co).y-(b1[1]+b2[1])/2)<0.5*T]
-        _zb=max(v.z for v in _top if v.z<b2[2]-7/24+0.6*T)   # inner base surface of the top loaf
-        ok=min(v.z for v in _qz)>=_zb-1e-3 and max(v.z for v in _qz)<=b2[2]+1e-3; fails+=not ok
-        print(('PASS' if ok else 'FAIL'),'bazichin sit on the top loaf inside its fold, not entering the bread (M087/M113)',round(min(v.z for v in _qz),3),'>=',round(_zb,3),'| Lev 24,7; Menachot 11,5; v32 fix')
-        _L=[v for v in _qz if v.x<_x0]; _R=[v for v in _qz if v.x>_x0]
-        ok=bool(_L) and bool(_R) and all(abs(sum(v.x for v in g)/len(g)-(_x0+sg*3.5*T))<0.05 for g,sg in ((_L,-1),(_R,1))); fails+=not ok
-        print(('PASS' if ok else 'FAIL'),'one bazach on each stack (centered over the stack, M087)','| Lev 24,7 "ונתת על המערכת"; Menachot 11,5 (Chachamim); Rambam Temidin 5 - wording not verified')
+        _lw=[_lo.matrix_world@v.co for v in me.vertices]; _gl=max(v.x for v in _lw if v.x<_x0); _gr=min(v.x for v in _lw if v.x>_x0)
+        ok=abs(min(v.z for v in _qz)-b1[2])<0.01 and max(v.z for v in _qz)<b1[2]+7/24; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'bazichin stand on their bases on the table top (M087, v60)',round(min(v.z for v in _qz),3),'~',round(b1[2],3),'| Rambam Temidin 5,2 "ve-shulayim hayu la-bezichin kedei she-yanichum al ha-shulchan"')
+        _yc=(b1[1]+b2[1])/2; _S=[v for v in _qz if v.y<_yc]; _N=[v for v in _qz if v.y>_yc]
+        ok=(bool(_S) and bool(_N) and all(_gl-1e-3<=v.x<=_gr+1e-3 for v in _qz) and abs(min(v.x for v in _S)-_gl)<0.02 and abs(max(v.x for v in _N)-_gr)<0.02
+            and max(v.y for v in _S)<min(v.y for v in _N)); fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'two bazichin in the 2-tefach gap between the stacks, one beside each stack (M087, v60)',[round(_gl,3),round(_gr,3)],'| Rambam Temidin 5,2 "ve-notnin be-tzad kol maarachah"; 5,9; Menachot 11,5 (Abba Shaul); Kesef Mishneh / Lechem Mishneh 5,2')
     q1,q2=bb('bazichin'); ok=q1[0]>=mn[0]-1e-3 and q2[0]<=mx[0]+1e-3 and q1[1]>=mn[1]-1e-3 and q2[1]<=mx[1]+1e-3; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'bazichin within the table outline (on the stacks, not past the edge)',[round(q1[0],2),round(q2[0],2)],'| Lev 24,7; Menachot 11,5 (v32: Chachamim; other view Abba Shaul - in the gap)')
+    print(('PASS' if ok else 'FAIL'),'bazichin within the table outline (not past the edge)',[round(q1[0],2),round(q2[0],2)],'| Rambam Temidin 5,2; Menachot 11,5 (v60: Rambam = Abba Shaul, in the gap; other view Chachamim - on the stacks)')
     chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
     s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,'Menachot 97a; Rambam Temidin 5,3')
     chk('bazichin: 2 bowls of levonah (each bowl with its levonah)',islands('levona'),2,'Lev 24,7; Menachot 11,5')
@@ -732,4 +732,19 @@ if bpy.data.objects.get('gefen_v59_sarigim') is not None:
     print(('PASS' if ok else 'FAIL'),'gefen leaves and hanging clusters in gold, within the trellis','| Middot 3,8 ("ale o gargir o eshkol ... ve-tole bah")')
     _m=bpy.data.materials['smoke_maarachah_T104']; ok=0.6<=_m.node_tree.nodes['Noise Texture.001'].inputs['Scale'].default_value<=0.9 and 'v59_base_density' in _m.node_tree.nodes; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'smoke column cloud noise 0.6-0.9 and lower base density (render-only)','| T-646; Avot 5,5; Yoma 21b')
+# --- v60 (סוכן א, לילה לג): שולחנות מערב הכבש (T-689), עמוד העשן מרחוק (T-676), המסיבה ובית הטבילה (T-678) ---
+if bpy.data.objects.get('shulchan_kesef_maarav_kevesh') is not None:
+    _k=bb('kevesh__m_ffffff_0.00_1.00_tex'); _ky=bb('kevesh_katan_yesod__m_ffffff_0.00_1.00_tex'); _s1=bb('shulchan_shayish_maarav_kevesh'); _s2=bb('shulchan_kesef_maarav_kevesh')
+    ok=(_s1[1][0]<_ky[0][0] and _s2[1][0]<_ky[0][0] and _k[0][1]<=_s2[0][1] and _s1[1][1]<=_k[1][1] and abs(_s1[0][2]-16.0)<0.01 and abs(_s2[0][2]-16.0)<0.01
+        and bpy.data.objects['shulchan_kesef_maarav_kevesh'].data.materials[0].name.startswith('silver') and 'marble' in bpy.data.objects['shulchan_shayish_maarav_kevesh'].data.materials[0].name)
+    fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'two tables west of the kevesh: marble (evarim) and silver (klei sharet), on the azara floor','| Shekalim 6,4; Rambam BH 2,15 (size: model assumption)')
+    _kl=bb('kelim_al_shulchan_kesef'); ok=_kl[0][0]>=_s2[0][0]-1e-3 and _kl[1][0]<=_s2[1][0]+1e-3 and _kl[0][1]>=_s2[0][1]-1e-3 and _kl[1][1]<=_s2[1][1]+1e-3 and abs(_kl[0][2]-_s2[1][2])<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'klei sharet stand on the silver table (empty vessels, no blood)','| Shekalim 6,4 "al shel kesef klei sharet"')
+    _n=bpy.data.materials['smoke_maarachah_T104'].node_tree.nodes; ok='v60_billow' in _n and abs(_n['v60_billow_map'].inputs['Scale'].default_value[2]-0.3)<1e-3 and _n['Map Range.004'].inputs['From Max'].default_value<=34.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'smoke column: large billows stretched in z, emission only low (puffs, not a column of light from afar; render-only)','| T-676; Yoma 21b; Avot 5,5')
+    _w=bb('mesiba_v60_kotlim'); _f=bb('mesiba_v60_ritzpa'); _l=bb('moked_lishka_tevila'); _m=bb('mesiba_v60_mikve')
+    ok=(_w[1][1]<=_l[1][1] and _f[1][1]>=_l[0][1] and _f[0][2]<-0.4 and _w[0][1]<103.5 and _m[1][2]<=-0.4+0.01 and len([o for o in bpy.data.objects if o.name.startswith('mesiba_v60_ner_')])>=20)
+    _ner=[o.location for o in bpy.data.objects if o.name.startswith('mesiba_v60_ner_')]; _xs=sorted({round(v.x,2) for v in _ner}); ok=ok and len(_xs)==2; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'mesiba: stairs from the NW chamber of beit ha-moked, passage under the mikdash below har ha-bayit, lamps on both sides, to beit ha-tevilah (model assumption: route, depth, size)',_xs,'| Tamid 1,1; Middot 1,9 "ve-ha-nerot dolkim mi-kan u-mi-kan"; Rambam BH 5,11 "tachat ha-mikdash kulo"')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
