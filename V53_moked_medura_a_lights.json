@@ -1,0 +1,30 @@
+{
+ "shot": "V53_moked_medura_a",
+ "w": 1280,
+ "h": 720,
+ "lens": 22.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.4839,
+   "v": 0.5761,
+   "z": 19.003,
+   "wu": 0.0441,
+   "visible": true,
+   "blocker": ""
+  },
+  {
+   "name": "fire__moked_glow",
+   "kind": "medurat_moked_petach",
+   "rel": 0.35,
+   "u": 0.5053,
+   "v": 0.5059,
+   "z": 16.107,
+   "wu": 0.0862,
+   "visible": true,
+   "blocker": ""
+  }
+ ]
+}

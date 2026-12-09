@@ -1,0 +1,30 @@
+{
+ "shot": "V53_kitot_wide",
+ "w": 1280,
+ "h": 720,
+ "lens": 20.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.3321,
+   "v": 0.0761,
+   "z": 31.273,
+   "wu": 0.029,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "fire__moked_glow",
+   "kind": "medurat_moked_petach",
+   "rel": 0.35,
+   "u": 0.3791,
+   "v": 0.0231,
+   "z": 30.409,
+   "wu": 0.0168,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  }
+ ]
+}

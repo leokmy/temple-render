@@ -1,0 +1,52 @@
+[
+ {
+  "file": "V53_moked_medura_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 66.7,
+  "clipped": 0.0,
+  "crushed": 12.85,
+  "std": 66.7,
+  "levels": 58,
+  "black_corners": [
+   "tl",
+   "bl"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 12.8%",
+   "פינה שחורה: tl,bl"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V53_moked_medura_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

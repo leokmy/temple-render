@@ -1,0 +1,30 @@
+{
+ "shot": "V53_kitot_E_back",
+ "w": 1280,
+ "h": 720,
+ "lens": 30.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.9965,
+   "v": 0.3277,
+   "z": 103.623,
+   "wu": 0.1096,
+   "visible": false,
+   "blocker": "bayit__m_ffffff_0.00_0.60_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 1.0092,
+   "v": 0.3223,
+   "z": 90.782,
+   "wu": 0.0321,
+   "visible": false,
+   "blocker": "bayit__m_ffffff_0.00_0.60_tex"
+  }
+ ]
+}
