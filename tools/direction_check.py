@@ -462,7 +462,7 @@ def check_data(reg, bounds, root=ROOT):
             res.append(dict(layer='נתונים', status='OK' if ok else 'FAIL', fact='R02', subject='שחיטת תמיד של שחר – קרן צפונית מערבית',
                             claim='%s %s' % ('צפון' if s['pos'][1] > ac[1] else 'דרום', 'מערב' if s['pos'][0] < ac[0] else 'מזרח'), binding='צפון מערב',
                             where='data/avoda_path.json', text='תחנת השחיטה ב-(%.1f, %.1f), מרכז המזבח (%.1f, %.1f)' % (s['pos'][0], s['pos'][1], ac[0], ac[1]),
-                            source='תמיד ד,א (לשון לא אומתה בסבב זה)', pending=None))
+                            source='תמיד ד,א (לשון אומתה – lashon_verified)', pending=None))
     return res
 
 

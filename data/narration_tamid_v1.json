@@ -571,8 +571,8 @@
    "sources": [
     {
      "ref": "תמיד ז,ג",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
     },
     {
      "ref": "יומא לג,א (אביי)",
@@ -588,18 +588,41 @@
    "station": 25,
    "key": "nesachim",
    "sentence": 1,
-   "text": "הכהן שוחה לנסך את היין; הסגן מניף בסודרים, ובן ארזא מקיש בצלצל.",
-   "words": 12,
+   "text": "שוחה לנסך; הסגן מניף בסודרים, ובן ארזא מקיש בצלצל.",
+   "words": 9,
    "source": "תמיד ז,ג",
    "sources": [
     {
      "ref": "תמיד ז,ג",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
     }
    ],
    "entry_id": "mizbeach",
    "cue": "ניסוך היין"
+  },
+  {
+   "task": "T-323",
+   "station": 25,
+   "key": "nesachim",
+   "sentence": 2,
+   "text": "לנסכים עולה וחוזר על עקביו, שלא כדרך העולים.",
+   "words": 8,
+   "source": "זבחים ו,ג; תמיד ז,ג",
+   "sources": [
+    {
+     "ref": "זבחים ו,ג",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2252"
+    },
+    {
+     "ref": "תמיד ז,ג",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
+    }
+   ],
+   "entry_id": "kevesh",
+   "cue": "חוזר על עקביו"
   },
   {
    "task": "T-234",
@@ -612,8 +635,8 @@
    "sources": [
     {
      "ref": "תמיד ז,ג",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
     },
     {
      "ref": "תמיד ז,ד",
@@ -635,8 +658,8 @@
    "sources": [
     {
      "ref": "תמיד ז,ג",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
     }
    ],
    "entry_id": "duchan",
