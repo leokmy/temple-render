@@ -74,9 +74,13 @@
   "Proverbs",
   "Psalms",
   "Rambam_on_Mishnah_Middot",
+  "Rambam_on_Mishnah_Tamid",
   "Ramban_on_Exodus",
   "Rashi_on_Exodus",
+  "Rashi_on_Menachot",
   "Rashi_on_Numbers",
+  "Rashi_on_Yoma",
+  "Rashi_on_Zevachim",
   "Rosh_Hashanah",
   "Sanhedrin",
   "Shabbat",
@@ -86,6 +90,8 @@
   "Taanit",
   "Tamid",
   "Tosafot_Yom_Tov_on_Mishnah_Middot",
+  "Tosafot_Yom_Tov_on_Mishnah_Tamid",
+  "Tosafot_on_Sukkah",
   "Yachin_on_Mishnah_Shekalim",
   "Yachin_on_Mishnah_Tamid",
   "Yoma",
@@ -96,32 +102,32 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1054,
+  "אומת": 1061,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 123,
   "אין מראה מקום מזוהה": 2,
   "זוהר – ממלכת הזוהר": 12,
-  "דומה (שינויי נוסח)": 4,
+  "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 81,
+  "אומת": 87,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 12,
-  "דומה (שינויי נוסח)": 4,
+  "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1
  },
- "single_needed": 5,
+ "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 685,
+   "אומת": 692,
    "זוהר – אומת": 88,
    "אומת (כתיב)": 65,
    "אין מראה מקום מזוהה": 2,
    "זוהר – ממלכת הזוהר": 12,
-   "דומה (שינויי נוסח)": 3,
+   "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
@@ -2801,6 +2807,47 @@
     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/chatzotzrot.json",
+   "path": "chain/14/quote_short",
+   "ref": "תוספות סוכה נד,א",
+   "quote": "ועוד משמע שבראשי פרקים היו תוקעין כדאשכחן בסוף מסכת תמיד גבי שיר של תמיד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Sukkah.54a",
+    "url": "https://www.sefaria.org/Tosafot_on_Sukkah.54a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/chatzotzrot.json",
+   "path": "chain/15/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ז",
+   "quote": "הקיש זה בצלצל ותקעו אלו בחצוצרות ודברו הלוים בשיר. הגיעו לפרק תקעו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ז"
+   }
+  },
+  {
+   "file": "entries/chatzotzrot.json",
+   "path": "chain/16/quote_short",
+   "ref": "תפארת ישראל (יכין), תמיד ז,ג",
+   "quote": "ולרמב\"ם בכל התחלת פרק תקעו. וכן כתבו התוס' ... ולר\"ב כאן בסוף כל פרק תקעו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
     "kind": "פרשן"
    }
   },
@@ -5500,7 +5547,35 @@
   },
   {
    "file": "entries/kiyor.json",
+   "path": "chain/8/quote_short",
+   "ref": "רש\"י, יומא לז,א; זבחים נט,א",
+   "quote": "גלגל לשקעו בו בבור שיהו מימיו מחוברים למימי הכיור ואי לא הוו מיפסלי בלינה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.37a",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.37a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/kiyor.json",
    "path": "chain/9/quote_short",
+   "ref": "רש\"י זבחים נט,א",
+   "quote": "משוך קימעא - מזוית המזבח ולדרום נמצא שאינו כנגד המזבח כלל אלא כבין אהל מועד ולמזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.59a",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.59a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/kiyor.json",
+   "path": "chain/10/quote_short",
    "ref": "בית הבחירה ג,יח",
    "quote": "הָיוּ לוֹ שְׁנֵים עָשָׂר דַּד",
    "result": {
@@ -5826,6 +5901,20 @@
   {
    "file": "entries/kohanim_yechefim.json",
    "path": "chain/7/quote_short",
+   "ref": "ר' עובדיה מברטנורא, שקלים ה,א",
+   "quote": "לפי שהכהנים הולכים יחפים על הרצפה ואוכלין בשר הרבה ושותין מים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/kohanim_yechefim.json",
+   "path": "chain/8/quote_short",
    "ref": "בית הבחירה ז,ב",
    "quote": "לא יכנס אדם להר הבית במקלו או במנעל שברגליו",
    "result": {
@@ -5838,7 +5927,7 @@
   },
   {
    "file": "entries/kohanim_yechefim.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "כלי המקדש י,ו",
    "quote": "מלמד שלא יהיה דבר חוצץ בין בשרו לבגדים",
    "result": {
@@ -5851,7 +5940,7 @@
   },
   {
    "file": "entries/kohanim_yechefim.json",
-   "path": "chain/9/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "כלי המקדש י,ח",
    "quote": "כרך על בשרו בגד שלא במקום בגדים כגון שכרכו על אצבעו או על עקבו",
    "result": {
@@ -5864,7 +5953,7 @@
   },
   {
    "file": "entries/kohanim_yechefim.json",
-   "path": "chain/10/quote_short",
+   "path": "chain/11/quote_short",
    "ref": "תמידין ומוספין ו,ג",
    "quote": "ואף על פי שהמלח חוצץ בין רגליהם ובין הכבש הואיל ואין ההולכה הזאת עבודה אינן חוששין",
    "result": {
@@ -5877,7 +5966,7 @@
   },
   {
    "file": "entries/kohanim_yechefim.json",
-   "path": "chain/11/quote_short",
+   "path": "chain/12/quote_short",
    "ref": "רמב\"ם ביאת מקדש ה,יז",
    "quote": "ואם היה דבר חוצץ בינו ובין הקרקע כגון שעמד על גבי כלים או בהמה או על רגלי חברו פסל",
    "result": {
@@ -6489,6 +6578,20 @@
     "url": "https://www.sefaria.org/Exodus.20.23?lang=he",
     "version": "Miqra according to the Masorah",
     "matched_ref": "שמות כ,כג"
+   }
+  },
+  {
+   "file": "entries/kvashim_ketanim.json",
+   "path": "chain/4/quote_short",
+   "ref": "רש\"י זבחים סב,ב",
+   "quote": "אותו שפונין בו לסובב יצא במזרחו של כבש לימין ... והפונה ליסוד יוצא למערבו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.62b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.62b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
    }
   },
   {
@@ -7328,6 +7431,20 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ב"
+   }
+  },
+  {
+   "file": "entries/machta.json",
+   "path": "chain/6/quote_short",
+   "ref": "רש\"י יומא מד,ב; ברטנורא תמיד ה,ה",
+   "quote": "כשמערה של ארבעת קבין לתוך של שלשה מתפזר לו קב גחלים הוא מכבדו לתוך אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.44b",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.44b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
    }
   },
   {
@@ -9723,37 +9840,6 @@
    }
   },
   {
-   "file": "entries/shir_shel_yom.json",
-   "path": "sources_checked/8/quote_short",
-   "ref": "תפארת ישראל (יכין) על משנה תמיד ז,ג – \"הגיעו לפרק תקעו\"",
-   "quote": "ולרמב\"ם בכל התחלת פרק תקעו. וכן כתבו התוס' [סוכה נ\"ד א']. ולר\"ב כאן בסוף כל פרק תקעו",
-   "result": {
-    "status": "דומה (שינויי נוסח)",
-    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
-    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
-    "version": "Mishnah, ed. Romm, Vilna 1913",
-    "parshan": "תפארת ישראל",
-    "needed": [
-     "Boaz_on_Mishnah_Tamid.7.3"
-    ],
-    "kind": "פרשן"
-   }
-  },
-  {
-   "file": "entries/shir_shel_yom.json",
-   "path": "sources_checked/9/quote_short",
-   "ref": "ר' עובדיה מברטנורא, תמיד ז,ג",
-   "quote": "הגיעו לפרק. לסוף פרשה",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
-    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
-    "version": "Torat-Emet",
-    "parshan": "ברטנורא",
-    "kind": "פרשן"
-   }
-  },
-  {
    "file": "entries/shitin.json",
    "path": "segula/items/0/quote_short",
    "ref": "בבלי סוכה מט,א",
@@ -10346,26 +10432,6 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם בית הבחירה ב,טו"
-   }
-  },
-  {
-   "file": "entries/shulchanot_hakevesh.json",
-   "path": "sources_checked/3/quote_short",
-   "ref": "תפארת ישראל (יכין) על משנה שקלים ו,ד",
-   "quote": "שמנה של שיש, כדי שיקרר הבשר שיניחו עליו, ולא יסריח",
-   "result": {
-    "status": "דומה (שינויי נוסח)",
-    "sefaria": "Yachin_on_Mishnah_Shekalim.6.4",
-    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Shekalim.6.4?lang=he",
-    "version": "Mishnah, ed. Romm, Vilna 1913",
-    "parshan": "תפארת ישראל",
-    "needed": [
-     "Boaz_on_Mishnah_Shekalim.6.4",
-     "Tosafot_Yom_Tov_on_Mishnah_Shekalim.6.4",
-     "Melekhet_Shlomo_on_Mishnah_Shekalim.6.4",
-     "Rambam_on_Mishnah_Shekalim.6.4"
-    ],
-    "kind": "פרשן"
    }
   },
   {
