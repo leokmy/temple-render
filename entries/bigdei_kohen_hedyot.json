@@ -178,11 +178,7 @@
   "kiyor",
   "shaar_nikanor",
   "duchan",
-  {
-   "id": "bigdei_kohen_gadol",
-   "title": "בגדי כהן גדול",
-   "status": "מתוכנן"
-  },
+  "bigdei_kohen_gadol",
   "avnet",
   "lishkat_hagazit",
   "kohanim_yechefim"

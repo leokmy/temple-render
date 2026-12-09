@@ -253,11 +253,7 @@
   "payis",
   "nisuch_hamayim",
   "lishchot_haazara",
-  {
-   "id": "bigdei_kohen_gadol",
-   "title": "בגדי כהן גדול",
-   "status": "מתוכנן"
-  },
+  "bigdei_kohen_gadol",
   {
    "id": "avodat_yom_hakippurim",
    "title": "עבודת יום הכיפורים",

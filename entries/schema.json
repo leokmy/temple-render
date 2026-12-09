@@ -64,6 +64,7 @@
           "paraphrase": {"type": ["string", "null"], "description": "סיכום בלשוננו (לא ציטוט) כשאין מקור פתוח לאימות הלשון"},
           "paraphrase_note": {"type": ["string", "null"], "description": "הסבר למה זו פרפרזה ולא ציטוט"},
           "quote_prev": {"type": ["string", "null"], "description": "T-482: תיעוד הנוסח הקודם של quote_short לפני שתוקן לפי data/texts (T-399) – לא מוצג בסיור"},
+          "refs_verified": {"type": "array", "description": "T-619/T-623 (סוכן ג, לילה ל; נוסף לסכמה בלילה לא, סוכן ד): כמה ציטוטים מאומתים לשורה אחת – ref, quote (עד 25 מילים), url", "items": {"type": "object", "additionalProperties": false, "required": ["ref", "quote"], "properties": {"ref": {"type": "string"}, "quote": {"type": "string"}, "url": {"type": ["string", "null"]}, "note": {"type": ["string", "null"]}}}},
           "point": {"type": "string", "description": "שורה אחת"},
           "url": {"type": ["string", "null"]}
         }
