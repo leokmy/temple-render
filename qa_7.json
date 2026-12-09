@@ -1,0 +1,90 @@
+[
+ {
+  "file": "TF_01_moked_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 80.4,
+  "clipped": 0.01,
+  "crushed": 1.4,
+  "std": 50.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_01_moked_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.02,
+  "crushed": 99.98,
+  "std": 3.5,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "TF_25_nesachim_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 117.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 43.1,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_25_nesachim_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.4,
+  "clipped": 0.17,
+  "crushed": 99.83,
+  "std": 10.6,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 99.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

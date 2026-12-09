@@ -1,0 +1,93 @@
+[
+ {
+  "file": "V51_shechita_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.7,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 28.8,
+  "levels": 60,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_shechita_north_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 20.9,
+  "clipped": 8.19,
+  "crushed": 91.81,
+  "std": 69.9,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (21)",
+   "פיקסלים שרופים 8.2%",
+   "פיקסלים שחורים 91.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V52_birkat_back.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.6,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 27.0,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V52_birkat_back_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 3.5,
+  "clipped": 1.37,
+  "crushed": 98.63,
+  "std": 29.6,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (4)",
+   "פיקסלים שחורים 98.6%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 1.4%"
+  ],
+  "ok": false
+ }
+]

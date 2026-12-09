@@ -1,0 +1,48 @@
+[
+ {
+  "file": "TF_04_kiyor1_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 124.4,
+  "clipped": 0.0,
+  "crushed": 2.18,
+  "std": 40.4,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_04_kiyor1_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 5.3,
+  "clipped": 2.08,
+  "crushed": 97.92,
+  "std": 36.4,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (5)",
+   "פיקסלים שחורים 97.9%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 2.1%"
+  ],
+  "ok": false
+ }
+]

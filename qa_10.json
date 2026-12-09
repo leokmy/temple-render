@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V51_payis_high_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.5,
+  "clipped": 0.24,
+  "crushed": 0.0,
+  "std": 51.7,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_payis_high_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 56.6,
+  "clipped": 22.2,
+  "crushed": 77.8,
+  "std": 106.0,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "פיקסלים שרופים 22.2%",
+   "פיקסלים שחורים 77.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

@@ -1,0 +1,93 @@
+[
+ {
+  "file": "TF_20_maalot_v52_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 121.4,
+  "clipped": 0.0,
+  "crushed": 0.14,
+  "std": 63.2,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_20_maalot_v52_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 7.1,
+  "clipped": 2.77,
+  "crushed": 97.23,
+  "std": 41.8,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (7)",
+   "פיקסלים שחורים 97.2%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 2.8%"
+  ],
+  "ok": false
+ },
+ {
+  "file": "V51_shir_hisht_gate.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 137.0,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 53.9,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_shir_hisht_gate_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 16.2,
+  "clipped": 6.36,
+  "crushed": 93.64,
+  "std": 62.2,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (16)",
+   "פיקסלים שרופים 6.4%",
+   "פיקסלים שחורים 93.6%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

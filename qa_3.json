@@ -1,0 +1,92 @@
+[
+ {
+  "file": "V51_K_kevesh.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 44.7,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_K_kevesh_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 7.9,
+  "clipped": 3.09,
+  "crushed": 96.91,
+  "std": 44.1,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (8)",
+   "פיקסלים שרופים 3.1%",
+   "פיקסלים שחורים 96.9%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V52_birkat_far.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 134.7,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 55.6,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V52_birkat_far_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 8.9,
+  "clipped": 3.5,
+  "crushed": 96.5,
+  "std": 46.9,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (9)",
+   "פיקסלים שרופים 3.5%",
+   "פיקסלים שחורים 96.5%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
