@@ -211,7 +211,8 @@ for k, s in enumerate(st, 1):
         lines = [('%d. %s' % (s['n'], s['title']), 34, 255, 0.2)] + [(t, 21, 225, 0.05) for t in wrap(' '.join(x for x in re.split(r'(?<=\.)\s+', s['what']) if not x.startswith('במודל')))]   # T-389: הערת הפקה אינה מוצגת + [(' · '.join(tamid) + ' (לשון המשנה במילים שלנו – לא אומתה)', 17, 200, 0.05)]
         text_img(lines, O + '/t%02d.png' % k)
     lut = f"lut3d=file='{LUT}'," if LUT else ''
-    z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={W*2}:{H*2},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
+    SC = 1.5 if c else 2   # T-430: שלוש שכבות – הגדלה 1.5 (מהירות; מכולה של 2 מעבדים)
+    z = lambda inp, lab, z0, dz, px: (f"[{inp}]{lut}scale={int(W*SC)}:{int(H*SC)},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]")
     fc = ';'.join([z(0, 'A', 1.0, 0.06, -20), z(1, 'B', 1.03, 0.04, 20),
                    f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.40)/0.30)))+B*min(1,max(0,(N/{n}-0.40)/0.30))'[v]",
                    f'[2]format=rgba,fade=in:st=0.3:d=0.5:alpha=1,fade=out:st={seg-0.7}:d=0.5:alpha=1[t]', '[v][t]overlay,format=yuv420p'])
@@ -226,7 +227,8 @@ for k, s in enumerate(st, 1):
     if A.reuse and os.path.exists(out) and os.path.getsize(out) > 1000:   # מכונה איטית – קטע שכבר נבנה בהרצה קודמת
         segs.append((out, seg)); continue
     run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-loop', '1', '-i', a, '-loop', '1', '-i', b, '-loop', '1', '-i', O + '/t%02d.png' % k,
-         *(['-loop', '1', '-i', c] if c else []), '-filter_complex', fc, '-t', str(seg), '-r', str(FPS), out])
+         *(['-loop', '1', '-i', c] if c else []), '-filter_complex', fc, '-t', str(seg), '-r', str(FPS),
+         *(['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18'] if c else []), out])
     segs.append((out, seg))
 # שרשור עם xfade
 ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][1]
