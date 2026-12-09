@@ -698,4 +698,13 @@ if bpy.data.objects.get('yashen_perach_1_kafal') is not None:
     print(('PASS' if ok else 'FAIL'),'sleepers\' heads covered by a fold of their own garment (no face)',len(_rs),'| Tamid 1,1 ("u-mitkasin bi-ksut atzman")')
     _fm=bpy.data.objects['fire__moked_medura_flames'].data.materials[0]; ok=_fm.name=='moked_medura_flame_v56' and any(n.type=='BSDF_TRANSPARENT' for n in _fm.node_tree.nodes); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'moked flames: gradient emission with transparent tip (not white spikes)',_fm.name,'| T-584 (render fix; Tamid 1,1)')
+# --- v57 (T-621, סוכן א, לילה ל): הטבלא של מפתחות העזרה בבית המוקד (M146) ---
+if bpy.data.objects.get('moked_tavla_maftechot') is not None:
+    mn,mx=bb('moked_tavla_maftechot'); chk('moked tavla maftechot x (amah)',mx[0]-mn[0],1,'Middot 1,9 (M146)'); chk('moked tavla maftechot y (amah)',mx[1]-mn[1],1,'Middot 1,9 (M146)')
+    _b1,_b2=bb('moked_tavla_bor'); _r1,_r2=bb('moked_rovdin')
+    _keys=[o for o in bpy.data.objects if o.name.startswith('moked_maftechot_')]
+    ok=abs(mx[2]-16.51)<0.05 and abs((_b2[0]-_b1[0])-1.12)<0.02 and _b1[2]<mn[2] and bpy.data.objects.get('moked_tavla_tabaat') is not None and bpy.data.objects.get('moked_tavla_shalshelet') is not None and len(_keys)>=2 and all(bb(k.name)[1][2]<mn[2] for k in _keys) and mx[1]<_r1[1]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'moked tavla at the trakklin floor with fixed ring, pit below, chain and keys hanging in it',len(_keys),'| Middot 1,9 ("ve-shalshelet she-ha-maftechot hayu tluyot bah"); Tamid 1,1')
+    ok=all(bpy.data.objects[n].hide_render for n in bpy.data.objects.keys() if n.startswith(('tavla_open_v57_','nisuch_v57_'))); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'v57 shot-only states (tavla open, nisuch) hidden by default','| T-621 / T-614')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

@@ -1,0 +1,90 @@
+[
+{
+"name": "V57_tavla_open",
+"loc": [
+-168.95,
+124.35,
+17.95
+],
+"target": [
+-170.05,
+123.25,
+15.95
+],
+"lens": 24,
+"scene_time": "night",
+"exposure": 2.2,
+"lamps_state": "before",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"lights": true,
+"hide": [
+"yashen_tavla_",
+"moked_tavla_maftechot",
+"moked_tavla_tabaat"
+],
+"show": [
+"tavla_open_v57_"
+],
+"note": "v57 (T-621): \"הגביה את הטבלא בטבעת ונטל את המפתחות מן השלשלת\" (מידות א,ט) – הטבלא של שיש מוגבהת, המקום אמה על אמה, השלשלת והמפתחות – לאור אבוקה (תמיד א,א \"ומפתחות העזרה בידם\")"
+},
+{
+"name": "V57_tavla_yashen",
+"loc": [
+-164.6,
+123.9,
+20.2
+],
+"target": [
+-170.6,
+123.1,
+16.6
+],
+"lens": 24,
+"scene_time": "night",
+"exposure": 4.4,
+"lamps_state": "before",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"lights": true,
+"note": "v57 (T-621): \"החזיר את המפתחות לשלשלת ואת הטבלא למקומה, נתן כסותו עליה, ישן לו\" (מידות א,ט) – הכהן ישן על הטבלא בין פרחי הכהונה לרובד הזקנים"
+},
+{
+"name": "V57_nisuch_yayin",
+"loc": [
+-83.7,
+27.3,
+27.3
+],
+"target": [
+-83.1,
+22.2,
+25.3
+],
+"lens": 40,
+"scene_time": "morning",
+"depth": true,
+"masks": [
+"kohanim"
+],
+"show": [
+"nisuch_v57_"
+],
+"figures": [
+{
+"coll": "kohen_omed",
+"loc": [
+-82.72,
+22.86,
+24.833
+],
+"rot": -45
+}
+],
+"note": "v57 (T-614): ניסוך היין בספל המזרחי בקרן הדרומית-מערבית – כהן מגבו, יין כהה ועמום (סוכה ד,ט \"מזרחי של יין\"; רמב\"ם תמידין ומוספין י,ז; תמיד ז,ג)"
+}
+]
