@@ -50,9 +50,18 @@ bm = bmesh.new()
 vs0 = [bm.verts.new(inv @ Vector((x, Y0, z))) for x, z in prof]
 vs1 = [bm.verts.new(inv @ Vector((x, Y1, z))) for x, z in prof]
 n = len(prof)
-bm.faces.new(vs0[::-1]); bm.faces.new(vs1)            # צדדים (פני דרום/צפון)
+# צדדים (פני דרום/צפון): עמודה מלבנית מתחת לכל מדרך – לא n-gon קעור אחד (Cycles פירק אותו למשולשים שגויים: כתם שחור, ריצה 48333209426)
+for vs, yy, flip in ((vs0, Y0, True), (vs1, Y1, False)):
+    for k in range(1, N + 1):
+        a, b = vs[2 * k - 1], vs[2 * k]                  # שתי פינות המדרך k (מזרח, מערב)
+        xa = prof[2 * k - 1][0]; xb = prof[2 * k][0]
+        ba = vs[0] if k == 1 else bm.verts.new(inv @ Vector((xa, yy, Z0)))
+        bb_ = vs[-1] if k == N else bm.verts.new(inv @ Vector((xb, yy, Z0)))
+        q = (ba, a, b, bb_)
+        bm.faces.new(q[::-1] if flip else q)
 for i in range(n - 1):                                 # מדרכים, זקפים ופני מערב – בלי פאה תחתונה
     bm.faces.new((vs0[i], vs0[i + 1], vs1[i + 1], vs1[i]))
+bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
 me = o.data
 bm.to_mesh(me); bm.free(); me.update()

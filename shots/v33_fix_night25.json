@@ -1,0 +1,1035 @@
+[
+ {
+  "name": "V52_birkat_back",
+  "loc": [
+   -111.8,
+   45.0,
+   28.5
+  ],
+  "target": [
+   -70.0,
+   45.0,
+   14.0
+  ],
+  "lens": 22,
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     37.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     39.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     41.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     43.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     46.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     48.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     50.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     52.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     38.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     40.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     42.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     47.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     49.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     51.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     39.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     41.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     48.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     50.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   }
+  ],
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "note": "T-521/T-491: מגבם, מפתח האולם; שלוש שורות על מעלות צרות (רמב\"ם בית הבחירה ו,ד), ידיים מעל הראש (רמב\"ם תפילה יד,ט–י), פנים מזרחה אל העם (יד,ג)",
+  "station": "birkat_kohanim"
+ },
+ {
+  "name": "V52_birkat_back_low",
+  "loc": [
+   -111.0,
+   42.0,
+   24.6
+  ],
+  "target": [
+   -85.0,
+   47.0,
+   20.5
+  ],
+  "lens": 26,
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     37.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     39.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     41.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     43.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     46.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     48.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     50.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     52.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     38.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     40.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     42.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     47.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     49.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     51.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     39.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     41.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     48.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     50.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   }
+  ],
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "station": "birkat_kohanim"
+ },
+ {
+  "name": "V52_birkat_side",
+  "loc": [
+   -99.0,
+   66.0,
+   21.0
+  ],
+  "target": [
+   -106.0,
+   45.0,
+   19.6
+  ],
+  "lens": 32,
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     37.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     39.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     41.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     43.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     46.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     48.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     50.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     52.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     38.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     40.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     42.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     47.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     49.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     51.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     39.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     41.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     48.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     50.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   }
+  ],
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "note": "מצפון: הפרופיל של 12 המעלות (רום ושלח חצי אמה) והשורות",
+  "station": "birkat_kohanim"
+ },
+ {
+  "name": "V52_birkat_far",
+  "loc": [
+   -70.0,
+   75.0,
+   26.0
+  ],
+  "target": [
+   -104.0,
+   45.0,
+   20.5
+  ],
+  "lens": 35,
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     37.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     39.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     41.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     43.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     46.2,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     48.4,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     50.6,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -104.42,
+     52.8,
+     17.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     38.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     40.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     42.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     47.3,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     49.5,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.92,
+     51.7,
+     19.0
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     39.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     41.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     48.4,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -107.42,
+     50.6,
+     20.5
+    ],
+    "rot": 90,
+    "pose": "birkat"
+   }
+  ],
+  "scene_time": "morning",
+  "lamps_state": "7of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "station": "birkat_kohanim"
+ },
+ {
+  "name": "TF_20_maalot_v52_a",
+  "loc": [
+   -88.0,
+   54.0,
+   19.6
+  ],
+  "target": [
+   -106.0,
+   42.0,
+   20.0
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "lamps_state": "5of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "figures": [
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -103.58,
+     41.0,
+     17.0
+    ],
+    "rot": -90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.08,
+     44.5,
+     18.5
+    ],
+    "rot": -90
+   },
+   {
+    "coll": "kohen_machta",
+    "loc": [
+     -106.58,
+     47.5,
+     20.0
+    ],
+    "rot": -90
+   }
+  ],
+  "note": "T-521: עולים במעלות האולם (תמיד ו,א) – מעלות צרות, ובין המזבח למעלות רצפה ישרה 16",
+  "station": "maalot"
+ },
+ {
+  "name": "TF_20_maalot_v52_b",
+  "loc": [
+   -92.0,
+   30.0,
+   22.5
+  ],
+  "target": [
+   -106.0,
+   47.0,
+   19.5
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "lamps_state": "5of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "hide": [
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps"
+  ],
+  "figures": [
+   {
+    "coll": "kohen_levona",
+    "loc": [
+     -103.58,
+     41.0,
+     17.0
+    ],
+    "rot": -90
+   },
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -105.08,
+     44.5,
+     18.5
+    ],
+    "rot": -90
+   },
+   {
+    "coll": "kohen_machta",
+    "loc": [
+     -106.58,
+     47.5,
+     20.0
+    ],
+    "rot": -90
+   }
+  ],
+  "station": "maalot"
+ },
+ {
+  "name": "V52_maalot_profile",
+  "loc": [
+   -90.0,
+   100.0,
+   22.0
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   18.0
+  ],
+  "lens": 26,
+  "scene_time": "morning",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "note": "T-520: מן הצפון – המזבח, 16 אמה רצפה ישרה, 12 המעלות והאולם",
+  "station": "maalot"
+ },
+ {
+  "name": "V51_shir_hisht_gate",
+  "loc": [
+   -14.0,
+   45.0,
+   21.5
+  ],
+  "target": [
+   -60.0,
+   45.0,
+   16.0
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "model_min": "v51",
+  "station": "shir",
+  "lamps_state": "7of7",
+  "show": [
+   "yisrael_hisht_"
+  ],
+  "hide": [
+   "yisrael_am_"
+  ],
+  "src_shot": "V51_shir_hisht_gate",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "_from": "shots/v32_live_night24.json (v51) – רינדור מחדש על v52",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_ULAM_full_a",
+  "loc": [
+   -48,
+   12,
+   38
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 28,
+  "frame": 9500,
+  "fix_T261": "v38: הוזזה דרומה – עמוד העשן הסתיר את מרכז הפריים (shot_audit 15)",
+  "src_shot": "V49_ULAM_full_a",
+  "model_min": "v51",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51",
+  "_from": "shots/v32_live_night24.json (v51) – רינדור מחדש על v52",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ }
+]
