@@ -47,33 +47,33 @@
   "Zevachim"
  ],
  "summary": {
-  "אומת": 478,
-  "לא נמצא": 28,
+  "אומת": 482,
+  "לא נמצא": 27,
   "פרשן – לא נבדק": 108,
   "אין מראה מקום מזוהה": 9,
   "אומת (כתיב)": 115,
-  "דומה (שינויי נוסח)": 41,
+  "דומה (שינויי נוסח)": 38,
   "אין טקסט": 3,
   "נמצא במקום אחר": 2,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "by_source": {
   "entries": {
-   "אומת": 284,
+   "אומת": 287,
    "לא נמצא": 18,
    "פרשן – לא נבדק": 107,
    "אין מראה מקום מזוהה": 5,
-   "אומת (כתיב)": 60,
-   "דומה (שינויי נוסח)": 24,
+   "אומת (כתיב)": 58,
+   "דומה (שינויי נוסח)": 23,
    "אין טקסט": 3,
    "נמצא במקום אחר": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 194,
-   "אומת (כתיב)": 55,
-   "דומה (שינויי נוסח)": 17,
-   "לא נמצא": 10,
+   "אומת": 195,
+   "אומת (כתיב)": 57,
+   "לא נמצא": 9,
    "נמצא במקום אחר": 1,
+   "דומה (שינויי נוסח)": 15,
    "פרשן – לא נבדק": 1,
    "אומת בפרק (מספור הלכה שונה)": 2,
    "אין מראה מקום מזוהה": 4
@@ -115,7 +115,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Kelim.17.10",
     "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים יז,י"
    }
   },
@@ -128,7 +128,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -295,7 +295,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -308,7 +308,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -321,7 +321,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,א"
    }
   },
@@ -334,7 +334,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב – נוסח"
    }
   },
@@ -404,7 +404,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ה"
    }
   },
@@ -414,10 +414,10 @@
    "ref": "מידות ה,ב",
    "quote": "מן הננסין לכתל העזרה - שמונה אמות",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.5.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ב"
    }
   },
@@ -430,7 +430,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.5.1",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ה,א"
    }
   },
@@ -443,7 +443,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Pesachim.5.9",
     "url": "https://www.sefaria.org/Mishnah_Pesachim.5.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "פסחים ה,ט"
    }
   },
@@ -456,7 +456,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -500,7 +500,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,א"
    }
   },
@@ -513,7 +513,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -526,7 +526,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -539,7 +539,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ו"
    }
   },
@@ -552,7 +552,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ו"
    }
   },
@@ -565,7 +565,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ז"
    }
   },
@@ -578,7 +578,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.8",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ח"
    }
   },
@@ -591,7 +591,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.9",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ט"
    }
   },
@@ -700,7 +700,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -713,7 +713,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -726,7 +726,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.5",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ה"
    }
   },
@@ -739,7 +739,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.6",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ו"
    }
   },
@@ -879,7 +879,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,א"
    }
   },
@@ -892,7 +892,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ב"
    }
   },
@@ -905,7 +905,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
    }
   },
@@ -958,7 +958,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -971,7 +971,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -984,7 +984,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -997,7 +997,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -1010,7 +1010,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.4",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ד"
    }
   },
@@ -1023,7 +1023,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Sukkah.5.4",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ד"
    }
   },
@@ -1132,7 +1132,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.5",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ה"
    }
   },
@@ -1145,7 +1145,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.5",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ה"
    }
   },
@@ -1158,7 +1158,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -1272,7 +1272,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -1285,7 +1285,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו"
    }
   },
@@ -1298,7 +1298,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -1311,7 +1311,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -1578,7 +1578,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -1591,7 +1591,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -1604,7 +1604,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -1617,7 +1617,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -1630,7 +1630,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -1643,7 +1643,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Sukkah.5.2",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ב"
    }
   },
@@ -1656,7 +1656,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Sukkah.5.4",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ד"
    }
   },
@@ -1669,7 +1669,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Kelim.1.8",
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
    }
   },
@@ -1691,7 +1691,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ג"
    }
   },
@@ -1704,7 +1704,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,א"
    }
   },
@@ -1714,10 +1714,10 @@
    "ref": "מידות ב,ג",
    "quote": "לפנים ממנו - סורג, גבוה עשרה טפחים. ושלש עשרה פרצות היו שם, שפרצום מלכי יון.",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -1730,7 +1730,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -1743,7 +1743,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Kelim.1.8",
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
    }
   },
@@ -1787,7 +1787,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -1800,7 +1800,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -1813,7 +1813,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -1974,7 +1974,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -1987,7 +1987,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -2000,7 +2000,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -2013,7 +2013,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.4.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ג"
    }
   },
@@ -2026,7 +2026,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ו"
    }
   },
@@ -2039,7 +2039,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ז"
    }
   },
@@ -2052,7 +2052,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Kelim.1.9",
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים א,ט"
    }
   },
@@ -2087,7 +2087,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -2153,7 +2153,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -2166,7 +2166,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.6.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,ב–ג"
    }
   },
@@ -2179,7 +2179,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.2.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ד"
    }
   },
@@ -2218,7 +2218,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ו,ג"
    }
   },
@@ -2231,7 +2231,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ד"
    }
   },
@@ -2283,7 +2283,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ג"
    }
   },
@@ -2293,10 +2293,10 @@
    "ref": "מידות א,ז",
    "quote": "אמר רבי יהודה, זה שהיה פתוח לעזרה, פשפש קטן היה לו ... שבו נכנסין לבלש את העזרה",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ז"
    }
   },
@@ -2309,7 +2309,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.8",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ח"
    }
   },
@@ -2423,7 +2423,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.3",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ג"
    }
   },
@@ -2436,7 +2436,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.5",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ה"
    }
   },
@@ -2449,7 +2449,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.6",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ו"
    }
   },
@@ -2550,7 +2550,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -2563,7 +2563,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -2576,7 +2576,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -2589,7 +2589,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -2672,7 +2672,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -2685,7 +2685,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Kelim.17.10",
     "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים יז,י"
    }
   },
@@ -2772,7 +2772,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.1.8",
     "url": "https://www.sefaria.org/Mishnah_Yoma.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא א,ח"
    }
   },
@@ -2785,7 +2785,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -2798,7 +2798,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -2864,7 +2864,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,א"
    }
   },
@@ -2929,7 +2929,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.10",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,י"
    }
   },
@@ -2942,7 +2942,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -2999,7 +2999,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.5.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ג"
    }
   },
@@ -3012,7 +3012,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.5.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ג"
    }
   },
@@ -3025,7 +3025,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.5.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ד"
    }
   },
@@ -3126,7 +3126,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.5.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ג"
    }
   },
@@ -3139,7 +3139,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.5.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ד"
    }
   },
@@ -3152,7 +3152,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ג"
    }
   },
@@ -3204,7 +3204,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ו"
    }
   },
@@ -3217,7 +3217,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ג"
    }
   },
@@ -3230,7 +3230,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
    }
   },
@@ -3243,7 +3243,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
    }
   },
@@ -3269,7 +3269,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ג"
    }
   },
@@ -3313,7 +3313,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.2.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ב"
    }
   },
@@ -3323,10 +3323,10 @@
    "ref": "תמיד ב,ד",
    "quote": "וְרָאשֵׁי הַגִּזְרִין הַפְּנִימִיִּים הָיוּ נוֹגְעִים בַּתַּפּוּחַ",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.2.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ד"
    }
   },
@@ -3339,7 +3339,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.4.6",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ו"
    }
   },
@@ -3435,7 +3435,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.5",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ה"
    }
   },
@@ -3448,7 +3448,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -3461,7 +3461,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ב"
    }
   },
@@ -3487,7 +3487,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -3500,7 +3500,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -3513,7 +3513,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -3526,7 +3526,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -3640,7 +3640,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Menachot.4.5",
     "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מנחות ד,ה"
    }
   },
@@ -3653,7 +3653,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Menachot.4.5",
     "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מנחות ד,ה"
    }
   },
@@ -3666,7 +3666,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ג"
    }
   },
@@ -3679,7 +3679,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.3",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ג"
    }
   },
@@ -3753,7 +3753,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Kelim.17.10",
     "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים יז,י"
    }
   },
@@ -3823,7 +3823,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -3836,7 +3836,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -3849,7 +3849,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ד"
    }
   },
@@ -3862,7 +3862,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.2.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ב–ה"
    }
   },
@@ -3872,10 +3872,10 @@
    "ref": "מידות ה,ב",
    "quote": "מן הננסין לכתל העזרה - שמונה אמות",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.5.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ב"
    }
   },
@@ -3989,10 +3989,10 @@
    "ref": "סוכה ד,ט",
    "quote": "נסוך המים כיצד. צלוחית של זהב מחזקת שלשת לגים היה ממלא מן השלוח",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -4002,10 +4002,10 @@
    "ref": "סוכה ד,ט (ר' יהודה)",
    "quote": "רבי יהודה אומר, בלג היה מנסך כל שמנה",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -4018,7 +4018,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ו,ג"
    }
   },
@@ -4031,7 +4031,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.5",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ה"
    }
   },
@@ -4123,7 +4123,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -4136,7 +4136,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -4149,7 +4149,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ו,ג"
    }
   },
@@ -4194,10 +4194,10 @@
    "ref": "תמיד ג,א",
    "quote": "מי מעלה איברים לכבש, הראש והרגל, ושתי הידים, העוקץ והרגל, החזה והגרה, ושתי דפנות, והקרביים",
    "result": {
-    "status": "דומה (שינויי נוסח)",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -4210,7 +4210,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ב"
    }
   },
@@ -4223,7 +4223,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ג"
    }
   },
@@ -4380,10 +4380,10 @@
    "ref": "יומא ב,א",
    "quote": "בראשונה, כל מי שרוצה לתרום את המזבח - תורם",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.2.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,א"
    }
   },
@@ -4396,7 +4396,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Yoma.2.2",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ב"
    }
   },
@@ -4409,7 +4409,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.2.2",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ב–ד"
    }
   },
@@ -4422,7 +4422,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -4435,7 +4435,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.2.3",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ג"
    }
   },
@@ -4448,7 +4448,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.5",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ה"
    }
   },
@@ -4458,10 +4458,10 @@
    "ref": "תמיד א,ב; ה,ב",
    "quote": "אמר להם, חדשים לקטרת באו והפיסו",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ב"
    }
   },
@@ -4574,7 +4574,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו"
    }
   },
@@ -4587,7 +4587,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -4600,7 +4600,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -4613,7 +4613,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -4626,7 +4626,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.5",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ה"
    }
   },
@@ -4709,7 +4709,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -4722,7 +4722,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -4735,7 +4735,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -4748,7 +4748,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -4935,7 +4935,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -4948,7 +4948,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -4961,7 +4961,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -4974,7 +4974,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -4987,7 +4987,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -5000,7 +5000,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -5013,7 +5013,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו–ז"
    }
   },
@@ -5026,7 +5026,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -5039,7 +5039,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -5118,7 +5118,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ד"
    }
   },
@@ -5131,7 +5131,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ה"
    }
   },
@@ -5144,7 +5144,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Middot.2.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ו"
    }
   },
@@ -5157,7 +5157,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Shekalim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Shekalim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "שקלים ו,ג"
    }
   },
@@ -5236,7 +5236,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ג–ד"
    }
   },
@@ -5249,7 +5249,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -5262,7 +5262,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -5275,7 +5275,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -5288,7 +5288,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -5301,7 +5301,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -5371,7 +5371,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -5384,7 +5384,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ד"
    }
   },
@@ -5397,7 +5397,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.7.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ד"
    }
   },
@@ -5410,7 +5410,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -5528,7 +5528,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -5541,7 +5541,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ג"
    }
   },
@@ -5567,7 +5567,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ג"
    }
   },
@@ -5580,7 +5580,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -5599,10 +5599,10 @@
    "ref": "מידות ב,ג",
    "quote": "לפנים ממנו - סורג, גבוה עשרה טפחים",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -5615,7 +5615,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -5628,7 +5628,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -5641,7 +5641,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -5654,7 +5654,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Kelim.1.8",
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
    }
   },
@@ -5759,7 +5759,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -5772,7 +5772,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -5785,7 +5785,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -5798,7 +5798,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Eduyot.6.1",
     "url": "https://www.sefaria.org/Mishnah_Eduyot.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "עדויות ו,א"
    }
   },
@@ -5882,10 +5882,10 @@
    "ref": "תמיד א,ב",
    "quote": "מִי שֶׁהוּא רוֹצֶה לִתְרֹם אֶת הַמִּזְבֵּחַ",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -5898,7 +5898,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.2.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ב"
    }
   },
@@ -5911,7 +5911,7 @@
     "status": "נמצא במקום אחר",
     "sefaria": "Mishnah_Yoma.2.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,א",
     "found_at": "Mishnah_Yoma.2.2"
    }
@@ -6065,7 +6065,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -6078,7 +6078,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,א"
    }
   },
@@ -6091,7 +6091,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Berakhot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Berakhot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ברכות ד,א"
    }
   },
@@ -6104,7 +6104,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Eduyot.6.1",
     "url": "https://www.sefaria.org/Mishnah_Eduyot.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "עדויות ו,א"
    }
   },
@@ -6165,7 +6165,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.1.8",
     "url": "https://www.sefaria.org/Mishnah_Yoma.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא א,ח"
    }
   },
@@ -6178,7 +6178,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,א"
    }
   },
@@ -6191,7 +6191,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -6204,7 +6204,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -6217,7 +6217,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ב"
    }
   },
@@ -6230,7 +6230,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ג"
    }
   },
@@ -6243,7 +6243,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6256,7 +6256,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6269,7 +6269,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6282,7 +6282,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6295,7 +6295,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6308,7 +6308,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6321,7 +6321,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד א,ד"
    }
   },
@@ -6334,7 +6334,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.2.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ב"
    }
   },
@@ -6347,7 +6347,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.2.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ד"
    }
   },
@@ -6360,7 +6360,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.2.5",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,ה"
    }
   },
@@ -6370,10 +6370,10 @@
    "ref": "תמיד ג,א",
    "quote": "אָמַר לָהֶם הַמְמֻנֶּה, בֹּאוּ וְהָפִיסוּ, מִי שׁוֹחֵט, מִי זוֹרֵק, מִי מְדַשֵּׁן מִזְבֵּחַ הַפְּנִימִי, מִי מְדַשֵּׁן אֶת הַמְּנוֹרָה",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -6383,10 +6383,10 @@
    "ref": "תמיד ג,א",
    "quote": "מי מעלה איברים לכבש, הראש והרגל, ושתי הידים, העוקץ והרגל, החזה והגרה, ושתי דפנות, והקרביים, והסולת, והחביתים, והיין",
    "result": {
-    "status": "דומה (שינויי נוסח)",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,א"
    }
   },
@@ -6399,7 +6399,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -6412,7 +6412,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ב"
    }
   },
@@ -6425,7 +6425,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6438,7 +6438,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6451,7 +6451,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6464,7 +6464,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6477,7 +6477,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6487,10 +6487,10 @@
    "ref": "תמיד ג,ז",
    "quote": "הגיע לשער הגדול - העביר את הנגר, ואת הפותחיות - ופתחו",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.7",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ז"
    }
   },
@@ -6503,7 +6503,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Eduyot.6.1",
     "url": "https://www.sefaria.org/Mishnah_Eduyot.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "עדויות ו,א"
    }
   },
@@ -6516,7 +6516,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ו"
    }
   },
@@ -6529,7 +6529,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ג"
    }
   },
@@ -6542,7 +6542,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
    }
   },
@@ -6555,7 +6555,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
    }
   },
@@ -6568,7 +6568,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ד"
    }
   },
@@ -6581,7 +6581,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו",
     "found_at": "Mishnah_Tamid.6.1"
    }
@@ -6595,7 +6595,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו"
    }
   },
@@ -6608,7 +6608,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ו"
    }
   },
@@ -6621,7 +6621,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6634,7 +6634,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6647,7 +6647,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6660,7 +6660,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6673,7 +6673,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6686,7 +6686,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6699,7 +6699,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6712,7 +6712,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6725,7 +6725,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6738,7 +6738,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6751,7 +6751,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.8",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ח"
    }
   },
@@ -6764,7 +6764,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -6777,7 +6777,7 @@
     "status": "נמצא במקום אחר",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט",
     "found_at": "Mishnah_Tamid.6.1"
    }
@@ -6791,7 +6791,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.3.9",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ג,ט"
    }
   },
@@ -6804,7 +6804,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -6817,7 +6817,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -6830,7 +6830,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -6843,7 +6843,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -6856,7 +6856,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,א"
    }
   },
@@ -6869,7 +6869,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ג"
    }
   },
@@ -6882,7 +6882,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -6895,7 +6895,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -6908,7 +6908,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -6921,7 +6921,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.2",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,ב"
    }
   },
@@ -6934,7 +6934,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ז"
    }
   },
@@ -6947,7 +6947,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ז"
    }
   },
@@ -6957,10 +6957,10 @@
    "ref": "מידות א,ז",
    "quote": "שבו נכנסין לבלש את העזרה",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.1.7",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.7?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ז"
    }
   },
@@ -6973,7 +6973,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.1.8",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ח"
    }
   },
@@ -6986,7 +6986,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.8",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ח"
    }
   },
@@ -6996,10 +6996,10 @@
    "ref": "מידות ב,ג",
    "quote": "לפנים ממנו - סורג, גבוה עשרה טפחים. ושלש עשרה פרצות היו שם, שפרצום מלכי יון",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -7012,7 +7012,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ג"
    }
   },
@@ -7025,7 +7025,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Kelim.1.8",
     "url": "https://www.sefaria.org/Mishnah_Kelim.1.8?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "כלים א,ח"
    }
   },
@@ -7077,7 +7077,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Pesachim.5.1",
     "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "פסחים ה,א"
    }
   },
@@ -7207,7 +7207,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -7220,7 +7220,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -7233,7 +7233,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -7243,10 +7243,10 @@
    "ref": "מידות ב,ה",
    "quote": "צפונית מערבית – היא היתה לשכת מצורעים",
    "result": {
-    "status": "לא נמצא",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -7259,7 +7259,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.2.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ה"
    }
   },
@@ -7272,7 +7272,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ד"
    }
   },
@@ -7285,7 +7285,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.4",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ד"
    }
   },
@@ -7376,7 +7376,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ו,ג"
    }
   },
@@ -7389,7 +7389,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Zevachim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "זבחים ו,ג"
    }
   },
@@ -7402,7 +7402,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7415,7 +7415,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7428,7 +7428,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7441,7 +7441,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7454,7 +7454,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7467,7 +7467,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7480,7 +7480,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7493,7 +7493,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7506,7 +7506,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
    }
   },
@@ -7519,7 +7519,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ה"
    }
   },
@@ -7532,7 +7532,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.1.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.1.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות א,ה"
    }
   },
@@ -7545,7 +7545,7 @@
     "status": "דומה (שינויי נוסח)",
     "sefaria": "Mishnah_Middot.2.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ו"
    }
   },
@@ -7558,7 +7558,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.2.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ב,ו"
    }
   },
@@ -7571,7 +7571,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Shekalim.6.3",
     "url": "https://www.sefaria.org/Mishnah_Shekalim.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "שקלים ו,ג"
    }
   },
@@ -7581,10 +7581,10 @@
    "ref": "יומא ב,ג",
    "quote": "הַפַּיִס הַשֵּׁנִי, מִי שׁוֹחֵט, מִי זוֹרֵק, וּמִי מְדַשֵּׁן מִזְבֵּחַ הַפְּנִימִי, וּמִי מְדַשֵּׁן אֶת הַמְּנוֹרָה, וּמִי מַעֲלֶה אֵבָרִים לַכֶּבֶשׁ, הָרֹאשׁ וְהָרֶגֶל",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.3",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ג"
    }
   },
@@ -7597,7 +7597,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.3",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ג"
    }
   },
@@ -7610,7 +7610,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.2.5",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,ה"
    }
   },
@@ -7623,7 +7623,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.6.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,ג"
    }
   },
@@ -7636,7 +7636,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,ג"
    }
   },
@@ -7649,7 +7649,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,א"
    }
   },
@@ -7662,7 +7662,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,א"
    }
   },
@@ -7675,7 +7675,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.3",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ג"
    }
   },
@@ -7688,7 +7688,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.5",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ה"
    }
   },
@@ -7701,7 +7701,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Arakhin.2.6",
     "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ערכין ב,ו"
    }
   },
@@ -7759,10 +7759,10 @@
    "ref": "סוכה ה,ד",
    "quote": "אֲבוֹתֵינוּ שֶׁהָיוּ בַמָּקוֹם הַזֶּה אֲחוֹרֵיהֶם אֶל הֵיכַל ה' וּפְנֵיהֶם קֵדְמָה",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.4",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ד"
    }
   },
@@ -7788,7 +7788,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,א"
    }
   },
@@ -7801,7 +7801,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Berakhot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Berakhot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ברכות ד,א"
    }
   },
@@ -7814,7 +7814,7 @@
     "status": "לא נמצא",
     "sefaria": "Mishnah_Berakhot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Berakhot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "ברכות ד,א"
    }
   },
@@ -7866,7 +7866,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -7879,7 +7879,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -7892,7 +7892,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -7905,7 +7905,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -7918,7 +7918,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.6",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ו"
    }
   },
@@ -7931,7 +7931,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.10",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,י"
    }
   },
@@ -7944,7 +7944,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.3.10",
     "url": "https://www.sefaria.org/Mishnah_Yoma.3.10?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ג,י"
    }
   },
@@ -8009,7 +8009,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.5",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ה"
    }
   },
@@ -8022,7 +8022,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.5.5",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ה,ה"
    }
   },
@@ -8115,7 +8115,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -8128,7 +8128,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.4.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ד,א"
    }
   },
@@ -8141,7 +8141,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ב"
    }
   },
@@ -8154,7 +8154,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ב"
    }
   },
@@ -8167,7 +8167,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ד,ב"
    }
   },
@@ -8258,7 +8258,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ד"
    }
   },
@@ -8271,7 +8271,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ד"
    }
   },
@@ -8284,7 +8284,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.4",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ד"
    }
   },
@@ -8944,7 +8944,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -8957,7 +8957,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -8970,7 +8970,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -8983,7 +8983,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,א"
    }
   },
@@ -8996,7 +8996,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,ב"
    }
   },
@@ -9009,7 +9009,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.6.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.6.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ו,ב"
    }
   },
@@ -9022,7 +9022,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.2.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,א"
    }
   },
@@ -9035,7 +9035,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Tamid.2.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ב,א"
    }
   },
@@ -9045,10 +9045,10 @@
    "ref": "תמיד ה,ב",
    "quote": "אמר להם, חדשים לקטרת באו והפיסו",
    "result": {
-    "status": "אומת (כתיב)",
+    "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ב"
    }
   },
@@ -9061,7 +9061,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ב"
    }
   },
@@ -9074,7 +9074,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ב"
    }
   },
@@ -9087,7 +9087,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ב"
    }
   },
@@ -9100,7 +9100,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
    }
   },
@@ -9113,7 +9113,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
    }
   },
@@ -9126,7 +9126,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
    }
   },
@@ -9139,7 +9139,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sotah.7.6",
     "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוטה ז,ו"
    }
   },
@@ -9152,7 +9152,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -9165,7 +9165,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -9178,7 +9178,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Sukkah.4.9",
     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "סוכה ד,ט"
    }
   },
@@ -9227,10 +9227,10 @@
    "ref": "יומא ב,א",
    "quote": "בראשונה כל מי שרוצה לתרום את המזבח, תורם",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.2.1",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ב,א"
    }
   },
@@ -9464,7 +9464,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.5.5",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "תמיד ה,ה"
    }
   },
@@ -9477,7 +9477,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -9490,7 +9490,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -9503,7 +9503,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -9516,7 +9516,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -9529,7 +9529,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Yoma.4.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.4.4?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "יומא ד,ד"
    }
   },
@@ -9542,7 +9542,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -9555,7 +9555,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -9568,7 +9568,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -9581,7 +9581,7 @@
     "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.3.1",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,א"
    }
   },
@@ -9594,7 +9594,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ג"
    }
   },
@@ -9607,7 +9607,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ג"
    }
   },
@@ -9620,7 +9620,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.3",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.3?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ג"
    }
   },
@@ -9633,7 +9633,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ה"
    }
   },
@@ -9646,7 +9646,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ה"
    }
   },
@@ -9656,10 +9656,10 @@
    "ref": "מידות ג,ה",
    "quote": "בית המטבחים היה לצפונו של מזבח, ועליו שמונה עמודים ננסין",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.3.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ה"
    }
   },
@@ -9672,7 +9672,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.5",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.5?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ה"
    }
   },
@@ -9682,10 +9682,10 @@
    "ref": "מידות ג,ו",
    "quote": "בין האולם ולמזבח, עשרים ושתים אמה",
    "result": {
-    "status": "דומה (שינויי נוסח)",
+    "status": "אומת",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
@@ -9698,7 +9698,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
@@ -9711,7 +9711,7 @@
     "status": "אומת",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
@@ -9721,10 +9721,10 @@
    "ref": "מידות ג,ו",
    "quote": "אמה אמה ורובד שלש, ואמה אמה ורובד שלש",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
@@ -9734,10 +9734,10 @@
    "ref": "מידות ג,ו",
    "quote": "והעליונה, אמה אמה ורובד ארבע",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
@@ -9747,10 +9747,10 @@
    "ref": "מידות ג,ו",
    "quote": "רבי יהודה אומר, העליונה, אמה אמה ורובד חמש",
    "result": {
-    "status": "אומת",
+    "status": "אומת (כתיב)",
     "sefaria": "Mishnah_Middot.3.6",
     "url": "https://www.sefaria.org/Mishnah_Middot.3.6?lang=he",
-    "version": "Kehati Mishna; Jerusalem, 2016",
+    "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ו"
    }
   },
