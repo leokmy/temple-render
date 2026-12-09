@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_shulchanot_kevesh_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.7,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 14.0,
+  "levels": 39,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

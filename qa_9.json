@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_mesiba_madregot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.8,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

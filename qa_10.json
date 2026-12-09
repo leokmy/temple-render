@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_mesiba_tevila.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 111.6,
+  "clipped": 0.07,
+  "crushed": 0.0,
+  "std": 39.9,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

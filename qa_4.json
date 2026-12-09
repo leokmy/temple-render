@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_ashan_wide_day.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 150.3,
+  "clipped": 0.0,
+  "crushed": 2.55,
+  "std": 40.7,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

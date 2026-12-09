@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_ashan_far.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 163.7,
+  "clipped": 0.0,
+  "crushed": 0.42,
+  "std": 32.4,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_mesiba_a_hi.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 129.3,
+  "clipped": 0.02,
+  "crushed": 0.0,
+  "std": 29.4,
+  "levels": 51,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V60_bazichin_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 115.3,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 69.2,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
