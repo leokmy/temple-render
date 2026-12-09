@@ -61,6 +61,9 @@
           "ref": {"type": "string"},
           "quote_short": {"type": ["string", "null"], "description": "לשון המקור, עד 25 מילים"},
           "quote_from": {"type": ["string", "null"], "description": "מאיפה נלקחה הלשון בפועל (למשל: ממלכת הזוהר – זוהר רבא; measures.json)"},
+          "paraphrase": {"type": ["string", "null"], "description": "סיכום בלשוננו (לא ציטוט) כשאין מקור פתוח לאימות הלשון"},
+          "paraphrase_note": {"type": ["string", "null"], "description": "הסבר למה זו פרפרזה ולא ציטוט"},
+          "quote_prev": {"type": ["string", "null"], "description": "T-482: תיעוד הנוסח הקודם של quote_short לפני שתוקן לפי data/texts (T-399) – לא מוצג בסיור"},
           "point": {"type": "string", "description": "שורה אחת"},
           "url": {"type": ["string", "null"]}
         }
