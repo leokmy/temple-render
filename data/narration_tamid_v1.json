@@ -109,6 +109,25 @@
    "cue": "קידוש ידיים ורגליים"
   },
   {
+   "task": "לילה יד – אור תחנות הלילה (תמיד א,ג–ד)",
+   "station": 4,
+   "key": "kiyor1",
+   "sentence": 2,
+   "text": "בלי נר, לאור המערכה.",
+   "words": 4,
+   "source": "תמיד א,ד",
+   "sources": [
+    {
+     "ref": "תמיד א,ד",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90"
+    }
+   ],
+   "entry_id": "trumat_hadeshen",
+   "cue": "לאור המערכה, בלי נר",
+   "note_night14": "לילה יד (סוכן ג): תחנות הלילה – אור האבוקות (תחנה 3, תמיד א,ג) ואור המערכה (תחנה 4, תמיד א,ד); לשון אומתה בויקיטקסט. נוסח מקוצר לקצב (N8). הלשון המלאה: \"אין אדם נכנס עמו, ולא נר בידו, אלא מהלך לאור המערכה\""
+  },
+  {
    "task": "T-285",
    "station": 5,
    "key": "trumat_hadeshen",
@@ -324,9 +343,9 @@
      "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
     },
     {
-     "ref": "יומא לג,א (אביי)",
-     "lashon": "לא אומת",
-     "url": null
+     "ref": "יומא לג,א",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90"
     }
    ],
    "entry_id": "menorah",
@@ -361,13 +380,13 @@
    "sources": [
     {
      "ref": "תמיד ד,א",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/?p=2634"
     },
     {
-     "ref": "יומא לג,א (אביי)",
-     "lashon": "לא אומת",
-     "url": null
+     "ref": "יומא לג,א",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90"
     }
    ],
    "entry_id": null,
@@ -407,8 +426,8 @@
    "sources": [
     {
      "ref": "תמיד ה,א",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://mishnah.org/?p=2637"
     }
    ],
    "entry_id": "lishkat_hagazit",
@@ -466,8 +485,8 @@
     },
     {
      "ref": "תמיד ג,ח",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D"
     }
    ],
    "entry_id": null,
@@ -525,8 +544,8 @@
    "sources": [
     {
      "ref": "תמיד ו,ג",
-     "lashon": "לא אומת",
-     "url": null
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%95_%D7%92"
     },
     {
      "ref": "שמות ל,ז",
@@ -575,9 +594,9 @@
      "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
     },
     {
-     "ref": "יומא לג,א (אביי)",
-     "lashon": "לא אומת",
-     "url": null
+     "ref": "יומא לג,א",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90"
     }
    ],
    "entry_id": "mizbeach",
