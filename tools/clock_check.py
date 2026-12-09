@@ -135,6 +135,9 @@ def check_shot(sh, stations, light, titles=None):
         iss.append(('WARN', 'C0', how, '')); r.update(phase=None, sun=None, stations=[], issues=iss, verdict='WARN'); return r
     sun = sun_at(fr, light); ph = phase_of(sun)
     r.update(sun=round(sun['elev'], 1), phase=ph)
+    if sh.get('superseded_by'):   # T-351: רשימה שהוחלפה (ארכיון במקומה – כלים עוד קוראים ממנה מצלמות) – לא נבדקת, INFO בלבד
+        r.update(stations=[], map='superseded', verdict='FREE',
+                 issues=[('INFO', 'A', 'הוחלף ב-%s – לא לרנדר; לא נבדק' % sh['superseded_by'], '')]); return r
     cands, mhow = map_station(sh, stations); r['stations'] = cands; r['map'] = mhow
     if 'לא מוכר' in mhow: iss.append(('WARN', 'C0', mhow, ''))
     # C4

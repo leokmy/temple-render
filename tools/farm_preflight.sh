@@ -4,6 +4,7 @@
 #   1. measure_guard – המידות ההלכתיות במודל (חובה; כשל = עצירה)
 #   2. shot_audit – כל שוט ברשימה (BAD = עצירה, חוץ מאזעקת השווא הידועה של סעיף 13 – מצלמה בתוך קופסת לשכה; מסומן בשוט "interior": true)
 #   3. direction_check --shots – מצפן הכיוונים (FAIL = עצירה); שוט חדש צריך שדה "station" (מזהה תחנה מ-data/avoda_path.json) או שם מזהה
+#   4. clock_check --shots – בודק השעון (T-353, לילה יד): אור השוט מול שעת התחנה (C1–C4); FAIL = עצירה, WARN מודפס
 # יציאה 0 – אפשר לדחוף ולשגר (gh api ... dispatches, ראה README).
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -29,5 +30,8 @@ EOF
 python3 -I "$REPO/tools/direction_check.py" --shots "$SHOTS" > "$OUT/direction_check.log" 2>&1
 grep -E "^FAIL שוטים" "$OUT/direction_check.log" && rc=1
 echo "direction_check: $(grep -E '^FAIL:' "$OUT/direction_check.log")"
+python3 -I "$REPO/tools/clock_check.py" --shots "$SHOTS" --out "$OUT/clock" > "$OUT/clock_check.log" 2>&1; crc=$?
+grep -E "^(FAIL|WARN) " "$OUT/clock_check.log" | head -20
+[ $crc != 0 ] && { echo "clock_check: FAIL (C1–C4) – ראה $OUT/clock/report.txt"; rc=1; } || echo "clock_check: PASS"
 [ $rc = 0 ] && echo "PREFLIGHT PASS – אפשר לשגר" || echo "PREFLIGHT FAIL – לא לשגר"
 exit $rc

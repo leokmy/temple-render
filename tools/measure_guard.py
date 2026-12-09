@@ -570,4 +570,28 @@ if bpy.data.collections.get('tamid_shechita_v45'):
     _red=[m for ob in bpy.data.collections['tamid_shechita_v45'].all_objects if ob.type=='MESH' for m in ob.data.materials if m and m.node_tree and 'Principled BSDF' in m.node_tree.nodes and (lambda c:c[0]>0.5 and c[0]>2*c[1] and c[0]>2*c[2])(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)]
     ok=not any(k in n for n in _ms for k in ('dam','blood','knife','sakin')) and not _red; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'no blood, no knife, no red material in the shechita group',sorted(_ms),'| Michael: no blood')
+# --- v46 (T-355, T-347): real night lit by the maaracha and the kitot torches; the lamb's holders are from the limb-winners (Tamid 1,3-4; 4,1) ---
+if bpy.data.objects.get('L_laila_maaracha'):
+    _sc=bpy.context.scene; _f0=_sc.frame_current
+    def _at(fr):
+        _sc.frame_set(fr); _sun=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN' and not o.hide_render]
+        return (sum(o.data.energy for o in _sun), bpy.data.objects['L_laila_maaracha'].data.energy, bpy.data.lights['avuka_light_v41'].energy,
+                _sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value)
+    _n=_at(1); _d=_at(961); _m=_at(8641); _sc.frame_set(_f0)
+    ok=_n[0]==0 and _n[1]>0 and _n[2]>0 and _n[3]<0.3; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'night (frame 1): no sun, maaracha light and torches lit, dark sky',tuple(round(v,2) for v in _n),'| Tamid 1,3 "avukot shel or"; 1,4 "leor hamaaracha"')
+    ok=_d[1]==0 and _d[2]==0 and _d[0]>0 and abs(_d[3]-1)<1e-6 and _m[1]==0 and _m[2]==0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'from frame 961 (heir pnei kol hamizrach) day light as v45 - night lights off',tuple(round(v,2) for v in _d),'| Tamid 3,2')
+    _g1,_g2=bb('fire__volume_T104_gedolah'); _lp=bpy.data.objects['L_laila_maaracha'].location
+    ok=_g1[0]<_lp.x<_g2[0] and _g1[1]<_lp.y<_g2[1] and _lp.z>_g2[2]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'night light stands over the great maaracha',tuple(round(v,1) for v in _lp),'| Tamid 2,4')
+if bpy.data.objects.get('kohen_ochez_tamid_S'):
+    _t=bpy.data.objects['tale_tamid']; _mw=_t.matrix_world
+    _legs={'kohen_ochez_tamid_W':_mw@Vector((-0.85,0.33,0.12)),'kohen_ochez_tamid_N':_mw@Vector((-0.85,1.45,0.12)),'kohen_ochez_tamid_S':_mw@Vector((0.02,1.9,0.4))}
+    _bad=[]
+    for _nm,_lg in _legs.items():
+        _k=bpy.data.objects[_nm]; _rz=_k.rotation_euler[2]; _h=Vector((_k.location.x+0.62*math.sin(_rz),_k.location.y-0.62*math.cos(_rz)))
+        if (_h-_lg.to_2d()).length>1.0 or _k.instance_collection.name!='kohen_omed' or not (5<=int(_k.get('payis_n',0))<=13): _bad.append((_nm,round((_h-_lg.to_2d()).length,2)))
+    ok=not _bad; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamb holders within reach (<1 amah) and from the nine limb-winners (payis roles 5-13)',_bad,'| Tamid 4,1 "mi shezachu baevarim ochazin bo"')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

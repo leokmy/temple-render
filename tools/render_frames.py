@@ -55,6 +55,8 @@ EXP = {'default': -4.0, 'S09': -2.5, 'FIRE': -3.0}
 SCENE_EXP = {'dawn': -3.6, 'morning': -4.0, 'noon': -4.0, 'sunset': -2.3, 'night': 2.0}
 SCENE_FRAME = {'dawn': 961, 'morning': 8641, 'noon': 10801, 'sunset': 13700, 'night': 1}
 INTERIOR = 2.0
+# T-355 (v46): "לילה אמיתי" – המודל נושא את חשיפת הלילה שלו (sc['night_exposure']; v46: 0 – אור המערכה והאבוקות, שמיים כהים).
+if 'night_exposure' in bpy.context.scene: SCENE_EXP['night'] = float(bpy.context.scene['night_exposure'])
 SUN = next((o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN' and not o.hide_render), None)
 def sun_elev():
     if SUN is None: return 45.0
@@ -62,7 +64,7 @@ def sun_elev():
     d = SUN.matrix_world.to_3x3() @ Vector((0, 0, -1)); return math.degrees(math.asin(max(-1.0, min(1.0, -d.z))))
 def auto_exp(e):
     """לפי גובה השמש במעלות: מעל 8° – ‎-4 (כמו קודם); 1.9° – ‎-2.3; מתחת לאופק – +2 (לילה, כויל בריצה 48138204865); ביניהם – קו ישר."""
-    pts = [(-6.0, 2.0), (1.9, -2.3), (8.0, -4.0)]
+    pts = [(-6.0, SCENE_EXP['night']), (1.9, -2.3), (8.0, -4.0)]   # v46: הלילה מן המודל (night_exposure)
     if e <= pts[0][0]: return pts[0][1]
     if e >= pts[-1][0]: return pts[-1][1]
     for (e0, x0), (e1, x1) in zip(pts, pts[1:]):
