@@ -75,38 +75,39 @@
   "Tosafot_Yom_Tov_on_Mishnah_Middot",
   "Yoma",
   "Zevachim",
+  "single_diag",
   "single_needed",
   "single_refs",
   "variants"
  ],
  "summary": {
-  "אומת": 667,
-  "זוהר – ממלכת הזוהר": 87,
+  "אומת": 688,
+  "זוהר – אומת": 87,
   "אומת (כתיב)": 121,
   "אין מראה מקום מזוהה": 2,
   "דומה (שינויי נוסח)": 2,
-  "פרשן – לא בספריא": 1,
-  "לא נמצא": 2,
+  "פרשן – לא בספריא": 2,
+  "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 28,
-  "זוהר – ממלכת הזוהר": 87,
+  "אומת": 32,
+  "זוהר – אומת": 87,
   "אומת (כתיב)": 4,
   "דומה (שינויי נוסח)": 2,
-  "פרשן – לא בספריא": 1,
-  "לא נמצא": 2
+  "פרשן – לא בספריא": 2,
+  "זוהר – אומת (מראה מקום תוקן)": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 437,
-   "זוהר – ממלכת הזוהר": 87,
+   "אומת": 458,
+   "זוהר – אומת": 87,
    "אומת (כתיב)": 64,
    "אין מראה מקום מזוהה": 2,
    "דומה (שינויי נוסח)": 1,
-   "פרשן – לא בספריא": 1,
-   "לא נמצא": 2
+   "פרשן – לא בספריא": 2,
+   "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
    "אומת": 230,
@@ -214,8 +215,13 @@
    "ref": "זוהר ח\"א, לך לך, מאמר כ, פסקה ב (פד:) — פירושים והערות מהרב יהושע הרטמן על אור חדש",
    "quote": "ולכך נעשו בו עשרה נסים המקבילים לעשר ספירות",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, לך לך, מאמר כ, פסקה ב (פד:) — פירושים והערות מהרב יהושע הרטמן על אור חדש א:ב:קכה",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Lech_Lecha&e=20&s=2",
+     "id": "Lech_Lecha-20#2"
+    }
    }
   },
   {
@@ -224,8 +230,14 @@
    "ref": "זוהר ח\"ג, צו, מאמר ג, פסקה ה (כז.) — מקדש מלך, פירוש הרמ\"ז",
    "quote": "והעלאת קיטור עמוד העשן שלא נצחהו הרוח",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר ג, פסקה ה (כז.) — מקדש מלך, פירוש הרמ\"ז",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=3&s=5",
+     "id": "Tzav-3#5",
+     "note": "גם בפקודי מאמר מ, פסקה טו"
+    }
    }
   },
   {
@@ -234,8 +246,13 @@
    "ref": "זוהר ח\"א, בראשית, מאמר צד, פסקה ח (נה.) — פרדס רמונים כו:ב:ב",
    "quote": "כי בתמיד של שחר ובתמיד של בין הערבים לא נצחה הרוח את עמוד העשן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, בראשית, מאמר צד, פסקה ח (נה.) — פרדס רמונים כו:ב:ב",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=94&s=8",
+     "id": "Bereshit-94#8"
+    }
    }
   },
   {
@@ -244,8 +261,13 @@
    "ref": "זוהר ח\"ב, ויקהל, מאמר מא, פסקה ב (ריט.) – תרגום עברי",
    "quote": "כְּשֶׁאוֹתוֹ הַצַּד הָרָע הָיָה רוֹאֶה (עַמּוּד הֶעָשָׁן) עֲשַׁן הַקְּטֹרֶת שֶׁעוֹלֶה - נִכְנָע וּבוֹרֵחַ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, ויקהל, מאמר מא, פסקה ב (ריט.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayakhel&e=41&s=2",
+     "id": "Vayakhel-41#2"
+    }
    }
   },
   {
@@ -319,8 +341,14 @@
    "ref": "מהר\"ל, גבורות השם עא ודרך חיים ה,ה (דרך הערות הרב הרטמן)",
    "quote": "ולפי זה נשמטו שני הנסים שהוזכרו בגירסתנו במשנה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר מז, פסקה כג (קנה.) — פירושים והערות מהרב יהושע הרטמן על גבורות השם עא:נא",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=47&s=23",
+     "id": "Terumah-47#23",
+     "note": "הלשון היא של הרב הרטמן (בהערה על גבורות השם), לא של המהר\"ל"
+    }
    }
   },
   {
@@ -329,8 +357,13 @@
    "ref": "זוהר ח\"ב, פקודי, מאמר כד, פסקה ג (רלב:) — אור יקר",
    "quote": "מצנפת מצד י׳ חכמה, אבנט מצדהבינה ה/ כתונת מצד תפארת ו/ מכנסים מצד המלכות",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, פקודי, מאמר כד, פסקה ג (רלב:) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=24&s=3",
+     "id": "Pekudei-24#3"
+    }
    }
   },
   {
@@ -339,8 +372,13 @@
    "ref": "זוהר ח\"ג, קדושים, מאמר יט, פסקה א (פז.) — אור החמה",
    "quote": "שני מיני אבנט היו א' של כל ימי החול והיה של צמר ופשתים",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, קדושים, מאמר יט, פסקה א (פז.) — אור החמה",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Kedoshim&e=19&s=1",
+     "id": "Kedoshim-19#1"
+    }
    }
   },
   {
@@ -528,8 +566,13 @@
    "ref": "זוהר ח\"ב, שמות, מאמר טו, פסקה ב (י.)",
    "quote": "דְּכָד נְהִירוּ אַנְפּוֹי דְּמִזְרָח, וְאִתְפַּרְשָׁא חֲשׁוֹכָא דְּלֵילְיָא, חַד מְמָנָא אִית לִסְטַר מִזְרָח, וּמָשִׁיךְ חַד חוּטָא דִּנְהִירוּ דִּסְטַר דָּרוֹם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, שמות, מאמר טו, פסקה ב (י.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=15&s=2",
+     "id": "Shemot-15#2"
+    }
    }
   },
   {
@@ -616,8 +659,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) – תרגום",
    "quote": "שחיטה וקבלה וזריקה כולם בצפון, לבסם מדת הדין",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=118&s=3",
+     "id": "Pinchas-118#3"
+    }
    }
   },
   {
@@ -626,8 +674,13 @@
    "ref": "זוהר ח\"ג, במדבר, מאמר א, פסקה א (קיז.) – אור יקר",
    "quote": "ועל העבודה דהיינו קדשי קדשים שחיטתן בצפון דהיינו גבורה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, במדבר, מאמר א, פסקה א (קיז.) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bamidbar&e=1&s=1",
+     "id": "Bamidbar-1#1"
+    }
    }
   },
   {
@@ -754,8 +807,13 @@
    "ref": "זוהר ח\"ב, בשלח, מאמר ה, פסקה ג (מז.) — סדורו של שבת שורש השני א:יב",
    "quote": "בכל מושבתיכם אי אתה מבעיר אבל אתה מבעיר במדורת בית המוקד",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, בשלח, מאמר ה, פסקה ג (מז.) — סדורו של שבת שורש השני א:יב",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beshalach&e=5&s=3",
+     "id": "Beshalach-5#3"
+    }
    }
   },
   {
@@ -774,6 +832,19 @@
   {
    "file": "entries/beit_hamoked.json",
    "path": "chain/3/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "ירד וטבל, עלה ונסתפג ונתחמם כנגד המדורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/4/quote_short",
    "ref": "תמיד א,ב",
    "quote": "מי שהוא רוצה לתרום את המזבח - משכים, וטובל עד שלא יבוא הממונה",
    "result": {
@@ -786,7 +857,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/4/quote_short",
+   "path": "chain/5/quote_short",
    "ref": "תמיד א,ב",
    "quote": "לא כל העתים שוות, פעמים שהוא בא מקריאת הגבר, או סמוך לו מלפניו או מלאחריו",
    "result": {
@@ -799,7 +870,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/5/quote_short",
+   "path": "chain/6/quote_short",
    "ref": "מידות א,ו",
    "quote": "וארבע לשכות היו בבית המוקד כקיטונות פתוחות לטרקלין, שתים בקדש ושתים בחול",
    "result": {
@@ -812,7 +883,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/6/quote_short",
+   "path": "chain/7/quote_short",
    "ref": "מידות א,ו",
    "quote": "וראשי פיספסין מבדילין בין קדש לחול",
    "result": {
@@ -825,7 +896,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/8/quote_short",
    "ref": "מידות א,ז",
    "quote": "שנים שערים היו לבית המוקד, אחד פתוח לחיל ואחד פתוח לעזרה",
    "result": {
@@ -838,7 +909,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "מידות א,ח",
    "quote": "בית המוקד, כיפה, ובית גדול היה",
    "result": {
@@ -851,7 +922,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/9/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "מידות א,ט",
    "quote": "ומקום היה שם אמה על אמה וטבלא של שיש וטבעת היתה קבועה בה",
    "result": {
@@ -864,7 +935,61 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/12/quote_short",
+   "path": "chain/13/quote_short",
+   "ref": "תמיד כו,א; ברכות סב,ב",
+   "quote": "ומדורה היתה שם, ובית הכסא של כבוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.26a",
+    "url": "https://www.sefaria.org/Tamid.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כו,א"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/14/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם, מידות א,ו",
+   "quote": "והלשכה שיש בה מדורת האש ששם מתחמם מי שטבל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/15/quote_short",
+   "ref": "ברטנורא, מידות א,ו (ד\"ה בה יורדין לבית הטבילה)",
+   "quote": "ושם מדורה שמתחמם בה הכהן לאחר שטבל ועלה ונסתפג, ולשכת המוקד היא קרויה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.1.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/16/quote_short",
+   "ref": "בית הבחירה ה,יא",
+   "quote": "הַיּוֹרֵד לְבֵית הַטְּבִילָה מִלִּשְׁכָּה זוֹ הָיָה הוֹלֵךְ בַּמְּסִבָּה הַהוֹלֶכֶת תַּחַת הַמִּקְדָּשׁ כֻּלּוֹ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,יא"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
+   "path": "chain/17/quote_short",
    "ref": "בית הבחירה ח,א",
    "quote": "שמירת המקדש מצות עשה. ואף על פי שאין שם פחד מאויבים ולא מלסטים",
    "result": {
@@ -877,7 +1002,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "בית הבחירה ח,ה",
    "quote": "בית המוקד כפה ובית גדול היה ... ומפתחות העזרה בידם",
    "result": {
@@ -890,7 +1015,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "בית הבחירה ח,ו",
    "quote": "לֹא הָיוּ הַכֹּהֲנִים הַשּׁוֹמְרִין יְשֵׁנִים בְּבִגְדֵי כְּהֻנָּה, אֶלָּא מְקַפְּלִין אוֹתָן וּמַנִּיחִין אוֹתָן כְּנֶגֶד רָאשֵׁיהֶן",
    "result": {
@@ -903,7 +1028,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "בית הבחירה ח,ז",
    "quote": "שֶׁהַמְּחִלּוֹת הַפְּתוּחוֹת לְהַר הַבַּיִת לֹא נִתְקַדְּשׁוּ",
    "result": {
@@ -916,7 +1041,7 @@
   },
   {
    "file": "entries/beit_hamoked.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "בית הבחירה ח,יא",
    "quote": "יָבֹא הַמְמֻנֶּה שֶׁל מִקְדָּשׁ... וְיִדְפֹּק עַל הַכֹּהֲנִים שֶׁבְּבֵית הַמּוֹקֵד",
    "result": {
@@ -933,8 +1058,13 @@
    "ref": "זוהר ח\"ג, תוספות כרך ג, מאמר יז, פסקה ג (שח:) – בתרגום העברי",
    "quote": "שְׁתֵּי חֲצוֹצְרוֹת כֶּסֶף נִקְרָאוֹת כַּאֲשֶׁר נוֹטְלִים מֵרַחֲמִים שֶׁהוּא יָמִין",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, תוספות כרך ג, מאמר יז, פסקה ג (שח:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_III&e=17&s=3",
+     "id": "Addenda_Volume_III-17#3"
+    }
    }
   },
   {
@@ -943,8 +1073,13 @@
    "ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – כותרת הפסקה",
    "quote": "שתי חצוצרות הכסף שממזרח ומדרום - לשבור דינים ולכפותם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — כותרת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+     "id": "Beha'alotcha-21#3"
+    }
    }
   },
   {
@@ -1070,8 +1205,14 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר מט, פסקה יג (רכח:)",
    "quote": "וְאַרְבָּעָה בִּגְדֵי כֹּהֵן הֶדְיוֹט",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר מט, פסקה יג (רכח:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=49&s=13",
+     "id": "Pinchas-49#13",
+     "note": "הלשון היא מן התרגום העברי"
+    }
    }
   },
   {
@@ -1106,8 +1247,13 @@
    "ref": "שמות כח,מ (דרשה בזוהר רבא)",
    "quote": "אַרְבָּעָה בְגָדִים הַלָּלוּ וְלֹא יוֹתֵר",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר רבא, שמות 28 40 — דרשות חז\"ל",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Exodus&c=28&v=40",
+     "id": "Exodus-28-40#40"
+    }
    }
   },
   {
@@ -1116,8 +1262,13 @@
    "ref": "זוהר, נשא, מאמר טו, פסקה ז (קמו.)",
    "quote": "וּבְשַׁעֲתָא דְּפַרְסִין כַּהֲנֵי יְדַיְיהוּ, דְּאַתְיָין מֵחֶסֶד, אִתְּעַר חֶסֶד דִּלְעֵילָּא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, נשא, מאמר טו, פסקה ז (קמו.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=15&s=7",
+     "id": "Nasso-15#7"
+    }
    }
   },
   {
@@ -1126,8 +1277,14 @@
    "ref": "זוהר, נשא, מאמר טו, פסקה א (קמו.)",
    "quote": "׳כֹּה תְבָרַכוּ׳ - בְּלָשׁוֹן הַקֹּדֶשׁ. ׳כֹּה תְבָרַכוּ׳ - בְּיִרְאָה. ׳כֹּה תְבָרַכוּ׳ - בַּעֲנָוָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, נשא, מאמר טו, פסקה א (קמו.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=15&s=1",
+     "id": "Nasso-15#1",
+     "note": "הלשון היא מן התרגום העברי"
+    }
    }
   },
   {
@@ -1266,8 +1423,13 @@
    "ref": "זוהר רבא, תהילים 120 1 (שכבת הדרשות)",
    "quote": "שֶׁיֹּאמְרוּ הַלְוִיִּם אוֹתוֹ עַל חֲמֵשׁ עֶשְׂרֵה מַעֲלוֹת הַיּוֹרְדוֹת מֵעֶזְרַת יִשְׂרָאֵל עַד עֶזְרַת נָשִׁים",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר רבא, תהילים 120 1 — דרשות חז\"ל",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Psalms&c=120&v=1",
+     "id": "Psalms-120-1#1"
+    }
    }
   },
   {
@@ -1276,8 +1438,13 @@
    "ref": "זוהר ח\"א, חיי שרה, מאמר טו, פסקה כב (קכט.) — סוד ישרים סוכות סג:א (מביא את סוכה נג.)",
    "quote": "אמר דוד חמש עשרה מעלות והורידן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, חיי שרה, מאמר טו, פסקה כב (קכט.) — סוד ישרים סוכות סג:א",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Chayei_Sara&e=15&s=22",
+     "id": "Chayei_Sara-15#22"
+    }
    }
   },
   {
@@ -1286,8 +1453,13 @@
    "ref": "זוהר ח\"א, תולדות, מאמר יח, פסקה א (קמב:) — סוד ישרים סוכות נז:א",
    "quote": "שיר המעלות אל ה' בצרתה לי קראתי ויענני כמה שירין ותושבחן אמר דוד מלכא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, תולדות, מאמר יח, פסקה א (קמב:) — סוד ישרים סוכות נז:א",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Toldot&e=18&s=1",
+     "id": "Toldot-18#1"
+    }
    }
   },
   {
@@ -1426,8 +1598,13 @@
    "ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – בתרגום העברי",
    "quote": "הֵן עֲתִידוֹת לִשְׁבֹּר דִּינִים וְלִכְפּוֹתָם. וְעַל זֶה הֵן מִכֶּסֶף",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+     "id": "Beha'alotcha-21#3"
+    }
    }
   },
   {
@@ -1436,8 +1613,13 @@
    "ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – בתרגום העברי",
    "quote": "וּתְקַעְתֶּם בַּחֲצֹצְרֹת. סְתָם, בֵּין לְמַעְלָה בֵּין לְמַטָּה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+     "id": "Beha'alotcha-21#3"
+    }
    }
   },
   {
@@ -1592,10 +1774,10 @@
   {
    "file": "entries/chatzotzrot.json",
    "path": "chain/13/quote_short",
-   "ref": "תוספות יום טוב ותפארת ישראל, תמיד ז,ג",
-   "quote": "שכל שיר של יום חלקוהו לג' חלקים",
+   "ref": "תוספות יום טוב, תמיד ז,ג (בשם ברטנורא, סוכה ה,ה)",
+   "quote": "שבשיר היו ג' פרקים שמפסיקים בו. ועל כל פרק היו הכהנים תוקעים ג' תקיעות תר\"ת",
    "result": {
-    "status": "לא נמצא",
+    "status": "אומת",
     "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3",
     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
@@ -1622,8 +1804,13 @@
    "ref": "זוהר ח\"א, תוספות כרך א, מאמר יג, פסקה ד (רנד:) – תרגום עברי (בסוגריים נוסח אחר: 'החיצון'/'הפנימי')",
    "quote": "שֶׁמֵּהִתְעוֹרְרוּת הַמִּזְבֵּחַ (הַחִיצוֹן) שֶׁל מַטָּה מִתְעוֹרֵר מִזְבֵּחַ הַפְּנִימִי שֶׁל מַעְלָה, וּבַמֶּה מִתְעוֹרֵר? בְּרֵיחַ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר יג, פסקה ד (רנד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=13&s=4",
+     "id": "Addenda_Volume_I-13#4"
+    }
    }
   },
   {
@@ -1763,8 +1950,13 @@
    "ref": "זוהר ח\"ב, שמות, מאמר מג, פסקה ח (יח:)",
    "quote": "וְנִתְקַדְּשׁוּ הַלְוִיִּם, נִשְׁלַם הַשִּׁיר, וְעָמְדוּ עַל מִשְׁמְרוֹתָם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, שמות, מאמר מג, פסקה ח (יח:)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=43&s=8",
+     "id": "Shemot-43#8"
+    }
    }
   },
   {
@@ -1773,8 +1965,14 @@
    "ref": "זוהר ח\"א, תוספות כרך א, מאמר מט, פסקה ז (רסו:)",
    "quote": "וְתִקְּנוּ זְמִירוֹת שֶׁהֵם שִׁיר הַלְוִיִּם אַחֲרֵיהֶם מִצַּד הַגְּבוּרָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר מט, פסקה ז (רסו:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=49&s=7",
+     "id": "Addenda_Volume_I-49#7",
+     "note": "מקביל: ח\"ג, תוספות כרך ג, מאמר יג, פסקה ז (שו:)"
+    }
    }
   },
   {
@@ -1809,8 +2007,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) – תרגום עברי",
    "quote": "וְנִרְאֶה כְּמוֹ אַרְיֵה גָּדוֹל רוֹבֵץ עַל הַקָּרְבָּן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=19&s=3",
+     "id": "Tzav-19#3"
+    }
    }
   },
   {
@@ -1819,8 +2022,13 @@
    "ref": "זוהר חדש, מאמר נג, פסקה יח – תרגום עברי",
    "quote": "הָיְתָה נִרְאֵית עַל גַּבֵּי אֵשׁ הַמִּזְבֵּחַ דְּמוּת אַרְיֵה אוֹכֵל אֶת הַקָּרְבָּן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר חדש, מאמר נג, פסקה יח — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Zohar_Chadash&e=53&s=18",
+     "id": "Zohar_Chadash-53#18"
+    }
    }
   },
   {
@@ -1829,8 +2037,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר קי, פסקה ה (רנב:) — אור יקר",
    "quote": "ועם היות שיש אש גבוה מצוה להביא מן ההדיוט",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר קי, פסקה ה (רנב:) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=110&s=5",
+     "id": "Pinchas-110#5"
+    }
    }
   },
   {
@@ -1839,8 +2052,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – תרגום עברי",
    "quote": "אֵשׁ תָּמִיד תּוּקַד עַל הַמִּזְבֵּחַ וְגוֹ' - זוֹ הַתּוֹרָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=6&s=1",
+     "id": "Tzav-6#1"
+    }
    }
   },
   {
@@ -2163,8 +2381,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) – אור יקר",
    "quote": "בשמחת בית השואבה כל מיני זמר מותרים מפני שאין בימין חצוני כלל",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=8&s=6",
+     "id": "Pinchas-8#6"
+    }
    }
   },
   {
@@ -2277,8 +2500,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר מ, פסקה ג (רכד:) – תרגום עברי",
    "quote": "אִם זָכוּ - הָיָה יוֹרֵד כְּאַרְיֵה שֶׁל אֵשׁ לֶאֱכֹל הַקָּרְבָּנוֹת",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר מ, פסקה ג (רכד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=40&s=3",
+     "id": "Pinchas-40#3"
+    }
    }
   },
   {
@@ -2287,8 +2515,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) – תרגום עברי",
    "quote": "וְנִרְאֶה כְּמוֹ אַרְיֵה גָּדוֹל רוֹבֵץ עַל הַקָּרְבָּן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=19&s=3",
+     "id": "Tzav-19#3"
+    }
    }
   },
   {
@@ -2414,8 +2647,13 @@
    "ref": "זוהר ח\"א, ויגש, מאמר ט, פסקה ב (רט:) – תרגום",
    "quote": "מָה הַצַּוָּאר הוּא הַיֹּפִי שֶׁל כָּל הַגּוּף - כָּךְ גַּם בֵּית הַמִּקְדָּשׁ הוּא הַיֹּפִי שֶׁל כָּל הָעוֹלָם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויגש, מאמר ט, פסקה ב (רט:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayigash&e=9&s=2",
+     "id": "Vayigash-9#2"
+    }
    }
   },
   {
@@ -2489,8 +2727,13 @@
    "ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) – תרגום עברי",
    "quote": "כְּאַחַת נַעֲשׂוֹת עַל יְדֵי הַכֹּהֵן שְׁתֵּי עֲבוֹדוֹת, שֶׁהֵן קֶשֶׁר אֶחָד",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+     "id": "Beha'alotcha-4#3"
+    }
    }
   },
   {
@@ -2499,8 +2742,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר קכא, פסקה יא (רנו.)",
    "quote": "וְאַנְתְּ בּוּצִינָא קַדִּישָׁא נֵר מַעֲרָבִי בְּאֶמְצַע, דְּכָל שִׁית נֵרוֹת נְהִרִין מִנָךְ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר קכא, פסקה יא (רנו.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=121&s=11",
+     "id": "Pinchas-121#11"
+    }
    }
   },
   {
@@ -2719,8 +2967,14 @@
    "ref": "זוהר, בהעלותך, מאמר ד, פסקה ג (קנ.)",
    "quote": "דְּהָא כַּחֲדָא אִתְעָבִיד עַל יְדָא דְּכַהֲנָא תְּרֵין פּוּלְחָנִין. דְּאִינּוּן קִשּׁוּרָא חֲדָא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+     "id": "Beha'alotcha-4#3",
+     "note": "אומת דרך מסורת הזוהר (צו מאמר כא; ויקרא מאמר כד), המפנה לבהעלותך ד,ג"
+    }
    }
   },
   {
@@ -2729,8 +2983,13 @@
    "ref": "זוהר רבא, שמות מ,כז",
    "quote": "שַׁחֲרִית וְעַרְבִית, כְּמוֹ שֶׁנֶּאֱמַר בַּבֹּקֶר בַּבֹּקֶר בְּהֵיטִיבוֹ אֶת הַנֵּרוֹת",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר רבא, שמות 40 27 — דרשות חז\"ל",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Exodus&c=40&v=27",
+     "id": "Exodus-40-27#27"
+    }
    }
   },
   {
@@ -3021,8 +3280,13 @@
    "ref": "זוהר ח\"א, בראשית, מאמר סח, פסקה י (מד:) – בתרגום העברי",
    "quote": "כָּאן הִשְׁתַּחֲוָאָה וּפְרִישַׂת יָדַיִם לְהִתְדַּבֵּק בְּאַהֲבַת רִבּוֹנוֹ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, בראשית, מאמר סח, פסקה י (מד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=68&s=10",
+     "id": "Bereshit-68#10"
+    }
    }
   },
   {
@@ -3067,15 +3331,230 @@
   {
    "file": "entries/hishtachavaya.json",
    "path": "chain/5/quote_short",
-   "ref": "ברטנורא ומלאכת שלמה, תמיד ז,ג",
+   "ref": "מלאכת שלמה, תמיד ז,ג",
    "quote": "ושלשה פוסקים היה בשיר שהן מפסיקים בו ועל כל פרק ופרק תקיעה ותרועה ותקיעה",
    "result": {
-    "status": "לא נמצא",
-    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
-    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "status": "פרשן – לא בספריא",
+    "note": "הפרשן שנזכר אינו בספריא; הלשון אינה אצל פרשני ספריא על המקום (לפי quote_from – נבדק במקור אחר)",
+    "checked": [
+     "Melekhet_Shlomo_on_Mishnah_Tamid.7.3",
+     "Bartenura_on_Mishnah_Tamid.7.3",
+     "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.3",
+     "Yachin_on_Mishnah_Tamid.7.3",
+     "Boaz_on_Mishnah_Tamid.7.3",
+     "Rambam_on_Mishnah_Tamid.7.3"
+    ]
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:)",
+   "quote": "ופוגשת את אותם שומרי חומות ירושלים. אם זוכה - פותחים לה פתח ונכנסת",
+   "result": {
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Lech_Lecha&e=11&s=10",
+     "id": "Lech_Lecha-11#10"
+    }
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר יח,ד–ה",
+   "quote": "וּשְׁמַרְתֶּם אֵת מִשְׁמֶרֶת הַקֹּדֶשׁ וְאֵת מִשְׁמֶרֶת הַמִּזְבֵּחַ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.18.4",
+    "url": "https://www.sefaria.org/Numbers.18.4?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר יח,ד–ה"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/1/quote_short",
+   "ref": "דברי הימים א כו,יז–יח",
+   "quote": "לַמִּזְרָח הַלְוִיִּם שִׁשָּׁה לַצָּפוֹנָה לַיּוֹם אַרְבָּעָה לַנֶּגְבָּה לַיּוֹם אַרְבָּעָה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Chronicles.26.17",
+    "url": "https://www.sefaria.org/I_Chronicles.26.17?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים א כו,יז–יח"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות א,א",
+   "quote": "והלוים בעשרים ואחד מקום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/3/quote_short",
+   "ref": "מידות א,ב",
+   "quote": "איש הר הבית היה מחזר על כל משמר ומשמר, ואבוקות דולקין לפניו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ב"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/4/quote_short",
+   "ref": "מידות א,ב",
+   "quote": "מה קול בעזרה. קול בן לוי לוקה ובגדיו נשרפין, שישן לו על משמרו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.1.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.1.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות א,ב"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/5/quote_short",
+   "ref": "תמיד א,א",
+   "quote": "בית אבטינס ובית הניצוץ היו עליות, והרובים שומרים שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד א,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמיד כז,א",
+   "quote": "אין ישיבה בעזרה אלא למלכי בית דוד בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.27a",
+    "url": "https://www.sefaria.org/Tamid.27a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כז,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/7/quote_short",
+   "ref": "תמיד כז,א",
+   "quote": "אמר אביי: תרי מינייהו לא צריכי שימור. רבא אמר: תנאי היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.27a",
+    "url": "https://www.sefaria.org/Tamid.27a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כז,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/8/quote_short",
+   "ref": "תמיד כח,א",
+   "quote": "אשריהם לראשונים, שאפילו על אונס שינה עושין דין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.28a",
+    "url": "https://www.sefaria.org/Tamid.28a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כח,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/9/quote_short",
+   "ref": "ברטנורא, מידות א,א",
+   "quote": "לא מפני פחד לסטים וגנבים, אלא שכבוד וגדלה הוא לבית שלא יהא בלא שומרים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.1.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.1.1?lang=he",
     "version": "Torat-Emet",
     "parshan": "ברטנורא",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/10/quote_short",
+   "ref": "בית הבחירה ח,א",
+   "quote": "אינו דומה פלטרין שיש עליו שומרין לפלטרין שאין עליו שומרין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,א"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/11/quote_short",
+   "ref": "בית הבחירה ח,ב–ד",
+   "quote": "וּשְׁמִירָה זוֹ מִצְוָתָהּ כָּל הַלַּיְלָה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,ב–ד"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ח,ח",
+   "quote": "שֶׁהֲרֵי הַכֹּהֲנִים שׁוֹמְרִים עַל שַׁעַר הַמּוֹקֵד וְעַל שַׁעַר הַנִּיצוֹץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,ח"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/13/quote_short",
+   "ref": "בית הבחירה ח,י",
+   "quote": "וּמַעֲמִידִין מְמֻנֶּה אֶחָד עַל כָּל מִשְׁמְרוֹת הַשּׁוֹמְרִים. וְאִישׁ הַר הַבַּיִת הָיָה נִקְרָא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,י"
+   }
+  },
+  {
+   "file": "entries/ish_har_habayit.json",
+   "path": "chain/14/quote_short",
+   "ref": "בית הבחירה ח,יא",
+   "quote": "יָבוֹא הַמְמֻנֶּה שֶׁל מִקְדָּשׁ וְיִדְפֹּק עַל הַכֹּהֲנִים שֶׁבְּבֵית הַמּוֹקֵד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,יא"
    }
   },
   {
@@ -3084,8 +3563,13 @@
    "ref": "זוהר, ויקרא, מאמר כד, פסקה יא (יא.)",
    "quote": "וְלָא אַתְיָא לָא עַל חֵטְא, וְלָא עַל אָשָׁם, וְלָא עַל עָוֹן, אֶלָּא עַל שִׂמְחָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, ויקרא, מאמר כד, פסקה יא (יא.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=24&s=11",
+     "id": "Vayikra-24#11"
+    }
    }
   },
   {
@@ -3094,8 +3578,14 @@
    "ref": "זוהר, בהעלותך, מאמר ד, פסקה ג (קנ.)",
    "quote": "דְּהָא כַּחֲדָא אִתְעָבִיד עַל יְדָא דְּכַהֲנָא תְּרֵין פּוּלְחָנִין. דְּאִינּוּן קִשּׁוּרָא חֲדָא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+     "id": "Beha'alotcha-4#3",
+     "note": "אומת דרך מסורת הזוהר (צו מאמר כא; ויקרא מאמר כד), המפנה לבהעלותך ד,ג"
+    }
    }
   },
   {
@@ -3325,8 +3815,13 @@
    "ref": "זוהר ח\"ב, תרומה, מאמר נד, פסקה א (קנז:)",
    "quote": "מִשְׁכָּן, מְנוֹרָה, שֻׁלְחָן, מִזְבֵּחַ, כִּיּוֹר וְכַנּוֹ, אָרוֹן וְכַפֹּרֶת וּכְרוּבִים. וְהַכֹּל בְּשֶׁקֶל",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר נד, פסקה א (קנז:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=54&s=1",
+     "id": "Terumah-54#1"
+    }
    }
   },
   {
@@ -3335,8 +3830,13 @@
    "ref": "זוהר ח\"ג, שלח לך, מאמר מב, פסקה ח (קעג.)",
    "quote": "מִקֹּדֶשׁ - זֶה קִדּוּשׁ יָדַיִם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, שלח לך, מאמר מב, פסקה ח (קעג.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=42&s=8",
+     "id": "Sh'lach-42#8"
+    }
    }
   },
   {
@@ -3384,8 +3884,13 @@
    "ref": "זוהר ח\"ב, תרומה, מאמר י, פסקה יד (קלא:) – בתרגום העברי",
    "quote": "בִּשְׁבִיל זֶה הַלְוִיִּם מִתְעוֹרְרִים לְעוֹרֵר אַהֲבָה וְשִׂמְחָה לְמַעְלָה בְּאוֹתָם שִׁירוֹת וְתִשְׁבָּחוֹת",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר י, פסקה יד (קלא:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=10&s=14",
+     "id": "Terumah-10#14"
+    }
    }
   },
   {
@@ -3394,8 +3899,13 @@
    "ref": "זוהר ח\"ג, שלח לך, מאמר מו, פסקה כב (קעה:) – בתרגום העברי",
    "quote": "וַדַּאי הוּא כִּנּוֹר דָּוִד מְנַגֵּן מֵאֵלָיו לַמֶּלֶךְ הַקָּדוֹשׁ הָעֶלְיוֹן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, שלח לך, מאמר מו, פסקה כב (קעה:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=46&s=22",
+     "id": "Sh'lach-46#22"
+    }
    }
   },
   {
@@ -3509,8 +4019,13 @@
    "ref": "זוהר ח\"א, נח, מאמר לה, פסקה א (עב.) – תרגום",
    "quote": "זוהי אבן השתיה שמשם נשתל העולם ועליה נבנה בית המקדש.",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, נח, מאמר לה, פסקה א (עב.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=35&s=1",
+     "id": "Noach-35#1"
+    }
    }
   },
   {
@@ -3519,8 +4034,13 @@
    "ref": "זוהר ח\"א, ויחי, מאמר מג, פסקה כ (רלא.)",
    "quote": "עַל מַה נִּקְרֵאת שְׁתִיָּה? אֶחָד - שֶׁמִּמֶּנָּה הֻשְׁתַּל הָעוֹלָם, וְאֶחָד שְׁתִיָּה - שָׁת יָהּ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויחי, מאמר מג, פסקה כ (רלא.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=43&s=20",
+     "id": "Vayechi-43#20"
+    }
    }
   },
   {
@@ -3529,8 +4049,13 @@
    "ref": "זוהר ח\"א, נח, מאמר לה, פסקה יד (עב:)",
    "quote": "שֶׁהִתְקִין אֶבֶן שְׁתִיָּה וְשָׂם עָלֶיהָ קֹדֶשׁ הַקְּדָשִׁים",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, נח, מאמר לה, פסקה יד (עב:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=35&s=14",
+     "id": "Noach-35#14"
+    }
    }
   },
   {
@@ -3565,8 +4090,13 @@
    "ref": "זוהר ח\"ג, אמור, מאמר מט, פסקה יא (קו:) – תרגום עברי",
    "quote": "מֹשֶׁה, עַד כָּאן אֵינְךְ כְּדַאי לְהִשְׁתַּמֵּשׁ בִּכְבוֹדִי שַׁל נְעָלֶיךְ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, אמור, מאמר מט, פסקה יא (קו:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Emor&e=49&s=11",
+     "id": "Emor-49#11"
+    }
    }
   },
   {
@@ -3796,8 +4326,13 @@
    "ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה ט (רנח.) – תרגום",
    "quote": "ומשום כך דוד שנמשח בקרן, נמשכה מלכותו, משום שהוא באותן קרנות המזבח",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה ט (רנח.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=25&s=9",
+     "id": "Addenda_Volume_I-25#9"
+    }
    }
   },
   {
@@ -3806,8 +4341,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר י, פסקה ד (ל.) – תרגום",
    "quote": "לארבע קרנות המזבח, והכהן מסובב אותה לארבע קרנות",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר י, פסקה ד (ל.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=10&s=4",
+     "id": "Tzav-10#4"
+    }
    }
   },
   {
@@ -3907,8 +4447,13 @@
    "ref": "זוהר ח\"ג, שלח לך, מאמר לו, פסקה א (קעא:) – תרגום",
    "quote": "מֵאַחַר חֲצוֹת הַלַּיְלָה יוֹצֵאת שַׁלְהֶבֶת עַמּוּד יִצְחָק, וּמַכָּה בַּתַּרְנְגוֹל הַזֶּה שֶׁנִּקְרָא גֶבֶר",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, שלח לך, מאמר לו, פסקה א (קעא:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=36&s=1",
+     "id": "Sh'lach-36#1"
+    }
    }
   },
   {
@@ -3917,8 +4462,13 @@
    "ref": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:)",
    "quote": "תַּרְנְגוֹלָא קָרֵי, וּכְדֵין פַּלְגוּת לֵילְיָא מַמָּשׁ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Introduction&e=17&s=3",
+     "id": "Introduction-17#3"
+    }
    }
   },
   {
@@ -3927,8 +4477,13 @@
    "ref": "אור יקר על זוהר ח\"ג, נשא, מאמר א, פסקה ח (קכא:)",
    "quote": "כרוזא קרי היינו גבריאל המלאך בסוד קריאת הגבר",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, נשא, מאמר א, פסקה ח (קכא:) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=1&s=8",
+     "id": "Nasso-1#8"
+    }
    }
   },
   {
@@ -4042,18 +4597,29 @@
    "ref": "רמ\"ז על הזוהר, הקדמה י:; שולחן ערוך אורח חיים מו",
    "quote": "ושו\"ע פסק כן סי' מ\"ו, שכתב להמתין בברכה זו עד שיאור היום",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:) — רמ\"ז",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Introduction&e=17&s=3",
+     "id": "Introduction-17#3"
+    }
    }
   },
   {
    "file": "entries/kriat_shema_bamikdash.json",
    "path": "segula/items/0/quote_short",
-   "ref": "זוהר ח\"ג, ויקרא, מאמר יח, פסקה ג (ח:) — מגלה עמוקות על פרשת ואתחנן רלט:א",
+   "ref": "זוהר ח\"ג, ויקרא, מאמר יט, פסקה א (ח:) — מגלה עמוקות על פרשת ואתחנן רלט:א",
    "quote": "ואחר כך קריאת שמע וברכותיה, בסוד שמע ישראל (דברים ו ד) שהם ישראל במעמדן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת (מראה מקום תוקן)",
+    "zohar_check": {
+     "status": "אומת (מראה מקום תוקן)",
+     "source_ref": "זוהר ח\"ג, ויקרא, מאמר יט, פסקה א (ח:) — מגלה עמוקות על פרשת ואתחנן רלט:א",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=19&s=1",
+     "id": "Vayikra-19#1",
+     "note": "מראה המקום בערך (מאמר יח, פסקה ג) שגוי – הלשון נמצאת במאמר יט, פסקה א (וגם ויקרא נא,ב; במדבר ז,ה)"
+    }
    }
   },
   {
@@ -4299,8 +4865,13 @@
    "ref": "זוהר ח\"ג, שלח לך, מאמר יא, פסקה ד (קסא:) – כותרת הפסקה",
    "quote": "לשכת הגזית סביב המזבח וההיכל לבית קדש הקדשים - שם הלב של כל הארץ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, שלח לך, מאמר יא, פסקה ד (קסא:) — כותרת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=11&s=4",
+     "id": "Sh'lach-11#4"
+    }
    }
   },
   {
@@ -4309,8 +4880,13 @@
    "ref": "זוהר רבא, שיר השירים ד,ד (שכבת הדרשות)",
    "quote": "וְדוֹמָה לוֹ לִשְׁכַּת הַגָּזִית, שֶׁמִּשָּׁם הוֹרָאָה יוֹצְאָה, שֶׁהַתּוֹרָה מָגֵן לְיִשְׂרָאֵל",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר רבא, שיר השירים 4 4 — דרשות חז\"ל",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Song_of_Songs&c=4&v=4",
+     "id": "Song_of_Songs-4-4#4"
+    }
    }
   },
   {
@@ -4622,8 +5198,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – תרגום עברי",
    "quote": "אֵשׁ תָּמִיד תּוּקַד עַל הַמִּזְבֵּחַ וְגוֹ' - זוֹ הַתּוֹרָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=6&s=1",
+     "id": "Tzav-6#1"
+    }
    }
   },
   {
@@ -4632,8 +5213,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – כותרת הפסקה",
    "quote": "אש תמיד תוקד זו התורה - עברה מכבה מצוה כמכבה נר הנשמה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) — כותרת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=6&s=1",
+     "id": "Tzav-6#1"
+    }
    }
   },
   {
@@ -4760,8 +5346,14 @@
    "ref": "זוהר רבא, ויקרא 16 12",
    "quote": "וְלָקַח מְלֹא הַמַּחְתָּה גַּחֲלֵי אֵשׁ מֵעַל הַמִּזְבֵּחַ מִלִּפְנֵי יְהֹוָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר רבא, ויקרא 16 12 (לשון הפסוק)",
+     "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Leviticus&c=16&v=12",
+     "id": "Leviticus-16-12#12",
+     "note": "הציטוט הוא לשון הפסוק עצמו"
+    }
    }
   },
   {
@@ -4928,8 +5520,13 @@
    "ref": "זוהר, נח, מאמר מא, פסקה ב (עד.)",
    "quote": "כֹּלָּא בְּאָת וְנִיסָּא אִתְעֲבִיד אִיהוּ מִגַּרְמֵיהּ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, נח, מאמר מא, פסקה ב (עד.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=41&s=2",
+     "id": "Noach-41#2"
+    }
    }
   },
   {
@@ -4964,8 +5561,13 @@
    "ref": "זוהר ח\"ג, צו, מאמר יג, פסקה ב (לא.) – התרגום העברי, ממלכת הזוהר",
    "quote": "וְעַל יְדֵיהֶם מִתְבָּרְכִים עֶלְיוֹנִים וְתַחְתּוֹנִים... וְנִמְצָא הַכֹּל אֶחָד בְּלִי פֵרוּד",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר יג, פסקה ב (לא.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=13&s=2",
+     "id": "Tzav-13#2"
+    }
    }
   },
   {
@@ -5144,8 +5746,14 @@
    "ref": "זוהר, צו, מאמר י, פסקה ג (ל.)",
    "quote": "אֵשׁ תָּמִיד תּוּקַד עַל הַמִּזְבֵּחַ לֹא תִכְבֶּה, דָּא אֶשּׁוֹ דְּיִצְחָק",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, צו, מאמר י, פסקה ג (ל.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=10&s=3",
+     "id": "Tzav-10#3",
+     "note": "אומת דרך מסורת הזוהר (צו ה,כב; תיקו\"ז כט,א) המצטטת את צו י,ג"
+    }
    }
   },
   {
@@ -5154,8 +5762,13 @@
    "ref": "תיקוני הזוהר, מאמר פח, פסקה יב (מב:)",
    "quote": "'אֶת' - לרבות מזבח שני",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "תיקוני הזוהר, מאמר פח, פסקה יב (מב:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tikkunei_Zohar&e=88&s=12",
+     "id": "Tikkunei_Zohar-88#12"
+    }
    }
   },
   {
@@ -5320,8 +5933,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) – בתרגום העברי",
    "quote": "וְחֶדְוַת הַמַּיִם הַצְּלוּלִים לְנַסֵּךְ עַל הַמִּזְבֵּחַ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=8&s=6",
+     "id": "Pinchas-8#6"
+    }
    }
   },
   {
@@ -5330,8 +5948,13 @@
    "ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צא (רסא:) – כותרת הפסקה (של העורכים)",
    "quote": "ניסוך המים בשיתין - שפע חסד ממי ירושלים הטמירה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צא (רסא:) — כותרת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=25&s=91",
+     "id": "Addenda_Volume_I-25#91"
+    }
    }
   },
   {
@@ -5472,8 +6095,13 @@
    "ref": "זוהר ח\"א, נח, מאמר לא, פסקה ח (ע:) – בתרגום העברי",
    "quote": "מַקְרִיבִים אוֹתוֹ כָּל יוֹם עַל גַּבֵּי הַמִּזְבֵּחַ בְּשִׁעוּר שֶׁמִּי שֶׁשּׁוֹתֶה אוֹתוֹ, מְשַׂמֵּחַ אוֹתוֹ וְעוֹשֶׂה לוֹ נַחַת",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, נח, מאמר לא, פסקה ח (ע:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=31&s=8",
+     "id": "Noach-31#8"
+    }
    }
   },
   {
@@ -5482,8 +6110,13 @@
    "ref": "זוהר ח\"א, בראשית, מאמר ל, פסקה כה (ל.)",
    "quote": "וְעַל דָּא הַשִּׁיתִין מִשֵּׁשֶׁת יְמֵי בְרֵאשִׁית נִבְרְאוּ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, בראשית, מאמר ל, פסקה כה (ל.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=30&s=25",
+     "id": "Bereshit-30#25"
+    }
    }
   },
   {
@@ -5557,8 +6190,13 @@
    "ref": "זוהר ח\"ג, בהר, מאמר ז, פסקה י (קי.) – תרגום עברי (רעיא מהימנא)",
    "quote": "הֵם כַּפָּרַת אֵיבְרֵי הַגּוּף שֶׁלּוֹ וְנַפְשׁוֹ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהר, מאמר ז, פסקה י (קי.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Behar&e=7&s=10",
+     "id": "Behar-7#10"
+    }
    }
   },
   {
@@ -5697,8 +6335,13 @@
    "ref": "זוהר ח\"א, בראשית, מאמר לט, פסקה א (לב:)",
    "quote": "וְעַל סוֹד זֶה כָּתוּב (שמות כו) 'וְהִבְדִּילָה הַפָּרֹכֶת לָכֶם בֵּין הַקֹּדֶשׁ וּבֵין קֹדֶשׁ הַקְּדָשִׁים'",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, בראשית, מאמר לט, פסקה א (לב:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=39&s=1",
+     "id": "Bereshit-39#1"
+    }
    }
   },
   {
@@ -6087,8 +6730,13 @@
    "ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) – תרגום עברי",
    "quote": "כְּאַחַת נַעֲשׂוֹת עַל יְדֵי הַכֹּהֵן שְׁתֵּי עֲבוֹדוֹת, שֶׁהֵן קֶשֶׁר אֶחָד",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+     "id": "Beha'alotcha-4#3"
+    }
    }
   },
   {
@@ -6279,8 +6927,13 @@
    "ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה ט (רמה:) – תרגום",
    "quote": "אִם נָאָה הִיא הַתְּפִלָּה לְהִכָּנֵס לִפְנֵי הַמֶּלֶךְ הַקָּדוֹשׁ, מִיָּד פּוֹתֵחַ פֶּתַח וּמַכְנִיס אוֹתָהּ",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה ט (רמה:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=46&s=9",
+     "id": "Pekudei-46#9"
+    }
    }
   },
   {
@@ -6289,8 +6942,13 @@
    "ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה יב (רמה:) – תרגום",
    "quote": "וְכָל הַשְּׁעָרִים וְהַפְּתָחִים נִנְעָלִים, עַד שֶׁנִּכְנָסִים בִּרְשׁוּת, פְּרָט לַשְּׁעָרִים הַלָּלוּ שֶׁנִּקְרָאִים שַׁעֲרֵי דִמְעָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה יב (רמה:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=46&s=12",
+     "id": "Pekudei-46#12"
+    }
    }
   },
   {
@@ -6509,8 +7167,13 @@
    "ref": "זוהר ח\"א, בראשית, מאמר מו, פסקה א (לז.)",
    "quote": "פֶּתַח כְּמָא דְאַתְּ אָמֵר פִּתְחוּ לִי שַׁעֲרֵי צֶדֶק",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, בראשית, מאמר מו, פסקה א (לז.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=46&s=1",
+     "id": "Bereshit-46#1"
+    }
    }
   },
   {
@@ -6637,8 +7300,13 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) – בתרגום העברי",
    "quote": "שְׁחִיטָה וְקַבָּלָה וּזְרִיקָה כֻּלָּם בַּצָּפוֹן, לְבַסֵּם מִדַּת הַדִּין",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=118&s=3",
+     "id": "Pinchas-118#3"
+    }
    }
   },
   {
@@ -6647,8 +7315,13 @@
    "ref": "זוהר ח\"ב, ויקהל, מאמר כו, פסקה ה (ריד.) – לשון הזוהר",
    "quote": "וְהַהוּא אֲתָר, אֲתָר דְּאִתְעֲקַד בֵּיהּ יִצְחָק הֲוָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, ויקהל, מאמר כו, פסקה ה (ריד.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayakhel&e=26&s=5",
+     "id": "Vayakhel-26#5"
+    }
    }
   },
   {
@@ -6761,8 +7434,13 @@
    "ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) – בתרגום העברי",
    "quote": "אֶת הַתִּשְׁבַּחַת הַזּוֹ מְשַׁבֵּחַ הָעוֹלָם הַתַּחְתּוֹן אֶת הָעוֹלָם הָעֶלְיוֹן",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=21&s=1",
+     "id": "Terumah-21#1"
+    }
    }
   },
   {
@@ -6771,8 +7449,13 @@
    "ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) – כותרת הפסקה",
    "quote": "מזמור שיר ליום השבת - אדם הראשון אמרו כשגרש מגן עדן והגנה עליו שבת",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) — כותרת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=21&s=1",
+     "id": "Terumah-21#1"
+    }
    }
   },
   {
@@ -6885,8 +7568,13 @@
    "ref": "זוהר, תרומה, מאמר נג, פסקה ד (קנז:)",
    "quote": "לֵית בִּרְכְתָא מִשְׁתַּכְּחָא עַל פָּתוֹרָא רֵיקָנַיָּא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, תרומה, מאמר נג, פסקה ד (קנז:)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=53&s=4",
+     "id": "Terumah-53#4"
+    }
    }
   },
   {
@@ -6895,8 +7583,13 @@
    "ref": "זוהר, בלק, מאמר ז, פסקה ה (קצב.)",
    "quote": "לְאַמְשָׁכָא רוּחָא קַדִישָׁא מֵעֵילָּא לְתַתָּא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, בלק, מאמר ז, פסקה ה (קצב.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Balak&e=7&s=5",
+     "id": "Balak-7#5"
+    }
    }
   },
   {
@@ -7152,8 +7845,14 @@
    "ref": "זוהר ח\"ג, פנחס, מאמר פד, פסקה מו (רמב.)",
    "quote": "מַאי בַבֹּקֶר. דָּא בֹּקֶר דְּאַבְרָהָם",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, פנחס, מאמר פד, פסקה מו (רמב.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=84&s=46",
+     "id": "Pinchas-84#46",
+     "note": "אומת דרך מסורת הזוהר (בא ז,ח; נח לה,י) המצטטת את פנחס פד,מו"
+    }
    }
   },
   {
@@ -7162,8 +7861,13 @@
    "ref": "זוהר ח\"ב, שמות, מאמר נא, פסקה טז (כא:)",
    "quote": "אֶלָּא ׳אֶת הַכֶּבֶשׂ הָאֶחָד׳, מְיוּחָד, כְּנֶגֶד מִדַּת הַחֶסֶד",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ב, שמות, מאמר נא, פסקה טז (כא:)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=51&s=16",
+     "id": "Shemot-51#16"
+    }
    }
   },
   {
@@ -7172,8 +7876,13 @@
    "ref": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
    "quote": "תְּפִלּוֹת כְּנֶגֶד תְּמִידִין תִּקְנוּם רַבָּנָן דְּאַנְשֵׁי כְּנֶסֶת הַגְּדוֹלָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Chayei_Sara&e=23&s=18",
+     "id": "Chayei_Sara-23#18"
+    }
    }
   },
   {
@@ -7299,8 +8008,13 @@
    "ref": "זוהר ח\"ג, קדושים, מאמר יח, פסקה י (פו:) — אור יקר",
    "quote": "שהעולה לכפר על הרהורי הלב",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, קדושים, מאמר יח, פסקה י (פו:) — אור יקר",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Kedoshim&e=18&s=10",
+     "id": "Kedoshim-18#10"
+    }
    }
   },
   {
@@ -7440,8 +8154,13 @@
    "ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
    "quote": "מַאי גֶפֶן, דָּא כְּנֶסֶת יִשְׂרָאֵל",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=60&s=5",
+     "id": "Vayechi-60#5"
+    }
    }
   },
   {
@@ -7476,8 +8195,14 @@
    "ref": "זוהר ח\"א, ויחי, מאמר סט, פסקה כא (רמד.)",
    "quote": "תְּפִלּוֹת כְּנֶגֶד תְּמִידִין תִּקְּנוּם. תָּא חֲזֵי, בְּאִתְעֲרוּתָא דִלְתַתָּא, אִתְעַר הָכִי נָמֵי לְעֵילָא",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויחי, מאמר סט, פסקה כא (רמד.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=69&s=21",
+     "id": "Vayechi-69#21",
+     "note": "אומת דרך מסורת הזוהר (חיי שרה כג,יח) המצטטת את ויחי סט,כא"
+    }
    }
   },
   {
@@ -7486,8 +8211,13 @@
    "ref": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
    "quote": "תְּפִלּוֹת כְּנֶגֶד תְּמִידִין תִּקְנוּם רַבָּנָן דְּאַנְשֵׁי כְּנֶסֶת הַגְּדוֹלָה",
    "result": {
-    "status": "זוהר – ממלכת הזוהר",
-    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם"
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Chayei_Sara&e=23&s=18",
+     "id": "Chayei_Sara-23#18"
+    }
    }
   },
   {

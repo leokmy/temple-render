@@ -520,6 +520,11 @@ def apply(root, items):
     return changed
 
 
+def zohar_key(s):
+    s = re.sub(r'[֑-ׇ]', '', (s or '').replace('־', ' '))
+    return re.sub(r'\s+', ' ', re.sub(r'[^א-ת ]', ' ', s)).strip()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=ROOT)
@@ -532,6 +537,17 @@ def main(argv=None):
     items = collect(a.root)
     for it in items:
         it['result'] = verify(it['quote'], it['ref'], texts, it.pop('quote_from', '') or '')
+    # T-531 (סוכן ג, לילה כו): ציטוטי זוהר שאומתו במחבר ממלכת הזוהר (data/zohar_check.json, לפי לשון הציטוט בלי ניקוד)
+    zp = os.path.join(a.root, 'data', 'zohar_check.json')
+    zc = json.load(open(zp, encoding='utf-8')).get('items', {}) if os.path.exists(zp) else {}
+    for it in items:
+        if it['result']['status'].startswith('זוהר'):
+            z = zc.get(zohar_key(it['quote']))
+            if z:
+                it['result'] = {'status': 'זוהר – אומת' if z['status'] == 'אומת' else 'זוהר – ' + z['status'],
+                                'zohar_check': {k: z[k] for k in ('status', 'source_ref', 'url', 'id', 'note') if k in z}}
+            else:
+                it['result']['zohar_check'] = {'status': 'לא נבדק'}
     summ = collections.Counter(it['result']['status'] for it in items)
     # T-523: מראי מקום של פרשנים שחסר להם טקסט – לרשימה של fetch_texts (מצב single)
     need = sorted({n for it in items for n in it['result'].get('needed', [])})

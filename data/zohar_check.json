@@ -1,0 +1,855 @@
+{
+ "tool": "zohar_check (T-531, סוכן ג, לילה כו)",
+ "method": "search (צירוף 3–5 מילים, ביטוי מדויק) → id/source_ref/url במחבר ממלכת הזוהר; אומת = הצירוף נמצא במאמר/בפסקה שבמראה המקום (או במקבילה שמסורת הזוהר מפנה אליה)",
+ "date": "2026-12-09",
+ "checked": 88,
+ "unique": 83,
+ "items": {
+  "ולכך נעשו בו עשרה נסים המקבילים לעשר ספירות": {
+   "status": "אומת",
+   "id": "Lech_Lecha-20#2",
+   "source_ref": "זוהר ח\"א, לך לך, מאמר כ, פסקה ב (פד:) — פירושים והערות מהרב יהושע הרטמן על אור חדש א:ב:קכה",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Lech_Lecha&e=20&s=2",
+   "ref_in_entry": "זוהר ח\"א, לך לך, מאמר כ, פסקה ב (פד:) — פירושים והערות מהרב יהושע הרטמן על אור חדש",
+   "files": [
+    "entries/asara_nisim.json#segula/items/0/quote_short"
+   ]
+  },
+  "והעלאת קיטור עמוד העשן שלא נצחהו הרוח": {
+   "status": "אומת",
+   "id": "Tzav-3#5",
+   "source_ref": "זוהר ח\"ג, צו, מאמר ג, פסקה ה (כז.) — מקדש מלך, פירוש הרמ\"ז",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=3&s=5",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר ג, פסקה ה (כז.) — מקדש מלך, פירוש הרמ\"ז",
+   "note": "גם בפקודי מאמר מ, פסקה טו",
+   "files": [
+    "entries/asara_nisim.json#segula/items/1/quote_short"
+   ]
+  },
+  "כי בתמיד של שחר ובתמיד של בין הערבים לא נצחה הרוח את עמוד העשן": {
+   "status": "אומת",
+   "id": "Bereshit-94#8",
+   "source_ref": "זוהר ח\"א, בראשית, מאמר צד, פסקה ח (נה.) — פרדס רמונים כו:ב:ב",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=94&s=8",
+   "ref_in_entry": "זוהר ח\"א, בראשית, מאמר צד, פסקה ח (נה.) — פרדס רמונים כו:ב:ב",
+   "files": [
+    "entries/asara_nisim.json#segula/items/2/quote_short"
+   ]
+  },
+  "כשאותו הצד הרע היה רואה עמוד העשן עשן הקטרת שעולה נכנע ובורח": {
+   "status": "אומת",
+   "id": "Vayakhel-41#2",
+   "source_ref": "זוהר ח\"ב, ויקהל, מאמר מא, פסקה ב (ריט.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayakhel&e=41&s=2",
+   "ref_in_entry": "זוהר ח\"ב, ויקהל, מאמר מא, פסקה ב (ריט.) – תרגום עברי",
+   "files": [
+    "entries/asara_nisim.json#segula/items/3/quote_short"
+   ]
+  },
+  "ולפי זה נשמטו שני הנסים שהוזכרו בגירסתנו במשנה": {
+   "status": "אומת",
+   "id": "Terumah-47#23",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר מז, פסקה כג (קנה.) — פירושים והערות מהרב יהושע הרטמן על גבורות השם עא:נא",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=47&s=23",
+   "ref_in_entry": "מהר\"ל, גבורות השם עא ודרך חיים ה,ה (דרך הערות הרב הרטמן)",
+   "note": "הלשון היא של הרב הרטמן (בהערה על גבורות השם), לא של המהר\"ל",
+   "files": [
+    "entries/asara_nisim.json#chain/11/quote_short"
+   ]
+  },
+  "מצנפת מצד י חכמה אבנט מצדהבינה ה כתונת מצד תפארת ו מכנסים מצד המלכות": {
+   "status": "אומת",
+   "id": "Pekudei-24#3",
+   "source_ref": "זוהר ח\"ב, פקודי, מאמר כד, פסקה ג (רלב:) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=24&s=3",
+   "ref_in_entry": "זוהר ח\"ב, פקודי, מאמר כד, פסקה ג (רלב:) — אור יקר",
+   "files": [
+    "entries/avnet.json#segula/items/0/quote_short"
+   ]
+  },
+  "שני מיני אבנט היו א של כל ימי החול והיה של צמר ופשתים": {
+   "status": "אומת",
+   "id": "Kedoshim-19#1",
+   "source_ref": "זוהר ח\"ג, קדושים, מאמר יט, פסקה א (פז.) — אור החמה",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Kedoshim&e=19&s=1",
+   "ref_in_entry": "זוהר ח\"ג, קדושים, מאמר יט, פסקה א (פז.) — אור החמה",
+   "files": [
+    "entries/avnet.json#segula/items/1/quote_short"
+   ]
+  },
+  "דכד נהירו אנפוי דמזרח ואתפרשא חשוכא דליליא חד ממנא אית לסטר מזרח ומשיך חד חוטא דנהירו דסטר דרום": {
+   "status": "אומת",
+   "id": "Shemot-15#2",
+   "source_ref": "זוהר ח\"ב, שמות, מאמר טו, פסקה ב (י.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=15&s=2",
+   "ref_in_entry": "זוהר ח\"ב, שמות, מאמר טו, פסקה ב (י.)",
+   "files": [
+    "entries/barkai.json#segula/items/0/quote_short"
+   ]
+  },
+  "שחיטה וקבלה וזריקה כולם בצפון לבסם מדת הדין": {
+   "status": "אומת",
+   "id": "Pinchas-118#3",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=118&s=3",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) – תרגום",
+   "files": [
+    "entries/beit_hamitbechayim.json#segula/items/0/quote_short"
+   ]
+  },
+  "ועל העבודה דהיינו קדשי קדשים שחיטתן בצפון דהיינו גבורה": {
+   "status": "אומת",
+   "id": "Bamidbar-1#1",
+   "source_ref": "זוהר ח\"ג, במדבר, מאמר א, פסקה א (קיז.) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bamidbar&e=1&s=1",
+   "ref_in_entry": "זוהר ח\"ג, במדבר, מאמר א, פסקה א (קיז.) – אור יקר",
+   "files": [
+    "entries/beit_hamitbechayim.json#segula/items/1/quote_short"
+   ]
+  },
+  "בכל מושבתיכם אי אתה מבעיר אבל אתה מבעיר במדורת בית המוקד": {
+   "status": "אומת",
+   "id": "Beshalach-5#3",
+   "source_ref": "זוהר ח\"ב, בשלח, מאמר ה, פסקה ג (מז.) — סדורו של שבת שורש השני א:יב",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beshalach&e=5&s=3",
+   "ref_in_entry": "זוהר ח\"ב, בשלח, מאמר ה, פסקה ג (מז.) — סדורו של שבת שורש השני א:יב",
+   "files": [
+    "entries/beit_hamoked.json#segula/items/0/quote_short"
+   ]
+  },
+  "שתי חצוצרות כסף נקראות כאשר נוטלים מרחמים שהוא ימין": {
+   "status": "אומת",
+   "id": "Addenda_Volume_III-17#3",
+   "source_ref": "זוהר ח\"ג, תוספות כרך ג, מאמר יז, פסקה ג (שח:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_III&e=17&s=3",
+   "ref_in_entry": "זוהר ח\"ג, תוספות כרך ג, מאמר יז, פסקה ג (שח:) – בתרגום העברי",
+   "files": [
+    "entries/ben_arza.json#segula/items/0/quote_short"
+   ]
+  },
+  "שתי חצוצרות הכסף שממזרח ומדרום לשבור דינים ולכפותם": {
+   "status": "אומת",
+   "id": "Beha'alotcha-21#3",
+   "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — כותרת",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+   "ref_in_entry": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – כותרת הפסקה",
+   "files": [
+    "entries/ben_arza.json#segula/items/1/quote_short"
+   ]
+  },
+  "וארבעה בגדי כהן הדיוט": {
+   "status": "אומת",
+   "id": "Pinchas-49#13",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר מט, פסקה יג (רכח:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=49&s=13",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר מט, פסקה יג (רכח:)",
+   "note": "הלשון היא מן התרגום העברי",
+   "files": [
+    "entries/bigdei_kohen_hedyot.json#segula/items/0/quote_short"
+   ]
+  },
+  "ארבעה בגדים הללו ולא יותר": {
+   "status": "אומת",
+   "id": "Exodus-28-40#40",
+   "source_ref": "זוהר רבא, שמות 28 40 — דרשות חז\"ל",
+   "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Exodus&c=28&v=40",
+   "ref_in_entry": "שמות כח,מ (דרשה בזוהר רבא)",
+   "files": [
+    "entries/bigdei_kohen_hedyot.json#chain/2/quote_short"
+   ]
+  },
+  "ובשעתא דפרסין כהני ידייהו דאתיין מחסד אתער חסד דלעילא": {
+   "status": "אומת",
+   "id": "Nasso-15#7",
+   "source_ref": "זוהר ח\"ג, נשא, מאמר טו, פסקה ז (קמו.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=15&s=7",
+   "ref_in_entry": "זוהר, נשא, מאמר טו, פסקה ז (קמו.)",
+   "files": [
+    "entries/birkat_kohanim.json#segula/items/0/quote_short"
+   ]
+  },
+  "כה תברכו בלשון הקדש כה תברכו ביראה כה תברכו בענוה": {
+   "status": "אומת",
+   "id": "Nasso-15#1",
+   "source_ref": "זוהר ח\"ג, נשא, מאמר טו, פסקה א (קמו.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=15&s=1",
+   "ref_in_entry": "זוהר, נשא, מאמר טו, פסקה א (קמו.)",
+   "note": "הלשון היא מן התרגום העברי",
+   "files": [
+    "entries/birkat_kohanim.json#segula/items/1/quote_short"
+   ]
+  },
+  "שיאמרו הלוים אותו על חמש עשרה מעלות היורדות מעזרת ישראל עד עזרת נשים": {
+   "status": "אומת",
+   "id": "Psalms-120-1#1",
+   "source_ref": "זוהר רבא, תהילים 120 1 — דרשות חז\"ל",
+   "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Psalms&c=120&v=1",
+   "ref_in_entry": "זוהר רבא, תהילים 120 1 (שכבת הדרשות)",
+   "files": [
+    "entries/chamesh_esre_maalot.json#segula/items/0/quote_short"
+   ]
+  },
+  "אמר דוד חמש עשרה מעלות והורידן": {
+   "status": "אומת",
+   "id": "Chayei_Sara-15#22",
+   "source_ref": "זוהר ח\"א, חיי שרה, מאמר טו, פסקה כב (קכט.) — סוד ישרים סוכות סג:א",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Chayei_Sara&e=15&s=22",
+   "ref_in_entry": "זוהר ח\"א, חיי שרה, מאמר טו, פסקה כב (קכט.) — סוד ישרים סוכות סג:א (מביא את סוכה נג.)",
+   "files": [
+    "entries/chamesh_esre_maalot.json#segula/items/1/quote_short"
+   ]
+  },
+  "שיר המעלות אל ה בצרתה לי קראתי ויענני כמה שירין ותושבחן אמר דוד מלכא": {
+   "status": "אומת",
+   "id": "Toldot-18#1",
+   "source_ref": "זוהר ח\"א, תולדות, מאמר יח, פסקה א (קמב:) — סוד ישרים סוכות נז:א",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Toldot&e=18&s=1",
+   "ref_in_entry": "זוהר ח\"א, תולדות, מאמר יח, פסקה א (קמב:) — סוד ישרים סוכות נז:א",
+   "files": [
+    "entries/chamesh_esre_maalot.json#segula/items/2/quote_short"
+   ]
+  },
+  "הן עתידות לשבר דינים ולכפותם ועל זה הן מכסף": {
+   "status": "אומת",
+   "id": "Beha'alotcha-21#3",
+   "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+   "ref_in_entry": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – בתרגום העברי",
+   "files": [
+    "entries/chatzotzrot.json#segula/items/0/quote_short"
+   ]
+  },
+  "ותקעתם בחצצרת סתם בין למעלה בין למטה": {
+   "status": "אומת",
+   "id": "Beha'alotcha-21#3",
+   "source_ref": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=21&s=3",
+   "ref_in_entry": "זוהר ח\"ג, בהעלותך, מאמר כא, פסקה ג (קנה.) – בתרגום העברי",
+   "files": [
+    "entries/chatzotzrot.json#segula/items/1/quote_short"
+   ]
+  },
+  "שמהתעוררות המזבח החיצון של מטה מתעורר מזבח הפנימי של מעלה ובמה מתעורר בריח": {
+   "status": "אומת",
+   "id": "Addenda_Volume_I-13#4",
+   "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר יג, פסקה ד (רנד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=13&s=4",
+   "ref_in_entry": "זוהר ח\"א, תוספות כרך א, מאמר יג, פסקה ד (רנד:) – תרגום עברי (בסוגריים נוסח אחר: 'החיצון'/'הפנימי')",
+   "files": [
+    "entries/dishun_mizbach_hapnimi.json#segula/items/0/quote_short"
+   ]
+  },
+  "ונתקדשו הלוים נשלם השיר ועמדו על משמרותם": {
+   "status": "אומת",
+   "id": "Shemot-43#8",
+   "source_ref": "זוהר ח\"ב, שמות, מאמר מג, פסקה ח (יח:)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=43&s=8",
+   "ref_in_entry": "זוהר ח\"ב, שמות, מאמר מג, פסקה ח (יח:)",
+   "files": [
+    "entries/duchan.json#segula/items/0/quote_short"
+   ]
+  },
+  "ותקנו זמירות שהם שיר הלוים אחריהם מצד הגבורה": {
+   "status": "אומת",
+   "id": "Addenda_Volume_I-49#7",
+   "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר מט, פסקה ז (רסו:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=49&s=7",
+   "ref_in_entry": "זוהר ח\"א, תוספות כרך א, מאמר מט, פסקה ז (רסו:)",
+   "note": "מקביל: ח\"ג, תוספות כרך ג, מאמר יג, פסקה ז (שו:)",
+   "files": [
+    "entries/duchan.json#segula/items/1/quote_short"
+   ]
+  },
+  "ונראה כמו אריה גדול רובץ על הקרבן": {
+   "status": "אומת",
+   "id": "Tzav-19#3",
+   "source_ref": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=19&s=3",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר יט, פסקה ג (לב:) – תרגום עברי",
+   "files": [
+    "entries/esh_hamaaracha.json#segula/items/0/quote_short",
+    "entries/haalaat_haevarim.json#segula/items/1/quote_short"
+   ]
+  },
+  "היתה נראית על גבי אש המזבח דמות אריה אוכל את הקרבן": {
+   "status": "אומת",
+   "id": "Zohar_Chadash-53#18",
+   "source_ref": "זוהר חדש, מאמר נג, פסקה יח — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Zohar_Chadash&e=53&s=18",
+   "ref_in_entry": "זוהר חדש, מאמר נג, פסקה יח – תרגום עברי",
+   "files": [
+    "entries/esh_hamaaracha.json#segula/items/1/quote_short"
+   ]
+  },
+  "ועם היות שיש אש גבוה מצוה להביא מן ההדיוט": {
+   "status": "אומת",
+   "id": "Pinchas-110#5",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר קי, פסקה ה (רנב:) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=110&s=5",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר קי, פסקה ה (רנב:) — אור יקר",
+   "files": [
+    "entries/esh_hamaaracha.json#segula/items/2/quote_short"
+   ]
+  },
+  "אש תמיד תוקד על המזבח וגו זו התורה": {
+   "status": "אומת",
+   "id": "Tzav-6#1",
+   "source_ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=6&s=1",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – תרגום עברי",
+   "files": [
+    "entries/esh_hamaaracha.json#segula/items/3/quote_short",
+    "entries/maarachot.json#segula/items/0/quote_short"
+   ]
+  },
+  "בשמחת בית השואבה כל מיני זמר מותרים מפני שאין בימין חצוני כלל": {
+   "status": "אומת",
+   "id": "Pinchas-8#6",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=8&s=6",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) – אור יקר",
+   "files": [
+    "entries/ezrat_nashim.json#segula/items/1/quote_short"
+   ]
+  },
+  "אם זכו היה יורד כאריה של אש לאכל הקרבנות": {
+   "status": "אומת",
+   "id": "Pinchas-40#3",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר מ, פסקה ג (רכד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=40&s=3",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר מ, פסקה ג (רכד:) – תרגום עברי",
+   "files": [
+    "entries/haalaat_haevarim.json#segula/items/0/quote_short"
+   ]
+  },
+  "מה הצואר הוא היפי של כל הגוף כך גם בית המקדש הוא היפי של כל העולם": {
+   "status": "אומת",
+   "id": "Vayigash-9#2",
+   "source_ref": "זוהר ח\"א, ויגש, מאמר ט, פסקה ב (רט:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayigash&e=9&s=2",
+   "ref_in_entry": "זוהר ח\"א, ויגש, מאמר ט, פסקה ב (רט:) – תרגום",
+   "files": [
+    "entries/har_habayit.json#segula/items/0/quote_short"
+   ]
+  },
+  "כאחת נעשות על ידי הכהן שתי עבודות שהן קשר אחד": {
+   "status": "אומת",
+   "id": "Beha'alotcha-4#3",
+   "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+   "ref_in_entry": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) – תרגום עברי",
+   "files": [
+    "entries/hatavat_hanerot.json#segula/items/0/quote_short",
+    "entries/seder_haavoda_rambam.json#segula/items/0/quote_short"
+   ]
+  },
+  "ואנת בוצינא קדישא נר מערבי באמצע דכל שית נרות נהרין מנך": {
+   "status": "אומת",
+   "id": "Pinchas-121#11",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר קכא, פסקה יא (רנו.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=121&s=11",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר קכא, פסקה יא (רנו.)",
+   "files": [
+    "entries/hatavat_hanerot.json#segula/items/1/quote_short"
+   ]
+  },
+  "דהא כחדא אתעביד על ידא דכהנא תרין פולחנין דאינון קשורא חדא": {
+   "status": "אומת",
+   "id": "Beha'alotcha-4#3",
+   "source_ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=4&s=3",
+   "ref_in_entry": "זוהר, בהעלותך, מאמר ד, פסקה ג (קנ.)",
+   "note": "אומת דרך מסורת הזוהר (צו מאמר כא; ויקרא מאמר כד), המפנה לבהעלותך ד,ג",
+   "files": [
+    "entries/hatavat_shtei_haneirot.json#segula/items/0/quote_short",
+    "entries/ketoret.json#segula/items/1/quote_short"
+   ]
+  },
+  "שחרית וערבית כמו שנאמר בבקר בבקר בהיטיבו את הנרות": {
+   "status": "אומת",
+   "id": "Exodus-40-27#27",
+   "source_ref": "זוהר רבא, שמות 40 27 — דרשות חז\"ל",
+   "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Exodus&c=40&v=27",
+   "ref_in_entry": "זוהר רבא, שמות מ,כז",
+   "files": [
+    "entries/hatavat_shtei_haneirot.json#segula/items/1/quote_short"
+   ]
+  },
+  "כאן השתחואה ופרישת ידים להתדבק באהבת רבונו": {
+   "status": "אומת",
+   "id": "Bereshit-68#10",
+   "source_ref": "זוהר ח\"א, בראשית, מאמר סח, פסקה י (מד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=68&s=10",
+   "ref_in_entry": "זוהר ח\"א, בראשית, מאמר סח, פסקה י (מד:) – בתרגום העברי",
+   "files": [
+    "entries/hishtachavaya.json#segula/items/0/quote_short"
+   ]
+  },
+  "ולא אתיא לא על חטא ולא על אשם ולא על עון אלא על שמחה": {
+   "status": "אומת",
+   "id": "Vayikra-24#11",
+   "source_ref": "זוהר ח\"ג, ויקרא, מאמר כד, פסקה יא (יא.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=24&s=11",
+   "ref_in_entry": "זוהר, ויקרא, מאמר כד, פסקה יא (יא.)",
+   "files": [
+    "entries/ketoret.json#segula/items/0/quote_short"
+   ]
+  },
+  "משכן מנורה שלחן מזבח כיור וכנו ארון וכפרת וכרובים והכל בשקל": {
+   "status": "אומת",
+   "id": "Terumah-54#1",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר נד, פסקה א (קנז:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=54&s=1",
+   "ref_in_entry": "זוהר ח\"ב, תרומה, מאמר נד, פסקה א (קנז:)",
+   "files": [
+    "entries/kiyor.json#segula/items/0/quote_short"
+   ]
+  },
+  "מקדש זה קדוש ידים": {
+   "status": "אומת",
+   "id": "Sh'lach-42#8",
+   "source_ref": "זוהר ח\"ג, שלח לך, מאמר מב, פסקה ח (קעג.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=42&s=8",
+   "ref_in_entry": "זוהר ח\"ג, שלח לך, מאמר מב, פסקה ח (קעג.)",
+   "files": [
+    "entries/kiyor.json#segula/items/1/quote_short"
+   ]
+  },
+  "בשביל זה הלוים מתעוררים לעורר אהבה ושמחה למעלה באותם שירות ותשבחות": {
+   "status": "אומת",
+   "id": "Terumah-10#14",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר י, פסקה יד (קלא:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=10&s=14",
+   "ref_in_entry": "זוהר ח\"ב, תרומה, מאמר י, פסקה יד (קלא:) – בתרגום העברי",
+   "files": [
+    "entries/klei_hashir.json#segula/items/0/quote_short"
+   ]
+  },
+  "ודאי הוא כנור דוד מנגן מאליו למלך הקדוש העליון": {
+   "status": "אומת",
+   "id": "Sh'lach-46#22",
+   "source_ref": "זוהר ח\"ג, שלח לך, מאמר מו, פסקה כב (קעה:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=46&s=22",
+   "ref_in_entry": "זוהר ח\"ג, שלח לך, מאמר מו, פסקה כב (קעה:) – בתרגום העברי",
+   "files": [
+    "entries/klei_hashir.json#segula/items/1/quote_short"
+   ]
+  },
+  "זוהי אבן השתיה שמשם נשתל העולם ועליה נבנה בית המקדש": {
+   "status": "אומת",
+   "id": "Noach-35#1",
+   "source_ref": "זוהר ח\"א, נח, מאמר לה, פסקה א (עב.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=35&s=1",
+   "ref_in_entry": "זוהר ח\"א, נח, מאמר לה, פסקה א (עב.) – תרגום",
+   "files": [
+    "entries/kodesh_hakodashim.json#segula/items/0/quote_short"
+   ]
+  },
+  "על מה נקראת שתיה אחד שממנה השתל העולם ואחד שתיה שת יה": {
+   "status": "אומת",
+   "id": "Vayechi-43#20",
+   "source_ref": "זוהר ח\"א, ויחי, מאמר מג, פסקה כ (רלא.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=43&s=20",
+   "ref_in_entry": "זוהר ח\"א, ויחי, מאמר מג, פסקה כ (רלא.)",
+   "files": [
+    "entries/kodesh_hakodashim.json#segula/items/1/quote_short"
+   ]
+  },
+  "שהתקין אבן שתיה ושם עליה קדש הקדשים": {
+   "status": "אומת",
+   "id": "Noach-35#14",
+   "source_ref": "זוהר ח\"א, נח, מאמר לה, פסקה יד (עב:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=35&s=14",
+   "ref_in_entry": "זוהר ח\"א, נח, מאמר לה, פסקה יד (עב:)",
+   "files": [
+    "entries/kodesh_hakodashim.json#segula/items/2/quote_short"
+   ]
+  },
+  "משה עד כאן אינך כדאי להשתמש בכבודי של נעליך": {
+   "status": "אומת",
+   "id": "Emor-49#11",
+   "source_ref": "זוהר ח\"ג, אמור, מאמר מט, פסקה יא (קו:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Emor&e=49&s=11",
+   "ref_in_entry": "זוהר ח\"ג, אמור, מאמר מט, פסקה יא (קו:) – תרגום עברי",
+   "files": [
+    "entries/kohanim_yechefim.json#segula/items/0/quote_short"
+   ]
+  },
+  "ומשום כך דוד שנמשח בקרן נמשכה מלכותו משום שהוא באותן קרנות המזבח": {
+   "status": "אומת",
+   "id": "Addenda_Volume_I-25#9",
+   "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה ט (רנח.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=25&s=9",
+   "ref_in_entry": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה ט (רנח.) – תרגום",
+   "files": [
+    "entries/kranot.json#segula/items/0/quote_short"
+   ]
+  },
+  "לארבע קרנות המזבח והכהן מסובב אותה לארבע קרנות": {
+   "status": "אומת",
+   "id": "Tzav-10#4",
+   "source_ref": "זוהר ח\"ג, צו, מאמר י, פסקה ד (ל.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=10&s=4",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר י, פסקה ד (ל.) – תרגום",
+   "files": [
+    "entries/kranot.json#segula/items/1/quote_short"
+   ]
+  },
+  "מאחר חצות הלילה יוצאת שלהבת עמוד יצחק ומכה בתרנגול הזה שנקרא גבר": {
+   "status": "אומת",
+   "id": "Sh'lach-36#1",
+   "source_ref": "זוהר ח\"ג, שלח לך, מאמר לו, פסקה א (קעא:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=36&s=1",
+   "ref_in_entry": "זוהר ח\"ג, שלח לך, מאמר לו, פסקה א (קעא:) – תרגום",
+   "files": [
+    "entries/kriat_hagever.json#segula/items/0/quote_short"
+   ]
+  },
+  "תרנגולא קרי וכדין פלגות ליליא ממש": {
+   "status": "אומת",
+   "id": "Introduction-17#3",
+   "source_ref": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Introduction&e=17&s=3",
+   "ref_in_entry": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:)",
+   "files": [
+    "entries/kriat_hagever.json#segula/items/1/quote_short"
+   ]
+  },
+  "כרוזא קרי היינו גבריאל המלאך בסוד קריאת הגבר": {
+   "status": "אומת",
+   "id": "Nasso-1#8",
+   "source_ref": "זוהר ח\"ג, נשא, מאמר א, פסקה ח (קכא:) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Nasso&e=1&s=8",
+   "ref_in_entry": "אור יקר על זוהר ח\"ג, נשא, מאמר א, פסקה ח (קכא:)",
+   "files": [
+    "entries/kriat_hagever.json#segula/items/2/quote_short"
+   ]
+  },
+  "ושו ע פסק כן סי מ ו שכתב להמתין בברכה זו עד שיאור היום": {
+   "status": "אומת",
+   "id": "Introduction-17#3",
+   "source_ref": "זוהר ח\"א, הקדמה, מאמר יז, פסקה ג (י:) — רמ\"ז",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Introduction&e=17&s=3",
+   "ref_in_entry": "רמ\"ז על הזוהר, הקדמה י:; שולחן ערוך אורח חיים מו",
+   "files": [
+    "entries/kriat_hagever.json#chain/9/quote_short"
+   ]
+  },
+  "ואחר כך קריאת שמע וברכותיה בסוד שמע ישראל דברים ו ד שהם ישראל במעמדן": {
+   "status": "אומת (מראה מקום תוקן)",
+   "id": "Vayikra-19#1",
+   "source_ref": "זוהר ח\"ג, ויקרא, מאמר יט, פסקה א (ח:) — מגלה עמוקות על פרשת ואתחנן רלט:א",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=19&s=1",
+   "ref_in_entry": "זוהר ח\"ג, ויקרא, מאמר יח, פסקה ג (ח:) — מגלה עמוקות על פרשת ואתחנן רלט:א",
+   "note": "מראה המקום בערך (מאמר יח, פסקה ג) שגוי – הלשון נמצאת במאמר יט, פסקה א (וגם ויקרא נא,ב; במדבר ז,ה)",
+   "files": [
+    "entries/kriat_shema_bamikdash.json#segula/items/0/quote_short"
+   ]
+  },
+  "לשכת הגזית סביב המזבח וההיכל לבית קדש הקדשים שם הלב של כל הארץ": {
+   "status": "אומת",
+   "id": "Sh'lach-11#4",
+   "source_ref": "זוהר ח\"ג, שלח לך, מאמר יא, פסקה ד (קסא:) — כותרת",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Sh'lach&e=11&s=4",
+   "ref_in_entry": "זוהר ח\"ג, שלח לך, מאמר יא, פסקה ד (קסא:) – כותרת הפסקה",
+   "files": [
+    "entries/lishkat_hagazit.json#segula/items/0/quote_short"
+   ]
+  },
+  "ודומה לו לשכת הגזית שמשם הוראה יוצאה שהתורה מגן לישראל": {
+   "status": "אומת",
+   "id": "Song_of_Songs-4-4#4",
+   "source_ref": "זוהר רבא, שיר השירים 4 4 — דרשות חז\"ל",
+   "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Song_of_Songs&c=4&v=4",
+   "ref_in_entry": "זוהר רבא, שיר השירים ד,ד (שכבת הדרשות)",
+   "files": [
+    "entries/lishkat_hagazit.json#segula/items/1/quote_short"
+   ]
+  },
+  "אש תמיד תוקד זו התורה עברה מכבה מצוה כמכבה נר הנשמה": {
+   "status": "אומת",
+   "id": "Tzav-6#1",
+   "source_ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) — כותרת",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=6&s=1",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – כותרת הפסקה",
+   "files": [
+    "entries/maarachot.json#segula/items/1/quote_short"
+   ]
+  },
+  "ולקח מלא המחתה גחלי אש מעל המזבח מלפני יהוה": {
+   "status": "אומת",
+   "id": "Leviticus-16-12#12",
+   "source_ref": "זוהר רבא, ויקרא 16 12 (לשון הפסוק)",
+   "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Leviticus&c=16&v=12",
+   "ref_in_entry": "זוהר רבא, ויקרא 16 12",
+   "note": "הציטוט הוא לשון הפסוק עצמו",
+   "files": [
+    "entries/machta.json#segula/items/0/quote_short"
+   ]
+  },
+  "כלא באת וניסא אתעביד איהו מגרמיה": {
+   "status": "אומת",
+   "id": "Noach-41#2",
+   "source_ref": "זוהר ח\"א, נח, מאמר מא, פסקה ב (עד.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=41&s=2",
+   "ref_in_entry": "זוהר, נח, מאמר מא, פסקה ב (עד.)",
+   "files": [
+    "entries/menorah.json#segula/items/0/quote_short"
+   ]
+  },
+  "ועל ידיהם מתברכים עליונים ותחתונים ונמצא הכל אחד בלי פרוד": {
+   "status": "אומת",
+   "id": "Tzav-13#2",
+   "source_ref": "זוהר ח\"ג, צו, מאמר יג, פסקה ב (לא.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=13&s=2",
+   "ref_in_entry": "זוהר ח\"ג, צו, מאמר יג, פסקה ב (לא.) – התרגום העברי, ממלכת הזוהר",
+   "files": [
+    "entries/minchat_chavitin.json#segula/items/0/quote_short"
+   ]
+  },
+  "אש תמיד תוקד על המזבח לא תכבה דא אשו דיצחק": {
+   "status": "אומת",
+   "id": "Tzav-10#3",
+   "source_ref": "זוהר ח\"ג, צו, מאמר י, פסקה ג (ל.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tzav&e=10&s=3",
+   "ref_in_entry": "זוהר, צו, מאמר י, פסקה ג (ל.)",
+   "note": "אומת דרך מסורת הזוהר (צו ה,כב; תיקו\"ז כט,א) המצטטת את צו י,ג",
+   "files": [
+    "entries/mizbeach.json#segula/items/0/quote_short"
+   ]
+  },
+  "את לרבות מזבח שני": {
+   "status": "אומת",
+   "id": "Tikkunei_Zohar-88#12",
+   "source_ref": "תיקוני הזוהר, מאמר פח, פסקה יב (מב:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Tikkunei_Zohar&e=88&s=12",
+   "ref_in_entry": "תיקוני הזוהר, מאמר פח, פסקה יב (מב:)",
+   "files": [
+    "entries/mizbeach.json#segula/items/1/quote_short"
+   ]
+  },
+  "וחדות המים הצלולים לנסך על המזבח": {
+   "status": "אומת",
+   "id": "Pinchas-8#6",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=8&s=6",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר ח, פסקה ו (ריד:) – בתרגום העברי",
+   "files": [
+    "entries/nisuch_hamayim.json#segula/items/0/quote_short"
+   ]
+  },
+  "ניסוך המים בשיתין שפע חסד ממי ירושלים הטמירה": {
+   "status": "אומת",
+   "id": "Addenda_Volume_I-25#91",
+   "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צא (רסא:) — כותרת",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=25&s=91",
+   "ref_in_entry": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צא (רסא:) – כותרת הפסקה (של העורכים)",
+   "files": [
+    "entries/nisuch_hamayim.json#segula/items/1/quote_short"
+   ]
+  },
+  "מקריבים אותו כל יום על גבי המזבח בשעור שמי ששותה אותו משמח אותו ועושה לו נחת": {
+   "status": "אומת",
+   "id": "Noach-31#8",
+   "source_ref": "זוהר ח\"א, נח, מאמר לא, פסקה ח (ע:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Noach&e=31&s=8",
+   "ref_in_entry": "זוהר ח\"א, נח, מאמר לא, פסקה ח (ע:) – בתרגום העברי",
+   "files": [
+    "entries/nisuch_hayayin.json#segula/items/0/quote_short"
+   ]
+  },
+  "ועל דא השיתין מששת ימי בראשית נבראו": {
+   "status": "אומת",
+   "id": "Bereshit-30#25",
+   "source_ref": "זוהר ח\"א, בראשית, מאמר ל, פסקה כה (ל.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=30&s=25",
+   "ref_in_entry": "זוהר ח\"א, בראשית, מאמר ל, פסקה כה (ל.)",
+   "files": [
+    "entries/nisuch_hayayin.json#segula/items/1/quote_short"
+   ]
+  },
+  "הם כפרת איברי הגוף שלו ונפשו": {
+   "status": "אומת",
+   "id": "Behar-7#10",
+   "source_ref": "זוהר ח\"ג, בהר, מאמר ז, פסקה י (קי.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Behar&e=7&s=10",
+   "ref_in_entry": "זוהר ח\"ג, בהר, מאמר ז, פסקה י (קי.) – תרגום עברי (רעיא מהימנא)",
+   "files": [
+    "entries/nituach_hatamid.json#segula/items/0/quote_short"
+   ]
+  },
+  "ועל סוד זה כתוב שמות כו והבדילה הפרכת לכם בין הקדש ובין קדש הקדשים": {
+   "status": "אומת",
+   "id": "Bereshit-39#1",
+   "source_ref": "זוהר ח\"א, בראשית, מאמר לט, פסקה א (לב:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=39&s=1",
+   "ref_in_entry": "זוהר ח\"א, בראשית, מאמר לט, פסקה א (לב:)",
+   "files": [
+    "entries/parochet.json#segula/items/0/quote_short"
+   ]
+  },
+  "אם נאה היא התפלה להכנס לפני המלך הקדוש מיד פותח פתח ומכניס אותה": {
+   "status": "אומת",
+   "id": "Pekudei-46#9",
+   "source_ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה ט (רמה:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=46&s=9",
+   "ref_in_entry": "זוהר ח\"ב, פקודי, מאמר מו, פסקה ט (רמה:) – תרגום",
+   "files": [
+    "entries/shaar_haheichal.json#segula/items/0/quote_short"
+   ]
+  },
+  "וכל השערים והפתחים ננעלים עד שנכנסים ברשות פרט לשערים הללו שנקראים שערי דמעה": {
+   "status": "אומת",
+   "id": "Pekudei-46#12",
+   "source_ref": "זוהר ח\"ב, פקודי, מאמר מו, פסקה יב (רמה:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pekudei&e=46&s=12",
+   "ref_in_entry": "זוהר ח\"ב, פקודי, מאמר מו, פסקה יב (רמה:) – תרגום",
+   "files": [
+    "entries/shaar_haheichal.json#segula/items/1/quote_short"
+   ]
+  },
+  "פתח כמא דאת אמר פתחו לי שערי צדק": {
+   "status": "אומת",
+   "id": "Bereshit-46#1",
+   "source_ref": "זוהר ח\"א, בראשית, מאמר מו, פסקה א (לז.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Bereshit&e=46&s=1",
+   "ref_in_entry": "זוהר ח\"א, בראשית, מאמר מו, פסקה א (לז.)",
+   "files": [
+    "entries/shaar_nikanor.json#segula/items/0/quote_short"
+   ]
+  },
+  "שחיטה וקבלה וזריקה כלם בצפון לבסם מדת הדין": {
+   "status": "אומת",
+   "id": "Pinchas-118#3",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=118&s=3",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר קיח, פסקה ג (רנד:) – בתרגום העברי",
+   "files": [
+    "entries/shechitat_hatamid.json#segula/items/0/quote_short"
+   ]
+  },
+  "וההוא אתר אתר דאתעקד ביה יצחק הוה": {
+   "status": "אומת",
+   "id": "Vayakhel-26#5",
+   "source_ref": "זוהר ח\"ב, ויקהל, מאמר כו, פסקה ה (ריד.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayakhel&e=26&s=5",
+   "ref_in_entry": "זוהר ח\"ב, ויקהל, מאמר כו, פסקה ה (ריד.) – לשון הזוהר",
+   "files": [
+    "entries/shechitat_hatamid.json#segula/items/1/quote_short"
+   ]
+  },
+  "את התשבחת הזו משבח העולם התחתון את העולם העליון": {
+   "status": "אומת",
+   "id": "Terumah-21#1",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=21&s=1",
+   "ref_in_entry": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) – בתרגום העברי",
+   "files": [
+    "entries/shir_shel_yom.json#segula/items/0/quote_short"
+   ]
+  },
+  "מזמור שיר ליום השבת אדם הראשון אמרו כשגרש מגן עדן והגנה עליו שבת": {
+   "status": "אומת",
+   "id": "Terumah-21#1",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) — כותרת",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=21&s=1",
+   "ref_in_entry": "זוהר ח\"ב, תרומה, מאמר כא, פסקה א (קלח.) – כותרת הפסקה",
+   "files": [
+    "entries/shir_shel_yom.json#segula/items/1/quote_short"
+   ]
+  },
+  "לית ברכתא משתכחא על פתורא ריקניא": {
+   "status": "אומת",
+   "id": "Terumah-53#4",
+   "source_ref": "זוהר ח\"ב, תרומה, מאמר נג, פסקה ד (קנז:)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Terumah&e=53&s=4",
+   "ref_in_entry": "זוהר, תרומה, מאמר נג, פסקה ד (קנז:)",
+   "files": [
+    "entries/shulchan.json#segula/items/0/quote_short"
+   ]
+  },
+  "לאמשכא רוחא קדישא מעילא לתתא": {
+   "status": "אומת",
+   "id": "Balak-7#5",
+   "source_ref": "זוהר ח\"ג, בלק, מאמר ז, פסקה ה (קצב.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Balak&e=7&s=5",
+   "ref_in_entry": "זוהר, בלק, מאמר ז, פסקה ה (קצב.)",
+   "files": [
+    "entries/shulchan.json#segula/items/2/quote_short"
+   ]
+  },
+  "מאי בבקר דא בקר דאברהם": {
+   "status": "אומת",
+   "id": "Pinchas-84#46",
+   "source_ref": "זוהר ח\"ג, פנחס, מאמר פד, פסקה מו (רמב.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Pinchas&e=84&s=46",
+   "ref_in_entry": "זוהר ח\"ג, פנחס, מאמר פד, פסקה מו (רמב.)",
+   "note": "אומת דרך מסורת הזוהר (בא ז,ח; נח לה,י) המצטטת את פנחס פד,מו",
+   "files": [
+    "entries/tamid_shel_shachar.json#segula/items/0/quote_short"
+   ]
+  },
+  "אלא את הכבש האחד מיוחד כנגד מדת החסד": {
+   "status": "אומת",
+   "id": "Shemot-51#16",
+   "source_ref": "זוהר ח\"ב, שמות, מאמר נא, פסקה טז (כא:)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shemot&e=51&s=16",
+   "ref_in_entry": "זוהר ח\"ב, שמות, מאמר נא, פסקה טז (כא:)",
+   "files": [
+    "entries/tamid_shel_shachar.json#segula/items/1/quote_short"
+   ]
+  },
+  "תפלות כנגד תמידין תקנום רבנן דאנשי כנסת הגדולה": {
+   "status": "אומת",
+   "id": "Chayei_Sara-23#18",
+   "source_ref": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Chayei_Sara&e=23&s=18",
+   "ref_in_entry": "זוהר ח\"א, חיי שרה, מאמר כג, פסקה יח (קלג.)",
+   "files": [
+    "entries/tamid_shel_shachar.json#segula/items/2/quote_short",
+    "entries/zman_hatamid.json#segula/items/1/quote_short"
+   ]
+  },
+  "שהעולה לכפר על הרהורי הלב": {
+   "status": "אומת",
+   "id": "Kedoshim-18#10",
+   "source_ref": "זוהר ח\"ג, קדושים, מאמר יח, פסקה י (פו:) — אור יקר",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Kedoshim&e=18&s=10",
+   "ref_in_entry": "זוהר ח\"ג, קדושים, מאמר יח, פסקה י (פו:) — אור יקר",
+   "files": [
+    "entries/trumat_hadeshen.json#segula/items/0/quote_short"
+   ]
+  },
+  "מאי גפן דא כנסת ישראל": {
+   "status": "אומת",
+   "id": "Vayechi-60#5",
+   "source_ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=60&s=5",
+   "ref_in_entry": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
+   "files": [
+    "entries/ulam.json#segula/items/0/quote_short"
+   ]
+  },
+  "תפלות כנגד תמידין תקנום תא חזי באתערותא דלתתא אתער הכי נמי לעילא": {
+   "status": "אומת",
+   "id": "Vayechi-69#21",
+   "source_ref": "זוהר ח\"א, ויחי, מאמר סט, פסקה כא (רמד.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=69&s=21",
+   "ref_in_entry": "זוהר ח\"א, ויחי, מאמר סט, פסקה כא (רמד.)",
+   "note": "אומת דרך מסורת הזוהר (חיי שרה כג,יח) המצטטת את ויחי סט,כא",
+   "files": [
+    "entries/zman_hatamid.json#segula/items/0/quote_short"
+   ]
+  },
+  "ופוגשת את אותם שומרי חומות ירושלים אם זוכה פותחים לה פתח ונכנסת": {
+   "status": "אומת",
+   "id": "Lech_Lecha-11#10",
+   "source_ref": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Lech_Lecha&e=11&s=10",
+   "ref_in_entry": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:)",
+   "files": [
+    "entries/ish_har_habayit.json#segula/items/0/quote_short"
+   ]
+  }
+ }
+}
