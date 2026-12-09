@@ -133,7 +133,11 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Sanhedrin.26a', 'Sanhedrin.26b', 'Rashi_on_Isaiah.22.17', 'Rashi_on_Yoma.20b', 'Rashi_on_Yoma.45a', 'Rashi_on_Sanhedrin.26a',
           # T-641 (סוכן ג, לילה לא): תפארת ישראל (יכין/בועז) על תמיד א,ג; שקלים ו,ד; תמיד ז,ג; רש"י במדבר ח,ב; ספרי פיסקא נט–ס
           'Yachin_on_Mishnah_Tamid.1.3', 'Boaz_on_Mishnah_Tamid.1.3', 'Yachin_on_Mishnah_Shekalim.6.4', 'Yachin_on_Mishnah_Tamid.7.3',
-          'Yachin_on_Mishnah_Tamid.3.9', 'Rashi_on_Numbers.8.2', 'Sifrei_Bamidbar.59', 'Sifrei_Bamidbar.60', 'Rashi_on_Yoma.24a', 'Rashi_on_Yoma.26b']
+          'Yachin_on_Mishnah_Tamid.3.9', 'Rashi_on_Numbers.8.2', 'Sifrei_Bamidbar.59', 'Sifrei_Bamidbar.60', 'Rashi_on_Yoma.24a', 'Rashi_on_Yoma.26b',
+          # T-641 (לילה לא, ריצה שנייה): נושאי הכלים על תמידין ומוספין ד,ו; ד,ח (payis chain/20) ועל סנהדרין יד; ברטנורא יומא ב,ה
+          'Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6', 'Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8', 'Radbaz_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6', 'Radbaz_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8', 'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6', 'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8',
+          'Kessef_Mishneh_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.12', 'Bartenura_on_Mishnah_Yoma.2.5',
+          'Tosafot_Yom_Tov_on_Mishnah_Yoma.2.5']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
