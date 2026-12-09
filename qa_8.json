@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T320_shechita_north.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 30.2,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V45_gazit_straddle_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 67.3,
+  "clipped": 0.0,
+  "crushed": 1.35,
+  "std": 33.8,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

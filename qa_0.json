@@ -1,0 +1,34 @@
+[
+ {
+  "file": "T221_02_payis1_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.9,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V45_ezrat_nashim_aerial.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 111.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 60.0,
+  "levels": 56,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
