@@ -626,17 +626,28 @@ def check_shots(reg, bounds, files, root=ROOT):
     return res, skipped
 
 
-def check_figures(reg, bounds):
-    """T-322: דמויות במודל (kohen_*/levi_*) ששמן מזהה תחנה/מקום (kohen_06_kevesh_up_east, kohen_payis_01, kohen_10_azara_kiyor) – בצד הנכון."""
+def figure_station_table(root=ROOT):
+    """T-334: data/figure_stations.json (מפקד הדמויות) – תחנה לכל דמות שאין לה שדה station במודל."""
+    try: return {k: v.get('station') for k, v in json.load(open(os.path.join(root, 'data', 'figure_stations.json'), encoding='utf-8')).get('figures', {}).items()}
+    except Exception: return {}
+
+
+def check_figures(reg, bounds, table=None):
+    """T-322: דמויות במודל (kohen_*/levi_*) ששמן מזהה תחנה/מקום (kohen_06_kevesh_up_east, kohen_payis_01, kohen_10_azara_kiyor) – בצד הנכון.
+    T-334: גם לפי התחנה – שדה station במודל, ואם אין – data/figure_stations.json; כללי השם והתחנה מצטרפים."""
     res = []
+    table = figure_station_table() if table is None else table
     for name, v in sorted(((bounds or {}).get('__figures__') or {}).items()):
-        hits = shot_hits(name, reg, v[3] if len(v) > 3 and v[3] else None)
+        st = (v[3] if len(v) > 3 and v[3] else None) or table.get(name)
+        hits = shot_hits(name, reg)
+        for h in (shot_hits(name, reg, st) if st else []):
+            if (h[0].get('fact'), h[0].get('rule')) not in [(x[0].get('fact'), x[0].get('rule')) for x in hits]: hits.append(h)
         multi = len({sk.get('fact') or sk.get('rule') for sk, _ in hits}) > 1
         for sk, _ in hits:
-            st, got, want, txt, mc = judge_point(reg, bounds, sk, v[:3], name)
-            if st == 'FAIL' and multi: st = 'WARN'
-            res.append(dict(layer='דמויות', status=st, fact=sk.get('fact') or sk['rule'][:3], subject=name, claim=got, binding=want, where='model',
-                            path='/' + name, text='דמות %s ב-(%.1f, %.1f) %s' % (name, v[0], v[1], txt), source='', pending=None, pos=v[:2]))
+            st_, got, want, txt, mc = judge_point(reg, bounds, sk, v[:3], name)
+            if st_ == 'FAIL' and multi: st_ = 'WARN'
+            res.append(dict(layer='דמויות', status=st_, fact=sk.get('fact') or sk['rule'][:3], subject=name, claim=got, binding=want, where='model',
+                            path='/' + name, text='דמות %s ב-(%.1f, %.1f) %s%s' % (name, v[0], v[1], txt, (' [station=%s]' % st) if st else ''), source='', pending=None, pos=v[:2]))
     return res
 
 
