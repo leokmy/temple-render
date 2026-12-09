@@ -32,6 +32,13 @@ INFO = [
     ('heichal_pishpash', 'heichal_pishpash'),
     ('klonsaot_', 'klonsaot'),  # v58 (T-640א, סיור 42 T-648): כלונסות הארז והדלית – מידות ג,ח; ← gefen_zahav
     ('kuz_v58_', 'kuz'),  # v58 (T-640ב, סיור 42 T-648): הכוז על המעלה השנייה – תמיד ג,ט; ← kuz (גם בערך: even_hamenorah)
+    # v60 (T-702, סיור גרסה 44): שני השולחנות שבמערב הכבש וכלי השרת שעל של כסף – שקלים ו,ד; רמב"ם בית הבחירה ב,טו; ← shulchanot_hakevesh
+    ('shulchan_shayish_maarav_kevesh', 'shulchan_shayish_kevesh'), ('shulchan_kesef_maarav_kevesh', 'shulchan_kesef_kevesh'),
+    ('kelim_al_shulchan_kesef', 'shulchan_kesef_kevesh'),
+    # v60 (T-702): המסיבה ובית הטבילה – תמיד א,א; מידות א,ט; רמב"ם בית הבחירה ה,יא; ← beit_hamoked
+    ('mesiba_v60_mikve', 'mesiba_tevila'), ('mesiba_v60_mayim', 'mesiba_tevila'), ('mesiba_v60_medura', 'mesiba_medura'),
+    ('mesiba_v60_beit_kise', 'mesiba_beit_kise'), ('mesiba_v60_delet', 'mesiba_beit_kise'), ('mesiba_v60_nerot', 'mesiba_nerot'),
+    ('mesiba_v60_lehavot', 'mesiba_nerot'), ('mesiba_v60_', 'mesiba'),
     ('mizbeach__', 'mizbeach'), ('yesod__', 'yesod'), ('sikra__', 'sikra'), ('kranot__', 'kranot'), ('shitin__', 'shitin'),
     ('kevesh', 'kevesh'), ('kiyor', 'kiyor'), ('maalotUlam', 'maalotUlam'), ('ulamFloor', 'ulam'), ('ulam__m_e0a82a', 'ulam_gold'),
     ('ulam__', 'ulam'), ('malterah', 'ulam'), ('gefen', 'gefen'), ('heichalDoor', 'heichalDoor'), ('heichal_door', 'heichalDoor'),
