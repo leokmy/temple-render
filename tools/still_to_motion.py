@@ -1450,6 +1450,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 cen += [pc, po]; rad = max(rad, 1.2 * sp['size'] * s_); amin = min(amin, 0.15 * sp['area'] * s_ * s_)
             pl8 = np.clip(col_pl * gain * 255, 0, 255).astype(np.uint8)   # בלי וינייטה: בשולי הפריים היא מורידה את הלהבה מתחת לסף הצבע
             nfl = flame_count(pl8, cen, rad, amin)
+            nbig = flame_count(pl8, cen, rad, amin * 2.5)   # להבה כפולה אמיתית בגודל הלהבה; פירור קטן (הבהוב, עשן מואר) – לא
             n_bg = flame_count(np.clip(col_nf * gain * 255, 0, 255).astype(np.uint8), cen, rad, amin)
             exp_ = n_bg + sum(1 for x_ in fl_info if x_[5])
             fm_bg = None; n_merge = 0
@@ -1458,7 +1459,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                     if fm_bg is None: fm_bg = fire_mask(np.clip(col_nf * gain, 0, 1)) > 0.5
                     yy_, xx_ = np.ogrid[:h, :w]
                     if fm_bg[(xx_ - pc[0]) ** 2 + (yy_ - pc[1]) ** 2 <= (0.8 * sp['size'] * s_) ** 2].any(): n_merge += 1
-            ok_ = exp_ - n_merge <= nfl <= exp_
+            ok_ = exp_ - n_merge <= nfl and nbig <= exp_
             rep['torch_flames_ref'] = rep.get('torch_flames_ref') or len(fl_info)
             if not ok_: rep['torch_flames_bad'].append((f, nfl, exp_))
             # החור נמדד על הפריים אחרי עיוות המצלמה ולפני האפקטים (base): שדה האור של האבוקה משתנה בכוונה בין האזור לטבעת
