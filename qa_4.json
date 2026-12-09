@@ -1,0 +1,18 @@
+[
+ {
+  "file": "TF_26_shir_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 63.3,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 52.9,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
