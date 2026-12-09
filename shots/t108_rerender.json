@@ -12,34 +12,6 @@
   "_from": "V35_S01_0.5 (v35_checks.json, v35 < v38)"
  },
  {
-  "name": "T108_3_ezrat_nashim_gizuztra",
-  "loc": [
-   30.0,
-   70.0,
-   8.5
-  ],
-  "target": [
-   75.0,
-   112.0,
-   18.5
-  ],
-  "lens": 22,
-  "frame": 8641,
-  "_from": "V33_ezrat_nashim_gizuztra (v33_checks.json, v33 < v34)"
- },
- {
-  "name": "T108_4_S04_nikanor_0.8",
-  "marker": "S04_nikanor",
-  "at": 0.8,
-  "_from": "S04_nikanor_0.8 (trailer_keyframes.json, v31 < v34)"
- },
- {
-  "name": "T108_4_S04_nikanor_0.3",
-  "marker": "S04_nikanor",
-  "at": 0.3,
-  "_from": "S04_nikanor_0.3 (trailer_keyframes.json, v31 < v34)"
- },
- {
   "name": "T108_4_T101_S04_move",
   "marker": "S04_nikanor",
   "at": 0.0,

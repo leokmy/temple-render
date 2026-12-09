@@ -2,7 +2,7 @@
  "tool": "film_board",
  "task": "T-108",
  "by": "הממציא (לילה ט, 9.12.2026)",
- "date": "2026-12-09 00:58 UTC",
+ "date": "2026-12-09 02:10 UTC",
  "target_seconds": 600,
  "total_seconds": 600.01,
  "note": "משך כל סצנה – הערכת מודל לפי קצב הקריינות, לא הלכה. הפריימים – מענפי frames/<run>; \"טרי\" = גרסת מודל ≥ min_version.",
@@ -106,29 +106,41 @@
    "entry_ids": [
     "ezrat_nashim"
    ],
-   "coverage": "חלקי",
+   "coverage": "מלא",
    "shots_needed": 5,
    "fixed_from": null,
    "min_version": 34,
    "why": "v33 – גזוזטרה; v34 – רצפת עזרת נשים 6 (T-210, מידות ב,ג)",
    "frames": [
     {
-     "file": "V34_ezrat_nashim_aerial.jpg",
-     "run": "48089227831",
-     "version": 34,
+     "file": "V45_ezrat_nashim_aerial.jpg",
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     },
     {
-     "file": "V34_ezrat_nashim_walls_top.jpg",
-     "run": "48089227831",
-     "version": 34,
+     "file": "V45_ezrat_nashim_maalot_high.jpg",
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     },
     {
-     "file": "V33_ezrat_nashim_gizuztra.jpg",
-     "run": "48077569967",
-     "version": 33,
-     "fresh": false
+     "file": "V45_ezrat_nashim_maalot_west.jpg",
+     "run": "48209884949",
+     "version": 45,
+     "fresh": true
+    },
+    {
+     "file": "V45_ezrat_nashim_gizuztra.jpg",
+     "run": "48209884949",
+     "version": 45,
+     "fresh": true
+    },
+    {
+     "file": "V45_ezrat_nashim_walls_top.jpg",
+     "run": "48209884949",
+     "version": 45,
+     "fresh": true
     }
    ]
   },
@@ -154,22 +166,22 @@
    "why": "v34 – יישור המפלסים (T-210; רמב\"ם בית הבחירה ו,ב)",
    "frames": [
     {
+     "file": "V45_S04_nikanor_0.8.jpg",
+     "run": "48209884949",
+     "version": 45,
+     "fresh": true
+    },
+    {
+     "file": "V45_S04_nikanor_0.3.jpg",
+     "run": "48209884949",
+     "version": 45,
+     "fresh": true
+    },
+    {
      "file": "V43_S04_004.jpg",
      "run": "48192403948",
      "version": 43,
      "fresh": true
-    },
-    {
-     "file": "S04_nikanor_0.8.jpg",
-     "run": "48065231271",
-     "version": 31,
-     "fresh": false
-    },
-    {
-     "file": "S04_nikanor_0.3.jpg",
-     "run": "48065231271",
-     "version": 31,
-     "fresh": false
     },
     {
      "file": "T101_S04_move_000.jpg",
@@ -416,21 +428,21 @@
    "why": "v36 – לשכת הגזית חציה בקודש וחציה בחול, שני פתחים (יומא כה,א)",
    "frames": [
     {
-     "file": "V43_gazit_north_ext.jpg",
-     "run": "48192403948",
-     "version": 43,
+     "file": "V45_gazit_kodesh_door.jpg",
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     },
     {
-     "file": "V36_gazit_straddle_SW.jpg",
-     "run": "48116142077",
-     "version": 36,
+     "file": "V45_gazit_straddle_SW.jpg",
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     },
     {
-     "file": "V36_gazit_chol_door_b.jpg",
-     "run": "48116142077",
-     "version": 36,
+     "file": "V45_gazit_straddle_wide.jpg",
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     }
    ]
@@ -616,8 +628,8 @@
     },
     {
      "file": "T221_17_kriat_shema_a.jpg",
-     "run": "48152827756",
-     "version": 39,
+     "run": "48209884949",
+     "version": 45,
      "fresh": true
     },
     {

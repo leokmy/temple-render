@@ -26,6 +26,9 @@ ap.add_argument('--subtitle', default='סדר העבודה – התחנות הר
 # רשימת תיקיות מופרדת בפסיק, חיפוש רקורסיבי; ברירת מחדל work/film_board/frames של film_board.py --fetch); כותרת סצנה BA Vilna ריווח 0.2;
 # --scene-video 11=<mp4> – סצנה שכולה סרטון קיים; --scene-frames 6א=a.jpg,b.jpg – פריימים חדשים לפני פריימי הלוח.
 ap.add_argument('--board'); ap.add_argument('--scene-video', action='append', default=[]); ap.add_argument('--scene-frames', action='append', default=[])
+# T-330: --scene-insert 11@105.93=<png>:6 – תמונת-מסך (למשל מפת שלושה עשר הכהנים של payis_roles.py) בתוך סצנה שכולה סרטון, בשנייה
+# הנתונה של הסרטון (לפני התחנה שאחריה), במשך הנתון; הסצנה מתארכת בהתאם (בלי LUT – זו גרפיקה, לא פריים מן המודל).
+ap.add_argument('--scene-insert', action='append', default=[])
 ap.add_argument('--board-shot', type=float, default=7.0); ap.add_argument('--board-max', type=int, default=6)
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
@@ -95,11 +98,24 @@ if A.board:   # T-307: אנימטיק הסרט המלא לפי לוח הסרט (
     for si, sc in enumerate(B['scenes'], 1):
         sec = float(sc['seconds']); out = O + '/b%02d.mp4' % si
         if sc['scene'] in VID:      # סצנה שכולה סרטון קיים (11 – אנימטיק התמיד)
-            if not (A.reuse and os.path.exists(out)):
+            built = not (A.reuse and os.path.exists(out))
+            if built:
                 run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VID[sc['scene']], '-vf', f'scale={W}:{H}:flags=lanczos,fps={FPS},format=yuv420p',
                      '-t', '%.3f' % sec, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', out])
+            ins = [x.split('=', 1) for x in A.scene_insert if x.split('@', 1)[0] == sc['scene']] if built else []
+            inserted = []
+            for spec, img in ins:     # T-330: תמונה בתוך הסרטון בנקודה t
+                t = float(spec.split('@', 1)[1]); img, d = (img.rsplit(':', 1) + ['6'])[:2]; d = float(d)
+                tmp = out[:-4] + '_ins.mp4'
+                fc = (f'[0:v]trim=0:{t},setpts=PTS-STARTPTS[a];[0:v]trim=start={t},setpts=PTS-STARTPTS[c];'
+                      f'[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0xe9e1cc,'
+                      f'fps={FPS},format=yuv420p,trim=0:{d},setpts=PTS-STARTPTS,fade=in:st=0:d=0.5,fade=out:st={d - 0.5}:d=0.5[b];'
+                      '[a][b][c]concat=n=3:v=1:a=0,format=yuv420p[v]')
+                run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', out, '-loop', '1', '-t', str(d + 0.2), '-i', img, '-filter_complex', fc, '-map', '[v]',
+                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', tmp])
+                os.replace(tmp, out); inserted.append(dict(at=t, image=os.path.basename(img), seconds=d))
             dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout)
-            segs.append((out, dur)); rep.append(dict(scene=sc['scene'], title=sc['title'], seconds=round(dur, 2), video=os.path.basename(VID[sc['scene']]))); continue
+            segs.append((out, dur)); rep.append(dict(scene=sc['scene'], title=sc['title'], seconds=round(dur, 2), video=os.path.basename(VID[sc['scene']]), inserts=inserted)); continue
         cand = EXTRA.get(sc['scene'], []) + [f['file'] for f in sc['frames']]
         fr = []
         for c in cand:
