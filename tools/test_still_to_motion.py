@@ -145,5 +145,96 @@ check('T-470 האזור המוגן נשאר חד גם כשהמיקוד רחוק 
 bl = film_lens.bloom(np.dstack([np.zeros((H, W))] * 3).astype(np.float32) + np.pad(np.ones((10, 10, 3), np.float32), ((85, 85), (155, 155), (0, 0))), 0.3)
 check('T-470 הילה חמה ולא אדומה (אין דם)', bl[90, 175, 2] > bl[90, 175, 0] > 0 and not S.red_mask(np.clip(bl, 0, 1)).any())
 
+# ---------------- T-471 (לילה כג): כתם אור חם על קיר איננו אש
+Wb, Hb = 640, 360
+wall = np.full((Hb, Wb, 3), (0.10, 0.30, 0.55), np.float32)                     # קיר חום-חם
+Yg, Xg = np.mgrid[0:Hb, 0:Wb].astype(np.float32)
+spot = np.exp(-(((Xg - 200) / 110) ** 2 + ((Yg - 120) / 70) ** 2))[..., None]   # כתם אור רך וגדול (כמו TF_15)
+wall = np.clip(wall + spot * np.array([0.30, 0.62, 0.55], np.float32), 0, 1)
+cv2.ellipse(wall, (480, 250), (7, 14), 0, 0, 360, (0.25, 0.70, 1.0), -1)       # להבה קטנה
+fmw = S.fire_mask(wall)
+check('T-471 כתם אור חם וגדול על הקיר – לא אש (%.1f%% מן הכתם)' % (100 * (fmw[60:180, 120:280] > 0.5).mean()), (fmw[60:180, 120:280] > 0.5).mean() < 0.01)
+check('T-471 הלהבה הקטנה עדיין אש', fmw[250, 480] > 0.5)
+big_fire = np.full((Hb, Wb, 3), (0.12, 0.14, 0.18), np.float32)
+rs_ = np.random.RandomState(5)
+for _ in range(260):                                                              # אש גדולה עם מרקם (לשונות להבה)
+    x_, y_ = 220 + rs_.randint(0, 200), 140 + rs_.randint(0, 90)
+    cv2.ellipse(big_fire, (x_, y_), (3 + rs_.randint(0, 5), 8 + rs_.randint(0, 14)), 0, 0, 360, (0.2, 0.55 + 0.4 * rs_.rand(), 1.0), -1)
+check('T-471 אש גדולה עם מרקם נשארת אש (%.0f%%)' % (100 * (S.fire_mask(big_fire)[150:220, 230:410] > 0.5).mean()), (S.fire_mask(big_fire)[150:220, 230:410] > 0.5).mean() > 0.4)
+
+# ---------------- T-474: כהנים מוגנים
+def kohanim_scene():
+    sc = np.full((Hb, Wb, 3), (0.12, 0.28, 0.42), np.float32)                     # קיר/רצפה חמים
+    sc[230:] = (0.18, 0.32, 0.42)
+    cv2.rectangle(sc, (0, 300), (Wb, 306), (0.80, 0.82, 0.84), -1)              # מדרגה לבנה אופקית – לא כהן
+    boxes = []
+    for x in (200, 420):                                                           # שני כהנים בפשתן לבן, מגבם
+        cv2.rectangle(sc, (x - 11, 150), (x + 11, 262), (0.80, 0.84, 0.86), -1)   # כתונת
+        cv2.ellipse(sc, (x, 142), (8, 9), 0, 0, 360, (0.82, 0.86, 0.88), -1)      # מגבעת
+        cv2.rectangle(sc, (x - 11, 195), (x + 11, 200), (0.55, 0.25, 0.35), -1)   # אבנט (הצבע לא משנה למסכה)
+        boxes.append((x - 11, 133, x + 12, 263))
+    tex_ = np.random.RandomState(9).rand(Hb, Wb, 1).astype(np.float32) * 0.04
+    return np.clip(sc + tex_, 0, 1), boxes
+
+ks, kb_true = kohanim_scene()
+kb = S.detect_kohanim(ks)
+hit = lambda tb: any(b[0] <= tb[0] + 6 and b[2] >= tb[2] - 6 and b[1] <= tb[1] + 15 and b[3] >= tb[3] - 10 for b in kb)
+check('T-474 איתור: שני הכהנים נמצאו (%s)' % [b[:4] for b in kb], len(kb) >= 2 and all(hit(t) for t in kb_true))
+check('T-474 איתור: המדרגה הלבנה האופקית אינה כהן', not any(b[1] >= 290 and b[3] <= 310 for b in kb))
+km = S.kohanim_mask(ks, [b[:4] for b in kb])
+check('T-474 מסכה: כוללת גוף, ראש ואבנט; לא את הרקע', km[220, 200] > 0.5 and km[142, 420] > 0.5 and km[197, 200] > 0.5 and km[60, 320] < 0.05)
+hb = S.head_boxes([b[:4] for b in kb])
+soft = S.soften_heads(ks, [b[:4] for b in kb])
+hm = np.zeros((Hb, Wb), np.float32)
+for x0, y0, x1, y1 in hb: hm[y0:y1, x0:x1] = 1
+check('T-474 ריכוך הראש: חדות אזור הראש ירדה, הגוף התחתון כמעט לא השתנה',
+      S.hf_energy(soft, hm) < 0.8 * S.hf_energy(ks, hm) and np.abs(soft[230:260] - ks[230:260]).max() < 0.02)
+disp_k = np.full((Hb, Wb), 0.3, np.float32); disp_k[230:] = 0.6
+disp_k = disp_k + np.tile(np.linspace(0, 0.3, Wb, dtype=np.float32), (Hb, 1))     # עומק משתנה לרוחב – פרלקסה "תקרע" דמות לא מוגנת
+rk = {}
+frk = list(S.render_shot(soft, disp_k, None, 'truck_left', ['dust', 'shake'], dur=0.6, fps=10, layers_n=3, static=km, report=rk,
+                         lens=film_lens.parse('all', None, disp_k)))
+check('T-474 שוט עם עדשה מלאה: האזור המוגן לא חודד (יחס מרבי %.3f ≤ %.2f)' % (rk['sharpen_max_seen'], S.SHARPEN_MAX),
+      rk['frames'] == 6 and not rk['sharpen_bad'])
+film_lens.apply = lambda col, *a, **k: np.clip(col + 1.5 * (col - cv2.GaussianBlur(col, (0, 0), 2)), 0, 1.2)   # "עדשה" שמחדדת
+rk2 = {}
+list(S.render_shot(soft, disp_k, None, 'dolly_in', [], dur=0.3, fps=10, layers_n=2, static=km, report=rk2, lens={'on': set()}))
+film_lens.apply = _orig
+check('T-474 אפקט שמחדד את הדמויות – נתפס בכל פריים (%d/3)' % len(rk2['sharpen_bad']), len(rk2['sharpen_bad']) == 3)
+d_rig = S.rigidify(disp_k, km)
+ys_, xs_ = np.nonzero(km > 0.9)
+check('T-474 כל כהן זז כגוף אחד (עומק אחיד בתוך הדמות)', max(np.ptp(d_rig[ys_[xs_ < 320], xs_[xs_ < 320]]), np.ptp(d_rig[ys_[xs_ > 320], xs_[xs_ > 320]])) < 0.01)
+
+# ---------------- T-477: עמוד העשן – ישר, לא נוטה ברוח (אבות ה,ה)
+acc_, axs_ = None, []
+for f in range(30):
+    a_, ax_ = S.smoke_column_alpha(Wb, Hb, (320, 250), (320, -90), f / 25, 1, width=12)
+    acc_ = a_ if acc_ is None else acc_ + a_; axs_.append(ax_)
+check('T-477 העמוד ישר: נטייה %.2f° < %.1f°' % (S.smoke_tilt(acc_, tuple(np.mean(axs_, 0))), S.SMOKE_TILT_MAX),
+      S.smoke_tilt(acc_, tuple(np.mean(axs_, 0))) < S.SMOKE_TILT_MAX)
+check('T-477 אין עשן מתחת לראש האש', float(acc_[260:].max()) == 0.0)
+sheared = cv2.warpAffine(acc_, np.float32([[1, -0.12, 30], [0, 1, 0]]), (Wb, Hb))
+check('T-477 עשן שנטה ברוח – נתפס (%.1f°)' % S.smoke_tilt(sheared, (320, 250, 320, -90)), S.smoke_tilt(sheared, (320, 250, 320, -90)) > S.SMOKE_TILT_MAX)
+a0, _ = S.smoke_column_alpha(Wb, Hb, (320, 250), (320, -90), 0.0, 1, width=12)
+a1, _ = S.smoke_column_alpha(Wb, Hb, (320, 250), (320, -90), 0.4, 1, width=12)
+col_c = lambda a: float((a * np.arange(Wb)[None, :]).sum() / max(a.sum(), 1e-6))
+check('T-477 המרקם עולה ואינו נסחף לצד (הזזת מרכז-כובד %.2f פיקסלים)' % abs(col_c(a1) - col_c(a0)), abs(col_c(a1) - col_c(a0)) < 1.0 and np.abs(a1 - a0).mean() > 1e-4)
+rsc = {}
+list(S.render_shot(big_fire, np.full((Hb, Wb), 0.4, np.float32), None, 'crane_up', ['fire', 'smoke_column'], dur=0.6, fps=10, layers_n=2, report=rsc))
+check('T-477 בשוט: העמוד נוצר מעל האש, ישר (%.2f°), בלי אדום רווי' % rsc.get('smoke_tilt_max', -1),
+      isinstance(rsc.get('smoke_column'), dict) and rsc['smoke_tilt_max'] < S.SMOKE_TILT_MAX and not rsc['red_bad'])
+kp_ = os.path.join(tmp, 'koh.png'); cv2.imwrite(kp_, (ks * 255).astype(np.uint8))
+rc2 = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', kp_,
+                      '--depth', 'heuristic', '--fx', 'dust', '--dur', '0.4', '--fps', '10', '--w', '640', '--h', '360',
+                      '--protect', 'kohanim', '--lens', 'all', '--kohanim_png', os.path.join(tmp, 'kc.png'),
+                      '--out', os.path.join(tmp, 'kh.mp4'), '--report', os.path.join(tmp, 'kh.json')], capture_output=True, text=True)
+import json as _json
+kr = _json.load(open(os.path.join(tmp, 'kh.json'), encoding='utf-8')) if os.path.exists(os.path.join(tmp, 'kh.json')) else {}
+check('CLI --protect kohanim --lens all: עובר, 2 כהנים בדוח, תמונת בקרה (rc=%d)' % rc2.returncode,
+      rc2.returncode == 0 and len(kr.get('kohanim', [])) >= 2 and os.path.exists(os.path.join(tmp, 'kc.png')))
+
+im_ap, st_ap, fl_ap, inf_ap = S.apply_protect(ks, disp_k, 'menorah,kohanim')
+check('apply_protect: כהנים מוגנים, אין מנורה בסצנה (flames=None)', len(inf_ap['kohanim']) >= 2 and inf_ap['menorah'] is None and fl_ap is None and st_ap[220, 200] > 0.5)
+
 print('%d/%d עברו' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)

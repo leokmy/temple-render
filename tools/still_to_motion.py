@@ -26,6 +26,11 @@
   T-464: אין דם – בכל פריים נבדק שהאפקטים לא הוסיפו אדום רווי (גוון 0–8°/352–360°, S>0.7) מעבר ל---red_max (0.2%).
   כשל באחת הבדיקות: הקובץ נשמר כ-<out>.FAIL.mp4 וקוד יציאה ≠ 0. --report <json> – דוח הבדיקות.
   T-470: --lens all|haze,focus,bloom,ca,weave [--focus d0,d1] – "עדשה ואוויר" (tools/film_lens.py).
+  T-474 (לילה כג): --protect kohanim [--kohanim_boxes "x0,y0,x1,y1;..." (שברים)] [--kohanim_png בקרה.png] – איתור דמויות
+      בבגדי פשתן לבנים (או תיבות ידניות), הקפאתן כגוף אחד בלי אפקטים, ריכוך עדין של אזור הראש (בלי פנים מזוהות), ובדיקה
+      שאף אפקט (עדשה, הילה) לא חידד את האזור המוגן מעבר למקורו (--sharpen_max, 1.15). אפשר לשלב: --protect menorah,kohanim.
+  T-477: --fx ...,smoke_column [--smoke_src x,y] – עמוד עשן ישר מעל אש המערכה, שאינו נוטה ברוח (אבות ה,ה); נבדקת נטייתו.
+  T-471: fire_mask לא תופס כתם אור חם על קיר/רצפה (משטח חלק בלי ניגוד מקומי) – ראה drop_lit_surfaces.
 """
 import argparse, os, sys, subprocess, math
 import numpy as np
@@ -109,8 +114,28 @@ def fire_mask(img):
     hue, s, v = hsv[..., 0], hsv[..., 1] / 255, hsv[..., 2] / 255
     warm = (hue <= 28) | (hue >= 172)
     m = (warm & (v > 0.72) & (s > 0.30)) | ((v > 0.93) & (hue <= 30) & (s > 0.12))
-    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)).astype(np.float32)
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    m = drop_lit_surfaces(m, v).astype(np.float32)
     return cv2.GaussianBlur(m, (0, 0), 1.5)
+
+
+def drop_lit_surfaces(m, v):
+    """T-471 (לילה כג): כתם אור חם על קיר/רצפה איננו אש. להבה = מרקם (לפלסיאן גבוה) ובולטת מן הסביבה (ניגוד מקומי);
+    קיר מואר = משטח רחב, חלק, שבהירותו כמעט כמו של סביבתו. רכיב ששטחו מעל 0.4% מן הפריים ושהוא חלק (|∇²V| < 0.006)
+    או בלי ניגוד מקומי (V − ממוצע מקומי σ=w/32 < 0.06) – יוצא מן המסכה. להבות קטנות (נרות, אבוקות) לא נבדקות."""
+    h, w = m.shape
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
+    if n <= 1: return m
+    big = [i for i in range(1, n) if st[i, 4] > 0.004 * h * w]
+    if not big: return m
+    lap = np.abs(cv2.Laplacian(cv2.GaussianBlur(v, (0, 0), 0.8), cv2.CV_32F)) * (w / 1280.0) ** 2
+    con = v - cv2.GaussianBlur(v, (0, 0), max(4.0, w / 32))
+    out = m.copy()
+    for i in big:
+        sel = lab == i
+        if float(lap[sel].mean()) < 0.006 or float(con[sel].mean()) < 0.06:
+            out[sel] = 0
+    return out
 
 
 # ---------------------------------------------------------------- T-462: אזורים קפואים ומנורה של 7 נרות
@@ -233,6 +258,195 @@ def rigidify(disp, static):
     a = np.clip(cv2.GaussianBlur(cv2.dilate((static > 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 2) * 1.6, 0, 1)
     a = np.maximum(a, (static > 0.5).astype(np.float32))
     return (disp * (1 - a) + flat * a).astype(np.float32)
+
+
+# ---------------------------------------------------------------- T-474: כהנים מוגנים
+# החלטת מיכאל: כהנים בגובה 3.5 אמות, יחפים, בבגדי כהונה, בלי פנים מזוהות. בגדי כהן הדיוט – כתונת, מכנסיים, מגבעת ואבנט
+# (רמב"ם כלי המקדש ח,א) – פשתן לבן; המסכה לא תלויה בצבע האבנט (T-469). הדמות זזה כגוף אחד (בלי עיוות פרלקסה), בלי
+# אש/עשן/גצים עליה, המיקוד לא מטשטש אותה בחלקים, ו"ראש" הדמות (המגבעת והפנים) מרוכך מעט כך ששום אפקט לא "יחדד" פנים.
+KOHEN_MAX = 10
+
+
+def detect_kohanim(img, max_n=KOHEN_MAX):
+    """מחזיר רשימת (x0,y0,x1,y1,score) של דמויות בבגדי פשתן: בהירות מן הרקע שמשמאלן ומימינן (הקשר אופקי – כך מדרגות
+    וקצוות אופקיים לא נתפסים), רוויה נמוכה, אנכיות (גובה 2.2–6.5 רוחב), מלאות (≥ 35% מן התיבה – זרועות פתוחות), לא נוגעות בראש הפריים
+    ולא מקור אור (V < 0.93), ובלי "ריצוד" שורות (השתקפות אבוקה ברצפה רטובה). המיון לפי ניגוד × גובה; עד max_n. ההיוריסטיקה עלולה לתפוס גם עמוד דק או השתקפות – מה שאינו
+    מזיק (הוא רק זז כגוף אחד ובלי אפקטים); לתמונה מסוימת אפשר לתת תיבות ידניות (--kohanim_boxes) או --mask_static."""
+    h, w = img.shape[:2]
+    i8 = img if img.dtype == np.uint8 else np.clip(img * 255, 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(i8, cv2.COLOR_BGR2HSV).astype(np.float32)
+    s, v = hsv[..., 1] / 255, hsv[..., 2] / 255
+    hloc = cv2.blur(v, (max(15, int(w / 16)) | 1, 3))
+    lin = (v > max(0.3, float(np.quantile(v, 0.5)))) & (s < 0.45) & (v > hloc + 0.05)
+    m = cv2.morphologyEx(lin.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (3, max(5, h // 60))))
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (max(2, w // 400), max(5, h // 40))))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    # איחוד חלקים של אותה דמות: האבנט (צבעוני) חוצה את הכתונת לשני רכיבים – מאחדים רכיבים זה מעל זה עם פער קטן
+    cand = [i for i in range(1, n) if st[i, 3] >= 0.012 * h and st[i, 2] >= 3]
+    par = {i: i for i in cand}
+    def root(i):
+        while par[i] != i: i = par[i]
+        return i
+    for ii, i in enumerate(cand):
+        xi, yi, wi, hi_ = st[i, :4]
+        for j in cand[ii + 1:]:
+            xj, yj, wj, hj = st[j, :4]
+            ov = min(xi + wi, xj + wj) - max(xi, xj)
+            gap = max(yi, yj) - min(yi + hi_, yj + hj)
+            if ov >= 0.6 * min(wi, wj) and gap <= max(0.25 * min(hi_, hj), 0.02 * h) and abs(wi - wj) <= 0.6 * max(wi, wj):
+                par[root(j)] = root(i)
+    groups = {}
+    for i in cand: groups.setdefault(root(i), []).append(i)
+    out = []
+    for ids in groups.values():
+        x = int(min(st[i, 0] for i in ids)); y = int(min(st[i, 1] for i in ids))
+        bw = int(max(st[i, 0] + st[i, 2] for i in ids)) - x; bh = int(max(st[i, 1] + st[i, 3] for i in ids)) - y
+        a = int(sum(st[i, 4] for i in ids))
+        if not (0.04 * h <= bh <= 0.75 * h) or not (2.2 * bw <= bh <= 6.5 * bw): continue
+        if bw < max(4, 0.006 * w) or a < 0.35 * bw * bh or y <= 1: continue
+        sel = np.isin(lab[y:y + bh, x:x + bw], ids)
+        vv = v[y:y + bh, x:x + bw][sel]
+        if float(vv.mean()) > 0.93 or float(s[y:y + bh, x:x + bw][sel].mean()) > 0.36: continue
+        con = float((v - hloc)[y:y + bh, x:x + bw][sel].mean())
+        if con < 0.08: continue
+        rows = v[y:y + bh, x:x + bw].mean(axis=1)
+        if float(np.median(np.abs(np.diff(rows)))) > 0.03: continue   # השתקפות ברצפה רטובה – פסים מרצדים, לא גוף אחיד
+        out.append((x, y, x + bw, y + bh, round(con * bh / h, 5)))
+    out.sort(key=lambda b: -b[4])
+    return out[:max_n]
+
+
+def kohanim_mask(img, boxes):
+    """מסכה 0..1: לכל דמות – המעטפת הקמורה של פיקסלי הפשתן בתיבה (כוללת את הפנים, הידיים והאבנט שביניהם), מורחבת מעט
+    לצדדים ולמטה (רגליים יחפות וצל המגע ברצפה). תיבה בלי פיקסלים מובחנים – אליפסה ממלאת."""
+    h, w = img.shape[:2]
+    i8 = img if img.dtype == np.uint8 else np.clip(img * 255, 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(i8, cv2.COLOR_BGR2HSV).astype(np.float32)
+    s, v = hsv[..., 1] / 255, hsv[..., 2] / 255
+    m = np.zeros((h, w), np.uint8)
+    for b in boxes:
+        x0, y0, x1, y1 = (int(t) for t in b[:4])
+        bw, bh = x1 - x0, y1 - y0
+        px = max(2, int(0.25 * bw)); X0, X1 = max(0, x0 - px), min(w, x1 + px)
+        Y0, Y1 = max(0, y0 - int(0.04 * bh)), min(h, y1 + int(0.06 * bh) + 1)
+        c = v[Y0:Y1, X0:X1]
+        loc = cv2.blur(c, (max(3, (X1 - X0) | 1), 3))
+        sub = ((c > loc + 0.03) & (s[Y0:Y1, X0:X1] < 0.45)).astype(np.uint8)
+        pts = cv2.findNonZero(sub)
+        if pts is not None and len(pts) > 0.15 * bw * bh:
+            cv2.fillConvexPoly(m[Y0:Y1, X0:X1], cv2.convexHull(pts), 1)
+        else:
+            cv2.ellipse(m, ((x0 + x1) // 2, (y0 + y1) // 2), (max(1, bw // 2), max(1, bh // 2)), 0, 0, 360, 1, -1)
+    if not m.any(): return m.astype(np.float32)
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, w // 320) | 1,) * 2))
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)
+
+
+def head_boxes(boxes, frac=0.2):
+    """אזור הראש (מגבעת ופנים): החמישית העליונה של כל דמות."""
+    return [(b[0], b[1], b[2], b[1] + max(2, int(round((b[3] - b[1]) * frac)))) for b in boxes]
+
+
+def soften_heads(img, boxes):
+    """ריכוך עדין של אזור הראש (σ ≈ 6% מרוחב הדמות, לפחות 0.8 פיקסל) עם שוליים רכים – הפנים לא ניתנות לזיהוי, ושום
+    אפקט אחר (מיקוד, הילה, LUT) לא יכול להחזיר להן חדות שאיננה."""
+    out = img.copy()
+    h, w = img.shape[:2]
+    for x0, y0, x1, y1 in head_boxes(boxes):
+        bw = x1 - x0; pad = max(3, bw // 3)
+        X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad)
+        sig = max(0.8, 0.06 * bw)
+        bl = cv2.GaussianBlur(img[Y0:Y1, X0:X1], (0, 0), sig)
+        a = np.zeros((Y1 - Y0, X1 - X0), np.float32); a[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 1
+        a = cv2.GaussianBlur(a, (0, 0), max(1.0, pad / 2))[..., None]
+        out[Y0:Y1, X0:X1] = img[Y0:Y1, X0:X1] * (1 - a) + bl * a
+    return out
+
+
+def hf_energy(img, mask):
+    """אנרגיית התדר הגבוה (|∇²| של הבהירות) בתוך המסכה – למדידת "חידוד"."""
+    g = img.mean(axis=2) if img.ndim == 3 else img
+    lap = np.abs(cv2.Laplacian(g.astype(np.float32), cv2.CV_32F))
+    sel = mask > 0.5
+    return float(lap[sel].mean()) if sel.any() else 0.0
+
+
+def apply_protect(img, disp, protect, static=None, kohanim_boxes=None):
+    """עזר למודולים אחרים (live_shot / gpt_teaser_live / build_trailer): protect = "menorah", "kohanim" או "menorah,kohanim".
+    מחזיר (img, static, flames, info): img – עם ראשי הכהנים מרוככים; static – המסכה הקפואה המאוחדת; flames – 7 אם יש מנורה.
+    מנורה שלא אותרה – info['menorah']=None (הקורא מחליט אם להיכשל)."""
+    prot = [p for p in (protect.split(',') if isinstance(protect, str) else protect or []) if p]
+    info, flames = {}, None
+    if 'menorah' in prot:
+        box = detect_menorah(img); info['menorah'] = box
+        if box is not None:
+            mm = menorah_mask(img, disp, box); static = mm if static is None else np.maximum(static, mm); flames = 7
+    if 'kohanim' in prot:
+        kb = [tuple(b[:4]) for b in (kohanim_boxes if kohanim_boxes is not None else detect_kohanim(img))]
+        info['kohanim'] = kb
+        if kb:
+            img = soften_heads(img, kb)
+            km = kohanim_mask(img, kb); static = km if static is None else np.maximum(static, km)
+    return img, static, flames, info
+
+
+SHARPEN_MAX = 1.15   # T-474: האזור המוגן לא יהיה חד יותר ממקורו (אותה גאומטריה, בלי אפקטים) ביותר מ-15%
+
+
+# ---------------------------------------------------------------- T-477: עמוד העשן של המערכה
+# משנה אבות ה,ה: "ולא נצחה הרוח את עמוד העשן" (אומת ב-data/texts/Pirkei_Avot.json). העשן עולה ישר כעמוד – אינו נוטה
+# ברוח ואינו נסחף לצדדים: המרקם זז רק כלפי מעלה, הציר אנכי בסצנה (נע עם המצלמה כמו המזבח), והעמוד מתרחב מעט בגובה.
+SMOKE_TILT_MAX = 2.0     # מעלות: סטייה מרבית של ציר העשן מן האנך (בסצנה) – מעבר לזה FAIL ("הרוח נצחה")
+
+
+def smoke_source(fm, disp):
+    """מקור העמוד: מרכז הרכיב הגדול של מסכת האש (x חציוני), בראש הלהבות (אחוזון 10 של y)."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats((fm > 0.5).astype(np.uint8))
+    if n <= 1: return None
+    i = 1 + int(np.argmax(st[1:, 4]))
+    ys, xs = np.nonzero(lab == i)
+    x, y = float(np.median(xs)), float(np.percentile(ys, 10))
+    return x, y, float(disp[int(y), int(x)])
+
+
+def smoke_column_alpha(w, h, base, top, ts, seed, width=None, rise=None):
+    """alpha (h,w) של עמוד עשן בין base=(x,y) ל-top=(x,y) (הנקודות אחרי עיוות המצלמה). המרקם נדגם בקואורדינטות
+    העמוד (u = מרחק מן הציר ביחידות רוחב, v = גובה + עלייה בזמן), כך שהוא זז רק לאורך הציר – אין סחיפה לצד.
+    מחזיר (alpha, axis) – axis = (x0,y0,x1,y1) לבדיקת הנטייה."""
+    (bx, by), (tx, ty) = base, top
+    L = max(by - ty, 1.0)
+    width = width or 0.018 * w
+    rise = rise if rise is not None else 0.11 * h            # פיקסלים לשנייה
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+    t = (by - Y) / L                                         # 0 בבסיס, 1 בראש
+    cx = bx + (tx - bx) * t
+    sig = width * (1 + 1.6 * np.clip(t, 0, 1))               # מתרחב מעט בגובה
+    u = (X - cx) / sig
+    prof = np.exp(-0.5 * u * u)
+    fade = np.clip(t * 12, 0, 1) * np.clip(1 - t, 0, 1) ** 0.6
+    # מרקם: רעש דו-ממדי בקואורדינטות (u, v) – v עולה עם הזמן
+    nz = noise_field(640, 64, ts * 0.35, seed + 77, scale=12)        # 640 שורות (גובה, בלי גלישה עד ~25 ש') × 64 (u)
+    nz2 = noise_field(640, 64, ts * 0.8, seed + 91, scale=5)
+    tex = 0.65 * nz + 0.35 * nz2
+    vv = np.clip((Y + ts * rise) / max(h, 1) * 256 * 0.6, 0, 639)      # Y + עלייה: המרקם נע רק כלפי מעלה
+    uu = np.clip(u * 8 + 32, 0, 63)
+    tx_ = cv2.remap(tex.astype(np.float32), uu.astype(np.float32), vv.astype(np.float32), cv2.INTER_LINEAR,
+                    borderMode=cv2.BORDER_REFLECT)
+    a = prof * fade * np.clip(0.35 + 1.1 * (tx_ - 0.35), 0, 1)
+    a = np.where((t >= 0) & (t <= 1), a, 0).astype(np.float32)
+    return a, (bx, by, tx, ty)
+
+
+def smoke_tilt(alpha, axis):
+    """זווית (מעלות) בין קו מרכזי-הכובד של העשן (בשורות) לבין הציר הצפוי (האנך של הסצנה אחרי עיוות המצלמה)."""
+    bx, by, tx, ty = axis
+    ys = np.arange(alpha.shape[0]); s = alpha.sum(axis=1)
+    sel = s > 0.05 * max(float(s.max()), 1e-6)
+    if sel.sum() < 8: return 0.0
+    xs = (alpha * np.arange(alpha.shape[1])[None, :]).sum(axis=1)[sel] / s[sel]
+    k = np.polyfit(ys[sel], xs, 1)[0]                       # dx/dy של העשן
+    k0 = (tx - bx) / (ty - by) if abs(ty - by) > 1e-3 else 0.0
+    return abs(math.degrees(math.atan(k) - math.atan(k0)))
 
 
 # ---------------------------------------------------------------- T-464: אין דם
@@ -460,15 +674,18 @@ def get_depth(spec, img):
 
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
-                red_max=RED_MAX, lens=None):
-    """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, dust, shake, grain.
+                red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX):
+    """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
-    lens: מילון אפשרויות ל-film_lens.apply (ערפל אווירי, מיקוד, הילה) – ראה tools/film_lens.py."""
+    lens: מילון אפשרויות ל-film_lens.apply (ערפל אווירי, מיקוד, הילה) – ראה tools/film_lens.py.
+    T-477: fx 'smoke_column' – עמוד עשן ישר מעל אש המערכה (smoke_src=(x,y) בפיקסלים, או אוטומטי ממסכת האש);
+    rep['smoke_tilt_max'] – הנטייה המרבית (מעלות). T-474: rep['sharpen_max_seen'] – יחס החדות באזור המוגן מול מקורו."""
     h, w = img.shape[:2]
     rep = report if report is not None else {}
-    rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames)
-    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays'} & set(fx)) else np.zeros((h, w), np.float32)
+    rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames,
+               sharpen_bad=[], sharpen_max_seen=0.0)
+    fm = fire_mask(img) if ({'fire', 'fire_soft', 'embers', 'rays', 'pillar', 'smoke_column'} & set(fx)) else np.zeros((h, w), np.float32)
     if static is not None:
         static = np.clip(static.astype(np.float32), 0, 1)
         disp = rigidify(disp, static)
@@ -503,6 +720,30 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         # אזור העשן: מעל האש – הצטברות כלפי מעלה של מסכת האש
         up = np.flipud(np.maximum.accumulate(np.flipud(cv2.GaussianBlur(fm, (0, 0), 30) * 4), axis=0))
         smoke_reg = np.clip(0.55 * np.clip(up, 0, 1) + 0.25 * (1 - Yn) * (1 - Yn), 0, 1)
+    pillar_reg = None
+    if 'pillar' in fx and fm.sum() > 20:
+        # T-460 v3: עמוד העשן של המערכה עולה ישר כמקל – "ולא נצחה הרוח את עמוד העשן" (אבות ה,ה; יומא כא,א).
+        # עמוד צר מעל ראש האש, תנועה אנכית בלבד (בלי סחיפה לצדדים), מתרחב מעט כלפי מעלה.
+        ys, xs = np.nonzero(fm > 0.5); top = int(np.percentile(ys, 5)); cx = float(np.median(xs[ys < top + max(8, h // 40)]))
+        yy = np.arange(h, dtype=np.float32)[:, None]; xx = np.arange(w, dtype=np.float32)[None, :]
+        sig = w * 0.022 * (1 + 0.6 * np.clip((top - yy) / max(top, 1), 0, 1))
+        pillar_reg = (np.exp(-0.5 * ((xx - cx) / sig) ** 2) * np.clip((top + 6 - yy) / 30.0, 0, 1)).astype(np.float32)
+        rep['pillar'] = dict(x=round(cx / w, 3), top=round(top / h, 3))
+    col_src = None
+    if 'smoke_column' in fx:
+        if smoke_src is not None:
+            sx, sy = smoke_src; col_src = (sx, sy, float(disp[int(min(max(sy, 0), h - 1)), int(min(max(sx, 0), w - 1))]))
+        else:
+            col_src = smoke_source(fm, disp)
+        if col_src is None:
+            rep['smoke_column'] = 'אין אש במסכה – העמוד לא נוצר (אפשר --smoke_src)'
+        else:
+            n_, lab_, st_, _ = cv2.connectedComponentsWithStats((fm > 0.5).astype(np.uint8))
+            fw = float(st_[1 + int(np.argmax(st_[1:, 4])), 2]) if n_ > 1 else 0.02 * w
+            col_w = float(np.clip(0.22 * fw, 0.008 * w, 0.04 * w))
+            rep['smoke_column'] = dict(x=round(col_src[0], 1), y=round(col_src[1], 1), width=round(col_w, 1))
+        rep['smoke_tilt_max'] = 0.0
+    acc_a, acc_ax = None, []
     vy, vx = np.ogrid[:h, :w]
     vig = (1 - 0.24 * (((vx - w / 2) / (w / 2)) ** 2 + ((vy - h / 2) / (h / 2)) ** 2)).astype(np.float32)[..., None]
     src_mean = float(img.mean()); gain = None
@@ -537,6 +778,23 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             sn = np.roll(sn, -sh, axis=0)
             a = np.clip((sn - 0.42) * 2.2, 0, 1) * smoke_reg * 0.28
             col = col * (1 - a[..., None]) + a[..., None] * np.array([0.42, 0.44, 0.47], np.float32) * (0.5 + col.mean(axis=2, keepdims=True))
+        if pillar_reg is not None:
+            pn = noise_field(h, w, ts * 0.35, seed + 11, scale=60)
+            pn = np.roll(pn, -int(ts * 48) % h, axis=0)     # עולה ישר – גלילה אנכית בלבד
+            a = np.clip((pn - 0.30) * 1.8, 0, 1) * pillar_reg * 0.55
+            col = col * (1 - a[..., None]) + a[..., None] * np.array([0.80, 0.82, 0.86], np.float32) * (0.45 + 0.55 * col.mean(axis=2, keepdims=True))
+        if col_src is not None:      # T-477: עמוד העשן – ישר, נע עם המצלמה כגוף המזבח, המרקם עולה בלבד
+            pb = W.point(col_src[0], col_src[1], col_src[2], cam)
+            pt = W.point(col_src[0], -0.25 * h, col_src[2], cam)
+            a, axis = smoke_column_alpha(w, h, pb, pt, ts, seed, width=col_w * W.z0)
+            # הנטייה נמדדת על ממוצע ה-alpha לאורך הזמן (במרקם של פריים בודד מרכז-הכובד רועד; הציר הוא מה שנמדד)
+            acc_a = a if acc_a is None else acc_a + a; acc_ax.append(axis)
+            rep['smoke_tilt_max'] = smoke_tilt(acc_a, tuple(np.mean(acc_ax, axis=0)))
+            tt = np.clip((pb[1] - np.arange(h, dtype=np.float32)) / max(pb[1] - pt[1], 1), 0, 1)[:, None, None]
+            warm = np.array([0.42, 0.62, 0.95], np.float32); grey = np.array([0.80, 0.82, 0.86], np.float32)
+            sc = (warm * np.exp(-tt * 5) + grey * (1 - np.exp(-tt * 5))) * (0.55 + 0.45 * np.clip(col.mean(axis=2, keepdims=True) * 2, 0, 1))
+            a = (a * 0.55)[..., None]
+            col = col * (1 - a) + sc * a
         part = np.zeros((h, w, 3), np.float32)
         if du is not None:
             light = cv2.GaussianBlur(col.max(axis=2), (0, 0), 20)
@@ -550,6 +808,10 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if lens:                     # T-470: העדשה והאוויר חלים על כל הפריים (גם על המנורה – בלי "חלון"); המיקוד לא מטשטש אותה
             import film_lens
             col = film_lens.apply(col, dwarp, ts, dur, lens, seed=seed, static=k_st[..., 0])
+        if k_st.max() > 0.5:         # T-474: אף אפקט לא "מחדד" את האזור המוגן (כהנים: פנים לא מזוהות) מעבר למקורו
+            sr = hf_energy(col, k_st[..., 0]) / max(hf_energy(base, k_st[..., 0]), 1e-6)
+            rep['sharpen_max_seen'] = max(rep['sharpen_max_seen'], sr)
+            if sr > sharpen_max: rep['sharpen_bad'].append((f, round(sr, 3)))
         col = col * vig
         if gain is None:     # T-459: שמירת החשיפה של המקור – מקדם קבוע מן הפריים הראשון (בלי "נשימת" חשיפה)
             gain = float(np.clip(src_mean / max(float(col.mean()), 1e-4), 1.0, 1.6))
@@ -615,6 +877,12 @@ def main(argv=None):
     ap.add_argument('--lens', default='', help='T-470 עדשה קולנועית: haze,focus,bloom,ca,weave או "all" (tools/film_lens.py)')
     ap.add_argument('--focus', default=None, help='מיקוד נודד: d0,d1 (disparity 0..1 בתחילת השוט ובסופו; ברירת מחדל אוטומטית)')
     ap.add_argument('--report', default=None, help='כתיבת דוח הבדיקות ל-json')
+    # T-474 / T-477 (לילה כג)
+    ap.add_argument('--kohanim_boxes', default=None,
+                    help='תיבות ידניות לכהנים (במקום האיתור האוטומטי): "x0,y0,x1,y1;..." בשברים 0..1 של התמונה אחרי חיתוך 16:9')
+    ap.add_argument('--kohanim_png', default=None, help='שמירת תמונת בקרה: מסכת הכהנים ואזורי הראש על התמונה')
+    ap.add_argument('--smoke_src', default=None, help='T-477 מקור עמוד העשן x,y (שבר 0..1); ברירת מחדל – ראש אש המערכה')
+    ap.add_argument('--sharpen_max', type=float, default=SHARPEN_MAX, help='T-474 יחס חדות מרבי באזור המוגן מול מקורו')
     A = ap.parse_args(argv)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
@@ -631,13 +899,33 @@ def main(argv=None):
         static = mm if static is None else np.maximum(static, mm)
         flames = flames or 7
         print('מנורה אותרה: box=%s' % (box,))
+    kboxes = None
+    if 'kohanim' in A.protect.split(','):
+        if A.kohanim_boxes:
+            kboxes = [tuple(int(round(float(t) * (A.w if j % 2 == 0 else A.h))) for j, t in enumerate(b.split(',')))
+                      for b in A.kohanim_boxes.split(';') if b.strip()]
+        else:
+            kboxes = [b[:4] for b in detect_kohanim(img)]
+        if kboxes:
+            img = soften_heads(img, kboxes)
+            km = kohanim_mask(img, kboxes)
+            static = km if static is None else np.maximum(static, km)
+        print('כהנים: %d דמויות מוגנות %s' % (len(kboxes), kboxes))
+        if A.kohanim_png:
+            vis = (img * 255).astype(np.uint8).copy()
+            if kboxes:
+                vis[km > 0.5] = (vis[km > 0.5] * 0.55 + np.array([60, 200, 60]) * 0.45).astype(np.uint8)
+                for x0, y0, x1, y1 in head_boxes(kboxes): cv2.rectangle(vis, (x0, y0), (x1, y1), (0, 220, 255), 1)
+            cv2.imwrite(A.kohanim_png, vis)
     lens = None
     if A.lens:
         import film_lens
         lens = film_lens.parse(A.lens, A.focus, disp)
     rep = {}
     n = write_video(render_shot(img, disp, None, A.move, fx, A.dur, A.fps, A.amp, A.seed, A.layers, A.subframes, rs,
-                                static=static, flames=flames, flame_box=None, report=rep, red_max=A.red_max, lens=lens),
+                                static=static, flames=flames, flame_box=None, report=rep, red_max=A.red_max, lens=lens,
+                                smoke_src=(tuple(float(v) * d for v, d in zip(A.smoke_src.split(','), (A.w, A.h)))
+                                           if A.smoke_src else None), sharpen_max=A.sharpen_max),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
@@ -647,6 +935,13 @@ def main(argv=None):
         if rep['flames_bad']: fails.append('מספר הנרות אינו %d: %s' % (flames, rep['flames_bad'][:6]))
     print('אין דם: אדום רווי חדש מרבי %.4f%% (סף %.2f%%)' % (rep['red_max_seen'] * 100, A.red_max * 100))
     if rep['red_bad']: fails.append('אפקט הוסיף אדום רווי (נראה כדם) ב-%d פריימים' % len(rep['red_bad']))
+    if static is not None:
+        print('אזור מוגן: יחס חדות מרבי %.3f (סף %.2f)' % (rep['sharpen_max_seen'], A.sharpen_max))
+        if rep['sharpen_bad']: fails.append('האזור המוגן (כהנים/מנורה) חודד ב-%d פריימים – פנים לא יחודדו' % len(rep['sharpen_bad']))
+    if 'smoke_column' in fx:
+        print('עמוד העשן: %s, נטייה מרבית %.2f° (סף %.1f°)' % (rep.get('smoke_column'), rep.get('smoke_tilt_max', 0), SMOKE_TILT_MAX))
+        if rep.get('smoke_tilt_max', 0) > SMOKE_TILT_MAX: fails.append('עמוד העשן נוטה (%.1f°) – "ולא נצחה הרוח את עמוד העשן"' % rep['smoke_tilt_max'])
+    if kboxes is not None: rep['kohanim'] = kboxes
     if A.report:
         import json
         json.dump(dict(rep, fails=fails, img=os.path.basename(A.img), fx=fx, lens=A.lens), open(A.report, 'w', encoding='utf-8'),
