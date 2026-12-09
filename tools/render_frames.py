@@ -20,6 +20,15 @@
 #   שדה רשות "depth": true (T-461, לילה כב) – אחרי הרינדור נשמר גם <name>_depth.npy (מרחק לאורך ציר המצלמה; NaN = שמיים)
 #   בהטלת קרניים (tools/blender_depth.ray_depth) עם אותן הסתרות/חיתוך, ברזולוציה נמוכה ("depth_w"/"depth_h", ברירת מחדל 320×180),
 #   כך שפריים החווה הופך לשוט חי ב-build_trailer --live (still_to_motion) עם עומק אמיתי. רק למצלמה חופשית (loc/target).
+#   שדה רשות "film_lens": "all" | "haze,focus,bloom,ca,weave" (T-475, לילה כג; גם "lens" כמחרוזת – אז אורך המוקד מ-"focal") – אחרי הרינדור מופעל tools/film_lens.apply ("עדשה ואוויר",
+#   T-470) על הפריים עם העומק הגאומטרי האמיתי של השוט (ray_depth – גם בלי "depth": true; לא MiDaS): ערפל אווירי, עומק שדה,
+#   הילה, סטייה כרומטית. רשות: "focus": "d0,d1" (disparity 0..1; ברירת מחדל אוטומטית), "lens_t" (0..1, רגע המיקוד; ברירת מחדל 1).
+#   שוט מנורה (menorah/hatava בשם, או "protect": "menorah") – המנורה נשארת בפוקוס (מסכת still_to_motion.menorah_mask).
+#   הפריים הגולמי נשמר ב-<out>/raw/<name>.jpg להשוואה לפני/אחרי (visual_qa), ונכתב <name>_lens.json – כדי ש-build_trailer --live
+#   לא יחיל את העדשה פעם שנייה. דורש numpy+opencv (מותקן לבד אם חסר).
+#   שדה רשות "figures" (לילה כג, ברכת כהנים בטריילר v31): דמויות לרינדור השוט הזה בלבד – מופעים זמניים של אוסף קיים במודל
+#   [{"coll": "kohen_omed", "loc": [x, y] או [x, y, z], "rot": 90}, ...] (z חסר – בקרן אל הרצפה; rot במעלות, 90 = פניו מזרחה).
+#   המודל אינו משתנה ואינו נשמר; המופעים נמחקים אחרי השוט. רק אוספי דמויות שכבר עברו בדיקה (בגדי כהונה, יחפים, 3.5 אמות).
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -107,6 +116,50 @@ def set_lamps(state):
         if i in NER_L: NER_L[i].data.energy = NER_E0[i] * float(LSPEC['dim_energy'])
     return dim
 
+def _cv2():
+    try:
+        import cv2; return cv2
+    except ImportError:
+        import subprocess
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'opencv-python-headless'], check=False)
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'opencv-python-headless'], check=False)
+        import cv2; return cv2
+
+
+def film_lens_of(sh):
+    v = sh.get('film_lens') or (sh['lens'] if isinstance(sh.get('lens'), str) else None)
+    return v or None
+
+
+def lens_post(sh, out, D=None):
+    """T-475: film_lens.apply על הפריים שרונדר, עם עומק ray_depth אמיתי של אותו שוט. הגולמי – raw/<name>.jpg."""
+    import re, shutil, numpy as np
+    cv2 = _cv2()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import blender_depth as BD, film_lens, still_to_motion as S
+    tl = time.time()
+    if D is None:
+        BD._vis_for_shot({})
+        D = BD.ray_depth(sc, dict(sh, lens=cd.lens), int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
+    raw_dir = os.path.join(OUT, 'raw'); os.makedirs(raw_dir, exist_ok=True)
+    raw = os.path.join(raw_dir, sh['name'] + '.jpg'); shutil.copyfile(out, raw)
+    img = cv2.imread(raw, cv2.IMREAD_COLOR).astype(np.float32) / 255
+    tmp = os.path.join(raw_dir, sh['name'] + '_depth.npy'); np.save(tmp, D)
+    disp = S.refine_depth(img, S.depth_from_file(tmp, img.shape[:2]))
+    static = None
+    if sh.get('protect') == 'menorah' or (sh.get('protect') is None and re.search(r'menorah|hatava', sh['name'], re.I)):
+        box = S.detect_menorah(img)
+        if box is not None: static = S.menorah_mask(img, disp, box)
+    spec = film_lens_of(sh)
+    o = film_lens.parse(spec, sh.get('focus'), disp)
+    res = film_lens.apply(img, disp, float(sh.get('lens_t', 1.0)), 1.0, o, seed=int(sh.get('seed', 1)), static=static)
+    cv2.imwrite(out, np.clip(res * 255, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    json.dump(dict(lens=spec, focus=[round(o['f0'], 3), round(o['f1'], 3)], t=float(sh.get('lens_t', 1.0)),
+                   depth='ray_depth %dx%d' % (D.shape[1], D.shape[0]), menorah_protected=static is not None, raw='raw/' + sh['name'] + '.jpg'),
+              open(os.path.join(OUT, sh['name'] + '_lens.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print('lens %s %s %.1fs (focus %.2f→%.2f, menorah %s)' % (sh['name'], spec, time.time() - tl, o['f0'], o['f1'], static is not None), flush=True)
+
+
 marks = sorted([(m.frame, m.name) for m in sc.timeline_markers])
 for mk in sc.timeline_markers: mk.camera = None
 cd = bpy.data.cameras.new('rf_cam'); kc = bpy.data.objects.new('rf_cam', cd); sc.collection.objects.link(kc)
@@ -117,7 +170,7 @@ print('shard %d/%d: %d shots' % (SHARD, SHARDS, len(mine)), flush=True)
 for sh in mine:
     out = os.path.join(OUT, sh['name'] + '.jpg')
     if os.path.exists(out): continue
-    t = time.time()
+    t = time.time(); D = None
     if 'marker' in sh:
         f0, f1 = [(m[0], marks[i + 1][0] if i + 1 < len(marks) else sc.frame_end + 1)
                   for i, m in enumerate(marks) if m[1] == sh['marker']][0]
@@ -127,7 +180,7 @@ for sh in mine:
         sc.frame_set(int(sh.get('frame', SCENE_FRAME.get(sh.get('scene_time'), sc.frame_current))))
         kc.location = sh['loc']
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
-        cd.lens = sh.get('lens', 35); sc.camera = kc
+        cd.lens = float(sh['lens']) if isinstance(sh.get('lens'), (int, float)) else float(sh.get('focal', 35)); sc.camera = kc
     dim = set_lamps(sh.get('lamps_state'))
     if sh.get('lamps_state'): print('lamps %s %s: dim %s' % (sh['name'], sh['lamps_state'], dim), flush=True)
     ev, why = expo(sh); sc.view_settings.exposure = ev
@@ -141,6 +194,22 @@ for sh in mine:
     # v51 (T-405): "show" – מציג לשוט הזה בלבד עצמים שמוסתרים כברירת מחדל (המשתחווים yisrael_hisht_), ומסתיר אותם שוב אחריו
     shown = [o for o in bpy.data.objects if sh.get('show') and o.name.startswith(tuple(sh['show'])) and o.hide_render]
     for o in shown: o.hide_render = False
+    temp_figs = []
+    for fg in sh.get('figures', []):          # לילה כג: דמויות זמניות לשוט (instance של אוסף קיים)
+        import math
+        col = bpy.data.collections.get(fg['coll'])
+        if col is None: raise SystemExit('figures: אין אוסף %r' % fg['coll'])
+        x, y = fg['loc'][0], fg['loc'][1]
+        if len(fg['loc']) > 2: z = fg['loc'][2]
+        else:
+            dg = bpy.context.evaluated_depsgraph_get()
+            hit = sc.ray_cast(dg, Vector((x, y, 200.0)), Vector((0, 0, -1)))
+            z = hit[1].z if hit[0] else 16.0
+        e = bpy.data.objects.new('tmpfig_%s_%d' % (sh['name'], len(temp_figs)), None)
+        e.instance_type = 'COLLECTION'; e.instance_collection = col
+        e.location = (x, y, z); e.rotation_euler = (0, 0, math.radians(float(fg.get('rot', 90))))
+        sc.collection.objects.link(e); temp_figs.append(e)
+    if temp_figs: print('figures %s: %d' % (sh['name'], len(temp_figs)), flush=True)
     if 'cut' in sh:
         import bmesh
         cz = float(sh['cut']['z']); pre = tuple(sh['cut']['prefix'])
@@ -158,11 +227,14 @@ for sh in mine:
         import blender_depth as BD, numpy as np
         BD._vis_for_shot({})                # hide_render (אחרי hide/show של השוט) → נראות לתצוגה, ש-ray_cast רואה
         td = time.time()
-        D = BD.ray_depth(sc, sh, int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
+        D = BD.ray_depth(sc, dict(sh, lens=cd.lens), int(sh.get('depth_w', 320)), int(sh.get('depth_h', 180)))
         np.save(os.path.join(OUT, sh['name'] + '_depth.npy'), D)
         print('depth %s %.1fs hit %.1f%%' % (sh['name'], time.time() - td, 100 * np.isfinite(D).mean()), flush=True)
+    if film_lens_of(sh) and 'loc' in sh:     # T-475: עדשה ואוויר עם עומק אמיתי
+        lens_post(sh, out, D)
     for o, d in swapped: m = o.data; o.data = d; bpy.data.meshes.remove(m)
     for o in hidden: o.hide_render = False
     for o in shown: o.hide_render = True
+    for e in temp_figs: bpy.data.objects.remove(e, do_unlink=True)
     print('R %s %.1fs' % (sh['name'], time.time() - t), flush=True)
 print('DONE', flush=True)

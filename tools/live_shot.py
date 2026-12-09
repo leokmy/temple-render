@@ -20,6 +20,12 @@
 - gamma: תיקון בהירות (K08 – 0.72, כמו ברצף GPT).
 - caption: כתובית משנה לקליפ הזה בלבד (BA Vilna, ריווח 0.2, בראש המסך) – T-479, למשל "וקטורת" על K13.
 - protect: "menorah" – המנורה מוקפאת (T-462: אזור קשיח בלי הבהוב/גצים, ובדיקת 7 נרות), אם המנוע תומך.
+  T-472 (לילה כג): לפריים חווה ששמו מעיד על המנורה (menorah / hatava – TF_15_hatava5, TF_22_hatava2, V51_menorah_*)
+  protect=menorah מופעל אוטומטית (MENORAH_RE); "protect": "" מבטל במפורש.
+- lens: "all" או רשימה (haze,focus,bloom,ca,weave) – T-470 "עדשה ואוויר" עם העומק של הקליפ (Blender אמיתי כשיש npy);
+  ברירת המחדל לכל החלון/הקובץ: "lens" ברמת הקובץ או build_trailer --lens all. "lens": "" מבטל לקליפ.
+- T-472: קליפ שנכשל (נרות ≠ 7 במנורה מוגנת, או אדום רווי חדש – "אין דם") נשמר כ-<קליפ>.FAIL.mp4 ו**לא נכנס** לחלון;
+  חלון שכל קליפיו נכשלו – שגיאה (אסור להעלות). הדוח המלא – build_trailer --report.
 מפת האפקטים (מחייבת): אש/גצים/עשן – רק במקום שיש בו אש (מזבח, בית המוקד, אבוקות); קרניים – לשחר/ירח/שמש;
 אבק + רעד – להמונים. "אין דם": כל קליפ נבדק – שבר האדום הרווי שנוסף מעבר למקור ≤ RED_MAX; נכשל – מופק שוב בלי
 אש וגצים, ואם עדיין נכשל – שגיאה (אסור להעלות).
@@ -32,7 +38,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 XF = 0.4                 # מעבר בין קליפים בתוך חלון
 RED_MAX = 0.002          # כמו still_to_motion.RED_MAX
-FIRE_FX = {'fire', 'fire_soft', 'embers', 'smoke'}
+FIRE_FX = {'fire', 'fire_soft', 'embers', 'smoke', 'pillar', 'smoke_column'}
+import re as _re
+MENORAH_RE = _re.compile(r'menorah|hatava', _re.I)   # T-472: שוטי המנורה – הגנה אוטומטית
+
+
+def effective(c, defaults=None):
+    """T-472: הקליפ עם ברירות המחדל של החלון/הקובץ (lens) והגנת מנורה אוטומטית לפי שם הפריים."""
+    c = dict(c)
+    for k, v in (defaults or {}).items():
+        if v is not None: c.setdefault(k, v)
+    if 'protect' not in c and MENORAH_RE.search(str(c.get('frame') or '')): c['protect'] = 'menorah'
+    return c
 
 
 def load_live(path):
@@ -134,13 +151,24 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
     params = inspect.signature(S.render_shot).parameters
     src8 = (np.clip(img, 0, 1) * 255).astype(np.uint8)
     fx = fx_list(c)
+    lens_o = None
+    if c.get('lens') and 'lens' in params:
+        import film_lens
+        lens_o = film_lens.parse(c['lens'], c.get('focus'), disp)
+    menorah_box = None
     for attempt in range(2):
         kw = {}
         if c.get('protect') == 'menorah' and 'static' in params and hasattr(S, 'detect_menorah'):
             box = S.detect_menorah(img)
+            menorah_box = box
             if box is not None:
-                m = np.zeros((h, w), np.float32); x0, y0, x1, y1 = [int(v) for v in box]; m[y0:y1, x0:x1] = 1
-                kw['static'] = cv2.GaussianBlur(m, (0, 0), 3); kw['flames'] = 7
+                if hasattr(S, 'menorah_mask'):
+                    kw['static'] = S.menorah_mask(img, disp, box)          # T-462/T-472: צללית הזהב והנרות, לא מלבן
+                else:
+                    m = np.zeros((h, w), np.float32); x0, y0, x1, y1 = [int(v) for v in box]; m[y0:y1, x0:x1] = 1
+                    kw['static'] = cv2.GaussianBlur(m, (0, 0), 3)
+                kw['flames'] = 7
+        if lens_o is not None: kw['lens'] = lens_o
         rep = {}
         if 'report' in params: kw['report'] = rep
         rs = tuple(c['rays_src']) if c.get('rays_src') else None
@@ -153,28 +181,51 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
                 yield fr
         n = S.write_video(watch(gen), out, w, h, fps, lut)
         ok = worst[0] <= RED_MAX and not rep.get('red_bad') and not rep.get('flames_bad')
-        r = dict(src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=rep.get('flames_bad', []),
-                 attempt=attempt + 1, ok=ok)
+        r = dict(src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],
+                 flames_source=rep.get('flames_source'), protect=c.get('protect') or '', menorah_box=[int(v) for v in menorah_box] if menorah_box is not None else None,
+                 lens=c.get('lens') or '', attempt=attempt + 1, ok=ok)
         if ok: return r
-        log('live: %s – אדום/נרות נכשלו (%s) – מפיק שוב בלי אש וגצים' % (os.path.basename(src), r))
+        log('live: %s – אדום/נרות נכשלו (%s) – מפיק שוב בלי אש וגצים' % (os.path.basename(src), {k: r[k] for k in ('red_added', 'flames_bad')}))
         fx = [x for x in fx if x not in FIRE_FX]
-    raise SystemExit('live: אין דם – הקליפ %s נכשל גם בלי אש (red_added %.4f): אסור להעלות' % (src, worst[0]))
+    # T-472: נכשל גם בלי אש – הקליפ נשמר כ-.FAIL.mp4 ואינו נכנס לטריילר
+    bad = out[:-4] + '.FAIL.mp4'
+    os.replace(out, bad)
+    log('live: FAIL – %s (red_added %.4f, נרות %s) → %s – לא ייכנס' % (src, worst[0], r['flames_bad'][:4], bad))
+    r.update(ok=False, fail_clip=bad)
+    return r
 
 
-def build_slot(spec, sd, out, frames_dir, depth_dir, lut, cache_dir, w=1280, h=720, fps=25, log=print):
-    """מרכיב את החלון: קליפים חיים (במטמון לפי מפתח) → xfade → out (sd שניות, בלי כותרת). מחזיר רשימת דוחות."""
-    clips = spec['clips']; durs = clip_durations(clips, sd)
+def build_slot(spec, sd, out, frames_dir, depth_dir, lut, cache_dir, w=1280, h=720, fps=25, log=print, defaults=None):
+    """מרכיב את החלון: קליפים חיים (במטמון לפי מפתח) → xfade → out (sd שניות, בלי כותרת). מחזיר רשימת דוחות.
+    T-472: defaults – ברירות מחדל לקליפים (lens); קליפ שנכשל (.FAIL.mp4) מוצא, והמשקלים של הנותרים ממלאים את החלון."""
+    defaults = dict(defaults or {})
+    if spec.get('lens') is not None: defaults['lens'] = spec['lens']
+    clips = [effective(c, defaults) for c in spec['clips']]
     os.makedirs(cache_dir, exist_ok=True)
-    parts, reps = [], []
-    for c, d in zip(clips, durs):
-        p = os.path.join(cache_dir, 'clip_%s.mp4' % clip_key(c, d, frames_dir, depth_dir, lut))
-        jp = p[:-4] + '.json'
-        if not (os.path.exists(p) and os.path.exists(jp)):
-            r = render_clip(c, d, p, frames_dir, depth_dir, lut, w, h, fps, log)
-            json.dump(r, open(jp, 'w', encoding='utf-8'), ensure_ascii=False)
-        r = json.load(open(jp, encoding='utf-8')); r['clip'] = p; reps.append(r); parts.append(p)
-        log('live %.1f: %s (%.2f ש\', %s, עומק %s, red+ %.4f)' % (spec['t0'], os.path.basename(r['src']), d,
-            ','.join(r['fx']), os.path.basename(str(r['depth'])), r['red_added']))
+    reps = []
+    for _round in range(2):
+        durs = clip_durations(clips, sd)
+        parts, reps, failed = [], [], []
+        for c, d in zip(clips, durs):
+            p = os.path.join(cache_dir, 'clip_%s.mp4' % clip_key(c, d, frames_dir, depth_dir, lut))
+            jp = p[:-4] + '.json'
+            if not (os.path.exists(p) and os.path.exists(jp)) or not json.load(open(jp, encoding='utf-8')).get('ok', True):
+                r = render_clip(c, d, p, frames_dir, depth_dir, lut, w, h, fps, log)
+                json.dump(r, open(jp, 'w', encoding='utf-8'), ensure_ascii=False)
+            r = json.load(open(jp, encoding='utf-8')); r['clip'] = p; r['dur'] = round(d, 3)
+            r['caption'] = c.get('caption')
+            reps.append(r)
+            if r.get('ok', True): parts.append(p)
+            else: failed.append(c)
+            log('live %.1f: %s (%.2f ש\', %s, עומק %s, עדשה %s, מנורה %s, red+ %.4f)%s' % (spec['t0'], os.path.basename(r['src']), d,
+                ','.join(r['fx']), os.path.basename(str(r['depth'])), r.get('lens') or '-', r.get('protect') or '-', r['red_added'],
+                '' if r.get('ok', True) else ' – FAIL, הוצא'))
+        if not failed: break
+        clips = [c for c in clips if c not in failed]
+        if not clips: raise SystemExit('live %.1f: כל הקליפים נכשלו (נרות/אין דם) – אסור להעלות' % spec['t0'])
+        spec = dict(spec, clips=clips, dropped=[str(c.get('frame') or c.get('image')) for c in failed])
+    durs = clip_durations(clips, sd)
+    parts = [r['clip'] for r in reps if r.get('ok', True)]
     inp = sum([['-i', p] for p in parts], [])
     if len(parts) == 1:
         fc = '[0:v]trim=duration=%.3f,setpts=PTS-STARTPTS[v]' % sd

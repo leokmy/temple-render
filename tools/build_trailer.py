@@ -14,6 +14,10 @@ ap.add_argument('--fonts',default='work/fonts'); ap.add_argument('--lut',default
 # (פרלקסה לפי עומק Blender/MiDaS, אש, גצים, עשן, קרניים, אבק, רעד, טשטוש תנועה) – הפורמט והכללים ב-tools/live_shot.py.
 # הכותרות עדיין מ---shots. --live_cache: מטמון הקליפים (לפי מפתח של המפרט והמקור). דוח: <out>_live.json.
 ap.add_argument('--live',default=None); ap.add_argument('--live_cache',default='work/live_cache')
+# T-472 (סוכן א, לילה כג): --lens all – "עדשה ואוויר" (T-470) לכל קליפ חי (עם העומק שלו; "lens" בקובץ/בקליפ גובר);
+# שוטי המנורה (menorah/hatava בשם הפריים) – protect=menorah אוטומטית (7 נרות בכל פריים); --report <json> – דוח הקליפים;
+# קליפ שנכשל (נרות ≠ 7 או אדום רווי חדש) נשמר כ-.FAIL.mp4 ואינו נכנס (live_shot.build_slot).
+ap.add_argument('--lens',default=None); ap.add_argument('--report',default=None)
 A=ap.parse_args()
 import subprocess, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -67,11 +71,12 @@ if A.live:
     import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import live_shot
     LV=live_shot.load_live(A.live); LIVE=live_shot.live_by_t0(LV)
 def live_slot(k,spec):
-    reps=live_shot.build_slot(spec,SD,O+f'/l{k}.mp4',R,LV['depth_dir'],LUT,A.live_cache,W,H,FPS)
+    reps=live_shot.build_slot(spec,SD,O+f'/l{k}.mp4',R,LV['depth_dir'],LUT,A.live_cache,W,H,FPS,defaults={'lens':A.lens if A.lens is not None else LV.get('lens')})
     LIVE_REP.append({'t0':spec['t0'],'clips':reps})
     fc=f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[0:v][t]overlay[b0]'
     caps=[]  # T-479: כתובית משנה לקליפ ("caption") – בראש המסך, רק בזמן הקליפ
-    for j,(c,(a0,a1)) in enumerate(zip(spec['clips'],live_shot.clip_windows(spec['clips'],SD))):
+    okc=[r for r in reps if r.get('ok',True)]   # T-472: רק הקליפים שנכנסו (קליפ FAIL הוצא)
+    for j,(c,(a0,a1)) in enumerate(zip(okc,live_shot.clip_windows([{'w':r.get('dur',1)} for r in okc],SD))):
         if not c.get('caption'): continue
         cap_img(c['caption'],O+f'/c{k}_{j}.png'); caps.append((O+f'/c{k}_{j}.png',a0+0.3,a1-0.3))
     for i,(pth,a0,a1) in enumerate(caps):
@@ -97,6 +102,9 @@ run(['ffmpeg','-nostdin','-v','error','-y','-i',A.base,*sum([['-i',O+f'/n{k}.mp4
      '-c:a','copy','-movflags','+faststart',A.out])
 if A.live:
     miss=[t0 for t0,*_ in NEW if round(float(t0),2) not in LIVE]
-    json.dump({'live':A.live,'slots':LIVE_REP,'static_slots':miss},open(os.path.splitext(A.out)[0]+'_live.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
-    print('live: %d חלונות חיים, %d סטטיים %s' % (len(LIVE_REP),len(miss),miss))
+    rp={'live':A.live,'lens':A.lens if A.lens is not None else LV.get('lens'),'slots':LIVE_REP,'static_slots':miss,
+        'failed_clips':[r.get('fail_clip') for s in LIVE_REP for r in s['clips'] if not r.get('ok',True)]}
+    json.dump(rp,open(os.path.splitext(A.out)[0]+'_live.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    if A.report: json.dump(rp,open(A.report,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    print('live: %d חלונות חיים, %d סטטיים %s, קליפים שנכשלו והוצאו %d' % (len(LIVE_REP),len(miss),miss,len(rp['failed_clips'])))
 print('OK',os.path.getsize(A.out))
