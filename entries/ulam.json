@@ -184,8 +184,7 @@
   },
   {
    "title": "גפן הזהב – נדבה",
-   "text": "כל המתנדב עלה, גרגיר או אשכול – מביא ותולה בה.",
-   "ref": "מידות ג,ח"
+   "entry_id": "gefen_zahav"
   }
  ],
  "related": [
@@ -196,11 +195,7 @@
   "mizbach_hazahav",
   "shaar_nikanor",
   "heichal",
-  {
-   "id": "gefen_hazahav",
-   "title": "גפן הזהב",
-   "status": "מתוכנן"
-  },
+  "gefen_zahav",
   "maalot_haulam",
   "parochet"
  ],
