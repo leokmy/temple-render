@@ -2533,6 +2533,231 @@
    "task": "T-598 (סוכן ג, לילה כט)",
    "verified_on": "2026-12-09 (לילה כט)",
    "note": "מפנה לכסף משנה ולברכת הזבח (דף מד,ב) – ברכת הזבח לא נקרא (לא אומת)."
+  },
+  "יומא טז,א": {
+   "quote": "מאן תנא מדות — רבי אליעזר בן יעקב היא",
+   "quote2": "לפנים ממנו החיל עשר אמות, ושתים עשרה מעלות היו שם",
+   "url": "https://www.sefaria.org/Yoma.16a?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)",
+   "note": "יישוב \"שבעה מול שלושה עשר\" שערים – לא נמצא ביומא טז,א (נבדק מול ספריא, לילה כט)."
+  },
+  "יומא יט,א": {
+   "quote": "שש לשכות היו בעזרה, שלש בצפון ושלש בדרום",
+   "quote2": "שלש שבצפון: לשכת העץ, לשכת הגולה, לשכת הגזית",
+   "url": "https://www.sefaria.org/Yoma.19a?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)",
+   "note": "הגמרא מביאה את משנת מידות ה,ג–ד בנוסח \"שלש שבצפון\" – כנוסח שמביא תוספות יום טוב."
+  },
+  "יומא כח,א": {
+   "quote": "ולמה הוצרכו לכך? שפעם אחת עלה מאור הלבנה, ודימו שהאיר מזרח, ושחטו את התמיד, והוציאוהו לבית השריפה",
+   "url": "https://www.sefaria.org/Yoma.28a?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "יומא כח,ב": {
+   "quote": "תימור של לבנה מתמר ועולה כמקל, תימור של חמה מפציע לכאן ולכאן",
+   "url": "https://www.sefaria.org/Yoma.28b?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "יומא סט,א": {
+   "quote": "הניחא למאן דאמר אבנטו של כהן גדול זה הוא אבנטו של כהן הדיוט",
+   "url": "https://www.sefaria.org/Yoma.69a?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "פסחים נח,ב": {
+   "quote": "מנין שלא יהא דבר קודם לתמיד של שחר, תלמוד לומר: ״וערך עליה העולה״",
+   "url": "https://www.sefaria.org/Pesachim.58b?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "זבחים ה,ג": {
+   "quote": "עלה בכבש ופנה לסובב, ובא לו לקרן דרומית מזרחית, מזרחית צפונית, צפונית מערבית, מערבית דרומית",
+   "url": "https://www.sefaria.org/Mishnah_Zevachim.5.3?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "יומא ה,א": {
+   "quote": "רבי יוסי אומר, לא היתה שם אלא פרכת אחת בלבד",
+   "quote2": "החיצונה היתה פרופה מן הדרום, והפנימית מן הצפון",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "מגילה ב,ה": {
+   "quote": "כל היום כשר... לסמיכה, לשחיטה",
+   "url": "https://www.sefaria.org/Mishnah_Megillah.2.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "מגילה ב,ו": {
+   "quote": "זה הכלל, דבר שמצותו ביום, כשר כל היום. דבר שמצותו בלילה, כשר כל הלילה",
+   "url": "https://www.sefaria.org/Mishnah_Megillah.2.6?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "מידות ג,ב": {
+   "quote": "ובקרן מערבית דרומית היו שני נקבים, כמין שני חטמין דקין, שהדמים הנתנין על יסוד מערבי ועל יסוד דרומי, יורדין בהן",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)",
+   "note": "המשנה מדברת בדמים (שירי הדם) – לא בנסכים."
+  },
+  "מידות ד,ז": {
+   "quote": "ותוכו ארבעים אמה, אמה טרקסין, ועשרים אמה בית קדש הקדשים",
+   "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "מנחות ד,ה": {
+   "quote": "חבתי כהן גדול, לא היו באות חציים, אלא מביא עשרון שלם, וחוצהו, ומקריב מחצה בבקר, ומחצה בין הערבים",
+   "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "במדבר ד,יד": {
+   "quote": "את המחתת את המזלגת ואת היעים ואת המזרקת כל כלי המזבח",
+   "url": "https://www.sefaria.org/Numbers.4.14?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Miqra according to the Masorah",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "שמות כז,ג": {
+   "quote": "ועשית סירתיו לדשנו ויעיו ומזרקתיו ומזלגתיו ומחתתיו",
+   "url": "https://www.sefaria.org/Exodus.27.3?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Miqra according to the Masorah",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "יומא ה,ב": {
+   "quote": "משנטל הארון, אבן היתה שם מימות נביאים ראשונים, ושתיה היתה נקראת, גבוהה מן הארץ שלש אצבעות",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.5.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)"
+  },
+  "שקלים ח,ה": {
+   "quote": "פרכת עביה טפח, ועל שבעים ושתים נימין נארגת",
+   "quote2": "ארכה ארבעים אמה ורחבה עשרים אמה",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.8.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "Torat Emet 357",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)",
+   "note": "רבן שמעון בן גמליאל אומר משום רבי שמעון בן הסגן."
+  },
+  "יומא נא,ב–נב,א": {
+   "quote": "ואיסתפקא להו לרבנן בקדושתיה, אי כלפנים אי כלחוץ, ועבוד שתי פרוכת",
+   "url": "https://www.sefaria.org/Yoma.51b?lang=he",
+   "site": "ספריא (data/texts)",
+   "sefaria_check": {
+    "status": "אומת",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "on": "9.12.2026 (verify_quote, לילה כט)"
+   },
+   "task": "T-399/T-435 (סוכן ג, לילה כט)",
+   "verified_on": "2026-12-09 (לילה כט)",
+   "note": "נבדק מול יומא נא,ב (והעמוד הסמוך)."
   }
  },
  "not_verified": {
@@ -2597,5 +2822,5 @@
  "note_night19": "לילה יט (סוכן ג): WebFetch – chabad.org (לימוד יומי ברמב\"ם: תמידין ומוספין ב, ג, ד, ו; he.chabad.org פרק א), mishnah.org (תמיד ב,א; ה,ב; ו,א; ו,ב; ז,ב; סוטה ז,ו; סוכה ד,ט; יומא ב,א), Bible Hub (שמות ל,ז; ל,יט), הדרן (זבחים יט; יומא יד; יומא כו), daf-yomi.com (יומא כא; כה), Perseids (יומא כו,א), סונצינו (סימון 14b). חסום: chabad.org library aid/1013254, he.chabad.org aid/7239, 7243 (PROVENANCE_REQUIRED); ויקיטקסט – רמב\"ם הלכות תמידין, תענית טז ב, זבחים יט ב, סוטה לח א, ביאור:משנה סוטה ז (url_not_found); yeshiva.org.il (client_error).",
  "note_night20": "לילה כ (סוכן ג): WebFetch – he.chabad.org aid 7240 (תמידין ומוספין ג), y2jcpa.github.io (מראה משנה תורה), mishnah.org (תמיד ה,ב; ה,ה; יומא ד,ד; מידות ג,א; ג,ג; ג,ה), ויקיטקסט (יומא ד ד; תמיד ו ג; מידות ג ג; ג ה; ג ו), chabad.org (עבודת יום הכפורים ד). חסום: chabad.org dailystudy 13.6.2027 ו-3.5.2027 ו-he.chabad.org aid 7240 בלי /jewish/page.htm (PROVENANCE_REQUIRED); ויקיטקסט – רמב\"ם תמידין ג ה, ביאור:משנה תמיד ה, ביאור:משנה מדות ג, משנה מידות ג רמבם/ניקוד, יומא כו ב (url_not_found); yeshiva.org.il (client_error); alhatorah (הטקסט לא נטען). \"זכה עמי במחתה\" – לא נמצא בתמיד ה,ב; ה,ה; ו,ג ולא בעמוד עציון על תמיד לג – ראו not_verified.",
  "note_night28": "לילה כח (סוכן ג): נוספו מול data/texts – יומא ב,ב; יומא טו,א; אבות ה,ה; מגילה כב,ב; ברכות לה,א; תענית טז,ב; שקלים ה,א; כלים א,ט; ברכות כו,ב; ברכות כז,א; מידות א,א; רמב\"ם בית הבחירה ב,י; ד,א; זבחים ו,ה; זבחים נג,ב; רמב\"ם מעשה הקרבנות ו,כ; ערכין יג,ב. וכן תמיד א,א quote2; תמיד ד,א quote6; מידות ג,א quote5; רמב\"ם תמידין ומוספין ו,ג quote2 (T-574).",
- "note_night29": "לילה כט (סוכן ג, T-594): נוספו מול data/texts (verify_quote) – שקלים ו,ד; שקלים ו,א; זבחים סב,א; זבחים סב,ב; יומא נח,ב; מידות ה,ד; עבודה זרה ח,ב; ערכין י,ב; ערכין י,ב–יא,א; סוכה נ,ב; סוכה נא,א; סוכה נ,ב–נא,א; תמיד ה,ד. ממצאים: סוכה נא,א – \"עבדים היו ← עיקר שירה בפה\" הוא 'מאי לאו' שנדחה (המסקנה: לכולי עלמא עיקר שירה בפה); ערכין י,ב – האבוב צופה זהב והציפוי הוסר (לא \"לא צופה\"); תמיד ה,ה אינו מזכיר \"מערכה שנייה\" (זה ביומא מה,א ורמב\"ם תמידין ב,ה – לא נבדק כאן). רש\"י זבחים סב,ב – לא אומת (אין ב-data/texts). | T-598: נוספו רמב\"ם מעשה הקרבנות ב,א; תמידין ומוספין י,ז; זבחים ו,ב; השגות הראב\"ד, כסף משנה, לחם משנה ומשנה למלך על מעשה הקרבנות ב,א (data/texts/single_refs.json, זרימת fetch_texts 9.12). הכרעה – data/decision_t598.md."
+ "note_night29": "לילה כט (סוכן ג, T-594): נוספו מול data/texts (verify_quote) – שקלים ו,ד; שקלים ו,א; זבחים סב,א; זבחים סב,ב; יומא נח,ב; מידות ה,ד; עבודה זרה ח,ב; ערכין י,ב; ערכין י,ב–יא,א; סוכה נ,ב; סוכה נא,א; סוכה נ,ב–נא,א; תמיד ה,ד. ממצאים: סוכה נא,א – \"עבדים היו ← עיקר שירה בפה\" הוא 'מאי לאו' שנדחה (המסקנה: לכולי עלמא עיקר שירה בפה); ערכין י,ב – האבוב צופה זהב והציפוי הוסר (לא \"לא צופה\"); תמיד ה,ה אינו מזכיר \"מערכה שנייה\" (זה ביומא מה,א ורמב\"ם תמידין ב,ה – לא נבדק כאן). רש\"י זבחים סב,ב – לא אומת (אין ב-data/texts). | T-598: נוספו רמב\"ם מעשה הקרבנות ב,א; תמידין ומוספין י,ז; זבחים ו,ב; השגות הראב\"ד, כסף משנה, לחם משנה ומשנה למלך על מעשה הקרבנות ב,א (data/texts/single_refs.json, זרימת fetch_texts 9.12). הכרעה – data/decision_t598.md. | T-399/T-435 (המשך): יומא טז,א; יומא יט,א; יומא כח,א; יומא כח,ב; יומא סט,א; פסחים נח,ב; זבחים ה,ג; יומא ה,א; מגילה ב,ה; מגילה ב,ו; מידות ג,ב; מידות ד,ז; מנחות ד,ה; במדבר ד,יד; שמות כז,ג. ממצא: מידות ג,ב – הנקבים לדמים (תוקן בערך kranot, שם נכתב \"היין והמים\")."
 }
