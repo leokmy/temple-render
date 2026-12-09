@@ -257,6 +257,8 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'תוספות יום טוב|תוי"ט', 'tyt'),
     (r'תפארת ישראל', 'tiferet'),
     (r'כסף משנה', 'kesef'),
+    (r'לחם משנה', 'lechem'),   # T-598 (סוכן ג, לילה כט)
+    (r'משנה למלך', 'mlamelech'),
     (r'ראב"ד|השגות הראב"ד', 'raavad'),
     (r'רדב"ז', 'radbaz'),
     (r'פירוש המשניות', 'pihamish'),
@@ -266,12 +268,14 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
 ZOHAR = re.compile(r'זוהר|זהר|תיקוני|מהר"ל|רמ"ז|אור יקר|שולחן ערוך')
 PARSHAN_STRIP = re.compile(r'\(?(?:' + '|'.join(x for x, _ in PARSHANIM) + r'|ומלאכת שלמה|ו(?=תפארת)|ורש"י)\)?')
 MISHNAH_FAM = ['bartenura', 'tyt', 'melekhet', 'tiferet', 'pihamish']
-MT_FAM = ['kesef', 'raavad', 'radbaz']
+MT_FAM = ['kesef', 'raavad', 'radbaz', 'lechem', 'mlamelech']
 FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}'], 'melekhet': ['Melekhet_Shlomo_on_{m}'],
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
-            'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}']}
+            'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
+            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
-               'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י'}
+               'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
+               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple'}
 
