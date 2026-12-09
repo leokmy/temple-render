@@ -6,8 +6,11 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Mishnah_Sukkah', 'Mishnah_Shekalim', 'Pirkei_Avot', 'Mishnah_Kelim', 'Mishnah_Megillah',
          'Mishneh_Torah,_The_Chosen_Temple', 'Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
          'Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Mishneh_Torah,_Service_on_the_Day_of_Atonement',
-         'Exodus', 'Leviticus', 'Numbers', 'Psalms', 'II_Chronicles']
-TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah']
+         'Exodus', 'Leviticus', 'Numbers', 'Psalms', 'II_Chronicles',
+         # T-198 (סוכן ג, לילה כא): ספרים שמצוטטים בערכים ולא היו ברשימה
+         'Deuteronomy', 'I_Kings', 'Ezekiel', 'I_Chronicles', 'Mishnah_Berakhot', 'Mishnah_Pesachim', 'Mishnah_Sotah',
+         'Mishnah_Eduyot', 'Mishnah_Rosh_Hashanah', 'Mishneh_Torah,_Entering_the_Sanctuary', 'Mishneh_Torah,_Sacrificial_Procedure']
+TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megillah', 'Berakhot', 'Rosh_Hashanah', 'Pesachim', 'Sotah', 'Taanit']
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 def get(ref):
     u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + '?lang=he&context=0&pad=0&commentary=0'
