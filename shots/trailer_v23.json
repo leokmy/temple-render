@@ -294,7 +294,9 @@
   "lens": 35,
   "frame": 13700,
   "src_shot": "V43_FIRE_close_east",
-  "model_min": "v45"
+  "model_min": "v45",
+  "clock": "bein_haarbayim",
+  "clock_src": "T-352: data/decision_t352.md"
  },
  {
   "name": "V45_FIRE_smoke_wide_east",
@@ -311,7 +313,9 @@
   "lens": 26,
   "frame": 13700,
   "src_shot": "V43_FIRE_smoke_wide_east",
-  "model_min": "v45"
+  "model_min": "v45",
+  "clock": "bein_haarbayim",
+  "clock_src": "T-352: data/decision_t352.md"
  },
  {
   "name": "V45_maalot15_west",
