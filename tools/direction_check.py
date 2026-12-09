@@ -23,7 +23,8 @@
 # הרחבת לילה יא (T-321, T-322):
 #   * פינות (axis "corner" עם corner_words): ארבע לשכות עזרת נשים (מידות ב,ה) – בטקסט "(דרום-מזרח)" / "דרומית מזרחית" ליד שם הלשכה,
 #     ובמודל – מרכז הלשכה מול מרכז עזרת נשים בשני הצירים, ו-title_he של האובייקט מול הרשם.
-#   * "סמוכין למערב" (axis "near"): כל שער צפוני/דרומי במחצית המערבית של העזרה; אין מידה ממוספרת – PENDING עם משימה (T-326).
+#   * "סמוכין למערב" (axis "order", הכרעת T-326): המנייה מן המערב – בכל רצף (sequences) סדר המשנה = x עולה; ברטנורא ותפא"י על שקלים ו,ג.
+#     (axis "near" – כל אובייקט במחצית המערבית – נשאר בקוד לעובדות אחרות.)
 #   * שכבת "רשם": לכל עובדה עם lashon_refs – "אומת" רק כשהמקור רשום ב-data/lashon_verified.json (סוכן המקורות); אחרת "לא אומת" (INFO).
 #   * שכבת "שוטים" (--shots shots/a.json,shots/b.json | --shots all): שוט שמזהה התחנה/המקום בשמו (payis, gazit, kiyor, shechita,
 #     kevesh_up...), בשדה station, או בכותרת שלו (*_titles.json), מכוון את המצלמה (target) או מציב דמות (figures) בצד הלא נכון – FAIL.
@@ -214,7 +215,7 @@ def scan_text(text, reg, where, entry_id=None, path='', ref=None):
                                 'מובלע (שם הערך)', f['source'], f.get('pending_task'))
             for fid, (f, hits) in mentions.items():
                 attr = attributed or ref_attributes(f, ref)
-                if f['axis'] == 'near': continue
+                if f['axis'] in ('near', 'order'): continue
                 if f['axis'] == 'corner' and f.get('corner_words'):          # T-321: "(דרום-מזרח)", "מקצועה דרומית מזרחית"
                     r = corner_pair(clause, hits, toks)
                     if r:
@@ -382,6 +383,20 @@ def check_model(reg, bounds):
             res.append(dict(layer='מודל', status=st, fact=f['id'], subject=f['subject'], claim=' '.join(got) or 'במרכז', binding=' '.join(f['binding']),
                             text='מרכז %s (%.1f, %.1f) מול מרכז %s (%.1f, %.1f)' % ('/'.join(f['model']), center(b)[0], center(b)[1],
                                  reg['frames'][f['frame']]['he'], fc[0], fc[1]), source=f['source'], pending=f.get('pending_task'), bbox=b, frame=f['frame'], axis='corner'))
+            continue
+        if f['axis'] == 'order':                                         # T-326: "סמוכין למערב" = המנייה מן המערב
+            for sq in f.get('sequences', []):
+                ps = [p for p in sq['model'] if p in bounds]
+                if len(ps) < 2: continue
+                xs = [center(bounds[p])[0] for p in ps]
+                frm = f['binding']                                       # מערב: x עולה לפי סדר המשנה
+                ok = all(b > a for a, b in zip(xs, xs[1:])) if frm == 'מערב' else all(b < a for a, b in zip(xs, xs[1:]))
+                pend = sq.get('pending_task') or f.get('pending_task')
+                bb = [min(bounds[p][0] for p in ps), max(bounds[p][1] for p in ps), min(bounds[p][2] for p in ps), max(bounds[p][3] for p in ps)]
+                res.append(dict(layer='מודל', status='OK' if ok else ('PENDING' if pend else 'FAIL'), fact=f['id'], subject='%s – %s' % (f['subject'], sq['side']),
+                                claim='סדר x: ' + ' ← '.join('%s %.0f' % (p, x) for p, x in zip(ps, xs)), binding='המנייה מן ה' + frm,
+                                text='%s (%s)%s' % (', '.join(ps), sq['source'], '' if ok else ' – ' + sq.get('note', f.get('note', ''))[:90]),
+                                source=f['source'], pending=pend, bbox=bb, frame=f['frame'], axis='order'))
             continue
         if f['axis'] == 'near':                                          # "סמוכין למערב" – כל אובייקט לחוד
             fc = frame_center(reg, bounds, f['frame'])
@@ -585,7 +600,7 @@ def check_shots(reg, bounds, files, root=ROOT):
                 if not (isinstance(row, list) and len(row) >= 4 and isinstance(row[3], str)): continue
                 ment = []
                 for f in reg['facts']:
-                    if f['axis'] == 'near' or not f['aliases']: continue
+                    if f['axis'] in ('near', 'order') or not f['aliases']: continue
                     fx = dict(f, aliases=f['aliases'] + f.get('aliases_ctx', {}).get('aliases', [])) if f.get('aliases_ctx') and 'לשכ' in row[3] else f
                     if find_aliases(row[3], fx): ment.append(f['id'])
                 if len(ment) != 1: continue          # כותרת של כמה מקומות – לא מכריעה על שוט אחד
@@ -678,7 +693,7 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
         cx, cy = P(*center(b))
         if it['status'] != 'OK':
             fc = frame_center(reg, bounds, it['frame'])
-            if it.get('axis') == 'near': mb = None                     # "סמוכין למערב" – אין מקום מחייב מדויק
+            if it.get('axis') in ('near', 'order'): mb = None                     # "סמוכין למערב" – אין מקום מחייב מדויק
             elif it.get('axis') == 'corner':
                 mb = list(b)
                 if not same_dirs([d for d in it['claim'].split() if DIRS.get(d, ('',))[0] == 'ns'], [d for d in it['binding'].split() if DIRS[d][0] == 'ns']):
@@ -690,7 +705,7 @@ def draw_compass(rep, reg, bounds, out_svg, out_png):
             if mb:
                 R(mb, fill='none', stroke=c, sw=2.5, dash='8,5')
                 mx, my = P(*center(mb)); sv.line(cx, cy, mx, my, c, 2.5, '4,4'); sv.circle(mx, my, 5, c)
-        lab = '' if it.get('axis') == 'near' else SHORT.get(it['fact'], it['subject'].replace('לשכת ', '').replace('שער ', ''))
+        lab = '' if it.get('axis') in ('near', 'order') else SHORT.get(it['fact'], it['subject'].replace('לשכת ', '').replace('שער ', ''))
         if lab: sv.text(cx, cy + 5 - LOFF.get(it['fact'], 0) * (1 if it['fact'] != 'D12' else -1) * (1 if it['fact'] == 'D11' else 1), lab, 15, COL['ink'], 'middle', 'bold')
     # תחנות המסלול שנבדקו: עיגול ירוק/אדום, וחץ מן התחנה השגויה אל המקום במודל
     for it in rep['items']:

@@ -584,30 +584,12 @@
    "cue": "האיברים, המנחה והחביתין"
   },
   {
-   "task": "T-234",
-   "station": 25,
-   "key": "nesachim",
-   "sentence": 1,
-   "text": "שוחה לנסך; הסגן מניף בסודרים, ובן ארזא מקיש בצלצל.",
-   "words": 9,
-   "source": "תמיד ז,ג",
-   "sources": [
-    {
-     "ref": "תמיד ז,ג",
-     "lashon": "אומת",
-     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
-    }
-   ],
-   "entry_id": "mizbeach",
-   "cue": "ניסוך היין"
-  },
-  {
    "task": "T-323",
    "station": 25,
    "key": "nesachim",
-   "sentence": 2,
-   "text": "לנסכים עולה וחוזר על עקביו, שלא כדרך העולים.",
-   "words": 8,
+   "sentence": 1,
+   "text": "עולה לנסכים וחוזר על עקביו, ושוחה לנסך.",
+   "words": 7,
    "source": "זבחים ו,ג; תמיד ז,ג",
    "sources": [
     {
@@ -622,7 +604,26 @@
     }
    ],
    "entry_id": "kevesh",
-   "cue": "חוזר על עקביו"
+   "cue": "חוזר על עקביו",
+   "note_night12": "לילה יב (סוכן ג): קיצור לצפיפות ≤2.3 מ/ש (N8 היה 3.1); הסדר – העלייה ואחר כך הניסוך (תמיד ז,ג; זבחים ו,ג)"
+  },
+  {
+   "task": "T-234",
+   "station": 25,
+   "key": "nesachim",
+   "sentence": 2,
+   "text": "הסגן מניף, ובן ארזא מקיש בצלצל.",
+   "words": 6,
+   "source": "תמיד ז,ג",
+   "sources": [
+    {
+     "ref": "תמיד ז,ג",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
+    }
+   ],
+   "entry_id": "mizbeach",
+   "cue": "ניסוך היין – הסודרים והצלצל"
   },
   {
    "task": "T-234",

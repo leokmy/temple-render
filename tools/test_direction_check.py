@@ -103,7 +103,12 @@ def mst(f, sub=None): return [x['status'] for x in m if x['fact'] == f and (sub 
 case('T-321 מודל: המצורעים בצפון-מזרח FAIL, שמניה OK', (mst('D22'), mst('D23')), (['FAIL'], ['OK']))
 case('T-321 מודל: title_he "(צפון-מזרח)" ללשכת הנזירים – FAIL על הכותרת', mst('D20', 'כותרת'), ['FAIL'])
 case('T-321 מודל: שער הקרבן בדרום – FAIL', mst('D28'), ['FAIL'])
-case('T-321 מודל: סמוכין למערב – הדלק OK, המים PENDING (T-326)', (mst('D29', 'הדלק') or mst('D29', 'g-165'), [x['status'] for x in m if x['fact'] == 'D29' and 'g-65' in x['text']]), (['OK'], ['PENDING']))
+BO = dict(BE, **{'g-90': [-100, -80, -37, -22], 'g-50': [-60, -40, 107, 117], 'moked': [-180, -160, 95, 110]})
+mo = dc.check_model(REG, BO)
+case('T-326 מודל: המנייה מן המערב – הדרום (הדלק, הבכורות, המים) OK, הצפון (הניצוץ, הקרבן, המוקד) PENDING (T-345)',
+     ([x['status'] for x in mo if x['fact'] == 'D29' and x['subject'].endswith('דרום')], [x['status'] for x in mo if x['fact'] == 'D29' and x['subject'].endswith('צפון')]), (['OK'], ['PENDING']))
+BR = dict(BO, **{'g-65': [-180, -170, -37, -22]})
+case('T-326 מודל: שער המים ממערב לשער הדלק – FAIL', [x['status'] for x in dc.check_model(REG, BR) if x['fact'] == 'D29' and x['subject'].endswith('דרום')], ['FAIL'])
 tmp2 = tempfile.mkdtemp(); os.makedirs(os.path.join(tmp2, 'data'))
 json.dump({'refs': {'מידות ב,ה': {'quote': 'ארבע לשכות היו בארבע מקצעותיה', 'url': 'https://he.wikisource.org/x'}}}, open(os.path.join(tmp2, 'data', 'lashon_verified.json'), 'w'))
 L = dc.check_lashon(REG, tmp2)

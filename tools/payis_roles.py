@@ -6,7 +6,7 @@
 # פלט (--out work/payis_roles): payis_roles.png/svg (1920×1080, לסרט ולסיור; כותרת BA Vilna ריווח 0.2), roles_tour.json (מקומות לסיור),
 #      report.json – ובו הבדיקות. קוד יציאה 1 אם בדיקה נכשלה.
 # בדיקות (כל אחת עם מקור):
-#   K1 – שלושה עשר תפקידים: 4 עבודות + 9 מעלי אברים (תמיד ג,א; ברטנורא שם; יומא ב,ג "התמיד קרב בתשעה").
+#   K1 – שלושה עשר תפקידים: 4 עבודות + 9 מעלי אברים (תמיד ג,א; יומא ב,ג "שלשה עשר כהנים זכו בו"; יומא ב,ה "תמיד קרב בתשעה" – אומתו, T-333).
 #   K2 – השוחט בקרן צפונית מערבית של המזבח (תמיד ד,א; אותו כלל R02 של direction_check).
 #   K3 – הזורק – בלי מקום, בלי חץ ובלי סימון (החלטת מיכאל: אין דם; avoda_path: zrika text_only).
 #   K4 – תשעת המעלים "מחצי כבש ולמטה במערבו" (תמיד ד,ג): מערבית למרכז הכבש ובחצי התחתון (הדרומי – שם רגלי הכבש).
@@ -77,7 +77,7 @@ def checks(roles, B, reg, verified, svg_text, texts):
         res.append(dict(id=cid, status=status or ('PASS' if ok else 'FAIL'), name=name, detail=detail, source=src))
     carriers = [r for r in roles if r.get('carrier')]
     add('K1', len(roles) == 13 and len(carriers) == 9 and len({r['n'] for r in roles}) == 13, 'שלושה עשר כהנים: 4 עבודות ו-9 מעלי אברים',
-        '%d תפקידים, %d מעלים' % (len(roles), len(carriers)), 'תמיד ג,א; ברטנורא שם; יומא ב,ג ("התמיד קרב בתשעה" – לא אומת)')
+        '%d תפקידים, %d מעלים' % (len(roles), len(carriers)), 'תמיד ג,א (רשימת תשעת החלקים – אומת); יומא ב,ג ("שלשה עשר כהנים זכו בו" – אומת); יומא ב,ה ("תמיד קרב בתשעה" – אומת; T-333)')
     sh = next(r for r in roles if r['id'] == 'shochet')
     st, got, want, txt, _ = dc.judge_point(reg, B, {'rule': 'R02'}, sh['pos'], 'shechita_shachar')
     add('K2', st == 'OK', 'השוחט – קרן צפונית מערבית (של שחר)', 'נמצא %s; %s' % (got, txt), 'תמיד ד,א (אומת: "של שחר היה נשחט על קרן צפונית מערבית")')
@@ -189,7 +189,7 @@ def main(a):
     vp = os.path.join(ROOT, 'data', 'lashon_verified.json')
     verified = {dc.norm_ref(k) for k in (json.load(open(vp, encoding='utf-8')).get('refs', {}) if os.path.exists(vp) else {})}
     ver = open(os.path.join(ROOT, 'models', 'VERSION')).read().strip() if os.path.exists(os.path.join(ROOT, 'models', 'VERSION')) else '?'
-    meta = dict(meta, count_short='שלושה עשר כהנים – תמיד ג,א (מספרם: ברטנורא שם)',
+    meta = dict(meta, count_short='שלושה עשר כהנים – תמיד ג,א; יומא ב,ג ("שלשה עשר כהנים זכו בו")',
                 notes=['תשעת המעלים נותנים את האברים, הסולת, החביתין והיין', 'מחצי הכבש ולמטה במערבו, ומולחים אותם (תמיד ד,ג).',
                        'אחר כך יורדים ללשכת הגזית לקרות את שמע.'])
     svg_p = os.path.join(out, 'payis_roles.svg'); png_p = os.path.join(out, 'payis_roles.png')

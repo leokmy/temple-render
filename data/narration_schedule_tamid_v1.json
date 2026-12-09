@@ -5,8 +5,8 @@
  "model": "v41",
  "wps": 2.3,
  "summary": {
-  "PASS": 312,
-  "INFO": 24
+  "PASS": 489,
+  "INFO": 20
  },
  "schedule": [
   {
@@ -535,15 +535,33 @@
    "station": 25,
    "key": "nesachim",
    "sentence": 1,
-   "text": "הכהן שוחה לנסך את היין; הסגן מניף בסודרים, ובן ארזא מקיש בצלצל.",
-   "words": 12,
+   "text": "עולה לנסכים וחוזר על עקביו, ושוחה לנסך.",
+   "words": 7,
    "start": 162.98,
-   "end": 168.2,
+   "end": 166.02,
    "window": [
     163.28,
     169.1
    ],
    "shot": "TF_25_nesachim_a",
+   "scene_time": "morning",
+   "source": "זבחים ו,ג; תמיד ז,ג",
+   "entry_id": "kevesh",
+   "lag": 0
+  },
+  {
+   "station": 25,
+   "key": "nesachim",
+   "sentence": 2,
+   "text": "הסגן מניף, ובן ארזא מקיש בצלצל.",
+   "words": 6,
+   "start": 166.37,
+   "end": 168.98,
+   "window": [
+    163.28,
+    169.1
+   ],
+   "shot": "TF_25_nesachim_b",
    "scene_time": "morning",
    "source": "תמיד ז,ג",
    "entry_id": "mizbeach",
@@ -555,8 +573,8 @@
    "sentence": 1,
    "text": "והלויים מדברים בשיר; על כל פרק תקיעה, ועל כל תקיעה השתחוויה.",
    "words": 11,
-   "start": 168.8,
-   "end": 173.58,
+   "start": 169.33,
+   "end": 174.11,
    "window": [
     169.1,
     177.44
@@ -573,8 +591,8 @@
    "sentence": 2,
    "text": "זהו סדר התמיד לעבודת בית אלוהינו.",
    "words": 6,
-   "start": 173.93,
-   "end": 176.54,
+   "start": 174.46,
+   "end": 177.07,
    "window": [
     169.1,
     177.44
@@ -588,8 +606,8 @@
  ],
  "suggested_timing": {
   "total_now": 177.46,
-  "total_suggested": 177.46,
-  "over": 0,
+  "total_suggested": 178.24,
+  "over": 0.78,
   "stations": [
    {
     "station": 1,
@@ -763,9 +781,9 @@
     "station": 25,
     "key": "nesachim",
     "film_seconds_now": 5.82,
-    "film_seconds_suggested": 5.82,
+    "film_seconds_suggested": 6.6,
     "narrated": true,
-    "narration_seconds": 5.82
+    "narration_seconds": 6.6
    },
    {
     "station": 26,
@@ -777,8 +795,8 @@
    }
   ],
   "recheck_summary": {
-   "PASS": 312,
-   "INFO": 24
+   "PASS": 326,
+   "INFO": 20
   },
   "recheck_problems": [],
   "schedule_after_retime": [
@@ -1308,15 +1326,33 @@
     "station": 25,
     "key": "nesachim",
     "sentence": 1,
-    "text": "הכהן שוחה לנסך את היין; הסגן מניף בסודרים, ובן ארזא מקיש בצלצל.",
-    "words": 12,
+    "text": "עולה לנסכים וחוזר על עקביו, ושוחה לנסך.",
+    "words": 7,
     "start": 162.98,
-    "end": 168.2,
+    "end": 166.02,
     "window": [
      163.28,
-     169.1
+     169.88
     ],
     "shot": "TF_25_nesachim_a",
+    "scene_time": "morning",
+    "source": "זבחים ו,ג; תמיד ז,ג",
+    "entry_id": "kevesh",
+    "lag": 0
+   },
+   {
+    "station": 25,
+    "key": "nesachim",
+    "sentence": 2,
+    "text": "הסגן מניף, ובן ארזא מקיש בצלצל.",
+    "words": 6,
+    "start": 166.37,
+    "end": 168.98,
+    "window": [
+     163.28,
+     169.88
+    ],
+    "shot": "TF_25_nesachim_b",
     "scene_time": "morning",
     "source": "תמיד ז,ג",
     "entry_id": "mizbeach",
@@ -1328,11 +1364,11 @@
     "sentence": 1,
     "text": "והלויים מדברים בשיר; על כל פרק תקיעה, ועל כל תקיעה השתחוויה.",
     "words": 11,
-    "start": 168.8,
-    "end": 173.58,
+    "start": 169.58,
+    "end": 174.36,
     "window": [
-     169.1,
-     177.44
+     169.88,
+     178.22
     ],
     "shot": "TF_26_shir_a",
     "scene_time": "morning",
@@ -1346,11 +1382,11 @@
     "sentence": 2,
     "text": "זהו סדר התמיד לעבודת בית אלוהינו.",
     "words": 6,
-    "start": 173.93,
-    "end": 176.54,
+    "start": 174.71,
+    "end": 177.32,
     "window": [
-     169.1,
-     177.44
+     169.88,
+     178.22
     ],
     "shot": "TF_26_shir_b",
     "scene_time": "morning",
