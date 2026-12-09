@@ -1,0 +1,80 @@
+{
+ "task": "T-629",
+ "image": "GPT_K05_kitot_two_torches.png (דרייב 04, 1536×864 – לא במאגר)",
+ "note": "8 כהנים בשתי כתות (תמיד א,ג: \"נטלו את האבוקות... נחלקו שתי כתות, אלו הולכות באכסדרה מזרחה ואלו הולכות באכסדרה צפונה\"). שברים 0..1 של התמונה (16:9). כת שמאל – 4 מימין לשמאל לפי העומק; כת ימין – 4, אחד מוסתר בחלקו.",
+ "kohanim_boxes": [
+  [
+   0.14,
+   0.486,
+   0.199,
+   0.775
+  ],
+  [
+   0.189,
+   0.5,
+   0.229,
+   0.741
+  ],
+  [
+   0.22,
+   0.509,
+   0.255,
+   0.727
+  ],
+  [
+   0.247,
+   0.516,
+   0.281,
+   0.706
+  ],
+  [
+   0.711,
+   0.512,
+   0.754,
+   0.747
+  ],
+  [
+   0.752,
+   0.5,
+   0.775,
+   0.764
+  ],
+  [
+   0.754,
+   0.484,
+   0.814,
+   0.793
+  ],
+  [
+   0.802,
+   0.457,
+   0.887,
+   0.833
+  ]
+ ],
+ "usage": {
+  "still_to_motion": "--protect kohanim --kohanim_boxes \"0.14,0.486,0.199,0.775;0.189,0.5,0.229,0.741;0.22,0.509,0.255,0.727;0.247,0.516,0.281,0.706;0.711,0.512,0.754,0.747;0.752,0.5,0.775,0.764;0.754,0.484,0.814,0.793;0.802,0.457,0.887,0.833\"  (מחרוזת בלבד; @file – רק ב-depth_transition)",
+  "depth_transition": "--protect kohanim --kohanim_boxes @shots/T629_K05_kohanim_boxes.json --kohanim_ref_a GPT_K05_kitot_two_torches.png --kohanim_png k.png"
+ },
+ "result": {
+  "before_auto": {
+   "kohanim_a": 1,
+   "kohanim_b": 1,
+   "uniform_max_seen": 0.0028357678093016148,
+   "max_step": 0.02374,
+   "cut_step": 0.08996,
+   "ok": true
+  },
+  "after_boxes": {
+   "kohanim_a": 8,
+   "kohanim_b": 1,
+   "uniform_max_seen": 0.007380004972219467,
+   "max_step": 0.0235,
+   "cut_step": 0.08996,
+   "red_max_seen": 0.0,
+   "ok": true
+  },
+  "demo": "דרייב 12: T-629_demo_kohanim_boxes.mp4 (1_GgcRz_U5l6VU8bcEQ4_WcQgELf_7cTi, 23.3 ש', 2.6MB: לפני – איתור אוטומטי 1/8; אחרי – 8/8; ואז שניהם בהילוך איטי ×3); T-629_compare_frame72_auto_vs_boxes.jpg (1GUg1gfuhXUu9K_cN0fRUyLljpxTkGeQW)",
+  "visual_qa": "6/6 PASS (בהרמת חשיפה gamma 1.14 – לילה, כמו T-627)"
+ }
+}

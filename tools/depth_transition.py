@@ -26,6 +26,8 @@
   --a/--b: קליפ (mp4) או תמונה (png). --anchor_*: "x,y" בשברי 0–1 או auto (מרכז האש הגדולה ביותר / הנקודה הבהירה).
   --zoom_a / --zoom_b: עוצמת הדחיפה (ברירת מחדל 1.6 / 1.3). --bloom: עוצמת גשר האור (0 – בלי).
   --seg_only: כותב רק את קטע המעבר. --before: גם גרסת xfade רגילה באותו תזמון, להשוואה.
+  T-629: --kohanim_boxes / --kohanim_boxes_b "x0,y0,x1,y1;..." או @shots/X.json (שברים), עם --kohanim_ref_a/_b <still.png>
+  כשהתיבות סומנו על תמונת GPT המקורית (מועברות אל הפריים החי בהתאמת נקודות ORB); --kohanim_png בקרה.
 """
 import argparse, json, math, os, sys
 import numpy as np
@@ -33,6 +35,7 @@ import cv2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import still_to_motion as S
+import kohanim_boxes as KB
 
 RED_MAX = 0.002
 SHARPEN_MAX = 1.15
@@ -249,6 +252,18 @@ def transition(fa, fb, sa, sb, A, rep):
     return out_frames
 
 
+def side_boxes(spec, ref, frame, protect):
+    """T-629: תיבות ידניות לצד אחד (פיקסלים בפריים frame), או None – האיתור האוטומטי של still_to_motion.
+    spec: "x0,y0,x1,y1;..." בשברים או @file.json. ref: התמונה (png) שעליה סומנו התיבות – אז הן מועברות לפריים
+    של הקליפ (שעבר דולי/פרלקסה) בהתאמת נקודות (kohanim_boxes.map_boxes); בלי ref – השברים הם של הפריים עצמו."""
+    if not spec or 'kohanim' not in (protect or '').split(','): return None
+    h, w = frame.shape[:2]
+    if ref:
+        im = S.load_img(ref, w, h)
+        return KB.map_boxes(im, frame, KB.parse_boxes(spec, w, h))
+    return KB.parse_boxes(spec, w, h)
+
+
 def steps(frames):
     return [float(np.abs(luma(frames[k + 1]) - luma(frames[k])).mean()) for k in range(len(frames) - 1)]
 
@@ -261,23 +276,31 @@ def run(A):
     if len(fb_all) == 1: fb_all = fb_all * N
     if len(fa_all) < N or len(fb_all) < N: raise SystemExit('הקליפים קצרים מן המעבר (%d פריימים)' % N)
     fa, fb = fa_all[-N:], fb_all[:N]
-    sa = Side(fa[0], A.depth, A.protect); sb = Side(fb[-1], A.depth, A.protect)
+    kba = side_boxes(getattr(A, 'kohanim_boxes', None), getattr(A, 'kohanim_ref_a', None), fa[0], A.protect)
+    kbb = side_boxes(getattr(A, 'kohanim_boxes_b', None), getattr(A, 'kohanim_ref_b', None), fb[-1], A.protect)
+    sa = Side(fa[0], A.depth, A.protect, kohanim_boxes=kba); sb = Side(fb[-1], A.depth, A.protect, kohanim_boxes=kbb)
+    if getattr(A, 'kohanim_png', None):
+        sheet = np.concatenate([fa[0], fb[-1]], axis=1)
+        KB.draw_boxes(sheet, list(sa.info.get('kohanim') or []) + [(b[0] + w, b[1], b[2] + w, b[3]) for b in (sb.info.get('kohanim') or [])],
+                      A.kohanim_png)
     P = dict(pa=parse_anchor(A.anchor_a, fa[-1]), pb=parse_anchor(A.anchor_b, fb[0]), zoom_a=A.zoom_a, zoom_b=A.zoom_b,
              bloom=A.bloom, subframes=A.subframes, red_max=A.red_max, sharpen_max=A.sharpen_max, uniform_max=A.uniform_max)
     rep = dict(task='T-627', a=os.path.basename(A.a), b=os.path.basename(A.b), dur=A.dur, fps=A.fps,
                anchor_a=[round(P['pa'][0] / (w - 1), 4), round(P['pa'][1] / (h - 1), 4)],
                anchor_b=[round(P['pb'][0] / (w - 1), 4), round(P['pb'][1] / (h - 1), 4)],
                protect=A.protect, menorah_a=sa.menorah is not None, menorah_b=sb.menorah is not None,
-               kohanim_a=len(sa.info.get('kohanim') or []), kohanim_b=len(sb.info.get('kohanim') or []))
+               kohanim_a=len(sa.info.get('kohanim') or []), kohanim_b=len(sb.info.get('kohanim') or []),
+               kohanim_manual_a=kba is not None, kohanim_manual_b=kbb is not None)
     seg = transition(fa, fb, sa, sb, P, rep)
     full = seg if A.seg_only else fa_all[:-N] + seg + fb_all[N:]
     j0 = 0 if A.seg_only else len(fa_all) - N
-    win = ([fa_all[-N - 1]] if not A.seg_only else []) + seg + ([fb_all[N]] if not A.seg_only and len(fb_all) > N else [])
+    pre = [fa_all[-N - 1]] if not A.seg_only and len(fa_all) > N else []      # T-629: גם כש-A תמונה (בדיוק N פריימים)
+    win = pre + seg + ([fb_all[N]] if not A.seg_only and len(fb_all) > N else [])
     st = steps(win)
     rep['max_step'] = round(max(st), 5) if st else 0.0
     rep['cut_step'] = round(float(np.abs(luma(fb_all[0]) - luma(fa_all[-1])).mean()), 5)
     xf = [fa[i] * (1 - (i + 1) / (N + 1)) + fb[i] * ((i + 1) / (N + 1)) for i in range(N)]
-    rep['xfade_max_step'] = round(max(steps(([fa_all[-N - 1]] if not A.seg_only else []) + xf)), 5)
+    rep['xfade_max_step'] = round(max(steps(pre + xf)), 5)
     rep['segment_start_frame'] = j0; rep['total_frames'] = len(full)
     fails = []
     if rep['red_bad']: fails.append('אדום רווי חדש (אין דם) ב-%d פריימים' % len(rep['red_bad']))
@@ -313,6 +336,12 @@ def main(argv=None):
     ap.add_argument('--uniform_max', type=float, default=UNIFORM_MAX)
     ap.add_argument('--seg_only', action='store_true'); ap.add_argument('--before', default=None)
     ap.add_argument('--lut', default=None); ap.add_argument('--report', default=None)
+    # T-629 (לילה לא): כהנים מוגנים בתיבות ידניות (בלילה האיתור האוטומטי מחמיץ – K05: 1/8)
+    ap.add_argument('--kohanim_boxes', default=None, help='תיבות כהנים ב-A: "x0,y0,x1,y1;..." (שברים) או @file.json')
+    ap.add_argument('--kohanim_boxes_b', default=None, help='תיבות כהנים ב-B (כמו --kohanim_boxes)')
+    ap.add_argument('--kohanim_ref_a', default=None, help='התמונה שעליה סומנו תיבות A (png) – מועברות לפריים של הקליפ')
+    ap.add_argument('--kohanim_ref_b', default=None, help='התמונה שעליה סומנו תיבות B (png)')
+    ap.add_argument('--kohanim_png', default=None, help='תמונת בקרה: התיבות המוגנות ב-A וב-B זו לצד זו')
     return run(ap.parse_args(argv))
 
 
