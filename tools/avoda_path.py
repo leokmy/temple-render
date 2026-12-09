@@ -37,6 +37,16 @@ for o in bpy.data.objects: o.hide_viewport = o.hide_render
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); M.dg = dg
 
 LASHON = 'לא אומת'
+# T-399 (סוכן ג, לילה יח): במקום "לא אומת" כללי – מה שאומת ב-data/lashon_verified.json ומה שלא (כמו avoda_timeline.lashon_of)
+_LVP = os.path.join(ROOT, 'data', 'lashon_verified.json')
+_LV = json.load(open(_LVP, encoding='utf-8')).get('refs', {}) if os.path.exists(_LVP) else {}
+def lashon_of(src):
+    ok, no = [], []
+    for r in src:
+        base = r.split(' (')[0].strip()
+        (ok if base in _LV else no).append(base if base in _LV else r)
+    if not ok: return LASHON
+    return 'אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
 RAMBAM6 = 'רמב"ם תמידין ומוספין ו (סדר עבודת תמיד של שחר; מספר ההלכה – לא אומת)'
 
 def B(pre, contains=''):
@@ -189,7 +199,7 @@ C = Checks('avoda_path')
 n = len(ST)
 for i, s in enumerate(ST, 1):
     s['n'] = i; s['t_rel'] = round((i - 1) / (n - 1), 3)
-    s.setdefault('show', True); s.setdefault('figure', 'none' if s.get('zone') in ('heichal', 'ulam') else 'allowed'); s['lashon'] = LASHON
+    s.setdefault('show', True); s.setdefault('figure', 'none' if s.get('zone') in ('heichal', 'ulam') else 'allowed'); s['lashon'] = lashon_of(s.get('src', []))
     if s['where'] is None:
         s['pos'] = None; s['floor_obj'] = None
         C.flag('L%02d' % i, '%d. %s' % (i, s['title']), True, 'לא ממוקם במודל (טקסטואלי)', None, '; '.join(s['src']), status='INFO'); continue
