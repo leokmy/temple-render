@@ -1162,7 +1162,8 @@ def get_depth(spec, img):
 def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, amp=1.0, seed=1, layers_n=4,
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
                 red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0, firelight_amp=FIRELIGHT_AMP,
-                firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None):
+                firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None,
+                lamps_lit=None, lamps_ignite=(), lamps_glint=True):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -1233,6 +1234,12 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         l7_d = [float(disp[int(min(max(L['base'], 0), h - 1)), int(min(max(L['cx'], 0), w - 1))]) for L in lamps]
         l7_series = []
         if not flames: flames, flame_box = need, lbox
+        # T-692 (לילה לג): מצב הטבה – אילו נרות דולקים ומתי נדלקים מחדש; T-693: ברק על הזהב ובקרקע
+        l7_sched = _l7.LitSchedule(_l7.parse_lit(lamps_lit, len(lamps)), lamps_ignite or ()) if lamps else None
+        l7_glint = []
+        rep.update(lamps7_lit=lamps_lit or '1' * len(lamps), lamps7_ignite=list(lamps_ignite or ()), lamps7_count_bad=[],
+                   lamps7_merge_bad=[], lamps7_glint_corr_min=None, lamps7_count_stage='pre_lens' if lens else 'out')
+        l7_floor = float(lbox[3]) if lbox is not None else None
     fl_maps = []
     if 'firelight' in fx:            # T-534: מפות האור – בחלל המקור, נעות עם המצלמה כשכבות (ערוצים נוספים)
         if firelight_src:
@@ -1380,13 +1387,30 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אש/עשן/גצים/קרניים/אבק
             col = col * (1 - k_st) + base * k_st
         if lamps:                    # T-664: שלהבת לכל נר – אחרי ההקפאה (המנורה עצמה קשיחה; רק הלהבות וההילה חיות)
-            col, l7_info = _l7.apply_lamps(col, _l7.to_screen(lamps, W, cam, l7_d), l7_fl, ts)
+            l7_scr = _l7.to_screen(lamps, W, cam, l7_d)
+            l7_a = [l7_sched.frac(j_, ts) for j_ in range(len(lamps))]
+            if lamps_glint:          # T-693: ברק כל נר על הזהב שלו ופס בקרקע – לפני הלהבה (הלהבה עצמה אינה "מוזהבת")
+                fy_ = None
+                if l7_floor is not None:
+                    _, fy_ = W.point(float(np.mean([L['cx'] for L in lamps])), l7_floor, float(np.mean(l7_d)), cam)
+                col, gl_ = _l7.apply_glints(col, l7_scr, l7_fl, ts, lit=l7_a, floor_y=fy_)
+                l7_glint.append(gl_)
+            col, l7_info = _l7.apply_lamps(col, l7_scr, l7_fl, ts, lit=l7_a)
             l7_series.append([g_ for g_, _ in l7_info])
             for j_, (g_, pr_) in enumerate(l7_info):
+                if pr_ is None: continue                     # נר כבוי/נדלק – "לא כבה" אינו חל עליו (T-692)
                 rep['lamps7_gain_min'] = min(rep['lamps7_gain_min'], round(g_, 4))
                 rep['lamps7_peak_min'] = min(rep['lamps7_peak_min'], round(pr_, 4))
                 if g_ < _l7.FLOOR - 1e-6 or pr_ < _l7.FLOOR - 0.02: rep['lamps7_low'].append((f, j_, round(g_, 3), round(pr_, 3)))
             if len(l7_series) > 1: rep['lamps7_corr_max'] = round(_l7.max_corr(l7_series), 3)
+            if len(l7_glint) > 4:    # T-693: ברק הנר עוקב אחרי ההבהוב שלו (רק נרות שדלקו כל השוט)
+                gs_, ls_ = np.array(l7_glint), np.array(l7_series)
+                cs_ = []
+                for j_ in range(len(lamps)):
+                    if l7_sched.lit[j_] and gs_[:, j_].std() > 1e-6 and ls_[:, j_].std() > 1e-6:
+                        cs_.append(float(np.corrcoef(gs_[:, j_], ls_[:, j_])[0, 1]))
+                if cs_: rep['lamps7_glint_corr_min'] = round(min(cs_), 3)
+            col_l7 = col.copy()
         if fl_maps:                  # T-534: אור האש על הקירות, הרצפה והכהנים – אחרי ההקפאה, כדי שגם הדמות תואר (רך בלבד)
             fd = firelight_delta([acc[..., 6 + i] for i in range(len(fl_maps))], ts, seed, firelight_amp)
             if k_st.max() > 0.01:
@@ -1513,7 +1537,24 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                                                     hole_ratio(out8.astype(np.float32) / 255, Rd, max(3, int(round(0.15 * sp['size'] * s_)))))
                     rep['torch_hole_max'] = max(rep['torch_hole_max'], hr); rep['torch_hole_n'] += 1
         # T-462: 7 נרות בכל פריים
-        if flames and k_st.max() > 0.5:
+        if lamps:                    # T-692/T-694: הספירה – מספר הדולקים ברגע זה, לפני העדשה; ובפלט – אין שני נרות שהתמזגו
+            if l7_sched.settled(ts):
+                need_ = l7_sched.count(ts)
+                c8_ = np.clip(col_l7 * 255, 0, 255).astype(np.uint8) if lens else out8
+                lm_ = [l7_sched.frac(j_, ts) >= 0.5 for j_ in range(len(lamps))]
+                ig_ = [j_ for j_ in range(len(lamps)) if 0 < l7_sched.frac(j_, ts) < 0.5]   # נר שהחל להידלק
+                if need_ == len(lamps):
+                    if k_st.max() > 0.5:
+                        ys, xs = np.nonzero(k_st[..., 0] > 0.5); bx_ = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+                    else: bx_ = flame_box
+                    nb = count_lamps(c8_, bx_)
+                else:                # חלק כבויים: ספירה לפי עמודות הנרות (lamp_clusters אינו יודע היכן היו הכבויים)
+                    nb, db_ = _l7.lit_count_screen(c8_, l7_scr, lm_, ignore=ig_)
+                    if db_: rep['lamps7_count_bad'].append((f, 'כבוי זוהר', db_))
+                if nb != need_: rep['lamps7_count_bad'].append((f, nb, need_))
+                sn_, db2_ = _l7.lit_count_screen(out8, l7_scr, lm_, thr_rel=0.6, ignore=ig_)
+                if sn_ != need_ or db2_: rep['lamps7_merge_bad'].append((f, sn_, need_, db2_))
+        elif flames and k_st.max() > 0.5:
             ys, xs = np.nonzero(k_st[..., 0] > 0.5)
             nb = count_lamps(out8, (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
             if nb != flames: rep['flames_bad'].append((f, nb))
@@ -1571,6 +1612,9 @@ def main(argv=None):
     ap.add_argument('--red_max', type=float, default=RED_MAX, help='אין דם: שבר מרבי של אדום רווי חדש שהאפקטים הוסיפו')
     ap.add_argument('--lens', default='', help='T-470 עדשה קולנועית: haze,focus,bloom,ca,weave או "all" (tools/film_lens.py)')
     ap.add_argument('--focus', default=None, help='מיקוד נודד: d0,d1 (disparity 0..1 בתחילת השוט ובסופו; ברירת מחדל אוטומטית)')
+    ap.add_argument('--lamps_lit', default=None, help='T-692 מצב הטבה: 7 ספרות משמאל לימין במסך, 1 = דולק (למשל 0000011)')
+    ap.add_argument('--lamps_ignite', default=None, help='T-692 זמני ההדלקה מחדש של הכבויים, משמאל לימין (שניות, בפסיקים)')
+    ap.add_argument('--lamps_noglint', action='store_true', help='T-693 בלי ברק הנרות על הזהב ועל הרצפה')
     ap.add_argument('--report', default=None, help='כתיבת דוח הבדיקות ל-json')
     # T-474 / T-477 (לילה כג)
     ap.add_argument('--kohanim_boxes', default=None,
@@ -1642,7 +1686,9 @@ def main(argv=None):
                                 heat_amp=A.heat_amp, rain_density=A.rain_density, firelight_amp=A.firelight_amp,
                                 torches=[dict(parse_torch_spec(s_, A.dur), follow=A.torch_follow) for s_ in A.torch_path] or None,
                                 torch_amp=A.torch_amp,
-                                torch_draw=not A.torch_nodraw),
+                                torch_draw=not A.torch_nodraw, lamps_lit=A.lamps_lit,
+                                lamps_ignite=[float(v) for v in A.lamps_ignite.split(',')] if A.lamps_ignite else (),
+                                lamps_glint=not A.lamps_noglint),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
@@ -1656,6 +1702,13 @@ def main(argv=None):
             rep.get('lamps7_n'), rep.get('lamps7_need'), rep.get('lamps7_gain_min', 0), _l7.FLOOR, rep.get('lamps7_peak_min', 0),
             rep.get('lamps7_corr_max'), _l7.CORR_MAX))
         if rep.get('lamps7_low'): fails.append('נר חסר/כבה (lamps7): %s' % rep['lamps7_low'][:6])
+        print('הטבה/ברק (T-692/T-693): דולקים %s, הדלקות %s, ספירה (%s) חריגה %d, מיזוג בפלט %d, מתאם ברק-הבהוב מזערי %s (סף %.2f)' % (
+            rep.get('lamps7_lit'), rep.get('lamps7_ignite'), rep.get('lamps7_count_stage'), len(rep.get('lamps7_count_bad', [])),
+            len(rep.get('lamps7_merge_bad', [])), rep.get('lamps7_glint_corr_min'), _l7.GLINT_CORR_MIN))
+        if rep.get('lamps7_count_bad'): fails.append('מספר הנרות הדולקים שגוי (T-692): %s' % rep['lamps7_count_bad'][:6])
+        if rep.get('lamps7_merge_bad'): fails.append('נרות התמזגו/כבוי זוהר בפלט (T-694): %s' % rep['lamps7_merge_bad'][:6])
+        gcm_ = rep.get('lamps7_glint_corr_min')
+        if gcm_ is not None and gcm_ < _l7.GLINT_CORR_MIN: fails.append('ברק הזהב אינו עוקב אחרי הנר (מתאם %.2f)' % gcm_)
         if (rep.get('lamps7_corr_max') or 0) > _l7.CORR_MAX: fails.append('הבהוב הנרות אינו נר-נר (מתאם %.2f)' % rep['lamps7_corr_max'])
     print('אין דם: אדום רווי חדש מרבי %.4f%% (סף %.2f%%)' % (rep['red_max_seen'] * 100, A.red_max * 100))
     if rep['red_bad']: fails.append('אפקט הוסיף אדום רווי (נראה כדם) ב-%d פריימים' % len(rep['red_bad']))
