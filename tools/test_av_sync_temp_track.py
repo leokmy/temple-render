@@ -57,4 +57,25 @@ check('V1 FAIL', v1 and v1[0]['status'] == 'FAIL', v1)
 v2 = {c['cue']: c['status'] for c in rep['checks'] if c['id'] == 'V2'}
 check('V2 התמונה מאותה תחנה', v2.get('B_magrefa') == 'PASS' and v2.get('D_tziltzal') == 'PASS', v2)
 check('V5 רמז אחרי סוף הווידאו – WARN', [c for c in rep['checks'] if c['id'] == 'V5'][0]['status'] == 'WARN')
+# T9 (T-382): "והשתחוו העם" – השתחוויה אחרי כל תקיעת פרק
+pc = {'cues': [
+    {'id': 'P_shir', 't0': 0.5, 't1': 6.0, 'station': 's2', 'kind': 'כלי', 'instrument': 'שיר', 'level': 4, 'label': 'שיר', 'duck_narration_db': 0},
+    {'id': 'P_tekiot_prakim#1', 't0': 1.5, 't1': 2.0, 'station': 's2', 'kind': 'כלי', 'instrument': 'חצוצרה', 'level': 4, 'label': 'תקיעה', 'duck_narration_db': 0},
+    {'id': 'P_tekiot_prakim#2', 't0': 3.6, 't1': 4.1, 'station': 's2', 'kind': 'כלי', 'instrument': 'חצוצרה', 'level': 4, 'label': 'תקיעה', 'duck_narration_db': 0}]}
+pf = os.path.join(T, 'prakim.json'); json.dump(pc, open(pf, 'w'), ensure_ascii=False)
+r = run(os.path.join(ROOT, 'tools', 'temp_track.py'), '--cues', pf, '--out', os.path.join(T, 'tt_p'), '--duration', '7')
+rp = json.load(open(os.path.join(T, 'tt_p', 'report.json'), encoding='utf-8'))
+t9 = [c for c in rp['checks'] if c['check'].startswith('T9')][0]
+check('T9 שתי השתחוויות לשתי תקיעות, בזמנן – PASS', r.returncode == 0 and t9['status'] == 'PASS' and t9['hishtachavayot'] == 2
+      and t9['times'][0] == [2.0, 3.2], t9)
+x = __import__('wave').open(os.path.join(T, 'tt_p', 'stems', 'hisht_1.wav'))
+import numpy as np
+a = np.frombuffer(x.readframes(x.getnframes()), dtype='<i2').astype(float).reshape(-1, 2).mean(1) / 32768
+seg = a[int(2.0 * 48000):int(3.2 * 48000)]; pre = a[:int(1.95 * 48000)]
+check('T9 הרחש נשמע בחלונו ושקט לפניו', np.sqrt(np.mean(seg ** 2)) > 1e-3 and np.max(np.abs(pre)) < 1e-4)
+pc['cues'].append({'id': 'P_silence', 't0': 4.0, 't1': 5.0, 'station': 'x', 'kind': 'שקט', 'instrument': None, 'level': 0, 'label': 'שקט', 'duck_narration_db': 0})
+json.dump(pc, open(pf, 'w'), ensure_ascii=False)
+r = run(os.path.join(ROOT, 'tools', 'temp_track.py'), '--cues', pf, '--out', os.path.join(T, 'tt_p2'), '--duration', '7')
+t9 = [c for c in json.load(open(os.path.join(T, 'tt_p2', 'report.json'), encoding='utf-8'))['checks'] if c['check'].startswith('T9')][0]
+check('T9 השתחוויה בתוך חלון שקט – FAIL וקוד 1', r.returncode == 1 and t9['status'] == 'FAIL' and t9['bad'], t9)
 print(f'{ok}/{ok}')

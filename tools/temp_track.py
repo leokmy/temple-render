@@ -193,6 +193,51 @@ def shir_ensemble(c, cues):
     return y.astype(np.float32), meta
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# T-382 (הממציא, לילה יז): "והשתחוו העם" – אחרי כל תקיעת פרק (רמזי tekiot_prakim) שכבת רחש השתחוויה של רבים
+#   ל-1.2 ש׳ בעוצמה נמוכה (level 2): רשרוש בגדים של עשרות אנשים בכניסות מפוזרות, ונקישות רכות של כפות/ברכיים על אבן.
+#   מקור: תמיד ז,ג ("הגיעו לפרק תקעו והשתחוו העם; על כל פרק תקיעה, ועל כל תקיעה השתחויה" – לא אומת);
+#   אבות ה,ה ("עומדים צפופים ומשתחוים רווחים" – לא אומת). צורת ההשתחוויה (פישוט ידים ורגלים?) – לא מוכרעת בצליל.
+#   סינתזה פרוצדורלית ב-numpy (רעש מסונן + דעיכות), seed קבוע – בלי דגימות ובלי קבצים של אחרים.
+#   בדיקה T9: מספר ההשתחוויות = מספר תקיעות הפרקים, כל אחת מתחילה בסוף התקיעה שלה ונשמעת (לא בחלון שקט), ושקטה מן התקיעה.
+HISHTACHAVAYA_DUR = 1.2
+HISHTACHAVAYA_LEVEL = 2
+HISHTACHAVAYA_PEOPLE = 64
+
+
+def _band_noise(n, rng, lo, hi):
+    """רעש לבן מסונן בתחום [lo,hi] Hz (FFT) – וקטורי ודטרמיניסטי."""
+    X = np.fft.rfft(rng.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    X *= np.exp(-((np.log(np.maximum(f, 1) / np.sqrt(lo * hi))) / (0.5 * np.log(hi / lo))) ** 2)
+    y = np.fft.irfft(X, n)
+    return y / (np.max(np.abs(y)) or 1)
+
+
+def hishtachavaya_layer(k, dur=HISHTACHAVAYA_DUR, people=HISHTACHAVAYA_PEOPLE):
+    """השתחוויה אחת של רבים (מונו): רשרוש בגדים + נקישות רכות על אבן. k – מספר ההשתחוויה (seed)."""
+    n = int(round(dur * SR)); t = np.arange(n) / SR
+    rng = np.random.default_rng(382 + k)
+    cloth_src = _band_noise(n, rng, 1800, 7000)       # צמר ופשתן – רשרוש בהיר
+    body_src = _band_noise(n, rng, 250, 1200)         # תנועת גוף – רחש עמום
+    y = np.zeros(n)
+    for i in range(people):
+        on = 0.0 if i == 0 else float(rng.uniform(0.0, 0.55))     # הראשונים כורעים מיד עם סוף התקיעה
+        ln = float(rng.uniform(0.25, 0.55))
+        env = np.clip((t - on) / 0.04, 0, 1) * np.exp(-np.maximum(t - on, 0) / ln * 2.2) * (t >= on)
+        sh = int(rng.integers(0, n))
+        y += env * (0.55 * np.roll(cloth_src, sh) + 0.45 * np.roll(body_src, sh)) * float(rng.uniform(0.5, 1.0))
+        # נקישה רכה על האבן (כף יד/ברך) – אחרי הרשרוש
+        tk = on + float(rng.uniform(0.18, 0.45))
+        if tk < dur - 0.1 and rng.random() < 0.6:
+            tt = t - tk
+            f0 = float(rng.uniform(90, 170))
+            y += 0.9 * np.sin(2 * np.pi * f0 * tt) * np.exp(-np.maximum(tt, 0) * 28) * (tt >= 0)
+    a = int(0.01 * SR); y[:a] *= np.linspace(0, 1, a)
+    r = int(0.25 * SR); y[-r:] *= np.linspace(1, 0, r)
+    return y.astype(np.float32), {'people': people, 'dur_s': dur, 'seed': 382 + k}
+
+
 def write_wav(p, x):
     with wave.open(p, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
@@ -211,6 +256,64 @@ def dbfs(x):
     return -120.0 if r <= 1e-6 else 20 * math.log10(r)
 
 
+def prakim_tekiot(cues):
+    """רמזי תקיעות הפרקים (חצוצרה, מזהה tekiot_prakim) – לפי הזמן."""
+    return sorted((c for c in cues if 'prakim' in c['id'] and c.get('instrument') == 'חצוצרה'), key=lambda c: c['t0'])
+
+
+def hishtachavaya_stems(a, cues, total, stems_dir, mute, silences):
+    """T-382: stem לכל השתחוויה – מתחיל בסוף תקיעת הפרק, 1.2 ש׳, level 2, עובר את מסנן השקט כמו כל רמז."""
+    out = []
+    for k, c in enumerate(prakim_tekiot(cues), 1):
+        t0 = float(c['t1'])
+        if t0 >= total - 0.05:
+            out.append({'after': c['id'], 't0': round(t0, 3), 'stem': None, 'cut': True}); continue
+        y, meta = hishtachavaya_layer(k)
+        raw = os.path.join(stems_dir, f'hisht_{k}_raw.wav'); stem = os.path.join(stems_dir, f'hisht_{k}.wav')
+        write_wav(raw, y)
+        r = read_wav(raw); pk = float(np.max(np.abs(r))) or 1.0
+        g = LEVEL_DB[HISHTACHAVAYA_LEVEL] - 20 * math.log10(pk)
+        d_ms = int(round(t0 * 1000))
+        ff(['-i', raw, '-af', f'volume={g:.2f}dB,adelay={d_ms}|{d_ms},apad,atrim=0:{total:.3f},aformat=channel_layouts=stereo,{mute}',
+            '-ar', str(SR), '-ac', '2', stem])
+        os.remove(raw)
+        xs = read_wav(stem)
+        pk2 = float(np.max(np.abs(xs)))
+        nz = np.flatnonzero(np.abs(xs) > 0.01 * (pk2 or 1))
+        muted = any(s0 < t0 + HISHTACHAVAYA_DUR and t0 < s1 for s0, s1, _ in silences)
+        out.append(dict(meta, after=c['id'], t0=round(t0, 3), t1=round(t0 + HISHTACHAVAYA_DUR, 3), stem=stem, cut=False,
+                        onset=round(float(nz[0] / SR), 3) if len(nz) and pk2 > 1e-4 else None, in_silence=muted,
+                        source='תמיד ז,ג ("והשתחוו העם" – לא אומת); אבות ה,ה ("משתחוים רווחים" – לא אומת)'))
+    return out
+
+
+def hishtachavaya_checks(a, cues, hisht, mix):
+    """T9: מספר ההשתחוויות = מספר תקיעות הפרקים; כל אחת בזמנה (סוף התקיעה ±40ms), נשמעת, ונמוכה מן התקיעה."""
+    tek = prakim_tekiot(cues)
+    if not tek:
+        return [{'id': 'hishtachavaya', 'check': 'T9 והשתחוו העם (תמיד ז,ג)', 'status': 'INFO', 'note': 'אין תקיעות פרקים במפת הקול'}]
+    if a.hishtachavaya != 'on':
+        return [{'id': 'hishtachavaya', 'check': 'T9 והשתחוו העם (תמיד ז,ג)', 'status': 'WARN', 'note': '--hishtachavaya off'}]
+    total = len(mix) / SR
+    heard = [h for h in hisht if h.get('stem')]
+    expected = [c for c in tek if c['t1'] < total - 0.05]
+    bad = []
+    for h in heard:
+        if h['onset'] is None or abs(h['onset'] - h['t0']) > ONSET_TOL:
+            bad.append({'after': h['after'], 'why': 'לא בזמנו', 'onset': h['onset'], 't0': h['t0']})
+        if h['in_silence']:
+            bad.append({'after': h['after'], 'why': 'בתוך חלון שקט – לא נשמעת'})
+    # עוצמה נמוכה: שיא הרמה של ההשתחוויה מתחת לרמת התקיעה (level 4) לפחות ב-6dB
+    low = LEVEL_DB[HISHTACHAVAYA_LEVEL] <= LEVEL_DB[4] - 6
+    st = 'PASS' if (len(heard) == len(expected) and not bad and low) else 'FAIL'
+    cut = [c['id'] for c in tek if c not in expected]
+    return [{'id': 'hishtachavaya', 'check': 'T9 והשתחוו העם – השתחוויה אחרי כל תקיעת פרק (תמיד ז,ג; אבות ה,ה)',
+             'status': st if not cut or st == 'FAIL' else 'WARN', 'tekiot_prakim': len(tek), 'tekiot_in_video': len(expected),
+             'hishtachavayot': len(heard), 'cut_after_video_end': cut, 'bad': bad,
+             'level_dbfs_peak': LEVEL_DB[HISHTACHAVAYA_LEVEL], 'dur_s': HISHTACHAVAYA_DUR,
+             'times': [[h['t0'], h['t1']] for h in heard]}]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cues', default=os.path.join(ROOT, 'data', 'sound_map_cues.json'))
@@ -220,6 +323,7 @@ def main():
     ap.add_argument('--mux-out')
     ap.add_argument('--duration', type=float)
     ap.add_argument('--shir', choices=['full', 'chord'], default='full', help='full – הרכב הלויים (T-369); chord – האקורד של v1')
+    ap.add_argument('--hishtachavaya', choices=['on', 'off'], default='on', help='T-382: רחש השתחוויה אחרי כל תקיעת פרק')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     stems_dir = os.path.join(a.out, 'stems'); os.makedirs(stems_dir, exist_ok=True)
@@ -274,6 +378,9 @@ def main():
         checks.append({'id': c['id'], 'check': 'T1 תחילת הצליל בזמנו', 'status': st, 't0': c['t0'], 'expected': round(expect, 3),
                        'onset': None if onset is None else round(float(onset), 3), 'sound': desc, 'level_dbfs': round(dbfs(x[int(c['t0'] * SR):int(max(c['t1'], c['t0'] + 0.4) * SR)]), 1)})
         stems.append(stem)
+
+    hisht = hishtachavaya_stems(a, cues, total, stems_dir, MUTE, silences) if a.hishtachavaya == 'on' else []
+    stems += [h['stem'] for h in hisht if h['stem']]
 
     mix = os.path.join(a.out, 'temp_track.wav')
     ins = sum((['-i', s] for s in stems), [])
@@ -337,12 +444,13 @@ def main():
                            'status': 'PASS' if all(conds.values()) else 'FAIL',
                            'failed': [k for k, v in conds.items() if not v], 'counts': cnt, 'tziltzal_total': tz_total,
                            'voices_over_instruments_db': m['voices_over_instruments_db'], 'prakim_rests_s': m['prakim_rests_s']})
+    checks += hishtachavaya_checks(a, cues, hisht, x)
     fails = [c for c in checks if c['status'] == 'FAIL']
     rep = {'tool': 'temp_track', 'task': 'T-363; T-369 (שכבת השיר)', 'cues_file': os.path.relpath(a.cues, ROOT), 'duration': round(total, 2),
            'synth': 'ffmpeg lavfi בלבד (aevalsrc/anoisesrc) – בלי דגימות חיצוניות',
            'level_map_dbfs': LEVEL_DB, 'narration': a.narration or None, 'duck_envelope': duck_env,
            'summary': {s: sum(1 for c in checks if c['status'] == s) for s in ('PASS', 'WARN', 'FAIL', 'INFO')},
-           'shir_layers': shir_meta, 'checks': checks, 'outputs': {'wav': os.path.relpath(mix, ROOT), 'm4a': os.path.relpath(m4a, ROOT), 'video': muxed}}
+           'shir_layers': shir_meta, 'hishtachavayot': [{k: v for k, v in h.items() if k != 'stem'} for h in hisht], 'checks': checks, 'outputs': {'wav': os.path.relpath(mix, ROOT), 'm4a': os.path.relpath(m4a, ROOT), 'video': muxed}}
     json.dump(rep, open(os.path.join(a.out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(rep['summary'], ensure_ascii=False))
     for c in checks:
