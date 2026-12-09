@@ -35,6 +35,8 @@
       העשן; 0 מתחת לאש ובאזור המוגן (נמדד בכל פריים → אחרת FAIL). רמב"ם תמידין ומוספין ב,א "אש יקודה על המזבח תמיד".
   T-487: --fx ...,rain [--rain_density 1.0] – גשם שאינו מכבה (אבות ה,ה): בהירות האש אחרי הגשם ≥ 97%, אין טיפות על המוגן.
   T-485: 'pillar' = כינוי ל-'smoke_column' (גרסה אחת, עם בדיקת נטייה).
+  T-664 (לילה לב): --fx lamps7 – כל אחד משבעת נרות המנורה מהבהב לעצמו (tools/lamps7.py): בהירות, נשימת הלהבה ונטייה זעירה
+      (היכל סגור), פאזה ותדר משלו; אף נר לא כבה (רצפה 94%), 7 בכל פריים, מתאם בין נרות ≤ 0.6 (במדבר ח,ב; רמב"ם בית הבחירה ג,ב).
   T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
       בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
 """
@@ -1214,6 +1216,23 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         rep['flames_source'] = n0
         if n0 != flames:
             rep['flames_bad'].append((-1, n0))      # תמונת המקור עצמה – לא 7
+    lamps = None
+    if 'lamps7' in fx:               # T-664 (לילה לב): כל אחד משבעת הנרות מהבהב לעצמו – בתוך המנורה המוגנת
+        import lamps7 as _l7
+        lbox = flame_box
+        if lbox is None and static.max() > 0.5:
+            ys_, xs_ = np.nonzero(static > 0.5); lbox = (xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1)
+        if lbox is None: lbox = detect_menorah(img)
+        lamps = _l7.find_flames(img, lbox) if lbox is not None else []
+        need = flames or 7
+        rep.update(lamps7_n=len(lamps), lamps7_need=need, lamps7_gain_min=9.0, lamps7_peak_min=9.0, lamps7_low=[],
+                   lamps7_box=[int(v) for v in lbox] if lbox is not None else None)
+        if len(lamps) != need:
+            rep['lamps7_low'].append((-1, 'נמצאו %d להבות ולא %d' % (len(lamps), need)))
+        l7_fl = _l7.LampFlicker(len(lamps), seed)
+        l7_d = [float(disp[int(min(max(L['base'], 0), h - 1)), int(min(max(L['cx'], 0), w - 1))]) for L in lamps]
+        l7_series = []
+        if not flames: flames, flame_box = need, lbox
     fl_maps = []
     if 'firelight' in fx:            # T-534: מפות האור – בחלל המקור, נעות עם המצלמה כשכבות (ערוצים נוספים)
         if firelight_src:
@@ -1360,6 +1379,14 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             col = col + cv2.GaussianBlur(part, (0, 0), 1.6) * 1.4 + cv2.GaussianBlur(part, (0, 0), 6) * 0.8
         if k_st.max() > 0.01:        # T-462: האזור הקפוא – רק הגאומטריה (התנועה), בלי אש/עשן/גצים/קרניים/אבק
             col = col * (1 - k_st) + base * k_st
+        if lamps:                    # T-664: שלהבת לכל נר – אחרי ההקפאה (המנורה עצמה קשיחה; רק הלהבות וההילה חיות)
+            col, l7_info = _l7.apply_lamps(col, _l7.to_screen(lamps, W, cam, l7_d), l7_fl, ts)
+            l7_series.append([g_ for g_, _ in l7_info])
+            for j_, (g_, pr_) in enumerate(l7_info):
+                rep['lamps7_gain_min'] = min(rep['lamps7_gain_min'], round(g_, 4))
+                rep['lamps7_peak_min'] = min(rep['lamps7_peak_min'], round(pr_, 4))
+                if g_ < _l7.FLOOR - 1e-6 or pr_ < _l7.FLOOR - 0.02: rep['lamps7_low'].append((f, j_, round(g_, 3), round(pr_, 3)))
+            if len(l7_series) > 1: rep['lamps7_corr_max'] = round(_l7.max_corr(l7_series), 3)
         if fl_maps:                  # T-534: אור האש על הקירות, הרצפה והכהנים – אחרי ההקפאה, כדי שגם הדמות תואר (רך בלבד)
             fd = firelight_delta([acc[..., 6 + i] for i in range(len(fl_maps))], ts, seed, firelight_amp)
             if k_st.max() > 0.01:
@@ -1623,6 +1650,13 @@ def main(argv=None):
     if flames:
         print('נרות: נדרש %d, במקור %s, פריימים חריגים %d' % (flames, rep.get('flames_source'), len(rep['flames_bad'])))
         if rep['flames_bad']: fails.append('מספר הנרות אינו %d: %s' % (flames, rep['flames_bad'][:6]))
+    if 'lamps7' in fx:               # T-664
+        import lamps7 as _l7
+        print('נרות חיים (lamps7): להבות %s/%s, בהירות מזערית %.3f (רצפה %.2f), שיא מזערי %.3f, מתאם בין נרות מרבי %s (סף %.2f)' % (
+            rep.get('lamps7_n'), rep.get('lamps7_need'), rep.get('lamps7_gain_min', 0), _l7.FLOOR, rep.get('lamps7_peak_min', 0),
+            rep.get('lamps7_corr_max'), _l7.CORR_MAX))
+        if rep.get('lamps7_low'): fails.append('נר חסר/כבה (lamps7): %s' % rep['lamps7_low'][:6])
+        if (rep.get('lamps7_corr_max') or 0) > _l7.CORR_MAX: fails.append('הבהוב הנרות אינו נר-נר (מתאם %.2f)' % rep['lamps7_corr_max'])
     print('אין דם: אדום רווי חדש מרבי %.4f%% (סף %.2f%%)' % (rep['red_max_seen'] * 100, A.red_max * 100))
     if rep['red_bad']: fails.append('אפקט הוסיף אדום רווי (נראה כדם) ב-%d פריימים' % len(rep['red_bad']))
     if static is not None:
