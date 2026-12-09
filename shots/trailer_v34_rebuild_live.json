@@ -1,0 +1,33 @@
+{
+ "note": "טריילר v34 – נבנה מעל v33, רק חלון 5.5 (לילה כז): בית המוקד מבפנים – זוהר המדורה מפתח הלשכה הצפונית-מערבית (T-555; תמיד א,א; מידות א,ו), ואחריו שתי הכיתות מגבן – אבוקה אחת בראש כל כת, האור נע עם האבוקה לפי מסלולה במודל (T-543; תמיד א,ג; רמב\"ם בית הבחירה ח,יא). שאר החלונות – כמו v33.",
+ "depth_dir": "work/v34/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד → הכיתות",
+   "clips": [
+    {
+     "frame": "V53_moked_medura_a",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 11,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V53_kitot_E_back",
+     "move": "dolly_in",
+     "fx": "dust",
+     "torch": true,
+     "torch_draw": false,
+     "w": 1.3,
+     "seed": 12,
+     "protect": "",
+     "avoda": "kitot",
+     "protect_note": "לילה כז: עם protect kohanim האור \"נמשך\" מן האבוקה (torch_track_err 0.056 > 0.05 – FAIL); הכהנים מגבם בלבד, בלי פנים – בלי הגנה: err 0.020, עובר"
+    }
+   ],
+   "dropped_note": "V53_kitot_wide ו-V53_kitot_W_back נכשלו ב-visual_qa (חשוך מדי 33/30; ב-wide נושאי האבוקות מחוץ לפריים); V53_moked_medura_b – פינות שחורות"
+  }
+ ]
+}

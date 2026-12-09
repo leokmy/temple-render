@@ -71,6 +71,18 @@ TAIL_PAD = 1.0
 # T-389: "אין דם" – אין המילה "דם" (גם לא "הדם", "בדם", "ודם"...) בשום טקסט שנאמר או מוצג: line, narration_draft, title, כתוביות.
 # אין חריג של "בלי דם" – הערת הפקה אינה נאמרת; משפט שמתחיל ב"במודל" (הערת הפקה) מוסר מן הנאמר ונשמר ב-production_note.
 DAM_RE = re.compile(r'(?<![א-ת])[ובכלמהש]{0,3}דם(?:ו|ה|ם|ים)?(?![א-ת])')
+# T-552 (סוכן א, לילה כז): סימון הלשון נבנה מ-data/lashon_verified.json (כמו T-533 / avoda_path.lashon_of) – לא "לא אומת" גורף.
+_LVP = os.path.join(ROOT, 'data', 'lashon_verified.json')
+_LV = json.load(open(_LVP, encoding='utf-8')).get('refs', {}) if os.path.exists(_LVP) else {}
+def lashon_of(src, prefix='במילים שלנו'):
+    """prefix + מה שאומת ב-lashon_verified ומה שלא (לפי שם המקור בלי הסוגריים)."""
+    ok, no = [], []
+    for r in (src or []):
+        base = str(r).split(' (')[0].strip()
+        (ok if base in _LV else no).append(base)
+    if not ok: return prefix + ' – לשון המקורות לא אומתה'
+    return prefix + ' – אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
+
 def spoken(text):
     """(הנאמר, הערת ההפקה): משפטים שמתחילים ב"במודל" – הערת הפקה, לא נאמרים ולא מוצגים."""
     parts = re.split(r'(?<=\.)\s+', text.strip())
@@ -444,7 +456,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
         if not st['show']:
             txt = TEXT_CARDS.get(st['key'], st['title'])
             ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src']), image=None,
-                      lashon='במילים שלנו – לשון המקור לא אומתה')
+                      lashon=lashon_of(st['src']))
             overlays.append(ov); pending.append(ov); continue
         stime = scene_time_for(st['start_min'], predawn)
         interior = st['zone'] == 'heichal'
@@ -486,7 +498,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
                        scene_time=s0.get('scene_time', 'interior'), lens=s0.get('lens'), origin=how,
                        card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src']),
                                  line=clip_words(CARVE[st['key']]['line'] if st['key'] in CARVE else said), entry=entry, entry_title=etitle,
-                                 lashon='תיאור במילים שלנו; לשון המקורות לא אומתה'),
+                                 lashon=lashon_of(st['src'], 'תיאור במילים שלנו')),
                        narration_draft=said, figure=p.get('figure'))
             if pnote: row['production_note'] = pnote
             if verified is not None: row['verified'] = verified
