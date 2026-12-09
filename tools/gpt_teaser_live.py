@@ -10,7 +10,7 @@
   python3 -I tools/gpt_teaser.py --live --imgs work/gpt --fonts work/fonts --lut work/temple_film.cube \
       --shots shots/gpt_teaser_v2_live.json --out work/t460/T-460_gpt_teaser_v2_live.mp4
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -18,19 +18,41 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1280, 720, 25
 
 
+_LTR = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9.\-/:]*[A-Za-z0-9])?')
+
+
+def _runs(t):
+    """T-493 (לילה כה): פירוק לרצפים – עברית תו-תו מימין לשמאל, ורצף לטיני/ספרות (GPT, T-460, 3.5) נשמר בסדר שמאל-לימין.
+    בלי זה "GPT" צויר הפוך ("TPG") – כי כל תו הונח משמאל לקודמו."""
+    out, i = [], 0
+    for m in _LTR.finditer(t):
+        out += [(ch, False) for ch in t[i:m.start()]]; out.append((m.group(0), True)); i = m.end()
+    return out + [(ch, False) for ch in t[i:]]
+
+
+def _run_w(d, s, f, trk):
+    return sum(d.textlength(ch, font=f, features=['-kern']) for ch in s) + trk * (len(s) - 1)
+
+
 def _track(d, t, f, x, y, fill, shadow=None):
     trk = 0.2 * f.size
-    for ch in t:
-        wd = d.textlength(ch, font=f, direction='rtl', features=['-kern'])
-        x -= wd
-        if shadow is not None: shadow.text((x + 2, y + 2), ch, font=f, fill=(0, 0, 0, 190))
-        d.text((x, y), ch, font=f, fill=fill)
+    for s, ltr in _runs(t):
+        if ltr:                                   # רצף לטיני: תופס את רוחבו משמאל ל-x ומצויר בתוכו משמאל לימין
+            x -= _run_w(d, s, f, trk); xx = x
+            for ch in s:
+                if shadow is not None: shadow.text((xx + 2, y + 2), ch, font=f, fill=(0, 0, 0, 190))
+                d.text((xx, y), ch, font=f, fill=fill); xx += d.textlength(ch, font=f, features=['-kern']) + trk
+        else:
+            x -= d.textlength(s, font=f, direction='rtl', features=['-kern'])
+            if shadow is not None: shadow.text((x + 2, y + 2), s, font=f, fill=(0, 0, 0, 190))
+            d.text((x, y), s, font=f, fill=fill)
         x -= trk
     return x
 
 
 def _width(d, t, f):
-    return sum(d.textlength(ch, font=f, direction='rtl', features=['-kern']) for ch in t) + 0.2 * f.size * (len(t) - 1)
+    trk = 0.2 * f.size; rs = _runs(t)
+    return sum(_run_w(d, s, f, trk) if l else d.textlength(s, font=f, direction='rtl', features=['-kern']) for s, l in rs) + trk * (len(rs) - 1)
 
 
 def title_png(med, txt, src, path):
