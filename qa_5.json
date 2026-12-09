@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V51_payis_high_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.5,
+  "clipped": 0.24,
+  "crushed": 0.0,
+  "std": 51.7,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_shir_backs.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 103.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 59.9,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V51_S04_019.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 144.3,
+  "clipped": 0.0,
+  "crushed": 0.15,
+  "std": 51.0,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_menorah_7of7.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.0,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V51_K_kevesh.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 44.3,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_S02_soreg_chel.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 126.7,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 25.3,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
