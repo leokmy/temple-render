@@ -96,7 +96,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1022,
+  "אומת": 1023,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 123,
   "אין מראה מקום מזוהה": 2,
@@ -106,7 +106,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 81,
+  "אומת": 82,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 8,
@@ -116,7 +116,7 @@
  "single_needed": 5,
  "by_source": {
   "entries": {
-   "אומת": 657,
+   "אומת": 658,
    "זוהר – אומת": 88,
    "אומת (כתיב)": 65,
    "אין מראה מקום מזוהה": 2,
@@ -5708,6 +5708,20 @@
     "url": "https://www.sefaria.org/Mishnah_Kelim.17.10?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "כלים יז,י"
+   }
+  },
+  {
+   "file": "entries/kranot.json",
+   "path": "chain/9/quote_short",
+   "ref": "רש\"י שמות כז,ב",
+   "quote": "שלא יעשם לבדם ויחברם בו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Exodus.27.2",
+    "url": "https://www.sefaria.org/Rashi_on_Exodus.27.2?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
    }
   },
   {
