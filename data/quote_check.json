@@ -96,32 +96,32 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1013,
+  "אומת": 1022,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 123,
   "אין מראה מקום מזוהה": 2,
   "זוהר – ממלכת הזוהר": 8,
-  "דומה (שינויי נוסח)": 2,
+  "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 79,
+  "אומת": 81,
   "זוהר – אומת": 88,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 8,
-  "דומה (שינויי נוסח)": 2,
+  "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1
  },
- "single_needed": 0,
+ "single_needed": 5,
  "by_source": {
   "entries": {
-   "אומת": 648,
+   "אומת": 657,
    "זוהר – אומת": 88,
    "אומת (כתיב)": 65,
    "אין מראה מקום מזוהה": 2,
    "זוהר – ממלכת הזוהר": 8,
-   "דומה (שינויי נוסח)": 1,
+   "דומה (שינויי נוסח)": 3,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
@@ -4934,6 +4934,19 @@
    }
   },
   {
+   "file": "entries/kevesh.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ב,טו",
+   "quote": "ושני שלחנות היו במערב הכבש אחד של שיש שנותנין עליו את האיברים ואחד של כסף",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.15",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,טו"
+   }
+  },
+  {
    "file": "entries/kiddush_yadayim_veraglayim.json",
    "path": "chain/0/quote_short",
    "ref": "שמות ל,יט",
@@ -4948,9 +4961,22 @@
   },
   {
    "file": "entries/kitot.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר יח,ה",
+   "quote": "ושמרתם את משמרת הקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.18.5",
+    "url": "https://www.sefaria.org/Numbers.18.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר יח,ה"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
    "path": "chain/1/quote_short",
    "ref": "תמיד א,ג",
-   "quote": "ושתי אבוקות של אור בידם ... ונחלקו לשתי כתות ... הגיעו אלו ואלו, אמרו: שלום, הכל שלום",
+   "quote": "ונחלקו לשתי כתות, אלו הולכים באכסדרא דרך המזרח, ואלו הולכים באכסדרא דרך המערב",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.1.3",
@@ -4987,7 +5013,46 @@
   },
   {
    "file": "entries/kitot.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד כו,ב",
+   "quote": "פשפש קטן היה לו, שבו נכנסין לבלוש העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.26b",
+    "url": "https://www.sefaria.org/Tamid.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כו,ב"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
    "path": "chain/5/quote_short",
+   "ref": "תמיד כח,ב",
+   "quote": "אמר רב חסדא: באכסדראות של בנין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.28b",
+    "url": "https://www.sefaria.org/Tamid.28b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כח,ב"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמיד כח,ב",
+   "quote": "אמר רב יהודה: להחם חמין לרביכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tamid.28b",
+    "url": "https://www.sefaria.org/Tamid.28b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תמיד כח,ב"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
+   "path": "chain/7/quote_short",
    "ref": "ר' עובדיה מברטנורא, תמיד א,ג",
    "quote": "והיו מתחלקים לשתי כתות, כדי שיהיו בודקים ורואים כל כלי שרת שיהיו כלן במקומן בשלום",
    "result": {
@@ -5001,7 +5066,7 @@
   },
   {
    "file": "entries/kitot.json",
-   "path": "chain/6/quote_short",
+   "path": "chain/8/quote_short",
    "ref": "תמידין ומוספין ו,א",
    "quote": "סמוך לעלות השחר יבוא הממנה שעל הפיסות ויקיש על העזרה ופותחין לו. ומבלשין את כל העזרה",
    "result": {
@@ -5010,6 +5075,33 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,א"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ח,יא–יב",
+   "quote": "ונחלקו לשתי כתות. כת הולכת למזרח וכת הולכת למערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.8.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.8.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ח,יא–יב"
+   }
+  },
+  {
+   "file": "entries/kitot.json",
+   "path": "sources_checked/9/quote_short",
+   "ref": "תפארת ישראל (יכין) על משנה תמיד א,ג",
+   "quote": "ונחלקו לשתי כתות כל כת עם אבוקה אחת, מלבד הנרות הדולקות מכאן ומכאן, כדי לבדוק יפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.1.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {
@@ -9279,6 +9371,37 @@
    }
   },
   {
+   "file": "entries/shir_shel_yom.json",
+   "path": "sources_checked/8/quote_short",
+   "ref": "תפארת ישראל (יכין) על משנה תמיד ז,ג – \"הגיעו לפרק תקעו\"",
+   "quote": "ולרמב\"ם בכל התחלת פרק תקעו. וכן כתבו התוס' [סוכה נ\"ד א']. ולר\"ב כאן בסוף כל פרק תקעו",
+   "result": {
+    "status": "דומה (שינויי נוסח)",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "needed": [
+     "Boaz_on_Mishnah_Tamid.7.3"
+    ],
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_shel_yom.json",
+   "path": "sources_checked/9/quote_short",
+   "ref": "ר' עובדיה מברטנורא, תמיד ז,ג",
+   "quote": "הגיעו לפרק. לסוף פרשה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/shitin.json",
    "path": "segula/items/0/quote_short",
    "ref": "בבלי סוכה מט,א",
@@ -9810,6 +9933,19 @@
    }
   },
   {
+   "file": "entries/shulchan_hachalavim.json",
+   "path": "chain/6/quote_short",
+   "ref": "בית הבחירה ב,טו",
+   "quote": "ושני שלחנות היו במערב הכבש אחד של שיש שנותנין עליו את האיברים ואחד של כסף",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.15",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,טו"
+   }
+  },
+  {
    "file": "entries/shulchanot_hakevesh.json",
    "path": "chain/0/quote_short",
    "ref": "יחזקאל מ,לט–מג",
@@ -9886,6 +10022,26 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם בית הבחירה ב,טו"
+   }
+  },
+  {
+   "file": "entries/shulchanot_hakevesh.json",
+   "path": "sources_checked/3/quote_short",
+   "ref": "תפארת ישראל (יכין) על משנה שקלים ו,ד",
+   "quote": "שמנה של שיש, כדי שיקרר הבשר שיניחו עליו, ולא יסריח",
+   "result": {
+    "status": "דומה (שינויי נוסח)",
+    "sefaria": "Yachin_on_Mishnah_Shekalim.6.4",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Shekalim.6.4?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "needed": [
+     "Boaz_on_Mishnah_Shekalim.6.4",
+     "Tosafot_Yom_Tov_on_Mishnah_Shekalim.6.4",
+     "Melekhet_Shlomo_on_Mishnah_Shekalim.6.4",
+     "Rambam_on_Mishnah_Shekalim.6.4"
+    ],
+    "kind": "פרשן"
    }
   },
   {

@@ -357,7 +357,8 @@ def parshan_refs(ref, quote, texts):
 
 def parshan_text(sref, texts):
     sr = texts.get('single_refs', {})
-    if sref in sr:
+    # T-654 (לילה לב): ליכין/בועז יש עכשיו קובץ מלא – הוא קודם ל-single_refs (שם נשמר דיבור אחד, לא תמיד של המשנה)
+    if sref in sr and not (sref.startswith(('Yachin_on_', 'Boaz_on_')) and sref.rsplit('.', 2)[0] in texts):
         return flat(sr[sref].get('he')) if sr[sref].get('he') else None, sr[sref].get('version')
     book, _, loc = sref.rpartition('.')
     parts = sref.split('.')
@@ -370,7 +371,8 @@ def parshan_text(sref, texts):
             v = texts[f]['chapters'].get(locs[0])
             if v is None:
                 return None, None
-            if len(locs) == 2:
+            # T-654 (לילה לב): יכין/בועז המלאים נשמרו לפי דיבור (לא לפי משנה) – בודקים מול כל הפרק
+            if len(locs) == 2 and not f.startswith(('Yachin_on_', 'Boaz_on_')):
                 i = int(locs[1])
                 v = v[i - 1] if isinstance(v, list) and 0 < i <= len(v) else None
             return (flat(v) if v else None), (texts[f].get('versions') or [[None]])[0][0]
