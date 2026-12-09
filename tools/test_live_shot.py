@@ -82,5 +82,13 @@ while True:
     fr.append(f.astype(np.float32))
 check('השוט חי: הפריים האחרון שונה מן הראשון (%.1f)' % np.abs(fr[-1] - fr[0]).mean(), len(fr) > 5 and np.abs(fr[-1] - fr[0]).mean() > 1.0)
 
+
+# T-472 (לילה כג): ברירות מחדל – עדשה לכל קליפ, הגנת מנורה אוטומטית לשוטי מנורה, ביטול מפורש
+e = L.effective({'frame': 'TF_22_hatava2_a'}, {'lens': 'all'})
+check('T-472: שוט hatava → protect=menorah ו-lens=all', e.get('protect') == 'menorah' and e.get('lens') == 'all')
+check('T-472: V51_menorah_7of7 → protect=menorah', L.effective({'frame': 'V51_menorah_7of7'}).get('protect') == 'menorah')
+check('T-472: שוט רגיל – בלי הגנת מנורה', 'protect' not in L.effective({'frame': 'V51_K_kevesh'}, {'lens': 'all'}))
+check('T-472: "lens": "" בקליפ גובר על ברירת המחדל', L.effective({'frame': 'X', 'lens': ''}, {'lens': 'all'})['lens'] == '')
+check('T-472: "protect": "" מבטל במפורש', L.effective({'frame': 'TF_15_hatava5_a', 'protect': ''})['protect'] == '')
 print('%d/%d' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)
