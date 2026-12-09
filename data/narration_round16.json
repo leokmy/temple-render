@@ -1,0 +1,81 @@
+{
+ "tool": "narration_round16",
+ "version": 1,
+ "date": "2026-12-09",
+ "by": "סוכן ג – מקורות וקריינות (סבב לילה טז)",
+ "scope": "קריינות קצרה לסצנת \"מיריחו היו שומעין\" (ערך kolot_yericho, T-372) ולתקיעות החצוצרות בשיר (ערך chatzotzrot, T-371). קובץ נפרד: הסצנות אינן תחנות ב-avoda_path, ולכן לא נכנסו ל-narration_tamid_v1 (שתחנה 26 בו כבר אומרת 'על כל פרק תקיעה').",
+ "rules": "כל משפט עם מקור שאומת (data/lashon_round16.json; lashon_verified.json). אין דם. בלי המחלוקת בתחילת הפרק/סופו (T-376 – תפארת ישראל לא אומת). בלי מרחק ירושלים–יריחו ובלי יומא לט,ב (לא אומתו). 'ריח הקטורת' ו'ויש אומרים' שבסוף תמיד ג,ח – לא נכנסו (לשון לא אומתה).",
+ "usage": "סצנת יריחו – בסיור (סוכן ב) או כשוט מעבר בטריילר; המשפט על החצוצרות – רשות לסוכן א להוסיף לתחנה 26 לפני משפט 1 (+7 מילים; לבדוק צפיפות ב-narration_sync N8).",
+ "total_words": 53,
+ "sentences": [
+  {
+   "scene": "yericho",
+   "sentence": 1,
+   "text": "מיריחו היו שומעין את קולות המקדש: קול שער הגדול שנפתח, קול המגריפה, וקול העץ שעשה בן קטין לכיור.",
+   "words": 18,
+   "source": "תמיד ג,ח",
+   "sources": [
+    {
+     "ref": "תמיד ג,ח",
+     "lashon": "אומת",
+     "url": "https://mishnah.org/?p=2632"
+    }
+   ],
+   "entry_id": "kolot_yericho",
+   "cue": "קולות יריחו – עבודה"
+  },
+  {
+   "scene": "yericho",
+   "sentence": 2,
+   "text": "ועוד שמעו משם קול גביני הכרוז, קול החליל, קול הצלצל, קול השיר וקול השופר.",
+   "words": 14,
+   "source": "תמיד ג,ח",
+   "sources": [
+    {
+     "ref": "תמיד ג,ח",
+     "lashon": "אומת",
+     "url": "https://mishnah.org/?p=2632"
+    }
+   ],
+   "entry_id": "kolot_yericho",
+   "cue": "קולות יריחו – כלים"
+  },
+  {
+   "scene": "tekiot",
+   "sentence": 1,
+   "text": "בידי הכהנים חצוצרות של כסף, ואין פוחתין משתיים.",
+   "words": 8,
+   "source": "במדבר י,ב; ערכין ב,ה",
+   "sources": [
+    {
+     "ref": "במדבר י,ב",
+     "lashon": "אומת",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=18&s=1"
+    },
+    {
+     "ref": "ערכין ב,ה",
+     "lashon": "אומת",
+     "url": "https://www.mishnah.org/learn/eruchin/2/5"
+    }
+   ],
+   "entry_id": "chatzotzrot",
+   "cue": "חצוצרות"
+  },
+  {
+   "scene": "tekiot",
+   "sentence": 2,
+   "text": "הגיעו לפרק – תקעו, והשתחוו העם; על כל פרק תקיעה, ועל כל תקיעה השתחוויה.",
+   "words": 13,
+   "source": "תמיד ז,ג",
+   "sources": [
+    {
+     "ref": "תמיד ז,ג",
+     "lashon": "אומת",
+     "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92"
+    }
+   ],
+   "entry_id": "chatzotzrot",
+   "cue": "תקיעה בכל פרק"
+  }
+ ]
+}
