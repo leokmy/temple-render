@@ -292,6 +292,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'רדב"ז', 'radbaz'),
     (r'פירוש המשניות', 'pihamish'),
     (r'רש"י', 'rashi'),
+    (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
     (r'רמב"ן', 'ramban'),   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
     (r'פירוש על|פירוש ב', 'anon'),
 ]
@@ -302,10 +303,11 @@ MT_FAM = ['kesef', 'raavad', 'radbaz', 'lechem', 'mlamelech']
 FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}'], 'melekhet': ['Melekhet_Shlomo_on_{m}'],
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
-            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}']}
+            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
+            'tosafot': ['Tosafot_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
                'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
-               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן'}
+               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
               # T-645 (לילה לב)
@@ -333,7 +335,7 @@ def parshan_refs(ref, quote, texts):
     out = []
     for file, kind, locs, label in base or []:
         if file in BIBLE.values() or kind == 'dafs':
-            fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else [])
+            fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else [])
         elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':
             fam = MISHNAH_FAM
         elif file.startswith('Mishneh_Torah'):
@@ -366,6 +368,10 @@ def parshan_text(sref, texts):
     for nparts in (2, 1):
         bk = '.'.join(parts[:-nparts])
         f = FILE_ALIAS.get(bk, bk)
+        # T-688 (סוכן ג, לילה לג): מפרשי הבבלי כספרים מלאים לפי דף (Rashi_on_Yoma.json וכו': {"dafs": {"37a": [[...]]}})
+        if nparts == 1 and f in texts and texts[f].get('dafs'):
+            v = texts[f]['dafs'].get(parts[-1])
+            return (flat(v) if v else None), (texts[f].get('versions') or [[None]])[0][0]
         if f in texts and texts[f].get('chapters'):
             locs = parts[-nparts:]
             v = texts[f]['chapters'].get(locs[0])
