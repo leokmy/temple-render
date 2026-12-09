@@ -707,4 +707,16 @@ if bpy.data.objects.get('moked_tavla_maftechot') is not None:
     print(('PASS' if ok else 'FAIL'),'moked tavla at the trakklin floor with fixed ring, pit below, chain and keys hanging in it',len(_keys),'| Middot 1,9 ("ve-shalshelet she-ha-maftechot hayu tluyot bah"); Tamid 1,1')
     ok=all(bpy.data.objects[n].hide_render for n in bpy.data.objects.keys() if n.startswith(('tavla_open_v57_','nisuch_v57_'))); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'v57 shot-only states (tavla open, nisuch) hidden by default','| T-621 / T-614')
+# --- v58 (סוכן א, לילה לא): כלונסות ארז (T-640א), הכוז (T-640ב), חוטם ספל היין (T-632) ---
+if bpy.data.objects.get('klonsaot_arez_S') is not None:
+    for _k in ('klonsaot_arez_S','klonsaot_arez_N'):
+        mn,mx=bb(_k); chk(_k+' from heichal wall to ulam wall (ulam depth, 0.02 set into each wall)',mx[0]-mn[0],11.04,'Middot 3,8 ("mi-kotlo shel heichal le-kotlo shel ulam"); Middot 4,7 (ulam 11)')
+    _g1,_g2=bb('gefen__m_e0a82a_0.90_0.24_'); _s=bb('klonsaot_arez_S'); _n=bb('klonsaot_arez_N')
+    ok=abs(_s[0][0]+125.02)<0.05 and abs(_s[1][0]+113.98)<0.05 and _s[0][2]>=_g2[2]-0.01 and _s[1][1]<=35.01 and _n[0][1]>=54.99 and _s[1][1]<=_g1[1]+0.6 and _n[0][1]>=_g2[1]-0.6; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'klonsaot fixed in both walls beside the ulam entrance, above the gefen (gefen trellised on them)','| Middot 3,8 ("u-mudleh al gabei klonsaot")')
+    mn,mx=bb('kuz_v58_zahav'); _e1,_e2=bb('menorah_even_maalot'); _st=(_e2[0]-_e1[0])/3
+    ok=abs(mn[2]-(22+2/3))<0.02 and (_e1[0]+_st-0.01)<=mn[0] and mx[0]<=(_e1[0]+2*_st+0.01) and _e1[1]<=mn[1] and mx[1]<=_e2[1] and bpy.data.objects['kuz_v58_zahav'].hide_render; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'kuz on the second of the three steps before the menorah (shot-only)',round(mn[2],3),'| Tamid 3,9; 6,1; Rambam Temidin u-Musafin 3,17')
+    ok=all(bpy.data.objects[n].hide_render for n in ('nisuch_v58_chotem','nisuch_v58_nekev','nisuch_v58_tiftuf')) and bpy.data.objects['nisuch_v58_tiftuf'].data.materials[0].name.startswith('yayin_nesech'); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'v58 sefel yayin nose + drip to the shitin hole (dark wine, shot-only)','| Sukkah 4,9; Rambam Temidin u-Musafin 10,7')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
