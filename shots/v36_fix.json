@@ -27,7 +27,8 @@
 10.5
 ],
 "lens": 40,
-"frame": 8641
+"frame": 8641,
+"direction_exempt": "ארכיון v42 – הגזית בדרום (דפוס המשנה, מידות ה,ד); הוחלף בשוט המשוקף V45_gazit_chol_door_b ב-shots/t336_film_v45.json (רמב\"ם בית הבחירה ה,יז; T-328)"
 },
 {
 "name": "V36_gazit_straddle_SW",
@@ -42,6 +43,7 @@
 20
 ],
 "lens": 28,
-"frame": 8641
+"frame": 8641,
+"direction_exempt": "ארכיון v42 – הגזית בדרום (דפוס המשנה, מידות ה,ד); הוחלף בשוט המשוקף V45_gazit_straddle_SW ב-shots/t336_film_v45.json (רמב\"ם בית הבחירה ה,יז; T-328)"
 }
 ]
