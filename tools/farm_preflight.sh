@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# farm_preflight.sh – T-329 (סוכן א, לילה יב): שלוש הבדיקות שלפני כל שיגור לחוות הרינדור, בפקודה אחת.
+# שימוש:  bash tools/farm_preflight.sh shots/<רשימה>.json [work/model.blend]
+#   1. measure_guard – המידות ההלכתיות במודל (חובה; כשל = עצירה)
+#   2. shot_audit – כל שוט ברשימה (BAD = עצירה, חוץ מאזעקת השווא הידועה של סעיף 13 – מצלמה בתוך קופסת לשכה; מסומן בשוט "interior": true)
+#   3. direction_check --shots – מצפן הכיוונים (FAIL = עצירה); שוט חדש צריך שדה "station" (מזהה תחנה מ-data/avoda_path.json) או שם מזהה
+# יציאה 0 – אפשר לדחוף ולשגר (gh api ... dispatches, ראה README).
+set -uo pipefail
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SHOTS="${1:?רשימת שוטים}"; BLEND="${2:-$REPO/work/model.blend}"; OUT="$REPO/work/preflight"; mkdir -p "$OUT"
+rc=0
+python3 -I "$REPO/tools/measure_guard.py" "$BLEND" > "$OUT/measure_guard.log" 2>&1 || { echo "measure_guard: FAIL"; grep ^FAIL "$OUT/measure_guard.log"; rc=1; }
+echo "measure_guard: $(grep -c ^PASS "$OUT/measure_guard.log") PASS"
+python3 -I "$REPO/tools/shot_audit.py" --blend "$BLEND" --shots "$SHOTS" --out "$OUT/audit" > "$OUT/shot_audit.log" 2>&1
+python3 - "$SHOTS" "$OUT/shot_audit.log" <<'EOF' || rc=1
+import json, re, sys
+shots = {s['name']: s for s in json.load(open(sys.argv[1], encoding='utf-8')) if isinstance(s, dict) and 'name' in s}
+bad = 0
+for l in open(sys.argv[2], encoding='utf-8'):
+    m = re.match(r'^BAD\s+(\S+)\s+(.*)', l)
+    if not m: continue
+    if shots.get(m.group(1), {}).get('interior') and 'גוף מוצק' in m.group(2):
+        print('shot_audit: INFO', m.group(1), '– סעיף 13, מצלמה בתוך לשכה (interior) – אזעקת שווא ידועה'); continue
+    print('shot_audit: BAD', m.group(1), m.group(2).strip()); bad += 1
+nost = [n for n, s in shots.items() if 'station' not in s and 'marker' not in s]
+if nost: print('הערה: %d שוטים בלי שדה station (T-329):' % len(nost), ', '.join(nost[:8]))
+sys.exit(1 if bad else 0)
+EOF
+python3 -I "$REPO/tools/direction_check.py" --shots "$SHOTS" > "$OUT/direction_check.log" 2>&1
+grep -E "^FAIL שוטים" "$OUT/direction_check.log" && rc=1
+echo "direction_check: $(grep -E '^FAIL:' "$OUT/direction_check.log")"
+[ $rc = 0 ] && echo "PREFLIGHT PASS – אפשר לשגר" || echo "PREFLIGHT FAIL – לא לשגר"
+exit $rc
