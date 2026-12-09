@@ -238,6 +238,7 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
             if pflames and pinfo.get('menorah') is not None and 'flame_box' in params:
                 kw['flame_box'] = tuple(pinfo['menorah'])     # לילה כד: ספירת הנרות בתיבת המנורה בלבד – לא במסכת הכהנים המאוחדת (K13: 8)
         if lens_o is not None: kw['lens'] = lens_o
+        if c.get('firelight_src_max') and 'firelight_src_max' in params: kw['firelight_src_max'] = int(c['firelight_src_max'])   # T-535 (לילה כו)
         rep = {}
         if 'report' in params: kw['report'] = rep
         rs = tuple(c['rays_src']) if c.get('rays_src') else None
@@ -259,6 +260,7 @@ def render_clip(c, dur, out, frames_dir, depth_dir, lut, w=1280, h=720, fps=25, 
                  smoke_tilt_max=round(float(rep.get('smoke_tilt_max', 0) or 0), 2), smoke_column=rep.get('smoke_column'),
                  firelight_expo_max=round(float(rep.get('firelight_expo_max', 0) or 0), 4),
                  firelight_protect_hf=round(float(rep.get('firelight_protect_hf', 0) or 0), 5),
+                 firelight_sources=rep.get('firelight_sources'), firelight_amp=rep.get('firelight_amp'),
                  kohanim=pinfo.get('kohanim'), kohanim_mask=pinfo.get('kohanim_mask'), menorah_found=pinfo.get('menorah_found'),
                  menorah_manual=bool(pinfo.get('menorah_manual')),
                  src=src, depth=dspec, fx=fx, frames=n, red_added=round(worst[0], 5), flames_bad=[list(map(int, x)) for x in rep.get('flames_bad', [])],

@@ -54,6 +54,27 @@ def refs_of(items):
     return out
 
 
+def lashon_text(items, ver):
+    """T-533 (סוכן א, לילה כו): השדה lashon ("אומת: … | לא אומת: …") מחושב מאותו זיהוי כמו lashon_refs –
+    כדי שיתעדכן כש-lashon_verified גדל, בלי להריץ את avoda_path מחדש (שהיה דורס תיקונים ידניים ב-src)."""
+    ok, no = [], []
+    for it in items:
+        if not isinstance(it, str):
+            continue
+        rs = refs_of([it])
+        if rs and all(la.verified_key(r, ver) for r in rs):
+            for r in rs:
+                if r not in ok: ok.append(r)
+        else:
+            if it not in no: no.append(it)
+    if not ok:
+        return 'לא אומת'
+    return 'אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
+
+
+LASHON_TEXT = {'data/avoda_path.json', 'data/avoda_timeline.json'}
+
+
 def unverified(items, ver):
     return [r for r in refs_of(items) if not la.verified_key(r, ver)]
 
@@ -86,6 +107,11 @@ def apply(root, check=False):
             if st.get('lashon_refs') != new:
                 changed += 1
                 st['lashon_refs'] = new
+            if rel in LASHON_TEXT and 'lashon' in st:
+                lt = lashon_text(get(st), ver)
+                if st.get('lashon') != lt:
+                    changed += 1
+                    st['lashon'] = lt
             n_items += 1
             n_refs += len(new)
         if d.get('lashon_refs_note') != NOTE:

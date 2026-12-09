@@ -1,5 +1,5 @@
 {
- "note": "טריילר v33 (סוכן א, לילה כה): כמו v32 על מודל v52 (T-520 – מעלות האולם כרמב\"ם, 12 × חצי אמה). חלון 45.5 – ברכת כהנים בשלוש שורות על המעלות הצרות, מגבם, ידיים מעל הראש (T-491, render_frames figures pose birkat), V52_birkat_back_low + V52_birkat_side. כל פריימי המודל – ריצה 48333209426. V52_birkat_back (מגבוה, מפתח האולם) – הכהנים בשולי התמונה בלבד; לא נכנס.",
+ "note": "טריילר v33 (סוכן א, לילה כה): כמו v32 על מודל v52 (T-520 – מעלות האולם כרמב\"ם, 12 × חצי אמה). חלון 45.5 – ברכת כהנים בשלוש שורות על המעלות הצרות, מגבם, ידיים מעל הראש (T-491, render_frames figures pose birkat), V52_birkat_back_low + V52_birkat_side. כל פריימי המודל – ריצה 48333209426. V52_birkat_back (מגבוה, מפתח האולם) – הכהנים בשולי התמונה בלבד; לא נכנס. לילה כו (T-535): fx firelight (T-534) בשוטי הלילה עם אש – K08, K05, K11 (מקור אחד), K02, TF_01_moked_b.",
  "depth_dir": "work/v33/frames",
  "shots": [
   {
@@ -9,7 +9,7 @@
     {
      "frame": "TF_01_moked_b",
      "move": "dolly_in",
-     "fx": "dust",
+     "fx": "dust,firelight",
      "w": 0.8,
      "seed": 11,
      "protect": "kohanim"
@@ -19,7 +19,7 @@
      "depth": "midas",
      "gamma": 0.72,
      "move": "dolly_in",
-     "fx": "fire,embers,smoke,dust",
+     "fx": "fire,embers,smoke,dust,firelight",
      "w": 1.0,
      "seed": 12
     },
@@ -27,7 +27,7 @@
      "image": "work/gpt/K05_kitot.png",
      "depth": "midas",
      "move": "dolly_in",
-     "fx": "fire,embers,rays,smoke",
+     "fx": "fire,embers,rays,smoke,firelight",
      "rays_src": [
       0.355,
       0.09
@@ -54,17 +54,19 @@
      "image": "work/gpt/K11_trumat_hadeshen.png",
      "depth": "midas",
      "move": "crane_up",
-     "fx": "fire,embers",
+     "fx": "fire,embers,firelight",
      "w": 1.0,
      "seed": 22,
      "protect": "kohanim",
-     "note": "לילה כד: smoke_column נטה 2.13° (>2°) – FAIL; בתמונה כבר יש עשן, לכן אש וגצים בלבד"
+     "note": "לילה כד: smoke_column נטה 2.13° (>2°) – FAIL; בתמונה כבר יש עשן, לכן אש וגצים בלבד",
+     "firelight_src_max": 1,
+     "firelight_note": "תמיד א,ד \"מהלך לאור המערכה\" – מקור אור אחד בלבד"
     },
     {
      "image": "work/gpt/K02_mizbeach.png",
      "depth": "midas",
      "move": "crane_up",
-     "fx": "fire,embers,smoke_column",
+     "fx": "fire,embers,smoke_column,firelight",
      "w": 1.3,
      "seed": 23,
      "protect": "kohanim"
