@@ -126,9 +126,11 @@
   },
   {
    "level": "רמב\"ם",
-   "ref": "בית הבחירה ב (הקרנות מעכבות; מספר ההלכה – לא אומת)",
-   "point": "מזבח שנפגמה קרנו, או שאין לו כבש, יסוד וריבוע – אין מקריבים עליו.",
-   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2?lang=he"
+   "ref": "בית הבחירה ב,יז",
+   "point": "מזבח שאין לו קרן, יסוד, כבש וריבוע – פסול; מידת ארכו, רחבו וקומתו אינן מעכבות.",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.17?lang=he",
+   "quote_short": "ארבע קרנות של מזבח ויסודו ורבועו מעכבין",
+   "quote_from": "ספריא – אומת מול ספריא (Torat Emet 363, data/texts) – לילה כא, 9.12.2026 (T-435)"
   },
   {
    "level": "הכרעה",

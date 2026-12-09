@@ -4,18 +4,18 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 873,
+  "occurrences": 861,
   "sources": 225,
-  "groups": 133,
-  "no_source": 340,
+  "groups": 132,
+  "no_source": 330,
   "reverify": 45,
-  "sync_warnings": 199,
-  "sync_refs": 63,
+  "sync_warnings": 200,
+  "sync_refs": 64,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 753,
-   "מספר הלכה": 65,
+   "לשון": 749,
+   "מספר הלכה": 57,
    "ייחוס": 10,
    "לאמת מחדש": 45
   },
@@ -26,35 +26,35 @@
    "data/tamid_film_plan.json": 22,
    "data/sources_map.json": 20,
    "tools/avoda_path.py": 19,
-   "entries/kriat_shema_bamikdash.json": 17,
    "data/avoda_timeline.json": 16,
+   "entries/kriat_shema_bamikdash.json": 15,
    "entries/beit_hamitbechayim.json": 14,
    "entries/asara_nisim.json": 13,
    "entries/hishtachavaya.json": 13,
-   "entries/kevesh.json": 13,
-   "entries/ketoret.json": 12,
-   "entries/kranot.json": 12,
    "entries/birkat_kohanim.json": 11,
    "entries/ezrat_nashim.json": 11,
    "entries/har_habayit.json": 11,
    "entries/heichal.json": 11,
+   "entries/kevesh.json": 11,
+   "entries/kranot.json": 11,
    "entries/parochet.json": 11,
    "tools/tamid_film_plan.py": 11,
    "entries/hatavat_hanerot.json": 10,
-   "entries/lishkat_hatlaim.json": 10,
+   "entries/ketoret.json": 10,
    "tools/model_builds/v39_pishpash_gates.py": 10,
    "entries/barkai.json": 9,
    "entries/lishkat_hagazit.json": 9,
    "entries/minchat_chavitin.json": 9,
    "entries/payis.json": 9,
-   "entries/shulchan_hachalavim.json": 9,
    "data/lashon_round16.json": 8,
    "data/sound_events.json": 8,
    "entries/esh_hamaaracha.json": 8,
    "entries/klei_hashir.json": 8,
    "entries/kodesh_hakodashim.json": 8,
    "entries/lina.json": 8,
+   "entries/lishkat_hatlaim.json": 8,
    "entries/mizbeach.json": 8,
+   "entries/shulchan_hachalavim.json": 8,
    "entries/shulchanot_hakevesh.json": 8,
    "tools/sound_map.py": 8,
    "data/narration_film_final.json": 7,
@@ -75,7 +75,6 @@
    "entries/kvashim_ketanim.json": 5,
    "entries/nisuch_hamayim.json": 5,
    "entries/shulchan.json": 5,
-   "entries/tamid_shel_shachar.json": 5,
    "entries/trumat_hadeshen.json": 5,
    "entries/zman_hatamid.json": 5,
    "tools/model_builds/v40_heichal_pishpashin.py": 5,
@@ -83,9 +82,9 @@
    "entries/beit_hamoked.json": 4,
    "entries/chut_hasikra.json": 4,
    "entries/kriat_hagever.json": 4,
-   "entries/nisuch_hayayin.json": 4,
    "entries/nituach_hatamid.json": 4,
    "entries/soreg_vechel.json": 4,
+   "entries/tamid_shel_shachar.json": 4,
    "tools/direction_check.py": 4,
    "tools/figure_census.py": 4,
    "tools/model_builds/v30_duchan.py": 4,
@@ -96,6 +95,7 @@
    "data/narration_round16.json": 3,
    "data/sound_map_cues.json": 3,
    "entries/mizbach_hazahav.json": 3,
+   "entries/nisuch_hayayin.json": 3,
    "entries/seder_haavoda_rambam.json": 3,
    "entries/shaarei_haazara.json": 3,
    "entries/shechitat_hatamid.json": 3,
@@ -183,28 +183,6 @@
    "priority": 2
   },
   {
-   "ref": "רמב\"ם תמידין ומוספין ו",
-   "group": "רמב\"ם תמידין ומוספין ו",
-   "count": 9,
-   "kinds": {
-    "מספר הלכה": 5,
-    "לשון": 4
-   },
-   "files": {
-    "data/avoda_path.json": 2,
-    "entries/kriat_shema_bamikdash.json": 2,
-    "tools/avoda_path.py": 2,
-    "tools/tamid_film_plan.py": 2,
-    "entries/kitot.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 3
-  },
-  {
    "ref": "רמב\"ם תמידין ומוספין ב",
    "group": "רמב\"ם תמידין ומוספין ב",
    "count": 8,
@@ -221,7 +199,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 4
+   "priority": 3
   },
   {
    "ref": "מגילה כב,ב",
@@ -241,7 +219,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 5
+   "priority": 4
   },
   {
    "ref": "מידות ה,ב",
@@ -263,7 +241,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%99%D7%93%D7%95%D7%AA_%D7%94_%D7%91",
    "blocking": false,
    "note": null,
-   "priority": 6
+   "priority": 5
   },
   {
    "ref": "רמב\"ם תמידין ומוספין א",
@@ -278,6 +256,27 @@
     "tools/avoda_timeline.py": 2,
     "data/avoda_path.json": 1,
     "tools/avoda_path.py": 1
+   },
+   "already_verified": false,
+   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
+   "url": null,
+   "blocking": false,
+   "note": null,
+   "priority": 6
+  },
+  {
+   "ref": "רמב\"ם תמידין ומוספין ו",
+   "group": "רמב\"ם תמידין ומוספין ו",
+   "count": 7,
+   "kinds": {
+    "מספר הלכה": 3,
+    "לשון": 4
+   },
+   "files": {
+    "data/avoda_path.json": 2,
+    "tools/avoda_path.py": 2,
+    "tools/tamid_film_plan.py": 2,
+    "entries/kitot.json": 1
    },
    "already_verified": false,
    "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
@@ -2547,23 +2546,6 @@
    "priority": 138
   },
   {
-   "ref": "רמב\"ם כלי המקדש ב",
-   "group": "רמב\"ם כלי המקדש ב",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/ketoret.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 139
-  },
-  {
    "ref": "רמב\"ם כלי המקדש ג,ג–ה",
    "group": "רמב\"ם כלי המקדש ג",
    "count": 1,
@@ -2578,7 +2560,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 140
+   "priority": 139
   },
   {
    "ref": "רמב\"ם כלי המקדש ח,ב",
@@ -2595,7 +2577,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 141
+   "priority": 140
   },
   {
    "ref": "רמב\"ם על תמיד ב",
@@ -2612,7 +2594,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 142
+   "priority": 141
   },
   {
    "ref": "רמב\"ם תוקן לבית הבחירה ג,יח",
@@ -2629,7 +2611,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 143
+   "priority": 142
   },
   {
    "ref": "רמב\"ם תמידין ומוספין ב,ד–ו",
@@ -2646,7 +2628,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 144
+   "priority": 143
   },
   {
    "ref": "רמב\"ם תפילה ונשיאת כפיים יד",
@@ -2663,7 +2645,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 145
+   "priority": 144
   },
   {
    "ref": "שבועות טז,ב",
@@ -2680,7 +2662,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 146
+   "priority": 145
   },
   {
    "ref": "שבת כב,ב",
@@ -2697,7 +2679,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 147
+   "priority": 146
   },
   {
    "ref": "שמות כז,ב",
@@ -2714,7 +2696,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 148
+   "priority": 147
   },
   {
    "ref": "שמות כז,ג",
@@ -2731,7 +2713,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 149
+   "priority": 148
   },
   {
    "ref": "שמות כז,כא",
@@ -2748,7 +2730,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 150
+   "priority": 149
   },
   {
    "ref": "שמות ל,ב",
@@ -2765,7 +2747,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 151
+   "priority": 150
   },
   {
    "ref": "שמות לט,כט",
@@ -2782,7 +2764,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 152
+   "priority": 151
   },
   {
    "ref": "תמיד ג,ה",
@@ -2799,7 +2781,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%94",
    "blocking": false,
    "note": null,
-   "priority": 153
+   "priority": 152
   },
   {
    "ref": "תמיד ג,ח–רק",
@@ -2816,7 +2798,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 154
+   "priority": 153
   },
   {
    "ref": "תמיד ה,ג",
@@ -2833,7 +2815,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%94_%D7%92",
    "blocking": false,
    "note": null,
-   "priority": 155
+   "priority": 154
   },
   {
    "ref": "תמיד ה,ד–ו",
@@ -2850,7 +2832,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 156
+   "priority": 155
   },
   {
    "ref": "תמיד כו,א–כז",
@@ -2867,7 +2849,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 157
+   "priority": 156
   },
   {
    "ref": "תמיד כו,א–כח",
@@ -2884,7 +2866,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 158
+   "priority": 157
   },
   {
    "ref": "תמיד ז,ג",
@@ -2909,7 +2891,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%96_%D7%92",
    "blocking": false,
    "note": null,
-   "priority": 159
+   "priority": 158
   },
   {
    "ref": "מידות ב,ה",
@@ -2928,7 +2910,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
    "blocking": false,
    "note": null,
-   "priority": 160
+   "priority": 159
   },
   {
    "ref": "יומא כה,א",
@@ -2949,7 +2931,7 @@
    "url": "https://files.daf-yomi.com/files/klali/lehahamik/mahori/yoma-25.pdf",
    "blocking": false,
    "note": null,
-   "priority": 161
+   "priority": 160
   },
   {
    "ref": "תמיד א,ד",
@@ -2972,7 +2954,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90",
    "blocking": false,
    "note": null,
-   "priority": 162
+   "priority": 161
   },
   {
    "ref": "יומא כא,א",
@@ -2990,7 +2972,7 @@
    "url": "https://files.daf-yomi.com/files/klali/lehahamik/mahori/yoma-21.pdf",
    "blocking": false,
    "note": null,
-   "priority": 163
+   "priority": 162
   },
   {
    "ref": "מידות ג,ה",
@@ -3009,7 +2991,7 @@
    "url": "https://www.mishnah.org/?p=2669",
    "blocking": false,
    "note": null,
-   "priority": 164
+   "priority": 163
   },
   {
    "ref": "תמיד א,ג",
@@ -3029,7 +3011,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%A4%D7%A8%D7%A7_%D7%90",
    "blocking": false,
    "note": null,
-   "priority": 165
+   "priority": 164
   },
   {
    "ref": "תמיד ג,ט",
@@ -3048,7 +3030,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
    "blocking": false,
    "note": null,
-   "priority": 166
+   "priority": 165
   },
   {
    "ref": "תמיד ד,ג",
@@ -3068,7 +3050,7 @@
    "url": "https://he.chabad.org/library/article_cdo/aid/5465094",
    "blocking": false,
    "note": null,
-   "priority": 167
+   "priority": 166
   },
   {
    "ref": "יומא לג,א",
@@ -3087,7 +3069,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%99%D7%95%D7%9E%D7%90_%D7%9C%D7%92_%D7%90",
    "blocking": false,
    "note": "T-236 (9.12 לילה ח): לא אומת – ויקיטקסט, mishnah.org ו-he.chabad.org חסומים מן המכולה בסבב זה (curl: proxy 403 ל-he.wikisource.org; WebFetch: בקשת ההרשאה לא נענתה – סבב בלי צופה). לאמת בסבב שבו מיכאל מחובר.",
-   "priority": 168
+   "priority": 167
   },
   {
    "ref": "מידות א,ד",
@@ -3106,7 +3088,7 @@
    "url": "https://fgh.perseids.org/read/ancJewLit/mishnah/middot/p179204/1.4.1-1.4.25",
    "blocking": false,
    "note": null,
-   "priority": 169
+   "priority": 168
   },
   {
    "ref": "ערכין ב,ה",
@@ -3124,7 +3106,7 @@
    "url": "https://www.mishnah.org/learn/eruchin/2/5",
    "blocking": false,
    "note": null,
-   "priority": 170
+   "priority": 169
   },
   {
    "ref": "תמיד ג,ז",
@@ -3142,7 +3124,7 @@
    "url": "https://mishnah.org/?p=2631",
    "blocking": false,
    "note": null,
-   "priority": 171
+   "priority": 170
   },
   {
    "ref": "יומא כח,א",
@@ -3161,7 +3143,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%99%D7%95%D7%9E%D7%90_%D7%92_%D7%90",
    "blocking": false,
    "note": null,
-   "priority": 172
+   "priority": 171
   },
   {
    "ref": "יומא לט,ב",
@@ -3180,7 +3162,7 @@
    "url": "https://hadran.org.il/he/daf/yoma-39_he/",
    "blocking": false,
    "note": "לילה טז (T-372): לא אומת – ויקיטקסט חסום (WebFetch: הרשאה לא נענתה; curl: 000). לא לצטט ולא להביא מרחק.",
-   "priority": 173
+   "priority": 172
   },
   {
    "ref": "מידות א,ו",
@@ -3199,7 +3181,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%95",
    "blocking": false,
    "note": null,
-   "priority": 174
+   "priority": 173
   },
   {
    "ref": "מידות א,ז",
@@ -3217,7 +3199,7 @@
    "url": "https://mishnah.org/?p=2656",
    "blocking": false,
    "note": null,
-   "priority": 175
+   "priority": 174
   },
   {
    "ref": "תמיד ב,א–ה",
@@ -3236,7 +3218,7 @@
    "url": "https://mishnah.org/?p=2620",
    "blocking": false,
    "note": null,
-   "priority": 176
+   "priority": 175
   },
   {
    "ref": "תמיד ג,ח",
@@ -3255,7 +3237,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
    "blocking": false,
    "note": null,
-   "priority": 177
+   "priority": 176
   },
   {
    "ref": "תמיד ד,א",
@@ -3273,7 +3255,7 @@
    "url": "https://www.mishnah.org/?p=2634",
    "blocking": false,
    "note": null,
-   "priority": 178
+   "priority": 177
   },
   {
    "ref": "תמיד ה,א–ב",
@@ -3292,7 +3274,7 @@
    "url": "https://mishnah.org/?p=2637",
    "blocking": false,
    "note": null,
-   "priority": 179
+   "priority": 178
   },
   {
    "ref": "תמיד ה,ה",
@@ -3312,7 +3294,7 @@
    "url": "https://mishnah.org/?p=2641",
    "blocking": false,
    "note": "לילה יט: לא נמצא עמוד פתוח בחיפוש (mishnah.org/learn – PROVENANCE_REQUIRED). הלשון המקבילה ברמב\"ם ג,ה אומתה (\"לוקח מחתה של כסף ... ומערן לתוך מחתה של זהב\").",
-   "priority": 180
+   "priority": 179
   },
   {
    "ref": "במדבר י,י",
@@ -3330,7 +3312,7 @@
    "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Numbers&c=10&v=10",
    "blocking": false,
    "note": null,
-   "priority": 181
+   "priority": 180
   },
   {
    "ref": "יומא ב,ג",
@@ -3347,7 +3329,7 @@
    "url": "https://www.mishnah.org/?p=848",
    "blocking": false,
    "note": null,
-   "priority": 182
+   "priority": 181
   },
   {
    "ref": "יומא כ,ב",
@@ -3365,7 +3347,7 @@
    "url": "https://hadran.org.il/he/daf/yoma-20_he/",
    "blocking": false,
    "note": null,
-   "priority": 183
+   "priority": 182
   },
   {
    "ref": "מידות ג,ו",
@@ -3384,7 +3366,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%99%D7%93%D7%95%D7%AA_%D7%92_%D7%95",
    "blocking": false,
    "note": null,
-   "priority": 184
+   "priority": 183
   },
   {
    "ref": "מידות ד,א",
@@ -3404,7 +3386,7 @@
    "url": "https://www.mishnah.org/?p=2673",
    "blocking": false,
    "note": null,
-   "priority": 185
+   "priority": 184
   },
   {
    "ref": "ערכין ב,ג",
@@ -3423,7 +3405,7 @@
    "url": "https://www.mishnah.org/?p=2494",
    "blocking": false,
    "note": "T-348: אין צורך – ערכין ב,ג, ב,ה, ב,ו אומתו בלילה יג (T-342)",
-   "priority": 186
+   "priority": 185
   },
   {
    "ref": "ערכין יא,א",
@@ -3441,7 +3423,7 @@
    "url": "https://hadran.org.il/he/daf/arakhin-11_he/",
    "blocking": false,
    "note": null,
-   "priority": 187
+   "priority": 186
   },
   {
    "ref": "רמב\"ם כלי המקדש ג,ג",
@@ -3461,7 +3443,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=4%2F29%2F2027",
    "blocking": false,
    "note": "לילה יז (T-378): chabad.org ו-ויקיטקסט רמב\"ם – PROVENANCE_REQUIRED (בקשת הרשאה לא נענתה). מספר ההלכה אומת בלילה יג; הגמרא (ערכין יא,א) אומתה בלילה יז.",
-   "priority": 188
+   "priority": 187
   },
   {
    "ref": "תמיד ה,א",
@@ -3479,7 +3461,7 @@
    "url": "https://mishnah.org/?p=2637",
    "blocking": false,
    "note": null,
-   "priority": 189
+   "priority": 188
   },
   {
    "ref": "תמיד ו,ב–ג",
@@ -3498,7 +3480,7 @@
    "url": "https://mishnah.org/?p=2644",
    "blocking": false,
    "note": null,
-   "priority": 190
+   "priority": 189
   },
   {
    "ref": "תמיד ז,ב",
@@ -3517,7 +3499,7 @@
    "url": "https://www.mishnah.org/?p=2647",
    "blocking": false,
    "note": null,
-   "priority": 191
+   "priority": 190
   },
   {
    "ref": "ויקרא ו,ג",
@@ -3534,7 +3516,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%22%D7%92_%D7%95%D7%99%D7%A7%D7%A8%D7%90_%D7%95_%D7%92",
    "blocking": false,
    "note": null,
-   "priority": 192
+   "priority": 191
   },
   {
    "ref": "יומא ב,ה",
@@ -3551,7 +3533,7 @@
    "url": "https://www.mishnah.org/?p=850",
    "blocking": false,
    "note": "T-348 (לילה יד): לא נמצא בפרק ד של תמידין ומוספין (14 הלכות; אין בו צלוחית או מניין נושאי התמיד). המשנה, יומא ב,ה, אומתה בלילה יב. מקום ההלכה ברמב\"ם לא אותר. הצעה לבדוק: תמידין ומוספין ו (בחג ובשבת) או פרק ד הלכה ט (\"שני בזכי לבונה\") – לא אומת",
-   "priority": 193
+   "priority": 192
   },
   {
    "ref": "מידות ב,ג",
@@ -3569,7 +3551,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%91%D7%99%D7%90%D7%95%D7%A8:%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%A4%D7%A8%D7%A7_%D7%91",
    "blocking": false,
    "note": null,
-   "priority": 194
+   "priority": 193
   },
   {
    "ref": "מידות ג,ג",
@@ -3587,7 +3569,7 @@
    "url": "https://www.mishnah.org/?p=2667",
    "blocking": false,
    "note": null,
-   "priority": 195
+   "priority": 194
   },
   {
    "ref": "מידות ד,ב",
@@ -3606,7 +3588,7 @@
    "url": "https://mishnah.org/?p=2674",
    "blocking": false,
    "note": null,
-   "priority": 196
+   "priority": 195
   },
   {
    "ref": "סוטה ז,ו",
@@ -3624,7 +3606,7 @@
    "url": "https://www.mishnah.org/?p=1451",
    "blocking": false,
    "note": null,
-   "priority": 197
+   "priority": 196
   },
   {
    "ref": "רמב\"ם תמידין ומוספין ב,יב–יג",
@@ -3642,7 +3624,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F12%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 198
+   "priority": 197
   },
   {
    "ref": "רמב\"ם תמידין ומוספין ב,י–יב",
@@ -3660,7 +3642,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F12%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 199
+   "priority": 198
   },
   {
    "ref": "שקלים ו,ג",
@@ -3677,7 +3659,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%A9%D7%A7%D7%9C%D7%99%D7%9D_%D7%95_%D7%92",
    "blocking": false,
    "note": null,
-   "priority": 200
+   "priority": 199
   },
   {
    "ref": "תמיד ג,א",
@@ -3694,7 +3676,7 @@
    "url": "https://www.mishnah.org/?p=2625",
    "blocking": false,
    "note": null,
-   "priority": 201
+   "priority": 200
   },
   {
    "ref": "תמיד ג,ב",
@@ -3712,7 +3694,7 @@
    "url": "https://www.mishnah.org/?p=2626",
    "blocking": false,
    "note": null,
-   "priority": 202
+   "priority": 201
   },
   {
    "ref": "תמיד ג,ג–ד",
@@ -3730,7 +3712,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
    "blocking": false,
    "note": null,
-   "priority": 203
+   "priority": 202
   },
   {
    "ref": "תמיד ג,ו–ז",
@@ -3748,7 +3730,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%A8%D7%9E%D7%91%D7%9D",
    "blocking": false,
    "note": null,
-   "priority": 204
+   "priority": 203
   },
   {
    "ref": "תמיד ד,ב–ג",
@@ -3766,7 +3748,7 @@
    "url": "https://mishnah.org/?p=2635",
    "blocking": false,
    "note": null,
-   "priority": 205
+   "priority": 204
   },
   {
    "ref": "תמיד ה,ו",
@@ -3784,7 +3766,7 @@
    "url": "https://www.mishnah.org/?p=2642",
    "blocking": false,
    "note": null,
-   "priority": 206
+   "priority": 205
   },
   {
    "ref": "תמיד ו,א",
@@ -3802,7 +3784,7 @@
    "url": "https://www.mishnah.org/?p=2643",
    "blocking": false,
    "note": null,
-   "priority": 207
+   "priority": 206
   },
   {
    "ref": "במדבר י,ב",
@@ -3819,7 +3801,7 @@
    "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Beha'alotcha&e=18&s=1",
    "blocking": false,
    "note": null,
-   "priority": 208
+   "priority": 207
   },
   {
    "ref": "ברכות ד,א",
@@ -3836,7 +3818,7 @@
    "url": "https://www.mishnah.org/?p=32",
    "blocking": false,
    "note": null,
-   "priority": 209
+   "priority": 208
   },
   {
    "ref": "זבחים ו,ג",
@@ -3853,7 +3835,7 @@
    "url": "https://www.mishnah.org/?p=2252",
    "blocking": false,
    "note": null,
-   "priority": 210
+   "priority": 209
   },
   {
    "ref": "זבחים כא,ב",
@@ -3870,7 +3852,7 @@
    "url": "https://he.chabad.org/library/article_cdo/aid/5460298/jewish/page.htm",
    "blocking": false,
    "note": null,
-   "priority": 211
+   "priority": 210
   },
   {
    "ref": "יומא א,ח",
@@ -3887,7 +3869,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%99%D7%95%D7%9E%D7%90_%D7%90_%D7%97",
    "blocking": false,
    "note": null,
-   "priority": 212
+   "priority": 211
   },
   {
    "ref": "מידות א,ה",
@@ -3904,7 +3886,7 @@
    "url": "https://www.mishnah.org/?p=2654",
    "blocking": false,
    "note": null,
-   "priority": 213
+   "priority": 212
   },
   {
    "ref": "מידות א,ח",
@@ -3921,7 +3903,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%97",
    "blocking": false,
    "note": null,
-   "priority": 214
+   "priority": 213
   },
   {
    "ref": "מידות ג,א",
@@ -3938,7 +3920,7 @@
    "url": "https://www.mishnah.org/?p=2665",
    "blocking": false,
    "note": null,
-   "priority": 215
+   "priority": 214
   },
   {
    "ref": "סוכה ד,ט",
@@ -3955,7 +3937,7 @@
    "url": "https://mishnah.org/?p=942",
    "blocking": false,
    "note": null,
-   "priority": 216
+   "priority": 215
   },
   {
    "ref": "סוכה ה,ה",
@@ -3972,7 +3954,7 @@
    "url": "https://mishnah.org/?p=948",
    "blocking": false,
    "note": null,
-   "priority": 217
+   "priority": 216
   },
   {
    "ref": "רמב\"ם בית הבחירה ה,ד",
@@ -3989,7 +3971,7 @@
    "url": "https://he.chabad.org/dailystudy/rambam.asp?tdate=4%2F23%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 218
+   "priority": 217
   },
   {
    "ref": "רמב\"ם כלי המקדש ז,ה",
@@ -4006,7 +3988,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=5%2F3%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 219
+   "priority": 218
   },
   {
    "ref": "רמב\"ם תמידין ומוספין ג,ג",
@@ -4023,7 +4005,7 @@
    "url": "https://he.chabad.org/library/article_cdo/aid/7240/jewish/page.htm",
    "blocking": false,
    "note": null,
-   "priority": 220
+   "priority": 219
   },
   {
    "ref": "רמב\"ם תמידין ומוספין ו,ג–ד",
@@ -4034,6 +4016,23 @@
    },
    "files": {
     "entries/hatavat_hanerot.json": 1
+   },
+   "already_verified": true,
+   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
+   "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=6%2F16%2F2027",
+   "blocking": false,
+   "note": null,
+   "priority": 220
+  },
+  {
+   "ref": "רמב\"ם תמידין ומוספין ו,ד",
+   "group": "רמב\"ם תמידין ומוספין ו",
+   "count": 1,
+   "kinds": {
+    "לשון": 1
+   },
+   "files": {
+    "entries/kriat_shema_bamikdash.json": 1
    },
    "already_verified": true,
    "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",

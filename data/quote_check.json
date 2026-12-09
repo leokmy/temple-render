@@ -47,7 +47,7 @@
   "Zevachim"
  ],
  "summary": {
-  "אומת": 470,
+  "אומת": 478,
   "לא נמצא": 28,
   "פרשן – לא נבדק": 108,
   "אין מראה מקום מזוהה": 9,
@@ -59,7 +59,7 @@
  },
  "by_source": {
   "entries": {
-   "אומת": 276,
+   "אומת": 284,
    "לא נמצא": 18,
    "פרשן – לא נבדק": 107,
    "אין מראה מקום מזוהה": 5,
@@ -2197,6 +2197,19 @@
    }
   },
   {
+   "file": "entries/ketoret.json",
+   "path": "chain/8/quote_short",
+   "ref": "תמידין ומוספין ג,א; כלי המקדש ב,ג",
+   "quote": "מצות עשה להקטיר הקטרת על מזבח הזהב שבהיכל פעמים בכל יום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ג,א"
+   }
+  },
+  {
    "file": "entries/kevesh.json",
    "path": "chain/1/quote_short",
    "ref": "זבחים ו,ג",
@@ -2233,6 +2246,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.13?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "בית הבחירה ב,יג–יד"
+   }
+  },
+  {
+   "file": "entries/kevesh.json",
+   "path": "chain/8/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,יא",
+   "quote": "כל העולין למזבח עולין דרך ימין ומקיפין ויורדין דרך שמאל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,יא"
    }
   },
   {
@@ -2677,6 +2703,19 @@
    }
   },
   {
+   "file": "entries/kranot.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ב,יז",
+   "quote": "ארבע קרנות של מזבח ויסודו ורבועו מעכבין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ב,יז"
+   }
+  },
+  {
    "file": "entries/kriat_hagever.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"ג, שלח לך, מאמר לו, פסקה א (קעא:) – תרגום",
@@ -2827,6 +2866,19 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he",
     "version": "Kehati Mishna; Jerusalem, 2016",
     "matched_ref": "תמיד ה,א"
+   }
+  },
+  {
+   "file": "entries/kriat_shema_bamikdash.json",
+   "path": "chain/6/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ד; קריאת שמע (לא אומת)",
+   "quote": "והן פותחין וקורין אהבת עולם ועשרת הדברות ושמע והיה אם שמוע ויאמר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ד"
    }
   },
   {
@@ -3193,6 +3245,19 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.4?lang=he",
     "version": "Kehati Mishna; Jerusalem, 2016",
     "matched_ref": "תמיד ג,ד"
+   }
+  },
+  {
+   "file": "entries/lishkat_hatlaim.json",
+   "path": "chain/8/quote_short",
+   "ref": "תמידין ומוספין א,ט",
+   "quote": "אין פוחתין מששה טלאים המבקרין בלשכת הטלאים שבמקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין א,ט"
    }
   },
   {
@@ -4086,6 +4151,19 @@
     "url": "https://www.sefaria.org/Mishnah_Zevachim.6.3?lang=he",
     "version": "Kehati Mishna; Jerusalem, 2016",
     "matched_ref": "זבחים ו,ג"
+   }
+  },
+  {
+   "file": "entries/nisuch_hayayin.json",
+   "path": "chain/9/quote_short",
+   "ref": "תמידין ומוספין ו,ה–ז",
+   "quote": "ואחר החביתין מעלין את היין לנסוך ובשעת הנסוך אומרין הלוים השיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ה–ז"
    }
   },
   {
@@ -5468,6 +5546,19 @@
    }
   },
   {
+   "file": "entries/shulchan_hachalavim.json",
+   "path": "chain/5/quote_short",
+   "ref": "כלי המקדש ז,ה; תמידין ומוספין ו,ו",
+   "quote": "היו שני כהנים עומדין על שלחן החלבים ושתי חצוצרות בידן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ו"
+   }
+  },
+  {
    "file": "entries/shulchanot_hakevesh.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ד,ג",
@@ -5748,6 +5839,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ד,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_shachar.json",
+   "path": "chain/10/quote_short",
+   "ref": "תמידין ומוספין ו,א–ה",
+   "quote": "סדר עבודות התמידות בכל יום כך הוא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,א–ה"
    }
   },
   {
