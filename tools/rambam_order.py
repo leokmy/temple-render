@@ -126,18 +126,23 @@ def build(root):
     cur = [s['key'] for s in st]
     tgt = target_order(cur, cons)
     moved = [k for i, k in enumerate(tgt) if cur.index(k) != i]
+    # סוכן ב (לילה כא, T-450): סדר אביי אליבא דאבא שאול (יומא לג,א; יומא יד,ב) – הדעה האחרת, לטור השמאלי בדף:
+    # הטבת חמש הנרות לפני דם התמיד, כלומר לפני השחיטה והזריקה; שאר התחנות כסדר היעד.
+    abaye = list(tgt)
+    if 'hatava5' in abaye and 'shechita' in abaye and abaye.index('hatava5') > abaye.index('shechita'):
+        abaye.remove('hatava5'); abaye.insert(abaye.index('shechita'), 'hatava5')
     nf = len([i for i in issues if i['code'] != 'R0'])
     return {'tool': 'rambam_order', 'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
             'status': 'FAIL' if nf else ('WARN' if issues else 'PASS'),
             'summary': {'constraints': len(cons), 'violations': nf,
                         'by_src': {n: sum(1 for r in table if r['by_src'].get(n, {}).get('status') == 'FAIL') for n in srcs},
                         'unverified_refs': sum(1 for i in issues if i['code'] == 'R0')},
-            'sources': {n: v[0] for n, v in srcs.items()}, 'current_order': cur, 'target_order': tgt, 'moved': moved,
+            'sources': {n: v[0] for n, v in srcs.items()}, 'current_order': cur, 'target_order': tgt, 'moved': moved, 'abaye_order': abaye,
             'titles': {s['key']: s.get('title') for s in st}, 'show': {s['key']: bool(s.get('show')) for s in st},
             'table': table, 'issues': issues}
 
 
-PAGE = r'''<title>סדר הרמב"ם – תמיד של שחר</title>
+PAGE = r'''<title>סדר העבודה – אביי והרמב"ם</title>
 <meta name="claude:search" content="השוואה בין סדר התחנות בסרט על עבודת התמיד של שחר לבין סדר הרמב&quot;ם בהלכות תמידין ומוספין פרק ו. שני טורים זה מול זה עם תמונה לכל תחנה, התחנות שזזות מסומנות, וטבלת אילוצי סדר עם מראי מקום ותוצאת בדיקה לכל קובץ.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -176,9 +181,9 @@ footer{color:var(--mute);font-size:13px;margin-top:14px}
 @media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="band"><div class="wrap">
-<h1>סדר הרמב"ם – תמיד של שחר</h1>
+<h1>סדר העבודה – אביי והרמב"ם</h1>
 <p class="lede" id="lede"></p>
-<div class="cols"><section><h2>הסדר בסרט היום</h2><ol id="cur"></ol></section><section><h2>סדר היעד – רמב"ם תמידין ומוספין ו</h2><ol id="tgt"></ol></section></div>
+<div class="cols"><section><h2 id="curh">הסדר בסרט היום</h2><ol id="cur"></ol></section><section><h2 id="tgth">סדר היעד – רמב"ם תמידין ומוספין ו</h2><ol id="tgt"></ol></section></div>
 </div></div>
 <div class="band" style="padding-top:0"><div class="wrap">
 <h2>אילוצי הסדר ומקורותיהם</h2>
@@ -193,7 +198,12 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const S=D.summary,mv=new Set(D.moved);
 document.getElementById('lede').textContent=S.violations?`${S.violations} הפרות של סדר הרמב"ם בקובצי הפרויקט. התחנות שזזות בסדר היעד: ${D.moved.map(k=>D.titles[k]).join(', ')}. הדעה האחרת (סדר אביי) נשארת כהערה בערך ובקריינות.`:'כל קובצי הסרט כבר בסדר הרמב"ם.';
 const li=(k,i)=>{const im=D.thumbs[k];const t=!D.show[k];return `<li class="s${mv.has(k)?' mv':''}${t?' txt':''}"><b>${i+1}</b>${im?`<img alt="" src="${im}">`:`<span class="ph">${t?'טקסט בלבד':'אין פריים'}</span>`}<span>${E(D.titles[k]||k)}<small><bdi>${E(k)}</bdi>${t?' · טקסט בלבד – אין דם':''}${mv.has(k)?' · זזה':''}</small></span></li>`};
-document.getElementById('cur').innerHTML=D.current_order.map(li).join('');
+// T-450: כשהסרט כבר בסדר הרמב"ם – הטור הימני הוא סדר הרמב"ם (במודל ובסרט), והשמאלי – סדר אביי אליבא דאבא שאול (דעה אחרת)
+if(!S.violations&&D.abaye_order){mv.clear();D.abaye_order.forEach((k,i)=>{if(D.target_order[i]!==k)mv.add(k);});
+ document.getElementById('curh').textContent='סדר אביי אליבא דאבא שאול – יומא לג,א (דעה אחרת)';
+ document.getElementById('tgth').textContent='סדר הרמב"ם – תמידין ומוספין ו,א–ג (במודל ובסרט)';
+ document.getElementById('lede').textContent='הסרט והסיור הולכים בסדר הרמב"ם: שוחטים וזורקים, ואחר כך מטיבים את חמש הנרות (תמידין ומוספין ו,ג). לאביי, בסדר המערכה אליבא דאבא שאול, הטבת חמש הנרות קודמת לדם התמיד (יומא לג,א). התחנות שבזהב – מה שזז בין שני הסדרים. הזריקה – טקסט בלבד, בלי תמונה.';}
+document.getElementById('cur').innerHTML=(!S.violations&&D.abaye_order?D.abaye_order:D.current_order).map(li).join('');
 document.getElementById('tgt').innerHTML=D.target_order.map(li).join('');
 const srcs=Object.keys(D.sources);
 const cell=x=>!x||x.status==='n/a'?'<td class="N">—</td>':`<td class="${x.status==='PASS'?'P':'F'}">${x.status==='PASS'?'עבר':'הפרה'}${x.proxy?'<br><span class="ov">'+E(x.proxy)+'</span>':''}</td>`;

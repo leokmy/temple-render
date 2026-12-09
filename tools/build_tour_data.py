@@ -50,6 +50,16 @@ for _p in sorted(_glob.glob(os.path.join(R, 'shots', '*.json'))):
 # ברקאי: השוט b (אל הצופה שעל החומה המזרחית, T-400) – a מביט אל האופק ומסתיר את הצופה בסיור
 TOUR_SHOT = {'barkai': 'TF_09_barkai_b'}
 ENTRY_FALLBACK = {'moked': 'beit_hamoked', 'tlaim': 'beit_hamoked'}
+# גרסה 38 (לילה כא, T-449): תג "מחלוקת" בתחנת הטבת חמש הנרות – שני הסדרים בשורה אחת, "בהרחבה" לערך hatavat_hanerot,
+# וקישור לדף "סדר העבודה – אביי והרמב"ם" (T-450, tools/rambam_order.py). ההכרעה: data/decision_lamps_order.md (במחלוקת – הרמב"ם).
+RAMBAM_ORDER_URL = 'https://claude.ai/artifact/QBgPAUewEz4R1ycoXqjCJx'
+_HN = 'hatavat_hanerot' if 'hatavat_hanerot' in _BIDS else ('hatavat_haneirot' if 'hatavat_haneirot' in _BIDS else None)
+TOUR_DISP = {'hatava5': {k: v for k, v in dict(
+    tag='מחלוקת', q='מתי מטיבים את חמש הנרות?',
+    views=[dict(who='רמב"ם (במודל)', view='אחרי הזריקה', ref='רמב"ם תמידין ומוספין ו,ג', model=True),
+           dict(who='אביי אליבא דאבא שאול', view='לפני דם התמיד', ref='יומא לג,א; יומא יד,ב')],
+    why='במחלוקת – הרמב"ם (כחכמים); סדר אביי – דעה אחרת, בערך ובדף ההשוואה.', entry=_HN, page=RAMBAM_ORDER_URL,
+    page_title='סדר העבודה – אביי והרמב"ם').items() if v is not None}}
 st = []
 for s in ap['stations']:
     sh = shots.get(TOUR_SHOT.get(s['key']) or s.get('shot') or '')
@@ -57,6 +67,7 @@ for s in ap['stations']:
         n=s['n'], key=s['key'], title=s['title'], phase=s.get('phase'), what=s.get('what'), src=s.get('src'),
         entry=s.get('entry') or ENTRY_FALLBACK.get(s['key']), note=s.get('note'), more=s.get('more'), show=s.get('show'), text_only=s.get('text_only'),
         lr=s.get('lashon_refs'),  # גרסה 37 (T-424): מראי המקום שלשונם טרם אומתה (tools/lashon_refs.py); [] – "לשון המקורות אומתה"
+        disp=TOUR_DISP.get(s['key']),  # גרסה 38 (T-449): תג "מחלוקת" בכרטיס התחנה
         pos=s.get('pos'), cam=({'loc': sh['loc'], 'target': sh['target']} if sh else None)).items() if v is not None})
 json.dump(dict(title=ap['title'], model=ap['model'], lashon=ap['lashon'], order_source=ap['order_source'], stations=st),
           open(os.path.join(out, 'avoda_path.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -276,11 +287,23 @@ amy['entry'] = 'hishtachavaya' if 'hishtachavaya' in _BIDS else None
 json.dump(amy, open(os.path.join(out, 'am_yisrael.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('avoda clock', [x['phase'] for x in ck_['stations']].count('laila'), 'night stations; sound events', sm_['count'])
 
+# ---- גרסה 38 (לילה כא, T-432): "מן הסרט" – תמונה ממוזערת אחת לתחנה מן השוט שלה (רק פריים שעבר visual_qa; רק רינדורים שלנו)
+# וזמן התחנה בסרט (שעון t407). נבנה ב-tools/tour_film_thumbs.py → work/tour_film/film_thumbs.json; התמונות – film/NN.jpg בארטיפקט בלבד.
+FT = os.path.join(R, 'work', 'tour_film', 'film_thumbs.json')
+if os.path.exists(FT):
+    ft_ = json.load(open(FT, encoding='utf-8'))
+    _keys = {x['key'] for x in st}
+    ft_['stations'] = [x for x in ft_['stations'] if x['key'] in _keys and x['key'] != 'zrika']
+    assert not any(x['key'] == 'zrika' and x.get('img') for x in ft_['stations']), 'zrika must have no image'
+    json.dump(ft_, open(os.path.join(out, 'film_thumbs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print('film thumbs', sum(1 for x in ft_['stations'] if x.get('img')), '/', len(ft_['stations']))
+
 if HTML:
     html = open(HTML, encoding='utf-8').read()
     BLK = {'avodaPath': 'avoda_path.json', 'avodaTime': 'avoda_time.json', 'narrationTamid': 'narration_tamid.json',
            'filmChapters': 'film_chapters.json', 'payisRoles': 'payis_roles.json', 'routeTrack': 'route_track.json', 'figureCensus': 'figure_census.json',
            'avodaClock': 'avoda_clock.json', 'soundMap': 'sound_map.json', 'amYisrael': 'am_yisrael.json'}
+    if os.path.exists(os.path.join(out, 'film_thumbs.json')): BLK['filmThumbs'] = 'film_thumbs.json'  # גרסה 38
     def put(html, bid, txt):
         txt = txt.replace('</', '<\\/')
         pat = re.compile(r'(<script type="application/json" id="' + bid + r'">)(.*?)(</script>)', re.S)
