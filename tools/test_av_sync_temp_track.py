@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# בדיקות ל-temp_track.py (T-363) ול-av_sync_board.py (הממציא, לילה טו) על נתונים זעירים מסונתזים.
+# בדיקות ל-temp_track.py (T-363; T-369 – שכבת השיר, T8) ול-av_sync_board.py (הממציא, לילה טו) על נתונים זעירים מסונתזים.
 import os, sys, json, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp()
@@ -16,6 +16,7 @@ cues = {'cues': [
     {'id': 'B_magrefa', 't0': 1.5, 't1': 2.5, 'station': 's1', 'kind': 'קול עבודה', 'instrument': None, 'level': 5, 'label': 'מגריפה', 'duck_narration_db': -6},
     {'id': 'C_silence', 't0': 3.0, 't1': 4.5, 'station': 'shechita', 'kind': 'שקט', 'instrument': None, 'level': 0, 'label': 'שקט', 'duck_narration_db': 0},
     {'id': 'D_tziltzal', 't0': 4.6, 't1': 5.2, 'station': 's2', 'kind': 'כלי', 'instrument': 'צלצל', 'level': 4, 'label': 'צלצל', 'duck_narration_db': -6},
+    {'id': 'F_shir', 't0': 4.7, 't1': 5.9, 'station': 's2', 'kind': 'כלי', 'instrument': 'שיר', 'level': 4, 'label': 'שיר', 'duck_narration_db': -9},
     {'id': 'E_late', 't0': 5.5, 't1': 7.0, 'station': 's2', 'kind': 'כלי', 'instrument': 'חצוצרה', 'level': 4, 'label': 'תקיעה', 'duck_narration_db': -6}]}
 cf = os.path.join(T, 'cues.json'); json.dump(cues, open(cf, 'w'), ensure_ascii=False)
 sched = {'suggested_timing': {'schedule_after_retime': [
@@ -34,6 +35,18 @@ check('T1 המגריפה בזמנה', by[('B_magrefa', 'T1')]['status'] == 'PASS
 check('T1 הצלצל אחרי השקט בזמנו', by[('D_tziltzal', 'T1')]['status'] == 'PASS', by[('D_tziltzal', 'T1')])
 check('T2 שקט מלא בחלון השחיטה', by[('C_silence', 'T2')]['status'] == 'PASS', by[('C_silence', 'T2')])
 check('T7 תקיעה שנחתכת בסוף – WARN', by[('end', 'T7')]['status'] == 'WARN' and 'E_late' in by[('end', 'T7')]['cut'])
+t8 = by[('F_shir', 'T8')]
+check('T8 שכבות השיר: 12 קולות, 9 כינורות, 2 נבלים, צלצל אחד, בלי חליל', t8['status'] == 'PASS' and t8['counts']['קול'] == 12
+      and t8['counts']['כינור'] == 9 and t8['counts']['נבל'] == 2 and t8['tziltzal_total'] == 1 and t8['counts']['חליל'] == 0, t8)
+check('T8 הקולות מעל הכלים ב-6dB', abs(t8['voices_over_instruments_db'] - 6.0) < 0.5, t8)
+# חליל ביום חול – FAIL (ערכין ב,ג); צלצל שני – FAIL ("והצלצל לבד")
+bad = json.loads(json.dumps(cues)); bad['cues'].append({'id': 'G_chalil', 't0': 5.0, 't1': 5.6, 'station': 's2', 'kind': 'כלי',
+    'instrument': 'חליל', 'level': 3, 'label': 'חליל', 'duck_narration_db': 0})
+bad['cues'].append({'id': 'H_tziltzal2', 't0': 5.3, 't1': 5.6, 'station': 's2', 'kind': 'כלי', 'instrument': 'צלצל', 'level': 3, 'label': 'צלצל', 'duck_narration_db': 0})
+bf = os.path.join(T, 'bad.json'); json.dump(bad, open(bf, 'w'), ensure_ascii=False)
+r = run(os.path.join(ROOT, 'tools', 'temp_track.py'), '--cues', bf, '--out', os.path.join(T, 'tt_bad'), '--duration', '6')
+t8b = [c for c in json.load(open(os.path.join(T, 'tt_bad', 'report.json'), encoding='utf-8'))['checks'] if c['check'].startswith('T8')][0]
+check('T8 חליל וצלצל שני – FAIL וקוד 1', r.returncode == 1 and t8b['status'] == 'FAIL' and 'בלי חליל' in t8b['failed'] and 'צלצל אחד' in t8b['failed'], t8b)
 check('הנמכה נרשמה', any(e['id'] == 'B_magrefa' and e['db'] == -6 for e in rep['duck_envelope']))
 r = run(os.path.join(ROOT, 'tools', 'av_sync_board.py'), '--video', os.path.join(T, 'm.mp4'), '--cues', cf, '--schedule', sf,
         '--out', os.path.join(T, 'av'), '--no-png')
