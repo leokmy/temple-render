@@ -12,7 +12,8 @@
 #
 # בדיקות סדר (על שורות התכנית, לפי סדר הזמן):
 #   O1 מספרי התחנות עולים (סדר avoda_path = תמיד א–ז)
-#   O2 סדר המערכה של אביי (יומא לג,א – אומת): תגי abaye של התחנות המוצגות אינם יורדים
+#   O2 סדר המערכה של אביי (יומא לג,א – אומת): תגי abaye של התחנות המוצגות אינם יורדים – T-440: בהטבת חמש נרות כרמב"ם ו,ג
+#      (דם התמיד ← חמש נרות), ו-O3 אינו בודק את hatava5 מול סדר המשניות (O3_RAMBAM; INFO)
 #   O3 סדר המשנה: מראה המקום הראשון במסכת תמיד של כל תחנה (פרק,משנה) אינו יורד
 #   T1 רצף זמן: אין חור או חפיפה בין שורות (סבולת 0.05 ש')
 #   T2 סוף הסרט ≥ סוף רמז הקול האחרון + 1 ש' (T-403)
@@ -43,8 +44,11 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import lashon_audit as la  # noqa: E402
 import lashon_refs as lr   # noqa: E402
 
-ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'hatava5', 'dam_tamid', 'hatava2',
+# T-440 (לילה כ): סדר הרמב"ם (תמידין ומוספין ו,ג – "ואחר שזורקין… מטיב… חמש הנרות"; כרבנן ביומא יד,ב–טו,א): דם התמיד ← חמש נרות.
+# דעה אחרת – אבא שאול/אביי (יומא לג,א): חמש נרות ← דם התמיד. השם ABAYE נשמר לתאימות; data/decision_lamps_order.md
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'hatava2',
          'ketoret', 'evarim', 'mincha', 'chavitin', 'nesachim']
+O3_RAMBAM = {'hatava5': 'לפי רמב"ם תמידין ומוספין ו,ג – אחרי הזריקה (כרבנן ביומא יד,ב–טו,א); המשנה (תמיד ג,ט) כסדר אבא שאול/אביי (יומא לג,א)'}
 TEXT_ONLY_OK = {'zrika'}          # החלטת מיכאל: טקסט בלבד
 TOL_T, TOL_CUE = 0.05, 0.5
 TOL_NARR = 0.5
@@ -334,6 +338,9 @@ def build(root, timeline_rel=None, lashon_check=True):
     for k in seq:
         st = by_key.get(k, {})
         cm, ref = first_tamid((st.get('src') or []))
+        if k in O3_RAMBAM:   # T-440: הרמב"ם מכריע נגד סדר המשנה (אבא שאול) – לא נבדק מול סדר המשניות, INFO
+            flag('INFO', 'O3', 'סדר המשנה: %s (%s) – %s' % (k, ref, O3_RAMBAM[k]), k, st.get('n'))
+            continue
         if cm:
             if last and cm < last[0]:
                 flag('FAIL', 'O3', 'סדר המשנה הופר: %s (%s) אחרי %s (%s)' % (k, ref, last[1], last[2]))

@@ -1,6 +1,6 @@
 {
  "tool": "T-407/T-400/T-403 (סוכן א, לילה יח)",
- "note": "זמני התחנות המוצגות לפי narration_schedule_tamid_v1.json → suggested_timing (אחרי retime): כמו זמני הרמזים ב-sound_map_cues.json; לאנימטיק build_animatic --timeline … --no-intro | לילה יח: הכתות וברקאי בזמן שנגזר מן התחנה הבאה (רמזי הקול אינם זזים); השיר עד 186.91",
+ "note": "זמני התחנות המוצגות לפי narration_schedule_tamid_v1.json → suggested_timing (אחרי retime): כמו זמני הרמזים ב-sound_map_cues.json; לאנימטיק build_animatic --timeline … --no-intro | לילה יח: הכתות וברקאי בזמן שנגזר מן התחנה הבאה (רמזי הקול אינם זזים); השיר עד 186.91 | לילה כ (T-440): סדר הרמב\"ם – שחיטה 101.56–107.66 (כתובית הזריקה בסופה), הטבת חמש נרות 107.66–112.40",
  "film_seconds": 186.91,
  "stations": [
   {
@@ -65,13 +65,14 @@
    "key": "tlaim",
    "n": 10,
    "film_start": 66.31,
-   "film_end": 80.0
+   "film_end": 78.5
   },
   {
    "key": "shaar_heichal",
    "n": 11,
-   "film_start": 80.0,
-   "film_end": 96.18
+   "film_start": 78.5,
+   "film_end": 96.18,
+   "note": "T-429 (לילה כ): מתחיל ב-78.5 (במקום 80.0) – מקום לשלוש התקיעות לפתיחת השערים (סוכה ה,ה) אחרי המשפט הראשון; הלשכה נשארת עם 12.19 ש'"
   },
   {
    "key": "dishun_pnimi",
@@ -80,16 +81,18 @@
    "film_end": 101.56
   },
   {
-   "key": "hatava5",
+   "key": "shechita",
    "n": 13,
    "film_start": 101.56,
-   "film_end": 107.02
+   "film_end": 107.66,
+   "note": "T-440: מיד אחרי הדישון; בסופו (104.66–107.66) כתובית הזריקה – טקסט בלבד"
   },
   {
-   "key": "shechita",
-   "n": 14,
-   "film_start": 107.02,
-   "film_end": 112.4
+   "key": "hatava5",
+   "n": 15,
+   "film_start": 107.66,
+   "film_end": 112.4,
+   "note": "T-440: אחרי השחיטה והזריקה (רמב\"ם תמידין ומוספין ו,ג)"
   },
   {
    "key": "evarim_kevesh",

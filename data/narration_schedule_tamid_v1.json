@@ -217,7 +217,7 @@
    "end": 71.66,
    "window": [
     66.31,
-    80.0
+    78.5
    ],
    "shot": "TF_10_tlaim_a",
    "scene_time": "dawn",
@@ -235,9 +235,9 @@
    "end": 73.75,
    "window": [
     66.31,
-    80.0
+    78.5
    ],
-   "shot": "TF_10_tlaim_a",
+   "shot": "TF_10_tlaim_b",
    "scene_time": "dawn",
    "source": "תמיד ג,ד",
    "entry_id": "beit_hamoked",
@@ -249,17 +249,18 @@
    "sentence": 1,
    "text": "הזוכים בדישון המזבח הפנימי ובמנורה מקדימים, ושני מפתחות בידם.",
    "words": 9,
-   "start": 79.7,
-   "end": 83.61,
+   "start": 78.2,
+   "end": 82.11,
    "window": [
-    80.0,
+    78.5,
     96.18
    ],
    "shot": "TF_11_shaar_heichal_a",
    "scene_time": "morning",
    "source": "תמיד ג,ו",
    "entry_id": "shaar_haheichal",
-   "lag": 0
+   "lag": 0,
+   "pause_after": 1.75
   },
   {
    "station": 11,
@@ -267,10 +268,10 @@
    "sentence": 2,
    "text": "האחד נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
    "words": 12,
-   "start": 83.96,
-   "end": 89.18,
+   "start": 84.21,
+   "end": 89.43,
    "window": [
-    80.0,
+    78.5,
     96.18
    ],
    "shot": "TF_11_shaar_heichal_a",
@@ -285,10 +286,10 @@
    "sentence": 3,
    "text": "ולא היה השוחט שוחט עד ששומע קול השער הגדול שנפתח.",
    "words": 10,
-   "start": 89.53,
-   "end": 93.88,
+   "start": 89.78,
+   "end": 94.13,
    "window": [
-    80.0,
+    78.5,
     96.18
    ],
    "shot": "TF_11_shaar_heichal_b",
@@ -318,56 +319,56 @@
   },
   {
    "station": 13,
-   "key": "hatava5",
-   "sentence": 1,
-   "text": "ומי שזכה במנורה עומד על האבן שלפניה ומטיב חמישה נרות.",
-   "words": 10,
-   "start": 101.26,
-   "end": 105.61,
-   "window": [
-    101.56,
-    107.02
-   ],
-   "shot": "TF_13_hatava5_a",
-   "scene_time": "interior",
-   "source": "תמיד ג,ט; יומא לג,א (אביי)",
-   "entry_id": "menorah",
-   "lag": 0
-  },
-  {
-   "station": 14,
    "key": "shechita",
    "sentence": 1,
    "text": "של שחר היה נשחט על קרן צפונית מערבית, על טבעת שנייה.",
    "words": 11,
-   "start": 106.72,
-   "end": 111.5,
+   "start": 101.26,
+   "end": 106.04,
    "window": [
-    107.02,
-    112.4
+    101.56,
+    107.66
    ],
-   "shot": "TF_14_shechita_a",
+   "shot": "TF_13_shechita_a",
    "scene_time": "morning",
    "source": "תמיד ד,א",
    "entry_id": "beit_hamitbechayim",
    "lag": 0
   },
   {
-   "station": 15,
+   "station": 14,
    "key": "zrika",
    "sentence": 1,
    "text": "ואחריה – הזריקה, כמצוותה.",
    "words": 3,
-   "start": 112.1,
-   "end": 113.4,
+   "start": 106.39,
+   "end": 107.7,
    "window": [
-    112.4,
-    115.4
+    104.66,
+    107.66
    ],
-   "shot": "TF_16_evarim_kevesh_a",
+   "shot": "TF_13_shechita_b",
    "scene_time": "morning",
-   "source": "תמיד ד,א; יומא לג,א (אביי)",
+   "source": "תמיד ד,א; רמב\"ם תמידין ומוספין ו,ג",
    "entry_id": null,
+   "lag": 0.04
+  },
+  {
+   "station": 15,
+   "key": "hatava5",
+   "sentence": 1,
+   "text": "ואחר כך, מי שזכה במנורה מטיב חמישה נרות, ויוצא.",
+   "words": 9,
+   "start": 108.05,
+   "end": 111.96,
+   "window": [
+    107.66,
+    112.4
+   ],
+   "shot": "TF_15_hatava5_a",
+   "scene_time": "interior",
+   "source": "רמב\"ם תמידין ומוספין ו,ג; תמיד ג,ט",
+   "entry_id": "menorah",
    "lag": 0
   },
   {
@@ -376,13 +377,13 @@
    "sentence": 1,
    "text": "מפשיטים ומנתחים, ונותנים את האיברים מחצי הכבש ולמטה במערבו, ומולחים אותם.",
    "words": 11,
-   "start": 113.75,
-   "end": 118.54,
+   "start": 112.31,
+   "end": 117.09,
    "window": [
     112.4,
     119.44
    ],
-   "shot": "TF_16_evarim_kevesh_b",
+   "shot": "TF_16_evarim_kevesh_a",
    "scene_time": "morning",
    "source": "תמיד ד,ב; תמיד ד,ג",
    "entry_id": "kevesh",
@@ -644,8 +645,8 @@
  ],
  "suggested_timing": {
   "total_now": 186.91,
-  "total_suggested": 186.93,
-  "over": 0.02,
+  "total_suggested": 188.11,
+  "over": 1.2,
   "stations": [
    {
     "station": 1,
@@ -722,18 +723,18 @@
    {
     "station": 10,
     "key": "tlaim",
-    "film_seconds_now": 13.69,
-    "film_seconds_suggested": 13.69,
+    "film_seconds_now": 12.19,
+    "film_seconds_suggested": 12.19,
     "narrated": true,
     "narration_seconds": 8.34
    },
    {
     "station": 11,
     "key": "shaar_heichal",
-    "film_seconds_now": 16.18,
-    "film_seconds_suggested": 16.18,
+    "film_seconds_now": 17.68,
+    "film_seconds_suggested": 17.93,
     "narrated": true,
-    "narration_seconds": 16.18
+    "narration_seconds": 17.93
    },
    {
     "station": 12,
@@ -745,19 +746,19 @@
    },
    {
     "station": 13,
-    "key": "hatava5",
-    "film_seconds_now": 5.46,
-    "film_seconds_suggested": 5.46,
+    "key": "shechita",
+    "film_seconds_now": 6.1,
+    "film_seconds_suggested": 7.04,
     "narrated": true,
-    "narration_seconds": 4.95
+    "narration_seconds": 7.04
    },
    {
-    "station": 14,
-    "key": "shechita",
-    "film_seconds_now": 5.38,
-    "film_seconds_suggested": 5.38,
+    "station": 15,
+    "key": "hatava5",
+    "film_seconds_now": 4.74,
+    "film_seconds_suggested": 4.74,
     "narrated": true,
-    "narration_seconds": 5.38
+    "narration_seconds": 4.51
    },
    {
     "station": 16,
@@ -765,7 +766,7 @@
     "film_seconds_now": 7.04,
     "film_seconds_suggested": 7.04,
     "narrated": true,
-    "narration_seconds": 7.04
+    "narration_seconds": 5.38
    },
    {
     "station": 17,
@@ -1062,7 +1063,7 @@
     "end": 71.66,
     "window": [
      66.31,
-     80.0
+     78.5
     ],
     "shot": "TF_10_tlaim_a",
     "scene_time": "dawn",
@@ -1080,9 +1081,9 @@
     "end": 73.75,
     "window": [
      66.31,
-     80.0
+     78.5
     ],
-    "shot": "TF_10_tlaim_a",
+    "shot": "TF_10_tlaim_b",
     "scene_time": "dawn",
     "source": "תמיד ג,ד",
     "entry_id": "beit_hamoked",
@@ -1094,17 +1095,18 @@
     "sentence": 1,
     "text": "הזוכים בדישון המזבח הפנימי ובמנורה מקדימים, ושני מפתחות בידם.",
     "words": 9,
-    "start": 79.7,
-    "end": 83.61,
+    "start": 78.2,
+    "end": 82.11,
     "window": [
-     80.0,
-     96.18
+     78.5,
+     96.43
     ],
     "shot": "TF_11_shaar_heichal_a",
     "scene_time": "morning",
     "source": "תמיד ג,ו",
     "entry_id": "shaar_haheichal",
-    "lag": 0
+    "lag": 0,
+    "pause_after": 1.75
    },
    {
     "station": 11,
@@ -1112,11 +1114,11 @@
     "sentence": 2,
     "text": "האחד נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
     "words": 12,
-    "start": 83.96,
-    "end": 89.18,
+    "start": 84.21,
+    "end": 89.43,
     "window": [
-     80.0,
-     96.18
+     78.5,
+     96.43
     ],
     "shot": "TF_11_shaar_heichal_a",
     "scene_time": "morning",
@@ -1130,11 +1132,11 @@
     "sentence": 3,
     "text": "ולא היה השוחט שוחט עד ששומע קול השער הגדול שנפתח.",
     "words": 10,
-    "start": 89.53,
-    "end": 93.88,
+    "start": 89.78,
+    "end": 94.13,
     "window": [
-     80.0,
-     96.18
+     78.5,
+     96.43
     ],
     "shot": "TF_11_shaar_heichal_b",
     "scene_time": "morning",
@@ -1149,11 +1151,11 @@
     "sentence": 1,
     "text": "מי שזכה בדישון המזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.",
     "words": 11,
-    "start": 95.88,
-    "end": 100.66,
+    "start": 96.13,
+    "end": 100.91,
     "window": [
-     96.18,
-     101.56
+     96.43,
+     101.81
     ],
     "shot": "TF_12_dishun_pnimi_a",
     "scene_time": "interior",
@@ -1163,56 +1165,56 @@
    },
    {
     "station": 13,
-    "key": "hatava5",
-    "sentence": 1,
-    "text": "ומי שזכה במנורה עומד על האבן שלפניה ומטיב חמישה נרות.",
-    "words": 10,
-    "start": 101.26,
-    "end": 105.61,
-    "window": [
-     101.56,
-     107.02
-    ],
-    "shot": "TF_13_hatava5_a",
-    "scene_time": "interior",
-    "source": "תמיד ג,ט; יומא לג,א (אביי)",
-    "entry_id": "menorah",
-    "lag": 0
-   },
-   {
-    "station": 14,
     "key": "shechita",
     "sentence": 1,
     "text": "של שחר היה נשחט על קרן צפונית מערבית, על טבעת שנייה.",
     "words": 11,
-    "start": 106.72,
-    "end": 111.5,
+    "start": 101.51,
+    "end": 106.29,
     "window": [
-     107.02,
-     112.4
+     101.81,
+     108.85
     ],
-    "shot": "TF_14_shechita_a",
+    "shot": "TF_13_shechita_a",
     "scene_time": "morning",
     "source": "תמיד ד,א",
     "entry_id": "beit_hamitbechayim",
     "lag": 0
    },
    {
-    "station": 15,
+    "station": 14,
     "key": "zrika",
     "sentence": 1,
     "text": "ואחריה – הזריקה, כמצוותה.",
     "words": 3,
-    "start": 112.1,
-    "end": 113.4,
+    "start": 106.64,
+    "end": 107.95,
     "window": [
-     112.4,
-     115.4
+     105.39,
+     108.85
     ],
-    "shot": "TF_16_evarim_kevesh_a",
+    "shot": "TF_13_shechita_b",
     "scene_time": "morning",
-    "source": "תמיד ד,א; יומא לג,א (אביי)",
+    "source": "תמיד ד,א; רמב\"ם תמידין ומוספין ו,ג",
     "entry_id": null,
+    "lag": 0
+   },
+   {
+    "station": 15,
+    "key": "hatava5",
+    "sentence": 1,
+    "text": "ואחר כך, מי שזכה במנורה מטיב חמישה נרות, ויוצא.",
+    "words": 9,
+    "start": 108.55,
+    "end": 112.46,
+    "window": [
+     108.85,
+     113.59
+    ],
+    "shot": "TF_15_hatava5_a",
+    "scene_time": "interior",
+    "source": "רמב\"ם תמידין ומוספין ו,ג; תמיד ג,ט",
+    "entry_id": "menorah",
     "lag": 0
    },
    {
@@ -1221,13 +1223,13 @@
     "sentence": 1,
     "text": "מפשיטים ומנתחים, ונותנים את האיברים מחצי הכבש ולמטה במערבו, ומולחים אותם.",
     "words": 11,
-    "start": 113.75,
-    "end": 118.54,
+    "start": 113.29,
+    "end": 118.07,
     "window": [
-     112.4,
-     119.44
+     113.59,
+     120.63
     ],
-    "shot": "TF_16_evarim_kevesh_b",
+    "shot": "TF_16_evarim_kevesh_a",
     "scene_time": "morning",
     "source": "תמיד ד,ב; תמיד ד,ג",
     "entry_id": "kevesh",
@@ -1239,11 +1241,11 @@
     "sentence": 1,
     "text": "בלשכת הגזית מברכים ברכה אחת, וקוראים עשרת הדברים וקריאת שמע.",
     "words": 10,
-    "start": 119.14,
-    "end": 123.49,
+    "start": 120.33,
+    "end": 124.68,
     "window": [
-     119.44,
-     128.22
+     120.63,
+     129.41
     ],
     "shot": "TF_17_kriat_shema_a",
     "scene_time": "morning",
@@ -1257,11 +1259,11 @@
     "sentence": 2,
     "text": "ומפיסים שוב – חדשים לקטורת, ומי מעלה איברים למזבח.",
     "words": 8,
-    "start": 123.84,
-    "end": 127.32,
+    "start": 125.03,
+    "end": 128.51,
     "window": [
-     119.44,
-     128.22
+     120.63,
+     129.41
     ],
     "shot": "TF_17_kriat_shema_b",
     "scene_time": "morning",
@@ -1275,11 +1277,11 @@
     "sentence": 1,
     "text": "מי שזכה במחתה חותה גחלים בראש המזבח, ומערה אותן למחתה של זהב.",
     "words": 12,
-    "start": 127.92,
-    "end": 133.14,
+    "start": 129.11,
+    "end": 134.33,
     "window": [
-     128.22,
-     134.04
+     129.41,
+     135.23
     ],
     "shot": "TF_18_machta_a",
     "scene_time": "morning",
@@ -1293,11 +1295,11 @@
     "sentence": 1,
     "text": "בין האולם ולמזבח מטילים את המגריפה, ואין אדם שומע בירושלים קול חברו.",
     "words": 12,
-    "start": 133.74,
-    "end": 138.96,
+    "start": 134.93,
+    "end": 140.15,
     "window": [
-     134.04,
-     141.06
+     135.23,
+     142.25
     ],
     "shot": "TF_19_magrefa_a",
     "scene_time": "morning",
@@ -1312,11 +1314,11 @@
     "sentence": 1,
     "text": "עולים במעלות האולם, והזוכים בהיכל מקדימים לפניהם.",
     "words": 7,
-    "start": 140.76,
-    "end": 143.8,
+    "start": 141.95,
+    "end": 144.99,
     "window": [
-     141.06,
-     144.7
+     142.25,
+     145.89
     ],
     "shot": "TF_20_maalot_a",
     "scene_time": "morning",
@@ -1330,11 +1332,11 @@
     "sentence": 1,
     "text": "מי שזכה במנורה מטיב את שתי הנרות – מדשן את המזרחי, ומניח את המערבי דולק.",
     "words": 14,
-    "start": 144.4,
-    "end": 150.49,
+    "start": 145.59,
+    "end": 151.68,
     "window": [
-     144.7,
-     151.39
+     145.89,
+     152.58
     ],
     "shot": "TF_21_hatava2_a",
     "scene_time": "interior",
@@ -1348,11 +1350,11 @@
     "sentence": 1,
     "text": "העם פורשים, והמקטיר אינו מקטיר עד שהממונה אומר לו: הקטר.",
     "words": 10,
-    "start": 151.09,
-    "end": 155.44,
+    "start": 152.28,
+    "end": 156.63,
     "window": [
-     151.39,
-     156.34
+     152.58,
+     157.53
     ],
     "shot": "TF_22_ketoret_a",
     "scene_time": "interior",
@@ -1366,11 +1368,11 @@
     "sentence": 1,
     "text": "על מעלות האולם מברכים הכהנים את העם, ידיהם על גבי ראשיהם, ואת השם אומרים ככתבו.",
     "words": 15,
-    "start": 156.04,
-    "end": 162.56,
+    "start": 157.23,
+    "end": 163.75,
     "window": [
-     156.34,
-     163.46
+     157.53,
+     164.65
     ],
     "shot": "TF_23_birkat_kohanim_a",
     "scene_time": "morning",
@@ -1384,11 +1386,11 @@
     "sentence": 1,
     "text": "מי שזכו באיברים מעלים אותם למזבח, ואחריהם המנחה והחביתין.",
     "words": 9,
-    "start": 163.16,
-    "end": 167.07,
+    "start": 164.35,
+    "end": 168.26,
     "window": [
-     163.46,
-     167.97
+     164.65,
+     169.16
     ],
     "shot": "TF_24_evarim_mizbeach_a",
     "scene_time": "morning",
@@ -1402,11 +1404,11 @@
     "sentence": 1,
     "text": "עולה לנסכים וחוזר על עקביו, ושוחה לנסך.",
     "words": 7,
-    "start": 167.67,
-    "end": 170.71,
+    "start": 168.86,
+    "end": 171.9,
     "window": [
-     167.97,
-     174.57
+     169.16,
+     175.76
     ],
     "shot": "TF_25_nesachim_a",
     "scene_time": "morning",
@@ -1420,11 +1422,11 @@
     "sentence": 2,
     "text": "הסגן מניף, ובן ארזא מקיש בצלצל.",
     "words": 6,
-    "start": 171.06,
-    "end": 173.67,
+    "start": 172.25,
+    "end": 174.86,
     "window": [
-     167.97,
-     174.57
+     169.16,
+     175.76
     ],
     "shot": "TF_25_nesachim_b",
     "scene_time": "morning",
@@ -1438,11 +1440,11 @@
     "sentence": 1,
     "text": "והלויים מדברים בשיר; על כל פרק תקיעה, ועל כל תקיעה השתחוויה.",
     "words": 11,
-    "start": 174.27,
-    "end": 179.05,
+    "start": 175.46,
+    "end": 180.24,
     "window": [
-     174.57,
-     186.91
+     175.76,
+     188.1
     ],
     "shot": "TF_26_shir_a",
     "scene_time": "morning",
@@ -1456,11 +1458,11 @@
     "sentence": 2,
     "text": "ביום הראשון היו אומרים: לה' הארץ ומלואה.",
     "words": 7,
-    "start": 179.4,
-    "end": 182.45,
+    "start": 180.59,
+    "end": 183.64,
     "window": [
-     174.57,
-     186.91
+     175.76,
+     188.1
     ],
     "shot": "TF_26_shir_b",
     "scene_time": "morning",
@@ -1474,11 +1476,11 @@
     "sentence": 3,
     "text": "זהו סדר התמיד לעבודת בית אלוהינו.",
     "words": 6,
-    "start": 182.8,
-    "end": 185.4,
+    "start": 183.99,
+    "end": 186.59,
     "window": [
-     174.57,
-     186.91
+     175.76,
+     188.1
     ],
     "shot": "TF_26_shir_c",
     "scene_time": "morning",

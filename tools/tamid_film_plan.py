@@ -26,7 +26,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from drawlib import Checks, open_model, argv_get, model_version
 
-ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'hatava5', 'dam_tamid', 'hatava2', 'ketoret',
+# T-440 (לילה כ): סדר הרמב"ם (תמידין ומוספין ו,ג – "ואחר שזורקין… מטיב… חמש הנרות"; כרבנן ביומא יד,ב–טו,א): דם התמיד ← חמש נרות.
+# דעה אחרת – אבא שאול/אביי (יומא לג,א): חמש נרות ← דם התמיד. השם ABAYE נשמר לתאימות; data/decision_lamps_order.md
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'hatava2', 'ketoret',
          'evarim', 'mincha', 'chavitin', 'nesachim']
 TIME_ORDER = {'night': 0, 'dawn': 1, 'morning': 2, 'noon': 3, 'sunset': 4}
 RENDER_FIELDS = {'name', 'loc', 'target', 'lens', 'frame', 'exposure', 'scene_time', 'interior', 'fire_ok', 'hide', 'cut', 'clip_start',
@@ -153,7 +155,7 @@ def check_order(shots, stations, C, label='', plan=None):
                 if t not in tags: tags.append(t)
     idx = [ABAYE.index(t) for t in tags if t in ABAYE]
     ok = idx == sorted(idx)
-    C.flag('O2', pre + 'סדר המערכה של אביי (%d מתוך 12 שלבים בסרט)' % len(idx), ok, ' ← '.join(t for t in tags if t in ABAYE) if ok else 'סדר שגוי: %s' % tags,
+    C.flag('O2', pre + 'סדר המערכה – רמב"ם ו (אביי, ובהטבת חמש נרות – כרבנן; %d מתוך 12 שלבים בסרט)' % len(idx), ok, ' ← '.join(t for t in tags if t in ABAYE) if ok else 'סדר שגוי: %s' % tags,
            None, 'יומא לג,א')
     # חמש נרות ← דם התמיד ← שתי נרות ← קטורת
     key_first = {}
@@ -220,11 +222,11 @@ def check_lamps(plan, C):
     rows = [r for r in plan['rows'] if 'lamps_state' in r]
     seq = [order.index(r['lamps_state']) for r in rows]
     mono = all(a <= b for a, b in zip(seq, seq[1:]))
-    sh = [r['shot'] for r in rows if r['station_key'] == 'shechita' and r['lamps_state'] != '5of7']
+    sh = [r['shot'] for r in rows if r['station_key'] == 'shechita' and r['lamps_state'] != 'before']   # T-440: השחיטה לפני הטבת חמש (רמב"ם ו,ג)
     k2 = [r['shot'] for r in rows if r['station_key'] == 'ketoret' and r['lamps_state'] != '7of7']
     ok = bool(rows) and mono and not sh and not k2
-    C.flag('L1', 'מצב הנרות לפי סדר אביי (חמש ← דם התמיד ← שתיים ← קטורת)', ok,
-           '%d שוטים; בשחיטה 5/7, מן הקטורת 7/7' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
+    C.flag('L1', 'מצב הנרות לפי סדר הרמב"ם (דם התמיד ← חמש ← שתיים ← קטורת)', ok,
+           '%d שוטים; בשחיטה – לפני ההטבה (רמב"ם ו,ג), מן הקטורת 7/7' % len(rows) if ok else 'סדר: %s; שחיטה: %s; קטורת: %s' % (mono, sh, k2),
            None, 'יומא לג,א; תמיד ג,ט; ו,א (לא אומת)')
 
 

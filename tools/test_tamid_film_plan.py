@@ -49,11 +49,13 @@ case('"דם התמיד" בקריינות', lambda s, p: p['rows'][20].update(nar
 case('"הדם" בכתובית', lambda s, p: p['overlays'][0].update(text='זריקת הדם'), ['N-dam'])
 case('"קודם", "אדם", "דמות" – לא דם', lambda s, p: p['rows'][3]['card'].update(line='קודם לכן אדם בדמות'), [])
 case('שוט מאוחר לפני מוקדם (סדר תמיד)', lambda s, p: swap(s, 'TF_04_', 'TF_02_'), ['O1'])
-case('קטורת לפני הטבת חמש נרות (אביי)', lambda s, p: swap(s, 'TF_22_ketoret_a', 'TF_13_hatava5_a'), ['O1', 'O2', 'O3'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
-case('שחיטה לפני פתיחת השער', lambda s, p: swap(s, 'TF_14_shechita_a', 'TF_11_shaar_heichal_a'), ['O1', 'O4'])
+case('קטורת לפני הטבת חמש נרות (אביי)', lambda s, p: swap(s, 'TF_22_ketoret_a', 'TF_15_hatava5_a'), ['O1', 'O2', 'O3'])   # שוטי ההיכל בלי scene_time – O6 לא נוגע בהם
+case('שחיטה לפני פתיחת השער', lambda s, p: swap(s, 'TF_13_shechita_a', 'TF_11_shaar_heichal_a'), ['O1', 'O4'])
 def add_zrika(s, p):
-    i = next(k for k, x in enumerate(s) if x['name'] == 'TF_14_shechita_b'); s.insert(i + 1, dict(s[i], name='TF_15_zrika_a'))
+    i = next(k for k, x in enumerate(s) if x['name'] == 'TF_13_shechita_b'); s.insert(i + 1, dict(s[i], name='TF_14_zrika_a'))
 case('שוט לזריקה (אין דם)', add_zrika, ['O5'])
+# T-440 (לילה כ): סדר אביי (חמש נרות לפני השחיטה) – נגד הרמב"ם ו,ג – O1 ו-O2
+case('הטבת חמש נרות לפני השחיטה (סדר אביי, לא כרמב"ם)', lambda s, p: swap(s, 'TF_15_hatava5_a', 'TF_13_shechita_a'), ['O1'])   # O2 – רק בתכנית מלאה עם כתובית הזריקה
 case('לילה אחרי ברקאי', lambda s, p: s[-1].update(scene_time='night'), ['O6', 'O7'])
 case('שם כפול', lambda s, p: s[5].update(name=s[4]['name']), ['P1'])
 case('שדה לא מוכר ל-render_frames', lambda s, p: s[0].update(camera='x'), ['P2'])
@@ -88,7 +90,7 @@ n += 1
 shots_d, _ = make('dawn')
 if any(s.get('scene_time') == 'night' for s in shots_d): fails.append('--predawn dawn עדיין נותן לילה')
 n += 1
-heich = [s for s in shots if s['name'].split('_')[1] in ('12', '13', '21', '22')]
+heich = [s for s in shots if s['name'].split('_')[1] in ('12', '15', '21', '22')]   # T-440: הטבת חמש – תחנה 15
 if not heich or any(s.get('exposure') != -2.0 or 'scene_time' in s for s in heich): fails.append('שוטי ההיכל צריכים חשיפה ‎-2 בלי scene_time')
 # --check על האנימטיק הקיים – עובר
 n += 1

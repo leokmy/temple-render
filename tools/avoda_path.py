@@ -130,18 +130,19 @@ ST = [
       what='הזוכה בדישון מזבח הפנימי נכנס, נוטל את הטני ומניחו לפניו.',
       src=['תמיד ג,ט', 'יומא לג,א (אביי)'], entry='mizbach_hazahav',
       where=(mz[1][0] + 2.0, ctr(mz)[1], 30), zone='heichal', abaye=['dishun_pnimi']),
- dict(key='hatava5', title='הטבת חמש נרות', phase='קודם השחיטה', figure='none',
-      what='הזוכה במנורה נכנס ומטיב חמש נרות (לפי סדר אביי – קודם לדם התמיד).',
-      src=['יומא לג,א (אביי)', 'יומא יד,ב–טו,א', 'תמיד ג,ט', 'רמב"ם תמידין ומוספין ג (מספר ההלכה – לא אומת)'], entry='menorah',
-      where=(O['even'][1][0] + 0.8, ctr(men)[1], 30), zone='heichal', abaye=['hatava5'],
-      note='במשנה (תמיד ג,ט; ו,א) נזכר "שני נרות מזרחיים" ובברייתא בגמרא הטבה בשתי פעמים – ההכרעה כאן לפי סדר אביי ביומא לג,א.'),
- dict(key='shechita', title='שחיטת התמיד בבית המטבחיים', phase='משהאיר המזרח',
+ dict(key='shechita', title='שחיטת התמיד בבית המטבחיים', phase='בשעת פתיחת השער',
       what='התמיד של שחר נשחט על קרן צפונית מערבית על טבעת שניה. במודל ובסרט – רק המקום, בלי שחיטה ובלי דם.',
       src=['תמיד ד,א', 'רמב"ם תמידין ומוספין א (מספר ההלכה – לא אומת)'], entry='beit_hamitbechayim',
       where=(tab[0][0] + 3.0, tab[0][1] + 3.0, 40), zone='mitbach', note='"טבעת שניה" – השורה השנייה מן הדרום במקום הטבעות; הקרן הצפונית-מערבית – צד מערב (הנחת מודל).'),
  dict(key='zrika', title='זריקה – ציון טקסטואלי בלבד, לא מוצג', phase='משהאיר המזרח', show=False, text_only=True,
       what='שלב הזריקה נזכר כאן רק בשמו כדי לשמור על הסדר. אין לו מצלמה, דימוי או סימון בשרטוט (החלטת מיכאל: אין דם).',
-      src=['תמיד ד,א', 'יומא לג,א (אביי: דם התמיד)'], entry=None, where=None, zone=None, abaye=['dam_tamid']),
+      src=['תמיד ד,א', 'רמב"ם תמידין ומוספין ו,ג (אחריה – הטבת חמש נרות)'], entry=None, where=None, zone=None, abaye=['dam_tamid']),
+ # T-440 (לילה כ): הטבת חמש נרות אחרי הזריקה – רמב"ם תמידין ומוספין ו,ג (כרבנן, יומא יד,ב–טו,א); אביי/אבא שאול – דעה אחרת
+ dict(key='hatava5', title='הטבת חמש נרות', phase='אחר הזריקה', figure='none',
+      what='הזוכה במנורה מטיב חמש נרות, ויוצא מן ההיכל – אחר זריקת התמיד, כרמב"ם (תמידין ומוספין ו,ג).',
+      src=['רמב"ם תמידין ומוספין ו,ג', 'יומא יד,ב–טו,א', 'תמיד ג,ט', 'יומא לג,א (אביי – דעה אחרת: קודם לדם התמיד)'], entry='menorah',
+      where=(O['even'][1][0] + 0.8, ctr(men)[1], 30), zone='heichal', abaye=['hatava5'],
+      note='סדר הרמב"ם (ו,ג – "ואחר שזורקין… מטיב זה שבהיכל חמש הנרות"). דעה אחרת: אבא שאול וסדר אביי (יומא לג,א) – חמש נרות קודם לדם התמיד; וכן הטור או"ח מח. data/decision_lamps_order.md'),
  dict(key='evarim_kevesh', title='הפשט ונתוח – האברים על הכבש', phase='אחר השחיטה',
       what='מפשיטים ומנתחים, ונותנים את האברים על חצי הכבש ממטה במערבו ומולחים אותם.',
       src=['תמיד ד,ב–ג'], entry='kevesh', where=(kev[0][0] + 3.5, kev[0][1] + 8.0, 40), zone='kevesh'),
@@ -182,7 +183,9 @@ ST = [
       what='הלוים אומרים שיר על הדוכן; בכל פרק תוקעים ובכל תקיעה משתחוים.',
       src=['תמיד ז,ג', 'תמיד ז,ד (השיר שהיו אומרים)', 'ערכין ב,ו'], entry='duchan', where=(ctr(duc)[0], ctr(O['ezratIsr'])[1] - 6.0, 40), zone='duchan'),
 ]
-ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'hatava5', 'dam_tamid', 'hatava2', 'ketoret', 'evarim', 'mincha', 'chavitin', 'nesachim']
+# T-440 (לילה כ): סדר הרמב"ם (תמידין ומוספין ו,ג – "ואחר שזורקין… מטיב… חמש הנרות"; כרבנן ביומא יד,ב–טו,א): דם התמיד ← חמש נרות.
+# דעה אחרת – אבא שאול/אביי (יומא לג,א): חמש נרות ← דם התמיד. השם ABAYE נשמר לתאימות; data/decision_lamps_order.md
+ABAYE = ['maaracha_gdola', 'maaracha_ketoret', 'gizrei_etzim', 'dishun_pnimi', 'dam_tamid', 'hatava5', 'hatava2', 'ketoret', 'evarim', 'mincha', 'chavitin', 'nesachim']
 
 ZONES = dict(
     azara=lambda p: (in_box2(p, O['ezratKohanim']) or in_box2(p, O['ezratIsr'])) and not in_ulam(p) and not in_heichal(p) and not in_dvir(p),
@@ -212,9 +215,9 @@ for i, s in enumerate(ST, 1):
 seq = [t for s in ST for t in s.get('abaye', [])]
 idx = [seq.index(t) if t in seq else None for t in ABAYE]
 order_ok = None not in idx and idx == sorted(idx)
-C.flag('ABAYE', 'סדר המערכה של אביי נשמר (12 שלבים)', order_ok, ' ← '.join(ABAYE) if order_ok else 'סדר שגוי: %s' % seq, None, 'יומא לג,א')
+C.flag('ABAYE', 'סדר המערכה (רמב"ם ו; אביי – חוץ מהטבת חמש נרות) נשמר (12 שלבים)', order_ok, ' ← '.join(ABAYE) if order_ok else 'סדר שגוי: %s' % seq, None, 'יומא לג,א')
 k5, kd, k2, kk = [next(s['n'] for s in ST if t in s.get('abaye', [])) for t in ('hatava5', 'dam_tamid', 'hatava2', 'ketoret')]
-C.flag('MENORA', 'הטבת חמש נרות ← דם התמיד ← הטבת שתי נרות ← קטורת', k5 < kd < k2 < kk, 'תחנות %d ← %d ← %d ← %d' % (k5, kd, k2, kk), None, 'יומא לג,א; יומא יד,ב–טו,א')
+C.flag('MENORA', 'דם התמיד ← הטבת חמש נרות ← הטבת שתי נרות ← קטורת (רמב"ם ו,ג–ד)', kd < k5 < k2 < kk, 'תחנות %d ← %d ← %d ← %d' % (kd, k5, k2, kk), None, 'רמב"ם תמידין ומוספין ו,ג; יומא יד,ב–טו,א (רבנן); אביי – דעה אחרת')
 zr = next(s for s in ST if s['key'] == 'zrika')
 C.flag('NODAM', 'הזריקה – טקסט בלבד: אין מצלמה, אין דימוי, אין סימון בשרטוט', not zr['show'] and zr['where'] is None, 'show=%s, where=%s' % (zr['show'], zr['where']), None, 'החלטת מיכאל: אין דם')
 

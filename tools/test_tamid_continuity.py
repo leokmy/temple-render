@@ -89,7 +89,7 @@ check('תחנה מוצגת בלי מקור – FAIL', r['summary']['status'] == 
 pl = copy.deepcopy(PLAN); pl['rows'][1]['start'], pl['rows'][1]['end'], pl['rows'][2]['start'], pl['rows'][2]['end'] = 20, 30, 10, 20
 r = tc.build(mk(plan=pl))
 codes = {i['code'] for i in r['issues'] if i['severity'] == 'FAIL'}
-check('סדר שגוי – O1, O2 ו-O3', {'O1', 'O2', 'O3'} <= codes, codes)
+check('סדר שגוי – O1 ו-O2 (hatava5 אינה נבדקת מול סדר המשנה – T-440, INFO)', {'O1', 'O2'} <= codes and any(i['code'] == 'O3' and i['severity'] == 'INFO' for i in r['issues']), codes)
 
 # 4. פערים – WARN
 pl = copy.deepcopy(PLAN); del pl['rows'][1]

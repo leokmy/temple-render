@@ -71,6 +71,23 @@
    "duck_narration_db": 0
   },
   {
+   "id": "S03_shalom",
+   "t0": 23.56,
+   "t1": 24.36,
+   "station": "kitot",
+   "n": 3,
+   "kind": "דיבור",
+   "instrument": null,
+   "level": 2,
+   "label": "שתי הכתות נפגשות: \"שלום, הכל שלום\" – שני קולות רחוקים",
+   "source": "תמיד א,ג",
+   "wording": "אומת",
+   "design": false,
+   "jericho": false,
+   "in_narration": false,
+   "duck_narration_db": 0
+  },
+  {
    "id": "S04_kiyor_mayim",
    "t0": 24.11,
    "t1": 25.01,
@@ -87,23 +104,6 @@
    "in_narration": false,
    "duck_narration_db": 0,
    "timing_note": "T-416 (סוכן א, לילה יט): זז עם תחילת הכיור בשעון t407 (הכתות 18.59–24.11 גזרו את תחילת חלון הכיור – CARVE)"
-  },
-  {
-   "id": "S03_shalom",
-   "t0": 23.56,
-   "t1": 24.36,
-   "station": "kitot",
-   "n": 3,
-   "kind": "דיבור",
-   "instrument": null,
-   "level": 2,
-   "label": "שתי הכתות נפגשות: \"שלום, הכל שלום\" – שני קולות רחוקים",
-   "source": "תמיד א,ג",
-   "wording": "אומת",
-   "design": false,
-   "jericho": false,
-   "in_narration": false,
-   "duck_narration_db": 0
   },
   {
    "id": "S04_mochni",
@@ -191,24 +191,6 @@
    "duck_narration_db": 0
   },
   {
-   "id": "S10_tlaim",
-   "t0": 66.31,
-   "t1": 80.0,
-   "station": "tlaim",
-   "n": 10,
-   "kind": "קול עבודה",
-   "instrument": null,
-   "level": 1,
-   "label": "כלי כסף וזהב מלשכת הכלים; כוס של זהב",
-   "source": "עיצוב קול; תמיד ג,ד",
-   "wording": "אומת",
-   "design": true,
-   "jericho": false,
-   "in_narration": false,
-   "duck_narration_db": 0,
-   "timing_note": "T-416 (סוכן א, לילה יט): מתחיל עם לשכת הטלאים בשעון t407 (ברקאי 61.31–66.31 גזר את תחילת החלון – CARVE)"
-  },
-  {
    "id": "S09_barkai",
    "t0": 64.21,
    "t1": 65.21,
@@ -226,11 +208,29 @@
    "duck_narration_db": -6
   },
   {
+   "id": "S10_tlaim",
+   "t0": 66.31,
+   "t1": 78.5,
+   "station": "tlaim",
+   "n": 10,
+   "kind": "קול עבודה",
+   "instrument": null,
+   "level": 1,
+   "label": "כלי כסף וזהב מלשכת הכלים; כוס של זהב",
+   "source": "עיצוב קול; תמיד ג,ד",
+   "wording": "אומת",
+   "design": true,
+   "jericho": false,
+   "in_narration": false,
+   "duck_narration_db": 0,
+   "timing_note": "T-416 (סוכן א, לילה יט): מתחיל עם לשכת הטלאים בשעון t407 (ברקאי 61.31–66.31 גזר את תחילת החלון – CARVE)"
+  },
+  {
    "id": "S11_tekiot_ptichat_shearim",
-   "t0": 71.01,
-   "t1": 72.41,
-   "station": "barkai",
-   "n": 9,
+   "t0": 82.46,
+   "t1": 83.86,
+   "station": "shaar_heichal",
+   "n": 11,
    "kind": "כלי",
    "instrument": "חצוצרה",
    "level": 4,
@@ -240,12 +240,13 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "timing_note": "T-429 (סוכן א, לילה כ): בתחנת פתיחת השערים (11) – אחרי המשפט הראשון (\"ושני מפתחות בידם\", תמיד ג,ו), בפער pause_after 1.75 ש', לפני פתיחת השער הגדול; data/decision_s11.md"
   },
   {
    "id": "S11_shaar_gadol",
-   "t0": 93.88,
-   "t1": 95.68,
+   "t0": 94.13,
+   "t1": 95.93,
    "station": "shaar_heichal",
    "n": 11,
    "kind": "קול עבודה",
@@ -257,7 +258,8 @@
    "design": false,
    "jericho": true,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "timing_note": "T-429: אחרי המשפט השלישי (94.13) – השעון החדש של תחנה 11 (78.5–96.18)"
   },
   {
    "id": "S12_heichal_inside",
@@ -277,28 +279,11 @@
    "duck_narration_db": 0
   },
   {
-   "id": "S13_hatava",
-   "t0": 101.56,
-   "t1": 107.02,
-   "station": "hatava5",
-   "n": 13,
-   "kind": "אווירה",
-   "instrument": null,
-   "level": 1,
-   "label": "שקט ההיכל; נרות",
-   "source": "עיצוב קול",
-   "wording": null,
-   "design": true,
-   "jericho": false,
-   "in_narration": false,
-   "duck_narration_db": 0
-  },
-  {
    "id": "S14_shechita_silence",
-   "t0": 107.02,
-   "t1": 112.4,
+   "t0": 101.56,
+   "t1": 107.66,
    "station": "shechita",
-   "n": 14,
+   "n": 13,
    "kind": "שקט",
    "instrument": null,
    "level": 0,
@@ -308,14 +293,15 @@
    "design": true,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": 0
+   "duck_narration_db": 0,
+   "timing_note": "T-440 (לילה כ): סדר הרמב\"ם – שחיטה, זריקה (שקט), ואחר כך הטבת חמש נרות"
   },
   {
    "id": "S15_zrika_silence",
-   "t0": 112.4,
-   "t1": 115.4,
+   "t0": 104.66,
+   "t1": 107.66,
    "station": "zrika",
-   "n": 15,
+   "n": 14,
    "kind": "שקט",
    "instrument": null,
    "level": 0,
@@ -325,7 +311,26 @@
    "design": true,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": 0
+   "duck_narration_db": 0,
+   "timing_note": "T-440 (לילה כ): סדר הרמב\"ם – שחיטה, זריקה (שקט), ואחר כך הטבת חמש נרות"
+  },
+  {
+   "id": "S13_hatava",
+   "t0": 107.66,
+   "t1": 112.4,
+   "station": "hatava5",
+   "n": 15,
+   "kind": "אווירה",
+   "instrument": null,
+   "level": 1,
+   "label": "שקט ההיכל; נרות",
+   "source": "עיצוב קול",
+   "wording": null,
+   "design": true,
+   "jericho": false,
+   "in_narration": false,
+   "duck_narration_db": 0,
+   "timing_note": "T-440 (לילה כ): סדר הרמב\"ם – שחיטה, זריקה (שקט), ואחר כך הטבת חמש נרות"
   },
   {
    "id": "S16_evarim",
