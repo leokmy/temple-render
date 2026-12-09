@@ -262,16 +262,8 @@
   "kvashim_ketanim",
   "kevesh",
   "ama",
-  {
-   "id": "shitin",
-   "title": "השיתין",
-   "status": "מתוכנן"
-  },
-  {
-   "id": "sovev",
-   "title": "הסובב",
-   "status": "מתוכנן"
-  }
+  "shitin",
+  "sovev"
  ],
  "sources_checked": [
   {
