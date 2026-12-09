@@ -1,0 +1,50 @@
+[
+ {
+  "file": "TF_01_moked_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 80.4,
+  "clipped": 0.01,
+  "crushed": 1.4,
+  "std": 50.4,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_11_shaar_heichal_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 182.6,
+  "clipped": 0.05,
+  "crushed": 0.0,
+  "std": 60.8,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_24_evarim_mizbeach_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 116.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 53.4,
+  "levels": 55,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

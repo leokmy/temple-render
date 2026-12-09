@@ -1,0 +1,36 @@
+[
+ {
+  "file": "TF_04_kiyor1_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 38.1,
+  "clipped": 0.0,
+  "crushed": 3.6,
+  "std": 42.3,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 3.6%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "TF_17_kriat_shema_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 35.9,
+  "levels": 43,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

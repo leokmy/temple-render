@@ -1,0 +1,34 @@
+[
+ {
+  "file": "TF_02_payis1_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 43.9,
+  "clipped": 0.0,
+  "crushed": 0.7,
+  "std": 28.0,
+  "levels": 37,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_15_hatava5_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.8,
+  "clipped": 0.0,
+  "crushed": 0.07,
+  "std": 26.7,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

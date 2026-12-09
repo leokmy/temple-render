@@ -1,0 +1,50 @@
+[
+ {
+  "file": "TF_01_moked_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 118.4,
+  "clipped": 0.04,
+  "crushed": 0.0,
+  "std": 49.6,
+  "levels": 62,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_08_payis2_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 41.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 16.2,
+  "levels": 40,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_21_hatava2_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.3,
+  "clipped": 0.0,
+  "crushed": 0.11,
+  "std": 27.3,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

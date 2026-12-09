@@ -1,0 +1,34 @@
+[
+ {
+  "file": "TF_01_moked_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.2,
+  "clipped": 0.0,
+  "crushed": 0.91,
+  "std": 48.3,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_13_shechita_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 65.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 12.1,
+  "levels": 45,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

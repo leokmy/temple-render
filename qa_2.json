@@ -1,0 +1,50 @@
+[
+ {
+  "file": "TF_01_moked_a4.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 104.6,
+  "clipped": 0.04,
+  "crushed": 0.0,
+  "std": 47.2,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_10_tlaim_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 63.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.7,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_23_birkat_kohanim_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 46.8,
+  "levels": 57,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

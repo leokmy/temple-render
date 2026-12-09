@@ -1,0 +1,36 @@
+[
+ {
+  "file": "TF_03_kitot_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.0,
+  "clipped": 0.12,
+  "crushed": 7.41,
+  "std": 59.0,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 7.4%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "TF_16_evarim_kevesh_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.1,
+  "levels": 27,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
