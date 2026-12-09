@@ -80,7 +80,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 641,
+  "אומת": 642,
   "פרשן – לא נבדק": 31,
   "זוהר – ממלכת הזוהר": 87,
   "אומת (כתיב)": 119,
@@ -103,7 +103,7 @@
    "אין מראה מקום מזוהה": 2
   },
   "data/lashon_verified.json": {
-   "אומת": 228,
+   "אומת": 229,
    "אומת (כתיב)": 57,
    "פרשן – לא נבדק": 2,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -11389,6 +11389,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם תמידין ומוספין ב,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ו,ד/quote",
+   "ref": "רמב\"ם בית הבחירה ו,ד",
+   "quote": "ועולה משם לאולם בשתים עשרה מעלות. רום כל מעלה חצי אמה ושלחה חצי אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ו,ד"
    }
   }
  ]

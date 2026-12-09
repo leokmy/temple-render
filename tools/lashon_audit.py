@@ -218,7 +218,8 @@ FALLBACK_KEYS = ('ref', 'refs', 'src', 'source', 'sources', 'lashon_ref', 'lasho
 def scan(root, ver=None):
     items, fails = [], []
     data_files = sorted(glob.glob(os.path.join(root, 'data', '*.json')))
-    skip = {'lashon_verified.json', 'lashon_queue.json'}
+    # לילה כה (סוכן ג, T-399): גם דוחות נגזרים – הם מעתיקים את הקשר "לא אומת" מקבצים אחרים, ונספרו פעמיים
+    skip = {'lashon_verified.json', 'lashon_queue.json', 'lashon_unattributed.json', 'quote_check.json'}
     entry_files = sorted(f for f in glob.glob(os.path.join(root, 'entries', '*.json'))
                          if os.path.basename(f) not in ('bundle.json', 'schema.json'))
     for f in data_files + entry_files:
@@ -252,7 +253,7 @@ def scan(root, ver=None):
                                       'quote': (parent or {}).get('quote_short') or (parent or {}).get('quote'),
                                       'why': 'ערך בסטטוס "נבדק" מציג לשון מקור שסומנה "לא אומת"', 'context': it['context']})
                 items.append(it)
-    me = {'lashon_audit.py', 'test_lashon_audit.py', 'lashon_refs.py', 'tamid_continuity.py', 'test_tamid_continuity.py', 'continuity_strip.py'}  # כלי הבקרה עצמם
+    me = {'lashon_audit.py', 'test_lashon_audit.py', 'lashon_refs.py', 'verify_quote.py', 'test_verify_quote.py', 'fetch_texts.py', 'tamid_continuity.py', 'test_tamid_continuity.py', 'continuity_strip.py'}  # כלי הבקרה עצמם
     for f in sorted(glob.glob(os.path.join(root, 'tools', '*.py')) + glob.glob(os.path.join(root, 'tools', 'model_builds', '*.py'))):
         if os.path.basename(f) in me:
             continue
