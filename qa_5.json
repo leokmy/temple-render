@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V43_HEICHAL_nerot_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 69.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 36.6,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V43_leviim_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 91.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 54.3,
+  "levels": 59,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

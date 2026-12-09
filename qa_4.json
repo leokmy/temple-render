@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V43_HEICHAL_morning_menorah.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.4,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 32.8,
+  "levels": 63,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V43_duchan_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 93.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 52.7,
+  "levels": 60,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

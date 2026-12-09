@@ -1,0 +1,18 @@
+[
+ {
+  "file": "V43_gazit_north_ext.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 122.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 39.4,
+  "levels": 54,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "file": "V43_S04_004.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.3,
+  "clipped": 0.0,
+  "crushed": 1.19,
+  "std": 40.5,
+  "levels": 64,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V43_ULAM_full_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.0,
+  "clipped": 0.0,
+  "crushed": 0.27,
+  "std": 46.0,
+  "levels": 61,
+  "black_corners": [],
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
