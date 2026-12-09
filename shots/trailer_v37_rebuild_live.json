@@ -1,0 +1,13 @@
+{"note": "טריילר v37 – נבנה מעל v36 (סוכן א, לילה כט), חלונות 5.5 ו-50.5. 5.5: בית המוקד על מודל v56 (T-586 קפל הכסות על הראש; T-611 בגדי הקודש כנגד הראש; T-584 להבות בשיפוע; T-585 שוט נמוך) ← שתי הכיתות (V54_kitot_wide, T-562). 50.5: לאורך הפאה המזרחית מן הקרן הדרומית-מזרחית – בלי יסוד (T-576; מידות ג,א; רמב\"ם בית הבחירה ב,י) ← שני ספלי הכסף בראש המזבח בקרן הדרומית-מערבית (T-597; סוכה ד,ט; רמב\"ם תמידין ומוספין י,ז) ← השיר על הדוכן (K04). פריימים: ריצות 48379644767 (shots/v55_night29.json) ו-v56 (shots/v56_night29.json); V54_kitot_wide – 48371363074.",
+ "depth_dir": "work/v35/frames",
+ "shots": [
+  {"t0": 5.5, "note": "בית המוקד – הישנים והמדורה → שתי הכיתות", "clips": [
+    {"frame": "V56_moked_yeshenim_low", "move": "dolly_in", "fx": "dust,firelight", "w": 1.0, "seed": 31, "protect": "kohanim"},
+    {"frame": "V56_moked_medura_a", "move": "dolly_in", "fx": "dust,firelight", "w": 0.9, "seed": 32, "protect": "kohanim"},
+    {"frame": "V54_kitot_wide", "move": "crane_up", "fx": "dust", "torch": true, "torch_draw": false, "w": 1.2, "seed": 33, "protect": "", "avoda": "kitot",
+     "protect_note": "כמו v35/v36 (T-563 פתוחה): הכהנים מגבם/רחוקים, בלי פנים"}]},
+  {"t0": 50.5, "note": "הקרן בלא יסוד → הספלים → השיר", "clips": [
+    {"frame": "V55_keren_east_face", "move": "dolly_in", "fx": "dust,rays", "w": 0.9, "seed": 101, "caption": "וקרן דרומית מזרחית – לא היה לה יסוד · רמב\"ם בית הבחירה ב,י"},
+    {"frame": "V55_sfalim", "move": "dolly_in", "fx": "dust", "w": 0.9, "seed": 102, "caption": "ושני ספלים של כסף היו שם · סוכה ד,ט"},
+    {"image": "work/gpt/K04_duchan.png", "depth": "midas", "move": "dolly_out", "fx": "rays,dust,shake", "rays_src": [0.07, 0.02], "w": 1.0, "seed": 103}]}
+ ]}
