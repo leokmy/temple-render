@@ -138,5 +138,30 @@
    "Ohr Sameach on Mishneh Torah, Daily Offerings and Additional Offerings",
    "Steinsaltz on Mishneh Torah, Daily Offerings and Additional Offerings"
   ]
+ },
+ "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6": {
+  "base": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6",
+  "hits": [
+   "Lechem Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings 6:1:2"
+  ],
+  "commentaries": [
+   "Har HaMoriyah on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Kessef Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Mishneh LaMelech on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Steinsaltz on Mishneh Torah, Daily Offerings and Additional Offerings"
+  ]
+ },
+ "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8": {
+  "base": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+  "hits": [
+   "Lechem Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings 1:10:1"
+  ],
+  "commentaries": [
+   "Ben Aryeh on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Har HaMoriyah on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Kessef Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Mishneh LaMelech on Mishneh Torah, Daily Offerings and Additional Offerings",
+   "Ohr Sameach on Mishneh Torah, Daily Offerings and Additional Offerings"
+  ]
  }
 }
