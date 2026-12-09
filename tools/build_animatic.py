@@ -22,6 +22,11 @@ ap.add_argument('--vtt'); ap.add_argument('--reuse', action='store_true'); ap.ad
 # T-272: --insert <פריים>:<תחנה> – פריים לתחנה שבלי דימוי (למשל שתי הכתות, תחנה 3) – מוצג בחלון הכתובית שלה מעל השוט המארח
 ap.add_argument('--insert', action='append', default=[]); ap.add_argument('--plan')
 ap.add_argument('--subtitle', default='סדר העבודה – התחנות הראשונות, לפי מסכת תמיד'); ap.add_argument('--model', default='v38')
+# T-307: --board data/film_board_t108.json – אנימטיק הסרט המלא: כל סצנה במשך שבלוח (seconds), פריימים מן הלוח (נמצאים ב---frames,
+# רשימת תיקיות מופרדת בפסיק, חיפוש רקורסיבי; ברירת מחדל work/film_board/frames של film_board.py --fetch); כותרת סצנה BA Vilna ריווח 0.2;
+# --scene-video 11=<mp4> – סצנה שכולה סרטון קיים; --scene-frames 6א=a.jpg,b.jpg – פריימים חדשים לפני פריימי הלוח.
+ap.add_argument('--board'); ap.add_argument('--scene-video', action='append', default=[]); ap.add_argument('--scene-frames', action='append', default=[])
+ap.add_argument('--board-shot', type=float, default=7.0); ap.add_argument('--board-max', type=int, default=6)
 A = ap.parse_args()
 W, H, FPS, XF = 1280, 720, 25, 0.6
 O = os.path.splitext(A.out)[0] + '_parts'; os.makedirs(O, exist_ok=True)
@@ -66,6 +71,75 @@ def wrap(s, n=70):
     if len(s) <= n: return [s]
     cut = s.rfind(' ', 0, n); cut = cut if cut > 0 else n
     return [s[:cut], s[cut + 1:]][:2]
+
+if A.board:   # T-307: אנימטיק הסרט המלא לפי לוח הסרט (data/film_board_t108.json) – ראה board_mode למטה
+    import math, sys
+    B = json.load(open(A.board, encoding='utf-8'))
+    dirs = [d for d in (A.frames or 'work/film_board/frames').split(',') if d]
+    def find(fn):
+        if os.path.isabs(fn) and os.path.exists(fn): return fn
+        for d in dirs:
+            g = glob.glob(os.path.join(d, '**', os.path.basename(fn)), recursive=True)
+            if g: return sorted(g)[-1]
+        return None
+    VID = dict(s.split('=', 1) for s in A.scene_video)
+    EXTRA = {}
+    for s in A.scene_frames:
+        k, v = s.split('=', 1); EXTRA.setdefault(k, []).extend(v.split(','))
+    lut = f"lut3d=file='{LUT}'," if LUT else ''
+    segs, rep = [], []
+    text_img([(A.title, 60, 255, 0.2), (A.subtitle, 26, 220, 0.2), ('אנימטיק – מודל ' + A.model, 20, 180, 0.2)], O + '/b_intro.png', bottom=False)
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=4', '-loop', '1', '-i', O + '/b_intro.png',
+         '-filter_complex', '[1]format=rgba,fade=in:st=0.2:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '4', '-r', str(FPS), O + '/b00.mp4'])
+    segs.append((O + '/b00.mp4', 4.0))
+    for si, sc in enumerate(B['scenes'], 1):
+        sec = float(sc['seconds']); out = O + '/b%02d.mp4' % si
+        if sc['scene'] in VID:      # סצנה שכולה סרטון קיים (11 – אנימטיק התמיד)
+            if not (A.reuse and os.path.exists(out)):
+                run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', VID[sc['scene']], '-vf', f'scale={W}:{H}:flags=lanczos,fps={FPS},format=yuv420p',
+                     '-t', '%.3f' % sec, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', out])
+            dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout)
+            segs.append((out, dur)); rep.append(dict(scene=sc['scene'], title=sc['title'], seconds=round(dur, 2), video=os.path.basename(VID[sc['scene']]))); continue
+        cand = EXTRA.get(sc['scene'], []) + [f['file'] for f in sc['frames']]
+        fr = []
+        for c in cand:
+            p = find(c)
+            if p and p not in fr: fr.append(p)
+        k = max(1, min(len(fr), A.board_max, math.ceil(sec / A.board_shot)))
+        fr = fr[:k]
+        text_img([('%s. %s' % (sc['scene'], sc['title']), 34, 250, 0.2), (' · '.join(sc.get('sources', [])[:4]), 17, 210, 0.2)], O + '/bt%02d.png' % si, top=True, band_alpha=80)
+        rep.append(dict(scene=sc['scene'], title=sc['title'], seconds=sec, frames=[os.path.basename(f) for f in fr]))
+        if A.reuse and os.path.exists(out) and os.path.getsize(out) > 1000: segs.append((out, sec)); continue
+        if not fr:   # אין פריים – כרטיס כהה עם הכותרת
+            run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d={sec}', '-loop', '1', '-i', O + '/bt%02d.png' % si,
+                 '-filter_complex', '[1]format=rgba[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', str(sec), out]); segs.append((out, sec)); continue
+        d = (sec + (len(fr) - 1) * XF) / len(fr); n = int(d * FPS)
+        ins, fc = [], []
+        for j, p in enumerate(fr):
+            ins += ['-loop', '1', '-t', '%.3f' % d, '-i', p]
+            z0, dz, px = (1.0, 0.06, -24) if j % 2 == 0 else (1.06, -0.05, 24)
+            fc.append(f"[{j}]{lut}scale={int(W*1.5)}:{int(H*1.5)},zoompan=z='{z0}+{dz}*on/{n}':x='iw/2-(iw/zoom/2)+{px}*on/{n}':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},trim=duration={d:.3f},setpts=PTS-STARTPTS[c{j}]")
+        prev, t = 'c0', d
+        for j in range(1, len(fr)):
+            fc.append(f'[{prev}][c{j}]xfade=transition=fade:duration={XF}:offset={t - XF:.3f}[x{j}]'); prev = f'x{j}'; t += d - XF
+        ti = len(fr); ins += ['-loop', '1', '-t', '%.3f' % sec, '-i', O + '/bt%02d.png' % si]
+        fc.append(f'[{ti}]format=rgba,fade=in:st=0.4:d=0.6:alpha=1,fade=out:st={min(7.0, sec - 1.2):.2f}:d=0.8:alpha=1[tt];[{prev}][tt]overlay=shortest=1,format=yuv420p[v]')
+        run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[v]', '-t', '%.3f' % sec, '-r', str(FPS),
+             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', out])
+        segs.append((out, sec)); print('סצנה', sc['scene'], '%.1f ש\'' % sec, len(fr), 'פריימים', flush=True)
+    text_img([('סוף האנימטיק', 40, 240, 0.2), ('המידות לפי מסכת מידות, תמיד, יומא, זבחים והרמב"ם', 22, 210, 0.2)], O + '/b_end.png', bottom=False)
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0d0b09:s={W}x{H}:r={FPS}:d=4', '-loop', '1', '-i', O + '/b_end.png',
+         '-filter_complex', '[1]format=rgba,fade=in:st=0.3:d=0.6:alpha=1[t];[0][t]overlay=shortest=1,format=yuv420p', '-t', '4', '-r', str(FPS), O + '/b99.mp4'])
+    segs.append((O + '/b99.mp4', 4.0))
+    ins = sum([['-i', p] for p, _ in segs], []); fc = []; prev = '0:v'; t = segs[0][1]
+    for i in range(1, len(segs)):
+        fc.append(f'[{prev}][{i}:v]xfade=transition=fade:duration={XF}:offset={t - XF:.3f}[x{i}]'); prev = f'x{i}'; t = t - XF + segs[i][1]
+    fc.append(f'[{prev}]fade=out:st={t - 0.8:.3f}:d=0.8,format=yuv420p[vo]')
+    run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23',
+         '-movflags', '+faststart', A.out])
+    json.dump(dict(board=A.board, duration=round(t, 2), font=os.path.basename(FONT), lut=bool(LUT), scenes=rep), open(O + '/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('OK', A.out, os.path.getsize(A.out), 'bytes, %.1fs' % t, 'scenes', len(rep), 'font', os.path.basename(FONT), 'lut', bool(LUT))
+    sys.exit(0)
 
 D = json.load(open(A.stations, encoding='utf-8'))
 st = [s for s in D['stations'] if s.get('show')][:A.n]

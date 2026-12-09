@@ -2,7 +2,7 @@
  "tool": "film_board",
  "task": "T-108",
  "by": "הממציא (לילה ט, 9.12.2026)",
- "date": "2026-12-08 22:59 UTC",
+ "date": "2026-12-09 00:58 UTC",
  "target_seconds": 600,
  "total_seconds": 600.01,
  "note": "משך כל סצנה – הערכת מודל לפי קצב הקריינות, לא הלכה. הפריימים – מענפי frames/<run>; \"טרי\" = גרסת מודל ≥ min_version.",
@@ -11,8 +11,8 @@
    "scene": "1",
    "title": "הר הבית מבחוץ",
    "start": 6.0,
-   "end": 37.43,
-   "seconds": 31.43,
+   "end": 35.92,
+   "seconds": 29.92,
    "words": 50,
    "sources": [
     "מידות ב,א",
@@ -29,9 +29,9 @@
    "why": "v38 – בית המוקד על הכותל הצפוני נראה מהר הבית (מידות א,ו); v35b – קלף אופק רחוק",
    "frames": [
     {
-     "file": "V39_S01_0.2.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_S01_0.2.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -63,30 +63,39 @@
   {
    "scene": "2",
    "title": "הסורג והחיל",
-   "start": 37.43,
-   "end": 56.48,
-   "seconds": 19.05,
-   "words": 23,
+   "start": 35.92,
+   "end": 62.31,
+   "seconds": 26.39,
+   "words": 36,
    "sources": [
     "מידות ב,ג",
+    "רמב\"ם בית הבחירה ה,ג",
+    "ו,א",
     "כלים א,ח"
    ],
    "entry_ids": [
-    "har_habayit"
+    "soreg_vechel"
    ],
-   "coverage": "חסר",
-   "shots_needed": 3,
+   "coverage": "חלקי",
+   "shots_needed": 4,
    "fixed_from": null,
    "min_version": 28,
    "why": "v28 – רקע עתיק (T-099ג); אין עדיין שוט ייעודי לסורג ולחיל (מידות ב,ג)",
-   "frames": []
+   "frames": [
+    {
+     "file": "V43_S02_soreg_chel.jpg",
+     "run": "48192403948",
+     "version": 43,
+     "fresh": true
+    }
+   ]
   },
   {
    "scene": "3",
    "title": "עזרת הנשים",
-   "start": 56.48,
-   "end": 87.8,
-   "seconds": 31.32,
+   "start": 62.31,
+   "end": 92.13,
+   "seconds": 29.82,
    "words": 44,
    "sources": [
     "מידות ב,ה",
@@ -126,9 +135,9 @@
   {
    "scene": "4",
    "title": "חמש עשרה מעלות ושער ניקנור",
-   "start": 87.8,
-   "end": 116.47,
-   "seconds": 28.67,
+   "start": 92.13,
+   "end": 119.43,
+   "seconds": 27.3,
    "words": 44,
    "sources": [
     "מידות ב,ה",
@@ -139,15 +148,15 @@
     "shaar_nikanor"
    ],
    "coverage": "חלקי",
-   "shots_needed": 5,
+   "shots_needed": 4,
    "fixed_from": null,
    "min_version": 34,
    "why": "v34 – יישור המפלסים (T-210; רמב\"ם בית הבחירה ו,ב)",
    "frames": [
     {
-     "file": "V39_S04_004.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_S04_004.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -173,9 +182,9 @@
   {
    "scene": "5",
    "title": "עזרת ישראל ועזרת כהנים",
-   "start": 116.47,
-   "end": 143.35,
-   "seconds": 26.88,
+   "start": 119.43,
+   "end": 145.02,
+   "seconds": 25.59,
    "words": 40,
    "sources": [
     "מידות ה,א",
@@ -194,15 +203,15 @@
    "why": "v39 – תיקון חדירת הדמויות בדוכן (T-280, מידות ב,ו)",
    "frames": [
     {
-     "file": "V39_duchan_wide.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_duchan_wide.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_leviim_close.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_leviim_close.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -222,9 +231,9 @@
   {
    "scene": "6",
    "title": "המזבח",
-   "start": 143.35,
-   "end": 173.29,
-   "seconds": 29.94,
+   "start": 145.02,
+   "end": 173.53,
+   "seconds": 28.51,
    "words": 41,
    "sources": [
     "מידות ג,א",
@@ -246,15 +255,15 @@
    "why": "v34 – המזבח הוזז 12.5 אמה דרומה (T-212, M120–M123); v36 – סיד המזבח; v37 – האש הנפחית",
    "frames": [
     {
-     "file": "V39_S06_0.1.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_S06_0.1.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_altar_from_north.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_altar_from_north.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -280,9 +289,9 @@
   {
    "scene": "6א",
    "title": "הכבש והכבשים הקטנים",
-   "start": 173.29,
-   "end": 207.89,
-   "seconds": 34.6,
+   "start": 173.53,
+   "end": 206.47,
+   "seconds": 32.94,
    "words": 51,
    "sources": [
     "מידות ג,ג",
@@ -301,22 +310,22 @@
    "why": "v36 – שני הכבשים הקטנים (זבחים סב,ב); v41 – מקום צבירת הגחלים 3 טפחים מן הכבש (תמיד א,ד; M142)",
    "frames": [
     {
+     "file": "V43_K_kevesh.jpg",
+     "run": "48192403948",
+     "version": 43,
+     "fresh": true
+    },
+    {
+     "file": "V43_K_kevesh_close.jpg",
+     "run": "48192403948",
+     "version": 43,
+     "fresh": true
+    },
+    {
      "file": "T235_makom_hadeshen_night.jpg",
      "run": "48173106410",
      "version": 41,
      "fresh": true
-    },
-    {
-     "file": "V39_K_kevesh.jpg",
-     "run": "48158846340",
-     "version": 39,
-     "fresh": false
-    },
-    {
-     "file": "V39_K_kevesh_close.jpg",
-     "run": "48158846340",
-     "version": 39,
-     "fresh": false
     },
     {
      "file": "V36_kevesh_head_underside.jpg",
@@ -335,9 +344,9 @@
   {
    "scene": "7",
    "title": "בית המטבחיים והכיור",
-   "start": 207.89,
-   "end": 231.49,
-   "seconds": 23.6,
+   "start": 206.47,
+   "end": 228.94,
+   "seconds": 22.47,
    "words": 33,
    "sources": [
     "מידות ג,ה",
@@ -358,15 +367,15 @@
    "why": "v34 – הזזת המזבח והטבעות והננסין (T-212; מידות ה,ב)",
    "frames": [
     {
-     "file": "V39_kiyor_close.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_kiyor_close.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_kiyor.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_kiyor.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -386,9 +395,9 @@
   {
    "scene": "7א",
    "title": "לשכת הגזית",
-   "start": 231.49,
-   "end": 252.33,
-   "seconds": 20.84,
+   "start": 228.94,
+   "end": 248.79,
+   "seconds": 19.85,
    "words": 27,
    "sources": [
     "מידות ה,ד",
@@ -407,6 +416,12 @@
    "why": "v36 – לשכת הגזית חציה בקודש וחציה בחול, שני פתחים (יומא כה,א)",
    "frames": [
     {
+     "file": "V43_gazit_north_ext.jpg",
+     "run": "48192403948",
+     "version": 43,
+     "fresh": true
+    },
+    {
      "file": "V36_gazit_straddle_SW.jpg",
      "run": "48116142077",
      "version": 36,
@@ -417,21 +432,15 @@
      "run": "48116142077",
      "version": 36,
      "fresh": true
-    },
-    {
-     "file": "V36_gazit_kodesh_door.jpg",
-     "run": "48114837751",
-     "version": 36,
-     "fresh": true
     }
    ]
   },
   {
    "scene": "8",
    "title": "חזית האולם",
-   "start": 252.33,
-   "end": 286.4,
-   "seconds": 34.07,
+   "start": 248.79,
+   "end": 281.23,
+   "seconds": 32.44,
    "words": 50,
    "sources": [
     "מידות ג,ו",
@@ -449,15 +458,15 @@
    "why": "v37 – שיש GPT בכותלי הבית והאולם, פסי הזהב לכוחלא; ציפוי הזהב בחזית נשאר (החלטת מיכאל)",
    "frames": [
     {
-     "file": "V39_ULAM_full_a.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_ULAM_full_a.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_ULAM_full_b.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_ULAM_full_b.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -483,9 +492,9 @@
   {
    "scene": "9",
    "title": "ההיכל: השולחן, המנורה ומזבח הזהב",
-   "start": 286.4,
-   "end": 312.22,
-   "seconds": 25.82,
+   "start": 281.23,
+   "end": 305.81,
+   "seconds": 24.58,
    "words": 32,
    "sources": [
     "יומא לג,ב",
@@ -534,9 +543,9 @@
   {
    "scene": "10",
    "title": "הפרוכות וקודש הקדשים",
-   "start": 312.22,
-   "end": 341.32,
-   "seconds": 29.1,
+   "start": 305.81,
+   "end": 333.51,
+   "seconds": 27.7,
    "words": 39,
    "sources": [
     "יומא ה,א",
@@ -549,7 +558,7 @@
     "parochet"
    ],
    "coverage": "מלא",
-   "shots_needed": 5,
+   "shots_needed": 4,
    "fixed_from": null,
    "min_version": 35,
    "why": "v35 – חתך הפרוכות (T-214, יומא ה,א; M124)",
@@ -577,37 +586,21 @@
      "run": "48101327760",
      "version": 35,
      "fresh": true
-    },
-    {
-     "file": "S10_parochot_from_above.jpg",
-     "run": "48101327760",
-     "version": 35,
-     "fresh": true
     }
    ]
   },
   {
    "scene": "11",
    "title": "תמיד של שחר – מהלך העבודה",
-   "start": 341.32,
-   "end": 521.32,
+   "start": 333.51,
+   "end": 513.51,
    "seconds": 180.0,
-   "words": 57,
+   "words": 11,
    "sources": [
-    "תמיד א,ד",
-    "תמיד ג,ב",
-    "ג,ד",
-    "תמיד ג,ז",
-    "ג,ט",
-    "תמיד ו,ג",
-    "ז,ב",
-    "ז,ג"
+    "תמיד א,א–ז,ד"
    ],
    "entry_ids": [
-    "duchan",
-    "payis",
-    "shaar_haheichal",
-    "trumat_hadeshen"
+    "zman_hatamid"
    ],
    "coverage": "מלא",
    "shots_needed": 0,
@@ -638,9 +631,9 @@
   {
    "scene": "11א",
    "title": "ההיכל בבוקר: הטבת הנרות",
-   "start": 521.32,
-   "end": 552.22,
-   "seconds": 30.9,
+   "start": 513.51,
+   "end": 542.93,
+   "seconds": 29.42,
    "words": 43,
    "sources": [
     "רמב\"ם תמידין ומוספין ג,י",
@@ -661,15 +654,15 @@
    "why": "v37 – אור חם בשבעת הנרות (T-105; תמיד ג,ט; ו,א), בלי כהנים בהיכל",
    "frames": [
     {
-     "file": "V39_HEICHAL_morning_menorah.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_HEICHAL_morning_menorah.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_HEICHAL_nerot_close.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_HEICHAL_nerot_close.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -689,37 +682,42 @@
   {
    "scene": "12",
    "title": "שקיעה: האש ועמוד העשן",
-   "start": 552.22,
+   "start": 542.93,
    "end": 594.01,
-   "seconds": 41.79,
-   "words": 61,
+   "seconds": 51.08,
+   "words": 81,
    "sources": [
     "במדבר כח,ד",
     "ויקרא ו,ו",
     "יומא כא,ב",
     "אבות ה,ה",
+    "פסחים ה,א",
+    "רמב\"ם תמידין ומוספין א,ג",
+    "פסחים נט,א",
+    "שמות ל,ח",
     "אבות ה,כ"
    ],
    "entry_ids": [
     "maarachot",
-    "mizbeach"
+    "mizbeach",
+    "zman_hatamid"
    ],
    "coverage": "מלא",
-   "shots_needed": 6,
+   "shots_needed": 8,
    "fixed_from": null,
    "min_version": 37,
    "why": "v37 – אש נפחית ועמוד עשן ישר (אבות ה,ה; יומא כא,ב)",
    "frames": [
     {
-     "file": "V39_FIRE_smoke_wide_east.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_FIRE_smoke_wide_east.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
-     "file": "V39_FIRE_close_east.jpg",
-     "run": "48158846340",
-     "version": 39,
+     "file": "V43_FIRE_close_east.jpg",
+     "run": "48192403948",
+     "version": 43,
      "fresh": true
     },
     {
@@ -742,6 +740,18 @@
     },
     {
      "file": "FIRE_v37_smoke_from_floor.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_sunset_kevesh_v37.jpg",
+     "run": "48126194824",
+     "version": 37,
+     "fresh": true
+    },
+    {
+     "file": "FIRE_sunset_SE_v37.jpg",
      "run": "48126194824",
      "version": 37,
      "fresh": true

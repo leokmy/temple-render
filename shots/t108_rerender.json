@@ -76,40 +76,6 @@
   "_from": "S06_mizbeach_0.4 (trailer_keyframes.json, v31 < v37)"
  },
  {
-  "name": "T108_6a_K_kevesh",
-  "loc": [
-   -58.0,
-   -17.0,
-   21.0
-  ],
-  "target": [
-   -70.0,
-   7.5,
-   21.0
-  ],
-  "lens": 32,
-  "frame": 7000,
-  "src_shot": "V36_K_kevesh",
-  "_from": "V39_K_kevesh (trailer_v21.json, v39 < v41)"
- },
- {
-  "name": "T108_6a_K_kevesh_close",
-  "loc": [
-   -60.0,
-   -8.5,
-   19.5
-  ],
-  "target": [
-   -69.0,
-   5.5,
-   20.5
-  ],
-  "lens": 35,
-  "frame": 7000,
-  "src_shot": "V36_K_kevesh_close",
-  "_from": "V39_K_kevesh_close (trailer_v21.json, v39 < v41)"
- },
- {
   "name": "T108_6a_kevesh_head_underside",
   "loc": [
    -84,
