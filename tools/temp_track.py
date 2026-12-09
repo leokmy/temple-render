@@ -199,6 +199,9 @@ def main():
         muxed = {'path': a.mux_out, 'bytes': os.path.getsize(a.mux_out)}
         checks.append({'id': 'mux', 'check': 'T6 קובץ הווידאו עד 10MB', 'status': 'PASS' if muxed['bytes'] < 10e6 else 'FAIL', 'bytes': muxed['bytes']})
 
+    # T7: רמז שנמשך אחרי סוף הווידאו – ייחתך (למשל התקיעה השלישית של השיר)
+    cut = [c['id'] for c in cues if c['t1'] > total + 0.05 and c['kind'] != SILENCE_KIND]
+    checks.append({'id': 'end', 'check': 'T7 כל הרמזים בתוך אורך הווידאו', 'status': 'WARN' if cut else 'PASS', 'cut': cut, 'duration': round(total, 2)})
     fails = [c for c in checks if c['status'] == 'FAIL']
     rep = {'tool': 'temp_track', 'task': 'T-363', 'cues_file': os.path.relpath(a.cues, ROOT), 'duration': round(total, 2),
            'synth': 'ffmpeg lavfi בלבד (aevalsrc/anoisesrc) – בלי דגימות חיצוניות',

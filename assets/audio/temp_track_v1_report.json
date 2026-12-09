@@ -1,0 +1,494 @@
+{
+ "tool": "temp_track",
+ "task": "T-363",
+ "cues_file": "data/sound_map_cues.json",
+ "duration": 180.48,
+ "synth": "ffmpeg lavfi בלבד (aevalsrc/anoisesrc) – בלי דגימות חיצוניות",
+ "level_map_dbfs": {
+  "0": -90,
+  "1": -28,
+  "2": -21,
+  "3": -14,
+  "4": -9,
+  "5": -4
+ },
+ "narration": null,
+ "duck_envelope": [
+  {
+   "t0": 7.74,
+   "t1": 9.34,
+   "db": -6,
+   "id": "S02_kriat_hagever"
+  },
+  {
+   "t0": 18.59,
+   "t1": 19.19,
+   "db": -6,
+   "id": "S04_mochni"
+  },
+  {
+   "t0": 64.21,
+   "t1": 65.21,
+   "db": -6,
+   "id": "S09_barkai"
+  },
+  {
+   "t0": 80.0,
+   "t1": 82.4,
+   "db": -6,
+   "id": "S11_tekiot_ptichat_shearim"
+  },
+  {
+   "t0": 93.88,
+   "t1": 95.68,
+   "db": -6,
+   "id": "S11_shaar_gadol"
+  },
+  {
+   "t0": 137.56,
+   "t1": 139.16,
+   "db": -6,
+   "id": "S19_magrefa"
+  },
+  {
+   "t0": 153.74,
+   "t1": 160.86,
+   "db": -6,
+   "id": "S23_birkat_kohanim"
+  },
+  {
+   "t0": 159.96,
+   "t1": 160.96,
+   "db": -6,
+   "id": "S23_baruch_shem"
+  },
+  {
+   "t0": 165.37,
+   "t1": 167.57,
+   "db": -6,
+   "id": "S25_chatzotzrot_trt"
+  },
+  {
+   "t0": 168.96,
+   "t1": 169.86,
+   "db": -6,
+   "id": "S25_tziltzal"
+  },
+  {
+   "t0": 171.97,
+   "t1": 179.97,
+   "db": -9,
+   "id": "S26_shir"
+  },
+  {
+   "t0": 174.27,
+   "t1": 175.17,
+   "db": -6,
+   "id": "S26_tekiot_prakim#1"
+  },
+  {
+   "t0": 177.37,
+   "t1": 178.27,
+   "db": -6,
+   "id": "S26_tekiot_prakim#2"
+  },
+  {
+   "t0": 180.47,
+   "t1": 181.37,
+   "db": -6,
+   "id": "S26_tekiot_prakim#3"
+  }
+ ],
+ "summary": {
+  "PASS": 40,
+  "WARN": 0,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "checks": [
+  {
+   "id": "S01_moked_night",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 0.0,
+   "expected": 0.0,
+   "onset": 0.016,
+   "sound": "רחש אווירה",
+   "level_dbfs": -44.0
+  },
+  {
+   "id": "S02_kriat_hagever",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 7.74,
+   "expected": 7.74,
+   "onset": 7.741,
+   "sound": "קריאה (צליל קול)",
+   "level_dbfs": -22.6
+  },
+  {
+   "id": "S02_mi_shetaval",
+   "check": "בקריינות",
+   "status": "INFO",
+   "note": "הדיבור נמצא בנוסח הקריינות – אין שכבת סינתזה"
+  },
+  {
+   "id": "S03_avukot",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 18.59,
+   "expected": 18.59,
+   "onset": 18.608,
+   "sound": "רחש אווירה",
+   "level_dbfs": -43.9
+  },
+  {
+   "id": "S04_mochni",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 18.59,
+   "expected": 18.59,
+   "onset": 18.598,
+   "sound": "חריקת עץ (שער/מוכני)",
+   "level_dbfs": -24.4
+  },
+  {
+   "id": "S03_shalom",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 23.56,
+   "expected": 23.56,
+   "onset": 23.572,
+   "sound": "רחש קולות (דיבור)",
+   "level_dbfs": -35.2
+  },
+  {
+   "id": "S04_kiyor_mayim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 31.6,
+   "expected": 31.6,
+   "onset": 31.601,
+   "sound": "מים זורמים",
+   "level_dbfs": -36.8
+  },
+  {
+   "id": "S05_machta",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 36.55,
+   "expected": 36.55,
+   "onset": 36.553,
+   "sound": "גריפת גחלים/מתכת",
+   "level_dbfs": -33.4
+  },
+  {
+   "id": "S06_gechalim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 43.26,
+   "expected": 43.26,
+   "onset": 43.264,
+   "sound": "גריפת גחלים/מתכת",
+   "level_dbfs": -40.6
+  },
+  {
+   "id": "S07_etzim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 45.06,
+   "expected": 45.06,
+   "onset": 45.06,
+   "sound": "נקישות עץ",
+   "level_dbfs": -45.5
+  },
+  {
+   "id": "S08_bou_vehafisu",
+   "check": "בקריינות",
+   "status": "INFO",
+   "note": "הדיבור נמצא בנוסח הקריינות – אין שכבת סינתזה"
+  },
+  {
+   "id": "S10_tlaim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 61.31,
+   "expected": 61.31,
+   "onset": 61.315,
+   "sound": "רחש עבודה",
+   "level_dbfs": -44.1
+  },
+  {
+   "id": "S09_barkai",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 64.21,
+   "expected": 64.21,
+   "onset": 64.211,
+   "sound": "קריאה (צליל קול)",
+   "level_dbfs": -23.3
+  },
+  {
+   "id": "S11_tekiot_ptichat_shearim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 80.0,
+   "expected": 80.0,
+   "onset": 80.001,
+   "sound": "חצוצרה: תקיעה-תרועה-תקיעה",
+   "level_dbfs": -18.4
+  },
+  {
+   "id": "S11_shaar_gadol",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 93.88,
+   "expected": 93.88,
+   "onset": 93.891,
+   "sound": "חריקת עץ (שער/מוכני)",
+   "level_dbfs": -14.6
+  },
+  {
+   "id": "S12_heichal_inside",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 94.78,
+   "expected": 94.78,
+   "onset": 94.807,
+   "sound": "רחש אווירה",
+   "level_dbfs": -44.7
+  },
+  {
+   "id": "S13_hatava",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 100.16,
+   "expected": 100.16,
+   "onset": 100.177,
+   "sound": "רחש אווירה",
+   "level_dbfs": -43.2
+  },
+  {
+   "id": "S16_evarim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 111.0,
+   "expected": 113.9,
+   "onset": 113.915,
+   "sound": "רחש אווירה",
+   "level_dbfs": -46.3
+  },
+  {
+   "id": "S17_shema",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 118.04,
+   "expected": 118.04,
+   "onset": 118.05,
+   "sound": "רחש קולות (דיבור)",
+   "level_dbfs": -37.6
+  },
+  {
+   "id": "S18_machta_zahav",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 131.74,
+   "expected": 131.74,
+   "onset": 131.743,
+   "sound": "גריפת גחלים/מתכת",
+   "level_dbfs": -33.0
+  },
+  {
+   "id": "S19_magrefa",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 137.56,
+   "expected": 137.56,
+   "onset": 137.561,
+   "sound": "חבטה עמוקה (מגריפה)",
+   "level_dbfs": -18.4
+  },
+  {
+   "id": "S20_maalot",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 138.46,
+   "expected": 138.46,
+   "onset": 138.48,
+   "sound": "רחש אווירה",
+   "level_dbfs": -43.7
+  },
+  {
+   "id": "S19_ratzim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 139.16,
+   "expected": 139.16,
+   "onset": 139.173,
+   "sound": "רחש אווירה",
+   "level_dbfs": -36.9
+  },
+  {
+   "id": "S21_hatava2",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 142.1,
+   "expected": 142.1,
+   "onset": 142.117,
+   "sound": "רחש אווירה",
+   "level_dbfs": -43.3
+  },
+  {
+   "id": "S23_birkat_kohanim",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 153.74,
+   "expected": 153.74,
+   "onset": 153.759,
+   "sound": "רחש קולות (דיבור)",
+   "level_dbfs": -31.5
+  },
+  {
+   "id": "S23_baruch_shem",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 159.96,
+   "expected": 159.96,
+   "onset": 159.973,
+   "sound": "רחש קולות (דיבור)",
+   "level_dbfs": -29.8
+  },
+  {
+   "id": "S24_esh",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 160.86,
+   "expected": 160.86,
+   "onset": 160.881,
+   "sound": "רחש אווירה",
+   "level_dbfs": -37.8
+  },
+  {
+   "id": "S25_chatzotzrot_trt",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 165.37,
+   "expected": 165.37,
+   "onset": 165.371,
+   "sound": "חצוצרה: תקיעה-תרועה-תקיעה",
+   "level_dbfs": -18.5
+  },
+  {
+   "id": "S25_tziltzal",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 168.96,
+   "expected": 168.96,
+   "onset": 168.96,
+   "sound": "צלצול מתכת (צלצל)",
+   "level_dbfs": -26.7
+  },
+  {
+   "id": "S26_shir",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 171.97,
+   "expected": 171.97,
+   "onset": 171.982,
+   "sound": "אקורד קולות (שיר)",
+   "level_dbfs": -23.2
+  },
+  {
+   "id": "S26_tekiot_prakim#1",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 174.27,
+   "expected": 174.27,
+   "onset": 174.271,
+   "sound": "תקיעה ארוכה",
+   "level_dbfs": -18.4
+  },
+  {
+   "id": "S26_tekiot_prakim#2",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 177.37,
+   "expected": 177.37,
+   "onset": 177.371,
+   "sound": "תקיעה ארוכה",
+   "level_dbfs": -18.4
+  },
+  {
+   "id": "S26_tekiot_prakim#3",
+   "check": "T1 תחילת הצליל בזמנו",
+   "status": "PASS",
+   "t0": 180.47,
+   "expected": 180.47,
+   "onset": 180.47,
+   "sound": "תקיעה ארוכה",
+   "level_dbfs": -34.8
+  },
+  {
+   "id": "S14_shechita_silence",
+   "check": "T2 שקט מלא (אין דם; פרישה; סודרין)",
+   "status": "PASS",
+   "mix_dbfs": -120.0
+  },
+  {
+   "id": "S15_zrika_silence",
+   "check": "T2 שקט מלא (אין דם; פרישה; סודרין)",
+   "status": "PASS",
+   "mix_dbfs": -120.0
+  },
+  {
+   "id": "S22_prisha",
+   "check": "T2 שקט מלא (אין דם; פרישה; סודרין)",
+   "status": "PASS",
+   "mix_dbfs": -120.0
+  },
+  {
+   "id": "S25_sudarin",
+   "check": "T2 שקט מלא (אין דם; פרישה; סודרין)",
+   "status": "PASS",
+   "mix_dbfs": -120.0
+  },
+  {
+   "id": "mix",
+   "check": "T3 שיא המיקס מתחת ל-‎-1 dBFS",
+   "status": "PASS",
+   "peak": 0.505
+  },
+  {
+   "id": "S11_shaar_gadol",
+   "check": "T4 קול חזק בולט",
+   "status": "PASS",
+   "mix_dbfs": -13.6
+  },
+  {
+   "id": "S19_magrefa",
+   "check": "T4 קול חזק בולט",
+   "status": "PASS",
+   "mix_dbfs": -17.3
+  },
+  {
+   "id": "order",
+   "check": "T5 צלצל ושיר רק מן הניסוך (תמיד ז,ג)",
+   "status": "PASS",
+   "early": []
+  },
+  {
+   "id": "mux",
+   "check": "T6 קובץ הווידאו עד 10MB",
+   "status": "PASS",
+   "bytes": 7428210
+  }
+ ],
+ "outputs": {
+  "wav": "work/temp_track/temp_track.wav",
+  "m4a": "work/temp_track/temp_track.m4a",
+  "video": {
+   "path": "/tmp/claude-0/-home-claude-temple-render/514aa74d-4d3b-5570-9259-a6e9dda381c7/scratchpad/T-363_tamid_animatic_temp_track_v1.mp4",
+   "bytes": 7428210
+  }
+ }
+}
