@@ -91,14 +91,32 @@ for s in ST:
 # ---- לשון המקורות: מה שאומת מול מקור פתוח – data/lashon_verified.json (T-222, 8.12.2026) ----
 _LV = os.path.join(ROOT, 'data', 'lashon_verified.json')
 LV = json.load(open(_LV, encoding='utf-8'))['refs'] if os.path.exists(_LV) else {}
+# T-399 (סוכן ג, לילה כד): טווח (תמיד ב,א–ה) ומראה מקום בנוסח אחר – לפי lashon_audit.verified_key, כמו lashon_refs,
+# כדי שהתחנה לא תסומן "לא אומת" כשהלשון כבר אומתה (lashon_audit "לסנכרן").
+try:
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import lashon_audit as _la
+    _VER = _la.load_verified(_LV)[0] if os.path.exists(_LV) else {}
+except Exception:
+    _la, _VER = None, {}
+def _vkeys(r):
+    if _la is None: return []
+    out = []
+    for _, _, ref, _ in _la.find_refs(_la.norm(r)) or []:
+        k = _la.verified_key(ref, _VER)
+        if not k: return []
+        out += [x.strip() for x in k.split(' + ')]
+    return out
 def lashon_of(src):
-    ok, no = [], []
+    ok, no, keys = [], [], []
     for r in src:
         base = r.split(' (')[0].strip()
-        (ok if base in LV else no).append(base if base in LV else r)
+        if base in LV: ok.append(base); keys.append(base); continue
+        vk = [k for k in _vkeys(base) if k in LV]
+        if vk: ok.append(base); keys += [k for k in vk if k not in keys]
+        else: no.append(r)
     if not ok: return 'לא אומת', []
     txt = 'אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
-    return txt, [dict(ref=k, quote=LV[k]['quote'], url=LV[k]['url']) for k in ok]
+    return txt, [dict(ref=k, quote=LV[k]['quote'], url=LV[k]['url']) for k in keys if LV[k].get('quote') and LV[k].get('url')]
 for an in ANCHORS:
     an['lashon'], an['lashon_src'] = lashon_of(an['src'])
 
