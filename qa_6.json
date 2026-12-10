@@ -1,0 +1,45 @@
+[
+ {
+  "file": "V65_ochzim_yadayim_nw.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.9,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.23,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V65_ochzim_yadayim_nw_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 180.0,
+  "clipped": 70.58,
+  "crushed": 29.42,
+  "std": 116.2,
+  "levels": 2,
+  "black_corners": [
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "פיקסלים שרופים 70.6%",
+   "פיקסלים שחורים 29.4%",
+   "פינה שחורה: tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

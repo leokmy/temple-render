@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V65_medura_lehavot_close.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 129.9,
+  "clipped": 0.01,
+  "crushed": 0.0,
+  "std": 35.1,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

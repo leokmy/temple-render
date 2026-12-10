@@ -1,0 +1,41 @@
+{
+ "shot": "V65_pispasin_shevacha_e",
+ "w": 1280,
+ "h": 720,
+ "lens": 35.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.771,
+   "v": 0.0984,
+   "z": 131.849,
+   "wu": 0.0922,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.9074,
+   "v": 0.0929,
+   "z": 120.452,
+   "wu": 0.0353,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.7948,
+   "v": 0.0911,
+   "z": 117.818,
+   "wu": 0.0265,
+   "visible": false,
+   "blocker": "moked__m_ffffff_0.00_0.90_tex"
+  }
+ ]
+}

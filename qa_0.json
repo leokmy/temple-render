@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V65_achsadra_north_noon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 41.0,
+  "clipped": 0.0,
+  "crushed": 0.36,
+  "std": 28.9,
+  "levels": 49,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
