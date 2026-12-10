@@ -1,0 +1,103 @@
+[
+ {
+  "name": "V69_pesachter_a",
+  "loc": [
+   -51.5,
+   -15.0,
+   19.2
+  ],
+  "target": [
+   -61.0,
+   -3.0,
+   17.4
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "depth": true,
+  "model_min": "v69",
+  "station": "kevesh",
+  "note": "v69 (סוכן א, לילה מב) T-891: הפסכתר בתחתית הכבש, הכבש והמזבח מאחוריו – תמיד ה,ה \"כלי גדול מחזקת לתך, ושתי שרשרות היו בה\"; רמב\"ם תמידין ומוספין ב,יג"
+ },
+ {
+  "name": "V69_pesachter_karov",
+  "loc": [
+   -56.4,
+   -8.6,
+   17.9
+  ],
+  "target": [
+   -59.2,
+   -5.8,
+   16.5
+  ],
+  "lens": 38,
+  "scene_time": "morning",
+  "depth": true,
+  "model_min": "v69",
+  "station": "kevesh",
+  "note": "v69 (סוכן א, לילה מב) T-891: הפסכתר בתקריב – הקערה העגולה (לתך, M173) ושתי השרשרות"
+ },
+ {
+  "name": "V69_shulchanot_ulam_a",
+  "loc": [
+   -111.5,
+   45.0,
+   25.8
+  ],
+  "target": [
+   -125.0,
+   45.0,
+   24.2
+  ],
+  "lens": 22,
+  "scene_time": "morning",
+  "interior": true,
+  "depth": true,
+  "model_min": "v69",
+  "station": "ptichat_heichal",
+  "note": "v69 (סוכן א, לילה מב) T-844: שני השולחנות באולם מבפנים על פתח הבית, של שיש ושל זהב – מנחות יא,ז; שקלים ו,ד | חשיפה ‎-3 (בדיקה מקומית 480×270: האולם חלבי ב-interior)",
+  "exposure": -3.0
+ },
+ {
+  "name": "V69_shulchan_zahav_karov",
+  "loc": [
+   -119.0,
+   48.8,
+   24.6
+  ],
+  "target": [
+   -124.4,
+   52.4,
+   23.0
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "interior": true,
+  "depth": true,
+  "model_min": "v69",
+  "station": "ptichat_heichal",
+  "note": "v69 (סוכן א, לילה מב) T-844: השולחן של זהב – \"ועל של זהב ביציאתו, שמעלין בקדש ולא מורידין\" (מנחות יא,ז) | חשיפה ‎-3 (בדיקה מקומית 480×270: האולם חלבי ב-interior)",
+  "exposure": -3.0
+ },
+ {
+  "name": "V69_shulchan_shayish_karov",
+  "loc": [
+   -119.0,
+   41.2,
+   24.6
+  ],
+  "target": [
+   -124.4,
+   37.6,
+   23.0
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "interior": true,
+  "depth": true,
+  "model_min": "v69",
+  "station": "ptichat_heichal",
+  "note": "v69 (סוכן א, לילה מב) T-844: השולחן של שיש – \"על של שיש נותנין לחם הפנים בכניסתו\" (מנחות יא,ז) | חשיפה ‎-3 (בדיקה מקומית 480×270: האולם חלבי ב-interior)",
+  "exposure": -3.0
+ }
+]
