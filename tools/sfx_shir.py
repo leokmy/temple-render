@@ -166,14 +166,14 @@ def synth_stems(span=9.0, prakim=3, seed=31, n_voices=N_VOICES, n_kinor=N_KINOR,
         st['nevel'].append(y / np.sqrt(max(n_nevel, 1)) * 2.8)
     for q in range(n_tziltzal):   # "והצלצל לבד" – הקשה אחת; בבקרה השלילית – יותר
         y = np.zeros(n); p = _cymbal(2.6, rng, sr); i = int((T['tziltzal'] + 0.6 * q) * sr); j = min(n, i + len(p)); y[i:j] += p[:j - i]
-        st['tziltzal'].append(y * 0.12)
+        st['tziltzal'].append(y * 0.35)
     if tekiot and n_trumpets:
         for k in range(1, prakim + 1):
             a, b = T['tekia%d' % k]
             stems_t, _ = C.synth_dry('T', b - a, seed=seed + k, n_tr=n_trumpets, sr=sr)
             for q, s in enumerate(stems_t):
                 if len(st['chatzotzra']) <= q: st['chatzotzra'].append(np.zeros(n))
-                i = int(a * sr); j = min(n, i + len(s)); st['chatzotzra'][q][i:j] += s[:j - i] * 0.16
+                i = int(a * sr); j = min(n, i + len(s)); st['chatzotzra'][q][i:j] += s[:j - i] * 0.7
     if chalil:    # בקרה שלילית בלבד
         y = np.zeros(n); a, b = T['shir1']; p = _flute(MIDI(74), b - a, rng, sr); i = int(a * sr); y[i:i + len(p)] += p * 0.2
         st['chalil'].append(y)
