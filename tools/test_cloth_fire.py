@@ -67,7 +67,7 @@ for k in range(100):
 check('דמות גדולה, אש מלאה ואינרציה – החיתוך הרך מחזיק (%.2f ≤ %.1f)' % (mx, CB.CLAMP_PX), mx <= CB.CLAMP_PX + 1e-4)
 
 check('סף יחסי: דחיפה 0.9 → %.2f, דחיפה 0.2 → %.2f' % (CB.fire_corr_need([0.9]), CB.fire_corr_need([-0.2])),
-      CB.fire_corr_need([0.9]) == CB.FIRE_CORR_MIN and abs(CB.fire_corr_need([-0.2]) - 0.2) < 1e-6)
+      CB.fire_corr_need([0.9]) == CB.FIRE_CORR_MIN and abs(CB.fire_corr_need([-0.2]) - CB.FIRE_CORR_MIN * 0.2 / CB.FIRE_CORR_SAT) < 1e-6)
 
 print('\n— CamInertia —')
 ci = CB.CamInertia(25, 1280); lags = []
