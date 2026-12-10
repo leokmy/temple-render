@@ -65,12 +65,20 @@ def main():
     ap.add_argument('--detect_cuts', action='store_true', help='T-850: זמני הבסיס מן הסרטון (שיאי שינוי) ולא מן dur שברשימה')
     ap.add_argument('--base'); ap.add_argument('--base_shots'); ap.add_argument('--shots')
     ap.add_argument('--new_parts'); ap.add_argument('--new_shots'); ap.add_argument('--out')
+    ap.add_argument('--cuts', help='לילה מג: מרכזי המעברים בבסיס בשניות, מופרדים בפסיקים (n_shots ערכים – האחרון אל כרטיס הסיום), '
+                    'כפי שנקבעו בעין מרצועת תמונות עם חותמות זמן; גובר על --detect_cuts')
     ap.add_argument('--audio', default='assets/audio/temp_track_v2.m4a'); ap.add_argument('--kbps', type=int, default=600)
     A = ap.parse_args()
     base = json.load(open(A.base_shots, encoding='utf-8')); X = float(base.get('xfade', 1.0))
     bsh = base['shots']; bidx = {s['img']: i for i, s in enumerate(bsh)}
     S = [0.0]
-    if A.detect_cuts:
+    if A.cuts:
+        mids = [float(x) for x in A.cuts.split(',')]
+        if len(mids) != len(bsh): raise SystemExit('--cuts: %d ערכים, צריך %d' % (len(mids), len(bsh)))
+        S = [0.0] + [m - X / 2 for m in mids[:-1]]; ends = [m - X / 2 for m in mids]
+        for i, s in enumerate(bsh): s['dur'] = ends[i] - S[i] + X
+        print('מעברים ידניים בבסיס:', mids, flush=True)
+    elif A.detect_cuts:
         # T-850 (לילה מ): זמני הבסיס מן הסרטון עצמו – המשכים שברשימה ('dur') אינם תואמים לבסיס שנבנה בחיתוך (באג לילה לט)
         S, durs = detect_cuts(A.base, len(bsh), X)
         for s, d in zip(bsh, durs): s['dur'] = d
