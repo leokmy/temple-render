@@ -199,11 +199,7 @@
   "duchan",
   "soreg_vechel",
   "har_habayit",
-  {
-   "id": "simchat_beit_hashoeva",
-   "title": "שמחת בית השואבה",
-   "status": "מתוכנן"
-  },
+  "simchat_beit_hashoeva",
   "azarat_kohanim",
   "azarat_yisrael"
  ],

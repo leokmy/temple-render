@@ -67,7 +67,10 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           # T-641 (סוכן ג, לילה לא): הלכות סנהדרין (יד,יב–יג – דיני נפשות בלשכת הגזית)
           # רק בצירוף "רמב"ם"/"הלכות" – "סנהדרין כו,א" לבדו הוא הבבלי
           'רמב"ם סנהדרין': 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction',
-          'הלכות סנהדרין': 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction'}
+          'הלכות סנהדרין': 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction',
+          # T-779 (סוכן ד, לילה לז): הלכות שופר וסוכה ולולב (ח,יב–טו – שמחת בית השואבה)
+          'שופר וסוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'שופר סוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
+          'הלכות לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'רמב"ם לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
        'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'

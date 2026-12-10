@@ -2,8 +2,8 @@
  "tool": "zohar_check (T-531, סוכן ג, לילה כו)",
  "method": "search (צירוף 3–5 מילים, ביטוי מדויק) → id/source_ref/url במחבר ממלכת הזוהר; אומת = הצירוף נמצא במאמר/בפסקה שבמראה המקום (או במקבילה שמסורת הזוהר מפנה אליה)",
  "date": "2026-12-09",
- "checked": 88,
- "unique": 83,
+ "checked": 89,
+ "unique": 84,
  "items": {
   "ולכך נעשו בו עשרה נסים המקבילים לעשר ספירות": {
    "status": "אומת",
@@ -849,6 +849,17 @@
    "ref_in_entry": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:)",
    "files": [
     "entries/ish_har_habayit.json#segula/items/0/quote_short"
+   ]
+  },
+  "ואז העולם כלו בחדוה": {
+   "status": "אומת",
+   "id": "Addenda_Volume_I-25#94",
+   "source_ref": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צד (רסא:)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Addenda_Volume_I&e=25&s=94",
+   "ref_in_entry": "זוהר ח\"א, תוספות כרך א, מאמר כה, פסקה צד (רסא:) – בתרגום העברי",
+   "note": "נבדק בחיפוש \"ששה מעינות\" (targum) 10.12.2026, לילה לז, סוכן ד",
+   "files": [
+    "entries/simchat_beit_hashoeva.json#segula/items/0/quote_short"
    ]
   }
  }

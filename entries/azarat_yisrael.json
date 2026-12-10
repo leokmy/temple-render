@@ -281,11 +281,7 @@
   "shaarei_haazara",
   "har_habayit",
   "soreg_vechel",
-  {
-   "id": "simchat_beit_hashoeva",
-   "title": "שמחת בית השואבה",
-   "status": "מתוכנן"
-  }
+  "simchat_beit_hashoeva"
  ],
  "sources_checked": [
   {

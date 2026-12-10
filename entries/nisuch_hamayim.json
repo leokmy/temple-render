@@ -269,11 +269,7 @@
   "kiyor",
   "shaarei_haazara",
   "tamid_shel_shachar",
-  {
-   "id": "simchat_beit_hashoeva",
-   "title": "שמחת בית השואבה",
-   "status": "מתוכנן"
-  },
+  "simchat_beit_hashoeva",
   "shitin"
  ],
  "sources_checked": [
