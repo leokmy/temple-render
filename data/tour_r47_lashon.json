@@ -1,0 +1,112 @@
+{
+ "title": "סיור גרסה 47 – לשון המקורות",
+ "tasks": [
+  "T-1044",
+  "T-1032",
+  "T-1031"
+ ],
+ "checked": "10.12.2026 (verify_quote.verify מול data/texts)",
+ "quotes": {
+  "gever_t12": {
+   "q": "פעמים שהוא בא מקריאת הגבר, או סמוך לו מלפניו או מלאחריו",
+   "r": "תמיד א,ב",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
+   "words": 11,
+   "status": "אומת"
+  },
+  "gever_y18": {
+   "q": "בכל יום תורמין את המזבח בקריאת הגבר",
+   "r": "יומא א,ח",
+   "u": "https://www.sefaria.org/Mishnah_Yoma.1.8?lang=he",
+   "words": 7,
+   "status": "אומת"
+  },
+  "gever_rav": {
+   "q": "רב אמר: קרא גברא. רבי שילא אמר: קרא תרנגולא",
+   "r": "יומא כ,ב",
+   "u": "https://www.sefaria.org/Yoma.20b?lang=he",
+   "words": 9,
+   "status": "אומת"
+  },
+  "gever_kruz": {
+   "q": "גביני כרוז מהו אומר: עמדו כהנים לעבודתכם, ולוים לדוכנכם, וישראל למעמדכם",
+   "r": "יומא כ,ב",
+   "u": "https://www.sefaria.org/Yoma.20b?lang=he",
+   "words": 11,
+   "status": "אומת"
+  },
+  "gever_t38": {
+   "q": "מיריחו היו שומעין קול גביני כרוז",
+   "r": "תמיד ג,ח",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+   "words": 6,
+   "status": "אומת"
+  },
+  "gever_rmb1": {
+   "q": "וגביני כרוז היה מכריז קודם עלות השחר",
+   "r": "פיה\"מ לרמב\"ם תמיד ג,ח",
+   "u": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.3.8?lang=he",
+   "words": 7,
+   "status": "אומת"
+  },
+  "gever_rmb2": {
+   "q": "ולזה רמז בפרק ראשון שאמר קריאת הגבר כמו שנתבאר בגמרת יומא",
+   "r": "פיה\"מ לרמב\"ם תמיד ג,ח",
+   "u": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.3.8?lang=he",
+   "words": 11,
+   "status": "אומת"
+  },
+  "torem_ner": {
+   "q": "אין אדם נכנס עמו, ולא נר בידו, אלא מהלך לאור המערכה",
+   "r": "תמיד א,ד",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+   "words": 11,
+   "status": "אומת"
+  },
+  "torem_lo": {
+   "q": "לא היו רואין אותו ולא שומעין את קולו",
+   "r": "תמיד א,ד",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "torem_kid": {
+   "q": "קידש ידיו ורגליו מן הכיור, נטל מחתת הכסף ועלה לראש המזבח",
+   "r": "תמיד א,ד",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+   "words": 11,
+   "status": "אומת (כתיב)"
+  },
+  "torem_machta": {
+   "q": "והרי המחתה נתונה במקצוע בין הכבש למזבח, במערבו של כבש",
+   "r": "תמיד א,ד",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+   "words": 10,
+   "status": "אומת"
+  }
+ },
+ "audio": null,
+ "doors": {
+  "heichalDoor__": {
+   "opens": "daltot_haheichal",
+   "also": [
+    "daltot_haheichal",
+    "heichal",
+    "shaar_haheichal"
+   ]
+  },
+  "heichal_door_out_": {
+   "opens": "daltot_haheichal",
+   "also": [
+    "daltot_haheichal",
+    "heichal",
+    "shaar_haheichal"
+   ]
+  }
+ },
+ "model_assumptions": [
+  "קריאת הגבר – קול אדם (הכרוז) כרב וכפירוש הרמב\"ם; ר' שילא (תרנגול) – הערה. הקול מסונתז, בלי מילים מובחנות",
+  "התורם בכיור – בלי אבוקה ובלי אור (תמיד א,ד \"ולא נר בידו\"); ניסוח המשימה T-1032 (\"אבוקת התורם\") תוקן",
+  "מסלול התורם (הכיור ← המקצוע שבין הכבש למזבח ← רגלי הכבש ← ראש המזבח) ומהירותו – הנחת מודל"
+ ]
+}
