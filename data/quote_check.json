@@ -153,7 +153,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1968,
+  "אומת": 1971,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -162,7 +162,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 398,
+  "אומת": 400,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -180,7 +180,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 649,
+   "אומת": 652,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -29834,6 +29834,47 @@
     "url": "https://www.sefaria.org/Tosefta_Sukkah.4?lang=he",
     "version": "Tosefta Sukkah",
     "matched_ref": "Tosefta_Sukkah.4"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם שקלים ה,א/quote",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "בן גבר היה מכריז בבא השמש לנעילת שערים והיו נועלין שערי המקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם שקלים ה,א/quote2",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "וזכר אחד מכל מדרגה וזכר החסיד יותר שהיה באותם הממונים אפילו שלא היו בזמן אחד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ירושלמי שקלים ה,א/quote",
+   "ref": "ירושלמי שקלים ה,א",
+   "quote": "חד אמר כשירי דור ודור בא למנות עליהן וחורנה אמר מי שהיה באותו הדור מנה מה שבדורו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Shekalim.5.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי שקלים ה,א"
    }
   }
  ]

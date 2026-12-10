@@ -125,7 +125,8 @@ def sifrei_targets(r):
 
 
 # T-797 (סוכן ג, לילה לח): ירושלמי (פרק,הלכה) ומדרש רבה (פרשה,סימן) – לפני ניתוח המשנה, אחרת "ירושלמי סוכה ה,א" נקרא כמשנה סוכה ה,א
-YERUSHALMI = {'סוכה': 'Jerusalem_Talmud_Sukkah', 'יומא': 'Jerusalem_Talmud_Yoma', 'חגיגה': 'Jerusalem_Talmud_Chagigah'}   # T-916 (לילה מג): ירושלמי חגיגה ג,ח – 93 האזכרות   # T-838 (לילה לט): ירושלמי יומא ג,א (barkai)
+YERUSHALMI = {'סוכה': 'Jerusalem_Talmud_Sukkah', 'יומא': 'Jerusalem_Talmud_Yoma', 'חגיגה': 'Jerusalem_Talmud_Chagigah',
+              'שקלים': 'Jerusalem_Talmud_Shekalim'}   # T-1126 (תחנה 2): ירושלמי שקלים ה,א – הממונים   # T-916 (לילה מג): ירושלמי חגיגה ג,ח – 93 האזכרות   # T-838 (לילה לט): ירושלמי יומא ג,א (barkai)
 MIDRASH = {'בראשית רבה': 'Bereshit_Rabbah'}
 RX_YER = re.compile(r'(?:ירושלמי|תלמוד ירושלמי)\s+(?P<book>' + _alts(YERUSHALMI) + r')\s+(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
 RX_MID = re.compile(r'(?P<book>' + _alts(MIDRASH) + r')\s+(?:פרשה\s+)?(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
