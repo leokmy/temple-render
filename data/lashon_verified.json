@@ -3700,6 +3700,78 @@
    "site": "ספריא – בבלי עירובין (data/texts)",
    "task": "T-892",
    "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "מנחות צד,ב": {
+   "quote": "רבי חנינא אמר: כמין תיבה פרוצה. רבי יוחנן אמר: כמין ספינה רוקדת",
+   "url": "https://www.sefaria.org/Menachot.94b.1?lang=he",
+   "site": "ספריא – בבלי מנחות (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רש\"י מנחות צד,ב": {
+   "quote": "כמין תיבה פרוצה - שניטל כיסויה ושתי דופנותיה זו כנגד זו כך הלחם היו לו ב' דפנות ושוליים רחבים",
+   "url": "https://www.sefaria.org/Rashi_on_Menachot.94b.1?lang=he",
+   "site": "ספריא – רש\"י על מנחות (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רמב\"ם תמידין ומוספין ה,ט": {
+   "quote": "כל חלה מהן מרבעת",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
+   "site": "ספריא – רמב\"ם (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)",
+   "quote2": "ארך כל חלה מהן עשרה טפחים. ורחבה חמשה טפחים. ורומה שבע אצבעות",
+   "quote3": "וכופל את היוצא מכאן ומכאן וישאר בין שני הקצוות רוח באמצע"
+  },
+  "כסף משנה תמידין ומוספין ה,ט": {
+   "quote": "ומדסתם רבינו וכתב שהיתה מרובעת משמע שפסק כר' חנינא",
+   "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
+   "site": "ספריא – כסף משנה (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "לחם משנה תמידין ומוספין ה,ח": {
+   "quote": "ושם תראה גם כן צורת לחם הפנים לדידן דקי\"ל כמין תיבה פרוצה",
+   "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.8?lang=he",
+   "site": "ספריא – לחם משנה (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "ברטנורא מנחות יא,ה": {
+   "quote": "וכופל. הלחם, טפחים ומחצה למעלה בגבה מכאן ומכאן. והן הן הקרנות. ונמצאו זקופות בשוה לשפת השלחן",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Menachot.11.5?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "מנחות יא,ד": {
+   "quote": "לחם הפנים, ארכן עשרה ורחבן חמשה, וקרנותיו שבע אצבעות",
+   "url": "https://www.sefaria.org/Mishnah_Menachot.11.4?lang=he",
+   "site": "ספריא – משנה (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ג,טו": {
+   "quote": "ובין ששית וחמישית שני קנים בלבד לפי שאין על הששית אחרת",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.15?lang=he",
+   "site": "ספריא – רמב\"ם (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ג,יג": {
+   "quote": "ארבעה סניפין של זהב היו לשלחן מפצלין בראשיהן",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.3.13?lang=he",
+   "site": "ספריא – רמב\"ם (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רמב\"ם תמידין ומוספין ה,ב (T-894)": {
+   "quote": "ונותנין בצד כל מערכה כלי שיש בו קמץ לבונה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+   "site": "ספריא – רמב\"ם (data/texts)",
+   "task": "T-894",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
