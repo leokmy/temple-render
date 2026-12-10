@@ -119,7 +119,7 @@ def sifrei_targets(r):
 
 
 # T-797 (סוכן ג, לילה לח): ירושלמי (פרק,הלכה) ומדרש רבה (פרשה,סימן) – לפני ניתוח המשנה, אחרת "ירושלמי סוכה ה,א" נקרא כמשנה סוכה ה,א
-YERUSHALMI = {'סוכה': 'Jerusalem_Talmud_Sukkah'}
+YERUSHALMI = {'סוכה': 'Jerusalem_Talmud_Sukkah', 'יומא': 'Jerusalem_Talmud_Yoma'}   # T-838 (לילה לט): ירושלמי יומא ג,א (barkai)
 MIDRASH = {'בראשית רבה': 'Bereshit_Rabbah'}
 RX_YER = re.compile(r'(?:ירושלמי|תלמוד ירושלמי)\s+(?P<book>' + _alts(YERUSHALMI) + r')\s+(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
 RX_MID = re.compile(r'(?P<book>' + _alts(MIDRASH) + r')\s+(?:פרשה\s+)?(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
@@ -489,6 +489,13 @@ def single_target(ref, texts):
 
 def verify_single(quote, sref, texts):
     e = texts.get('single_refs', {}).get(sref)
+    if not e or not e.get('he'):
+        # T-838 (סוכן ג, לילה לט): ספר מלא מן החווה (Tur,_Orach_Chayim.json לפי סימן; Eruvin.json לפי דף) – קודם ל"אין טקסט"
+        book, _, loc = sref.rpartition('.')
+        t = texts.get(book) or {}
+        v = (t.get('chapters') or {}).get(loc) or (t.get('dafs') or {}).get(loc)
+        if v:
+            e = {'he': v, 'version': (t.get('versions') or [[None]])[0][0]}
     if not e or not e.get('he'):
         return {'status': 'אין טקסט', 'books': [sref]}
     q = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', quote)

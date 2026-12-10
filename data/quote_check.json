@@ -12,12 +12,14 @@
   "Bartenura_on_Mishnah_Tamid",
   "Bartenura_on_Mishnah_Yoma",
   "Bartenura_on_Mishnah_Zevachim",
+  "Beit_Yosef,_Orach_Chayim",
   "Berakhot",
   "Bereshit_Rabbah",
   "Boaz_on_Mishnah_Middot",
   "Boaz_on_Mishnah_Tamid",
   "Chagigah",
   "Deuteronomy",
+  "Eruvin",
   "Exodus",
   "Ezekiel",
   "Ezra",
@@ -31,6 +33,7 @@
   "Isaiah",
   "Jeremiah",
   "Jerusalem_Talmud_Sukkah",
+  "Jerusalem_Talmud_Yoma",
   "Job",
   "Joel",
   "Keritot",
@@ -72,6 +75,7 @@
   "Mishnah_Zevachim",
   "Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure",
+  "Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
   "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Mishneh_Torah,_Disqualified_Offerings",
   "Mishneh_Torah,_Entering_the_Sanctuary",
@@ -88,14 +92,17 @@
   "Pirkei_Avot",
   "Proverbs",
   "Psalms",
+  "Rambam_on_Mishnah_Arakhin",
   "Rambam_on_Mishnah_Middot",
   "Rambam_on_Mishnah_Sukkah",
   "Rambam_on_Mishnah_Tamid",
   "Ramban_on_Exodus",
   "Rashi_on_Arakhin",
   "Rashi_on_Exodus",
+  "Rashi_on_Ezekiel",
   "Rashi_on_Menachot",
   "Rashi_on_Numbers",
+  "Rashi_on_Shabbat",
   "Rashi_on_Yoma",
   "Rashi_on_Zevachim",
   "Rosh_Hashanah",
@@ -115,6 +122,7 @@
   "Tosafot_on_Sukkah",
   "Tosafot_on_Yevamot",
   "Tosafot_on_Yoma",
+  "Tur,_Orach_Chayim",
   "Yachin_on_Mishnah_Middot",
   "Yachin_on_Mishnah_Shekalim",
   "Yachin_on_Mishnah_Sukkah",
@@ -129,16 +137,16 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1381,
+  "אומת": 1387,
   "אומת (כתיב)": 135,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 17,
-  "דומה (שינויי נוסח)": 3,
+  "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 183,
+  "אומת": 185,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 7,
   "זוהר – ממלכת הזוהר": 17,
@@ -156,9 +164,9 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 449,
+   "אומת": 455,
    "אומת (כתיב)": 59,
-   "דומה (שינויי נוסח)": 2,
+   "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
   }
  },
@@ -21727,6 +21735,99 @@
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תפארת ישראל",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/טור אורח חיים מח/quote",
+   "ref": "טור אורח חיים מח",
+   "quote": "שזה נוסחה אביי מסדר סדר המערכה משמיה דגמרא ואליבא דאבא שאול",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tur,_Orach_Chayim.48",
+    "url": "https://www.sefaria.org/Tur,_Orach_Chayim.48?lang=he",
+    "version": "Orach Chaim, Vilna, 1923",
+    "matched_ref": "Tur,_Orach_Chayim.48"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/טור אורח חיים קלג/quote",
+   "ref": "טור אורח חיים קלג",
+   "quote": "ואומר השיר שהיו הלוים אומרים בבית המקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tur,_Orach_Chayim.133",
+    "url": "https://www.sefaria.org/Tur,_Orach_Chayim.133?lang=he",
+    "version": "Orach Chaim, Vilna, 1923",
+    "matched_ref": "Tur,_Orach_Chayim.133"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ירושלמי יומא ג,א/quote",
+   "ref": "ירושלמי יומא ג,א",
+   "quote": "ולמה עד שהוא בחברון [והוא] אומר הין. בא להזכיר זכות אבות",
+   "result": {
+    "status": "דומה (שינויי נוסח)",
+    "sefaria": "Jerusalem_Talmud_Yoma.3.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.3.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי יומא ג,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י יחזקאל מא,כד/quote",
+   "ref": "רש\"י יחזקאל מא,כד",
+   "quote": "של חוליות היו, וכנגד חצין היו נקפלות לאחוריהן כשפותחין אותן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Ezekiel.41.24",
+    "url": "https://www.sefaria.org/Rashi_on_Ezekiel.41.24?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/עירובין ד,א/quote",
+   "ref": "עירובין ד,א",
+   "quote": "וזה גב המזבח״ — זה מזבח הזהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Eruvin.4a",
+    "url": "https://www.sefaria.org/Eruvin.4a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "Eruvin.4a"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י שבת כב:/quote",
+   "ref": "רש\"י שבת כב:",
+   "quote": "קרי מערבי נר שני שבצד החיצון שהוא במזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Shabbat.22b",
+    "url": "https://www.sefaria.org/Rashi_on_Shabbat.22b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם מעשה הקרבנות ז,יא/quote",
+   "ref": "רמב\"ם מעשה הקרבנות ז,יא",
+   "quote": "כל העולין למזבח עולין דרך ימין ומקיפין ויורדין דרך שמאל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,יא"
    }
   }
  ]

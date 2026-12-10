@@ -3573,6 +3573,56 @@
    "site": "ספריא – יכין על משנה מידות (data/texts)",
    "task": "T-828 – \"לאור האבוקות\"",
    "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "טור אורח חיים מח": {
+   "quote": "שזה נוסחה אביי מסדר סדר המערכה משמיה דגמרא ואליבא דאבא שאול",
+   "url": "https://www.sefaria.org/Tur,_Orach_Chayim.48?lang=he",
+   "site": "ספריא – טור (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "טור אורח חיים קלג": {
+   "quote": "ואומר השיר שהיו הלוים אומרים בבית המקדש",
+   "url": "https://www.sefaria.org/Tur,_Orach_Chayim.133?lang=he",
+   "site": "ספריא – טור (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "ירושלמי יומא ג,א": {
+   "quote": "ולמה עד שהוא בחברון [והוא] אומר הין. בא להזכיר זכות אבות",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.3.1?lang=he",
+   "site": "ספריא – ירושלמי (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "רש\"י יחזקאל מא,כד": {
+   "quote": "של חוליות היו, וכנגד חצין היו נקפלות לאחוריהן כשפותחין אותן",
+   "url": "https://www.sefaria.org/Rashi_on_Ezekiel.41.24?lang=he",
+   "site": "ספריא – רש\"י על יחזקאל (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "עירובין ד,א": {
+   "quote": "וזה גב המזבח״ — זה מזבח הזהב",
+   "url": "https://www.sefaria.org/Eruvin.4a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "רש\"י שבת כב:": {
+   "quote": "קרי מערבי נר שני שבצד החיצון שהוא במזרח",
+   "url": "https://www.sefaria.org/Rashi_on_Shabbat.22b?lang=he",
+   "site": "ספריא – רש\"י על שבת (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)",
+   "ref_note": "כב: = דף כב עמוד ב (verify_quote קורא \"כב,ב\" במסכת שבת כמשנה פרק כב)"
+  },
+  "רמב\"ם מעשה הקרבנות ז,יא": {
+   "quote": "כל העולין למזבח עולין דרך ימין ומקיפין ויורדין דרך שמאל",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.11?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
