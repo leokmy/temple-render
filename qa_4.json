@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V75_pishpash_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 65.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.3,
+  "levels": 27,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

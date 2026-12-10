@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V75_neger_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.7,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 24.7,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

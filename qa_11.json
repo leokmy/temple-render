@@ -1,0 +1,31 @@
+[
+ {
+  "file": "V75_lechem_a2.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 172.5,
+  "clipped": 0.02,
+  "crushed": 0.05,
+  "std": 51.8,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": null,
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 7,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 7, עמומים 0; lamps_state=None)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

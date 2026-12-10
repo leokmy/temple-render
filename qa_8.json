@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V75_kevesh_yachas_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 97.7,
+  "clipped": 0.0,
+  "crushed": 0.28,
+  "std": 39.4,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
