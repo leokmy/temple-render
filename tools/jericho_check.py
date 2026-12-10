@@ -86,8 +86,10 @@ def check_video(video, sfx_json):
     reps = reps.get('reports', reps) if isinstance(reps, dict) else reps
     audio = G.read_audio(video); sr = G.SR; out = []
     for r in reps:
+        if r.get('kind') == 'esh': continue      # מצע (פולי אש) – אינו מקולות תמיד ג,ח
         if 'error' in r: out.append(dict(shot=r.get('shot'), ok=False, why=r['error'])); continue
         kind = r.get('kind', 'gate_gadol'); T = r['timeline']
+        if kind not in MAIN_T: continue          # מצע (פולי אש) – אינו מקולות תמיד ג,ח
         if r['checks'].get('fails'): out.append(dict(shot=r.get('shot'), kind=kind, ok=False, why='; '.join(r['checks']['fails']))); continue
         t = MAIN_T[kind](T); at = r['at']
         # עוצמת האירוע: החלון החזק ביותר של 100 ms בתוך 400 ms מן האירוע (הלם קצר נשמע לפי השיא הקצר, לא לפי ממוצע ארוך)

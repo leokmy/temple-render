@@ -365,10 +365,32 @@ def apply_to_video(kind, video, out, at, shot_end=None, report=None, wav=None, s
     return rep
 
 
+def _apply_foley(video, shots, spans, xfade, reps):
+    """פולי חי – לפני קולות האירוע, כדי שהם יימדדו מעל המצע ויבליעו אותו (נמצא ב-J4, לילה מו)."""
+    # פולי חי (הממציא, לילה מו): "foley": "esh" – מצע אש שנגזר מהבהוב התמונה (tools/foley_live.py), רק בשוט שה-fx שלו כולל אש
+    import foley_live as FL
+    for k, sh in enumerate(shots):
+        if sh.get('foley') != 'esh': continue
+        if not FL.FIRE_FX & set(sh.get('fx') or []):
+            reps.append({'shot': sh.get('img'), 'kind': 'esh', 'error': 'נחסם: אש רק במקום שיש בו אש – ל-fx של השוט אין אש'}); continue
+        st, d = spans[k]; s0 = st + (xfade / 2 if k > 0 else 0.0); end = st + d - xfade / 2
+        music = G.read_audio(video)
+        mixed, meta = FL.mix(music, s0, end, video); res = FL.checks(music, mixed, meta, shot=(s0, end))
+        if not res['fails']:
+            tmpd = tempfile.mkdtemp(prefix='foley_'); raw = os.path.join(tmpd, 'mix.f32'); mixed.tofile(raw)
+            tmpv = os.path.join(tmpd, 'v.mp4')
+            subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', video, '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
+                            '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmpv], check=True)
+            os.replace(tmpv, video); os.remove(raw); os.rmdir(tmpd)
+        reps.append(dict(shot=sh.get('img'), kind='esh', at=meta['at'], timeline=meta['timeline'], checks=res))
+        print('foley', sh.get('img'), 'esh', 'FAIL ' + ', '.join(res['fails']) if res['fails'] else 'PASS', flush=True)
+
+
 def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None, day='chol'):
     """לכל שוט עם "sfx" – מוסיף את הקול במקומו (הקובץ מוחלף; התמונה מועתקת). sfx אסור ביום (שופר/חליל בחול) – נחסם בלי שינוי.
     FAIL בבדיקות – הקובץ נשאר כמו שהיה ונרשם."""
     reps = []
+    _apply_foley(video, shots, spans, xfade, reps)
     for k, sh in enumerate(shots):
         kind = sh.get('sfx')
         if not kind: continue
