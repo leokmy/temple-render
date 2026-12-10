@@ -30,9 +30,17 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Yachin_on_Mishnah_Tamid', 'Boaz_on_Mishnah_Tamid', 'Yachin_on_Mishnah_Shekalim', 'Rashi_on_Exodus', 'Ramban_on_Exodus',
          'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
          # T-686 / T-685 / T-675 (סוכן ג, לילה לג): פירוש המשניות לרמב"ם ותוספות יום טוב על תמיד (רק נוסח פתוח)
-         'Rambam_on_Mishnah_Tamid', 'Tosafot_Yom_Tov_on_Mishnah_Tamid']
+         'Rambam_on_Mishnah_Tamid', 'Tosafot_Yom_Tov_on_Mishnah_Tamid',
+         # T-735 / T-737 (סוכן ג, לילה לה): מפרשים ל"לא אומת" שנשארו; כסף משנה על עבודת יוה"כ ועל מעשה הקרבנות
+         'Bartenura_on_Mishnah_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Yoma', 'Bartenura_on_Mishnah_Yoma',
+         'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement', 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction': [
+ALIAS = {'Bartenura_on_Mishnah_Avot': ['Bartenura_on_Pirkei_Avot', 'Bartenura_on_Mishnah_Avot'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': ['Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
+                                                                          'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure': ['Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
+                                                                  'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure'],
+         'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction': [
              'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction',
              'Mishneh_Torah,_Sanhedrin_and_the_Penalties_within_their_Jurisdiction', 'Mishneh_Torah,_Sanhedrin'],
          'Sifrei_Bamidbar': ['Sifrei_Bamidbar', 'Sifrei_Numbers', 'Sifre_Bamidbar'],
