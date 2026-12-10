@@ -33,9 +33,12 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Rambam_on_Mishnah_Tamid', 'Tosafot_Yom_Tov_on_Mishnah_Tamid',
          # T-735 / T-737 (סוכן ג, לילה לה): מפרשים ל"לא אומת" שנשארו; כסף משנה על עבודת יוה"כ ועל מעשה הקרבנות
          'Bartenura_on_Mishnah_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Yoma', 'Bartenura_on_Mishnah_Yoma',
-         'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement', 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure']
+         'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement', 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
+         # T-755 / T-758 (סוכן ג, לילה לו): תוי"ט על אבות (עשרה ניסים); תפארת ישראל על מידות (נוסח הצפון והדרום בלשכות) ועל יומא
+         'Tosafot_Yom_Tov_on_Pirkei_Avot', 'Yachin_on_Mishnah_Middot', 'Boaz_on_Mishnah_Middot', 'Yachin_on_Mishnah_Yoma']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Bartenura_on_Mishnah_Avot': ['Bartenura_on_Pirkei_Avot', 'Bartenura_on_Mishnah_Avot'],
+ALIAS = {'Tosafot_Yom_Tov_on_Pirkei_Avot': ['Tosafot_Yom_Tov_on_Pirkei_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Avot'],
+         'Bartenura_on_Mishnah_Avot': ['Bartenura_on_Pirkei_Avot', 'Bartenura_on_Mishnah_Avot'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': ['Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
                                                                           'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure': ['Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
@@ -59,7 +62,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-623 (סוכן ג, לילה ל): סנהדרין כו,א – "טלטולא דגברא" (ישעיה כב,יז)
           'Sanhedrin',
           # T-688 / T-686 / T-675 (סוכן ג, לילה לג): מפרשי הבבלי כספרים מלאים לפי דף – רש"י זבחים ויומא, תוספות סוכה, רש"י תמיד ומנחות
-          'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Rashi_on_Tamid', 'Rashi_on_Menachot']
+          'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Rashi_on_Tamid', 'Rashi_on_Menachot',
+          # T-755 (סוכן ג, לילה לו): תוספות על יומא (עשרה ניסים, הגורלות)
+          'Tosafot_on_Yoma']
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
