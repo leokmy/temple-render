@@ -33,14 +33,16 @@ JERICHO = [
     dict(key='chalil', he='קול החליל', sfx={'chalil'}, instr={'חליל'}, words=['חליל'], chol=False,
          why='ערכין ב,ג ("ובשנים עשר יום בשנה החליל מכה לפני המזבח"); רמב"ם כלי המקדש ג,ו'),
     dict(key='tziltzal', he='קול הצלצל', instr={'צלצל'}, words=['צלצל'], chol=True),
-    dict(key='shir', he='קול השיר', instr={'שיר'}, words=[], chol=True),
+    dict(key='shir', he='קול השיר', sfx={'shir_halviim'}, instr={'שיר'}, words=[], chol=True),
     dict(key='shofar', he='קול השופר', sfx={'shofar'}, instr={'שופר'}, words=['שופר'], chol=False,
          why='בחול – חצוצרות (תמיד ז,ג); שופר במקדש – ראש השנה ג,ג–ד'),
     dict(key='shem', he='קול כהן גדול בשעה שהוא מזכיר את השם', words=['מזכיר את השם', 'השם המפורש', 'שם המפורש'], chol=False,
          why='"ביום הכפורים" (תמיד ג,ח, ויש אומרים)'),
 ]
 MAIN_T = {'gate_gadol': lambda T: T['boom'], 'mochni': lambda T: T['atzira'], 'magrefa': lambda T: T['kol'][0],
-          'kriat_hagever': lambda T: T['kria1'][0]}
+          'kriat_hagever': lambda T: T['kria1'][0],
+          # T-1039/T-1040 (לילה מז): השיר – תחילת השירה בפרק הראשון; החצוצרות – התקיעה הראשונה (אינן ברשימת תמיד ג,ח, אבל J4 בודק שנשמעות)
+          'shir_halviim': lambda T: T['shir1'][0], 'chatzotzrot': lambda T: T['tekia1'][0], 'tekia': lambda T: T['tekia1'][0]}
 
 
 def _mentions(label, word):

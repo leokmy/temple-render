@@ -538,7 +538,8 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "sfx": "chatzotzrot"
   },
   {
    "id": "S25_sudarin",
@@ -589,7 +590,8 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "sfx": "tekia"
   },
   {
    "id": "S26_shir",
@@ -606,7 +608,8 @@
    "design": false,
    "jericho": true,
    "in_narration": false,
-   "duck_narration_db": -9
+   "duck_narration_db": -9,
+   "sfx": "shir_halviim"
   },
   {
    "id": "S26_tekiot_prakim#2",
@@ -623,7 +626,8 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "sfx": "tekia"
   },
   {
    "id": "S26_tekiot_prakim#3",
@@ -640,7 +644,8 @@
    "design": false,
    "jericho": false,
    "in_narration": false,
-   "duck_narration_db": -6
+   "duck_narration_db": -6,
+   "sfx": "tekia"
   }
  ],
  "note_t686": "לילה לג (סוכן ג, T-686): רמזי S26 בלבד הוזזו ידנית (שאר הרמזים כפי שהיו) – התקיעה בתחילת כל פרק כרמב\"ם (תמידין ומוספין ו,ז; תוספות סוכה נד,א): #1 174.57, השיר 175.47–183.47, #2 177.67, #3 180.77.",

@@ -240,7 +240,7 @@ def _rms_db(x):
 SPAN_RANGE = {1: (3.2, 4.6), 2: (4.6, 7.2)}    # pairs=2: span1 ≥ 2.6 ופער 2–3 ש'
 
 
-def mix(music, at, shot_end=None, span=None, gate_db=4.0, seed=7, pairs=2, sr=SR, **duck):
+def mix(music, at, shot_end=None, span=None, gate_db=4.0, seed=7, pairs=2, sr=SR, ref_db=None, **duck):
     """music [n,2]; at – תחילת הנגר (שניות). span – אם None: נקבע כך שההלם (האחרון) 0.55 ש' לפני shot_end
     (pairs=1: בין 3.2 ל-4.6; pairs=2 – ברירת המחדל, T-1009: בין 4.6 ל-7.2)."""
     lo, hi = SPAN_RANGE[pairs]
@@ -251,6 +251,7 @@ def mix(music, at, shot_end=None, span=None, gate_db=4.0, seed=7, pairs=2, sr=SR
     g, info = duck_env(n, at, t_boom, sr=sr, **duck)
     # עוצמת השער: רמת ה-RMS של 400 ms החזקים בהלם = רמת המוזיקה המקורית בסביבה + gate_db
     a0 = max(0, int((at - 3) * sr)); ref = _rms_db(music[a0:int(at * sr)]) if int(at * sr) > a0 else -20
+    if ref_db is not None: ref = float(ref_db)   # T-1034: רמת ייחוס מן הפסקול שלפני כל קולות האירוע
     bi = int(T['boom'] * sr); peak_rms = _rms_db(gate[bi:bi + int(0.4 * sr)])
     gate = gate * 10 ** ((ref + gate_db - peak_rms) / 20)
     out = music * g[:, None]
@@ -343,9 +344,9 @@ def panel(out_png, music, out, meta, t0, t1, sr=SR):
     im.save(out_png)
 
 
-def apply_to_video(video, out, at, shot_end=None, report=None, panel_png=None, wav=None, shot=None, kbps=128, pairs=2):
+def apply_to_video(video, out, at, shot_end=None, report=None, panel_png=None, wav=None, shot=None, kbps=128, pairs=2, ref_db=None):
     music = read_audio(video)
-    mixed, meta = mix(music, at, shot_end=shot_end, pairs=pairs)
+    mixed, meta = mix(music, at, shot_end=shot_end, pairs=pairs, ref_db=ref_db)
     res = checks(music, mixed, meta, shot=shot)
     tmp = tempfile.mkdtemp(prefix='gate_')
     raw = os.path.join(tmp, 'mix.f32')

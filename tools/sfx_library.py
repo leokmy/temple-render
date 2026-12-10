@@ -17,6 +17,9 @@
 #      הגבהים של עשרת הנקבים – עיצוב (המקור אינו מפרט); עשרה קולות נפרדים – מן המקור.
 #  (2ב) kriat_hagever – "קריאת הגבר", קול גביני הכרוז (T-1020, לילה מו): tools/sfx_gever.py – קול אדם אחד רחוק, שלוש קריאות
 #      בלי מילים מובחנות, בלי תרנגול (יומא כ,ב כרב; פיה"מ לרמב"ם תמיד ג,ח), בדיקות K1–K9.
+#  (2ג) chatzotzrot / tekia – שתי חצוצרות של כסף (T-1040, לילה מז): tools/sfx_chatzotzrot.py, בדיקות C1–C9.
+#  (2ד) shir_halviim – שיר הלויים (T-1039, לילה מז): tools/sfx_shir.py – צלצל, 12 קולות, 9 כנורות, 2 נבלים, תקיעה בכל פרק, בדיקות H1–H13.
+#  (2ה) T-1034 (לילה מז): apply_sfx מודד את רמת הייחוס פעם אחת לפני כל קולות האירוע ומעביר ref_db לכל קול.
 #  (3) חסימה: שופר וחליל אינם נשמעים ביום חול.
 #      חליל: ערכין ב,ג ("ובשנים עשר יום בשנה החליל מכה לפני המזבח...") ורמב"ם כלי המקדש ג,ו – אומתו.
 #      שופר: אין שופר בתמיד של חול; בחול התקיעות בחצוצרות (תמיד ז,ג: "ושתי חצוצרות של כסף בידם, תקעו והריעו ותקעו");
@@ -198,12 +201,14 @@ def _room(dry, rng, rt60, jericho, sr=SR, wet_g=0.5):
 
 
 # ---------- מיקס כללי ----------
-def mix_event(music, at, sfx, T, peak_t, peak_win, level_db, duck=None, sr=SR):
-    """sfx מתחיל ב-at. peak_t – זמן האירוע העיקרי (יחסי); רמת peak_win השניות שאחריו = מוזיקה לפני + level_db."""
+def mix_event(music, at, sfx, T, peak_t, peak_win, level_db, duck=None, sr=SR, ref_db=None):
+    """sfx מתחיל ב-at. peak_t – זמן האירוע העיקרי (יחסי); רמת peak_win השניות שאחריו = מוזיקה לפני + level_db.
+    ref_db (T-1034) – רמת "המוזיקה שלפני" שנמדדה בפסקול לפני כל קולות האירוע (apply_sfx); None – נמדדת כאן."""
     duck = dict(duck or {})
     n = len(music); t_main = at + peak_t
     g, info = G.duck_env(n, at, t_main, sr=sr, **duck)
     a0 = max(0, int((at - 3) * sr)); ref = _rms_db(music[a0:int(at * sr)]) if int(at * sr) > a0 else -20
+    if ref_db is not None: ref = float(ref_db)
     bi = int(peak_t * sr); pk_rms = _rms_db(sfx[bi:bi + int(peak_win * sr)])
     sfx = sfx * 10 ** ((ref + level_db - pk_rms) / 20)
     out = music * g[:, None]
@@ -216,21 +221,21 @@ def mix_event(music, at, sfx, T, peak_t, peak_win, level_db, duck=None, sr=SR):
                                         sfx_len=round(len(sfx) / sr, 2), event_end=float(np.ceil(j / sr * 1000) / 1000), gain=g, sfx=sfx)
 
 
-def mix_mochni(music, at, shot_end=None, span=None, seed=11, sr=SR):
+def mix_mochni(music, at, shot_end=None, span=None, seed=11, sr=SR, ref_db=None):
     if span is None:
         span = 3.2 if shot_end is None else float(np.clip(shot_end - 0.5 - at, 2.4, 3.2))
     x, T = synth_mochni(span, seed=seed, sr=sr)
     out, meta = mix_event(music, at, x, T, T['atzira'], 0.4, 3.0,
-                          duck=dict(duck_db=-12.0, hush_db=-14.0, hush=0.8, back=1.4, pre=0.4), sr=sr)
+                          duck=dict(duck_db=-12.0, hush_db=-14.0, hush=0.8, back=1.4, pre=0.4), sr=sr, ref_db=ref_db)
     meta.update(kind='mochni', span=round(span, 3), rotation=T['rotation']); return out, meta
 
 
-def mix_magrefa(music, at, shot_end=None, kol=None, seed=5, sr=SR):
+def mix_magrefa(music, at, shot_end=None, kol=None, seed=5, sr=SR, ref_db=None):
     if kol is None:
         kol = 3.4 if shot_end is None else float(np.clip(shot_end - 0.4 - (at + 0.56), 1.6, 3.4))
     x, T = synth_magrefa(0.5, kol, seed=seed, sr=sr)
     out, meta = mix_event(music, at, x, T, T['kol'][0], min(1.0, kol), 9.0,
-                          duck=dict(duck_db=-12.0, hush_db=-22.0, hush=kol, back=1.2, pre=0.3), sr=sr)
+                          duck=dict(duck_db=-12.0, hush_db=-22.0, hush=kol, back=1.2, pre=0.3), sr=sr, ref_db=ref_db)
     meta.update(kind='magrefa', kol=round(kol, 3)); return out, meta
 
 
@@ -340,16 +345,25 @@ SFX = {
     'magrefa': 'קול המגריפה (תמיד ה,ו; ג,ח; פיה"מ לרמב"ם; ערכין יא,א)',
 }
 import sfx_gever   # T-1020 (לילה מו)
+import sfx_chatzotzrot, sfx_shir   # T-1040, T-1039 (לילה מז)
 SOURCES['kriat_hagever'] = sfx_gever.SOURCE; NOTES['kriat_hagever'] = sfx_gever.NOTE
-MIX = {'mochni': (mix_mochni, checks_mochni), 'magrefa': (mix_magrefa, checks_magrefa), 'kriat_hagever': (sfx_gever.mix, sfx_gever.checks)}
+SFX['chatzotzrot'] = 'שתי חצוצרות של כסף – תקיעה, תרועה, תקיעה (תמיד ז,ג; במדבר י,ב; ערכין ב,ה) – tools/sfx_chatzotzrot.py'
+SFX['tekia'] = 'תקיעה אחת בשתי החצוצרות – "הגיעו לפרק, תקעו" (תמיד ז,ג; רמב"ם תמידין ומוספין ו,ז) – tools/sfx_chatzotzrot.py'
+SFX['shir_halviim'] = 'שיר הלויים: צלצל, 12 קולות, 9 כנורות, 2 נבלים, תקיעה בכל פרק (תמיד ז,ג; ערכין ב,ג–ו; רמב"ם כלי המקדש ג,ג–ד) – tools/sfx_shir.py'
+SOURCES['chatzotzrot'] = SOURCES['tekia'] = sfx_chatzotzrot.SOURCE; NOTES['chatzotzrot'] = NOTES['tekia'] = sfx_chatzotzrot.NOTE
+SOURCES['shir_halviim'] = sfx_shir.SOURCE; NOTES['shir_halviim'] = sfx_shir.NOTE
+MIX = {'mochni': (mix_mochni, checks_mochni), 'magrefa': (mix_magrefa, checks_magrefa), 'kriat_hagever': (sfx_gever.mix, sfx_gever.checks),
+       'chatzotzrot': (sfx_chatzotzrot.mix, sfx_chatzotzrot.checks),
+       'tekia': (lambda m, at, shot_end=None, ref_db=None: sfx_chatzotzrot.mix(m, at, shot_end, pattern='T', ref_db=ref_db), sfx_chatzotzrot.checks),
+       'shir_halviim': (sfx_shir.mix, sfx_shir.checks)}
 
 
-def apply_to_video(kind, video, out, at, shot_end=None, report=None, wav=None, shot=None, kbps=128):
+def apply_to_video(kind, video, out, at, shot_end=None, report=None, wav=None, shot=None, kbps=128, ref_db=None):
     if kind == 'gate_gadol':
-        return G.apply_to_video(video, out, at, shot_end=shot_end, report=report, wav=wav, shot=shot, kbps=kbps)
+        return G.apply_to_video(video, out, at, shot_end=shot_end, report=report, wav=wav, shot=shot, kbps=kbps, ref_db=ref_db)
     mixf, chkf = MIX[kind]
     music = G.read_audio(video)
-    mixed, meta = mixf(music, at, shot_end=shot_end)
+    mixed, meta = mixf(music, at, shot_end=shot_end, ref_db=ref_db)
     res = chkf(music, mixed, meta, shot=shot)
     tmp = tempfile.mkdtemp(prefix='sfx_'); raw = os.path.join(tmp, 'mix.f32'); mixed.tofile(raw)
     subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', video, '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw,
@@ -359,7 +373,7 @@ def apply_to_video(kind, video, out, at, shot_end=None, report=None, wav=None, s
     if wav:
         from scipy.io import wavfile
         wavfile.write(wav, SR, (meta['sfx'] * 0.9 / (np.max(np.abs(meta['sfx'])) + 1e-9)).astype(np.float32))
-    rep = {k: v for k, v in meta.items() if k not in ('gain', 'sfx')}
+    rep = {k: v for k, v in meta.items() if k not in ('gain', 'sfx', 'stems')}
     rep.update(checks=res, video=video, out=out, source=SOURCES[kind], design=NOTES[kind] + '; סינתזה מודלית, בלי קובץ קול חיצוני')
     if report: json.dump(rep, open(report, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return rep
@@ -391,6 +405,9 @@ def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None, day='c
     FAIL בבדיקות – הקובץ נשאר כמו שהיה ונרשם."""
     reps = []
     _apply_foley(video, shots, spans, xfade, reps)
+    # T-1034: "המוזיקה שלפני" נמדדת פעם אחת, בפסקול שאחרי הפולי ולפני כל קולות האירוע – כך שקול שבא מיד אחרי שקט (hush)
+    # של קול אחר אינו נחלש (נמצא ב-J4: מוכני 1–3 ש' אחרי השער יצא חלש ב-5–8 dB)
+    base = G.read_audio(video) if any(sh.get('sfx') for sh in shots) else None
     for k, sh in enumerate(shots):
         kind = sh.get('sfx')
         if not kind: continue
@@ -401,11 +418,14 @@ def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None, day='c
         st, d = spans[k]; s0 = st + (xfade / 2 if k > 0 else 0.0); end = st + d - xfade / 2
         tmp = os.path.splitext(video)[0] + '_sfx%02d.mp4' % k
         rp = os.path.join(report_dir, 'sfx_%s.json' % sh.get('img')) if report_dir else None
-        rep = apply_to_video(kind, video, tmp, s0 + lead, shot_end=end, report=rp, shot=(s0, end))
+        at = s0 + lead; a0 = max(0, int((at - 3) * SR))
+        ref_db = _rms_db(base[a0:int(at * SR)]) if base is not None and int(at * SR) > a0 else None
+        rep = apply_to_video(kind, video, tmp, at, shot_end=end, report=rp, shot=(s0, end), ref_db=ref_db)
+        rep['ref_db'] = None if ref_db is None else round(ref_db, 1)
         rep['shot'] = sh.get('img'); rep['kind'] = kind
         if rep['checks']['fails']: os.remove(tmp)
         else: os.replace(tmp, video)
-        reps.append({k2: v for k2, v in rep.items() if k2 in ('shot', 'kind', 'at', 'span', 'kol', 'timeline', 'checks')})
+        reps.append({k2: v for k2, v in rep.items() if k2 in ('shot', 'kind', 'at', 'span', 'kol', 'timeline', 'checks', 'ref_db', 'music_ref_db')})
         print('sfx', sh.get('img'), kind, 'FAIL ' + ', '.join(rep['checks']['fails']) if rep['checks']['fails'] else 'PASS', flush=True)
     if reps:   # T-1022: קובץ צמוד לסרט – post_build_check.sh / jericho_check.py בודקים שכל קול נשמע בסרט הסופי
         try:

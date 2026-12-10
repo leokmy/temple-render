@@ -144,7 +144,7 @@ def mod_ratio_db(x, sr=SR):
 
 
 # ---------- מיקס ובדיקות ----------
-def mix(music, at, shot_end=None, span=None, seed=19, level_db=2.0, sr=SR):
+def mix(music, at, shot_end=None, span=None, seed=19, level_db=2.0, sr=SR, ref_db=None):
     import sfx_library as L
     if span is None:
         span = 4.2 if shot_end is None else float(np.clip(shot_end - 0.45 - at, 2.4, 4.2))
@@ -152,7 +152,7 @@ def mix(music, at, shot_end=None, span=None, seed=19, level_db=2.0, sr=SR):
     Tm = dict(neshima=T['neshima'], kria1=T['kria'][0], kria2=T['kria'][1], kria3=T['kria'][2])
     # רמה: RMS הקריאה הראשונה = מוזיקה + level_db (קול רחוק אבל ברור – "נשמע בשלש פרסאות")
     out, meta = L.mix_event(music, at, x, Tm, T['kria'][0][0], T['kria'][0][1] - T['kria'][0][0], level_db,
-                            duck=dict(duck_db=-10.0, hush_db=-12.0, hush=T['end'] - T['kria'][0][0], back=1.4, pre=0.35), sr=sr)
+                            duck=dict(duck_db=-10.0, hush_db=-12.0, hush=T['end'] - T['kria'][0][0], back=1.4, pre=0.35), sr=sr, ref_db=ref_db)
     meta.update(kind='kriat_hagever', span=round(span, 3)); return out, meta
 
 
