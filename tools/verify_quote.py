@@ -96,7 +96,8 @@ def norm_ref_text(s):
 
 
 COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
-                     r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום')
+                     r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום|'
+                     r'מצודת דוד|מצודת ציון|רד"ק')   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
 
 
 # T-653 (סוכן ג, לילה לב): ספרי במדבר – "ספרי במדבר/בהעלותך פיסקא ס", "ספרי (פיסקא נט–ס)" ← Sifrei_Bamidbar.<פיסקא> (data/texts).
@@ -325,6 +326,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'פירוש המשניות', 'pihamish'),
     (r'רש"י', 'rashi'),
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
+    (r'מצודת דוד', 'metzudat'), (r'מצודת ציון', 'metzion'), (r'רד"ק', 'radak'), (r'מלבי"ם', 'malbim'),   # T-817 (סוכן ג, לילה מב)
     (r'רמב"ן', 'ramban'),   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
     (r'פירוש על|פירוש ב', 'anon'),
 ]
@@ -336,10 +338,13 @@ FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}']
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
             'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
-            'tosafot': ['Tosafot_on_{b}']}
+            'tosafot': ['Tosafot_on_{b}'],
+            # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
+            'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
                'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
-               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות'}
+               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות',
+               'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
               # T-645 (לילה לב)
@@ -377,6 +382,8 @@ def parshan_refs(ref, quote, texts):
     for file, kind, locs, label in base or []:
         if file in BIBLE.values() or kind == 'dafs':
             fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else [])
+            if file in BIBLE.values():   # T-817 (לילה מב): מפרשי נביאים – רק כשנזכרו במפורש
+                fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim') if k in keys]
         elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':
             fam = MISHNAH_FAM
         elif file.startswith('Mishneh_Torah'):
@@ -472,12 +479,17 @@ def verify_parshan(quote, ref, texts, quote_from=''):
 # T-755 (סוכן ג, לילה לו): מראי מקום שאין להם ספר מלא ב-data/texts אבל יש להם דף/סימן ב-single_refs.json
 # (טור אורח חיים מח ← Tur,_Orach_Chayim.48; עירובין מו,ב ← Eruvin.46b; בבא בתרא ג,ב ← Bava_Batra.3b)
 SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra'}
+# T-817 (סוכן ג, לילה מב): בית יוסף או"ח <סימן> ← Beit_Yosef,_Orach_Chayim.<n> (single_refs; הספר המלא נעצר בסימן לג)
+RX_BY = re.compile(r'בית\s+יוסף\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 RX_TUR = re.compile(r'טור\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 RX_SDAF = re.compile(r'(?<![א-ת])(?P<book>' + '|'.join(SINGLE_BOOKS) + r')\s+(?P<d>' + NUM + r')\s*,\s*(?P<a>[אב])(?![א-ת])')
 
 
 def single_target(ref, texts):
     r = norm_ref_text(ref or '')
+    m = RX_BY.search(r)
+    if m and gem(m.group('s')):
+        return f"Beit_Yosef,_Orach_Chayim.{gem(m.group('s'))}"
     m = RX_TUR.search(r)
     if m and gem(m.group('s')):
         return f"Tur,_Orach_Chayim.{gem(m.group('s'))}"
@@ -506,6 +518,15 @@ def verify_single(quote, sref, texts):
 
 
 def verify(quote, ref, texts, quote_from=''):
+    # T-817 (סוכן ג, לילה מב): "רמב"ם מעשה הקרבנות א,ז; כסף משנה שם; ..." – הציטוט הוא לשון המקור הראשון; בודקים אותו לבדו תחילה
+    # (אחרת שם פרשן שנזכר אחרי ";" מעביר את הכול למסלול הפרשנים ו"חסר טקסט")
+    if ref and ';' in ref:
+        first = ref.split(';')[0].strip()
+        if first and not COMMENT.search(norm_ref_text(first)) and isinstance(parse_ref(first, texts), list) and parse_ref(first, texts):
+            r1 = verify(quote, first, texts, quote_from)
+            if r1 and r1.get('status') in ('אומת', 'אומת (כתיב)'):
+                r1['note'] = 'אומת מול מראה המקום הראשון ברשימה'
+                return r1
     targets = parse_ref(ref, texts)
     if targets == 'פרשן':
         return verify_parshan(quote, ref, texts, quote_from)

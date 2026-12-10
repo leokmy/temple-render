@@ -137,44 +137,37 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1470,
-  "אומת (כתיב)": 136,
+  "אומת": 1472,
+  "אומת (כתיב)": 137,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 17,
   "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1,
-  "פרשן – לא נבדק": 1,
-  "אומת בפרק (מספור הלכה שונה)": 2,
-  "אין מראה מקום מזוהה": 1,
-  "לא נמצא": 1
+  "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 228,
+  "אומת": 229,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 8,
   "זוהר – ממלכת הזוהר": 17,
   "דומה (שינויי נוסח)": 2,
-  "זוהר – אומת (מראה מקום תוקן)": 1,
-  "פרשן – לא נבדק": 1
+  "זוהר – אומת (מראה מקום תוקן)": 1
  },
- "single_needed": 10,
+ "single_needed": 0,
  "by_source": {
   "entries": {
    "אומת": 994,
-   "אומת (כתיב)": 77,
+   "אומת (כתיב)": 78,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 17,
    "דומה (שינויי נוסח)": 1,
-   "זוהר – אומת (מראה מקום תוקן)": 1,
-   "פרשן – לא נבדק": 1
+   "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 476,
+   "אומת": 478,
    "אומת (כתיב)": 59,
    "דומה (שינויי נוסח)": 3,
-   "אומת בפרק (מספור הלכה שונה)": 2,
-   "אין מראה מקום מזוהה": 1,
-   "לא נמצא": 1
+   "אומת בפרק (מספור הלכה שונה)": 2
   }
  },
  "items": [
@@ -1417,7 +1410,8 @@
     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.3",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.3?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "כלי המקדש ח,ג"
+    "matched_ref": "כלי המקדש ח,ג",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -1508,7 +1502,8 @@
     "sefaria": "Zevachim.20a",
     "url": "https://www.sefaria.org/Zevachim.20a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "זבחים כ,א"
+    "matched_ref": "זבחים כ,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -2640,7 +2635,8 @@
     "sefaria": "Tamid.26a",
     "url": "https://www.sefaria.org/Tamid.26a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "תמיד כו,א"
+    "matched_ref": "תמיד כו,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -3194,7 +3190,8 @@
     "sefaria": "Zevachim.88b",
     "url": "https://www.sefaria.org/Zevachim.88b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "בבלי זבחים פח,ב"
+    "matched_ref": "בבלי זבחים פח,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -3661,7 +3658,8 @@
     "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
     "version": "Torat Emet 370",
-    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט–י"
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט–י",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -4893,7 +4891,8 @@
     "sefaria": "Jerusalem_Talmud_Sukkah.5.1",
     "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah.5.1?lang=he",
     "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
-    "matched_ref": "ירושלמי סוכה ה,א"
+    "matched_ref": "ירושלמי סוכה ה,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -6198,7 +6197,8 @@
     "sefaria": "Mishnah_Tamid.3.1",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "תמיד ג,א"
+    "matched_ref": "תמיד ג,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -6505,7 +6505,8 @@
     "sefaria": "Yoma.14b",
     "url": "https://www.sefaria.org/Yoma.14b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא יד,ב"
+    "matched_ref": "יומא יד,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -6780,7 +6781,8 @@
     "sefaria": "Mishnah_Shekalim.6.1",
     "url": "https://www.sefaria.org/Mishnah_Shekalim.6.1?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "שקלים ו,א"
+    "matched_ref": "שקלים ו,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -6793,7 +6795,8 @@
     "sefaria": "Megillah.22b",
     "url": "https://www.sefaria.org/Megillah.22b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "מגילה כב,ב"
+    "matched_ref": "מגילה כב,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -7140,7 +7143,8 @@
     "sefaria": "Mishnah_Yoma.2.4",
     "url": "https://www.sefaria.org/Mishnah_Yoma.2.4?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "יומא ב,ד"
+    "matched_ref": "יומא ב,ד",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -7192,7 +7196,8 @@
     "sefaria": "Keritot.6a",
     "url": "https://www.sefaria.org/Keritot.6a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "כריתות ו,א"
+    "matched_ref": "כריתות ו,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -7205,7 +7210,8 @@
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "תמידין ומוספין ג,א"
+    "matched_ref": "תמידין ומוספין ג,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -7645,7 +7651,8 @@
     "sefaria": "Sukkah.50b",
     "url": "https://www.sefaria.org/Sukkah.50b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "סוכה נ,ב–נא"
+    "matched_ref": "סוכה נ,ב–נא",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -9080,7 +9087,8 @@
     "sefaria": "Mishnah_Tamid.4.3",
     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "תמיד ד,ג"
+    "matched_ref": "תמיד ד,ג",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -9158,7 +9166,8 @@
     "sefaria": "Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.11",
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.11?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "רמב\"ם סנהדרין יד,יא–יג"
+    "matched_ref": "רמב\"ם סנהדרין יד,יא–יג",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -9465,7 +9474,8 @@
     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.4",
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.4?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "בית הבחירה ו,ד"
+    "matched_ref": "בית הבחירה ו,ד",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -9748,7 +9758,8 @@
     "sefaria": "Mishnah_Tamid.5.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.5.2?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "תמיד ה,ב"
+    "matched_ref": "תמיד ה,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -9775,7 +9786,8 @@
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.5",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.5?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "רמב\"ם תמידין ומוספין ג,ה"
+    "matched_ref": "רמב\"ם תמידין ומוספין ג,ה",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -10774,20 +10786,12 @@
    "ref": "רמב\"ם מעשה הקרבנות א,ז; כסף משנה שם; משנה למלך כלי המקדש ה,טז; תוספות יומא נ,ב",
    "quote": "וקרבן יחיד שקבוע לו זמן הרי הוא כקרבן צבור ואינו חייב באחריותו",
    "result": {
-    "status": "פרשן – לא נבדק",
-    "note": "חסר טקסט – להוסיף ל-fetch_texts (single)",
-    "needed": [
-     "Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure.1.7",
-     "Raavad_on_Mishneh_Torah,_Sacrificial_Procedure.1.7",
-     "Hasagot_HaRaavad_on_Mishneh_Torah,_Sacrificial_Procedure.1.7",
-     "Radbaz_on_Mishneh_Torah,_Sacrificial_Procedure.1.7",
-     "Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.1.7",
-     "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.16",
-     "Raavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.16",
-     "Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.16",
-     "Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.16",
-     "Lechem_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.16"
-    ]
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.1.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.1.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות א,ז",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -11296,7 +11300,8 @@
     "sefaria": "Berakhot.35a",
     "url": "https://www.sefaria.org/Berakhot.35a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "ברכות לה,א"
+    "matched_ref": "ברכות לה,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -11679,7 +11684,8 @@
     "sefaria": "Yoma.22b",
     "url": "https://www.sefaria.org/Yoma.22b?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא כב,ב"
+    "matched_ref": "יומא כב,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -13737,7 +13743,8 @@
     "sefaria": "Mishneh_Torah,_The_Chosen_Temple.2.15",
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.2.15?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "רמב\"ם בית הבחירה ב,טו"
+    "matched_ref": "רמב\"ם בית הבחירה ב,טו",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -14651,7 +14658,8 @@
     "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.10",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.10?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "מעשה הקרבנות ה,י"
+    "matched_ref": "מעשה הקרבנות ה,י",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -15654,7 +15662,8 @@
     "sefaria": "Mishnah_Zevachim.5.1",
     "url": "https://www.sefaria.org/Mishnah_Zevachim.5.1?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "זבחים ה,א"
+    "matched_ref": "זבחים ה,א",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -15746,7 +15755,8 @@
     "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.10",
     "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.10?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "מעשה הקרבנות ה,י–יא"
+    "matched_ref": "מעשה הקרבנות ה,י–יא",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -15817,7 +15827,8 @@
     "sefaria": "Mishnah_Tamid.3.2",
     "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
     "version": "Torat Emet 357",
-    "matched_ref": "תמיד ג,ב"
+    "matched_ref": "תמיד ג,ב",
+    "note": "אומת מול מראה המקום הראשון ברשימה"
    }
   },
   {
@@ -22758,7 +22769,11 @@
    "ref": "בית יוסף או\"ח מח",
    "quote": "מאחר שמצאו העולם שאביי סדר הסדר אליבא דאבא שאול משמע דס\"ל דהכי הלכתא ולכן לא רצו לשנות הסדר ההוא",
    "result": {
-    "status": "אין מראה מקום מזוהה"
+    "status": "אומת",
+    "sefaria": "Beit_Yosef,_Orach_Chayim.48",
+    "url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim.48?lang=he",
+    "version": "Tur Orach Chaim, Vilna, 1923",
+    "matched_ref": "Beit_Yosef,_Orach_Chayim.48"
    }
   },
   {
@@ -22781,11 +22796,12 @@
    "ref": "מצודת דוד יחזקאל מ,מב",
    "quote": "השולחנות היו מאבני גזית וזהו על כי האבן מקרר ושומר הבשר מן הסרחון",
    "result": {
-    "status": "לא נמצא",
-    "sefaria": "Ezekiel.40.42",
-    "url": "https://www.sefaria.org/Ezekiel.40.42?lang=he",
-    "version": "Miqra according to the Masorah",
-    "matched_ref": "יחזקאל מ,מב"
+    "status": "אומת",
+    "sefaria": "Metzudat_David_on_Ezekiel.40.42",
+    "url": "https://www.sefaria.org/Metzudat_David_on_Ezekiel.40.42?lang=he",
+    "version": "On Your Way",
+    "parshan": "מצודת דוד",
+    "kind": "פרשן"
    }
   },
   {
