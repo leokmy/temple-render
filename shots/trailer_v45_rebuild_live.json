@@ -1,0 +1,63 @@
+{
+ "note": "טריילר v45 – נבנה מעל v44 (סוכן א, לילה לז). חלון 5.5 (T-768/T-749): הישנים מגובה הרצפה ליד המדורה (V64_moked_yeshenim_low_b – תוקן: הוגבה 0.3 וסובב 5°) ← המדורה הנפחית (V63_moked_medura_a) ← שתי הכיתות (V54_kitot_wide). חלון 30.5 (T-769): ששת האוחזים באב-הטיפוס החדש kohen_ochez – גחון קל וידיים מושטות, בלי כפיתה – מגבם (V64_ochzim_north, V64_ochzim_nw_low). פריימים: ריצה 48460827942 (shots/v64_night37.json, מודל v64), 48453332611 (V63_moked_medura_a), 48371363074 (V54_kitot_wide).",
+ "depth_dir": "work/v64",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד – הישנים והמדורה → שתי הכיתות",
+   "clips": [
+    {
+     "frame": "V64_moked_yeshenim_low_b",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 451,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V63_moked_medura_a",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 0.9,
+     "seed": 441,
+     "protect": "kohanim"
+    },
+    {
+     "frame": "V54_kitot_wide",
+     "move": "crane_up",
+     "fx": "dust",
+     "torch": true,
+     "torch_draw": false,
+     "w": 1.1,
+     "seed": 33,
+     "protect": "",
+     "avoda": "kitot",
+     "protect_note": "כמו v37: הכהנים מגבם/רחוקים, בלי פנים"
+    }
+   ]
+  },
+  {
+   "t0": 30.5,
+   "note": "שישה אוחזים בטלה התמיד – אב-טיפוס האוחז (T-769)",
+   "clips": [
+    {
+     "frame": "V64_ochzim_north",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.1,
+     "seed": 452,
+     "protect": "kohanim",
+     "caption": "מי שזכו באברים אוחזים בו · תמיד ד,א"
+    },
+    {
+     "frame": "V64_ochzim_nw_low",
+     "move": "truck_right",
+     "fx": "dust",
+     "w": 1.0,
+     "seed": 453,
+     "protect": "kohanim"
+    }
+   ]
+  }
+ ]
+}
