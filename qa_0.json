@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V67_mesiba_olah.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 138.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 33.0,
+  "levels": 44,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

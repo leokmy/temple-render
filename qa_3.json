@@ -1,0 +1,28 @@
+[
+ {
+  "file": "V67_petach_aliya.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 18.5,
+  "clipped": 0.0,
+  "crushed": 54.29,
+  "std": 30.7,
+  "levels": 56,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (18)",
+   "פיקסלים שחורים 54.3%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

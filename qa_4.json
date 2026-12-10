@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V67_chatach_taim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 113.7,
+  "clipped": 0.0,
+  "crushed": 12.1,
+  "std": 64.1,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 12.1%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

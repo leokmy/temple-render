@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V67_chatach_gagot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 106.4,
+  "clipped": 0.0,
+  "crushed": 12.81,
+  "std": 70.6,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 12.8%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
