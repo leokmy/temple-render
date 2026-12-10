@@ -1105,4 +1105,21 @@ if bpy.data.objects.get('kelim_al_shulchan_kesef') is not None and bpy.data.obje
     _o=bpy.data.objects['kelim_al_shulchan_kesef']; _mm=[m.name for m in _o.data.materials]; _used={p.material_index for p in _o.data.polygons}
     ok=int(_o.get('vessels',0))>=6 and _mm[:1]==['silver_klei_sharet'] and 'gold' in _mm and _used=={0,1} and 'M147' in str(_o.get('measure_id','')); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-918 plain silver and gold vessels (mizrakim, kosot, bezichim) on the silver table west of the kevesh',_o.get('vessels'),_mm,'| Shekalim 6,4 "ve-al shel kesef klei sharet"; Rambam Temidin 6,1; Tiferet Yisrael Tamid 3,4')
+# --- v71 (סוכן א, לילה מד): T-947 לחם הפנים מול הערך, T-951 הגפן והשרשרות, T-940 התפוח ---
+if bpy.data.objects.get('lechem_snifin') is not None and bpy.data.objects.get('lechem_hapanim') is not None and bpy.data.objects['lechem_hapanim'].get('shape')=='teiva_prutza':
+    _t1,_t2=bb('shulchan__m_e0a82a_0.90_0.24_'); _s=bb('lechem_snifin'); _lo=bb('lechem_hapanim')
+    # הסניפין עומדים בקרקע (בסיסם בגובה בסיס השולחן) ואינם בתוך מתאר השולחן; החלה התחתונה על השולחן עצמו (לא על קנים)
+    _on_floor=abs(_s[0][2]-_t1[2])<0.02; _bottom_on_table=abs(_lo[0][2]-_t2[2])<0.05
+    ok=_on_floor and _bottom_on_table; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-947 snifin stand on the heichal floor (base at the table base), bottom loaf rests on the table itself',round(_s[0][2],3),round(_t1[2],3),round(_lo[0][2]-_t2[2],3),'| Rambam BH 3,15 "chalah ha-tachtonah munachat al ha-shulchan"; Menachot 97a; 94b')
+if bpy.data.objects.get('gefen__m_e0a82a_0.90_0.24_') is not None:
+    _g=bb('gefen__m_e0a82a_0.90_0.24_'); _sh=[bpy.data.objects.get('shalshelot_zahav_v68_%d'%i) for i in range(1,5)]
+    _gm=[m.name for m in bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].data.materials]
+    _shok=all(o is not None and not o.hide_render and [m.name for m in o.data.materials]==['gold'] for o in _sh)
+    ok=_gm==['gold'] and not bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].hide_render and _g[0][2]>23.5+15 and 34.0<=_g[0][1] and _g[1][1]<=56.0 and _shok; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-951 golden vine on klonsaot above the heichal door, and four gold chains in the ulam ceiling (model assumption: place/size)',[round(v,1) for v in _g[0]],_shok,'| Middot 3,8 "ve-gefen shel zahav haytah omedet al pitcho shel heichal ... ve-sharsherot shel zahav hayu kevu\'ot be-tikrat ha-ulam"')
+if bpy.data.objects.get('tapuach_ash_mound') is not None and bpy.data.objects['tapuach_ash_mound'].get('model_assumption'):
+    _tp=bb('tapuach_ash_mound'); _h=_tp[1][2]-_tp[0][2]
+    ok=_h<=1.5 and (_tp[1][0]-_tp[0][0])<=6.0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-940 tapuach a medium weekday heap (height <=1.5, base <=6; model assumption, M073) - not "300 kor"',round(_h,2),round(_tp[1][0]-_tp[0][0],2),'| Tamid 2,2; Chullin 90b (guzma); Rambam Temidin 2,13')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

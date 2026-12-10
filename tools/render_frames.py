@@ -10,6 +10,7 @@
 #   "cap": true | ["bayit__"] (T-857, v68) – מכסה בחומר chatach_cap_v68 על מישור החתך (הקירות מלאים, החללים פתוחים);
 #   רשימה – רק לעצמים בקידומות האלה (עצם-מעטפת של חלל, כמו heichal, נסגר כולו במכסה – לא לכלול אותו).
 #   שדה רשות "hide": ["prefix",...] – מוסתרים לרינדור השוט הזה בלבד (מוחזרים אחריו).
+#   שדה רשות "world_scale": 0.25 (T-933, לילה מד) – מכפיל את אור השמיים לשוט הזה בלבד (לילה אמיתי – אור המערכה מקור יחיד).
 #   שדה רשות "show": ["prefix",...] (v51) – עצמים מוסתרים (hide_render) מוצגים לשוט הזה בלבד, למשל המשתחווים yisrael_hisht_.
 #   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
 #   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
@@ -299,6 +300,20 @@ for sh in mine:
     # v51 (T-405): "show" – מציג לשוט הזה בלבד עצמים שמוסתרים כברירת מחדל (המשתחווים yisrael_hisht_), ומסתיר אותם שוב אחריו
     shown = [o for o in bpy.data.objects if sh.get('show') and o.name.startswith(tuple(sh['show'])) and o.hide_render]
     for o in shown: o.hide_render = False
+    # T-933 (סוכן א, לילה מד): "world_scale" – מכפיל את אור השמיים (צבע ה-Background של העולם) לשוט הזה בלבד, בצומת כפל זמני
+    # בין ה-Mix ל-Background (העוצמה עצמה מונפשת ולכן אינה ניתנת לשינוי ישיר). ללילה אמיתי: 0.2–0.35 – השמיים כהים, אור המערכה עיקר.
+    ws_node = None
+    if sh.get('world_scale') is not None and sc.world and sc.world.node_tree:
+        wnt = sc.world.node_tree; bgn = next((n for n in wnt.nodes if n.type == 'BACKGROUND'), None)
+        if bgn is not None and bgn.inputs['Color'].is_linked:
+            lk = bgn.inputs['Color'].links[0]; src = lk.from_socket; wnt.links.remove(lk)
+            ws_node = wnt.nodes.new('ShaderNodeMix'); ws_node.data_type = 'RGBA'; ws_node.blend_type = 'MULTIPLY'
+            ws_node.inputs['Factor'].default_value = 1.0; k = float(sh['world_scale'])
+            _si = {x.identifier: x for x in ws_node.inputs}; _so = {x.identifier: x for x in ws_node.outputs}
+            _si['B_Color'].default_value = (k, k, k, 1.0)
+            wnt.links.new(src, _si['A_Color']); wnt.links.new(_so['Result_Color'], bgn.inputs['Color'])
+            ws_node['src'] = src.node.name + '|' + src.identifier
+            print('world_scale %s %.3f' % (sh['name'], k), flush=True)
     temp_figs = []
     for fg in sh.get('figures', []):          # לילה כג: דמויות זמניות לשוט (instance של אוסף קיים)
         import math
@@ -393,6 +408,10 @@ for sh in mine:
     for o, d in swapped: m = o.data; o.data = d; bpy.data.meshes.remove(m)
     for o in hidden: o.hide_render = False
     for o in shown: o.hide_render = True
+    if ws_node is not None:                   # T-933: החזרת העולם
+        wnt = sc.world.node_tree; bgn = next(n for n in wnt.nodes if n.type == 'BACKGROUND')
+        nm, ident = ws_node['src'].split('|'); src = next(o for o in wnt.nodes[nm].outputs if o.identifier == ident)
+        wnt.nodes.remove(ws_node); wnt.links.new(src, bgn.inputs['Color'])
     for e in temp_figs: bpy.data.objects.remove(e, do_unlink=True)
     print('R %s %.1fs' % (sh['name'], time.time() - t), flush=True)
 print('DONE', flush=True)
