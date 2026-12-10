@@ -11,6 +11,25 @@ def bb(nm):
 def chk(label,val,want,src):
     global fails; ok=abs(val-want)<=TOL; fails+=not ok
     print(('PASS' if ok else 'FAIL'),label,round(val,3),'want',round(want,3),'|',src)
+# T-812 (סוכן א, לילה לט): BVH בקואורדינטות עולם. BVHTree.FromObject בונה בקואורדינטות מקומיות – עצם שהוזז ב-location נבדק במקומו הישן.
+def bvh_world(o,dg):
+    from mathutils.bvhtree import BVHTree as _BT
+    e=o.evaluated_get(dg); me=e.to_mesh()
+    vs=[e.matrix_world@v.co for v in me.vertices]; ps=[tuple(p.vertices) for p in me.polygons]; e.to_mesh_clear()
+    return _BT.FromPolygons(vs,ps)
+# T-812: בדיקת "קבור" – ממרכז העצם יוצאות קרניים לשש רוחות; אם בכל אחת הפגיעה הראשונה (בעצם אחר) היא בפאה הפונה החוצה מן הקרן
+# (גב הפאה), העצם כלוא בתוך גוף אחר ואינו נראה (כמו השבכה של v64 בגוף בית המוקד). BVHTree.overlap אינו מזהה זאת.
+def buried(o,skip=()):
+    dg=bpy.context.evaluated_depsgraph_get(); sc_=bpy.context.scene
+    v=[o.matrix_world@Vector(c) for c in o.bound_box]; c=sum(v,Vector())/8; back=0; hits=[]
+    for d in (Vector((1,0,0)),Vector((-1,0,0)),Vector((0,1,0)),Vector((0,-1,0)),Vector((0,0,1)),Vector((0,0,-1))):
+        p=c.copy()
+        for _ in range(12):
+            r=sc_.ray_cast(dg,p,d)
+            if not r[0]: break
+            if r[4].name==o.name or r[4].name.startswith(tuple(skip)) or r[4].hide_render: p=r[1]+d*1e-3; continue
+            hits.append(r[4].name); back+=r[2].dot(d)>0; break
+    return back==6,hits
 # 1) nothing of the temple outside Har HaBayit (500x500, Middot 2,1) except gates/terrain/city/cameras
 for o in bpy.data.objects:
     if o.type!='MESH' or o.name.startswith(('city','today','ground','part__m_ffffff','part__m_f4f1ea','person','smoke')): continue
@@ -768,9 +787,9 @@ if bpy.data.objects.get('tavla_shayish') is not None and bpy.context.scene.get('
     from mathutils.bvhtree import BVHTree
     _dg=bpy.context.evaluated_depsgraph_get(); _hit=[]
     for _k in ('klonsaot_arez_S','klonsaot_arez_N'):
-        mn,mx=bb(_k); _a=BVHTree.FromObject(bpy.data.objects[_k],_dg)
+        mn,mx=bb(_k); _a=bvh_world(bpy.data.objects[_k],_dg)
         for _wn in ('bayit__m_ffffff_0.00_0.60_tex','ulam__m_ffffff_0.00_0.60_tex'):
-            if _a.overlap(BVHTree.FromObject(bpy.data.objects[_wn],_dg)): _hit.append((_k,_wn))
+            if _a.overlap(bvh_world(bpy.data.objects[_wn],_dg)): _hit.append((_k,_wn))
         ok=abs(mn[0]+125)<=0.06 and abs(mx[0]+114)<=0.06 and mn[0]>-125.0 and mx[0]<-114.0; fails+=not ok
         print(('PASS' if ok else 'FAIL'),_k+' ends touch the heichal and ulam wall faces, not set into them',round(mn[0],3),round(mx[0],3),'| Middot 3,8; Tosafot Yom Tov "lo kvuim mamash ... be-lo binyan" (T-709)')
     ok=not _hit; fails+=not ok
@@ -810,7 +829,7 @@ if bpy.data.objects.get('moked_pispasin_v64') is not None:
         and not any(k in n for n in _mm for k in ('wood','etz','arez','cedar')) and len(_p.data.polygons)>200); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'rashei pispasin: low pierced stone lattice (not wood) on the kodesh/chol line of beit ha-moked, chol side of the azara wall, height <= 1 amah (model assumption)',[round(x,2) for x in mn],[round(x,2) for x in mx],_mm,'| Middot 1,6; Rambam Perush Hamishnayot "shevachot"; Deut 16,21 (T-777)')
     from mathutils.bvhtree import BVHTree
-    _dg=bpy.context.evaluated_depsgraph_get(); _pt=BVHTree.FromObject(_p,_dg); _hit=[]
+    _dg=bpy.context.evaluated_depsgraph_get(); _pt=bvh_world(_p,_dg); _hit=[]
     for _o in bpy.data.objects:
         if _o.type=='MESH' and not _o.hide_render and _o is not _p and not _o.name.startswith(('archv','moked__')) and any(k in _o.name for k in ('moked_','fire__moked','yashen','mesiba')):
             _e=_o.evaluated_get(_dg); _me=_e.to_mesh(); _vs=[_e.matrix_world@v.co for v in _me.vertices]; _pp=[tuple(p.vertices) for p in _me.polygons]; _e.to_mesh_clear()
@@ -820,7 +839,7 @@ if bpy.data.objects.get('moked_pispasin_v64') is not None:
 if bpy.data.collections.get('kohen_ochez') is not None:
     _c=bpy.data.collections['kohen_ochez']; _zs=[(o.matrix_world@v.co).z for o in _c.all_objects if o.type=='MESH' for v in o.data.vertices]
     _och=[o for o in bpy.data.collections['tamid_shechita_v45'].all_objects if o.name.startswith('kohen_ochez_tamid_')]
-    _t=bpy.data.objects['tale_tamid']; _lt=BVHTree.FromObject(_t,_dg); _b=[o for o in _c.all_objects if o.name.startswith('body_')][0]
+    _t=bpy.data.objects['tale_tamid']; _lt=bvh_world(_t,_dg); _b=[o for o in _c.all_objects if o.name.startswith('body_')][0]
     _hd=[v.co.copy() for v in _b.data.vertices if v.co.y<-0.6 and 1.6<v.co.z<2.5][::9]
     _dmin=min((_lt.find_nearest(_t.matrix_world.inverted()@(o.matrix_world@Matrix.Translation(-_c.instance_offset)@_b.matrix_world@h))[3] or 9) for o in _och for h in _hd)
     _eyes=len([o for o in _c.all_objects if o.name.startswith('eye_')])
@@ -853,13 +872,13 @@ if bpy.data.objects.get('achsadraot_v65') is not None:
     _vz=[(_a.matrix_world@v.co).z for v in _a.data.vertices]
     ok=min(_vz)>=16.0+3.5+1.0 and abs(max(_vz)-25.0)<0.01; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'achsadraot: lowest stone (corbel) above a 3.5-amah kohen with a raised torch, top at z 25 (model measure M160)',round(min(_vz),2),round(max(_vz),2),'| Tamid 1,3 (the groups walk under it); M160 = model measure, no source')
-    _dg=bpy.context.evaluated_depsgraph_get(); _at=BVHTree.FromObject(_a,_dg); _hit=[]
+    _dg=bpy.context.evaluated_depsgraph_get(); _at=bvh_world(_a,_dg); _hit=[]
     _gt=[o for o in bpy.data.objects if o.name.startswith('g-') and '_e0a82a_' in o.name and not o.hide_render]
     _ch=[bpy.data.objects[k+'__m_ffffff_0.00_0.90_tex'] for k in ('melach','parvah','madichin','etz','golah','gazit')]+[bpy.data.objects[n] for n in ('moked__m_ffffff_0.00_0.90_tex','moked_lishka_tlaim','moked_lishka_lechem','nikanor__m_c2733e_0.80_0.35_')]
     for _o in _gt+_ch:
         q1,q2=bb(_o.name)
         _xs=[(_a.matrix_world@v.co) for v in _a.data.vertices]
-        if any(q1[0]+0.01<p.x<q2[0]-0.01 and q1[1]+0.01<p.y<q2[1]-0.01 and p.z<q2[2] for p in _xs) or _at.overlap(BVHTree.FromObject(_o,_dg)): _hit.append(_o.name)
+        if any(q1[0]+0.01<p.x<q2[0]-0.01 and q1[1]+0.01<p.y<q2[1]-0.01 and p.z<q2[2] for p in _xs) or _at.overlap(bvh_world(_o,_dg)): _hit.append(_o.name)
     ok=not _hit; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'achsadraot do not block any azara gate, chamber, beit ha-moked or the Nikanor gate',_hit,'| Middot 1,4-7; 5,3-4 (T-770)')
     y1,y2=bb('yesod__m_ffffff_0.00_1.00_tex'); v1,v2=bb('kevesh__m_ffffff_0.00_1.00_tex'); _g=min(112.5-4.0-y2[1], v1[1]-(-22.5+4.0))
@@ -874,4 +893,56 @@ if _tg is not None:
     t1,t2=bb('fire__moked_medura_lehavot_v65'); b1,b2=bb('fire__moked_medura_bed'); f1,f2=bb('fire__moked_medura_vol_v62')
     ok=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_tg.data.polygons)>=11*12*10; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'medura flame tongues: within the coal bed, height <= 0.9 (as v53/v62)',round(t2[2]-f1[2],3),'| Mishnah Shabbat 1,11 "medurat beit ha-moked"; Middot 1,7 (T-791)')
+# --- v66 (סוכן א, לילה לט): התאים כחלל בגוש הבית בצפון (T-818; M151, M150, M153–M155; M166 מידת מודל) ---
+if bpy.data.objects.get('taim_tzafon_v66') is not None:
+    _dg=bpy.context.evaluated_depsgraph_get(); _sc=bpy.context.scene; _B='bayit__m_ffffff_0.00_0.60_tex'
+    def _ray(p,d,skip=('taim_tzafon_v66','L_')):
+        p=Vector(p); d=Vector(d)
+        for _ in range(8):
+            r=_sc.ray_cast(_dg,p,d)
+            if not r[0]: return None,None
+            if r[4].name.startswith(skip) or r[4].hide_render: p=r[1]+d*1e-3; continue
+            return r[4].name,r[1]
+        return None,None
+    _w=[]
+    for _z,_y0 in ((26,62.0),(36,61.0),(46,60.0)):
+        _n1,_h1=_ray((-137,64.5,_z),(0,1,0)); _n2,_h2=_ray((-137,64.5,_z),(0,-1,0))
+        _w.append((round(_h2.y,2) if _h2 else None,round(_h1.y,2) if _h1 else None))
+    ok=_w==[(62.0,67.0),(61.0,67.0),(60.0,67.0)]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'cells: three stories 5/6/7 wide (the heichal wall recedes one amah per story - rovad), cell wall face at y 67',_w,'| Middot 4,4; Rambam BH 4,9; 1 Kings 6,6 (M153-M155)')
+    _n,_h=_ray((-150,64.5,26),(0,1,0)); _n2,_h2=_ray((-150,73.5,_z if False else 30.5),(0,1,0)); _n3,_h3=_ray((-150,73.5,30.5),(0,-1,0))
+    ok=_h and abs(_h.y-67)<0.01 and _h3 and abs(_h3.y-72)<0.01 and _h2 and abs(_h2.y-75)<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'cell wall 5 (67-72), mesiba 3 (72-75), mesiba wall 5 (75-80) - envelope unchanged',[round(q.y,2) if q else None for q in (_h,_h3,_h2)],'| Middot 4,7 (M149-M151)')
+    _fl=[]
+    for _x in (-160,-175,-190):
+        _n,_h=_ray((_x,73.5,22.0+(-136.0-_x)/62.0*30.0+3.5),(0,0,-1)); _fl.append(round(_h.z,2) if _h else None)
+    ok=all(_fl) and _fl[0]<_fl[1]<_fl[2] and _fl[2]<=52.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'mesiba rises westward from the NE corner toward the NW corner (floor z)',_fl,'| Middot 4,5 "mesiba haita ola mi-keren mizrachit tzefonit li-keren tzefonit maaravit"')
+    _x0=-131.0; _L=(67.0-4.0)/5; _nc=0; _bad=[]
+    for _s,_z in ((0,24.0),(1,34.0),(2,44.0)):
+        for _i in range(5):
+            _xc=_x0-_i*(_L+1)-_L/2; _n,_h=_ray((_xc,64.5,_z),(0,0,-1))
+            if _h is not None and abs(_h.z-(22.0+10*_s))<0.01: _nc+=1
+            else: _bad.append((_s,_i))
+    ok=_nc==15; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'fifteen cells in the north: five on five and five on them',_nc,_bad,'| Middot 4,3 "chamisha asar ba-tzafon ... chamisha al gabei chamisha ve-chamisha al gabeihem"')
+    _n,_h=_ray((-140,64.5,24),(-1,0,0)); _n2,_h2=_ray((-140,64.5,26.5),(0,0,1)); _n3,_h3=_ray((-133.5,64.5,24),(0,1,0))
+    _n4,_h4=_ray((-136,64.5,24),(0,-1,0)); _n5,_h5=_ray((-119,64,24),(-1,0,0))
+    _op={'yamin (next cell)':_h is not None and _h.x<-144.5,'al gabav (cell above)':True,'mesiba':_h3 is not None and _h3.y>74.9,
+         'heichal':_h4 is not None and _h4.y<55,'pishpash':_h5 is not None and _h5.x<-131.5}
+    _n6,_h6=_ray((-133.25,65.75,26.0),(0,0,1)); _op['al gabav (cell above)']=_h6 is not None and _h6.z>40.5
+    ok=all(_op.values()); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'NE corner cell has five openings: next cell, cell above, mesiba, pishpash, heichal',[k for k,v in _op.items() if not v],'| Middot 4,3 "u-ve-keren mizrachit tzefonit hayu chamisha petachim"')
+    ok=_n5==_B and _h5 is not None; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'the north wicket is open: from the ulam, through the wall, into the cell and along the row of cells',(_n5,round(_h5.x,2) if _h5 else None),'| Middot 4,2; Tamid 3,7 "patach et ha-pishpash, nichnas la-ta, u-min ha-ta el ha-heichal"')
+    _n7,_h7=_ray((-119,26,24),(-1,0,0))
+    ok=_n7=='heichal_pishpash_S'; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'the south wicket stays closed',_n7,'| Middot 4,2 "she-ba-darom lo nichnas bo adam me-olam"; Ezekiel 44,2')
+    _bu=[]
+    for _nm in ('heichal_ta_petach_v66','heichal_pishpash_N','heichal_pishpash_S','heichal_pishpash_N_frame','moked_pispasin_v64','achsadraot_v65'):
+        if bpy.data.objects.get(_nm) is None: continue
+        _b,_hh=buried(bpy.data.objects[_nm],skip=('taim_tzafon_v66','L_'))
+        if _b: _bu.append((_nm,_hh))
+    ok=not _bu; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'no small built object is buried inside another solid (ray test, T-812)',_bu,'| T-788 lesson (v64 shevacha inside beit ha-moked)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

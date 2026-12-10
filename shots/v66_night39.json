@@ -1,0 +1,275 @@
+[
+{
+"name": "V66_pishpash_ulam",
+"loc": [
+-117.6,
+60.2,
+24.6
+],
+"target": [
+-127.5,
+64.3,
+24.0
+],
+"lens": 28,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"figures": [
+{
+"coll": "kohen_omed",
+"loc": [
+-124.2,
+64.1
+],
+"rot": -90
+}
+],
+"masks": [
+"kohanim"
+],
+"note": "v66 T-818: הפשפש הצפוני פתוח מן האולם, הכהן (מגבו) נכנס לתא – מידות ד,ב–ג; תמיד ג,ז \"נטל את המפתח ופתח את הפשפש, נכנס לתא, ומן התא אל ההיכל\"; מידות ד,ד; רמב\"ם בית הבחירה ד,ט",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_pishpash_ulam_empty",
+"loc": [
+-116.8,
+59.0,
+24.8
+],
+"target": [
+-127.5,
+64.3,
+24.0
+],
+"lens": 32,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v66 T-818: הפשפש הצפוני פתוח – דרך עובי הכותל אל התא ואל שורת התאים; הדרומי סגור (מידות ד,ב)",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_ta_el_heichal",
+"loc": [
+-136.0,
+66.4,
+25.0
+],
+"target": [
+-136.0,
+45.0,
+24.4
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v66 T-818: מתוך התא שבקרן מזרחית צפונית אל הפתח להיכל – אור הזהב שבהיכל (מידות ד,ג \"ואחד להיכל\")",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_ta_shurat_taim",
+"loc": [
+-132.2,
+64.0,
+24.8
+],
+"target": [
+-198.0,
+64.5,
+24.0
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v66 T-818: מתוך התא מערבה לאורך שורת התאים בקומה התחתונה – פתח לתא מן הימין ומן השמאל (מידות ד,ג)",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_heichal_el_ta",
+"loc": [
+-147.0,
+49.0,
+25.2
+],
+"target": [
+-135.5,
+54.5,
+24.2
+],
+"lens": 28,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"figures": [
+{
+"coll": "kohen_omed",
+"loc": [
+-137.6,
+52.6
+],
+"rot": 90
+}
+],
+"masks": [
+"kohanim"
+],
+"note": "v66 T-818: מן ההיכל אל הפתח שבכותל הצפוני – הכהן (מגבו) הולך מזרחה אל השער הגדול (תמיד ג,ז \"עד שהוא מגיע לשער הגדול\")",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_mesiba_olah",
+"loc": [
+-131.9,
+73.5,
+24.6
+],
+"target": [
+-165.0,
+73.5,
+37.0
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v66 T-818: המסבה עולה מקרן מזרחית צפונית מערבה (מידות ד,ה), רוחב 3 (מידות ד,ז)",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_kita_maarav_achsadra",
+"loc": [
+-215.2,
+73.0,
+19.6
+],
+"target": [
+-218.6,
+46.0,
+19.0
+],
+"lens": 30,
+"scene_time": "night",
+"exposure": 4.6,
+"lamps_state": "before",
+"lights": true,
+"station": "kitot",
+"figures": [
+{
+"coll": "kohen_avuka",
+"loc": [
+-218.2,
+59.5
+],
+"rot": 0
+},
+{
+"coll": "kohen_omed",
+"loc": [
+-218.7,
+62.3
+],
+"rot": 0
+},
+{
+"coll": "kohen_omed",
+"loc": [
+-217.6,
+64.6
+],
+"rot": 0
+}
+],
+"masks": [
+"kohanim"
+],
+"note": "v66 T-808: כת המערב הולכת בתוך פס האכסדרא (4 אמות מן הכותל) אחורי בית הכפורת, דרומה, מגבם (תמיד א,ג \"ואלו הולכים באכסדרא דרך המערב\"; רמב\"ם בית הבחירה א,ט)",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_kita_maarav_tzafon",
+"loc": [
+-184.0,
+106.6,
+19.4
+],
+"target": [
+-208.0,
+110.8,
+19.6
+],
+"lens": 30,
+"scene_time": "night",
+"exposure": 4.6,
+"lamps_state": "before",
+"lights": true,
+"station": "kitot",
+"figures": [
+{
+"coll": "kohen_avuka",
+"loc": [
+-196.5,
+110.6
+],
+"rot": -90
+},
+{
+"coll": "kohen_omed",
+"loc": [
+-193.8,
+111.1
+],
+"rot": -90
+},
+{
+"coll": "kohen_omed",
+"loc": [
+-191.2,
+110.0
+],
+"rot": -90
+}
+],
+"masks": [
+"kohanim"
+],
+"note": "v66 T-808: כת המערב תחת האכסדרא הצפונית, מערבה אל קרן צפונית מערבית, מגבם (תמיד א,ג)",
+"model_min": "v66",
+"depth": true
+},
+{
+"name": "V66_ochzim_yadayim_top",
+"loc": [
+-84.0,
+70.2,
+21.6
+],
+"target": [
+-82.9,
+70.25,
+16.5
+],
+"lens": 60,
+"scene_time": "morning",
+"station": "shechita",
+"hide": [
+"kohen_12_"
+],
+"masks": [
+"kohanim"
+],
+"note": "v66 T-789: הידיים מעל הטלה ממעל – בלי כפיתה, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו)",
+"model_min": "v66",
+"depth": true
+}
+]
