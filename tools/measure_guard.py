@@ -1158,4 +1158,20 @@ if bpy.context.scene.get('gefen_envelope_v71') is not None:
         if any(_b[0][i]<_ev[i]-0.01 or _b[1][i]>_ev[3+i]+0.01 for i in range(3)): _bad.append(_n)
     ok=not _bad and int(bpy.data.objects['gefen_v72_alim'].get('count',0))>=200; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-966 golden vine densified (leaves/clusters) inside the v71 vine envelope - place unchanged',_bad,'| Middot 3,8')
+# --- v73 (סוכן א, לילה מו): T-1001 הגפן כגפן אחת שופעת – גזע ושריגים רציפים בתוך מעטפת הגפן, בלי לחתוך כלונסות ---
+if bpy.data.objects.get('gefen_v73_sarigim') is not None and bpy.context.scene.get('gefen_envelope_v71') is not None:
+    _ev=list(bpy.context.scene['gefen_envelope_v71']); _bad=[]; _cut=0
+    _pb=[bb(n) for n in ['klonsaot_dalit_%d'%i for i in range(1,8)]+['klonsaot_arez_S','klonsaot_arez_N']]
+    for _n in ('gefen_v73_geza','gefen_v73_sarigim','gefen_v73_alim','gefen_v73_knokanot'):
+        if bpy.data.objects.get(_n) is None: _bad.append(_n+' missing'); continue
+        _b=bb(_n)
+        if any(_b[0][i]<_ev[i]-0.01 or _b[1][i]>_ev[3+i]+0.01 for i in range(3)): _bad.append(_n)
+        _o=bpy.data.objects[_n]
+        for _v in _o.data.vertices:
+            _w=_o.matrix_world@_v.co
+            if any(all(a[i]+0.002<_w[i]<b[i]-0.002 for i in range(3)) for a,b in _pb): _cut+=1
+    _al=bpy.data.objects.get('gefen_v73_alim')
+    ok=not _bad and _cut==0 and _al is not None and int(_al.get('near_geza',0))>=2*int(_al.get('old_near_estimate',1)) and int(bpy.data.objects['gefen_v73_sarigim'].get('count',0))>=12
+    fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-1001 one golden vine: trunk + continuous shoots over the dalit, leaves doubled near the trunk, inside the v71 envelope, no klonsaot cut',_bad,_cut,'| Middot 3,8 ("u-mudleh al gabei klonsaot")')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

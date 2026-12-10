@@ -305,6 +305,16 @@ for sh in mine:
         _nh = [o for c in bpy.data.collections if c.get('hide_at_night') for o in _coll_objs(c) if not o.hide_render and o not in hidden]
         if _nh: print('night hide %s: %d' % (sh['name'], len(_nh)), flush=True)
         hidden += _nh
+    # T-1003 (סוכן א, לילה מו): אוסף עם "hide_except" (רשימת scene_time) – מוצג רק בשוטים שזמנם ברשימה (שתי הכיתות באבוקות –
+    # לילה בלבד, תמיד א,ג; הפייס – לילה, שחר ובוקר, תמיד א,ב; ג,א; ה,ב). שוט בלי scene_time – ללא שינוי. "keep_colls": [...] – עוקף.
+    if sh.get('scene_time'):
+        def _coll_objs2(c):
+            for o in c.objects: yield o
+            for ch in c.children: yield from _coll_objs2(ch)
+        _xh = [o for c in bpy.data.collections if c.get('hide_except') is not None and sh['scene_time'] not in list(c['hide_except'])
+               and c.name not in sh.get('keep_colls', []) for o in _coll_objs2(c) if not o.hide_render and o not in hidden]
+        if _xh: print('time hide %s (%s): %d' % (sh['name'], sh['scene_time'], len(_xh)), flush=True)
+        hidden += _xh
     for o in hidden: o.hide_render = True
     # v51 (T-405): "show" – מציג לשוט הזה בלבד עצמים שמוסתרים כברירת מחדל (המשתחווים yisrael_hisht_), ומסתיר אותם שוב אחריו
     shown = [o for o in bpy.data.objects if sh.get('show') and o.name.startswith(tuple(sh['show'])) and o.hide_render]
