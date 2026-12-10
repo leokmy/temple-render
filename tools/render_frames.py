@@ -327,6 +327,12 @@ for sh in mine:
     # v51 (T-405): "show" – מציג לשוט הזה בלבד עצמים שמוסתרים כברירת מחדל (המשתחווים yisrael_hisht_), ומסתיר אותם שוב אחריו
     shown = [o for o in bpy.data.objects if sh.get('show') and o.name.startswith(tuple(sh['show'])) and o.hide_render]
     for o in shown: o.hide_render = False
+    # T-1057 (סוכן א, תחנה 1): הנגר (neger_v75) מוסתר במודל כי הדלתות פתוחות; כשהשוט מבקש זוג פנימי סגור (doors.in == 0)
+    # הוא מוצג לשוט הזה בלבד, אלא אם כן "neger": false ("העביר את הנגר" – תמיד ג,ז).
+    if sh.get('doors') and float(sh['doors'].get('in', 1.0)) == 0.0 and sh.get('neger', True):
+        _ng = [o for o in bpy.data.objects if o.name.startswith('neger_v75') and o.hide_render and o not in shown]
+        for o in _ng: o.hide_render = False
+        shown += _ng
     # T-933 (סוכן א, לילה מד): "world_scale" – מכפיל את אור השמיים (צבע ה-Background של העולם) לשוט הזה בלבד, בצומת כפל זמני
     # בין ה-Mix ל-Background (העוצמה עצמה מונפשת ולכן אינה ניתנת לשינוי ישיר). ללילה אמיתי: 0.2–0.35 – השמיים כהים, אור המערכה עיקר.
     ws_node = None

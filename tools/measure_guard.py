@@ -1184,4 +1184,28 @@ if bpy.context.scene.get('heichal_door_hinges_v74'):
     _ok&=not any(40.01<v.y<49.99 for v in _vs)
     fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'T-1026 heichal doors: 4 leaves x 5, outer pair x -131..-126 (hinge at end of outer amah, covers 5 of the 6), inner pair open into the house at the inner face, both pairs open west, 5 between the pairs','| Middot 4,1; Bartenura there; Rambam BH 4,7 (M176, M052)')
+# --- v75 (T-1057, סוכן א, תחנה 1): הנגר והפותחות על גב הזוג הפנימי, והחור ושני המנעולים של הפשפש הצפוני – צורה בלבד, בלי שינוי מידה ---
+if bpy.context.scene.get('neger_potchot_v75'):
+    import json as _j
+    _ok=all(n in bpy.data.objects for n in _j.loads(bpy.context.scene['neger_potchot_v75'])['objects'])
+    if _ok:
+        _a,_b=bb('neger_v75'); _ng=bpy.data.objects['neger_v75']
+        # בריח מקצה הדלת לקצה הדלת: לפחות 9 מתוך 10 האמות של הפתח (y 40..50), כולו על גב הכנפות הסגורות (מערבה מ-x -131.3), ומוסתר כשהדלתות פתוחות
+        _ok&=_a[1]>=40-1e-3 and _b[1]<=50+1e-3 and (_b[1]-_a[1])>=9.0 and _b[0]<=-131.3+1e-3 and _a[0]>=-131.8 and bool(_ng.hide_render)
+        _H=_j.loads(bpy.context.scene['heichal_door_hinges_v74'])
+        for _k,_py in (('N',50.0),('S',40.0)):
+            _a,_b=bb('potachat_v75_'+_k); _h=_H.get('in_%s_potachat'%_k) or {}
+            # במצב הפתוח: ברווח שבין הכנף (x -131.1) לכותל (-131.0), בלי לחדור לכותל; במצב הסגור (שיקוף סביב הציר) – עד אמה מקו המפגש y 45
+            _yc=2*_py-(_a[1]+_b[1])/2
+            _ok&=_a[0]>=-131.1-1e-3 and _b[0]<=-131.0+1e-3 and abs(_yc-45)<=1.0 and _h.get('object')=='potachat_v75_'+_k and _h.get('pivot')==_H['in_'+_k]['pivot']
+        _fa,_fb=bb('heichal_pishpash_N_frame'); _a,_b=bb('pishpash_N_chor_v75')
+        # החור "אצלו": בפני הכותל שבאולם, עד אמה מן המסגרת, מחוץ לה, ונמוך מגובה הפתח
+        _ok&=abs(_a[0]-(-125))<0.02 and _b[0]<=-124.9 and (_b[1]<=_fa[1]+1e-3 or _a[1]>=_fb[1]-1e-3) and min(abs(_b[1]-_fa[1]),abs(_a[1]-_fb[1]))<=1.0 and 22.5<_a[2] and _b[2]<26
+        _a,_b=bb('pishpash_N_manul_tachton_v75'); _c,_d=bb('pishpash_N_manul_elyon_v75')
+        # המנעול התחתון: בפנים (מערבה מפני הכותל), בתחתית הפתח (עד אמה מעל הרצפה z 22); השני: כנגד היד (1.5–2.5 אמות מעל הרצפה)
+        _ok&=_b[0]<-125 and _a[0]>-131 and _b[2]<=23.0 and 63-1e-3<=_a[1] and _b[1]<=65+1e-3
+        _ok&=23.5<=_c[2] and _d[2]<=24.5 and _d[0]<-125 and 63-1e-3<=_c[1] and _d[1]<=65+1e-3
+        _ok&=sum(len(bpy.data.objects[n].data.polygons) for n in _j.loads(bpy.context.scene['neger_potchot_v75'])['objects'])<=400
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'T-1057 neger across the back of the inner heichal doors (hidden while open), 2 potchot riding the leaves, north pishpash: hole beside it, lower lock inside at the bottom, second lock at hand height; no measure changed','| Tamid 3:6-7; Bartenura there; Rambam PhM Tamid 3:6')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

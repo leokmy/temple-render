@@ -1,0 +1,256 @@
+[
+ {
+  "name": "V75_neger_a",
+  "loc": [
+   -141.0,
+   47.5,
+   24.9
+  ],
+  "target": [
+   -131.3,
+   45.0,
+   24.4
+  ],
+  "lens": 28,
+  "doors": {
+   "in": 0.0,
+   "out": 0.0
+  },
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הנגר והפותחות על גב הזוג הפנימי הסגור (תמיד ג,ז; ברטנורא שם)",
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "model_min": "v75",
+  "station": "heichal"
+ },
+ {
+  "name": "V75_neger_b",
+  "loc": [
+   -135.2,
+   42.6,
+   24.6
+  ],
+  "target": [
+   -131.3,
+   45.4,
+   24.3
+  ],
+  "lens": 30,
+  "doors": {
+   "in": 0.0,
+   "out": 0.0
+  },
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הנגר והפותחות על גב הזוג הפנימי הסגור (תמיד ג,ז; ברטנורא שם)",
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "model_min": "v75",
+  "station": "heichal"
+ },
+ {
+  "name": "V75_neger_wide",
+  "loc": [
+   -150.0,
+   45.0,
+   25.0
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   29.0
+  ],
+  "lens": 24,
+  "doors": {
+   "in": 0.0,
+   "out": 0.0
+  },
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הנגר והפותחות על גב הזוג הפנימי הסגור (תמיד ג,ז; ברטנורא שם)",
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "model_min": "v75",
+  "station": "heichal"
+ },
+ {
+  "name": "V75_neger_removed",
+  "loc": [
+   -141.0,
+   47.5,
+   24.9
+  ],
+  "target": [
+   -131.3,
+   45.0,
+   24.4
+  ],
+  "lens": 28,
+  "doors": {
+   "in": 0.0,
+   "out": 0.0
+  },
+  "neger": false,
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הנגר והפותחות על גב הזוג הפנימי הסגור (תמיד ג,ז; ברטנורא שם) – אחרי \"העביר את הנגר\"",
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "model_min": "v75",
+  "station": "heichal"
+ },
+ {
+  "name": "V75_pishpash_a",
+  "loc": [
+   -117.5,
+   58.5,
+   24.4
+  ],
+  "target": [
+   -125.0,
+   63.3,
+   23.7
+  ],
+  "lens": 35,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "model_min": "v75",
+  "station": "ulam",
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הפשפש הצפוני – החור שבכותל ושני המנעולים (תמיד ג,ו; פיה\"מ וברטנורא שם)"
+ },
+ {
+  "name": "V75_pishpash_b",
+  "loc": [
+   -121.3,
+   61.0,
+   23.9
+  ],
+  "target": [
+   -125.0,
+   62.8,
+   23.4
+  ],
+  "lens": 38,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "model_min": "v75",
+  "station": "ulam",
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הפשפש הצפוני – החור שבכותל ושני המנעולים (תמיד ג,ו; פיה\"מ וברטנורא שם)"
+ },
+ {
+  "name": "V75_pishpash_c",
+  "loc": [
+   -120.5,
+   64.0,
+   24.2
+  ],
+  "target": [
+   -126.0,
+   64.0,
+   23.3
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "interior": true,
+  "model_min": "v75",
+  "station": "ulam",
+  "note": "v75 (סוכן א, תחנה 1) T-1057: הפשפש הצפוני – החור שבכותל ושני המנעולים (תמיד ג,ו; פיה\"מ וברטנורא שם)"
+ },
+ {
+  "name": "V75_kevesh_yachas_a",
+  "loc": [
+   -44.0,
+   -42.0,
+   62.0
+  ],
+  "target": [
+   -71.0,
+   22.0,
+   18.0
+  ],
+  "lens": 35,
+  "scene_time": "morning",
+  "model_min": "v75",
+  "station": "mizbeach",
+  "note": "v75 (סוכן א, תחנה 1) T-1060: יחס הכבש למזבח – כבש 16 מול מזבח 32, מחובר לאמצע הדרום (מידות ג,א; ג,ג; רמב\"ם בית הבחירה ב,ה; ב,יג; M021, M033, M034)"
+ },
+ {
+  "name": "V75_kevesh_yachas_b",
+  "loc": [
+   -71.0,
+   -62.0,
+   72.0
+  ],
+  "target": [
+   -71.0,
+   24.0,
+   18.0
+  ],
+  "lens": 40,
+  "scene_time": "morning",
+  "model_min": "v75",
+  "station": "mizbeach",
+  "note": "v75 (סוכן א, תחנה 1) T-1060: יחס הכבש למזבח – כבש 16 מול מזבח 32, מחובר לאמצע הדרום (מידות ג,א; ג,ג; רמב\"ם בית הבחירה ב,ה; ב,יג; M021, M033, M034)"
+ },
+ {
+  "name": "V75_kevesh_yachas_c",
+  "loc": [
+   -52.0,
+   -30.0,
+   48.0
+  ],
+  "target": [
+   -71.0,
+   24.0,
+   19.0
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "model_min": "v75",
+  "station": "mizbeach",
+  "note": "v75 (סוכן א, תחנה 1) T-1060: יחס הכבש למזבח – כבש 16 מול מזבח 32, מחובר לאמצע הדרום (מידות ג,א; ג,ג; רמב\"ם בית הבחירה ב,ה; ב,יג; M021, M033, M034)"
+ },
+ {
+  "name": "V75_lechem_a",
+  "loc": [
+   -159.4,
+   54.3,
+   24.7
+  ],
+  "target": [
+   -161.2,
+   44.0,
+   24.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "film_lens": "all",
+  "protect": "menorah",
+  "model_min": "v75",
+  "station": "heichal",
+  "note": "v75 (סוכן א, תחנה 1) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל (y<54.5), המנורה בדרום מאחורי השלחן (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)"
+ },
+ {
+  "name": "V75_lechem_a2",
+  "loc": [
+   -157.6,
+   54.2,
+   24.5
+  ],
+  "target": [
+   -161.4,
+   48.0,
+   24.2
+  ],
+  "lens": 34,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "model_min": "v75",
+  "station": "heichal",
+  "note": "v75 (סוכן א, תחנה 1) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל (y<54.5), המנורה בדרום מאחורי השלחן (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)"
+ }
+]
