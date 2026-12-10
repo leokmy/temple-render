@@ -2,7 +2,7 @@
  "task": "T-460/T-739/T-740/T-741/T-744/T-717",
  "title": "טיזר GPT v17 – \"הכהן חי\": נשימה ותנועת בד לכל הכהנים, 6 תמונות חדשות (K34b, K36, K39, K37, K40, K14c), סדר הרמב\"ם; בנייה מלאה",
  "by": "סוכן ה – במאי התמונות (לילה לה, 10.12.2026)",
- "note": "v17: 23 שוטים, בנייה מלאה אחת (gpt_teaser_live, בלי splice – T-717). fx breath (tools/cloth_breath.py) בכל שוט עם protect kohanim: breath_amp 0.5 בהיכל, 0.6 בחדרים סגורים, 1.0 בעזרה. סדר תמידין ומוספין ו,ג–ה: הטבת חמש נרות ← לשכת הגזית ← המחתה ← עולים במעלות האולם ← הקטורת ← הטבת שתי נרות ← המגרפה ← ברכת כהנים ← נסכים.",
+ "note": "v17: 23 שוטים, בנייה מלאה אחת (gpt_teaser_live, בלי splice – T-717). fx breath (tools/cloth_breath.py) בכל שוט עם protect kohanim: breath_amp 0.5 בהיכל, 0.6 בחדרים סגורים, 1.0 בעזרה. סדר תמידין ומוספין ו,ג–ה: הטבת חמש נרות ← לשכת הגזית ← המחתה ← עולים במעלות האולם ← הקטורת ← הטבת שתי נרות ← המגרפה ← ברכת כהנים ← נסכים. | תוצאה: K11 ו-K20 נבנו באפקטים החלופיים (עמוד העשן נטה) – ושם נפלה הנשימה, כי fallback_fx לא כלל breath; תוקן ברשימה (breath נוסף לכל fallback_fx) – לבנייה הבאה.",
  "lens": "haze,bloom,weave",
  "fx_keys": {
   "fire": "הבהוב אש מקומי וזוהר",
@@ -158,7 +158,8 @@
     "fire",
     "firelight",
     "embers",
-    "heat"
+    "heat",
+    "breath"
    ],
    "firelight_src_max": 1,
    "firelight_expect": 1,
@@ -188,7 +189,8 @@
    "firelight_src_max": 2,
    "fallback_fx": [
     "fire",
-    "embers"
+    "embers",
+    "breath"
    ],
    "transition_in": {
     "mode": "depth",
@@ -221,7 +223,8 @@
     "fire",
     "firelight",
     "embers",
-    "heat"
+    "heat",
+    "breath"
    ],
    "firelight_src_max": 1,
    "firelight_expect": 1,
@@ -489,7 +492,8 @@
    "protect": "kohanim",
    "kohanim_boxes": "0.062,0.54,0.133,0.90;0.137,0.54,0.208,0.90;0.208,0.54,0.280,0.90;0.280,0.54,0.352,0.90;0.348,0.54,0.420,0.90;0.420,0.54,0.492,0.90;0.498,0.54,0.570,0.90;0.570,0.54,0.641,0.90;0.645,0.54,0.716,0.90;0.719,0.54,0.791,0.90;0.794,0.54,0.866,0.90;0.872,0.54,0.944,0.90",
    "fallback_fx": [
-    "dust"
+    "dust",
+    "breath"
    ],
    "transition_in": {
     "mode": "depth",
@@ -592,7 +596,8 @@
    "kohanim_boxes": "0.32,0.11,0.45,0.86;0.73,0.12,0.87,0.86;0.50,0.47,0.65,1.0",
    "fallback_fx": [
     "fire",
-    "dust"
+    "dust",
+    "breath"
    ],
    "song_cue": true,
    "transition_in": {
