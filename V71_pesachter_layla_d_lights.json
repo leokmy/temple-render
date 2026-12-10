@@ -1,0 +1,118 @@
+{
+ "shot": "V71_pesachter_layla_d",
+ "w": 1280,
+ "h": 720,
+ "lens": 24.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.7031,
+   "v": 0.4724,
+   "z": 41.005,
+   "wu": 0.1975,
+   "visible": false,
+   "blocker": "mizbeach__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.4232,
+   "v": 0.5019,
+   "z": 44.46,
+   "wu": 0.0602,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.5811,
+   "v": 0.5451,
+   "z": 53.693,
+   "wu": 0.0376,
+   "visible": false,
+   "blocker": "kevesh_katan_sovev__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n1",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.088,
+   "v": 0.6488,
+   "z": 99.986,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n2",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.0898,
+   "v": 0.649,
+   "z": 100.177,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n3",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.0916,
+   "v": 0.6492,
+   "z": 100.368,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n4",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.0926,
+   "v": 0.6494,
+   "z": 100.547,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n5",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.094,
+   "v": 0.6494,
+   "z": 100.623,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n6",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.0959,
+   "v": 0.6496,
+   "z": 100.814,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "menorah_flames_n7",
+   "kind": "ner",
+   "rel": 0.2,
+   "u": 0.0976,
+   "v": 0.6498,
+   "z": 101.005,
+   "wu": 0.0003,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  }
+ ]
+}

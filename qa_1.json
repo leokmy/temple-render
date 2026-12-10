@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V71_lechem_hapanim_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 55.8,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.02,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

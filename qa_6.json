@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V71_gefen_ulam.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 149.5,
+  "clipped": 0.43,
+  "crushed": 0.0,
+  "std": 49.3,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

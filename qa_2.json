@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V71_pesachter_layla_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 48.7,
+  "clipped": 0.0,
+  "crushed": 10.53,
+  "std": 42.5,
+  "levels": 60,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 10.5%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
