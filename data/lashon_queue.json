@@ -4,31 +4,28 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 117,
-  "sources": 38,
-  "groups": 36,
-  "no_source": 76,
+  "occurrences": 98,
+  "sources": 25,
+  "groups": 23,
+  "no_source": 71,
   "reverify": 5,
-  "sync_warnings": 8,
-  "sync_refs": 8,
+  "sync_warnings": 7,
+  "sync_refs": 7,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 108,
+   "לשון": 90,
    "לאמת מחדש": 5,
-   "מספר הלכה": 4
+   "מספר הלכה": 3
   },
   "by_file": {
    "tools/tamid_film_plan.py": 9,
-   "entries/har_habayit.json": 7,
-   "entries/shaar_haheichal.json": 5,
-   "entries/kevesh.json": 4,
-   "entries/lina.json": 4,
-   "entries/nisuch_hamayim.json": 4,
+   "entries/har_habayit.json": 4,
+   "entries/shaar_haheichal.json": 4,
    "entries/shaar_nikanor.json": 4,
-   "entries/bigdei_kohen_hedyot.json": 3,
    "entries/ezrat_nashim.json": 3,
    "entries/hatavat_hanerot.json": 3,
+   "entries/kevesh.json": 3,
    "entries/minchat_chavitin.json": 3,
    "entries/seder_haavoda_rambam.json": 3,
    "tools/narration_gpt_seq.py": 3,
@@ -38,7 +35,6 @@
    "entries/lishkat_hatlaim.json": 2,
    "entries/magrefa.json": 2,
    "entries/mizbeach.json": 2,
-   "entries/nituach_hatamid.json": 2,
    "entries/ptichat_shaarei_haazara.json": 2,
    "entries/shir_shel_yom.json": 2,
    "entries/shulchan.json": 2,
@@ -54,16 +50,16 @@
    "entries/azarat_yisrael.json": 1,
    "entries/beit_avtinas.json": 1,
    "entries/beit_hamoked.json": 1,
-   "entries/chatzotzrot.json": 1,
+   "entries/bigdei_kohen_hedyot.json": 1,
    "entries/chut_hasikra.json": 1,
    "entries/duchan.json": 1,
    "entries/ketoret.json": 1,
    "entries/kiddush_yadayim_veraglayim.json": 1,
    "entries/kriat_hagever.json": 1,
+   "entries/lina.json": 1,
    "entries/menorah.json": 1,
    "entries/mizbach_hazahav.json": 1,
-   "entries/mochni.json": 1,
-   "entries/shechitat_hatamid.json": 1,
+   "entries/nisuch_hamayim.json": 1,
    "entries/tamid_shel_shachar.json": 1,
    "entries/ulam.json": 1,
    "entries/zman_hatamid.json": 1,
@@ -76,8 +72,7 @@
    "tools/route_minimap.py": 1,
    "tools/sound_map.py": 1,
    "tools/tour_r42.py": 1,
-   "tools/tour_r43.py": 1,
-   "tools/tour_r44.py": 1
+   "tools/tour_r43.py": 1
   }
  },
  "queue": [
@@ -116,23 +111,6 @@
    "priority": 2
   },
   {
-   "ref": "תענית ב,ב–ג",
-   "group": "תענית ב",
-   "count": 2,
-   "kinds": {
-    "לשון": 2
-   },
-   "files": {
-    "entries/nisuch_hamayim.json": 2
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 3
-  },
-  {
    "ref": "בבא קמא ז,ז",
    "group": "בבא קמא ז",
    "count": 1,
@@ -147,7 +125,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%91%D7%91%D7%90_%D7%A7%D7%9E%D7%90_%D7%96_%D7%96",
    "blocking": false,
    "note": null,
-   "priority": 4
+   "priority": 3
   },
   {
    "ref": "דברי הימים ב ד,ט",
@@ -164,41 +142,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 5
-  },
-  {
-   "ref": "ויקרא א,ז–ט",
-   "group": "ויקרא א",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/nituach_hatamid.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 6
-  },
-  {
-   "ref": "ויקרא ג,ב",
-   "group": "ויקרא ג",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/shaar_haheichal.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 7
+   "priority": 4
   },
   {
    "ref": "ויקרא כד,ז",
@@ -215,41 +159,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 8
-  },
-  {
-   "ref": "זבחים כד,א",
-   "group": "זבחים כד",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/bigdei_kohen_hedyot.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 9
-  },
-  {
-   "ref": "זבחים סד,ב",
-   "group": "זבחים סד",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/kevesh.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 10
+   "priority": 5
   },
   {
    "ref": "יבמות ז,ב",
@@ -266,24 +176,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 11
-  },
-  {
-   "ref": "יומא כה,ב–כו",
-   "group": "יומא כה",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/nituach_hatamid.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 12
+   "priority": 6
   },
   {
    "ref": "יחזקאל מ,לט–מב",
@@ -300,7 +193,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 13
+   "priority": 7
   },
   {
    "ref": "יחזקאל מא,כד",
@@ -317,7 +210,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 14
+   "priority": 8
   },
   {
    "ref": "מידות א,ב",
@@ -334,7 +227,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%99%D7%93%D7%95%D7%AA_%D7%90_%D7%91",
    "blocking": false,
    "note": null,
-   "priority": 15
+   "priority": 9
   },
   {
    "ref": "מנחות צח,ב",
@@ -351,7 +244,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 16
+   "priority": 10
   },
   {
    "ref": "סוטה ז,א",
@@ -368,7 +261,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 17
+   "priority": 11
   },
   {
    "ref": "סוכה ה,א",
@@ -385,7 +278,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 18
+   "priority": 12
   },
   {
    "ref": "סוכה ה,א–ד",
@@ -402,58 +295,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 19
-  },
-  {
-   "ref": "סוכה מח,א–מט",
-   "group": "סוכה מח",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/nisuch_hamayim.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 20
-  },
-  {
-   "ref": "סוכה נג,ב",
-   "group": "סוכה נג",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/chatzotzrot.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 21
-  },
-  {
-   "ref": "פסחים סז,א–סח",
-   "group": "פסחים סז",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/har_habayit.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 22
+   "priority": 13
   },
   {
    "ref": "רמב\"ם בבית הבחירה ד",
@@ -470,24 +312,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 23
-  },
-  {
-   "ref": "רמב\"ם בית הבחירה ו",
-   "group": "רמב\"ם בית הבחירה ו",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/har_habayit.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 24
+   "priority": 14
   },
   {
    "ref": "רמב\"ם בתמידין ומוספין ה",
@@ -504,24 +329,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 25
-  },
-  {
-   "ref": "רמב\"ם כלי המקדש ח,ב",
-   "group": "רמב\"ם כלי המקדש ח",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/bigdei_kohen_hedyot.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 26
+   "priority": 15
   },
   {
    "ref": "רמב\"ם מידות ה",
@@ -538,7 +346,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 27
+   "priority": 16
   },
   {
    "ref": "רמב\"ם על תמיד ב",
@@ -555,41 +363,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 28
-  },
-  {
-   "ref": "תמיד ג,ה",
-   "group": "תמיד ג",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/shechitat_hatamid.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%AA%D7%9E%D7%99%D7%93_%D7%92_%D7%94",
-   "blocking": false,
-   "note": null,
-   "priority": 29
-  },
-  {
-   "ref": "זבחים כא,ב",
-   "group": "זבחים כא",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/lina.json": 1
-   },
-   "already_verified": true,
-   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
-   "url": "https://he.chabad.org/library/article_cdo/aid/5460298/jewish/page.htm",
-   "blocking": false,
-   "note": null,
-   "priority": 30
+   "priority": 17
   },
   {
    "ref": "זבחים נג,ב",
@@ -606,7 +380,7 @@
    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 31
+   "priority": 18
   },
   {
    "ref": "יומא נח,ב",
@@ -623,7 +397,7 @@
    "url": "https://www.sefaria.org/Yoma.58b?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 32
+   "priority": 19
   },
   {
    "ref": "מידות א,א",
@@ -640,7 +414,7 @@
    "url": "https://www.sefaria.org/Mishnah_Middot.1.1?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 33
+   "priority": 20
   },
   {
    "ref": "מידות א,ט",
@@ -657,7 +431,7 @@
    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
    "blocking": false,
    "note": "עמוד ויקיטקסט לא נפתח בסבב זה; הציטוט בערך beit_hamoked נשען על בדיקת סוכן ד (8.12) – לא אומת מחדש",
-   "priority": 34
+   "priority": 21
   },
   {
    "ref": "מנחות ד,ה",
@@ -674,7 +448,7 @@
    "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 35
+   "priority": 22
   },
   {
    "ref": "סוכה ד,ט",
@@ -691,7 +465,7 @@
    "url": "https://mishnah.org/?p=942",
    "blocking": false,
    "note": null,
-   "priority": 36
+   "priority": 23
   },
   {
    "ref": "רמב\"ם כלי המקדש ז,ה",
@@ -708,7 +482,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=5%2F3%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 37
+   "priority": 24
   },
   {
    "ref": "שמות כז,ג",
@@ -725,7 +499,7 @@
    "url": "https://www.sefaria.org/Exodus.27.3?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 38
+   "priority": 25
   }
  ]
 }

@@ -118,7 +118,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1293,
+  "אומת": 1322,
   "אומת (כתיב)": 134,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 16,
@@ -127,7 +127,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 163,
+  "אומת": 166,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 7,
   "זוהר – ממלכת הזוהר": 16,
@@ -137,7 +137,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 888,
+   "אומת": 897,
    "אומת (כתיב)": 75,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 16,
@@ -145,7 +145,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 405,
+   "אומת": 425,
    "אומת (כתיב)": 59,
    "דומה (שינויי נוסח)": 1,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -2500,6 +2500,20 @@
   },
   {
    "file": "entries/beit_hamoked.json",
+   "path": "chain/9/refs_verified/2/quote",
+   "ref": "פירוש המשניות לרמב\"ם מידות א,ו",
+   "quote": "ופשפש הוא דבר קטן מפסיק מנוקב נקבים קטנים לפעמים עושים אותו מקנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.1.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_hamoked.json",
    "path": "chain/10/quote_short",
    "ref": "בית הבחירה ה,י",
    "quote": "שתים קדש ושתים חל. וראשי פספסין מבדילין בין הקדש והחל",
@@ -3891,6 +3905,19 @@
     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/chatzotzrot.json",
+   "path": "chain/7/quote_short",
+   "ref": "ערכין יג,ב; סוכה נג,ב–נד,א",
+   "quote": "אין פוחתין מעשרים ואחת תקיעות במקדש, ואין מוסיפין על ארבעים ושמנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.53b",
+    "url": "https://www.sefaria.org/Sukkah.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נג,ב–נד"
    }
   },
   {
@@ -5733,6 +5760,19 @@
    }
   },
   {
+   "file": "entries/har_habayit.json",
+   "path": "chain/6/quote_short",
+   "ref": "פסחים סז,א–סח,א",
+   "quote": "וטמא מת מותר ליכנס למחנה לויה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.67a",
+    "url": "https://www.sefaria.org/Pesachim.67a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים סז,א–סח"
+   }
+  },
+  {
    "file": "entries/hatavat_hanerot.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"ג, בהעלותך, מאמר ד, פסקה ג (קנ.) – תרגום עברי",
@@ -6871,6 +6911,19 @@
     "url": "https://www.sefaria.org/Mishnah_Middot.3.4?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "מידות ג,ד"
+   }
+  },
+  {
+   "file": "entries/kevesh.json",
+   "path": "chain/4/quote_short",
+   "ref": "זבחים סד,ב",
+   "quote": "כל העולין למזבח – עולין דרך ימין ויורדין דרך שמאל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.64b",
+    "url": "https://www.sefaria.org/Zevachim.64b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סד,ב"
    }
   },
   {
@@ -8291,6 +8344,19 @@
     "version": "Torat-Emet",
     "parshan": "ברטנורא",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/lina.json",
+   "path": "chain/6/quote_short",
+   "ref": "ביאת מקדש ה,יד",
+   "quote": "מי כיור נפסלין בלינה כמו שבארנו. וכיצד היו עושין. משקעים אותו במי מקוה או במעין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Admission_into_the_Sanctuary.5.14",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Admission_into_the_Sanctuary.5.14?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "ביאת מקדש ה,יד"
    }
   },
   {
@@ -10244,6 +10310,32 @@
   },
   {
    "file": "entries/nisuch_hamayim.json",
+   "path": "chain/8/quote_short",
+   "ref": "תענית ב,ב–ג,א; שבת קג,ב",
+   "quote": "הרי מ״ם יו״ד מ״ם — ״מים״, מכאן רמז לניסוך מים מן התורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.103b",
+    "url": "https://www.sefaria.org/Shabbat.103b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "שבת קג,ב"
+   }
+  },
+  {
+   "file": "entries/nisuch_hamayim.json",
+   "path": "chain/9/quote_short",
+   "ref": "סוכה מח,א–מט,א",
+   "quote": "שיתין, מששת ימי בראשית נבראו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.48a",
+    "url": "https://www.sefaria.org/Sukkah.48a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה מח,א–מט"
+   }
+  },
+  {
+   "file": "entries/nisuch_hamayim.json",
    "path": "chain/10/quote_short",
    "ref": "ר' עובדיה מברטנורא סוכה ד,ט",
    "quote": "ואין הלכה כרבי יהודה",
@@ -10433,6 +10525,19 @@
   },
   {
    "file": "entries/nituach_hatamid.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא א,ז–ט",
+   "quote": "וערכו בני אהרן הכהנים את הנתחים את הראש ואת הפדר על העצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.7",
+    "url": "https://www.sefaria.org/Leviticus.1.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ז–ט"
+   }
+  },
+  {
+   "file": "entries/nituach_hatamid.json",
    "path": "chain/2/quote_short",
    "ref": "תמיד ג,א",
    "quote": "מי מעלה איברים לכבש, הראש והרגל, ושתי הידים, העוקץ והרגל, החזה והגרה, ושתי דפנות, והקרביים",
@@ -10481,6 +10586,19 @@
     "url": "https://www.sefaria.org/Yoma.25a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
     "matched_ref": "יומא כה,א"
+   }
+  },
+  {
+   "file": "entries/nituach_hatamid.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא כה,ב–כו,א",
+   "quote": "מניין לראש ופדר שקודמין לכל האברים — תלמוד לומר: ״את ראשו ואת פדרו וערך״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25b",
+    "url": "https://www.sefaria.org/Yoma.25b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,ב–כו"
    }
   },
   {
@@ -20510,6 +20628,268 @@
     "status": "אומת",
     "sefaria": "Bartenura_on_Mishnah_Tamid.4.1",
     "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש ח,ב/quote",
+   "ref": "רמב\"ם כלי המקדש ח,ב",
+   "quote": "ומצנפת האמורה באהרן היא המגבעת האמורה בבניו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים כד,א/quote",
+   "ref": "זבחים כד,א",
+   "quote": "אף רצפה – לא יהא דבר חוצץ בינו לבין הרצפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.24a",
+    "url": "https://www.sefaria.org/Zevachim.24a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים כד,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נג,ב/quote",
+   "ref": "סוכה נג,ב",
+   "quote": "אין פוחתין מעשרים ואחת תקיעות במקדש, ואין מוסיפין על ארבעים ושמנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.53b",
+    "url": "https://www.sefaria.org/Sukkah.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פסחים סז,א/quote",
+   "ref": "פסחים סז,א",
+   "quote": "וטמא מת מותר ליכנס למחנה לויה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.67a",
+    "url": "https://www.sefaria.org/Pesachim.67a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים סז,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ו,טז/quote",
+   "ref": "רמב\"ם בית הבחירה ו,טז",
+   "quote": "לפי שקדשת המקדש וירושלים מפני השכינה ושכינה אינה בטלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.6.16",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.16?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ו,טז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם ביאת מקדש ה,יד (לילה לח)/quote",
+   "ref": "רמב\"ם ביאת מקדש ה,יד (לילה לח)",
+   "quote": "מי כיור נפסלין בלינה כמו שבארנו. וכיצד היו עושין. משקעים אותו במי מקוה או במעין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Admission_into_the_Sanctuary.5.14",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Admission_into_the_Sanctuary.5.14?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם ביאת מקדש ה,יד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י יומא לז,א (מוכני)/quote",
+   "ref": "רש\"י יומא לז,א (מוכני)",
+   "quote": "מוכני - מפרש בגמרא גלגל לשקעו בו בבור שיהו מימיו מחוברים למימי הכיור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.37a",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.37a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שבת קג,ב/quote",
+   "ref": "שבת קג,ב",
+   "quote": "הרי מ״ם יו״ד מ״ם — ״מים״, מכאן רמז לניסוך מים מן התורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.103b",
+    "url": "https://www.sefaria.org/Shabbat.103b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "שבת קג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/בבלי תענית ב,ב/quote",
+   "ref": "בבלי תענית ב,ב",
+   "quote": "בשני ניסוכין הכתוב מדבר — אחד ניסוך המים, ואחד ניסוך היין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Taanit.2b",
+    "url": "https://www.sefaria.org/Taanit.2b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "בבלי תענית ב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה מט,א/quote",
+   "ref": "סוכה מט,א",
+   "quote": "שיתין, מששת ימי בראשית נבראו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.49a",
+    "url": "https://www.sefaria.org/Sukkah.49a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה מט,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ויקרא א,ח/quote",
+   "ref": "ויקרא א,ח",
+   "quote": "וערכו בני אהרן הכהנים את הנתחים את הראש ואת הפדר על העצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.8",
+    "url": "https://www.sefaria.org/Leviticus.1.8?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ח"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא כה,ב/quote",
+   "ref": "יומא כה,ב",
+   "quote": "מניין לראש ופדר שקודמין לכל האברים — תלמוד לומר: ״את ראשו ואת פדרו וערך״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25b",
+    "url": "https://www.sefaria.org/Yoma.25b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים סד,ב/quote",
+   "ref": "זבחים סד,ב",
+   "quote": "כל העולין למזבח – עולין דרך ימין ויורדין דרך שמאל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.64b",
+    "url": "https://www.sefaria.org/Zevachim.64b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סד,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ג,ה/quote",
+   "ref": "תמיד ג,ה",
+   "quote": "מי שזכה בתמיד, מושכו והולך לבית המטבחים, ומי שזכו באברים הולכין אחריו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.3.5",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים נה,ב (לילה לח)/quote",
+   "ref": "זבחים נה,ב (לילה לח)",
+   "quote": "שלמים ששחטן קודם שיפתחו דלתות ההיכל – פסולין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.55b",
+    "url": "https://www.sefaria.org/Zevachim.55b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נה,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מידות ד,ז (לילה לח)/quote",
+   "ref": "מידות ד,ז (לילה לח)",
+   "quote": "מן הצפון לדרום שבעים אמה, כתל המסבה חמש, והמסבה שלש, כתל התא חמש, והתא שש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.7",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ד,ה/quote",
+   "ref": "רמב\"ם בית הבחירה ד,ה",
+   "quote": "בין כתל חיצון ובין השני חמש אמות. ובין שני ושלישי שלש אמות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ד,ט/quote",
+   "ref": "רמב\"ם בית הבחירה ד,ט",
+   "quote": "ויציע התחתונה חמש ורבד על גבה שש ויציע אמצעית שש ורבד על גבה שבע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נב,ב/quote",
+   "ref": "סוכה נב,ב",
+   "quote": "תנא: גובהה של מנורה חמשים אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.52b",
+    "url": "https://www.sefaria.org/Sukkah.52b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא סוכה ה,ג/quote",
+   "ref": "ברטנורא סוכה ה,ג",
+   "quote": "לפי שהמנורות גבוהות חמשים אמה והר הבית גבה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Sukkah.5.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.3?lang=he",
     "version": "Torat-Emet",
     "parshan": "ברטנורא",
     "kind": "פרשן"

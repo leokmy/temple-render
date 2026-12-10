@@ -3278,6 +3278,146 @@
    "site": "ספריא – ברטנורא (data/texts)",
    "task": "לילה לז – קריינות האוחזים (T-769)",
    "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "רמב\"ם כלי המקדש ח,ב": {
+   "quote": "ומצנפת האמורה באהרן היא המגבעת האמורה בבניו",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "זבחים כד,א": {
+   "quote": "אף רצפה – לא יהא דבר חוצץ בינו לבין הרצפה",
+   "url": "https://www.sefaria.org/Zevachim.24a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "סוכה נג,ב": {
+   "quote": "אין פוחתין מעשרים ואחת תקיעות במקדש, ואין מוסיפין על ארבעים ושמנה",
+   "url": "https://www.sefaria.org/Sukkah.53b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "פסחים סז,א": {
+   "quote": "וטמא מת מותר ליכנס למחנה לויה",
+   "url": "https://www.sefaria.org/Pesachim.67a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ו,טז": {
+   "quote": "לפי שקדשת המקדש וירושלים מפני השכינה ושכינה אינה בטלה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.6.16?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רמב\"ם ביאת מקדש ה,יד (לילה לח)": {
+   "quote": "מי כיור נפסלין בלינה כמו שבארנו. וכיצד היו עושין. משקעים אותו במי מקוה או במעין",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.14?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רש\"י יומא לז,א (מוכני)": {
+   "quote": "מוכני - מפרש בגמרא גלגל לשקעו בו בבור שיהו מימיו מחוברים למימי הכיור",
+   "url": "https://www.sefaria.org/Rashi_on_Yoma.37a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "שבת קג,ב": {
+   "quote": "הרי מ״ם יו״ד מ״ם — ״מים״, מכאן רמז לניסוך מים מן התורה",
+   "url": "https://www.sefaria.org/Shabbat.103b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "בבלי תענית ב,ב": {
+   "quote": "בשני ניסוכין הכתוב מדבר — אחד ניסוך המים, ואחד ניסוך היין",
+   "url": "https://www.sefaria.org/Taanit.2b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "סוכה מט,א": {
+   "quote": "שיתין, מששת ימי בראשית נבראו",
+   "url": "https://www.sefaria.org/Sukkah.49a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "ויקרא א,ח": {
+   "quote": "וערכו בני אהרן הכהנים את הנתחים את הראש ואת הפדר על העצים",
+   "url": "https://www.sefaria.org/Leviticus.1.8?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "יומא כה,ב": {
+   "quote": "מניין לראש ופדר שקודמין לכל האברים — תלמוד לומר: ״את ראשו ואת פדרו וערך״",
+   "url": "https://www.sefaria.org/Yoma.25b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "זבחים סד,ב": {
+   "quote": "כל העולין למזבח – עולין דרך ימין ויורדין דרך שמאל",
+   "url": "https://www.sefaria.org/Zevachim.64b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "תמיד ג,ה": {
+   "quote": "מי שזכה בתמיד, מושכו והולך לבית המטבחים, ומי שזכו באברים הולכין אחריו",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "זבחים נה,ב (לילה לח)": {
+   "quote": "שלמים ששחטן קודם שיפתחו דלתות ההיכל – פסולין",
+   "url": "https://www.sefaria.org/Zevachim.55b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "מידות ד,ז (לילה לח)": {
+   "quote": "מן הצפון לדרום שבעים אמה, כתל המסבה חמש, והמסבה שלש, כתל התא חמש, והתא שש",
+   "url": "https://www.sefaria.org/Mishnah_Middot.4.7?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ד,ה": {
+   "quote": "בין כתל חיצון ובין השני חמש אמות. ובין שני ושלישי שלש אמות",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ד,ט": {
+   "quote": "ויציע התחתונה חמש ורבד על גבה שש ויציע אמצעית שש ורבד על גבה שבע",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.9?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "סוכה נב,ב": {
+   "quote": "תנא: גובהה של מנורה חמשים אמה",
+   "url": "https://www.sefaria.org/Sukkah.52b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "ברטנורא סוכה ה,ג": {
+   "quote": "לפי שהמנורות גבוהות חמשים אמה והר הבית גבה",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.3?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
   }
  },
  "not_verified": {

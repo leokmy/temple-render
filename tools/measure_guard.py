@@ -825,6 +825,23 @@ if bpy.data.collections.get('kohen_ochez') is not None:
     _eyes=len([o for o in _c.all_objects if o.name.startswith('eye_')])
     ok=abs(max(_zs)-min(_zs)-3.5)<0.1 and len(_och)==6 and all(o.instance_collection is _c for o in _och) and _dmin>=0.1 and _eyes==2; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'ochez prototype: slight bow, hands reaching toward the lamb without touching (no binding), 3.5 amot (+-0.1 in the bow), all six holders use it',round(max(_zs)-min(_zs),3),round(_dmin,2),'| Tamid 4,1 "lo hayu koftin ... ela meakdin"; Rambam Temidin 4,6 (T-769)')
+# --- T-798 (סוכן ג, לילה לח): the side chambers in the 70-amah width of the house (Middot 4,7; Rambam BH 4,4-5; M149-M154). Read-only: the bayit block already matches ---
+_o=bpy.data.objects.get('bayit__m_ffffff_0.00_0.60_tex')
+if _o is not None:
+    _P=[_o.matrix_world@v.co for v in _o.data.vertices]; _B=[q for q in _P if q.x<-132]
+    _yn=max(q.y for q in _B); _ys=min(q.y for q in _B); _xw=min(q.x for q in _P)
+    chk('house width behind the ulam, north to south 70',_yn-_ys,70,'Middot 4,7 "min ha-tzafon la-darom shiv\'im ama"; Rambam BH 4,5 (M149-M152)')
+    chk('north of the heichal: wall 6 + cell 6 + cell wall 5 + mesiba 3 + mesiba wall 5 = 25',_yn-55,6+6+5+3+5,'Middot 4,7; Rambam BH 4,5 "bein kotel chitzon u-vein ha-sheni chamesh... u-vein sheni u-shlishi shalosh" (M149, M150, M151)')
+    chk('south of the heichal: wall 6 + cell 6 + cell wall 5 + beit horadat ha-mayim 3 + wall 5 = 25',35-_ys,6+6+5+3+5,'Middot 4,7 "u-veit horadat ha-mayim shalosh amot ve-ha-kotel chamesh amot" (M152)')
+    chk('west of the dvir: heichal wall 6 + cell 6 + cell wall 5 = 17',-192-_xw,6+6+5,'Middot 4,7 "kotel ha-heichal shesh ve-ha-ta shesh ve-kotel ha-ta chamesh"; Rambam BH 4,4 (M063, M151)')
+    if bpy.data.objects.get('heichal_pishpash_N'):
+        n1,n2=bb('heichal_pishpash_N'); s1,s2=bb('heichal_pishpash_S')
+        ok=55+6-0.35<=n1[1] and n2[1]<=55+12+0.35 and 35-12-0.35<=s1[1] and s2[1]<=35-6+0.35; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),'heichal wickets lie within the 6-amah cell band (north 61-67, south 23-29; frame tolerance 0.35)',round(n1[1],2),round(n2[1],2),round(s1[1],2),round(s2[1],2),'| Middot 4,2-3 "ve-nichnas la-ta u-me-ha-ta la-heichal"; 4,7')
+_etz=[o for o in bpy.data.objects if o.get('info')=='etz' and not o.name.startswith('archv')]
+if _etz and bpy.context.scene.get('model_version') not in ('v43','v44','v45','v46','v47','v48','v49','v50','v51','v52','v53','v54','v55','v56','v57','v58','v59','v60','v61','v62','v63'):
+    ok=all(o.get('entry_id')=='lishchot_haazara' and 'פרהדרין' in o.get('title_alt','') and 'decision_t758' in o.get('source_alt','') and o.get('side')=='צפון' for o in _etz); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lishkat ha-etz labelled "lishkat kohen gadol - lishkat parhedrin", entry lishchot_haazara, still in the north','| Rambam PH Middot 5; Rambam BH 5,17; Yoma 19a; data/decision_t758.md (T-774)')
 _etz=[o for o in bpy.data.objects if o.get('info')=='etz' and not o.name.startswith('archv')]
 if _etz and bpy.context.scene.get('model_version') not in ('v43','v44','v45','v46','v47','v48','v49','v50','v51','v52','v53','v54','v55','v56','v57','v58','v59','v60','v61','v62','v63'):
     ok=all(o.get('entry_id')=='lishchot_haazara' and 'פרהדרין' in o.get('title_alt','') and 'decision_t758' in o.get('source_alt','') and o.get('side')=='צפון' for o in _etz); fails+=not ok
