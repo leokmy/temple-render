@@ -9,10 +9,15 @@
 #   black_tri  – פינות שחורות (משולשי T-092): פינה 6%×6% שרובה שחור.
 #   red_sat    – T-464 (אין דם): אחוז פיקסלים באדום רווי (גוון 0–8° או 352–360°, רוויה > 0.7). מעל 1%: אזהרה בלבד
 #                (לבדוק בעין שאינו נראה כדם או כיין שנראה כדם). עם --ref <תמונת מקור>: אדום חדש מעל 0.2% מן המקור – אזהרה.
+#   menorah    – T-900 (לילה מב): כשליד הפריים יש <name>_menorah.json (render_frames כותב אותו לכל שוט שהמנורה בפריים) –
+#                tools/menorah_qa.check: שבע להבות במודל, כל נר גלוי דולק, והעמומים הם בדיוק אלה שלפי lamps_state טרם הוטבו
+#                (שמות כה,לז; רמב"ם בית הבחירה ג,ז; יומא לג,א). כשל – FAIL. שוט מנורה/היכל בלי הקובץ – אזהרה "לא נבדק".
 # יציאה: קוד 0 אם הכול עבר, 1 אם תמונה כלשהי נכשלה. עם --strict גם אזהרות נחשבות כישלון.
 import sys, os, json
 import numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import menorah_qa
 
 LIM = dict(dark=35, milky=205, clipped=3.0, crushed=8.0, std=6.0, levels=12, corner=0.6, red=1.0, red_growth=0.2)
 
@@ -56,6 +61,13 @@ def check(path, ref=None):
     if r['crushed'] > LIM['crushed']: fail.append('פיקסלים שחורים %.1f%%' % r['crushed'])
     elif r['crushed'] > LIM['crushed'] / 3: warn.append('מעט פיקסלים שחורים %.1f%%' % r['crushed'])
     if r['black_corners']: fail.append('פינה שחורה: ' + ','.join(r['black_corners']))
+    try:                                   # T-900: ספירת שבעת הנרות ומצב ההטבה
+        m = menorah_qa.check(path) or menorah_qa.fallback(path)
+    except Exception as ex:
+        m = dict(fail=[], warn=['בדיקת המנורה נכשלה: %s' % ex], summary='מנורה: שגיאה')
+    if m:
+        r['menorah'] = {k: v for k, v in m.items() if k != 'measured'}
+        fail += m['fail']; warn += m['warn']
     r['fail'], r['warn'] = fail, warn
     r['ok'] = not fail
     return r
@@ -77,7 +89,8 @@ def main(argv):
         ok = r['ok'] and not (strict and r['warn'])
         bad += not ok
         print(('PASS' if ok else 'FAIL'), r['file'], 'בהירות', r['brightness'], 'שרוף%', r['clipped'], 'שחור%', r['crushed'],
-              '|', '; '.join(r['fail'] + r['warn']) or 'תקין')
+              '|', '; '.join(r['fail'] + r['warn']) or 'תקין',
+              ('| ' + r['menorah']['summary']) if r.get('menorah', {}).get('n_model') else '')
     if out_json: json.dump(rep, open(out_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('סה"כ %d תמונות, %d נכשלו' % (len(rep), bad))
     return 1 if bad else 0

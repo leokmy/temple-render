@@ -130,6 +130,46 @@ def set_lamps(state):
         if i in NER_L: NER_L[i].data.energy = NER_E0[i] * float(LSPEC['dim_energy'])
     return dim
 
+MENORAH_OCC = ('menorah', 'L_ner_')   # T-900: הקרן אל הלהבה פוגעת בלהבה עצמה, בנר או בגביע – אינם מסתירים
+
+
+def menorah_probe(sh, dim):
+    """T-900 (הממציא, לילה מב): הטלת שבע להבות המנורה (menorah_flames_n1..n7) אל המצלמה של השוט, אחרי הרינדור.
+    לכל נר: ner, bbox (פיקסלים, בגודל שרונדר), bbox_full (בגודל מלא – בלי dim_scale; חלון המדידה ב-visual_qa), dim
+    (עמום לפי lamps_state), in_frame, visible (קרן מן המצלמה אל מרכז הלהבה אינה נחסמת). None אם אף להבה אינה בפריים.
+    visual_qa (menorah_check) בודק בתמונה עצמה שבכל חלון יש להבה לוהטת, ושהעמומים – ורק הם – קטנים.
+    "שבעת נרותיה מעכבין זה את זה" (רמב"ם בית הבחירה ג,ז); הטבת חמש ושתיים (יומא לג,א; תמיד ג,ט; ו,א)."""
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Matrix
+    cam = sc.camera
+    if cam is None or not FLAMES: return None
+    dg = bpy.context.evaluated_depsgraph_get(); co = cam.matrix_world.translation
+    def bbox(cs):
+        ps = [world_to_camera_view(sc, cam, c) for c in cs]
+        if any(p.z <= 0.05 for p in ps): return None
+        xs = [p.x * W for p in ps]; ys = [(1 - p.y) * H for p in ps]
+        return [round(min(xs), 1), round(min(ys), 1), round(max(xs), 1), round(max(ys), 1)]
+    out = []
+    for i in sorted(FLAMES):
+        o = FLAMES[i]; mw = o.matrix_world
+        sc_ = o.scale.copy(); un = Matrix.Diagonal((1 / max(sc_.x, 1e-6), 1 / max(sc_.y, 1e-6), 1 / max(sc_.z, 1e-6), 1))
+        cs = [mw @ Vector(c) for c in o.bound_box]; cf = [mw @ un @ Vector(c) for c in o.bound_box]
+        b, bf = bbox(cs), bbox(cf)
+        ctr = sum(cs, Vector()) / 8
+        inf = bool(b) and 0 <= (b[0] + b[2]) / 2 < W and 0 <= (b[1] + b[3]) / 2 < H
+        vis = False
+        if inf:
+            d = ctr - co; dist = d.length
+            hit, hp, _n, _i, ob, _m = sc.ray_cast(dg, co, d.normalized(), distance=dist)
+            nm = getattr(ob, 'original', ob).name if (hit and ob is not None) else ''
+            vis = (not hit) or (hp - co).length >= dist * 0.97 or nm.startswith(MENORAH_OCC)
+        out.append(dict(ner=int(i), bbox=b, bbox_full=bf, dim=i in (dim or []), in_frame=inf, visible=bool(vis),
+                        hidden=bool(o.hide_render), scale=round(float(sc_.z), 3)))
+    if not any(f['in_frame'] for f in out): return None
+    return dict(shot=sh['name'], w=W, h=H, lamps_state=sh.get('lamps_state'), n_model=len(FLAMES), dim=list(dim or []),
+                flames=out, source='רמב"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א')
+
+
 def _cv2():
     try:
         import cv2; return cv2
@@ -304,6 +344,13 @@ for sh in mine:
         print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
+    try:                                      # T-900: חלונות שבע הלהבות לבדיקת visual_qa (שוט שהמנורה בפריים)
+        MP = menorah_probe(sh, dim)
+        if MP:
+            json.dump(MP, open(os.path.join(OUT, sh['name'] + '_menorah.json'), 'w'), ensure_ascii=False, indent=1)
+            print('menorah %s: %d בפריים, %d גלויים, עמומים %s' % (sh['name'], sum(f['in_frame'] for f in MP['flames']),
+                  sum(f['visible'] for f in MP['flames']), MP['dim']), flush=True)
+    except Exception as ex: print('menorah_probe failed', sh['name'], ex, flush=True)
     if sh.get('lights') and 'loc' in sh:      # T-539: מקורות האש מן המודל ל-firelight (במקום איתור לפי צבע)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import blender_depth as BD

@@ -1,0 +1,160 @@
+[
+ {
+  "name": "T900_hatava5_b",
+  "loc": [
+   -151.72,
+   40.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   37.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava5",
+  "src_list": "tamid_film_v1",
+  "src_shot": "TF_13_hatava5_b",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א"
+ },
+ {
+  "name": "T900_before_b",
+  "loc": [
+   -151.72,
+   40.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   37.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "before",
+  "src_list": "tamid_film_v1",
+  "src_shot": "TF_13_hatava5_b",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א"
+ },
+ {
+  "name": "T900_hatava2_b",
+  "loc": [
+   -151.72,
+   41.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   38.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava2",
+  "src_list": "tamid_film_v1",
+  "src_shot": "TF_21_hatava2_b",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א"
+ },
+ {
+  "name": "T900_menorah_5of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "5of7",
+  "station": "hatava5",
+  "model_min": "v50",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א",
+  "src_shot": "V50_menorah_5of7"
+ },
+ {
+  "name": "T900_menorah_7of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "7of7",
+  "station": "hatava2",
+  "model_min": "v50",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א",
+  "src_shot": "V50_menorah_7of7"
+ },
+ {
+  "name": "T900_heichal_el_ta_b",
+  "loc": [
+   -147.0,
+   49.0,
+   25.2
+  ],
+  "target": [
+   -135.5,
+   54.5,
+   24.2
+  ],
+  "lens": 28,
+  "scene_time": "morning",
+  "interior": true,
+  "station": "ptichat_heichal",
+  "figures": [
+   {
+    "coll": "kohen_omed",
+    "loc": [
+     -137.6,
+     52.6,
+     22.0
+    ],
+    "rot": 90
+   }
+  ],
+  "masks": [
+   "kohanim"
+  ],
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א",
+  "model_min": "v66",
+  "depth": true,
+  "src_shot": "V66_heichal_el_ta_b"
+ },
+ {
+  "name": "T900_ta_el_heichal",
+  "loc": [
+   -136.0,
+   66.4,
+   25.0
+  ],
+  "target": [
+   -136.0,
+   45.0,
+   24.4
+  ],
+  "lens": 22,
+  "scene_time": "morning",
+  "interior": true,
+  "station": "ptichat_heichal",
+  "note": "T-900 (הממציא, לילה מב): בדיקת שבעת הנרות ב-visual_qa (menorah_probe → _menorah.json). שמות כה,לז; רמב\"ם בית הבחירה ג,ז; יומא לג,א",
+  "model_min": "v66",
+  "depth": true,
+  "src_shot": "V66_ta_el_heichal"
+ }
+]
