@@ -66,6 +66,15 @@ def gpt_shot(k,x):
     fc=(f"[0:v]scale={W*3}:-1,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s={W}x{H}:fps={FPS}{flick},lut3d=file='{LUT}',noise=alls=6:allf=t,vignette=PI/5[v];"
         f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay,format=yuv420p')
     run(['ffmpeg','-nostdin','-v','error','-y','-loop','1','-i',img,'-loop','1','-i',O+f'/t{k}.png','-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
+def seq_shot(k,x):
+    # T-860 (סוכן א, לילה מא): שוט שהוא רצף פריימים אמיתי מן החווה (מסלול מצלמה מונפש) – {"t0","seq":"V68_path_%03d","n":96,"title","src"}
+    # הפריימים מ---frames, נמתחים על כל אורך החלון (SD); LUT, גרעין ותמונת הכותרת כמו בשאר השוטים.
+    nf=int(x.get('n',0)) or len([f for f in os.listdir(R) if f.startswith(x['seq'].split('%')[0]) and f.endswith('.jpg')])
+    fr=nf/SD
+    fc=(f"[0:v]scale={W}:{H},fps={FPS},lut3d=file='{LUT}',noise=alls=5:allf=t,vignette=PI/5[v];"
+        f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay,format=yuv420p')
+    run(['ffmpeg','-nostdin','-v','error','-y','-framerate',f'{fr:.4f}','-i',f"{R}/{x['seq']}.jpg",'-loop','1','-i',O+f'/t{k}.png',
+         '-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
 LIVE={}; LIVE_REP=[]
 if A.live:
     import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import live_shot
@@ -87,6 +96,7 @@ def live_slot(k,spec):
 for k,(t0,a,b,t,s,x) in enumerate(NEW):
     text_img([(t,MED,46,255),(s,REG,24,215)] if t else [],O+f'/t{k}.png')
     if round(float(t0),2) in LIVE: live_slot(k,LIVE[round(float(t0),2)]); continue
+    if x is not None and x.get('seq'): seq_shot(k,x); continue
     if x is not None: gpt_shot(k,x); continue
     z=lambda inp,lab: f"[{inp}]lut3d=file='{LUT}',scale={W*2}:{H*2},zoompan=z='1.0+0.07*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[{lab}]"
     fc=';'.join([z(0,'A'),z(1,'B'),f"[A][B]blend=all_expr='A*(1-min(1,max(0,(N/{n}-0.25)/0.5)))+B*min(1,max(0,(N/{n}-0.25)/0.5))'[v]",
