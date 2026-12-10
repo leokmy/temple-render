@@ -1,0 +1,116 @@
+{
+ "note": "טריילר v51 – נבנה מעל v50 (סוכן א, לילה מג). חלון 35.5 – שוטי המנורה רונדרו מחדש על v70 עם menorah_probe (T-925: visual_qa 'מנורה' PASS – 5of7: 5 מלאים ו-2 עמומים; 7of7: 7 מלאים), K13 כמו קודם. חלון 40.5 – השרשרות ← שני השולחנות באולם ← שולחן הזהב בהיכל ולחם הפנים כתיבה פרוצה (T-912, v70; מנחות צד,ב; רמב\"ם תמידין ומוספין ה,ט); הכלונסות הוצאו מן החלון (ארבעה קליפים קצרים מדי). חלון 55.5 – הפסכתר בלילה לאור המערכה (T-907, v70; תמיד ה,ה) ← עמוד העשן בלילה (V60_ashan_wide_night). פריימים: ריצה 48511378976 (shots/v70_night43.json, מודל v70), 48491498412 (v68), 48502405080 (v69), 48427189986 (v60).",
+ "depth_dir": "work/v51/frames",
+ "shots": [
+  {
+   "t0": 35.5,
+   "note": "T-925: כמו v33 (הטבת חמש ← קטורת ← הטבת שתיים; רמב\"ם תמידין ומוספין ו,ד), פריימי המנורה מ-v70 עם _menorah.json",
+   "clips": [
+    {
+     "frame": "V51_menorah_5of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 71,
+     "menorah_box": [
+      0.27,
+      0.2,
+      0.75,
+      1.0
+     ]
+    },
+    {
+     "image": "work/gpt/K13_ketoret.png",
+     "depth": "midas",
+     "crop": [
+      0.0,
+      0.06,
+      0.75,
+      0.8
+     ],
+     "move": "dolly_in",
+     "fx": "rays,dust",
+     "protect": "menorah,kohanim",
+     "w": 1.1,
+     "seed": 73,
+     "caption": "וקטורת – תמיד ו,ג; רמב\"ם תמידין ומוספין ו,ד",
+     "menorah_box": [
+      0.05,
+      0.35,
+      0.34,
+      1.0
+     ]
+    },
+    {
+     "frame": "V51_menorah_7of7",
+     "move": "dolly_in",
+     "fx": "dust",
+     "protect": "menorah",
+     "seed": 72,
+     "menorah_box": [
+      0.27,
+      0.2,
+      0.75,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "note": "השרשרות ← שני השולחנות באולם (של שיש בכניסה, של זהב ביציאה) ← לחם הפנים על שולחן הזהב בהיכל, תיבה פרוצה (T-912)",
+   "clips": [
+    {
+     "frame": "V68_ulam_shalshelot",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.9,
+     "seed": 492,
+     "protect": "",
+     "caption": "ושרשרות של זהב היו קבועות בתקרת האולם · מידות ג,ח"
+    },
+    {
+     "frame": "V69_shulchanot_ulam_b",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.0,
+     "seed": 501,
+     "protect": "",
+     "caption": "אחד של שיש ואחד של זהב · שקלים ו,ד"
+    },
+    {
+     "frame": "V70_lechem_hapanim_a",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.2,
+     "seed": 511,
+     "protect": "",
+     "caption": "כמין תיבה פרוצה · מנחות צד,ב"
+    }
+   ]
+  },
+  {
+   "t0": 55.5,
+   "note": "T-907: הפסכתר בתחתית הכבש בלילה ← עמוד העשן",
+   "clips": [
+    {
+     "frame": "V70_pesachter_layla",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 0.9,
+     "seed": 551,
+     "protect": "kohanim",
+     "caption": "ופסכתר היתה כלי גדול מחזקת לתך · תמיד ה,ה"
+    },
+    {
+     "frame": "V60_ashan_wide_night",
+     "move": "crane_up",
+     "fx": "dust,firelight",
+     "w": 1.1,
+     "seed": 553,
+     "protect": "kohanim"
+    }
+   ]
+  }
+ ]
+}
