@@ -219,8 +219,9 @@ def run_live(A):
             if sh.get('lamps_lit'): cmd += ['--lamps_lit', str(sh['lamps_lit'])]                  # v12 (T-740): מצב הטבה – אילו נרות דולקים
             if sh.get('lamps_ignite'): cmd += ['--lamps_ignite', str(sh['lamps_ignite'])]         # v12 (T-740): הדלקה מחדש בזמן השוט
             if sh.get('lamp_heads'): cmd += ['--lamp_heads', str(sh['lamp_heads'])]               # v14 (לילה לז; T-786): ראשי הקנים – הדלקת נר שכבוי במקור מנר חברו
-            for k_ in ('shadow_amp', 'shadow_mode'):                                             # v14 (לילה לז; T-785): הצל החי
+            for k_ in ('shadow_amp', 'shadow_mode', 'shadow_src'):                               # v14 (לילה לז; T-785): הצל החי; v15 (לילה לח; T-805): מקור הצל – אבוקה נעה
                 if sh.get(k_) is not None: cmd += [f'--{k_}', str(sh[k_])]
+            if sh.get('torch_follow'): cmd += ['--torch_follow']                                 # v15 (לילה לח; T-805): הלהבה נגזרת ונעה עם המסלול
             for k_ in ('cloth_fire', 'cloth_inertia', 'cloth_gait'):                             # v13 (לילה לו; T-763/T-766): אוויר חם, אינרציה, הליכה
                 if sh.get(k_): cmd += [f'--{k_}', str(sh[k_])]
             for tp_ in sh.get('torch_path', []):              # v7 (לילה כז; T-544/T-547): אבוקה נעה – מסלול t:x:y[:d] בשברי התמונה (אחרי החיתוך)
