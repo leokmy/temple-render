@@ -1163,7 +1163,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 subframes=2, rays_src=None, emit=None, static=None, flames=None, flame_box=None, report=None,
                 red_max=RED_MAX, lens=None, smoke_src=None, sharpen_max=SHARPEN_MAX, heat_amp=1.0, rain_density=1.0, firelight_amp=FIRELIGHT_AMP,
                 firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None,
-                lamps_lit=None, lamps_ignite=(), lamps_glint=True, breath_boxes=None, breath_kmask=None, breath_amp=1.0):
+                lamps_lit=None, lamps_ignite=(), lamps_glint=True, breath_boxes=None, breath_kmask=None, breath_amp=1.0,
+                cloth_fire=0.0, cloth_inertia=0.0):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -1255,9 +1256,22 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     br_maps = []                     # T-743: נשימה ותנועת בד לכהנים (tools/cloth_breath.py) – ערוצים שעוברים עם המצלמה
     if 'breath' in fx and breath_boxes:
         import cloth_breath as _cb
-        br_maps = list(_cb.source_maps((h, w), breath_boxes, breath_kmask))
+        cf_push = None
+        if cloth_fire > 0:           # T-745: אוויר חם מן המערכה – רק בעזרה (יש 'fire'; לא בהיכל עם fire_soft/lamps7 בלבד)
+            if 'fire' not in fx:
+                rep['cloth_fire_skipped'] = 'אין fire בשוט (היכל/נר) – בלי אוויר חם'
+            else:
+                fm_cf = fm if float(fm.sum()) > 20 else fire_mask(img)
+                cf_push, cf_c = _cb.fire_push(breath_boxes, fm_cf)
+                rep.update(cloth_fire=cloth_fire, cloth_fire_push=[round(p_, 3) for p_ in cf_push],
+                           cloth_fire_center=[round(c_, 1) for c_ in cf_c] if cf_c else None, cloth_fire_corr=None)
+                if not any(abs(p_) > 0.05 for p_ in cf_push): cf_push = None; rep['cloth_fire_skipped'] = 'האש רחוקה מן הכהנים'
+        br_maps = list(_cb.source_maps((h, w), breath_boxes, breath_kmask, push=cf_push))
         rep.update(breath_figures=len(breath_boxes), breath_px_max=0.0, breath_head_deform=0.0, breath_feet_px=0.0,
                    breath_amp=breath_amp)
+        cf_acc = None
+        cin = _cb.CamInertia(fps, w) if cloth_inertia > 0 else None
+        if cin is not None: rep.update(cloth_inertia=cloth_inertia, cloth_lag_max=0.0)
     layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp] + fl_maps + [sp['R'].astype(np.float32) for sp in follow]
                                                               + br_maps))
     for k_, sp in enumerate(follow): sp['ch'] = 6 + len(fl_maps) + k_
@@ -1328,7 +1342,13 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if br_maps:                  # T-743: הדמות נושמת והבד זז – לפני כל האפקטים (הם חלים על הדמות שכבר זזה)
             fg_ = np.clip(acc[..., br_ch], 0, 1); vv_ = acc[..., br_ch + 1] / np.maximum(fg_, 1e-3)
             ph_ = acc[..., br_ch + 2] / np.maximum(fg_, 1e-3); fh_ = acc[..., br_ch + 3] / np.maximum(fg_, 1e-3)
-            bdx, bdy, _ = _cb.displacement(fg_, vv_, ph_, fh_, ts, breath_amp, seed)
+            pu_ = acc[..., br_ch + 4] / np.maximum(fg_, 1e-3) if len(br_maps) > 4 else None
+            lag_ = cin.step(cam[0]) if cin is not None else 0.0
+            if cin is not None: rep['cloth_lag_max'] = max(rep['cloth_lag_max'], abs(lag_))
+            bdx, bdy, _ = _cb.displacement(fg_, vv_, ph_, fh_, ts, breath_amp, seed, fire=pu_, fire_amp=cloth_fire,
+                                           lag=lag_, lag_amp=cloth_inertia)
+            if pu_ is not None:
+                cf_acc = _cb.fire_corr_accum(cf_acc, bdx, fg_, vv_, pu_); rep['cloth_fire_corr'] = _cb.fire_corr(cf_acc)
             col = _cb.apply(np.ascontiguousarray(col), bdx, bdy)
             k_st = _cb.apply(np.ascontiguousarray(k_st[..., 0]), bdx, bdy)[..., None]
             px_, hd_, ft_ = _cb.measure(bdx, bdy, fg_, vv_, ph_)
@@ -1638,6 +1658,8 @@ def main(argv=None):
     ap.add_argument('--lamps_ignite', default=None, help='T-692 זמני ההדלקה מחדש של הכבויים, משמאל לימין (שניות, בפסיקים)')
     ap.add_argument('--lamps_noglint', action='store_true', help='T-693 בלי ברק הנרות על הזהב ועל הרצפה')
     ap.add_argument('--report', default=None, help='כתיבת דוח הבדיקות ל-json')
+    ap.add_argument('--cloth_fire', type=float, default=0.0, help='T-745 שולי הבגד נוטים הרחק מן האש (אוויר חם; רק עם fire – בעזרה). 1.0 = מלא')
+    ap.add_argument('--cloth_inertia', type=float, default=0.0, help='T-745 אינרציה של הבד כשהמצלמה נעצרת (0 – בלי)')
     ap.add_argument('--breath_amp', type=float, default=1.0, help='T-743 עוצמת הנשימה ותנועת הבד (--fx breath; 0.5 בהיכל – בלי רוח)')
     # T-474 / T-477 (לילה כג)
     ap.add_argument('--kohanim_boxes', default=None,
@@ -1713,7 +1735,8 @@ def main(argv=None):
                                 lamps_ignite=[float(v) for v in A.lamps_ignite.split(',')] if A.lamps_ignite else (),
                                 lamps_glint=not A.lamps_noglint,
                                 breath_boxes=kboxes if 'breath' in fx else None,
-                                breath_kmask=(km if kboxes else None) if 'breath' in fx else None, breath_amp=A.breath_amp),
+                                breath_kmask=(km if kboxes else None) if 'breath' in fx else None, breath_amp=A.breath_amp,
+                                cloth_fire=A.cloth_fire, cloth_inertia=A.cloth_inertia),
                     A.out, A.w, A.h, A.fps, A.lut)
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
@@ -1731,6 +1754,16 @@ def main(argv=None):
             if rep['breath_px_max'] > _cb.BREATH_PX_MAX: fails.append('תזוזת הנשימה/הבד גדולה מדי (T-743)')
             if rep['breath_head_deform'] > 0.15: fails.append('הראש מתעוות (T-743: הראש זז רק כגוף קשיח)')
             if rep['breath_feet_px'] > 0.3: fails.append('הרגליים זזות על הרצפה (T-743)')
+            if A.cloth_fire > 0:     # T-745
+                if rep.get('cloth_fire_skipped'):
+                    print('אוויר חם (T-745): דולג – %s' % rep['cloth_fire_skipped'])
+                else:
+                    cc_ = rep.get('cloth_fire_corr')
+                    print('אוויר חם (T-745): דחיפה לכל דמות %s, מרכז האש %s, מתאם "הרחק מן האש" %s (סף %.2f)' % (
+                        rep.get('cloth_fire_push'), rep.get('cloth_fire_center'), None if cc_ is None else round(cc_, 3), _cb.FIRE_CORR_MIN))
+                    if cc_ is None or cc_ < _cb.FIRE_CORR_MIN: fails.append('שולי הבגד אינם נוטים הרחק מן האש (T-745)')
+            if A.cloth_inertia > 0:
+                print('אינרציה (T-745): lag מרבי %.3f' % rep.get('cloth_lag_max', 0.0))
     if 'lamps7' in fx:               # T-664
         import lamps7 as _l7
         print('נרות חיים (lamps7): להבות %s/%s, בהירות מזערית %.3f (רצפה %.2f), שיא מזערי %.3f, מתאם בין נרות מרבי %s (סף %.2f)' % (

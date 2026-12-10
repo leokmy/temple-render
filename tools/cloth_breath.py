@@ -16,6 +16,16 @@
 (שאינן "נושמות יחד" – ≤ 0.8).
 
 שימוש: still_to_motion.py ... --protect kohanim --fx breath[,...] [--breath_amp 1.0]
+
+T-745 (הממציא, לילה לה) – הבד מגיב לאש ולתנועת המצלמה (תוספת; ברירת המחדל לא השתנתה – בלי הפרמטרים החדשים הפלט זהה):
+  אוויר חם – fire_push() מחשב לכל דמות את כיוון "הנשיפה" מן האש הקרובה (מסכת האש של המערכה: כיוון אופקי ממוצע
+           מן הלהבות אל שולי הבגד, משוקלל בשטח האש ובדעיכה עם המרחק R = 0.35 מן הרוחב). displacement(fire=...) מטה את שולי
+           הכתונת הרחק מן האש (FIRE_LEAN מן ה-SWAY) עם משבים (0.47/1.13 הרץ) ורפרוף מהיר של אוויר חם (2.1 הרץ) – כמו הבד
+           ליד המערכה. רק בעזרה: still_to_motion מדלג כשאין 'fire' (רק fire_soft/lamps7 – ההיכל, בלי רוח).
+  אינרציה – CamInertia: קפיץ מרוסן (0.9 הרץ, ζ=0.3) שמונע בתאוצה האופקית של המצלמה; כשהמצלמה (צלם הולך / יד) נעצרת –
+           שולי הבד ממשיכים מעט ושבים. displacement(lag=...) – מקדם -1..1. סגנוני (כמו "רעד יד" של shake), עוצמה קטנה.
+  הכול נחתך רך (tanh) כך שהתזוזה לא עוברת CLAMP_PX; הראש והרגליים – בלי שינוי (hem = 0 שם).
+בדיקה (rep): cloth_fire_corr – מתאם dx בשולי הבגד עם כיוון "הרחק מן האש" לאורך כל השוט (≥ FIRE_CORR_MIN).
 """
 import math
 import numpy as np
@@ -26,14 +36,22 @@ SWAY = 0.005           # משרעת שולי הבגד (שבר מגובה הדמ�
 BREATH_PX_MAX = 4.0    # FAIL: תזוזה מרבית בפיקסלים (ב-1280)
 HEAD_FRAC = 0.17       # החלק העליון של התיבה – ראש (זז כגוף קשיח)
 FEET_FRAC = 0.05       # החלק התחתון – כפות הרגליים (לא זזות)
+# T-745
+FIRE_LEAN = 0.9        # נטיית שולי הבגד הרחק מן האש (כפולה של SWAY)
+FIRE_FLUTTER = 0.30    # רפרוף מהיר באוויר החם (כפולה של SWAY)
+FIRE_REACH = 0.35      # מרחק הדעיכה (שבר מן הרוחב)
+FIRE_CORR_MIN = 0.5    # FAIL: מתאם מזערי של dx בשולי הבגד עם הכיוון "הרחק מן האש"
+INERTIA = 0.006        # משרעת האינרציה המרבית (שבר מגובה הדמות, ב-lag = 1)
+CLAMP_PX = 3.6         # חיתוך רך של התזוזה (פיקסלים) כשהתוספות פעילות
 
 
-def source_maps(shape, boxes, kmask=None):
+def source_maps(shape, boxes, kmask=None, push=None):
     """במרחב התמונה: ערוצים fig (מסכת הדמות, רכה), v (גובה יחסי בדמות: 0 ברגליים, 1 בקודקוד), ph (פאזה לכל דמות),
     fh (גובה הדמות בפיקסלים). boxes: [(x0,y0,x1,y1),...]; kmask: מסכת הכהנים (kohanim_mask) – אם אין, אליפסה בתוך התיבה."""
     H, W = shape[:2]
     fig = np.zeros((H, W), np.float32); v = np.zeros((H, W), np.float32)
     ph = np.zeros((H, W), np.float32); fh = np.zeros((H, W), np.float32)
+    pu = np.zeros((H, W), np.float32)
     for k, (x0, y0, x1, y1) in enumerate(boxes):
         x0, y0, x1, y1 = [int(round(t)) for t in (x0, y0, x1, y1)]
         x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(W, x1), min(H, y1)
@@ -50,7 +68,51 @@ def source_maps(shape, boxes, kmask=None):
         sel = m > fig
         fig = np.where(sel, m, fig); v = np.where(sel, vv, v)
         ph = np.where(sel, 1.7 * k + 0.6, ph); fh = np.where(sel, float(y1 - y0), fh)
+        if push is not None: pu = np.where(sel, float(push[k]), pu)
+    if push is not None:             # T-745: ערוץ חמישי – כיוון ועוצמת האוויר החם לכל דמות (-1..1)
+        return fig, v, ph, fh, pu
     return fig, v, ph, fh
+
+
+def fire_push(boxes, fm, reach=FIRE_REACH, area_ref=0.012):
+    """T-745: לכל דמות – מקדם -1..1: הסימן = הכיוון האופקי הרחק מן האש (+ ימינה), הגודל = קרבה ושטח האש.
+    הנקודה בדמות: גובה השוליים (20% מלמטה). fm – מסכת האש 0..1 (fire_mask). מוחזר גם (cx, cy) של מרכז האש לדוח."""
+    H, W = fm.shape[:2]
+    sc = 8
+    small = cv2.resize(fm.astype(np.float32), (max(W // sc, 1), max(H // sc, 1)), interpolation=cv2.INTER_AREA)
+    ys, xs = np.nonzero(small > 0.05)
+    if len(xs) == 0: return [0.0] * len(boxes), None
+    wv = small[ys, xs].astype(np.float64); xs = (xs + 0.5) * sc; ys = (ys + 0.5) * sc
+    R = reach * W; out = []
+    for (x0, y0, x1, y1) in boxes:
+        cx = 0.5 * (x0 + x1); cy = y1 - 0.2 * (y1 - y0)
+        ddx = cx - xs; d = np.hypot(ddx, cy - ys) + 1e-3
+        e = wv * np.exp(-d / R)
+        if e.sum() < 1e-9: out.append(0.0); continue
+        dirx = float((e * ddx / d).sum() / e.sum())
+        strength = min(1.0, float(e.sum()) * sc * sc / (area_ref * H * W))
+        out.append(float(np.clip(dirx * strength, -1, 1)))
+    c = (float((wv * xs).sum() / wv.sum()), float((wv * ys).sum() / wv.sum()))
+    return out, c
+
+
+class CamInertia:
+    """T-745: קפיץ מרוסן שמונע בתאוצה האופקית של המצלמה (tx בשבר מן הרוחב). step() מחזיר lag -1..1."""
+    def __init__(self, fps, w, hz=0.9, zeta=0.3, gain=2000.0):
+        self.dt = 1.0 / fps; self.w = float(w); self.om = 2 * math.pi * hz; self.z = zeta; self.g = gain
+        self.x = 0.0; self.v = 0.0; self.hist = []
+
+    def step(self, tx):
+        self.hist.append(tx / self.w)
+        if len(self.hist) >= 3:
+            a = (self.hist[-1] - 2 * self.hist[-2] + self.hist[-3]) / (self.dt * self.dt)
+        else:
+            a = 0.0
+        n = 4; h = self.dt / n           # אינטגרציה סמי-אימפליציטית בתת-צעדים – יציב
+        for _ in range(n):
+            self.v += (-a - 2 * self.z * self.om * self.v - self.om * self.om * self.x) * h
+            self.x += self.v * h
+        return float(np.tanh(self.x * self.g))
 
 
 def weights(v):
@@ -61,8 +123,9 @@ def weights(v):
     return wb, hem
 
 
-def displacement(fig, v, ph, fh, t, amp=1.0, seed=1):
-    """תזוזה (dx, dy) בפיקסלים למסך הנוכחי. הראש: dy אחיד (קשיח) ו-dx = 0."""
+def displacement(fig, v, ph, fh, t, amp=1.0, seed=1, fire=None, fire_amp=1.0, lag=0.0, lag_amp=1.0):
+    """תזוזה (dx, dy) בפיקסלים למסך הנוכחי. הראש: dy אחיד (קשיח) ו-dx = 0.
+    T-745: fire – ערוץ האוויר החם (מ-source_maps(push=...)), lag – מקדם האינרציה (CamInertia). בלעדיהם – כמו קודם."""
     r = np.random.RandomState(seed + 913)
     fb = 1.0 / (3.6 + r.rand())                                         # תדירות נשימה ~0.22–0.28 הרץ
     wb, hem = weights(v)
@@ -72,7 +135,17 @@ def displacement(fig, v, ph, fh, t, amp=1.0, seed=1):
     wave = (0.65 * np.sin(2 * math.pi * 0.31 * t + ph * 1.3 - 5.0 * v) +
             0.35 * np.sin(2 * math.pi * 0.83 * t + ph * 0.7 - 9.0 * v + 1.1))
     dx = SWAY * amp * fh * hem * wave
+    extra = (fire is not None and fire_amp > 0) or (lag and lag_amp > 0)
+    if fire is not None and fire_amp > 0:
+        gust = 0.75 + 0.25 * (0.6 * np.sin(2 * math.pi * 0.47 * t + ph * 2.1) + 0.4 * np.sin(2 * math.pi * 1.13 * t + ph * 0.9 + 0.7))
+        flut = np.sin(2 * math.pi * 2.1 * t + ph * 2.0 - 14.0 * v)
+        dx = dx + SWAY * fire_amp * fh * hem * (FIRE_LEAN * fire * gust + FIRE_FLUTTER * np.abs(fire) * flut)
+    if lag and lag_amp > 0:
+        # השוליים הנמוכים מפגרים יותר (מטוטלת תלויה מן המותניים)
+        dx = dx + INERTIA * lag_amp * float(lag) * fh * hem * np.clip((0.6 - v) / 0.5, 0, 1)
     dx = dx * fig; dy = dy * fig
+    if extra:
+        dx = CLAMP_PX * np.tanh(dx / CLAMP_PX)
     return dx.astype(np.float32), dy.astype(np.float32), br
 
 
@@ -98,3 +171,20 @@ def measure(dx, dy, fig, v, ph=None):
     feet = (fig > 0.5) & (v <= FEET_FRAC * 0.8)
     ft = float(mag[feet].max()) if feet.any() else 0.0
     return px, hd, ft
+
+
+def fire_corr_accum(acc, dx, fig, v, fire):
+    """T-745: צבירת המתאם בין dx בשולי הבגד לבין הכיוון "הרחק מן האש" (sign(fire)). acc – מילון (נוצר אם None).
+    מחזיר acc; fire_corr(acc) – הערך."""
+    if acc is None: acc = dict(sxy=0.0, sxx=0.0, syy=0.0)
+    wb, hem = weights(v)
+    sel = (fig > 0.5) & (hem > 0.3) & (np.abs(fire) > 0.05)
+    if sel.any():
+        a = np.sign(fire[sel]).astype(np.float64); x = dx[sel].astype(np.float64)
+        acc['sxy'] += float((a * x).sum()); acc['sxx'] += float((x * x).sum()); acc['syy'] += float((a * a).sum())
+    return acc
+
+
+def fire_corr(acc):
+    if not acc or acc['sxx'] <= 0 or acc['syy'] <= 0: return None
+    return acc['sxy'] / math.sqrt(acc['sxx'] * acc['syy'])
