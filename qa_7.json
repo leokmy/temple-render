@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V68_mesiba_rosh_mat.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.4,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

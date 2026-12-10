@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V68_aliya_pnim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 31.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 7.1,
+  "levels": 23,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (31)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

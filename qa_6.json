@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V68_chatach_gagot_cap.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 136.6,
+  "clipped": 0.0,
+  "crushed": 1.88,
+  "std": 53.1,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

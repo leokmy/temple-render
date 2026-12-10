@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V68_chatach_taim_cap.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 135.1,
+  "clipped": 0.0,
+  "crushed": 1.0,
+  "std": 47.4,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

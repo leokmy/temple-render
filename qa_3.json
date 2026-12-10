@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V68_ulam_shalshelot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 101.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 35.5,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
