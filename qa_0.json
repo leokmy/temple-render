@@ -1,0 +1,26 @@
+[
+ {
+  "file": "V61_mesiba_petach.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 45.8,
+  "clipped": 0.0,
+  "crushed": 4.85,
+  "std": 54.9,
+  "levels": 64,
+  "black_corners": [
+   "tl",
+   "bl"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פינה שחורה: tl,bl"
+  ],
+  "warn": [
+   "מעט פיקסלים שחורים 4.8%"
+  ],
+  "ok": false
+ }
+]

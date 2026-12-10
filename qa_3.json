@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V61_shulchanot_pair.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 12.2,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V61_klonsaot_end.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 137.2,
+  "clipped": 0.3,
+  "crushed": 0.0,
+  "std": 34.2,
+  "levels": 53,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

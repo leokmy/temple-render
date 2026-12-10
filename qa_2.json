@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V61_shulchan_kesef.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 80.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 14.0,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

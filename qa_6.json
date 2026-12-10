@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V61_klonsaot_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.4,
+  "clipped": 0.11,
+  "crushed": 0.0,
+  "std": 61.5,
+  "levels": 63,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

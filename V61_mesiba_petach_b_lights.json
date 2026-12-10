@@ -1,0 +1,19 @@
+{
+ "shot": "V61_mesiba_petach_b",
+ "w": 1280,
+ "h": 720,
+ "lens": 18.0,
+ "lights": [
+  {
+   "name": "fire__moked_medura_flames",
+   "kind": "medurat_moked",
+   "rel": 0.5,
+   "u": 0.4245,
+   "v": 0.6263,
+   "z": 3.137,
+   "wu": 0.2968,
+   "visible": true,
+   "blocker": ""
+  }
+ ]
+}
