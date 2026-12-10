@@ -1,0 +1,121 @@
+{
+ "title": "סיור גרסה 45 – לשון המקורות",
+ "tasks": [
+  "חובת סבב מד: לחם הפנים כתיבה פרוצה, שני השלחנות שבאולם, פתיחת השער הגדול; 104 ערכים"
+ ],
+ "checked": "10.12.2026 (verify_quote.verify מול data/texts)",
+ "quotes": {
+  "m94b": {
+   "q": "רבי חנינא אמר: כמין תיבה פרוצה. רבי יוחנן אמר: כמין ספינה רוקדת",
+   "r": "מנחות צד,ב",
+   "u": "https://www.sefaria.org/Menachot.94b?lang=he",
+   "words": 12,
+   "status": "אומת"
+  },
+  "m94b_snif": {
+   "q": "סניפין היכא מנח להו? אארעא מנח להו? אין",
+   "r": "מנחות צד,ב",
+   "u": "https://www.sefaria.org/Menachot.94b?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "r59": {
+   "q": "נותן ארך החלה על רחב השלחן נמצאת החלה יוצאת שני טפחים מכאן ושני טפחים מכאן. וכופל את היוצא מכאן ומכאן",
+   "r": "רמב\"ם תמידין ומוספין ה,ט",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
+   "words": 20,
+   "status": "אומת"
+  },
+  "r59b": {
+   "q": "וישאר בין שני הקצוות רוח באמצע",
+   "r": "רמב\"ם תמידין ומוספין ה,ט",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.9?lang=he",
+   "words": 6,
+   "status": "אומת"
+  },
+  "r52": {
+   "q": "ובין כל שתי חלות שלשה קנים של זהב כדי שתהיה הרוח מנשבת בו. וסומך כל מערכה בשתי קשוות",
+   "r": "רמב\"ם תמידין ומוספין ה,ב",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.2?lang=he",
+   "words": 18,
+   "status": "אומת"
+  },
+  "mn116": {
+   "q": "ארבעה סניפין של זהב היו שם, מפצלין מראשיהן",
+   "r": "מנחות יא,ו",
+   "u": "https://www.sefaria.org/Mishnah_Menachot.11.6?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "mn116b": {
+   "q": "ועשרים ושמנה קנים, כחצי קנה חלול, ארבעה עשר לסדר זה וארבעה עשר לסדר זה",
+   "r": "מנחות יא,ו",
+   "u": "https://www.sefaria.org/Mishnah_Menachot.11.6?lang=he",
+   "words": 14,
+   "status": "אומת"
+  },
+  "mn117": {
+   "q": "שני שלחנות היו באולם מבפנים על פתח הבית, אחד של שיש ואחד של זהב",
+   "r": "מנחות יא,ז",
+   "u": "https://www.sefaria.org/Mishnah_Menachot.11.7?lang=he",
+   "words": 14,
+   "status": "אומת"
+  },
+  "mn117b": {
+   "q": "על של שיש נותנים לחם הפנים בכניסתו, ועל של זהב ביציאתו, שמעלין בקדש ולא מורידין",
+   "r": "מנחות יא,ז",
+   "u": "https://www.sefaria.org/Mishnah_Menachot.11.7?lang=he",
+   "words": 15,
+   "status": "אומת"
+  },
+  "t37a": {
+   "q": "נטל את המפתח ופתח את הפשפש, נכנס לתא, ומן התא אל ההיכל, עד שהוא מגיע לשער הגדול",
+   "r": "תמיד ג,ז",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+   "words": 17,
+   "status": "אומת"
+  },
+  "t37b": {
+   "q": "הגיע לשער הגדול, העביר את הנגר ואת הפותחות ופתחו",
+   "r": "תמיד ג,ז",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+   "words": 9,
+   "status": "אומת"
+  },
+  "t37c": {
+   "q": "לא היה שוחט השוחט, עד ששומע קול שער הגדול שנפתח",
+   "r": "תמיד ג,ז",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+   "words": 10,
+   "status": "אומת"
+  },
+  "t38": {
+   "q": "מיריחו היו שומעין קול שער הגדול שנפתח",
+   "r": "תמיד ג,ח",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+   "words": 7,
+   "status": "אומת"
+  },
+  "r61": {
+   "q": "ושוהין שם עד שפותחין שער ההיכל הגדול. ובשעת פתיחת השער שוחטין את התמיד",
+   "r": "רמב\"ם תמידין ומוספין ו,א",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+   "words": 13,
+   "status": "אומת"
+  },
+  "md41": {
+   "q": "החיצונות נפתחות לתוך הפתח לכסות עביו של כותל, והפנימיות נפתחות לתוך הבית לכסות אחר הדלתות",
+   "r": "מידות ד,א",
+   "u": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+   "words": 15,
+   "status": "אומת (כתיב)"
+  }
+ },
+ "entries": 104,
+ "model_assumptions": [
+  "השולחן ולחם הפנים מ-v70 מוזזים למקום השולחן של הסיור (2.5 אמות לשפת הכלי, M138); במודל עצמו השולחן בשפה 2 אמות מן הכותל – ראה T-973",
+  "מהירות פתיחת השער והצליל – המחשה; רק הדלתות החיצונות במודל",
+  "מידות השולחנות שבאולם (M175) ומקומם צפון/דרום"
+ ],
+ "artifact_version": "48 (1796902266-0e30)"
+}

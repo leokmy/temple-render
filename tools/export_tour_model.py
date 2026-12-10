@@ -39,6 +39,15 @@ INFO = [
     ('mesiba_v60_mikve', 'mesiba_tevila'), ('mesiba_v60_mayim', 'mesiba_tevila'), ('mesiba_v60_medura', 'mesiba_medura'),
     ('mesiba_v60_beit_kise', 'mesiba_beit_kise'), ('mesiba_v60_delet', 'mesiba_beit_kise'), ('mesiba_v60_nerot', 'mesiba_nerot'),
     ('mesiba_v60_lehavot', 'mesiba_nerot'), ('mesiba_v60_', 'mesiba'),
+    # v61–v70 (סיור גרסה 44, סוכן ב לילה מד): מה שנוסף למודל אחרי v59
+    ('mesiba_v61_', 'mesiba'), ('moked_pispasin_v64', 'pishpash'), ('achsadraot_v65', 'achsadraot'),
+    ('heichal_ta_petach_v66', 'heichal_pishpash'), ('aliyah_', 'aliyah'),
+    ('shalshelot_zahav_v68', 'shalshelot'),  # מידות ג,ח – שרשרות של זהב בתקרת האולם
+    ('pesachter_', 'pesachter'),  # תמיד ה,ה
+    ('shulchan_shayish_ulam_v69', 'shulchan_shayish_ulam'), ('shulchan_zahav_ulam_v69', 'shulchan_zahav_ulam'),  # מנחות יא,ז; שקלים ו,ד
+    # v70 (T-912): שולחן לחם הפנים, החלות כ"תיבה פרוצה", 28 הקנים, 4 הסניפין והבזיכין – מן האוסף heichal_vessels (VESSELS_KEEP)
+    ('shulchan__m_e0a82a', 'shulchan'), ('lechem_hapanim', 'lechem'), ('lechem_kanim', 'lechem_kanim'),
+    ('lechem_snifin', 'lechem_kanim'), ('bazichin', 'shulchan'),
     ('mizbeach__', 'mizbeach'), ('yesod__', 'yesod'), ('sikra__', 'sikra'), ('kranot__', 'kranot'), ('shitin__', 'shitin'),
     ('kevesh', 'kevesh'), ('kiyor', 'kiyor'), ('maalotUlam', 'maalotUlam'), ('ulamFloor', 'ulam'), ('ulam__m_e0a82a', 'ulam_gold'),
     ('ulam__', 'ulam'), ('malterah', 'ulam'), ('gefen', 'gefen'), ('heichalDoor', 'heichalDoor'), ('heichal_door', 'heichalDoor'),
@@ -56,11 +65,15 @@ KEEP_PROPS = ('title_he', 'source', 'design', 'note', 'kedusha', 'side', 'versio
 
 # v57 (T-633, סיור גרסה 41): מצב "פתוח" של הטבלא (tavla_open_v57_*) מוסתר ברינדור ומוצג רק בשוט – בסיור הוא נכנס ומוסתר במתג פתוח/סגור
 SHOW_HIDDEN = ('tavla_open_v57_', 'kuz_v58_')  # v58: הכוז מוסתר ברינדור; בסיור – רק בתחנות שבין הטבת חמש נרות לשתיים (סיור 42)
+# סיור גרסה 44: מכלי ההיכל נכנס רק השולחן עם לחם הפנים של v70 (הסיור מזיז אותם למקום השולחן שלו – 2.5 אמות לשפת הכלי, M138)
+VESSELS_KEEP = ('shulchan__m_e0a82a', 'lechem_hapanim', 'lechem_kanim', 'lechem_snifin', 'bazichin')
+# סיור גרסה 44: רשתות כבדות מדי לדפדפן מופחתות (Decimate) – תצוגה בלבד, בלי שינוי מידה
+DECIMATE = {'shalshelot_zahav_v68': 0.2, 'mesiba_v60_kotlim': 0.35, 'tale_tamid': 0.5}
 keep = []
 for o in D.objects:
     if o.type != 'MESH' or (o.hide_render and not o.name.startswith(SHOW_HIDDEN)):
         continue
-    if any(c.name.startswith(SKIP_COLS) for c in o.users_collection):
+    if any(c.name.startswith(SKIP_COLS) for c in o.users_collection) and not o.name.startswith(VESSELS_KEEP):
         continue
     if o.name.startswith(SKIP_NAMES):
         continue
@@ -74,6 +87,9 @@ for o in D.objects:
             except Exception: pass
 for o in keep:
     o.hide_set(False); o.hide_viewport = False
+    for pre, r in DECIMATE.items():
+        if o.name.startswith(pre) and len(o.data.polygons) > 2000:
+            md = o.modifiers.new('tour_decimate', 'DECIMATE'); md.ratio = r
     o.select_set(True)
     key = next((v for p, v in sorted(INFO, key=lambda x: -len(x[0])) if o.name.startswith(p)), None)
     if key: o['info'] = key
