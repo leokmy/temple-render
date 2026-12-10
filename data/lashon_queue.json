@@ -11,6 +11,9 @@
   "reverify": 5,
   "sync_warnings": 6,
   "sync_refs": 6,
+  "open": 24,
+  "access_notes": 21,
+  "code_strings": 34,
   "fail": 0,
   "status": "WARN",
   "by_kind": {

@@ -129,8 +129,8 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1351,
-  "אומת (כתיב)": 134,
+  "אומת": 1365,
+  "אומת (כתיב)": 135,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 16,
   "דומה (שינויי נוסח)": 3,
@@ -138,7 +138,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 169,
+  "אומת": 178,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 7,
   "זוהר – ממלכת הזוהר": 16,
@@ -148,15 +148,15 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 908,
-   "אומת (כתיב)": 75,
+   "אומת": 916,
+   "אומת (כתיב)": 76,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 16,
    "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 443,
+   "אומת": 449,
    "אומת (כתיב)": 59,
    "דומה (שינויי נוסח)": 2,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -13699,6 +13699,60 @@
   {
    "file": "entries/taim.json",
    "path": "chain/6/quote_short",
+   "ref": "יומא נב,א",
+   "quote": "כותל ההיכל שש, והתא שש, וכותל התא חמש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.52a",
+    "url": "https://www.sefaria.org/Yoma.52a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא נב,א"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/6/refs_verified/0/quote",
+   "ref": "יומא נב,א",
+   "quote": "דכל היכא דקא חשיב כותלים חשיב ליה לדידיה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.52a",
+    "url": "https://www.sefaria.org/Yoma.52a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא נב,א"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/7/quote_short",
+   "ref": "רש\"י יומא נב,א",
+   "quote": "והתא שש - יציע שאחורי בית הכפרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.52a",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.52a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/8/quote_short",
+   "ref": "תוספות יומא נב,א",
+   "quote": "עשו את חומת ההיכל במערב למטה שבעה אמות והוצרכו לגרוע ממנה אמה כנגד תקרת התא האמצעי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.52a",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.52a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/9/quote_short",
    "ref": "ברטנורא מידות ד,ג",
    "quote": "אלא עבי הכותל עם החלל שבינו ובין הכותל השני הוא מונה",
    "result": {
@@ -13712,7 +13766,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/6/refs_verified/0/quote",
+   "path": "chain/9/refs_verified/0/quote",
    "ref": "ברטנורא מידות ד,ה",
    "quote": "ומפני שהעולה בה עולה דרך הקף ויורד דרך הקף, קרוי מסבה",
    "result": {
@@ -13726,7 +13780,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "פירוש המשניות לרמב\"ם מידות ד,ג",
    "quote": "לא היה כותל סתום אלא שני כותלים וביניהם הרחקה",
    "result": {
@@ -13740,7 +13794,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/7/refs_verified/0/quote",
+   "path": "chain/10/refs_verified/0/quote",
    "ref": "פירוש המשניות לרמב\"ם מידות ד,ג",
    "quote": "לקצת התאים היו שמות כגון שקרא השורה התחתונה מהם מסיבה ובית הורדת המים",
    "result": {
@@ -13754,7 +13808,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/11/quote_short",
    "ref": "תוספות יום טוב מידות ד,ה",
    "quote": "פי' מסבה בנין עמוד חלול עשוי כמו מעלות סביב",
    "result": {
@@ -13768,7 +13822,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/8/refs_verified/0/quote",
+   "path": "chain/11/refs_verified/0/quote",
    "ref": "תוספות יום טוב מידות ד,ג",
    "quote": "ואשתומם על המראה. מאין נפלה האורה אל כל התאים הללו הפנימיים",
    "result": {
@@ -13782,7 +13836,46 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/9/quote_short",
+   "path": "chain/12/quote_short",
+   "ref": "רמב\"ם בית הבחירה ד,ד–ה",
+   "quote": "ואלו המדות הן של עובי הכותל עם המקום הפנוי שבין שני כתלים",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ד–ה"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/12/refs_verified/0/quote",
+   "ref": "רמב\"ם בית הבחירה ד,ה",
+   "quote": "וכתלי הקדש ששה כתלים זה לפנים מזה וביניהן חמשה מקומות פנויין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ה"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/13/quote_short",
+   "ref": "רמב\"ם בית הבחירה ד,ו",
+   "quote": "ומהלך בין שני הכתלים עד שמגיע למקום פתוח לקדש משמאלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ו"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/14/quote_short",
    "ref": "בית הבחירה ד,י",
    "quote": "כל אלו המקומות הפנויים שבין הכתלים הם הנקראים תאים",
    "result": {
@@ -13795,7 +13888,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/9/refs_verified/0/quote",
+   "path": "chain/14/refs_verified/0/quote",
    "ref": "בית הבחירה ד,יא",
    "quote": "ובקרן מזרחית צפונית בתא שבדיוטא האמצעית היו חמשה פתחים",
    "result": {
@@ -13808,7 +13901,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/9/refs_verified/1/quote",
+   "path": "chain/14/refs_verified/1/quote",
    "ref": "בית הבחירה ד,יב",
    "quote": "ומסבה היתה עולה מקרן מזרחית צפונית לקרן צפונית מערבית שבה היו עולין לגגות התאים",
    "result": {
@@ -13821,7 +13914,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/10/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "בית הבחירה ד,ט",
    "quote": "ויציעים היו מקיפין לבית כולו מסביב חוץ לכותל המסבה",
    "result": {
@@ -13834,7 +13927,35 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/11/quote_short",
+   "path": "chain/16/quote_short",
+   "ref": "כסף משנה בית הבחירה ד,ד",
+   "quote": "כותל ההיכל ששנינו לא היה כותל סתום אלא ב' כתלים וביניהם הרחקה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.4",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.4?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/17/quote_short",
+   "ref": "תוספות יום טוב מידות ד,ז",
+   "quote": "ולסברא זו שמוסיפין אמה על עובי הכותל מפני המגרעות יש ליישב ג\"כ להרמב\"ם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.4.7",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.4.7?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/taim.json",
+   "path": "chain/18/quote_short",
    "ref": "כסף משנה בית הבחירה ד,ה",
    "quote": "כותל המסבה ששנינו לא היה כותל סתום אלא שני כתלים והרחקה ביניהם",
    "result": {
@@ -13848,7 +13969,7 @@
   },
   {
    "file": "entries/taim.json",
-   "path": "chain/11/refs_verified/0/quote",
+   "path": "chain/18/refs_verified/0/quote",
    "ref": "כסף משנה בית הבחירה ד,יב",
    "quote": "פי' מסיבה בנין כמין עמוד חלול עשוי כמו מעלות סביב והעולה בו עולה דרך היקף",
    "result": {
@@ -20719,6 +20840,20 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב תמיד ג,ג/quote2",
+   "ref": "תוספות יום טוב תמיד ג,ג",
+   "quote": "ובקרו אותו לאור האבוקות. כדתנן לקמן ש\"מ דעדיין היה לילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.3.3",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.3.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תפארת ישראל מידות א,ד/quote",
    "ref": "תפארת ישראל מידות א,ד",
    "quote": "שבדרום שער הדלק סמוך למערב היה",
@@ -21116,6 +21251,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין א,ט/quote2",
+   "ref": "רמב\"ם תמידין ומוספין א,ט",
+   "quote": "עד שמבקרין אותו שניה קדם שחיטה לאור האבוקות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/מנחות מט,ב/quote",
    "ref": "מנחות מט,ב",
    "quote": "מנין לתמיד שטעון ביקור ארבעה ימים קודם שחיטה",
@@ -21297,6 +21445,62 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.13.2?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם מעשה הקרבנות יג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד ג,ד/quote",
+   "ref": "תפארת ישראל תמיד ג,ד",
+   "quote": "מבקרין אותו לאור האבוקות שמא הומם ביני ביני. דאע\"ג שכבר האיר השחר, אפ\"ה לא היו יכולין לבדקו יפה בלי אבוקה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.3.4",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.4?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד א,ג/quote",
+   "ref": "תפארת ישראל תמיד א,ג",
+   "quote": "ושתי אבוקות של אור בידם ובשבת היו עומדים מע\"ש נרות דלוקית סביב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.1.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד א,ג/quote2",
+   "ref": "תפארת ישראל תמיד א,ג",
+   "quote": "ונחלקו לשתי כתות כל כת עם אבוקה אחת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.1.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל מידות א,ב/quote",
+   "ref": "תפארת ישראל מידות א,ב",
+   "quote": "משמע שהאבוקות עומדות במקומן בפנסין סביב, שלא יתכבו ברוח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.1.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   }
  ]

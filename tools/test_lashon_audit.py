@@ -50,6 +50,8 @@ w('entries/good.json', {'id': 'good', 'status': 'נבדק', 'chain': [
     {'ref': 'אבות ה,ה', 'point': 'משתחווים רווחים (לשון לא אומתה)'}]})
 w('entries/draft.json', {'id': 'draft', 'status': 'טיוטה', 'chain': [
     {'ref': 'יומא כא,א', 'quote_short': 'ניסי דבראי', 'quote_from': 'פרשנים – לא אומת'}]})
+w('entries/access.json', {'id': 'access', 'status': 'טיוטה', 'sources_checked': [                  # T-817: הערת גישה
+    {'source': 'יומא כא,א', 'access': 'לא נגיש בסבב 8.12.2026 – לא אומת'}]})
 w('entries/bundle.json', {'x': 'תמיד ז,ג – לא אומת'})                                              # מדולג
 open(os.path.join(T, 'tools', 'x.py'), 'w', encoding='utf-8').write(
     '# שכבת השיר\n#   12 קולות (ערכין ב,ו: "אין פוחתין" – לא אומת)\nx = 1\n')
@@ -58,7 +60,7 @@ rc = la.main(['--root', T, '--out', out, '--queue', q])
 rep = json.load(open(os.path.join(out, 'report.json'), encoding='utf-8'))
 s = rep['summary']
 check('ריצה נקייה: קוד 0 (הטיוטה אינה מעכבת)', rc == 0 and s['fail'] == 0, s)
-check('מספר המופעים (bundle מדולג)', s['occurrences'] == 9, s)
+check('מספר המופעים (bundle מדולג; כולל הערת הגישה של T-817)', s['occurrences'] == 10, s)
 refs = {it['ref'] for it in rep['items']}
 check('מקור מן השדה השכן (src)', 'תמיד ז,ד' in refs, refs)
 check('הערה בכלי – ערכין ב,ו', any(it['file'] == 'tools/x.py' and it['ref'] == 'ערכין ב,ו' and it['line'] == 2 for it in rep['items']))
@@ -73,6 +75,12 @@ check('תור: לסנכרן עם קישור, לא-אומת עם קישור וי�
       and 'wikisource' in (e['תמיד ז,ג']['url'] or '') and e['תמיד ז,ד']['note'] == 'חסום', e)
 check('תור: לא-אומת לפני לסנכרן', qq.index(e['תמיד ז,ג']) < qq.index(e['ערכין ב,ה']))
 check('report.md נכתב', '## לסנכרן' in open(os.path.join(out, 'report.md'), encoding='utf-8').read())
+# T-817(ג) (לילה לט): הערת גישה ומחרוזת קוד נספרות בנפרד מן הפתוחים
+_cat = {(it['file'], it['path']): it['category'] for it in rep['items']}
+check('T-817: הערת גישה', _cat.get(('entries/access.json', 'sources_checked/0/access')) == 'הערת גישה', _cat)
+check('T-817: tools/*.py – מחרוזת קוד', _cat.get(('tools/x.py', 'line 2')) == 'מחרוזת קוד', _cat)
+check('T-817: סכום הקטגוריות', s['open'] + s['access_notes'] + s['code_strings'] == s['occurrences']
+      and s['access_notes'] == 1 and s['open'] >= 1, s)
 
 # 3. FAIL: ערך "נבדק" עם לשון שלא אומתה
 w('entries/draft.json', {'id': 'draft', 'status': 'נבדק', 'chain': [

@@ -277,9 +277,28 @@ def scan(root, ver=None):
     return items, fails
 
 
+# T-817(ג) (סוכן ג, לילה לט): המונה הראשי סופר רק עבודה פתוחה. שני סוגים נספרים בנפרד:
+#   "הערת גישה" – sources_checked/<n>/access בערכים: תיעוד היסטורי שהאתר היה חסום בסבב מסוים (לא סימון ציטוט);
+#   "מחרוזת קוד" – tools/*.py ושדות תווית שהכלים כותבים (lashon/rules ברמה העליונה של data/*.json): תוויות סטטוס, לא סימון.
+STATUS_KEYS = {'lashon', 'rules'}
+
+
+def category(it):
+    if it['file'].startswith('tools/'):
+        return 'מחרוזת קוד'
+    parts = it.get('path', '').split('/')
+    if it['file'].startswith('data/') and parts and parts[0] in STATUS_KEYS and len(parts) == 1:
+        return 'מחרוזת קוד'
+    if len(parts) >= 3 and parts[0] == 'sources_checked' and parts[-1] == 'access':
+        return 'הערת גישה'
+    return 'פתוח'
+
+
 def build(root, verified_path):
     ver, notv = load_verified(verified_path)
     items, fails = scan(root, ver)
+    for it in items:
+        it['category'] = category(it)
     sync = []
     for it in items:
         r = it['ref']
@@ -333,6 +352,9 @@ def build(root, verified_path):
                'no_source': sum(1 for it in items if not it['ref']),
                'reverify': sum(1 for it in items if it['kind'] == 'לאמת מחדש'),
                'sync_warnings': len(sync), 'sync_refs': len({it['ref'] for it in sync}),
+               'open': sum(1 for it in items if it['category'] == 'פתוח'),
+               'access_notes': sum(1 for it in items if it['category'] == 'הערת גישה'),
+               'code_strings': sum(1 for it in items if it['category'] == 'מחרוזת קוד'),
                'fail': len(fails), 'status': 'FAIL' if fails else ('WARN' if sync else 'PASS'),
                'by_kind': dict(collections.Counter(it['kind'] for it in items)),
                'by_file': dict(collections.Counter(it['file'] for it in items).most_common())}
@@ -344,7 +366,8 @@ def write_md(rep, p):
     L = ['# מבקר "לא אומת" – T-386', '',
          f"תאריך: {datetime.date.today().isoformat()} · סטטוס: **{s['status']}** · מופעים: {s['occurrences']} · "
          f"מקורות: {s['sources']} · בלי מקור מזוהה: {s['no_source']} · לאמת מחדש: {s['reverify']} · "
-         f"לסנכרן: {s['sync_warnings']} מופעים ב-{s['sync_refs']} מקורות · FAIL: {s['fail']}", '']
+         f"לסנכרן: {s['sync_warnings']} מופעים ב-{s['sync_refs']} מקורות · FAIL: {s['fail']}", '',
+         f"**פתוחים: {s['open']}** · הערות גישה היסטוריות: {s['access_notes']} · מחרוזות קוד: {s['code_strings']} (T-817)", '']
     if rep['fails']:
         L += ['## FAIL – ערך "נבדק" עם לשון מקור שלא אומתה', '', '| קובץ | שדה | מקור | לשון |', '|---|---|---|---|']
         for f in rep['fails']:
@@ -388,6 +411,7 @@ def main(argv=None):
     s = rep['summary']
     print(f"lashon_audit: {s['status']} – {s['occurrences']} מופעים, {s['sources']} מקורות, לסנכרן {s['sync_warnings']} "
           f"({s['sync_refs']} מקורות), לאמת מחדש {s['reverify']}, FAIL {s['fail']}")
+    print(f"  T-817: פתוחים {s['open']} · הערות גישה היסטוריות {s['access_notes']} · מחרוזות קוד {s['code_strings']}")
     for f in rep['fails']:
         print('FAIL', f['file'], f['path'], f['ref'])
     return 1 if rep['fails'] else 0

@@ -42,9 +42,16 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # (ezrat_nashim – סגולה), משנה למלך על תמידין ומוספין ועל מעשה הקרבנות (minchat_chavitin), ברטנורא ותוי"ט על מנחות
          'Bartenura_on_Mishnah_Zevachim', 'Mishnah_Bava_Kamma', 'Jerusalem_Talmud_Sukkah', 'Bereshit_Rabbah',
          'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
-         'Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure', 'Bartenura_on_Mishnah_Menachot']
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure', 'Bartenura_on_Mishnah_Menachot',
+         # T-817 (סוכן ג, לילה לט): רש"י על יחזקאל (shaar_haheichal chain/13 – "של חוליות"), פיה"מ ערכין (magrefa),
+         # טור ובית יוסף או"ח (סימן מח – סדר המערכה; shir_shel_yom), משנה למלך על כלי המקדש ופסולי המוקדשין (ספק החביתין)
+         'Rashi_on_Ezekiel', 'Rambam_on_Mishnah_Arakhin', 'Tur,_Orach_Chayim', 'Beit_Yosef,_Orach_Chayim',
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Disqualified_Offerings']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Bereshit_Rabbah': ['Bereshit_Rabbah', 'Genesis_Rabbah'],
+ALIAS = {'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
+         'Beit_Yosef,_Orach_Chayim': ['Beit_Yosef,_Orach_Chayim', 'Beit_Yosef,_Orach_Chaim'],
+         'Bereshit_Rabbah': ['Bereshit_Rabbah', 'Genesis_Rabbah'],
          'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': [
              'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings'],
          'Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure': ['Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure'],
@@ -80,7 +87,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-755 (סוכן ג, לילה לו): כריתות ו,א–ב – ברייתא פיטום הקטורת (ketoret chain/8)
           'Keritot',
           # T-797 (סוכן ג, לילה לח): רש"י ותוספות ערכין (magrefa notes/3), יבמות ז,ב ותוספות שם (shaar_nikanor)
-          'Rashi_on_Arakhin', 'Tosafot_on_Arakhin', 'Yevamot', 'Tosafot_on_Yevamot']
+          'Rashi_on_Arakhin', 'Tosafot_on_Arakhin', 'Yevamot', 'Tosafot_on_Yevamot',
+          # T-817 (סוכן ג, לילה לט): רש"י שבת כב,ב (hatavat_hanerot – נר מערבי)
+          'Rashi_on_Shabbat']
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:

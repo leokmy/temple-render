@@ -3249,7 +3249,9 @@
    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.3.3?lang=he",
    "site": "ספריא (data/texts)",
    "task": "T-775",
-   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)",
+   "quote2": "ובקרו אותו לאור האבוקות. כדתנן לקמן ש\"מ דעדיין היה לילה",
+   "quote2_note": "T-828 – \"לאור האבוקות\" – 2026-12-10 (לילה לט, סוכן ג; data/texts)"
   },
   "תפארת ישראל מידות א,ד": {
    "quote": "שבדרום שער הדלק סמוך למערב היה",
@@ -3447,7 +3449,9 @@
    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9?lang=he",
    "site": "ספריא (data/texts)",
    "task": "T-797 – המשך \"לא אומת\"",
-   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)",
+   "quote2": "עד שמבקרין אותו שניה קדם שחיטה לאור האבוקות",
+   "quote2_note": "T-828 – \"לאור האבוקות\" – 2026-12-10 (לילה לט, סוכן ג; data/texts)"
   },
   "מנחות מט,ב": {
    "quote": "מנין לתמיד שטעון ביקור ארבעה ימים קודם שחיטה",
@@ -3546,6 +3550,29 @@
    "site": "ספריא (data/texts)",
    "task": "T-797 – המשך \"לא אומת\"",
    "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "תפארת ישראל תמיד ג,ד": {
+   "quote": "מבקרין אותו לאור האבוקות שמא הומם ביני ביני. דאע\"ג שכבר האיר השחר, אפ\"ה לא היו יכולין לבדקו יפה בלי אבוקה",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.4?lang=he",
+   "site": "ספריא – יכין על משנה תמיד (data/texts)",
+   "task": "T-828 – \"לאור האבוקות\"",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "תפארת ישראל תמיד א,ג": {
+   "quote": "ושתי אבוקות של אור בידם ובשבת היו עומדים מע\"ש נרות דלוקית סביב",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.3?lang=he",
+   "site": "ספריא – יכין על משנה תמיד (data/texts)",
+   "task": "T-828 – \"לאור האבוקות\"",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)",
+   "quote2": "ונחלקו לשתי כתות כל כת עם אבוקה אחת",
+   "quote2_note": "T-828 – \"לאור האבוקות\" – 2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "תפארת ישראל מידות א,ב": {
+   "quote": "משמע שהאבוקות עומדות במקומן בפנסין סביב, שלא יתכבו ברוח",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.2?lang=he",
+   "site": "ספריא – יכין על משנה מידות (data/texts)",
+   "task": "T-828 – \"לאור האבוקות\"",
+   "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
