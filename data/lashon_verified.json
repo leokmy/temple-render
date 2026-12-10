@@ -3623,6 +3623,13 @@
    "site": "ספריא (data/texts)",
    "task": "T-838",
    "verified_on": "2026-12-10 (לילה לט, סוכן ג; data/texts)"
+  },
+  "פירוש המשניות לרמב\"ם תמיד ז,ג": {
+   "quote": "ואחד של שיש נותנין עליו האברים והוא שלחן החלבים הנזכר כאן",
+   "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.7.3?lang=he",
+   "site": "ספריא – פירוש המשניות לרמב\"ם (data/texts/single_refs)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
