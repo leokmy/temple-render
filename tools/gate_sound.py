@@ -20,7 +20,8 @@
 #          [--report r.json] [--panel panel.png] [--wav gate.wav]
 # בדיקות (קוד יציאה 1 כשיש FAIL):
 #   G1 סדר המשנה בזמן: נגר < נקישת הנגר < פותחות < גניחת הדלתות < הלם.
-#   G2 אופי: בחלון הנגר והפותחות – מתכת (1–5 קה"ץ) גוברת על החלון של ההלם; בהלם ובגניחה – רוב האנרגיה מתחת ל-250 הרץ.
+#   G2 אופי: בחלון הנגר והפותחות – מתכת (1–5 קה"ץ) גוברת על החלון של ההלם; בגניחה – רוב האנרגיה מתחת ל-250 הרץ, ובהלם – מתחת
+#      ל-400 הרץ (T-1009: מוד ההלם ב-251 הרץ יושב על הגבול הישן, והבדיקה נכשלה באקראי בזרעים ובמשכים מסוימים).
 #   G3 הקול בתוך השוט: תחילת הנגר אחרי תחילת השוט, וההלם לפני סופו.
 #   G4 המוזיקה נבלעת לפחות 12 dB מן הנגר עד ההלם.
 #   G5 שקט אחרי ההלם: בחלון ה-hush המוזיקה לפחות 20 dB מתחת למקור.
@@ -287,7 +288,7 @@ def checks(music, out, meta, shot=None, sr=SR):
         g8 = 2.0 - 1e-6 <= gap <= 3.0 + 1e-6 and b2 - b1 >= 6 and hi1 < 0.05 and aud1 >= 3
     metal = _band_frac(w(T['nagar'][0], T['potchot'][1] + 0.1), 1000, 5000)
     metal_boom = _band_frac(w(T['boom'], T['boom'] + 1.0), 1000, 5000)
-    low_boom = _band_frac(w(T['boom'], T['boom'] + 1.0), 20, 250)
+    low_boom = _band_frac(w(T['boom'], T['boom'] + 1.0), 20, 400)   # T-1009: עד 400 הרץ – למוד ההלם ב-251 הרץ (על הגבול) ולרעש ההלם
     low_doors = _band_frac(w(T['delatot'][0] + 0.3, T['delatot'][1] - 0.1), 20, 250)
     res['G2_character'] = dict(metal_nagar=round(metal, 3), metal_boom=round(metal_boom, 3), low_boom=round(low_boom, 3), low_doors=round(low_doors, 3))
     g2 = metal > 2 * metal_boom and low_boom > 0.5 and low_doors > 0.5

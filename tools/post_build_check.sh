@@ -11,6 +11,7 @@
 #   lashon_audit (מספר מופעי "לא אומת" – כל סבב רואה אותו יורד), lashon_refs --check (השדה lashon_refs מעודכן),
 #   tamid_continuity (רצף תמיד של שחר: תכנית/קול/קריינות/ערך/מקור). הפלט ב-$OUT/lashon_audit ו-$OUT/continuity.
 #   T-438: director_board --check (פריימים מגרסת מודל קודמת וכו') – $OUT/director_board.
+# T-1022: jericho_check (תמיד ג,ח) – J3 (שופר/חליל/הזכרת השם ביום חול) מעכב; J1/J4 – WARN. $OUT/jericho.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIND="${1:?trailer|animatic}"; VID="${2:?וידאו}"
@@ -47,5 +48,10 @@ echo "WARN  director_board (לא מעכב): ${DB:-לא רץ}"
 # הממציא (לילה כ): סדר הרמב"ם (תמידין ומוספין ו; data/rambam_order_tamid.json) בתכנית, בשעון, בקריינות ובקול – לא מעכב.
 RO="$(python3 -I "$REPO/tools/rambam_order.py" --out "$OUT/rambam_order" 2>&1 | head -1)"
 echo "WARN  rambam_order (לא מעכב): ${RO:-לא רץ}"
+# T-1022 (הממציא, לילה מו): "שקט ליריחו" – קולות תמיד ג,ח: כל קול שבסרט ברמה ≥4 (J1), ואין שופר/חליל/הזכרת השם ביום חול (J3 –
+#   מעכב: ערכין ב,ג; תמיד ז,ג; ראש השנה ג,ג–ד). J4: לפי <סרט>.sfx.json (נכתב ב-sfx_library.apply_sfx) – כל קול שנוסף נשמע בסרט הסופי.
+JC="$(python3 -I "$REPO/tools/jericho_check.py" --video "$VID" --out "$OUT/jericho" 2>&1)"; jrc=$?
+echo "JERICHO $(echo "$JC" | head -1)"
+if [ $jrc -eq 2 ]; then echo "$JC" | grep '^J3' ; echo "POST-BUILD FAIL – J3 קול אסור ביום חול: אסור להעלות"; rc=1; fi
 [ -f "$OUT/board.png" ] && ffmpeg -nostdin -v error -y -i "$OUT/board.png" -q:v 4 "$OUT/board.jpg" && echo "board: $OUT/board.jpg"
 exit $rc

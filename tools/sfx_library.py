@@ -385,6 +385,12 @@ def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None, day='c
         else: os.replace(tmp, video)
         reps.append({k2: v for k2, v in rep.items() if k2 in ('shot', 'kind', 'at', 'span', 'kol', 'timeline', 'checks')})
         print('sfx', sh.get('img'), kind, 'FAIL ' + ', '.join(rep['checks']['fails']) if rep['checks']['fails'] else 'PASS', flush=True)
+    if reps:   # T-1022: קובץ צמוד לסרט – post_build_check.sh / jericho_check.py בודקים שכל קול נשמע בסרט הסופי
+        try:
+            json.dump(dict(video=os.path.basename(video), day=day, reports=reps), open(os.path.splitext(video)[0] + '.sfx.json', 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o))
+        except OSError as e:
+            print('sfx: קובץ צמוד לא נכתב', e, flush=True)
     return reps
 
 
