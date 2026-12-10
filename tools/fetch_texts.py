@@ -64,7 +64,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-688 / T-686 / T-675 (סוכן ג, לילה לג): מפרשי הבבלי כספרים מלאים לפי דף – רש"י זבחים ויומא, תוספות סוכה, רש"י תמיד ומנחות
           'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Rashi_on_Tamid', 'Rashi_on_Menachot',
           # T-755 (סוכן ג, לילה לו): תוספות על יומא (עשרה ניסים, הגורלות)
-          'Tosafot_on_Yoma']
+          'Tosafot_on_Yoma',
+          # T-755 (סוכן ג, לילה לו): כריתות ו,א–ב – ברייתא פיטום הקטורת (ketoret chain/8)
+          'Keritot']
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
