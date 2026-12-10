@@ -34,8 +34,35 @@ def cut(src, t0, t1, out):
     return out
 
 
+def detect_cuts(path, n_shots, X, min_gap=1.8):
+    """T-850 (לילה מ): איתור המעברים בסרטון הבסיס. לכל פריים – מרחק בין פריים t−0.5 ש' ל-t+0.5 ש' (היסטוגרמת צבע 8×8×8
+    ועוד ממוצעי רשת 4×4, עמידים לתנועת מצלמה); n_shots שיאים (n_shots−1 בין השוטים ועוד אחד אל כרטיס הסיום), מרחק מזערי
+    min_gap. שיא = מרכז המעבר. מחזיר S (תחילת כל שוט כולל המעבר הנכנס) ומשכים: dur[i] = S[i+1] − S[i] + X."""
+    import numpy as np
+    w, h = 96, 52
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},scale={w}:{h}',
+                          '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
+    F = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+    q = (F // 32).astype(np.int32); idx = (q[..., 0] * 64 + q[..., 1] * 8 + q[..., 2]).reshape(len(F), -1)
+    Hh = np.stack([np.bincount(r, minlength=512) for r in idx]).astype(float); Hh /= Hh.sum(1, keepdims=True)
+    G = F.reshape(len(F), 4, h // 4, 4, w // 4, 3).mean((2, 4)).reshape(len(F), -1)
+    k = int(round(FPS * X / 2)); d = np.zeros(len(F))
+    for t in range(k, len(F) - k):
+        d[t] = 50 * np.abs(Hh[t + k] - Hh[t - k]).sum() + np.abs(G[t + k] - G[t - k]).mean()
+    picked = []
+    for t in np.argsort(-d):
+        if all(abs(t - p) > min_gap * FPS for p in picked): picked.append(int(t))
+        if len(picked) == n_shots: break
+    if len(picked) < n_shots: raise SystemExit('detect_cuts: נמצאו %d מעברים מתוך %d' % (len(picked), n_shots))
+    mids = sorted(t / FPS for t in picked)
+    S = [0.0] + [m - X / 2 for m in mids[:-1]]; ends = [m - X / 2 for m in mids]   # ends[-1] = תחילת המעבר אל כרטיס הסיום
+    durs = [ends[i] - S[i] + X for i in range(n_shots)]
+    return S, durs
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--detect_cuts', action='store_true', help='T-850: זמני הבסיס מן הסרטון (שיאי שינוי) ולא מן dur שברשימה')
     ap.add_argument('--base'); ap.add_argument('--base_shots'); ap.add_argument('--shots')
     ap.add_argument('--new_parts'); ap.add_argument('--new_shots'); ap.add_argument('--out')
     ap.add_argument('--audio', default='assets/audio/temp_track_v2.m4a'); ap.add_argument('--kbps', type=int, default=600)
@@ -43,7 +70,13 @@ def main():
     base = json.load(open(A.base_shots, encoding='utf-8')); X = float(base.get('xfade', 1.0))
     bsh = base['shots']; bidx = {s['img']: i for i, s in enumerate(bsh)}
     S = [0.0]
-    for s in bsh[:-1]: S.append(S[-1] + s['dur'] - X)
+    if A.detect_cuts:
+        # T-850 (לילה מ): זמני הבסיס מן הסרטון עצמו – המשכים שברשימה ('dur') אינם תואמים לבסיס שנבנה בחיתוך (באג לילה לט)
+        S, durs = detect_cuts(A.base, len(bsh), X)
+        for s, d in zip(bsh, durs): s['dur'] = d
+        print('מעברים שזוהו בבסיס:', [round(t + X / 2, 2) for t in S[1:]], flush=True)
+    else:
+        for s in bsh[:-1]: S.append(S[-1] + s['dur'] - X)
     base_len = dur_of(A.base)
     cfg = json.load(open(A.shots, encoding='utf-8')); shots = cfg['shots']
     newl = json.load(open(A.new_shots, encoding='utf-8'))['shots']; nidx = {s['img']: i for i, s in enumerate(newl)}
