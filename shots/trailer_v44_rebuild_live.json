@@ -1,0 +1,24 @@
+{
+ "note": "טריילר v44 – נבנה מעל v43 (סוכן א, לילה לו). חלון 5.5 (T-749): בית המוקד עם המדורה הנפחית של v62 במקום החרוטים הלבנים של v53 (V63_moked_medura_a) ← שתי הכיתות (V54_kitot_wide). V63_moked_yeshenim_low נכשל ב-visual_qa (פינה שחורה) ולא נכנס. חלון 30.5 (T-756): שישה אוחזים – מי שזכו באברים – סביב טלה התמיד, מגבם ומרחוק, בלי דם ובלי סכין (V63_ochzim_north, V63_ochzim_ne_high). פריימים: ריצה 48453332611 (shots/v63_night36.json, מודל v63) ו-48371363074 (V54_kitot_wide).",
+ "depth_dir": "work/v44/depth",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד – הישנים והמדורה → שתי הכיתות",
+   "clips": [
+    {"frame": "V63_moked_medura_a", "move": "dolly_in", "fx": "dust,firelight", "w": 1.3, "seed": 441, "protect": "kohanim"},
+    {"frame": "V54_kitot_wide", "move": "crane_up", "fx": "dust", "torch": true, "torch_draw": false, "w": 1.2, "seed": 33, "protect": "", "avoda": "kitot",
+     "protect_note": "כמו v37: הכהנים מגבם/רחוקים, בלי פנים"}
+   ]
+  },
+  {
+   "t0": 30.5,
+   "note": "שישה אוחזים בטלה התמיד",
+   "clips": [
+    {"frame": "V63_ochzim_north", "move": "dolly_in", "fx": "dust,rays", "w": 1.1, "seed": 442, "protect": "kohanim",
+     "caption": "מי שזכו באברים אוחזים בו · תמיד ד,א"},
+    {"frame": "V63_ochzim_ne_high", "move": "truck_right", "fx": "dust", "w": 1.0, "seed": 443, "protect": "kohanim"}
+   ]
+  }
+ ]
+}
