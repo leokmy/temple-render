@@ -1,0 +1,255 @@
+[
+ {
+  "name": "V72_goref_pesachter_a",
+  "loc": [
+   -72.6,
+   24.8,
+   28.4
+  ],
+  "target": [
+   -70.6,
+   33.5,
+   26.0
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v72 (סוכן א, לילה מה) T-965: כהן מגבו גורף במגריפה מן התפוח אל הפסכתר בראש המזבח – \"ומורידין בה את הדשן מעל גבי המזבח\" (תמיד ה,ה); דשן בלי גחלים (יום חול); תמיד ב,ב"
+ },
+ {
+  "name": "V72_goref_pesachter_b",
+  "loc": [
+   -75.8,
+   27.0,
+   29.2
+  ],
+  "target": [
+   -70.8,
+   33.6,
+   26.0
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.5,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v72 (סוכן א, לילה מה) T-965: נוסח ב – מבט שלושה-רבעים מדרום-מערב, חשיפה מפורשת"
+ },
+ {
+  "name": "V72_gefen_ulam",
+  "loc": [
+   -106.0,
+   44.0,
+   28.0
+  ],
+  "target": [
+   -121.0,
+   45.0,
+   43.0
+  ],
+  "lens": 24,
+  "frame": 10801,
+  "exposure": -2.5,
+  "interior": true,
+  "depth": true,
+  "model_min": "v72",
+  "station": "ulam",
+  "note": "v72 (סוכן א, לילה מה) T-966: הגפן הצפופה בזהב מרוקע – כ-V71_gefen_ulam להשוואה (מידות ג,ח)"
+ },
+ {
+  "name": "V72_gefen_karov",
+  "loc": [
+   -111.0,
+   41.0,
+   39.5
+  ],
+  "target": [
+   -121.5,
+   45.5,
+   45.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.5,
+  "interior": true,
+  "depth": true,
+  "model_min": "v72",
+  "station": "ulam",
+  "note": "v72 (סוכן א, לילה מה) T-966: קרוב – עלים, אשכולות ומכות פטיש בזהב (מידות ג,ח \"עלה או גרגיר או אשכול\")"
+ },
+ {
+  "name": "V72_snifin_pitzulim",
+  "loc": [
+   -159.2,
+   50.2,
+   24.35
+  ],
+  "target": [
+   -161.0,
+   51.95,
+   23.95
+  ],
+  "lens": 45,
+  "frame": 10801,
+  "exposure": -3.5,
+  "lamps_state": "7of7",
+  "interior": true,
+  "depth": true,
+  "model_min": "v72",
+  "station": "heichal",
+  "note": "v72 (סוכן א, לילה מה) T-975: פיצול לכל ראש קנה – 14 בכל סניף (ברטנורא מנחות יא,ו; רש\"י צד,ב)"
+ },
+ {
+  "name": "TF_04_kiyor1_a_ws",
+  "loc": [
+   -82.77,
+   11.0,
+   21.0
+  ],
+  "target": [
+   -94.77,
+   11.0,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "exposure": 3.0,
+  "note": "v72 (סוכן א, לילה מה) T-967: TF_04_kiyor1_a בלילה אמיתי – world_scale 0.6, חשיפה 3.0 (נוסחים לבחירה ב-visual_qa)",
+  "t430_v51": "לילה כא: v51 חשוך מדי (30/31) בחשיפה 3.0 – חשיפה 4.0",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "world_scale": 0.6,
+  "model_min": "v72"
+ },
+ {
+  "name": "TF_04_kiyor1_a_ws2",
+  "loc": [
+   -82.77,
+   11.0,
+   21.0
+  ],
+  "target": [
+   -94.77,
+   11.0,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "exposure": 2.0,
+  "note": "v72 (סוכן א, לילה מה) T-967 – world_scale 1.0, חשיפה 2.0 (נוסחים לבחירה ב-visual_qa)",
+  "t430_v51": "לילה כא: v51 חשוך מדי (30/31) בחשיפה 3.0 – חשיפה 4.0",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "world_scale": 1.0,
+  "model_min": "v72"
+ },
+ {
+  "name": "V60_ashan_wide_night_ws",
+  "loc": [
+   -32,
+   42,
+   52
+  ],
+  "target": [
+   -66,
+   37,
+   34
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v72 (סוכן א, לילה מה) T-967: עמוד העשן בלילה אמיתי – world_scale 0.6, חשיפה 0.0 (נוסחים לבחירה ב-visual_qa)",
+  "world_scale": 0.6,
+  "exposure": 0.0,
+  "model_min": "v72"
+ },
+ {
+  "name": "V60_ashan_wide_night_ws2",
+  "loc": [
+   -32,
+   42,
+   52
+  ],
+  "target": [
+   -66,
+   37,
+   34
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v72 (סוכן א, לילה מה) T-967 – world_scale 1.0, חשיפה 0.0 (נוסחים לבחירה ב-visual_qa)",
+  "world_scale": 1.0,
+  "exposure": 0.0,
+  "model_min": "v72"
+ },
+ {
+  "name": "V72_pesachter_layla_g",
+  "loc": [
+   -54.5,
+   -13.5,
+   16.9
+  ],
+  "target": [
+   -62.0,
+   14.0,
+   19.3
+  ],
+  "lens": 22,
+  "scene_time": "night",
+  "world_scale": 1.4,
+  "exposure": 0.3,
+  "depth": true,
+  "lights": true,
+  "model_min": "v72",
+  "station": "kevesh",
+  "note": "v72 (סוכן א, לילה מה) T-968: כ-V71_pesachter_layla_f, אחרי הסתרת המון ישראל בלילה (hide_at_night); תמיד א,ב; ה,ה"
+ }
+]

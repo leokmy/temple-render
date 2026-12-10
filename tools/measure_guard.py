@@ -278,7 +278,7 @@ if 'lechem_hapanim' in bpy.data.objects:
     q1,q2=bb('bazichin'); ok=q1[0]>=mn[0]-1e-3 and q2[0]<=mx[0]+1e-3 and q1[1]>=mn[1]-1e-3 and q2[1]<=mx[1]+1e-3; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'bazichin within the table outline (not past the edge)',[round(q1[0],2),round(q2[0],2)],'| Rambam Temidin 5,2; Menachot 11,5 (v60: Rambam = Abba Shaul, in the gap; other view Chachamim - on the stacks)')
     chk('kanim: 28 (14 per stack)',islands('lechem_kanim'),28,'Menachot 11,6; 97a'); chk('snifin: 4',islands('lechem_snifin')>=4 and 4 or 0,4,'Menachot 11,6')
-    s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,'Menachot 97a; Rambam Temidin 5,3')
+    s1,s2=bb('lechem_snifin'); chk('snifin stand on the floor',s1[2],22.0,"Menachot 94b (R' Abba bar Mammal); Rashi ibid.")  # T-980 (v72): המקור תוקן; הרמב"ם אינו מפרש
     chk('bazichin: 2 bowls of levonah (each bowl with its levonah)',islands('levona'),2,'Lev 24,7; Menachot 11,5')
     mn,mx=bb('menorah__m_e0a82a_0.90_0.24_'); chk('menorah height 18 tefachim',mx[2]-mn[2],18*T,'Menachot 28b; Rambam BH 3,10'); chk('menorah on heichal floor',mn[2],22.0,'')
     o=bpy.data.objects['menorah__m_e0a82a_0.90_0.24_']; ok=o.get('inspiration','').find('עגולים')>=0; fails+=not ok
@@ -1116,10 +1116,46 @@ if bpy.data.objects.get('gefen__m_e0a82a_0.90_0.24_') is not None:
     _g=bb('gefen__m_e0a82a_0.90_0.24_'); _sh=[bpy.data.objects.get('shalshelot_zahav_v68_%d'%i) for i in range(1,5)]
     _gm=[m.name for m in bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].data.materials]
     _shok=all(o is not None and not o.hide_render and [m.name for m in o.data.materials]==['gold'] for o in _sh)
-    ok=_gm==['gold'] and not bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].hide_render and _g[0][2]>23.5+15 and 34.0<=_g[0][1] and _g[1][1]<=56.0 and _shok; fails+=not ok
+    ok=_gm in (['gold'],['zahav_mrukka_v72']) and not bpy.data.objects['gefen__m_e0a82a_0.90_0.24_'].hide_render and _g[0][2]>23.5+15 and 34.0<=_g[0][1] and _g[1][1]<=56.0 and _shok; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-951 golden vine on klonsaot above the heichal door, and four gold chains in the ulam ceiling (model assumption: place/size)',[round(v,1) for v in _g[0]],_shok,'| Middot 3,8 "ve-gefen shel zahav haytah omedet al pitcho shel heichal ... ve-sharsherot shel zahav hayu kevu\'ot be-tikrat ha-ulam"')
 if bpy.data.objects.get('tapuach_ash_mound') is not None and bpy.data.objects['tapuach_ash_mound'].get('model_assumption'):
     _tp=bb('tapuach_ash_mound'); _h=_tp[1][2]-_tp[0][2]
     ok=_h<=1.5 and (_tp[1][0]-_tp[0][0])<=6.0; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-940 tapuach a medium weekday heap (height <=1.5, base <=6; model assumption, M073) - not "300 kor"',round(_h,2),round(_tp[1][0]-_tp[0][0],2),'| Tamid 2,2; Chullin 90b (guzma); Rambam Temidin 2,13')
+# --- v72 (סוכן א, לילה מה): T-975 פיצול לכל ראש קנה, T-966 הגפן במקומה ---
+if bpy.data.objects.get('lechem_snifin_pitzulim') is not None:
+    _po=bpy.data.objects['lechem_snifin_pitzulim']; _me=_po.data; _par=list(range(len(_me.vertices)))
+    def _fd(i):
+        while _par[i]!=i: _par[i]=_par[_par[i]]; i=_par[i]
+        return i
+    for _e in _me.edges:
+        _a,_b=_fd(_e.vertices[0]),_fd(_e.vertices[1]); _par[_a]=_b
+    _gr={}
+    for _v in _me.vertices: _gr.setdefault(_fd(_v.index),[]).append(_po.matrix_world@_v.co)
+    _cs=[Vector((sum(p.x for p in g)/len(g),sum(p.y for p in g)/len(g),min(p.z for p in g))) for g in _gr.values()]
+    _ym=sum(c.y for c in _cs)/len(_cs); _xs=sorted(c.x for c in _cs); _xm=(_xs[0]+_xs[-1])/2
+    _per={}
+    for c in _cs: _per[(c.x<_xm,c.y<_ym)]=_per.get((c.x<_xm,c.y<_ym),0)+1
+    # כל ראש קנה (בשני קצותיו) נח בפיצול: מרכז הפיצול בתוך 0.01 מציר הקנה וגובהו בתחתית הקנה
+    _kg={}; _km=bpy.data.objects['lechem_kanim']; _kp=list(range(len(_km.data.vertices)))
+    def _fk(i):
+        while _kp[i]!=i: _kp[i]=_kp[_kp[i]]; i=_kp[i]
+        return i
+    for _e in _km.data.edges:
+        _a,_b=_fk(_e.vertices[0]),_fk(_e.vertices[1]); _kp[_a]=_b
+    for _v in _km.data.vertices: _kg.setdefault(_fk(_v.index),[]).append(_km.matrix_world@_v.co)
+    _held=0
+    for g in _kg.values():
+        _x=(min(p.x for p in g)+max(p.x for p in g))/2; _z=min(p.z for p in g)
+        _held+=sum(1 for c in _cs if abs(c.x-_x)<0.01 and abs(c.z-(_z-0.010))<0.005)==2
+    ok=len(_cs)==56 and sorted(_per.values())==[14,14,14,14] and _held==28; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-975 14 forks per snif (4 snifin, 56 forks), each kaneh held by a fork at both ends',len(_cs),sorted(_per.values()),_held,'| Bartenura Menachot 11,6 "ke-minyan ha-kanim kach minyan ha-pitzulim"; Rashi Menachot 94b; Kesef Mishneh BH 3,13')
+if bpy.context.scene.get('gefen_envelope_v71') is not None:
+    _ev=list(bpy.context.scene['gefen_envelope_v71']); _bad=[]
+    for _n in ('gefen_v72_alim','gefen_v72_eshkolot','gefen__m_e0a82a_0.90_0.24_'):
+        if bpy.data.objects.get(_n) is None: _bad.append(_n+' missing'); continue
+        _b=bb(_n)
+        if any(_b[0][i]<_ev[i]-0.01 or _b[1][i]>_ev[3+i]+0.01 for i in range(3)): _bad.append(_n)
+    ok=not _bad and int(bpy.data.objects['gefen_v72_alim'].get('count',0))>=200; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-966 golden vine densified (leaves/clusters) inside the v71 vine envelope - place unchanged',_bad,'| Middot 3,8')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

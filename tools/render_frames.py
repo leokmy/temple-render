@@ -296,6 +296,15 @@ for sh in mine:
     else: cd.type = 'PERSP'
     swapped = []
     hidden = [o for o in bpy.data.objects if sh.get('hide') and o.name.startswith(tuple(sh['hide'])) and not o.hide_render]
+    # T-968 (סוכן א, לילה מה): אוספים המסומנים hide_at_night (המון ישראל, הלוים על הדוכן, השחיטה) – מוסתרים בשוטי לילה
+    # (תמיד א,ב – תרומת הדשן קודם קריאת הגבר). "crowd_at_night": true – משאיר אותם.
+    if sh.get('scene_time') == 'night' and not sh.get('crowd_at_night'):
+        def _coll_objs(c):
+            for o in c.objects: yield o
+            for ch in c.children: yield from _coll_objs(ch)
+        _nh = [o for c in bpy.data.collections if c.get('hide_at_night') for o in _coll_objs(c) if not o.hide_render and o not in hidden]
+        if _nh: print('night hide %s: %d' % (sh['name'], len(_nh)), flush=True)
+        hidden += _nh
     for o in hidden: o.hide_render = True
     # v51 (T-405): "show" – מציג לשוט הזה בלבד עצמים שמוסתרים כברירת מחדל (המשתחווים yisrael_hisht_), ומסתיר אותם שוב אחריו
     shown = [o for o in bpy.data.objects if sh.get('show') and o.name.startswith(tuple(sh['show'])) and o.hide_render]
