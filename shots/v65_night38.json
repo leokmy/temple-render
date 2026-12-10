@@ -1,0 +1,260 @@
+[
+ {
+  "name": "V65_achsadra_north_sun",
+  "loc": [
+   -193.0,
+   99.0,
+   20.5
+  ],
+  "target": [
+   -214.0,
+   111.5,
+   22.8
+  ],
+  "lens": 30,
+  "note": "v65 T-770: אכסדראות של אבן – הכותל הצפוני באור הבוקר, מן העזרה אל פינת צפון-מערב (מאחורי בית הכפורת)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "morning",
+  "station": "kitot",
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_achsadra_west_s",
+  "loc": [
+   -213.5,
+   106.0,
+   19.5
+  ],
+  "target": [
+   -217.0,
+   40.0,
+   21.5
+  ],
+  "lens": 30,
+  "note": "v65 T-770: אכסדראות של אבן – גוף בולט מפני כותלי העזרה על זיזי אבן, בלי עץ ובלי עמודים (תמיד א,ג; תמיד כח,ב; רמב\"ם בית הבחירה א,ט; פיה\"מ תמיד א,ג). עומק וגובה – מידת מודל M160 – אחורי בית הכפורת (11 אמות), דרומה לאורך הכותל המערבי",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "morning",
+  "station": "kitot"
+ },
+ {
+  "name": "V65_achsadra_north_high",
+  "loc": [
+   -138.0,
+   101.0,
+   31.0
+  ],
+  "target": [
+   -205.0,
+   112.0,
+   22.5
+  ],
+  "lens": 30,
+  "note": "v65 T-770: אכסדראות של אבן – ממעל לאורך הכותל הצפוני מערבה: האכסדרא נקטעת לפני לשכת העץ ובית המוקד",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "morning",
+  "station": "kitot"
+ },
+ {
+  "name": "V65_achsadra_kitot_night",
+  "loc": [
+   -200.0,
+   107.5,
+   18.6
+  ],
+  "target": [
+   -176.0,
+   103.0,
+   18.5
+  ],
+  "lens": 30,
+  "note": "v65 T-770: אכסדראות של אבן – גוף בולט מפני כותלי העזרה על זיזי אבן, בלי עץ ובלי עמודים (תמיד א,ג; תמיד כח,ב; רמב\"ם בית הבחירה א,ט; פיה\"מ תמיד א,ג). עומק וגובה – מידת מודל M160 – בלילה, אל הפשפש של בית המוקד: שתי הכתות יוצאות באכסדרא (תמיד א,ג)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "lights": true,
+  "station": "kitot",
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_pispasin_shevacha_w",
+  "loc": [
+   -165.5,
+   121.6,
+   18.4
+  ],
+  "target": [
+   -172.5,
+   118.15,
+   16.95
+  ],
+  "lens": 35,
+  "note": "v65 T-788: ראשי פספסין – השבכה מגובה נמוך לאורך הקו, השבכה חצי אמה מן הכותל (v65), הישנים מוסתרים לשוט הזה (מידות א,ו \"וראשי פספסין מבדילין בין הקדש ובין החל\"; פיה\"מ לרמב\"ם – שבכות)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "lights": true,
+  "station": "moked",
+  "hide": [
+   "yashen_"
+  ],
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_pispasin_shevacha_e",
+  "loc": [
+   -175.8,
+   121.8,
+   18.4
+  ],
+  "target": [
+   -168.0,
+   118.15,
+   16.95
+  ],
+  "lens": 35,
+  "note": "v65 T-788: ראשי פספסין – השבכה מן המערב מזרחה, השבכה חצי אמה מן הכותל (v65), הישנים מוסתרים לשוט הזה (מידות א,ו; פיה\"מ לרמב\"ם – שבכות)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "lights": true,
+  "station": "moked",
+  "hide": [
+   "yashen_"
+  ],
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_ochzim_yadayim_w",
+  "loc": [
+   -85.7,
+   69.9,
+   18.6
+  ],
+  "target": [
+   -82.9,
+   70.3,
+   16.45
+  ],
+  "lens": 45,
+  "note": "v65 T-789: תקריב ידי האוחזים מעל הטלה, מאחורי kohen_ochez_tamid_W – בלי מגע של כפיתה, בלי פנים, בלי דם ובלי סכין (תמיד ד,א \"לא היו כופתין ... אלא מעקדין\"; רמב\"ם תמידין ומוספין ד,ו)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_ochzim_yadayim_nw",
+  "loc": [
+   -85.2,
+   72.4,
+   18.8
+  ],
+  "target": [
+   -82.9,
+   70.2,
+   16.5
+  ],
+  "lens": 42,
+  "note": "v65 T-789: תקריב ידי האוחזים – מצפון-מערב, מגבם, בלי פנים ובלי מגע (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V65_medura_lehavot_close",
+  "loc": [
+   -177.3,
+   123.9,
+   17.9
+  ],
+  "target": [
+   -179.6,
+   123.75,
+   17.05
+  ],
+  "lens": 35,
+  "note": "v65 T-791: המדורה בלשכה מקרוב – 11 לשונות להבה מובחנות מעל ערש הגחלים (תמיד א,א \"ומדורה היתה שם\"; מידות א,ז)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 0.5,
+  "lights": true,
+  "interior": true,
+  "station": "moked"
+ },
+ {
+  "name": "V65_medura_lehavot_low",
+  "loc": [
+   -177.0,
+   124.6,
+   17.3
+  ],
+  "target": [
+   -179.6,
+   123.6,
+   17.15
+  ],
+  "lens": 28,
+  "note": "v65 T-791: המדורה מגובה הרובדין – לשונות הלהבה (תמיד א,א; מידות א,ז)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 0.0,
+  "lights": true,
+  "interior": true,
+  "station": "moked"
+ },
+ {
+  "name": "V65_medura_wide_c",
+  "loc": [
+   -176.8,
+   124.9,
+   20.6
+  ],
+  "target": [
+   -179.8,
+   123.5,
+   16.8
+  ],
+  "lens": 18,
+  "note": "v65 T-791: V64_medura_wide_c עם לשונות הלהבה (תמיד א,א; מידות א,ו–ז)",
+  "model_min": "v65",
+  "depth": true,
+  "scene_time": "night",
+  "exposure": 0.5,
+  "lights": true,
+  "interior": true,
+  "station": "moked",
+  "src_shot": "V64_medura_wide_c"
+ }
+]

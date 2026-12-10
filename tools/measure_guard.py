@@ -806,7 +806,7 @@ if bpy.context.scene.get('model_version') not in (None,) and bpy.data.objects.ge
 # --- v64 (סוכן א, לילה לז): ראשי פספסין (T-777), אב-טיפוס האוחז (T-769), לשכת העץ = פרהדרין (T-774) ---
 if bpy.data.objects.get('moked_pispasin_v64') is not None:
     mn,mx=bb('moked_pispasin_v64'); _p=bpy.data.objects['moked_pispasin_v64']; _mm=[m.name.lower() for m in _p.data.materials if m]
-    ok=(mn[1]>=117.5-1e-3 and mx[1]<=118.0 and mx[2]-mn[2]<=1.0+1e-3 and abs(mn[2]-16.5)<0.02 and mn[0]>=-181.0 and mx[0]<=-159.0
+    ok=(mn[1]>=117.5-1e-3 and mx[1]<=118.5 and mx[2]-mn[2]<=1.0+1e-3 and abs(mn[2]-16.5)<0.02 and mn[0]>=-181.0 and mx[0]<=-159.0
         and not any(k in n for n in _mm for k in ('wood','etz','arez','cedar')) and len(_p.data.polygons)>200); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'rashei pispasin: low pierced stone lattice (not wood) on the kodesh/chol line of beit ha-moked, chol side of the azara wall, height <= 1 amah (model assumption)',[round(x,2) for x in mn],[round(x,2) for x in mx],_mm,'| Middot 1,6; Rambam Perush Hamishnayot "shevachot"; Deut 16,21 (T-777)')
     from mathutils.bvhtree import BVHTree
@@ -846,4 +846,31 @@ _etz=[o for o in bpy.data.objects if o.get('info')=='etz' and not o.name.startsw
 if _etz and bpy.context.scene.get('model_version') not in ('v43','v44','v45','v46','v47','v48','v49','v50','v51','v52','v53','v54','v55','v56','v57','v58','v59','v60','v61','v62','v63'):
     ok=all(o.get('entry_id')=='lishchot_haazara' and 'פרהדרין' in o.get('title_alt','') and 'decision_t758' in o.get('source_alt','') and o.get('side')=='צפון' for o in _etz); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'lishkat ha-etz labelled "lishkat kohen gadol - lishkat parhedrin", entry lishchot_haazara, still in the north','| Rambam PH Middot 5; Rambam BH 5,17; Yoma 19a; data/decision_t758.md (T-774)')
+# --- v65 (סוכן א, לילה לח): אכסדראות של אבן (T-770, M160 מידת מודל), לשונות להבה במדורה (T-791) ---
+if bpy.data.objects.get('achsadraot_v65') is not None:
+    from mathutils.bvhtree import BVHTree
+    _a=bpy.data.objects['achsadraot_v65']; a1,a2=bb('achsadraot_v65'); _mm=[m.name.lower() for m in _a.data.materials if m]
+    ok=(not any(k in n for n in _mm for k in ('wood','etz','arez','cedar')) and _a.get('material_kind')=='stone' and _a.get('measure_id')=='M160'
+        and a1[0]>=-220.3-1e-3 and a2[0]<=-32.7+1e-3 and a1[1]>=-22.8-1e-3 and a2[1]<=112.8+1e-3); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'achsadraot: stone (not wood), built against the inner faces of the azara walls only',_mm,'| Tamid 28b "achsadraot shel binyan"; Rambam BH 1,9 (T-770)')
+    _vz=[(_a.matrix_world@v.co).z for v in _a.data.vertices]
+    ok=min(_vz)>=16.0+3.5+1.0 and abs(max(_vz)-25.0)<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'achsadraot: lowest stone (corbel) above a 3.5-amah kohen with a raised torch, top at z 25 (model measure M160)',round(min(_vz),2),round(max(_vz),2),'| Tamid 1,3 (the groups walk under it); M160 = model measure, no source')
+    _dg=bpy.context.evaluated_depsgraph_get(); _at=BVHTree.FromObject(_a,_dg); _hit=[]
+    _gt=[o for o in bpy.data.objects if o.name.startswith('g-') and '_e0a82a_' in o.name and not o.hide_render]
+    _ch=[bpy.data.objects[k+'__m_ffffff_0.00_0.90_tex'] for k in ('melach','parvah','madichin','etz','golah','gazit')]+[bpy.data.objects[n] for n in ('moked__m_ffffff_0.00_0.90_tex','moked_lishka_tlaim','moked_lishka_lechem','nikanor__m_c2733e_0.80_0.35_')]
+    for _o in _gt+_ch:
+        q1,q2=bb(_o.name)
+        _xs=[(_a.matrix_world@v.co) for v in _a.data.vertices]
+        if any(q1[0]+0.01<p.x<q2[0]-0.01 and q1[1]+0.01<p.y<q2[1]-0.01 and p.z<q2[2] for p in _xs) or _at.overlap(BVHTree.FromObject(_o,_dg)): _hit.append(_o.name)
+    ok=not _hit; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'achsadraot do not block any azara gate, chamber, beit ha-moked or the Nikanor gate',_hit,'| Middot 1,4-7; 5,3-4 (T-770)')
+    y1,y2=bb('yesod__m_ffffff_0.00_1.00_tex'); v1,v2=bb('kevesh__m_ffffff_0.00_1.00_tex'); _g=min(112.5-4.0-y2[1], v1[1]-(-22.5+4.0))
+    ok=_g>=8.0; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'achsadraot: the altar and the kevesh are not under the roof (gap >= 8)',round(_g,2),'| Bartenura Tamid 1,3 "veha-mizbeach haya shelo bimkom ha-sechach" (T-770)')
+_tg=bpy.data.objects.get('fire__moked_medura_lehavot_v65')
+if _tg is not None:
+    t1,t2=bb('fire__moked_medura_lehavot_v65'); b1,b2=bb('fire__moked_medura_bed'); f1,f2=bb('fire__moked_medura_vol_v62')
+    ok=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_tg.data.polygons)>=11*12*10; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'medura flame tongues: within the coal bed, height <= 0.9 (as v53/v62)',round(t2[2]-f1[2],3),'| Tamid 1,1 "u-medura hayta sham"; Middot 1,7 (T-791)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
