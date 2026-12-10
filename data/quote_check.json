@@ -28,6 +28,7 @@
   "Jeremiah",
   "Job",
   "Joel",
+  "Keritot",
   "Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure",
   "Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
@@ -112,7 +113,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1197,
+  "אומת": 1198,
   "זוהר – אומת": 89,
   "אומת (כתיב)": 124,
   "זוהר – ממלכת הזוהר": 16,
@@ -121,7 +122,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 120,
+  "אומת": 125,
   "זוהר – אומת": 89,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 16,
@@ -131,7 +132,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 812,
+   "אומת": 813,
    "זוהר – אומת": 89,
    "אומת (כתיב)": 66,
    "זוהר – ממלכת הזוהר": 16,
@@ -1510,19 +1511,6 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.2?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין א,ב"
-   }
-  },
-  {
-   "file": "entries/barkai.json",
-   "path": "disputes/1/views/2/quote_short",
-   "ref": "יומא ג,ב (וכן בבבלי יומא כח,א)",
-   "quote": "שפעם אחת עלה מאור הלבנה ודמו שהאיר מזרח",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Mishnah_Yoma.3.2",
-    "url": "https://www.sefaria.org/Mishnah_Yoma.3.2?lang=he",
-    "version": "Torat Emet 357",
-    "matched_ref": "יומא ג,ב"
    }
   },
   {
@@ -5179,6 +5167,34 @@
   {
    "file": "entries/hamemune.json",
    "path": "chain/12/quote_short",
+   "ref": "ר' עובדיה מברטנורא, יומא ג,א",
+   "quote": "אמר להם הממנה. הוא הסגן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Yoma.3.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.3.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/hamemune.json",
+   "path": "chain/13/quote_short",
+   "ref": "תוספות יום טוב, יומא ג,א",
+   "quote": "וכתבו ממונה אחר היה ושמא היה זה שהוא ממונה על הפייסות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Yoma.3.1",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.3.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/hamemune.json",
+   "path": "chain/14/quote_short",
    "ref": "ר' עובדיה מברטנורא, שקלים ה,א",
    "quote": "עַל הַפְּיָסוֹת. לְהוֹרוֹת סֵדֶר הַגּוֹרָל מִי יִזְכֶּה בָּעֲבוֹדָה זוֹ וּמִי בְּזוֹ",
    "result": {
@@ -5192,7 +5208,7 @@
   },
   {
    "file": "entries/hamemune.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "כלי המקדש ז,א",
    "quote": "חמשה עשר ממנין היו במקדש וכן ממנים לעולם על כל דבר מחמשה עשר דברים אלו ממנה אחד",
    "result": {
@@ -5205,7 +5221,7 @@
   },
   {
    "file": "entries/hamemune.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/16/quote_short",
    "ref": "תמידין ומוספין ד,א",
    "quote": "והממנה שעל הפיסות עמהן והן עומדין בהקפה והממנה נוטל מצנפת מעל ראשו של אחד מהן",
    "result": {
@@ -5218,7 +5234,7 @@
   },
   {
    "file": "entries/hamemune.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "תמידין ומוספין ד,ג",
    "quote": "ומתחיל הממנה למנות מן האיש הידוע שהסיר מצנפתו תחלה",
    "result": {
@@ -5231,7 +5247,7 @@
   },
   {
    "file": "entries/hamemune.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "תפארת ישראל (יכין), תמיד ג,א; ה,א",
    "quote": "אמר להם הממונה הוא הממונה על הפייסות",
    "result": {
@@ -5574,19 +5590,6 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,ד"
-   }
-  },
-  {
-   "file": "entries/hatavat_hanerot.json",
-   "path": "disputes/0/views/2/quote_short",
-   "ref": "טור או\"ח מח",
-   "quote": "אביי מסדר סדר המערכה משמיה דגמרא ואליבא דאבא שאול",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Tur,_Orach_Chayim.48",
-    "url": "https://www.sefaria.org/Tur,_Orach_Chayim.48?lang=he",
-    "version": "Orach Chaim, Vilna, 1923",
-    "matched_ref": "Tur,_Orach_Chayim.48"
    }
   },
   {
@@ -6422,32 +6425,6 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,ד"
-   }
-  },
-  {
-   "file": "entries/ketoret.json",
-   "path": "disputes/1/views/0/quote_short",
-   "ref": "יומא נג,א (וכן יט,ב)",
-   "quote": "להוציא מלבן של צדוקין, שאומרים יתקן מבחוץ ויכניס",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.53a",
-    "url": "https://www.sefaria.org/Yoma.53a?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא נג,א"
-   }
-  },
-  {
-   "file": "entries/ketoret.json",
-   "path": "disputes/1/views/1/quote_short",
-   "ref": "יומא נג,א (ויקרא טז,יג)",
-   "quote": "ונתן את הקטורת על האש לפני ה׳ — שלא יתקן מבחוץ ויכניס",
-   "result": {
-    "status": "אומת",
-    "sefaria": "Yoma.53a",
-    "url": "https://www.sefaria.org/Yoma.53a?lang=he",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "matched_ref": "יומא נג,א"
    }
   },
   {
@@ -7952,6 +7929,34 @@
   {
    "file": "entries/lishchot_haazara.json",
    "path": "chain/6/quote_short",
+   "ref": "תוספות יום טוב, מידות ה,ג",
+   "quote": "ונראה בעיני שגירסת הספר נשתבשה לגרוס שבצפון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.5.3",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.5.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/lishchot_haazara.json",
+   "path": "chain/7/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם, מידות ה",
+   "quote": "שלשכת העץ שבצפון שהיתה לשכת כה\"ג גם כן לשכת פרהדרין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.5",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.5?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/lishchot_haazara.json",
+   "path": "chain/8/quote_short",
    "ref": "בית הבחירה ה,יז",
    "quote": "שְׁמוֹנֶה לְשָׁכוֹת הָיוּ בְּעֶזְרַת יִשְׂרָאֵל",
    "result": {
@@ -7964,7 +7969,7 @@
   },
   {
    "file": "entries/lishchot_haazara.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "בית הבחירה ה,יז",
    "quote": "שֶׁבַּדָּרוֹם - לִשְׁכַּת הַמֶּלַח, לִשְׁכַּת הַפַּרְוָה, לִשְׁכַּת הַמְּדִיחִין",
    "result": {
@@ -7977,7 +7982,7 @@
   },
   {
    "file": "entries/lishchot_haazara.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "בית הבחירה ה,יז",
    "quote": "וְהַשָּׁלֹשׁ שֶׁבַּצָּפוֹן - לִשְׁכַּת הַגָּזִית, לִשְׁכַּת הַגֻּלָּה, לִשְׁכַּת הָעֵץ",
    "result": {
@@ -7986,6 +7991,20 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "בית הבחירה ה,יז"
+   }
+  },
+  {
+   "file": "entries/lishchot_haazara.json",
+   "path": "chain/13/quote_short",
+   "ref": "תפארת ישראל (יכין), מידות ה,ג",
+   "quote": "שבצפון שבדרום כך הגי' נכונה [לרמב\"ם פ\"ה מבחירה ולרתוי\"ט כאן]",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.5.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.5.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {
