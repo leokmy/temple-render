@@ -31,6 +31,7 @@ import numpy as np
 from scipy import signal
 
 SR = 48000
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sfx_library (T-993)
 
 
 # ---------- סינתזה ----------
@@ -300,24 +301,12 @@ def apply_to_video(video, out, at, shot_end=None, report=None, panel_png=None, w
 SFX = {'gate_gadol': 'קול שער הגדול שנפתח (תמיד ג,ז–ח)'}
 
 
-def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None):
-    """T-952: לכל שוט עם "sfx": "gate_gadol" – מוסיף את קול השער לסרטון במקומו (הקובץ מוחלף; התמונה מועתקת בלי קידוד).
+def apply_sfx(video, shots, spans, xfade=1.0, lead=0.35, report_dir=None, day='chol'):
+    """T-952 → T-993: לכל שוט עם "sfx" – מוסיף את הקול במקומו (הקובץ מוחלף; התמונה מועתקת בלי קידוד).
+    הספרייה המלאה ב-tools/sfx_library.py: gate_gadol (כאן), mochni, magrefa; שופר וחליל נחסמים ביום חול (ערכין ב,ג; תמיד ז,ג).
     spans[k] = (תחילת השוט כולל המעבר הנכנס, משך). מחזיר רשימת דוחות; FAIL בבדיקות – הקובץ נשאר בלי השינוי ונרשם."""
-    reps = []
-    for k, sh in enumerate(shots):
-        kind = sh.get('sfx')
-        if not kind: continue
-        if kind not in SFX: reps.append({'shot': sh.get('img'), 'error': 'sfx לא מוכר: %s' % kind}); continue
-        st, d = spans[k]; s0 = st + (xfade / 2 if k > 0 else 0.0)
-        tmp = os.path.splitext(video)[0] + '_sfx%02d.mp4' % k
-        rp = os.path.join(report_dir, 'sfx_%s.json' % sh.get('img')) if report_dir else None
-        rep = apply_to_video(video, tmp, s0 + lead, shot_end=st + d - xfade / 2, report=rp, shot=(s0, st + d - xfade / 2))
-        rep['shot'] = sh.get('img')
-        if rep['checks']['fails']: os.remove(tmp)
-        else: os.replace(tmp, video)
-        reps.append({k2: v for k2, v in rep.items() if k2 in ('shot', 'at', 'span', 'timeline', 'checks')})
-        print('sfx', sh.get('img'), kind, 'FAIL ' + ', '.join(rep['checks']['fails']) if rep['checks']['fails'] else 'PASS', flush=True)
-    return reps
+    import sfx_library
+    return sfx_library.apply_sfx(video, shots, spans, xfade=xfade, lead=lead, report_dir=report_dir, day=day)
 
 
 def main():
