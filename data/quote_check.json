@@ -118,16 +118,16 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1267,
+  "אומת": 1293,
+  "אומת (כתיב)": 134,
   "זוהר – אומת": 90,
-  "אומת (כתיב)": 132,
   "זוהר – ממלכת הזוהר": 16,
   "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 153,
+  "אומת": 163,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 7,
   "זוהר – ממלכת הזוהר": 16,
@@ -137,9 +137,9 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 862,
+   "אומת": 888,
+   "אומת (כתיב)": 75,
    "זוהר – אומת": 90,
-   "אומת (כתיב)": 73,
    "זוהר – ממלכת הזוהר": 16,
    "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
@@ -308,6 +308,380 @@
     "status": "אומת",
     "sefaria": "Yachin_on_Mishnah_Tamid.1.3",
     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.1.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "פסחים פו,א (על דברי הימים א כח,יא–יט)",
+   "quote": "שאני היכל, דכתיב: ויתן דוד לשלמה בנו את תבנית האולם ואת בתיו ואת גנזכיו ועליתיו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.86a",
+    "url": "https://www.sefaria.org/Pesachim.86a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פו,א"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/0/quote_short",
+   "ref": "דברי הימים א כח,יא",
+   "quote": "ויתן דויד לשלמה בנו את תבנית האולם ואת בתיו וגנזכיו ועליתיו וחדריו הפנימים ובית הכפרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Chronicles.28.11",
+    "url": "https://www.sefaria.org/I_Chronicles.28.11?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים א כח,יא"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/1/quote_short",
+   "ref": "מידות ד,ו",
+   "quote": "האטם שש אמות, וגבהו ארבעים אמה, אמה כיור, ואמתים בית דלפה, ואמה תקרה, ואמה מעזיבה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ו"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/1/refs_verified/0/quote",
+   "ref": "מידות ד,ו",
+   "quote": "וגבה של עליה ארבעים אמה, ואמה כיור, ואמתים בית דלפה, ואמה תקרה, ואמה מעזיבה, ושלש אמות מעקה, ואמה כלה עורב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ו"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/1/refs_verified/1/quote",
+   "ref": "מידות ד,ו",
+   "quote": "רבי יהודה אומר, לא היה כלה עורב עולה מן המדה, אלא ארבע אמות היה מעקה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ו"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ד,ה",
+   "quote": "ובפתחה של עליה היו שני כלונסות של ארז, שבהן היו עולין לגגה של עליה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ה"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/2/refs_verified/0/quote",
+   "ref": "מידות ד,ה",
+   "quote": "שפתחה של עליה פתוח לדרום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ה"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/2/refs_verified/1/quote",
+   "ref": "מידות ד,ה",
+   "quote": "וראשי פספסין מבדילים בעליה בין הקדש לבין קדש הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ה"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/2/refs_verified/2/quote",
+   "ref": "מידות ד,ה",
+   "quote": "שבהן היו משלשלין את האמנים בתבות, כדי שלא יזונו עיניהן מבית קדשי הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ה"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/3/quote_short",
+   "ref": "פסחים פו,א",
+   "quote": "עליית בית קדשי הקדשים חמורה מבית קדשי הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.86a",
+    "url": "https://www.sefaria.org/Pesachim.86a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פו,א"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/3/refs_verified/0/quote",
+   "ref": "פסחים פו,א",
+   "quote": "אין נכנסין לה אלא פעם אחת בשבוע, ואמרי לה: פעמים בשבוע, ואמרי לה: פעם אחת ביובל, לידע מה היא צריכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.86a",
+    "url": "https://www.sefaria.org/Pesachim.86a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פו,א"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/4/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם מידות ד,ו",
+   "quote": "והיה נהוג אצלם בבנינם לעשות לבית שני קרויים קירוי למעלה מחבירו ונותנים בין שניהם מעט הרחקה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.4.6?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/4/refs_verified/0/quote",
+   "ref": "פירוש המשניות לרמב\"ם מידות ד,ה",
+   "quote": "ובקרקע עלייה היה דבר מבדיל בין קירוי ההיכל ובין קירוי קדש הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.4.5?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/5/quote_short",
+   "ref": "ברטנורא מידות ד,ו",
+   "quote": "הקורה התחתונה של תקרה היתה עביה אמה. ולפי שהיתה טוחה בזהב ומצירת ציורים נאים נקראת כיור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/5/refs_verified/0/quote",
+   "ref": "ברטנורא מידות ד,ו",
+   "quote": "טס של ברזל חד כמין סיף וגבהו אמה היה מנח על גבי המעקה, כדי שלא ינוחו העופות עליו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/5/refs_verified/1/quote",
+   "ref": "ברטנורא מידות ד,ה",
+   "quote": "מורידין אותם בחבל בתוך התבות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/6/quote_short",
+   "ref": "תוספות יום טוב מידות ד,ה",
+   "quote": "ומעתה הואיל והיא חמורה עבדי נמי פספסים כדי שיכירו עולי עלייה שקדושת עליית קדשי קדשים חמורה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.4.5?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/6/refs_verified/0/quote",
+   "ref": "תוספות יום טוב מידות ד,ה",
+   "quote": "דשתי פרוכות היו מבדילות בעלייה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.4.5?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/7/quote_short",
+   "ref": "בית הבחירה ד,ג",
+   "quote": "ורום הכיור שבתקרה אמה ועל גביו גבה שתי אמות פנוי שיכנס בו הדלף והוא הנקרא בית דילפא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,ג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/7/refs_verified/0/quote",
+   "ref": "בית הבחירה ד,ג",
+   "quote": "וטס של ברזל כמו סיף גבהו אמה על גבי המעקה סביב כדי שלא ינוחו עליו העופות והוא הנקרא כלה עורב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,ג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/8/quote_short",
+   "ref": "בית הבחירה ד,יג",
+   "quote": "וראשי פספסין היו מבדילין בעלייה בין גג הקדש לגג קדש הקדשים",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,יג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/8/refs_verified/0/quote",
+   "ref": "כלי המקדש ז,יז",
+   "quote": "ושתים לדביר בינו ובין הקדש ושתים כנגדן בעליה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ז,יז"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/8/refs_verified/1/quote",
+   "ref": "בית הבחירה ד,יג",
+   "quote": "ופעם אחת בשנה מפסח לפסח מלבנין את ההיכל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,יג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ז,כג",
+   "quote": "מקום שהיה בעלייה מכון על קדש הקדשים אין נכנסין לו אלא פעם אחת בשבוע לידע מה הוא צריך לחזק בדקו",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.23",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.23?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,כג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/9/refs_verified/0/quote",
+   "ref": "בית הבחירה ז,כג",
+   "quote": "וכל הנכנסין להיכל לתקן יכנסו בתבות. אם אין שם תבות או אי אפשר להם שיעשו בתבות יכנסו דרך פתחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.23",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.23?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,כג"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/10/quote_short",
+   "ref": "כסף משנה בית הבחירה ד,ג; ז,כג",
+   "quote": "ואם לפעמים תדלף אותה תקרה העיקרית ירד הדלף באותו חלל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/10/refs_verified/0/quote",
+   "ref": "כסף משנה בית הבחירה ז,כג",
+   "quote": "נקט רבינו כמאן דאמר אחת בשבוע דהיא סברא מציעתא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.7.23",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.7.23?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/aliyat_haheichal.json",
+   "path": "chain/11/quote_short",
+   "ref": "תפארת ישראל (יכין) מידות ד,ה",
+   "quote": "כדי שלא להרגיל רגלי אדם לשם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.5",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.5?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תפארת ישראל",
     "kind": "פרשן"
