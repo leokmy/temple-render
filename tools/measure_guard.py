@@ -709,8 +709,9 @@ if bpy.data.objects.get('moked_tavla_maftechot') is not None:
     print(('PASS' if ok else 'FAIL'),'v57 shot-only states (tavla open, nisuch) hidden by default','| T-621 / T-614')
 # --- v58 (סוכן א, לילה לא): כלונסות ארז (T-640א), הכוז (T-640ב), חוטם ספל היין (T-632) ---
 if bpy.data.objects.get('klonsaot_arez_S') is not None:
+    _k_v58=bpy.context.scene.get('model_version') in ('v58','v59','v60')
     for _k in ('klonsaot_arez_S','klonsaot_arez_N'):
-        mn,mx=bb(_k); chk(_k+' from heichal wall to ulam wall (ulam depth, 0.02 set into each wall)',mx[0]-mn[0],11.04,'Middot 3,8 ("mi-kotlo shel heichal le-kotlo shel ulam"); Middot 4,7 (ulam 11)')
+        mn,mx=bb(_k); chk(_k+' from heichal wall to ulam wall (ulam depth 11; v61: ends touch the wall faces, not set in - T-709)',mx[0]-mn[0],11.04 if _k_v58 else 10.99,'Middot 3,8 ("mi-kotlo shel heichal le-kotlo shel ulam"); Middot 4,7 (ulam 11); Tosafot Yom Tov 3,8')
     _g1,_g2=bb('gefen__m_e0a82a_0.90_0.24_'); _s=bb('klonsaot_arez_S'); _n=bb('klonsaot_arez_N')
     ok=abs(_s[0][0]+125.02)<0.05 and abs(_s[1][0]+113.98)<0.05 and _s[0][2]>=_g2[2]-0.01 and _s[1][1]<=35.01 and _n[0][1]>=54.99 and _s[1][1]<=_g1[1]+0.6 and _n[0][1]>=_g2[1]-0.6; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'klonsaot fixed in both walls beside the ulam entrance, above the gefen (gefen trellised on them)','| Middot 3,8 ("u-mudleh al gabei klonsaot")')
@@ -747,4 +748,31 @@ if bpy.data.objects.get('shulchan_kesef_maarav_kevesh') is not None:
     ok=(_w[1][1]<=_l[1][1] and _f[1][1]>=_l[0][1] and _f[0][2]<-0.4 and _w[0][1]<103.5 and _m[1][2]<=-0.4+0.01 and len([o for o in bpy.data.objects if o.name.startswith('mesiba_v60_ner_')])>=20)
     _ner=[o.location for o in bpy.data.objects if o.name.startswith('mesiba_v60_ner_')]; _xs=sorted({round(v.x,2) for v in _ner}); ok=ok and len(_xs)==2; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'mesiba: stairs from the NW chamber of beit ha-moked, passage under the mikdash below har ha-bayit, lamps on both sides, to beit ha-tevilah (model assumption: route, depth, size)',_xs,'| Tamid 1,1; Middot 1,9 "ve-ha-nerot dolkim mi-kan u-mi-kan"; Rambam BH 5,11 "tachat ha-mikdash kulo"')
+# --- v61 (סוכן א, לילה לד): ראש המדרגות ופתח המסיבה (T-700), השולחנות (T-700), טבלת השיתין (T-703), הכלונסות (T-709) ---
+if bpy.data.objects.get('mesiba_v61_madregot_rosh') is not None:
+    _o=bpy.data.objects['mesiba_v61_madregot_rosh']; _q=[_o.matrix_world@v.co for v in _o.data.vertices]
+    _tops=sorted({round(v.z,3) for v in _q if v.z>14.0},reverse=True)
+    _old=[round(z,3) for z in sorted({round((bpy.data.objects['mesiba_v60_ritzpa'].matrix_world@v.co).z,3) for v in bpy.data.objects['mesiba_v60_ritzpa'].data.vertices if (bpy.data.objects['mesiba_v60_ritzpa'].matrix_world@v.co).y>123.0},reverse=True)]
+    _r=[16.5]+_tops[:4]; _rise=[round(a-b,3) for a,b in zip(_r[:-1],_r[1:])]
+    ok=len(_tops)>=4 and all(abs(x-0.5)<0.02 for x in _rise) and max(v.y for v in _q)<=125.41 and min(abs(_tops[3]-(z+0.5)) for z in _old)<0.03; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'mesiba head: four upper steps of 0.5 amah from the floor (16.5), within the lishka, meeting the v60 stairs (no 1-amah drop)',_rise,'| Middot 1,9; Tamid 1,1 (model assumption: steps)')
+    _w=bpy.data.objects['mesiba_v60_kotlim']; _pe=[_w.matrix_world@v.co for v in _w.data.vertices if (_w.matrix_world@v.co).x>-176.36 and (_w.matrix_world@v.co).y>124.3]
+    ok=bool(_pe) and max(v.z for v in _pe)<=16.5 and bpy.data.objects.get('mesiba_v61_ner_rosh_light') is not None; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'mesiba entrance: east parapet open at the stair head (from beit ha-moked), lamp lit at the head','| Middot 1,9 "ve-ha-nerot dolkim mi-kan u-mi-kan" (model assumption)')
+    _s=bpy.data.objects['shulchan_kesef_maarav_kevesh']; _m=_s.data.materials[0]; _p=_m.node_tree.nodes['Principled BSDF']
+    ok=_m.name.startswith('silver') and _m.name!='silver_klei_sharet' and bool(_p.inputs['Roughness'].links) and len(_s.data.vertices)>500 and abs(bb('shulchan_kesef_maarav_kevesh')[1][2]-17.5)<0.01 and abs(bb('shulchan_shayish_maarav_kevesh')[1][2]-17.5)<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'silver table: turned legs and frame, matte silver (not stainless); both tables keep 2x1x1.5',len(_s.data.vertices),'| Shekalim 6,4 (form: model assumption)')
+if bpy.data.objects.get('tavla_shayish') is not None and bpy.context.scene.get('model_version') not in ('v55','v56','v57','v58','v59','v60'):
+    _t=bpy.data.objects['tavla_shayish']; ok=_t.get('identity')=='tavla_shitin' and 'שקלים ו,ד' in _t.get('not','') and 'מידות ג,ג' in _t.get('source',''); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'tavla_shayish is the shitin slab (Middot 3,3), not the marble table west of the kevesh (Shekalim 6,4)','| Middot 3,3; Shekalim 6,4 (T-703)')
+    from mathutils.bvhtree import BVHTree
+    _dg=bpy.context.evaluated_depsgraph_get(); _hit=[]
+    for _k in ('klonsaot_arez_S','klonsaot_arez_N'):
+        mn,mx=bb(_k); _a=BVHTree.FromObject(bpy.data.objects[_k],_dg)
+        for _wn in ('bayit__m_ffffff_0.00_0.60_tex','ulam__m_ffffff_0.00_0.60_tex'):
+            if _a.overlap(BVHTree.FromObject(bpy.data.objects[_wn],_dg)): _hit.append((_k,_wn))
+        ok=abs(mn[0]+125)<=0.06 and abs(mx[0]+114)<=0.06 and mn[0]>-125.0 and mx[0]<-114.0; fails+=not ok
+        print(('PASS' if ok else 'FAIL'),_k+' ends touch the heichal and ulam wall faces, not set into them',round(mn[0],3),round(mx[0],3),'| Middot 3,8; Tosafot Yom Tov "lo kvuim mamash ... be-lo binyan" (T-709)')
+    ok=not _hit; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'klonsaot do not intersect the heichal/ulam walls (BVH)',_hit,'| Tosafot Yom Tov Middot 3,8 (T-709)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
