@@ -4305,6 +4305,62 @@
    "task": "T-983/T-1010",
    "verified_on": "2026-12-10 (לילה מה, סוכן ג; data/texts)",
    "quote": "ומשמע שהמשנה אינה חולקת עם הבריתא רק שהמשנה לא קמיירי רק על הדפוסים שהם אחר עשיית תמונתה"
+  },
+  "תוספתא יומא ב,ה": {
+   "url": "https://www.sefaria.org/Tosefta_Yoma.2.5",
+   "site": "ספריא (single_refs, Tosefta Yoma – וילנא, Public Domain)",
+   "task": "T-1013",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "של בית גרמו היו מסיקין את התנור מבחוץ והיא נירדית מבפנים"
+  },
+  "תמורה לד,א": {
+   "url": "https://www.sefaria.org/Temurah.34a",
+   "site": "ספריא (single_refs, William Davidson – CC-BY-NC)",
+   "task": "T-1013",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "״ושמו״ בנחת, ״ושמו״ כולו, ״ושמו״ שלא יפזר"
+  },
+  "רש\"י ירמיהו לא,מ": {
+   "url": "https://www.sefaria.org/Rashi_on_Jeremiah.31.40",
+   "site": "ספריא (single_refs, CC0)",
+   "task": "T-1013",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "מקום שפך הדשן שהיה חוץ לירושלים, יוסיפו על העיר ויכניסו כל זה לתוך חומותיה"
+  },
+  "תפארת ישראל (יכין) מידות ד,א": {
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1",
+   "site": "ספריא (data/texts, וילנא – Public Domain)",
+   "task": "T-1011",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "דמדאין הזהב נראה כשנפתחות, התורה חסה על ממון ישראל"
+  },
+  "זבחים יב,ה": {
+   "url": "https://www.sefaria.org/Mishnah_Zevachim.12.5",
+   "site": "ספריא (data/texts)",
+   "task": "T-1012",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "בזמן שהם נשרפין כמצותן, נשרפין בבית הדשן ומטמאין בגדים"
+  },
+  "זבחים יב,ו": {
+   "url": "https://www.sefaria.org/Mishnah_Zevachim.12.6",
+   "site": "ספריא (data/texts)",
+   "task": "T-1012",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "יצאו הראשונים חוץ לחומת העזרה והאחרונים לא יצאו, הראשונים מטמאין בגדים"
+  },
+  "רמב\"ם מעשה הקרבנות ז,ג": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.3",
+   "site": "ספריא (data/texts)",
+   "task": "T-1012",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "שלשה מקומות לשרפה. אחד בתוך העזרה"
+  },
+  "רמב\"ם מעשה הקרבנות ז,ד": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.4",
+   "site": "ספריא (data/texts)",
+   "task": "T-1012",
+   "verified_on": "2026-12-10 (לילה מו, סוכן ג; data/texts)",
+   "quote": "והמקום השלישי חוץ לירושלים והוא הנקרא בית הדשן"
   }
  },
  "not_verified": {

@@ -489,10 +489,12 @@ def verify_parshan(quote, ref, texts, quote_from=''):
 
 # T-755 (סוכן ג, לילה לו): מראי מקום שאין להם ספר מלא ב-data/texts אבל יש להם דף/סימן ב-single_refs.json
 # (טור אורח חיים מח ← Tur,_Orach_Chayim.48; עירובין מו,ב ← Eruvin.46b; בבא בתרא ג,ב ← Bava_Batra.3b)
-SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra'}
+SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra', 'תמורה': 'Temurah'}   # T-1013 (סוכן ג, לילה מו): תמורה לד,א
 # T-817 (סוכן ג, לילה מב): בית יוסף או"ח <סימן> ← Beit_Yosef,_Orach_Chayim.<n> (single_refs; הספר המלא נעצר בסימן לג)
 RX_BY = re.compile(r'בית\s+יוסף\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 RX_TUR = re.compile(r'טור\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
+# T-1013 (סוכן ג, לילה מו): תוספתא יומא (בספריא Tosefta_Yoma – וילנא, Public Domain; וגם "כיפורים") <פרק>[,<הלכה>] ← Tosefta_Yoma.<פרק>
+RX_TOSEFTA = re.compile(r'תוספתא\s+(?:יומא|כיפורים|כפורים|יום\s+הכיפורים)\s+(?:פרק\s+)?(?P<c>' + NUM + r')(?:\s*,\s*(?P<h>' + NUM + r'))?')
 RX_SDAF = re.compile(r'(?<![א-ת])(?P<book>' + '|'.join(SINGLE_BOOKS) + r')\s+(?P<d>' + NUM + r')\s*,\s*(?P<a>[אב])(?![א-ת])')
 
 
@@ -504,6 +506,9 @@ def single_target(ref, texts):
     m = RX_TUR.search(r)
     if m and gem(m.group('s')):
         return f"Tur,_Orach_Chayim.{gem(m.group('s'))}"
+    m = RX_TOSEFTA.search(r)
+    if m and gem(m.group('c')):
+        return f"Tosefta_Yoma.{gem(m.group('c'))}"
     m = RX_SDAF.search(r)
     if m and gem(m.group('d')):
         return f"{SINGLE_BOOKS[m.group('book')]}.{gem(m.group('d'))}{'a' if m.group('a') == 'א' else 'b'}"
@@ -538,6 +543,9 @@ def verify(quote, ref, texts, quote_from=''):
             if r1 and r1.get('status') in ('אומת', 'אומת (כתיב)'):
                 r1['note'] = 'אומת מול מראה המקום הראשון ברשימה'
                 return r1
+    # T-1013 (סוכן ג, לילה מו): "תוספתא יומא ב,ה" – לא משנת יומא; ישר ל-single_refs (Tosefta_Yoma.2)
+    if ref and RX_TOSEFTA.search(norm_ref_text(ref)):
+        return verify_single(quote, single_target(ref, texts), texts)
     targets = parse_ref(ref, texts)
     if targets == 'פרשן':
         return verify_parshan(quote, ref, texts, quote_from)

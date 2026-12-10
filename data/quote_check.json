@@ -146,7 +146,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1761,
+  "אומת": 1816,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 22,
@@ -155,7 +155,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 330,
+  "אומת": 345,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 22,
@@ -165,7 +165,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1171,
+   "אומת": 1218,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 22,
@@ -173,7 +173,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 590,
+   "אומת": 598,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -1951,6 +1951,296 @@
    }
   },
   {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא ד,יב",
+   "quote": "אל מקום טהור אל שפך הדשן ושרף אתו על עצים באש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.4.12",
+    "url": "https://www.sefaria.org/Leviticus.4.12?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ד,יב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא טז,כז",
+   "quote": "יוציא אל מחוץ למחנה ושרפו באש את ערתם ואת בשרם ואת פרשם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.16.27",
+    "url": "https://www.sefaria.org/Leviticus.16.27?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא טז,כז"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/2/quote_short",
+   "ref": "ויקרא טז,כח",
+   "quote": "והשרף אתם יכבס בגדיו ורחץ את בשרו במים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.16.28",
+    "url": "https://www.sefaria.org/Leviticus.16.28?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא טז,כח"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/3/quote_short",
+   "ref": "זבחים יב,ה",
+   "quote": "בזמן שהם נשרפין כמצותן, נשרפין בבית הדשן ומטמאין בגדים. ואם אינן נשרפין כמצותן, נשרפין בבית הבירה ואינם מטמאין בגדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.12.5",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.12.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים יב,ה"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/4/quote_short",
+   "ref": "זבחים יב,ו",
+   "quote": "יצאו הראשונים חוץ לחומת העזרה והאחרונים לא יצאו, הראשונים מטמאין בגדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.12.6",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.12.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים יב,ו"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/5/quote_short",
+   "ref": "זבחים יב,ו (ר' שמעון)",
+   "quote": "רבי שמעון אומר, אלו ואלו אינן מטמאין בגדים, עד שיצת האור ברבן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.12.6",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.12.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים יב,ו"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא ו,ז",
+   "quote": "קלען במקלעות, והוציאן לבית השרפה. ומאימתי מטמאין בגדים, משיצאו חוץ לחומת העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.6.7",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.6.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ו,ז"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/7/quote_short",
+   "ref": "זבחים קד,ב",
+   "quote": "מקום יש בהר הבית, ו״בירה״ שמו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.104b",
+    "url": "https://www.sefaria.org/Zevachim.104b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קד,ב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/8/quote_short",
+   "ref": "זבחים קד,ב",
+   "quote": "שלשה בית הדשנין הן: בית הדשן גדול היה בעזרה – ששם שורפין פסולי קדשי קדשים, ואימורי קדשים קלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.104b",
+    "url": "https://www.sefaria.org/Zevachim.104b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קד,ב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/9/quote_short",
+   "ref": "זבחים קד,ב",
+   "quote": "ובית הדשן אחר היה בהר הבית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.104b",
+    "url": "https://www.sefaria.org/Zevachim.104b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קד,ב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/10/quote_short",
+   "ref": "זבחים קד,ב (תני לוי)",
+   "quote": "ששם שורפין פרים הנשרפין ושעירים הנשרפין שאירע בהן פסול ביציאתן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.104b",
+    "url": "https://www.sefaria.org/Zevachim.104b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קד,ב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/11/quote_short",
+   "ref": "זבחים קו,א",
+   "quote": "היכן נשרפין? לצפון ירושלים, חוץ לשלש מחנות. רבי יוסי הגלילי אומר: אבית הדשן נשרפין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.106a",
+    "url": "https://www.sefaria.org/Zevachim.106a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קו,א"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/12/quote_short",
+   "ref": "ברטנורא זבחים יב,ה",
+   "quote": "ארע בהן פסול אחר יציאתן מן העזרה, נשרפין בבית הדשן שבהר הבית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Zevachim.12.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Zevachim.12.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/13/quote_short",
+   "ref": "ברטנורא זבחים יב,ה",
+   "quote": "נשרפין בבית הדשן. חוץ לשלש מחנות. ובבית עולמים, חוץ לירושלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Zevachim.12.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Zevachim.12.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/14/quote_short",
+   "ref": "ברטנורא זבחים יב,ו",
+   "quote": "ואין הלכה כרבי שמעון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Zevachim.12.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Zevachim.12.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/15/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ב",
+   "quote": "ומוציא שאריתן חוץ לעיר. ומנתחין אותן שם כנתחי העולה בעורן. ושורפין אותן שם בבית הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ב"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/16/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ג",
+   "quote": "שלשה מקומות לשרפה. אחד בתוך העזרה ובו שורפין פסולי המקדשין ואמורי קדשים קלים שנפסלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ג"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/17/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ד",
+   "quote": "והמקום השני בהר הבית ושמו בירה. ובו שורפין חטאות הנשרפות אם ארע בהן פסול אחר צאתן מן העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ד"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/18/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ד",
+   "quote": "והמקום השלישי חוץ לירושלים והוא הנקרא בית הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ד"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/19/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ה",
+   "quote": "ושרפת כל הנשרפין כשרה בזר ובלילה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ה"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/20/quote_short",
+   "ref": "רמב\"ם עבודת יום הכיפורים ג,ח",
+   "quote": "ובזמן קריאתו שורפין הפר והשעיר בבית הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם עבודת יום הכיפורים ג,ח"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/21/quote_short",
+   "ref": "משנה למלך מעשה הקרבנות ו,כא",
+   "quote": "במקום שהיו נותנין תרומת הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure.6.21",
+    "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure.6.21?lang=he",
+    "version": "Warsaw, 1881",
+    "parshan": "משנה למלך",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/beit_avtinas.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"ב, ויקהל, מאמר מא, פסקה ו (ריט.) – בתרגום העברי",
@@ -2348,6 +2638,45 @@
   {
    "file": "entries/beit_garmu.json",
    "path": "chain/12/quote_short",
+   "ref": "תוספתא יומא ב,ה",
+   "quote": "של בית גרמו היו מסיקין את התנור מבחוץ והיא נירדית מבפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosefta_Yoma.2",
+    "url": "https://www.sefaria.org/Tosefta_Yoma.2?lang=he",
+    "version": "Tosefta Yoma",
+    "matched_ref": "Tosefta_Yoma.2"
+   }
+  },
+  {
+   "file": "entries/beit_garmu.json",
+   "path": "chain/12/refs_verified/0/quote",
+   "ref": "תוספתא יומא ב,ה",
+   "quote": "של בית גרמו היו בקיאין במעשה לחם הפנים ולא רצו ללמד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosefta_Yoma.2",
+    "url": "https://www.sefaria.org/Tosefta_Yoma.2?lang=he",
+    "version": "Tosefta Yoma",
+    "matched_ref": "Tosefta_Yoma.2"
+   }
+  },
+  {
+   "file": "entries/beit_garmu.json",
+   "path": "chain/12/refs_verified/1/quote",
+   "ref": "תוספתא יומא ב,ה",
+   "quote": "שלא נמצאת פת נקייה ביד בניהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosefta_Yoma.2",
+    "url": "https://www.sefaria.org/Tosefta_Yoma.2?lang=he",
+    "version": "Tosefta Yoma",
+    "matched_ref": "Tosefta_Yoma.2"
+   }
+  },
+  {
+   "file": "entries/beit_garmu.json",
+   "path": "chain/13/quote_short",
    "ref": "רש\"י יומא לח,א",
    "quote": "לפי שלא יודעים לרדות מן התנור שלא יהא נשבר לפי שהוא עשוי כמין תיבה פרוצה",
    "result": {
@@ -2361,7 +2690,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/14/quote_short",
    "ref": "רש\"י יומא טו,ב",
    "quote": "של בית גרמו עושין שם מעשה לחם הפנים",
    "result": {
@@ -2375,7 +2704,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "ברטנורא מידות א,ו",
    "quote": "בית גרמו היו עושים לחם הפנים שם",
    "result": {
@@ -2389,7 +2718,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/16/quote_short",
    "ref": "ברטנורא יומא ג,יא",
    "quote": "לא קבלו חכמים את דבריהם",
    "result": {
@@ -2403,7 +2732,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "כלי המקדש ז,א",
    "quote": "חמשה עשר ממנין היו במקדש וכן ממנים לעולם",
    "result": {
@@ -2416,7 +2745,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "כלי המקדש ז,טו",
    "quote": "ואחד ממנה על כל אמני לחם הפנים והוא מתקן כל מלאכתו",
    "result": {
@@ -2429,7 +2758,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "תמידין ומוספין ה,ז",
    "quote": "לישתן ועריכתן בחוץ ואפיתן בפנים בעזרה כשאר המנחות",
    "result": {
@@ -2442,7 +2771,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "תמידין ומוספין ה,ח",
    "quote": "והשלישי שנותנין אותה בו כשרודה אותה מן התנור כדי שלא תתקלקל",
    "result": {
@@ -2455,7 +2784,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "בית הבחירה ה,י",
    "quote": "ודרומית מזרחית לשכת עושי לחם הפנים",
    "result": {
@@ -2468,7 +2797,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "תוספות יום טוב מידות א,ו",
    "quote": "אתיא כמ\"ד אפייתן בפנים",
    "result": {
@@ -2482,7 +2811,7 @@
   },
   {
    "file": "entries/beit_garmu.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "תפארת ישראל שקלים ה,א",
    "quote": "אומנות גדולה הי' באפייתה, שלא תשבר בשעת אפייתה, ושלא תתעפש",
    "result": {
@@ -4671,6 +5000,261 @@
     "url": "https://www.sefaria.org/Leviticus.5.9?lang=he",
     "version": "Miqra according to the Masorah",
     "matched_ref": "ויקרא ה,ט"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/0/quote_short",
+   "ref": "יחזקאל מא,כג",
+   "quote": "ושתים דלתות להיכל ולקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.41.23",
+    "url": "https://www.sefaria.org/Ezekiel.41.23?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מא,כג"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/1/quote_short",
+   "ref": "יחזקאל מא,כד",
+   "quote": "ושתים דלתות לדלתות שתים מוסבות דלתות שתים לדלת אחת ושתי דלתות לאחרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.41.24",
+    "url": "https://www.sefaria.org/Ezekiel.41.24?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מא,כד"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/2/quote_short",
+   "ref": "מידות ד,א",
+   "quote": "פתחו של היכל, גבהו עשרים אמה ורחבו עשר אמות. וארבע דלתות היו לו, שתים בפנים ושתים בחוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/3/quote_short",
+   "ref": "מידות ד,א",
+   "quote": "החיצונות נפתחות לתוך הפתח לכסות עביו של כתל, והפנימיות נפתחות לתוך הבית לכסות אחר הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/4/quote_short",
+   "ref": "מידות ד,א",
+   "quote": "שכל הבית טוח בזהב, חוץ מאחר הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/5/quote_short",
+   "ref": "מידות ד,א (ר' יהודה)",
+   "quote": "בתוך הפתח היו עומדות, וכמין אצטרמיטה היו, ונקפלות לאחוריהן, אלו שתי אמות ומחצה, ואלו שתי אמות ומחצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/6/quote_short",
+   "ref": "מידות ד,ב (ר' יהודה)",
+   "quote": "ופתח את החיצונות מבפנים ואת הפנימיות מבחוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,ב"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/7/quote_short",
+   "ref": "תמיד ג,ז",
+   "quote": "הגיע לשער הגדול, העביר את הנגר ואת הפותחות ופתחו. לא היה שוחט השוחט, עד ששומע קול שער הגדול שנפתח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.3.7",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ז"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/8/quote_short",
+   "ref": "מנחות פט,א",
+   "quote": "התורה חסה על ממונן של ישראל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.89a",
+    "url": "https://www.sefaria.org/Menachot.89a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות פט,א"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/9/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם מידות ד,א",
+   "quote": "כשיהיו לו ב' דלתות בכל דלת ה' אמות כשיפתחו ב' הדלתות לפנים יתכסה עובי הכותל וישאר ממנו אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/10/quote_short",
+   "ref": "רש\"י יחזקאל מא,כד",
+   "quote": "והפנימיות נפתחות לתוך הבית לכסות אחר הדלתות, שכל הבית היה טוח בזהב חוץ מאחר הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Ezekiel.41.24",
+    "url": "https://www.sefaria.org/Rashi_on_Ezekiel.41.24?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/11/quote_short",
+   "ref": "ברטנורא מידות ד,א",
+   "quote": "ולסוף אמה חיצונה של עבי הכתל היו הדלתות החיצונות אחד לימין הפתח ואחד לשמאלו, כל דלת מהן רחבה חמש אמות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/12/quote_short",
+   "ref": "ברטנורא מידות ד,א",
+   "quote": "ושם לא היה הכתל טוח בזהב כמו שאר הבית, לפי שלא היה נראה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/13/quote_short",
+   "ref": "ברטנורא מידות ד,ב",
+   "quote": "עד השער הגדול שבסוף עבי הכתל מבפנים, ופותחו ובא לו אל שער השני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.2",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.2?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/14/quote_short",
+   "ref": "רמב\"ם בית הבחירה ד,ו",
+   "quote": "ונכנס לתוך ההיכל ומהלך עד שער הגדול ופותחו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ו"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/15/quote_short",
+   "ref": "רמב\"ם בית הבחירה ד,ז",
+   "quote": "וארבע דלתות היו לו שתים בפנים ושתים בחוץ. החיצונות נפתחות לתוך הפתח לכסות עביו של כתל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ז"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/16/quote_short",
+   "ref": "תוספות יום טוב מידות ד,א",
+   "quote": "שנקפלות כמו שנקפלות הדלתות המחולקות. הרמב\"ם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/17/quote_short",
+   "ref": "תפארת ישראל (יכין) מידות ד,א",
+   "quote": "שהדלתות של זהב היו, וההיכל כולו מצופה זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/daltot_haheichal.json",
+   "path": "chain/18/quote_short",
+   "ref": "תפארת ישראל (יכין) מידות ד,א",
+   "quote": "דמדאין הזהב נראה כשנפתחות, התורה חסה על ממון ישראל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {
@@ -15066,6 +15650,20 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
+   "path": "chain/3/refs_verified/0/quote",
+   "ref": "רש\"י ירמיהו לא,מ",
+   "quote": "מקום שפך הדשן שהיה חוץ לירושלים, יוסיפו על העיר ויכניסו כל זה לתוך חומותיה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Jeremiah.31.40",
+    "url": "https://www.sefaria.org/Rashi_on_Jeremiah.31.40?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shefech_hadeshen.json",
    "path": "chain/4/quote_short",
    "ref": "תמיד ב,ב",
    "quote": "מימיו לא נתעצל הכהן מלהוציא את הדשן",
@@ -15184,6 +15782,32 @@
   {
    "file": "entries/shefech_hadeshen.json",
    "path": "chain/13/quote_short",
+   "ref": "תמורה לד,א",
+   "quote": "״ושמו״ בנחת, ״ושמו״ כולו, ״ושמו״ שלא יפזר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Temurah.34a",
+    "url": "https://www.sefaria.org/Temurah.34a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "Temurah.34a"
+   }
+  },
+  {
+   "file": "entries/shefech_hadeshen.json",
+   "path": "chain/13/refs_verified/0/quote",
+   "ref": "תמורה לד,א",
+   "quote": "כי תניא הא מתניתא בתרומת הדשן תניא, דלעולם אסור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Temurah.34a",
+    "url": "https://www.sefaria.org/Temurah.34a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "Temurah.34a"
+   }
+  },
+  {
+   "file": "entries/shefech_hadeshen.json",
+   "path": "chain/14/quote_short",
    "ref": "רש\"י ויקרא ד,יב",
    "quote": "מקום ששופכין בו הדשן המסלק מן המזבח",
    "result": {
@@ -15197,7 +15821,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "רש\"י ויקרא ו,ד",
    "quote": "ואין זה חובה לכל יום, אבל התרומה חובה בכל יום",
    "result": {
@@ -15211,7 +15835,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/16/quote_short",
    "ref": "פירוש המשניות לרמב\"ם תמיד ב,ב",
    "quote": "ומוציאין אל שפך הדשן עד שמבערין האפר מן המזבח",
    "result": {
@@ -15225,7 +15849,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "תמידין ומוספין ב,יד",
    "quote": "כל מי שירצה מן הכהנים ממלא מן הדשן שהורידו למטה ומוציא חוץ לעיר לשפך הדשן",
    "result": {
@@ -15238,7 +15862,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "תמידין ומוספין ב,טו",
    "quote": "ואף על פי שאין הוצאתו לחוץ עבודה. אין בעלי מומין מוציאין אותו",
    "result": {
@@ -15251,7 +15875,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "תמידין ומוספין ב,טו",
    "quote": "מניחין אותו במקום שאין הרוחות מנשבות בו בחזקה. ולא חזירים גורפים אותו",
    "result": {
@@ -15264,7 +15888,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "מעשה הקרבנות ז,ד",
    "quote": "והמקום השלישי חוץ לירושלים והוא הנקרא בית הדשן",
    "result": {
@@ -15277,7 +15901,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "לחם משנה תמידין ומוספין ב,יד",
    "quote": "הוצאת הדשן קרי רבינו אחר שהוא למטה ונוטלו משם ומוציאו חוץ למחנה",
    "result": {
@@ -15291,7 +15915,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "כסף משנה תמידין ומוספין ב,טו",
    "quote": "כתב הראב\"ד ושמו שיניחנו בנחת. א\"א זה לא נאמר אלא על תרומת הדשן",
    "result": {
@@ -15305,7 +15929,7 @@
   },
   {
    "file": "entries/shefech_hadeshen.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "כסף משנה תמידין ומוספין ב,טו",
    "quote": "ופסק כת\"ק אליבא דר' יוחנן",
    "result": {
@@ -27029,6 +27653,112 @@
     "version": "Four commentaries on Rashi. Warsaw, 1862",
     "parshan": "רא\"ם (מזרחי)",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספתא יומא ב,ה/quote",
+   "ref": "תוספתא יומא ב,ה",
+   "quote": "של בית גרמו היו מסיקין את התנור מבחוץ והיא נירדית מבפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosefta_Yoma.2",
+    "url": "https://www.sefaria.org/Tosefta_Yoma.2?lang=he",
+    "version": "Tosefta Yoma",
+    "matched_ref": "Tosefta_Yoma.2"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמורה לד,א/quote",
+   "ref": "תמורה לד,א",
+   "quote": "״ושמו״ בנחת, ״ושמו״ כולו, ״ושמו״ שלא יפזר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Temurah.34a",
+    "url": "https://www.sefaria.org/Temurah.34a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "Temurah.34a"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י ירמיהו לא,מ/quote",
+   "ref": "רש\"י ירמיהו לא,מ",
+   "quote": "מקום שפך הדשן שהיה חוץ לירושלים, יוסיפו על העיר ויכניסו כל זה לתוך חומותיה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Jeremiah.31.40",
+    "url": "https://www.sefaria.org/Rashi_on_Jeremiah.31.40?lang=he",
+    "version": "Sefaria Vocalized Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) מידות ד,א/quote",
+   "ref": "תפארת ישראל (יכין) מידות ד,א",
+   "quote": "דמדאין הזהב נראה כשנפתחות, התורה חסה על ממון ישראל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים יב,ה/quote",
+   "ref": "זבחים יב,ה",
+   "quote": "בזמן שהם נשרפין כמצותן, נשרפין בבית הדשן ומטמאין בגדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.12.5",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.12.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים יב,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים יב,ו/quote",
+   "ref": "זבחים יב,ו",
+   "quote": "יצאו הראשונים חוץ לחומת העזרה והאחרונים לא יצאו, הראשונים מטמאין בגדים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.12.6",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.12.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים יב,ו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם מעשה הקרבנות ז,ג/quote",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ג",
+   "quote": "שלשה מקומות לשרפה. אחד בתוך העזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם מעשה הקרבנות ז,ד/quote",
+   "ref": "רמב\"ם מעשה הקרבנות ז,ד",
+   "quote": "והמקום השלישי חוץ לירושלים והוא הנקרא בית הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.7.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ז,ד"
    }
   }
  ]
