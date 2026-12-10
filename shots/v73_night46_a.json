@@ -1,0 +1,264 @@
+[
+ {
+  "name": "V73_goref_layla_a",
+  "loc": [
+   -72.6,
+   24.8,
+   28.4
+  ],
+  "target": [
+   -70.6,
+   33.5,
+   26.0
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "world_scale": 1.0,
+  "exposure": 0.3,
+  "lights": true,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v73 (סוכן א, לילה מו) T-1024/T-1000: הגורף אל הפסכתר בלילה – לפני עלות השחר, לאור המערכה (בלי אבוקה); ההמון מוסתר (hide_at_night). נוסח א, ws 1.0 חשיפה 0.3. תמיד א,ד; ב,ב; ה,ה; רמב\"ם תמידין ומוספין ב,יג"
+ },
+ {
+  "name": "V73_goref_layla_a2",
+  "loc": [
+   -72.6,
+   24.8,
+   28.4
+  ],
+  "target": [
+   -70.6,
+   33.5,
+   26.0
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "world_scale": 1.4,
+  "exposure": 1.0,
+  "lights": true,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v73 (סוכן א, לילה מו) T-1024/T-1000: הגורף אל הפסכתר בלילה – לפני עלות השחר, לאור המערכה (בלי אבוקה); ההמון מוסתר (hide_at_night). נוסח א, ws 1.4 חשיפה 1.0. תמיד א,ד; ב,ב; ה,ה; רמב\"ם תמידין ומוספין ב,יג"
+ },
+ {
+  "name": "V73_goref_layla_b",
+  "loc": [
+   -75.8,
+   27.0,
+   29.2
+  ],
+  "target": [
+   -70.8,
+   33.6,
+   26.0
+  ],
+  "lens": 28,
+  "scene_time": "night",
+  "world_scale": 1.0,
+  "exposure": 0.3,
+  "lights": true,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 150
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v73 (סוכן א, לילה מו) T-1024/T-1000: הגורף אל הפסכתר בלילה – לפני עלות השחר, לאור המערכה (בלי אבוקה); ההמון מוסתר (hide_at_night). נוסח ב – הכהן מסובב 150° כדי שהמגריפה תיראה. תמיד א,ד; ב,ב; ה,ה; רמב\"ם תמידין ומוספין ב,יג"
+ },
+ {
+  "name": "V73_goref_layla_b2",
+  "loc": [
+   -75.8,
+   27.0,
+   29.2
+  ],
+  "target": [
+   -70.8,
+   33.6,
+   26.0
+  ],
+  "lens": 28,
+  "scene_time": "night",
+  "world_scale": 1.4,
+  "exposure": 1.0,
+  "lights": true,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 150
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v73 (סוכן א, לילה מו) T-1024/T-1000: הגורף אל הפסכתר בלילה – לפני עלות השחר, לאור המערכה (בלי אבוקה); ההמון מוסתר (hide_at_night). נוסח ב, ws 1.4 חשיפה 1.0. תמיד א,ד; ב,ב; ה,ה; רמב\"ם תמידין ומוספין ב,יג"
+ },
+ {
+  "name": "V73_snifin_mizrach_a",
+  "loc": [
+   -157.6,
+   52.5,
+   24.75
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.35
+  ],
+  "lens": 35,
+  "frame": 10801,
+  "exposure": -3.5,
+  "lamps_state": "7of7",
+  "interior": true,
+  "clip_start": 0.03,
+  "depth": true,
+  "model_min": "v72",
+  "station": "heichal",
+  "note": "v73 (סוכן א, לילה מו) T-1002: מבט ממזרח לאורך השולחן – ראשי הקנים נחים בפיצולים (ברטנורא מנחות יא,ו; רש\"י מנחות צד,ב; רמב\"ם בית הבחירה ג,יד)"
+ },
+ {
+  "name": "V73_snifin_mizrach_b",
+  "loc": [
+   -158.0,
+   53.9,
+   25.3
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.4
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -3.5,
+  "lamps_state": "7of7",
+  "interior": true,
+  "clip_start": 0.03,
+  "depth": true,
+  "model_min": "v72",
+  "station": "heichal",
+  "note": "v73 (סוכן א, לילה מו) T-1002: מבט ממזרח לאורך השולחן – ראשי הקנים נחים בפיצולים (ברטנורא מנחות יא,ו; רש\"י מנחות צד,ב; רמב\"ם בית הבחירה ג,יד)"
+ },
+ {
+  "name": "V73_shaar_gadol_a",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "lamps_state": "before",
+  "interior": true,
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "ulam",
+  "note": "v73 (סוכן א, לילה מו) T-1004: שער ההיכל הגדול פתוח (20×10, ארבע דלתות נפתחות מערבה – מידות ד,א; בית הבחירה ד,ז; decision_t992) – לחלון מלא של קול השער (תמיד ג,ז–ח)"
+ },
+ {
+  "name": "V73_shaar_gadol_b",
+  "loc": [
+   -112.0,
+   45.0,
+   23.6
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "lamps_state": "before",
+  "interior": true,
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "ulam",
+  "note": "v73 (סוכן א, לילה מו) T-1004: שער ההיכל הגדול פתוח (20×10, ארבע דלתות נפתחות מערבה – מידות ד,א; בית הבחירה ד,ז; decision_t992) – לחלון מלא של קול השער (תמיד ג,ז–ח)"
+ },
+ {
+  "name": "V73_shaar_gadol_c",
+  "loc": [
+   -95.0,
+   45.0,
+   25.0
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   34.0
+  ],
+  "lens": 24,
+  "scene_time": "dawn",
+  "lamps_state": "before",
+  "interior": false,
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "ulam",
+  "note": "v73 (סוכן א, לילה מו) T-1004: שער ההיכל הגדול פתוח (20×10, ארבע דלתות נפתחות מערבה – מידות ד,א; בית הבחירה ד,ז; decision_t992) – לחלון מלא של קול השער (תמיד ג,ז–ח)"
+ }
+]
