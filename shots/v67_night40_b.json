@@ -1,0 +1,181 @@
+[
+{
+"name": "V67_tale_karov_b",
+"loc": [
+-84.55,
+67.75,
+16.95
+],
+"target": [
+-82.8,
+69.75,
+16.38
+],
+"lens": 42,
+"scene_time": "morning",
+"station": "shechita",
+"hide": [
+"kohen_12_",
+"kohen_ochez_tamid_",
+"kohen_shochet_tamid"
+],
+"note": "v67 T-833: הטלה העקוד בתקריב – צמר, ראש וצוואר, רגליים דקות; ראשו לדרום ופניו למערב; בלי כפיתה, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין א,ט) | _b: האוחזים מוסתרים בתקריב (בריצה 48484518185 הגלימות הסתירו), אוזניים שמוטות",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_tale_tzad_b",
+"loc": [
+-85.6,
+72.9,
+18.3
+],
+"target": [
+-82.9,
+69.8,
+16.35
+],
+"lens": 40,
+"scene_time": "morning",
+"station": "shechita",
+"hide": [
+"kohen_12_",
+"kohen_ochez_tamid_",
+"kohen_shochet_tamid"
+],
+"note": "v67 T-833: הטלה מצפון-מערב – הגוף בצמר והרגליים העקודות, יד ורגל סמוכות (תמיד ד,א \"מעקדין\") | _b: האוחזים מוסתרים (בריצה 48484518185 הפריים כולו גלימה)",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_chatach_taim_b",
+"loc": [
+-150.0,
+-10.0,
+95.0
+],
+"target": [
+-168.0,
+40.0,
+24.0
+],
+"lens": 26,
+"scene_time": "noon",
+"cut": {
+"z": 30.5,
+"prefix": [
+"bayit__",
+"heichal",
+"dvir",
+"parochet",
+"archv",
+"menorah",
+"mzahav",
+"lechem",
+"levona",
+"bazichin",
+"gefen",
+"klonsaot",
+"ulam"
+]
+},
+"station": "ptichat_heichal",
+"note": "v67 T-830: חתך בקומה התחתונה – 38 התאים סביב ההיכל: 15 בצפון, 15 בדרום, 8 במערב; המסבה בצפון ובית הורדת המים בדרום (מידות ד,ג; ד,ז) | _b: חשיפה ‎-2.8 (בריצה 48484518185 שחור 12% – חללי הכתלים החתוכים)",
+"model_min": "v67",
+"depth": true,
+"exposure": -2.8
+},
+{
+"name": "V67_chatach_gagot_b",
+"loc": [
+-140.0,
+-15.0,
+110.0
+],
+"target": [
+-172.0,
+45.0,
+50.0
+],
+"lens": 26,
+"scene_time": "noon",
+"cut": {
+"z": 60.5,
+"prefix": [
+"bayit__",
+"heichal",
+"dvir",
+"parochet",
+"archv",
+"gefen",
+"klonsaot",
+"ulam"
+]
+},
+"station": "ptichat_heichal",
+"note": "v67 T-831: חתך מעל גגות התאים – המעבר מראש המסבה, במערב ובדרום, אל פתחה של עלייה (מידות ד,ה; M171) | _b: חשיפה ‎-2.8 (בריצה 48484518185 שחור 12% – חללי הכתלים החתוכים)",
+"model_min": "v67",
+"depth": true,
+"exposure": -2.8
+},
+{
+"name": "V67_mesiba_olah_b",
+"loc": [
+-131.9,
+73.5,
+24.6
+],
+"target": [
+-165.0,
+73.5,
+37.0
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: המסבה עולה מקרן מזרחית צפונית מערבה, באור עמום (מידות ד,ה \"ומסבה היתה עולה מקרן מזרחית צפונית לקרן צפונית מערבית\"); רוחב 3 (מידות ד,ז) | _b: אור רך יותר (300W, 1.2) ואור לאורך המהלך בדרום",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_gagot_maarav_b",
+"loc": [
+-202.5,
+73.0,
+56.6
+],
+"target": [
+-202.5,
+30.0,
+56.6
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: על גגות התאים שבמערב – \"הלך כל פני מערב עד שהוא מגיע לדרום\" (מידות ד,ה; M171) | _b: אור רך יותר (300W, 1.2) ואור לאורך המהלך בדרום",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_petach_aliya_b",
+"loc": [
+-199.0,
+24.5,
+58.6
+],
+"target": [
+-156.0,
+25.6,
+69.0
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: בדרום, פניו למזרח, עולה אל פתחה של עלייה – \"שפתחה של עלייה פתוח לדרום\" (מידות ד,ה) | _b: אור רך יותר (300W, 1.2) ואור לאורך המהלך בדרום",
+"model_min": "v67",
+"depth": true
+}
+]
