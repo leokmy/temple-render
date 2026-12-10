@@ -40,6 +40,8 @@
   T-759/T-764/T-766/T-784 (הממציא, לילה לו): --lamp_heads (הדלקת נר שכבוי במקור, lamps7); --cloth_fire לפי מפת העומק
     (--cloth_fire_flat לביטול); --cloth_gait (בד בקצב הצעד); --fx fire_shadow [--shadow_amp --shadow_mode] (tools/fire_shadow.py);
   T-787 (לילה לז): עם --torch_path הצל החי יוצא מן האבוקות הנעות (--shadow_src auto|fire|torch).
+  T-807 (לילה לח): --torch_path pole=x:y:floor_y – אבוקה נעוצה במוט (בלי נושא; צל כפול לכל כהן; האור מן התמונה).
+  T-765 (לילה לח): smoke_column + breath + cloth_fire → rep['smoke_wind'] – אין רוח בבד שסותרת את עמוד העשן.
   T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
       בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
 """
@@ -855,8 +857,14 @@ def walk_path(x, y, dur, vx=0.0, vy=0.0, gait_hz=1.7, bob=0.004, sway=0.003, dt=
 
 
 def parse_torch_spec(spec, dur):
-    """'t:x:y[:d];...' (T-537) או 'walk=x:y[:vx:vy[:hz[:bob]]]' (T-542). מחזיר dict(path, steps|None)."""
+    """'t:x:y[:d];...' (T-537) או 'walk=x:y[:vx:vy[:hz[:bob]]]' (T-542) או 'pole=x:y:floor_y[:d]' (T-807: אבוקה נעוצה
+    במוט – נייחת, ובסיס המוט על הרצפה ב-floor_y; לצל: אין נושא, כל כהן מקבל צל מכל אבוקה). מחזיר dict(path, steps|None[, floor])."""
     s = (spec or '').strip()
+    if s.startswith('pole='):
+        v = [float(a) for a in s[5:].split(':') if a != '']
+        if len(v) < 3: raise ValueError('pole=: נדרש x:y:floor_y')
+        if not v[2] > v[1]: raise ValueError('pole=: בסיס המוט (floor_y) חייב להיות מתחת לאבוקה')
+        return dict(path=[(0.0, v[0], v[1], v[3] if len(v) > 3 else None)], steps=None, floor=v[2], pole=True)
     if s.startswith('walk='):
         v = [float(a) for a in s[5:].split(':') if a != '']
         if len(v) < 2: raise ValueError('walk=: נדרש x:y')
@@ -1306,7 +1314,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             def _tfn(ts_, _t=tqs_):
                 return [torch_at(tq['path'], ts_, w, h, disp)[:2] for tq in _t]
             g_hzs = [float(tq.get('gait_hz', 0.0) or 0.0) for tq in tqs_]; g_hz = max(g_hzs + [0.0])
-            sh_st = _fs.setup_torch(breath_boxes, breath_kmask, (h, w), _tfn, shadow_amp, g_hz)
+            fls_ = [tq['floor'] * h if tq.get('floor') is not None else None for tq in tqs_]   # T-807: אבוקות על מוטות
+            sh_st = _fs.setup_torch(breath_boxes, breath_kmask, (h, w), _tfn, shadow_amp, g_hz, floors=fls_)
             if sh_st is None:
                 rep['shadow_skipped'] = 'לא נמצאו אבוקות או דמויות'
             else:
@@ -1316,7 +1325,11 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                            shadow_carriers={str(k): v for k, v in sh_st['carrier'].items()},
                            shadow_anchor_px=round(_fs.anchor_px(sh_st, 0.0, seed), 2), shadow_on_figure=0.0,
                            shadow_live=0.0, shadow_mode=shadow_mode, shadow_amp=shadow_amp, shadow_away_min=1.0,
-                           shadow_away_n=0, shadow_gait_hz=None, shadow_gait_need=[round(v_, 3) for v_ in g_hzs] if g_hz > 0 else None)
+                           shadow_away_n=0, shadow_gait_hz=None, shadow_gait_need=[round(v_, 3) for v_ in g_hzs] if g_hz > 0 else None,
+                           shadow_poles=sum(1 for v_ in fls_ if v_ is not None))
+                if rep['shadow_poles'] >= 2:     # T-807: כל כהן – צל מכל אבוקה (צל כפול)
+                    nd_, nl_, cs_ = _fs.double_shadows(sh_st, 0.0, seed)
+                    rep.update(shadow_double_figs=nd_, shadow_double_need=nl_, shadow_double_counts=cs_)
                 sh_sum = None; sh_sq = None; sh_n = 0; sh_mean_abs = []; sh_gait = [[] for _ in tqs_]
         elif 'fire' not in fx:
             rep['shadow_skipped'] = 'אין fire בשוט (היכל/נר) – בלי צל אש'
@@ -1340,7 +1353,11 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     br_ch = 6 + len(fl_maps) + len(follow)
     W = Warper(w, h)
     mts = []
-    if torches:                      # T-537: אבוקות נעות
+    # T-807: אבוקות על מוטות בלבד – הלהבות כבר בתמונה ו-firelight מאיר מהן; אור נוסף מן המסלול היה מכפיל את האור (ו"שופך"
+    # אותו על הכהן הסמוך למוט). לכן כאן הן משמשות לצל בלבד. בשילוב עם אבוקה ביד – כולן מאירות (שמירת סדר האינדקסים).
+    if torches and all(isinstance(tq, dict) and tq.get('pole') for tq in torches):
+        rep['torch_light'] = 'pole_shadow_only'
+    elif torches:                    # T-537: אבוקות נעות
         for i_, tq in enumerate(torches):
             tq = tq if isinstance(tq, dict) else dict(path=tq)
             mts.append(MovingTorch(tq['path'], w, h, disp, fps, rel=float(tq.get('rel', 1.0)), seed=seed + i_))
@@ -1381,6 +1398,9 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             col_w = float(np.clip(0.22 * fw, 0.008 * w, 0.04 * w))
             rep['smoke_column'] = dict(x=round(col_src[0], 1), y=round(col_src[1], 1), width=round(col_w, 1))
             if pillar_alias: rep['pillar'] = dict(x=round(col_src[0] / w, 3), top=round(col_src[1] / h, 3), alias='smoke_column')
+            if rep.get('cloth_fire_push') and breath_boxes and not rep.get('cloth_fire_skipped'):   # T-765: אין רוח שסותרת את העמוד
+                import cloth_breath as _cbw
+                rep['smoke_wind'] = _cbw.smoke_wind(rep['cloth_fire_push'], breath_boxes, col_src[0])
         rep['smoke_tilt_max'] = 0.0
     hs = None
     if 'heat' in fx:
@@ -1881,6 +1901,12 @@ def main(argv=None):
                 print('אוויר חם לפי עומק (T-764): דו-ממדי %s → תלת-ממדי %s; disparity דמויות %s, אש %s' % (
                     rep['cloth_fire_push_2d'], rep.get('cloth_fire_push'), rep.get('cloth_fire_fig_disp'),
                     rep.get('cloth_fire_fire_disp')))
+    if rep.get('smoke_wind'):        # T-765
+        sw_ = rep['smoke_wind']
+        import cloth_breath as _cbw
+        print('עמוד העשן והבד (T-765): נדחפות אל העמוד %s, דעיכה הפוכה %s, רוח משותפת %.3f (סף %.2f, %d זוגות)' % (
+            sw_['side_bad'], sw_['decay_bad'], sw_['wind'], _cbw.WIND_COMMON_MAX, sw_['pairs']))
+        if not sw_['ok']: fails.append('הבד מראה רוח שסותרת את עמוד העשן שעולה ישר (T-765)')
     if 'fire_shadow' in fx:      # T-784
         import fire_shadow as _fs
         if rep.get('shadow_skipped'):
@@ -1898,6 +1924,11 @@ def main(argv=None):
                       _fs.AWAY_MIN, rep.get('shadow_away_n'), rep.get('shadow_gait_hz'), rep.get('shadow_gait_need')))
                 if rep.get('shadow_away_n', 0) and rep.get('shadow_away_min', 1) < _fs.AWAY_MIN:
                     fails.append('הצל פונה אל האבוקה ולא הרחק ממנה (T-787)')
+                if rep.get('shadow_poles', 0) >= 2:   # T-807
+                    print('אבוקות על מוטות (T-807): %s אבוקות, דמויות עם צל כפול %s/%s (צלים לכל דמות %s)' % (
+                        rep['shadow_poles'], rep.get('shadow_double_figs'), rep.get('shadow_double_need'), rep.get('shadow_double_counts')))
+                    if rep.get('shadow_double_figs', 0) < rep.get('shadow_double_need', 0):
+                        fails.append('לא כל כהן מטיל צל מכל אחת מן האבוקות שעל המוטות (T-807)')
                 if rep.get('shadow_gait_need') and rep.get('shadow_gait_hz') and \
                         not all(_fs.gait_ok(p_, n_) for p_, n_ in zip(rep['shadow_gait_hz'], rep['shadow_gait_need'])):
                     fails.append('אורך הצל אינו בקצב הצעד (T-787)')
@@ -1939,7 +1970,9 @@ def main(argv=None):
             rep['firelight_protect_hf'], FIRELIGHT_PROTECT_HF))
         if rep['firelight_expo_max'] > A.firelight_expo_max: fails.append('אור האש משנה את חשיפת הפריים כולו (%.3f)' % rep['firelight_expo_max'])
         if rep['firelight_protect_hf'] > FIRELIGHT_PROTECT_HF: fails.append('אור האש יצר קצוות על האזור המוגן (%.4f)' % rep['firelight_protect_hf'])
-    if A.torch_path:                 # T-537
+    if A.torch_path and rep.get('torch_light') == 'pole_shadow_only':   # T-807
+        print('אבוקות על מוטות: %d – האור מן הלהבות שבתמונה (firelight), המסלול משמש לצל בלבד' % len(A.torch_path))
+    elif A.torch_path:               # T-537
         print('אבוקה נעה: %d, עוצמה %.3f, מרכז האור מן האבוקה ≤ %.3f מן הרוחב (%d פריימים, סף %.2f), על הכהן הנושא ×%.2f (סף %.2f), '
               'הלהבה נראית ב-%d פריימים, בהירות ממוצעת ±%.3f' % (
                   len(A.torch_path), rep['torch_amp'], rep['torch_track_err_max'], rep['torch_track_n'], A.torch_track_max,

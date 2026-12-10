@@ -53,6 +53,10 @@ TORCH_REACH = 0.45  # מעבר למרחק הזה (שבר מן הרוחב) האב
 TORCH_CARRIER_MIN = 0.12  # נושא האבוקה: אם האבוקה כמעט מעל רגליו (מרחק < שבר זה מגובהו) – בלי צל (אין כיוון מוגדר)
 AWAY_MIN = 0.5      # FAIL: קוסינוס בין כיוון הצל לכיוון "הרחק מן האבוקה" – נמוך מזה
 TORCH_MOD_GAIN = 0.4  # במקור נע קצה הצל עובר מרחק גדול – ההפרש קטן יותר, כדי שיישאר בתחום הלינארי של ה-tanh (ממוצע אפס)
+POLE_REACH = 0.85   # T-807: אבוקה נעוצה במוט מאירה את כל העזרה הקטנה שסביבה (מעבר לזה – אין צל נראה)
+POLE_MOD_GAIN = 0.8 # T-807: אבוקות נייחות – רק ההבהוב מזיז את הצל (תנודה קטנה), ולכן ההפרש גדול יותר מן הנעה
+DOUBLE_MIN = 0.05   # T-807: צל "נראה" ממקור אחד – עוצמה מרבית מעל זה
+DOUBLE_SEP_DEG = 25.0  # T-807: שני צלים נחשבים נפרדים רק אם כיווניהם (על הרצפה) רחוקים זה מזה ביותר מזה
 GAIT_TOL = 0.25     # FAIL: התדר השלט של אורך הצל רחוק מקצב הצעד (או מחציו – הטלטול הצדדי) ביותר מזה (הרץ)
 
 
@@ -189,7 +193,7 @@ def delta(st, ts, dur, seed=1, mode='mod'):
     """שדה הכפל לבהירות (H,W): 1 − שינוי. mod – S(t) − S̄ (ממוצע אפס); cast – גם הצל הממוצע עצמו."""
     S_t = map_at(st, ts, seed)
     Sm = mean_map(st, dur, seed)
-    d = (MOD_GAIN if st.get('torch_fn') is None else TORCH_MOD_GAIN) * (S_t - Sm) * DARK
+    d = (MOD_GAIN if st.get('torch_fn') is None else st.get('mod_gain', TORCH_MOD_GAIN)) * (S_t - Sm) * DARK
     if mode == 'cast': d = d + Sm * DARK
     if st.get('torch_fn') is None:
         d = d * st['amp'] * (1 - st['figm'])                       # לא על הדמות עצמה
@@ -232,8 +236,10 @@ def shadow_dir(st):
 # הנקודה שמתחת לאבוקה – כפות רגלי הנושא (התיבה הקרובה אופקית שהאבוקה בגובהה או מעל ראשה); בלי נושא – TORCH_HOLD.
 # הנושא עצמו: אם האבוקה כמעט מעליו – בלי צל (אין כיוון), אחרת צל קצר לצד השני.
 
-def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0):
-    """gait_hz – מספר, או רשימה לכל אבוקה (שתי הכיתות יכולות ללכת בקצב שונה)."""
+def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0, floors=None):
+    """gait_hz – מספר, או רשימה לכל אבוקה (שתי הכיתות יכולות ללכת בקצב שונה).
+    floors (T-807) – רשימה לכל אבוקה: y (פיקסלים) של נקודת הרצפה שמתחתיה (בסיס המוט), או None לאבוקה ביד. אבוקה עם
+    floor אינה ביד אף אחד (אין נושא), גובהה נמדד מבסיס המוט, והיא מאירה עד POLE_REACH."""
     """הכנה לשוט עם אבוקות נעות. torch_fn(ts) → רשימת (x, y) בפיקסלי המקור לכל אבוקה (למשל torch_at של כל מסלול)."""
     figs = figures(boxes, kmask, shape)
     if not figs or torch_fn is None: return None
@@ -244,9 +250,14 @@ def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0):
     for g in figs: figm = np.maximum(figm, g['m']); g['str'] = 1.0
     figm = cv2.dilate(figm, np.ones((5, 5), np.uint8))
     st = dict(fire=tuple(float(v) for v in pts0[0]), figs=figs, figm=figm, amp=amp, shape=(H, W), mean=None,
-              torch_fn=torch_fn, gait_hz=gait_hz, carrier={}, raw_mean={})
+              torch_fn=torch_fn, gait_hz=gait_hz, carrier={}, raw_mean={},
+              floors=list(floors) if floors else [None] * len(pts0))
+    st['floors'] += [None] * (len(pts0) - len(st['floors']))
+    st['mod_gain'] = POLE_MOD_GAIN if all(v is not None for v in st['floors']) else TORCH_MOD_GAIN
     # הנושא של כל אבוקה ונקודת הרצפה שמתחתיה – לפי מקומה בתחילת השוט (הנושא אינו מתחלף באמצע)
     for li, (x, y) in enumerate(pts0):
+        if st['floors'][li] is not None:      # T-807: אבוקה על מוט – אין נושא (גם אם המוט סמוך לכהן)
+            st['carrier'][li] = None; continue
         best, bd = None, 1e9
         for gi, g in enumerate(figs):
             x0, y0, x1, y1 = g['box']
@@ -275,11 +286,16 @@ def torch_lights(st, ts, seed=1, raw_only=False):
     out = []
     for li, (x, y) in enumerate(st['torch_fn'](ts)):
         ci = st['carrier'].get(li)
-        if ci is not None:
+        fls = st.get('floors') or []; fl = fls[li] if li < len(fls) else None
+        if fl is not None:                    # T-807: בסיס המוט – גובה האבוקה בגבהי הדמות שעומדת באותו עומק (רגליה הקרובות ל-fl)
+            gref = min(st['figs'], key=lambda g_: abs(g_['feet'][1] - fl))
+            fy = float(fl); hl = (fy - y) / max(gref['h'], 1.0)
+        elif ci is not None:
             fy = st['figs'][ci]['feet'][1]; hl = (fy - y) / st['figs'][ci]['h']
         else:
             fy = y + TORCH_HOLD * st.get('h_med', 100.0); hl = TORCH_HOLD
-        lt = dict(i=li, x=float(x), y=float(y), floor_y=float(fy), hl=float(hl), carrier=ci, flick=0.0, sway=0.0)
+        lt = dict(i=li, x=float(x), y=float(y), floor_y=float(fy), hl=float(hl), carrier=ci, flick=0.0, sway=0.0,
+                  reach=POLE_REACH if fl is not None else TORCH_REACH, pole=fl is not None)
         if not raw_only:
             import still_to_motion as S
             f, j = S.firelight_flicker(ts, 11 + li, seed)
@@ -307,7 +323,7 @@ def _torch_raw(st, g, lt):
     if D < 1e-6: return 0.0, 0.0, 0.0, 0.0
     dn = D / max(g['h'], 1.0)                         # מרחק "בגבהי אדם"
     raw = dn / max(lt['hl'] - 1.0, 0.08)              # ≈ D/(Hl−h)
-    strength = float(np.clip(2.0 - 2.0 * (D / W) / TORCH_REACH, 0.0, 1.0))   # מלא עד חצי הטווח, ואפס בקצהו
+    strength = float(np.clip(2.0 - 2.0 * (D / W) / lt.get('reach', TORCH_REACH), 0.0, 1.0))   # מלא עד חצי הטווח, ואפס בקצהו
     return vx / D, vy / D, raw, strength
 
 
@@ -341,6 +357,24 @@ def away_cos(st, ts, seed=1):
         if ns < 1e-6 or na < 1e-6: continue
         worst = min(worst, (sx * ax + sy * ay) / (ns * na)); n += 1
     return worst, n
+
+
+def double_shadows(st, ts, seed=1):
+    """T-807: לכל דמות מוארת – כמה צלים נפרדים היא מטילה (ממקורות שונים, בכיוונים שונים על הרצפה ביותר מ-DOUBLE_SEP_DEG).
+    מחזיר (מספר הדמויות עם שני צלים לפחות, מספר הדמויות המוארות, רשימת הספירות)."""
+    _, parts = map_at(st, ts, seed, per_fig=True)
+    by = {}
+    for g, lt, sh in parts:
+        if lt is None or sh.max() < DOUBLE_MIN: continue
+        fx, fy = g['feet']
+        by.setdefault(id(g), []).append(math.atan2((fy - lt['floor_y']) / FLOOR_SQUASH, fx - lt['x']))
+    counts = []
+    for gi in st.get('lit_figs', []):
+        angs = by.get(id(st['figs'][gi]), [])
+        sep = [a for k_, a in enumerate(angs)
+               if all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) > math.radians(DOUBLE_SEP_DEG) for b in angs[:k_])]
+        counts.append(len(sep))
+    return sum(1 for c in counts if c >= 2), len(counts), counts
 
 
 def gait_len(st, li=None):

@@ -268,3 +268,39 @@ def peak_hz(series, fps, fmin=0.15):
     sp = (np.abs(np.fft.rfft(x, n, axis=0)) ** 2).sum(axis=1); fr = np.fft.rfftfreq(n, 1.0 / fps)
     sp[fr < fmin] = 0
     return float(fr[int(np.argmax(sp))])
+
+# ---------------------------------------------------------------- T-765 (הממציא, לילה לח): אין "רוח" שסותרת את עמוד העשן
+# "לא נצחה הרוח את עמוד העשן" (אבות ה,ה; יומא כא,ב): העשן עולה ישר, ולכן בד הכהנים אסור שיראה רוח כללית לצד אחד. התנועה
+# האופקית היחידה בבד היא האוויר החם מן המערכה (fire_push) – היא חייבת להיות "הרחק מן העמוד" לכל דמות, לדעוך עם המרחק ממנו,
+# ובשתי דמויות משני צדי העמוד במרחק דומה – סימנים מנוגדים ובגודל דומה (רכיב משותף ≈ 0).
+WIND_MIN = 0.05        # דחיפה קטנה מזה – אינה נבדקת (אין תנועה נראית)
+WIND_DECAY_TOL = 0.05  # דמות רחוקה יותר מאותו צד – דחיפתה לא תעלה על הקרובה ביותר מזה
+WIND_PAIR_RATIO = 1.3  # זוג משני הצדדים "במרחק דומה" – יחס המרחקים עד זה
+WIND_COMMON_MAX = 0.35 # FAIL: הרכיב המשותף (רוח) בזוג כזה – מעל שבר זה מגודל הדחיפה הממוצע
+
+
+def smoke_wind(push, boxes, col_x, fig_dist=None):
+    """push – דחיפה לכל דמות (fire_push), boxes – תיבות (פיקסלים), col_x – x של עמוד העשן (פיקסלים).
+    fig_dist (רשות) – מרחק לכל דמות (למשל תלת-ממדי); ברירת המחדל: |cx − col_x|.
+    מחזיר dict: side_bad – דמויות שנדחפות אל העמוד (או מעבר לו), decay_bad – זוגות (קרובה, רחוקה) מאותו צד שהרחוקה נדחפת
+    יותר, wind – הרכיב המשותף המרבי בזוגות משני הצדדים במרחק דומה (שבר מגודל הדחיפה), pairs – מספר הזוגות, ok."""
+    cx = [0.5 * (b[0] + b[2]) for b in boxes]
+    dist = list(fig_dist) if fig_dist is not None else [abs(c - col_x) for c in cx]
+    side = [1.0 if c >= col_x else -1.0 for c in cx]
+    side_bad = [i for i, p in enumerate(push) if abs(p) > WIND_MIN and p * side[i] < 0]
+    decay_bad = []
+    for i in range(len(push)):
+        for j in range(len(push)):
+            if i != j and side[i] == side[j] and dist[i] < dist[j] and abs(push[j]) > abs(push[i]) + WIND_DECAY_TOL:
+                decay_bad.append((i, j))
+    wind, pairs = 0.0, 0
+    for i in range(len(push)):
+        for j in range(len(push)):
+            if side[i] < 0 < side[j] and abs(push[i]) > WIND_MIN and abs(push[j]) > WIND_MIN:
+                lo, hi = sorted((max(dist[i], 1e-6), max(dist[j], 1e-6)))
+                if hi / lo > WIND_PAIR_RATIO: continue
+                pairs += 1
+                mag = 0.5 * (abs(push[i]) + abs(push[j]))
+                wind = max(wind, abs(0.5 * (push[i] + push[j])) / mag)
+    ok = not side_bad and not decay_bad and wind <= WIND_COMMON_MAX
+    return dict(side_bad=side_bad, decay_bad=decay_bad, wind=round(wind, 3), pairs=pairs, ok=ok)
