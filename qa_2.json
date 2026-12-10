@@ -1,0 +1,76 @@
+[
+ {
+  "file": "V51_shir_hisht_gate.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 136.9,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 54.1,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "7of7",
+   "in_frame": 7,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 0/7 דולקים (7 בפריים, 0 גלויים; מלאים 0, עמומים 0; lamps_state=7of7) – מוסתרים: 1,2,3,4,5,6,7"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V51_shir_hisht_gate_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 16.2,
+  "clipped": 6.36,
+  "crushed": 93.64,
+  "std": 62.2,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (16)",
+   "פיקסלים שרופים 6.4%",
+   "פיקסלים שחורים 93.6%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V70_kelim_kesef_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 14.2,
+  "levels": 38,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

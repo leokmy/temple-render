@@ -1,0 +1,48 @@
+[
+ {
+  "file": "TF_21_hatava2_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.9,
+  "clipped": 0.0,
+  "crushed": 0.09,
+  "std": 26.0,
+  "levels": 63,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "hatava2",
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 7,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 7, עמומים 0; lamps_state=hatava2)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V70_lechem_hapanim_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 106.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 55.0,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.05,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

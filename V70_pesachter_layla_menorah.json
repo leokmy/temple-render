@@ -1,0 +1,151 @@
+{
+ "shot": "V70_pesachter_layla",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    81.2,
+    197.8,
+    81.7,
+    198.6
+   ],
+   "bbox_full": [
+    81.2,
+    197.8,
+    81.7,
+    198.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    83.9,
+    198.0,
+    84.3,
+    198.8
+   ],
+   "bbox_full": [
+    83.9,
+    198.0,
+    84.3,
+    198.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    86.5,
+    198.1,
+    87.0,
+    198.9
+   ],
+   "bbox_full": [
+    86.5,
+    198.1,
+    87.0,
+    198.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    87.9,
+    198.2,
+    88.3,
+    199.1
+   ],
+   "bbox_full": [
+    87.9,
+    198.2,
+    88.3,
+    199.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    90.1,
+    198.3,
+    90.5,
+    199.1
+   ],
+   "bbox_full": [
+    90.1,
+    198.3,
+    90.5,
+    199.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    92.7,
+    198.5,
+    93.1,
+    199.3
+   ],
+   "bbox_full": [
+    92.7,
+    198.5,
+    93.1,
+    199.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    95.3,
+    198.6,
+    95.7,
+    199.4
+   ],
+   "bbox_full": [
+    95.3,
+    198.6,
+    95.7,
+    199.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

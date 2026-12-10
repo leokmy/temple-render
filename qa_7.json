@@ -1,0 +1,31 @@
+[
+ {
+  "file": "TF_15_hatava5_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 77.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.4,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "hatava5",
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 5,
+   "dim": 2,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 5, עמומים 2; lamps_state=hatava5)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

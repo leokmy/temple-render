@@ -1,0 +1,65 @@
+[
+ {
+  "file": "TF_04_kiyor1_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 128.1,
+  "clipped": 0.0,
+  "crushed": 2.17,
+  "std": 40.6,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "TF_04_kiyor1_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 5.3,
+  "clipped": 2.08,
+  "crushed": 97.92,
+  "std": 36.4,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (5)",
+   "פיקסלים שחורים 97.9%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "מעט פיקסלים שרופים 2.1%"
+  ],
+  "ok": false
+ },
+ {
+  "file": "V70_lechem_hapanim_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 109.6,
+  "clipped": 0.0,
+  "crushed": 0.02,
+  "std": 65.8,
+  "levels": 63,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
