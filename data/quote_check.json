@@ -126,6 +126,7 @@
   "Tosafot_Yom_Tov_on_Mishnah_Yoma",
   "Tosafot_Yom_Tov_on_Pirkei_Avot",
   "Tosafot_on_Arakhin",
+  "Tosafot_on_Menachot",
   "Tosafot_on_Sukkah",
   "Tosafot_on_Yevamot",
   "Tosafot_on_Yoma",
@@ -145,7 +146,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1757,
+  "אומת": 1761,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 22,
@@ -154,7 +155,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 326,
+  "אומת": 330,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 22,
@@ -164,7 +165,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1169,
+   "אומת": 1171,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 22,
@@ -172,7 +173,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 588,
+   "אומת": 590,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -4925,6 +4926,34 @@
   {
    "file": "entries/dfusei_lechem_hapanim.json",
    "path": "chain/17/quote_short",
+   "ref": "תוספות מנחות צד,א",
+   "quote": "ואי אפשר לברר אם היה מתקן הלחם מחוץ לדפוס שהיה הדפוס בתוך הלחם או הלחם בפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Menachot.94a",
+    "url": "https://www.sefaria.org/Tosafot_on_Menachot.94a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/dfusei_lechem_hapanim.json",
+   "path": "chain/18/quote_short",
+   "ref": "רא\"ם (מזרחי) שמות כה,כט",
+   "quote": "ומשמע שהמשנה אינה חולקת עם הבריתא רק שהמשנה לא קמיירי רק על הדפוסים שהם אחר עשיית תמונתה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mizrachi,_Exodus.25.29",
+    "url": "https://www.sefaria.org/Mizrachi,_Exodus.25.29?lang=he",
+    "version": "Four commentaries on Rashi. Warsaw, 1862",
+    "parshan": "רא\"ם (מזרחי)",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/dfusei_lechem_hapanim.json",
+   "path": "chain/19/quote_short",
    "ref": "תמידין ומוספין ה,ז",
    "quote": "ולשין אותן אחת אחת. ואופין אותן שתים שתים",
    "result": {
@@ -4937,7 +4966,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "תמידין ומוספין ה,ח",
    "quote": "ושלשה דפוסין של זהב היו להם",
    "result": {
@@ -4950,7 +4979,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "תמידין ומוספין ה,י",
    "quote": "בערב שבת אופין אותן ועורכין אותן למחר",
    "result": {
@@ -4963,7 +4992,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "בית הבחירה ג,יד",
    "quote": "והדפוסין שעושין בהם לחם הפנים הם הנקראים קערותיו",
    "result": {
@@ -4976,7 +5005,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "כסף משנה תמידין ומוספין ה,ז",
    "quote": "רבי יהודה אומר כל מעשיהם בפנים ופסק כת״ק",
    "result": {
@@ -4990,7 +5019,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "לחם משנה תמידין ומוספין ה,ח",
    "quote": "ואע\"ג דבמשנה לא הזכירו אלא שני דפוסין כבר ישב זה הרב מהר\"ר אליה מזרחי",
    "result": {
@@ -5004,7 +5033,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "לחם משנה תמידין ומוספין ה,ח",
    "quote": "וא\"א לברר אם היה מתקן הלחם מחוץ לדפוס שהיה הדפוס בתוך הלחם או הלחם בפנים",
    "result": {
@@ -5018,7 +5047,7 @@
   },
   {
    "file": "entries/dfusei_lechem_hapanim.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "לחם משנה תמידין ומוספין ה,ח",
    "quote": "ומלשון רבינו ז\"ל שכתב שנותנין בו החלה משמע שנותנין הבצק בתוך הדפוס",
    "result": {
@@ -26972,6 +27001,34 @@
     "url": "https://www.sefaria.org/Mishnah_Taanit.4.2?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "תענית ד,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות מנחות צד,א/quote",
+   "ref": "תוספות מנחות צד,א",
+   "quote": "ואי אפשר לברר אם היה מתקן הלחם מחוץ לדפוס שהיה הדפוס בתוך הלחם או הלחם בפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Menachot.94a",
+    "url": "https://www.sefaria.org/Tosafot_on_Menachot.94a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רא\"ם (מזרחי) שמות כה,כט/quote",
+   "ref": "רא\"ם (מזרחי) שמות כה,כט",
+   "quote": "ומשמע שהמשנה אינה חולקת עם הבריתא רק שהמשנה לא קמיירי רק על הדפוסים שהם אחר עשיית תמונתה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mizrachi,_Exodus.25.29",
+    "url": "https://www.sefaria.org/Mizrachi,_Exodus.25.29?lang=he",
+    "version": "Four commentaries on Rashi. Warsaw, 1862",
+    "parshan": "רא\"ם (מזרחי)",
+    "kind": "פרשן"
    }
   }
  ]

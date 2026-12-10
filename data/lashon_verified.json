@@ -4291,6 +4291,20 @@
    "task": "T-968",
    "verified_on": "2026-12-10 (לילה מה, סוכן ג; data/texts)",
    "quote": "על כל משמר ומשמר היה מעמד בירושלים של כהנים, של לוים, ושל ישראלים"
+  },
+  "תוספות מנחות צד,א": {
+   "url": "https://www.sefaria.org/Tosafot_on_Menachot.94a?lang=he",
+   "site": "ספריא (data/texts/Tosafot_on_Menachot.json, Vilna – Public Domain)",
+   "task": "T-983/T-1010",
+   "verified_on": "2026-12-10 (לילה מה, סוכן ג; data/texts)",
+   "quote": "ואי אפשר לברר אם היה מתקן הלחם מחוץ לדפוס שהיה הדפוס בתוך הלחם או הלחם בפנים"
+  },
+  "רא\"ם (מזרחי) שמות כה,כט": {
+   "url": "https://www.sefaria.org/Mizrachi,_Exodus.25.29.3?lang=he",
+   "site": "ספריא (single_refs, Warsaw 1862 – Public Domain)",
+   "task": "T-983/T-1010",
+   "verified_on": "2026-12-10 (לילה מה, סוכן ג; data/texts)",
+   "quote": "ומשמע שהמשנה אינה חולקת עם הבריתא רק שהמשנה לא קמיירי רק על הדפוסים שהם אחר עשיית תמונתה"
   }
  },
  "not_verified": {

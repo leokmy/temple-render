@@ -100,7 +100,7 @@ def norm_ref_text(s):
 
 COMMENT = re.compile(r'רש"י|רלב"ג|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום|'
-                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש')   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
+                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש|רא"ם|מזרחי')   # T-1010 (לילה מה): הרא"ם   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
 
 
 # T-653 (סוכן ג, לילה לב): ספרי במדבר – "ספרי במדבר/בהעלותך פיסקא ס", "ספרי (פיסקא נט–ס)" ← Sifrei_Bamidbar.<פיסקא> (data/texts).
@@ -331,6 +331,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
     (r'מצודת דוד', 'metzudat'), (r'מצודת ציון', 'metzion'), (r'רד"ק', 'radak'), (r'מלבי"ם', 'malbim'),   # T-817 (סוכן ג, לילה מב)
     (r'רמב"ן', 'ramban'),
+    (r'רא"ם|מזרחי', 'mizrachi'),   # T-983/T-1010 (סוכן ג, לילה מה): הרא"ם על רש"י – single_refs "Mizrachi:Mizrachi,_Exodus.25.29"
     (r'רלב"ג', 'ralbag'),   # T-945/T-977 (סוכן ג, לילה מד): רלב"ג ביאור המילות על התורה – single_refs (Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30)   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
     # T-913 (סוכן ג, לילה מג): "המפרש" על בבלי תמיד (בספריא: Commentary of the Rosh on Tamid, דפוס וילנא); T-944 (לילה מד): הקובץ שונה ל-data/texts/Commentary_of_the_Rosh_on_Tamid.json
     (r'המפרש|פירוש הרא"ש', 'mefaresh'),
@@ -347,11 +348,12 @@ FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}']
             'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
             'ralbag': ['Ralbag_Beur_HaMilot_on_Torah,_{b}'],
+            'mizrachi': ['Mizrachi:Mizrachi,_{b}'],   # T-1010 (לילה מה)
             'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
                'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
                'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות', 'mefaresh': 'המפרש (פירוש הרא"ש) על תמיד',
-               'ralbag': 'רלב"ג', 'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
+               'ralbag': 'רלב"ג', 'mizrachi': 'רא"ם (מזרחי)', 'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
               # T-645 (לילה לב)
@@ -390,7 +392,7 @@ def parshan_refs(ref, quote, texts):
         if file in BIBLE.values() or kind == 'dafs':
             fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else []) + (['mefaresh'] if 'mefaresh' in keys and kind == 'dafs' else [])
             if file in BIBLE.values():   # T-817 (לילה מב): מפרשי נביאים – רק כשנזכרו במפורש
-                fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim', 'ralbag') if k in keys]
+                fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim', 'ralbag', 'mizrachi') if k in keys]
         elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':
             fam = MISHNAH_FAM
         elif file.startswith('Mishneh_Torah'):
@@ -466,7 +468,7 @@ def verify_parshan(quote, ref, texts, quote_from=''):
         if not stated and st in ('אומת', 'אומת (כתיב)', 'דומה (שינויי נוסח)'):
             st = 'נמצא אצל פרשן אחר'
         # T-913 (לילה מג): Rashi_on_Tamid במאגר = Commentary_of_the_Rosh_on_Tamid בספריא (קישור אמיתי)
-        sref_url = sref.replace('Rashi_on_Tamid.', 'Commentary_of_the_Rosh_on_Tamid.')
+        sref_url = sref.replace('Rashi_on_Tamid.', 'Commentary_of_the_Rosh_on_Tamid.').replace('Mizrachi:', '')
         cand = {'status': st, 'sefaria': sref_url, 'url': SEFARIA_URL.format(sref_url), 'version': version, 'parshan': HEB_PARSHAN.get(k, k)}
         if best is None or RANK.index(cand['status']) < RANK.index(best['status']):
             best = cand
