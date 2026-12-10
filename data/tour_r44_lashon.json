@@ -1,0 +1,72 @@
+{
+ "title": "סיור גרסה 44 – לשון המקורות",
+ "tasks": [
+  "T-994",
+  "T-962"
+ ],
+ "checked": "10.12.2026 (verify_quote.norm מול data/texts)",
+ "quotes": [
+  {
+   "key": "tamid37_shochet",
+   "quote": "לא היה שוחט השוחט עד ששומע קול שער הגדול שנפתח",
+   "ref": "תמיד ג,ז",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+   "words": 10,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 3,7"
+  },
+  {
+   "key": "tamid37_nagar",
+   "quote": "העביר את הנגר ואת הפותחות ופתחו",
+   "ref": "תמיד ג,ז",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.7?lang=he",
+   "words": 6,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 3,7"
+  },
+  {
+   "key": "tamid38_yericho",
+   "quote": "מיריחו היו שומעין קול שער הגדול שנפתח",
+   "ref": "תמיד ג,ח",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+   "words": 7,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 3,8"
+  },
+  {
+   "key": "tamid39_nerot",
+   "quote": "ומצא שני נרות מזרחיים דולקים, מדשן את השאר ומניח את אלו דולקין במקומן",
+   "ref": "תמיד ג,ט",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
+   "words": 13,
+   "status": "אומת",
+   "text": "data/texts/Mishnah_Tamid.json 3,9"
+  }
+ ],
+ "gate_audio": {
+  "file": "gate_gadol.mp3 (קובץ של הארטיפקט, לא במאגר)",
+  "tool": "tools/gate_sound.py synth()",
+  "timeline": {
+   "nagar": [
+    0.0,
+    0.95
+   ],
+   "nagar_clunk": 0.95,
+   "potchot": [
+    1.25,
+    1.47
+   ],
+   "delatot": [
+    1.7,
+    4.6
+   ],
+   "boom": 4.6
+  },
+  "duck": "מוזיקת הסיור (קטע השיר) נבלעת: −15 dB מן הנגר עד ההלם, −26 dB שקט 1.6 ש' אחרי ההלם, חזרה ב-1.8 ש' (כמו duck_env)"
+ },
+ "model_assumptions": [
+  "הקול עצמו (גובה, חומר, משכים, הד) – עיצוב, סינתזה; הסדר נגר ← פותחות ← דלתות ← הקול – מן המשנה (תמיד ג,ז)",
+  "מצב הנרות לפי lamps_state של המודל: לפני – שבעה עמומים (אף נר אינו כבה); אחרי חמש – נר 3 ו-4 עמומים (lamps_spec.two, T-718 – הנחת מודל); אחרי שתיים – שבעה מלאים",
+  "לחיצה ימנית על כל הבית (bayit__) פותחת בסיור את \"ההיכל\" ולא את \"עליית ההיכל\" (שינוי במיפוי של ה-bundle של הסיור בלבד; עליית ההיכל – ב\"גם בערך\")"
+ ]
+}
