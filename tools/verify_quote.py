@@ -78,7 +78,9 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           'שופר וסוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'שופר סוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
           'הלכות לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'רמב"ם לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
           # T-945/T-977 (סוכן ג, לילה מד): הלכות איסורי מזבח (פרק ב – המומים)
-          'איסורי מזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'איסורי המזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar'}
+          'איסורי מזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'איסורי המזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar',
+          # T-1029 (סוכן ג, לילה מז): הלכות פרה אדומה (ה,ד–ה – טומאת שורפי הפרים ונושאיהם) ושאר אבות הטומאות
+          'פרה אדומה': 'Mishneh_Torah,_Red_Heifer', 'שאר אבות הטומאות': 'Mishneh_Torah,_Other_Sources_of_Impurity'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
        'ביצה': 5, 'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
@@ -257,7 +259,8 @@ def segments(t, file, kind, locs):
 
 # T-481: שם הקובץ במאגר ← שם הספר בספריא, כשהם שונים (הקובץ נשמר בשם הישן, ה-ref שבתוכו הוא השם בספריא)
 SEFARIA_NAME = {'Mishneh_Torah,_Entering_the_Sanctuary': 'Mishneh_Torah,_Admission_into_the_Sanctuary',
-                'Mishneh_Torah,_Disqualified_Offerings': 'Mishneh_Torah,_Sacrifices_Rendered_Unfit'}
+                'Mishneh_Torah,_Disqualified_Offerings': 'Mishneh_Torah,_Sacrifices_Rendered_Unfit',
+                'Mishneh_Torah,_Other_Sources_of_Impurity': 'Mishneh_Torah,_Other_Sources_of_Defilement'}   # T-1029 (לילה מז)
 
 
 def sefaria_ref(file, kind, locs):
@@ -361,6 +364,7 @@ FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishn
               # T-735 (סוכן ג, לילה לה)
               'Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': 'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
               'Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure': 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
+              'Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer': 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer',   # T-1029 (לילה מז)
               'Bartenura_on_Pirkei_Avot': 'Bartenura_on_Mishnah_Avot'}
 
 
