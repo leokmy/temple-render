@@ -117,14 +117,22 @@ LSPEC = json.loads(sc.get('lamps_spec', '{}') or '{}')
 FLAMES = {o['ner']: o for o in bpy.data.objects if o.name.startswith('menorah_flames_n') and 'ner' in o}
 NER_L = {o['ner']: o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type == 'LIGHT' and 'ner' in o}
 NER_E0 = {i: o.data.energy for i, o in NER_L.items()}
+NER_HR0 = {i: o.hide_render for i, o in FLAMES.items()}
 def set_lamps(state):
-    """מחזיר את רשימת הנרות העמומים (לרישום); None = כל השבע במלואן."""
-    for i, o in FLAMES.items(): o.scale = (1, 1, 1)
+    """מחזיר את רשימת הנרות העמומים (לרישום); None = כל השבע במלואן.
+    T-1030 (א) (סוכן א, לילה מז; מודל v74): 'found2' – נרות two (3,4) דולקים בלהבה עמומה, חמשת האחרים בלי להבה
+    ("מצא שני נרות מזרחיים דולקים" – תמיד ו,א; ג,ט; כסף משנה בית הבחירה ג,יב). במודל ישן בלי המצב – 'found2' מתקבל גם כך."""
+    for i, o in FLAMES.items(): o.scale = (1, 1, 1); o.hide_render = NER_HR0[i]
     for i, o in NER_L.items(): o.data.energy = NER_E0[i]
     if not state or not LSPEC or len(FLAMES) != 7: return []
-    mode = LSPEC['states'].get(state)
+    mode = LSPEC['states'].get(state, 'found2' if state == 'found2' else None)
     if mode is None: raise SystemExit('lamps_state לא מוכר: %r (מותר: %s)' % (state, ', '.join(LSPEC['states'])))
-    dim = list(range(1, 8)) if mode == 'all_dim' else (list(LSPEC['two']) if mode == 'five' else [])
+    dim = list(range(1, 8)) if mode == 'all_dim' else (list(LSPEC['two']) if mode in ('five', 'found2') else [])
+    if mode == 'found2':
+        for i in range(1, 8):
+            if i in dim: continue
+            FLAMES[i].hide_render = True
+            if i in NER_L: NER_L[i].data.energy = 0.0
     k = float(LSPEC['dim_scale'])
     for i in dim:
         FLAMES[i].scale = (k, k, k)
@@ -353,6 +361,31 @@ for sh in mine:
         e.location = (x, y, z); e.rotation_euler = (0, 0, math.radians(float(fg.get('rot', 90))))
         sc.collection.objects.link(e); temp_figs.append(e)
     if temp_figs: print('figures %s: %d' % (sh['name'], len(temp_figs)), flush=True)
+    # T-1042 (סוכן א, לילה מז): "xform" – סיבוב זמני סביב ציר אנכי לשוט הזה בלבד (דלתות נפתחות): רשימה של
+    # {"object": שם, "pivot": [x, y] (עולם), "deg": זווית (חיובי = נגד כיוון השעון מלמעלה), "region": [[x0,y0,z0],[x1,y1,z1]] (רשות –
+    # רק קודקודים בתוך התיבה, לעצם שמחזיק כמה כנפות)}. עותק זמני של הרשת; המקורית חוזרת אחרי הרינדור (כמו "cut").
+    # "doors": {"in": p, "out": p} – קיצור לפי sc['heichal_door_hinges_v74'] (p = 0 סגור .. 1 פתוח; מודל v74).
+    import math as _m
+    _xf = list(sh.get('xform', []))
+    if sh.get('doors') and sc.get('heichal_door_hinges_v74'):
+        for _k, _h in json.loads(sc['heichal_door_hinges_v74']).items():
+            _p = float(sh['doors'].get(_k.split('_')[0], 1.0))
+            if _p < 1.0: _xf.append(dict(object=_h['object'], pivot=_h['pivot'], deg=_h['closed_deg'] * (1.0 - _p), region=_h.get('region')))
+    _xmesh = {}
+    for _x in _xf:
+        _o = bpy.data.objects[_x['object']]
+        if _o.name not in _xmesh:
+            _xmesh[_o.name] = _o.data; m = _o.data.copy(); _o.data = m
+        m = _o.data; mw = _o.matrix_world; inv = mw.inverted()
+        a = _m.radians(float(_x['deg'])); ca, sa = _m.cos(a), _m.sin(a); px, py = _x['pivot']; rg = _x.get('region')
+        for v in m.vertices:
+            w = mw @ v.co
+            if rg and not all(rg[0][i] <= w[i] <= rg[1][i] for i in range(3)): continue
+            dx, dy = w.x - px, w.y - py
+            v.co = inv @ Vector((px + dx * ca - dy * sa, py + dx * sa + dy * ca, w.z))
+        m.update()
+    for _n, _d in _xmesh.items(): swapped.append((bpy.data.objects[_n], _d))
+    if _xf: print('xform %s: %d' % (sh['name'], len(_xf)), flush=True)
     if 'cut' in sh:
         import bmesh
         cz = float(sh['cut']['z']); pre = tuple(sh['cut']['prefix'])
@@ -424,7 +457,7 @@ for sh in mine:
         print('depth %s %.1fs hit %.1f%%' % (sh['name'], time.time() - td, 100 * np.isfinite(D).mean()), flush=True)
     if film_lens_of(sh) and 'loc' in sh:     # T-475: עדשה ואוויר עם עומק אמיתי
         lens_post(sh, out, D)
-    for o, d in swapped: m = o.data; o.data = d; bpy.data.meshes.remove(m)
+    for o, d in reversed(swapped): m = o.data; o.data = d; bpy.data.meshes.remove(m)
     for o in hidden: o.hide_render = False
     for o in shown: o.hide_render = True
     if ws_node is not None:                   # T-933: החזרת העולם

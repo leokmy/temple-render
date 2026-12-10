@@ -648,8 +648,8 @@ if _f7 or bpy.context.scene.get('model_version','v0')>='v50':
     ok=len(_f7)==7 and not _bad and not bpy.data.objects.get('menorah_flames'); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'seven separate flames, each over its own ner (lamps_state can dim 2 of 7)',len(_f7),_bad,'| Yoma 33a; Tamid 3,9; 6,1 (T-393)')
     import json as _js
-    _sp=_js.loads(bpy.context.scene.get('lamps_spec','{}')); ok=len(_sp.get('two',[]))==2 and set(_sp.get('states',{}))=={'before','hatava5','5of7','hatava2','7of7'}; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'lamps_spec: two lamps left for the second hatava, five states',_sp.get('two'),'| Yoma 33a (Abaye: 5 nerot, dam, 2 nerot)')
+    _sp=_js.loads(bpy.context.scene.get('lamps_spec','{}')); ok=len(_sp.get('two',[]))==2 and {'before','hatava5','5of7','hatava2','7of7'}<=set(_sp.get('states',{}))<={'before','hatava5','5of7','hatava2','7of7','found2'} and _sp.get('states',{}).get('found2','found2')=='found2'; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamps_spec: two lamps left for the second hatava, five states (+found2 v74: Tamid 6,1)',_sp.get('two'),'| Yoma 33a (Abaye: 5 nerot, dam, 2 nerot)')
 # --- v50 (T-390): the chol door of beit hamoked opens onto the chel floor (height 6), not onto the 12 steps ---
 if bpy.data.objects.get('moked_door_chel') and bpy.data.objects.get('chel_choma__m_ffffff_0.00_0.90_tex'):
     b1,b2=bb('moked_door_chel'); _dg=bpy.context.evaluated_depsgraph_get(); _x=(b1[0]+b2[0])/2
@@ -1174,4 +1174,14 @@ if bpy.data.objects.get('gefen_v73_sarigim') is not None and bpy.context.scene.g
     ok=not _bad and _cut==0 and _al is not None and int(_al.get('near_geza',0))>=2*int(_al.get('old_near_estimate',1)) and int(bpy.data.objects['gefen_v73_sarigim'].get('count',0))>=12
     fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-1001 one golden vine: trunk + continuous shoots over the dalit, leaves doubled near the trunk, inside the v71 envelope, no klonsaot cut',_bad,_cut,'| Middot 3,8 ("u-mudleh al gabei klonsaot")')
+# --- v74 (T-1026, סוכן א, לילה מז): ארבע דלתות ההיכל – כנף 5 (M176), החיצוניות בסוף האמה החיצונה ומכסות את 5 האמות שבעובי, הפנימיות בסוף העובי מבפנים, שני הזוגות פתוחים מערבה ---
+if bpy.context.scene.get('heichal_door_hinges_v74'):
+    _ok=True
+    for _nm,_py in (('heichal_door_out_N',50),('heichal_door_out_S',40)):
+        _a,_b=bb(_nm); _ok&=abs(_b[0]-(-126))<0.02 and abs(_a[0]-(-131))<0.02 and abs(_b[0]-_a[0]-5)<0.02 and abs((_a[1]+_b[1])/2-_py)<0.2
+    _o=bpy.data.objects['heichalDoor__m_e0a82a_0.90_0.24_']; _vs=[_o.matrix_world@v.co for v in _o.data.vertices]
+    _ok&=max(v.x for v in _vs)<=-131.0+1e-3 and min(v.y for v in _vs)>=35-1e-3 and max(v.y for v in _vs)<=55+1e-3
+    _ok&=not any(40.01<v.y<49.99 for v in _vs)
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'T-1026 heichal doors: 4 leaves x 5, outer pair x -131..-126 (hinge at end of outer amah, covers 5 of the 6), inner pair open into the house at the inner face, both pairs open west, 5 between the pairs','| Middot 4,1; Bartenura there; Rambam BH 4,7 (M176, M052)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

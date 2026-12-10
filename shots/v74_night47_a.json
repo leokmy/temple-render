@@ -1,0 +1,1036 @@
+[
+ {
+  "name": "V74_gate_pov_in_00",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_01",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.0119,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_02",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.0457,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_03",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.0983,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_04",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.1668,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_05",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.2481,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_06",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.3392,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_07",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.4371,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_08",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.5389,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_09",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.6415,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_10",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.7419,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_11",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.8371,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_12",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 0.9242,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_in_13",
+  "loc": [
+   -151.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_01",
+  "loc": [
+   -150.4814814814815,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -129.4814814814815,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_02",
+  "loc": [
+   -149.1851851851852,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -128.1851851851852,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_03",
+  "loc": [
+   -147.5,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -126.5,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_04",
+  "loc": [
+   -145.8148148148148,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -124.81481481481481,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_05",
+  "loc": [
+   -144.51851851851853,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.51851851851853,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_gap_06",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_01",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0244
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_02",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0916
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_03",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.1926
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_04",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.3182
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_05",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.4595
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_06",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.6074
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_07",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.7528
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_08",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.8867
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_pov_out_09",
+  "loc": [
+   -144.0,
+   45.0,
+   24.8
+  ],
+  "target": [
+   -123.0,
+   45.0,
+   31.0
+  ],
+  "lens": 22,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 1.0
+  },
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_00",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_01",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0244
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_02",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.0916
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_03",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.1926
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_04",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.3182
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_05",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.4595
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_06",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.6074
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_07",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.7528
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_08",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 0.8867
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_gate_ulam_09",
+  "loc": [
+   -107.0,
+   45.0,
+   24.5
+  ],
+  "target": [
+   -131.0,
+   45.0,
+   33.0
+  ],
+  "lens": 26,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "lamps_state": "found2",
+  "doors": {
+   "in": 1.0,
+   "out": 1.0
+  },
+  "model_min": "v74",
+  "station": "ulam",
+  "note": "v74 (סוכן א, לילה מז) T-1042: פתיחת השער הגדול – הפנימיות לתוך הבית ואחר כך החיצוניות לתוך הפתח, מערבה (מידות ד,א–ב; בית הבחירה ד,ו–ז; decision_t992)"
+ },
+ {
+  "name": "V74_lechem_a",
+  "loc": [
+   -156.6,
+   56.2,
+   24.9
+  ],
+  "target": [
+   -161.2,
+   52.3,
+   24.0
+  ],
+  "lens": 38,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "film_lens": "all",
+  "protect": "menorah",
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1030ה: לחם הפנים ביום חול מן המודל – 12 חלות בשני סדרים, קנים, סניפין ובזיכין, באור שבעת הנרות (להחלפת K55d)"
+ },
+ {
+  "name": "V74_lechem_b",
+  "loc": [
+   -157.2,
+   49.0,
+   24.4
+  ],
+  "target": [
+   -161.0,
+   52.6,
+   24.3
+  ],
+  "lens": 45,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "film_lens": "all",
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1030ה: לחם הפנים ביום חול מן המודל – 12 חלות בשני סדרים, קנים, סניפין ובזיכין, באור שבעת הנרות (להחלפת K55d)"
+ },
+ {
+  "name": "V74_lechem_c",
+  "loc": [
+   -158.0,
+   52.5,
+   27.2
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   23.9
+  ],
+  "lens": 40,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1030ה: לחם הפנים ביום חול מן המודל – 12 חלות בשני סדרים, קנים, סניפין ובזיכין, באור שבעת הנרות (להחלפת K55d)"
+ },
+ {
+  "name": "V74_matza_found2_a",
+  "loc": [
+   -152.0,
+   41.5,
+   25.0
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "scene_time": "dawn",
+  "interior": true,
+  "lamps_state": "found2",
+  "depth": true,
+  "protect": "menorah",
+  "model_min": "v74",
+  "station": "heichal",
+  "note": "v74 (סוכן א, לילה מז) T-1030א: נכנס ומצא שני נרות מזרחיים דולקים – found2 (תמיד ו,א; ג,ט; כסף משנה בית הבחירה ג,יב)"
+ }
+]
