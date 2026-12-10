@@ -775,4 +775,10 @@ if bpy.data.objects.get('tavla_shayish') is not None and bpy.context.scene.get('
         print(('PASS' if ok else 'FAIL'),_k+' ends touch the heichal and ulam wall faces, not set into them',round(mn[0],3),round(mx[0],3),'| Middot 3,8; Tosafot Yom Tov "lo kvuim mamash ... be-lo binyan" (T-709)')
     ok=not _hit; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'klonsaot do not intersect the heichal/ulam walls (BVH)',_hit,'| Kesef Mishneh Beit HaBechira 1,9, quoted in Tosafot Yom Tov Middot 3,8 (T-709, T-728)')
-print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
+# --- v62 (סוכן א, לילה לה): המדורה בבית המוקד – אש נפחית (T-726) ---
+if bpy.data.objects.get('fire__moked_medura_vol_v62') is not None:
+    mn,mx=bb('fire__moked_medura_vol_v62'); bmn,bmx=bb('fire__moked_medura_bed')
+    ok=(mn[0]>=bmn[0]-1e-3 and mx[0]<=bmx[0]+1e-3 and mn[1]>=bmn[1]-1e-3 and mx[1]<=bmx[1]+1e-3 and mx[2]-mn[2]<=0.9+1e-3
+        and bpy.data.objects['fire__moked_medura_flames'].hide_render and bpy.data.objects.get('archv61_fire__moked_medura_flames') is not None); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'moked medura fire: volume within the ember bed footprint, height <= 0.9 (as v53), old cones hidden and archived',[round(x,2) for x in mn],[round(x,2) for x in mx],'| Tamid 1,1; Middot 1,6-7 (render fix, T-726)')
+print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
