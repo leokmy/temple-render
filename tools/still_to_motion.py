@@ -1943,7 +1943,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             for L in l7_scr:         # T-759: בסיס הנר שכבוי במקור – אחרי הוויניטה והחשיפה (gain) כמו הפלט
                 if L.get('dark_ref') is not None:
                     L['dark_ref'] = L['dark_ref'] * gain * float(vig[int(min(max(L['base'], 0), h - 1)), int(min(max(L['cx'], 0), w - 1)), 0])
-            if l7_sched.settled(ts):
+            # T-988 (לילה מה): סופרים רק כשכל נר מיושב כמעט לגמרי (0.03) – נר שנדלק מחברו ב-90% מגובה הלהבה עדיין עמום מסף 0.85 (פריים 65 ב-v26)
+            if l7_sched.settled(ts, tol=0.03):
                 need_ = l7_sched.count(ts)
                 c8_ = np.clip(col_l7 * 255, 0, 255).astype(np.uint8) if lens else out8
                 lm_ = [l7_sched.frac(j_, ts) >= 0.5 for j_ in range(len(lamps))]

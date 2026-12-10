@@ -275,9 +275,20 @@ def run_live(A):
         with open(f'{tmp}/title_{i:02d}.json', 'w', encoding='utf-8') as f_:
             json.dump({'shot': i + 1, 'img': sh['img'], 'title_pos': pos, 'torch_in_title_frames': hits}, f_, ensure_ascii=False)
         if hits: raise SystemExit('FAIL T-603: מרכז הלהבה בתוך תיבת הכותרת ב-%d פריימים (%s)' % (hits, key))
-        fc = (f"[1:v]format=rgba,fade=in:st=0.8:d=0.8:alpha=1,fade=out:st={D-1.6}:d=0.8:alpha=1[tt];"
-              f"[0:v][tt]overlay=0:0,format=yuv420p[v]")
-        subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', raw, '-loop', '1', '-t', str(D), '-i', tp,
+        if sh.get('subtitle'):
+            # v27 (לילה מה; T-978): כתובית משנה אחרי הכותרת באותו מקום ובאותו גופן – הכותרת יוצאת ב-subtitle_at−0.8,
+            # הכתובית נכנסת ב-subtitle_at ויוצאת ב-D−1.6 (למשל K60: "לא היה שוחט השוחט – עד ששומע קול שער הגדול שנפתח")
+            sa = float(sh.get('subtitle_at', D / 2)); sp_ = f'{tmp}/sub{i:02d}.png'
+            title_png(med, sh['subtitle'], sh.get('subtitle_src', ''), sp_, pos)
+            fc = (f"[1:v]format=rgba,fade=in:st=0.8:d=0.8:alpha=1,fade=out:st={sa-0.8:.2f}:d=0.7:alpha=1[tt];"
+                  f"[2:v]format=rgba,fade=in:st={sa:.2f}:d=0.8:alpha=1,fade=out:st={D-1.6}:d=0.8:alpha=1[ss];"
+                  f"[0:v][tt]overlay=0:0[v1];[v1][ss]overlay=0:0,format=yuv420p[v]")
+            ins_ = ['-loop', '1', '-t', str(D), '-i', tp, '-loop', '1', '-t', str(D), '-i', sp_]
+        else:
+            fc = (f"[1:v]format=rgba,fade=in:st=0.8:d=0.8:alpha=1,fade=out:st={D-1.6}:d=0.8:alpha=1[tt];"
+                  f"[0:v][tt]overlay=0:0,format=yuv420p[v]")
+            ins_ = ['-loop', '1', '-t', str(D), '-i', tp]
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', raw, *ins_,
                         '-filter_complex', fc, '-map', '[v]', '-t', str(D), '-c:v', 'libx264', '-preset', 'veryfast',
                         '-crf', '17', out], check=True)
         print('שוט', i + 1, sh['img'], 'מוכן', flush=True)
