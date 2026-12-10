@@ -59,9 +59,8 @@
    "src": "תמיד א,א",
    "move": "dolly_in",
    "fx": [
-    "fire",
-    "firelight",
     "smoke_column",
+    "dust",
     "shake",
     "breath"
    ],
@@ -78,11 +77,10 @@
    "breath_amp": 0.6,
    "cloth_fire": 1.0,
    "cloth_inertia": 0.6,
-   "note": "v19 (T-785): fire_shadow נוסה ונכשל – K08: הצל מחשיך את הכהנים השוכבים (על הדמות 0.0136); השוט בלי הצל | לילה מו: firelight נכשל בבנייה המלאה (השתקפות מחוץ לפס 0.00055) – fallback בלי firelight",
+   "note": "v19 (T-785): fire_shadow נוסה ונכשל – K08: הצל מחשיך את הכהנים השוכבים (על הדמות 0.0136); השוט בלי הצל | לילה מו: firelight נכשל בבנייה המלאה (השתקפות מחוץ לפס 0.00055) – fallback בלי firelight | גם fire לבד נכשל באותה בדיקה – השוט בלי הבהוב האש (עמוד עשן, אבק, נשימה)",
    "from_base": false,
    "fallback_fx": [
-    "fire",
-    "smoke_column",
+    "dust",
     "shake",
     "breath"
    ]

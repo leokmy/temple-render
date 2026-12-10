@@ -294,8 +294,18 @@ def run_live(A):
         print('שוט', i + 1, sh['img'], 'מוכן', flush=True)
         return out
 
+    # v28 (לילה מו; T-1015): שוט שנכשל אינו עוצר את שאר השוטים – כולם מרונדרים (raw נשמר לשימוש חוזר), והכישלונות
+    # מדווחים יחד בסוף. קודם SystemExit בשוט אחד הפיל את כל הבנייה, ובבנייה מלאה של 35 שוטים זה בזבז עשרות דקות.
+    def safe(i):
+        try:
+            return one(i), None
+        except BaseException as e:                      # SystemExit מ-one() – כישלון בדיקה של שוט
+            return None, '%s: %s' % (shots[i]['img'], e)
     with ThreadPoolExecutor(max(1, A.jobs)) as ex:
-        parts = list(ex.map(one, range(len(shots))))
+        res = list(ex.map(safe, range(len(shots))))
+    errs = [e for _p, e in res if e]
+    if errs: raise SystemExit('שוטים שנכשלו (%d): %s' % (len(errs), ' | '.join(errs)))
+    parts = [p for p, _e in res]
     ec = f'{tmp}/end.png'
     end_png(med, [('בית המקדש השני', 56), ('תמונות מפתח: GPT · תנועה ואור: מנוע "תמונה חיה" · מידות והכרעה: לפי המקורות', 21)], ec)
     END = 4.0
