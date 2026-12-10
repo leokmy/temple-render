@@ -329,7 +329,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
     (r'מצודת דוד', 'metzudat'), (r'מצודת ציון', 'metzion'), (r'רד"ק', 'radak'), (r'מלבי"ם', 'malbim'),   # T-817 (סוכן ג, לילה מב)
     (r'רמב"ן', 'ramban'),   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
-    # T-913 (סוכן ג, לילה מג): "המפרש" על בבלי תמיד (בספריא: Commentary of the Rosh on Tamid, דפוס וילנא) – נשמר כ-data/texts/Rashi_on_Tamid.json
+    # T-913 (סוכן ג, לילה מג): "המפרש" על בבלי תמיד (בספריא: Commentary of the Rosh on Tamid, דפוס וילנא); T-944 (לילה מד): הקובץ שונה ל-data/texts/Commentary_of_the_Rosh_on_Tamid.json
     (r'המפרש|פירוש הרא"ש', 'mefaresh'),
     (r'פירוש על|פירוש ב', 'anon'),
 ]
@@ -341,7 +341,7 @@ FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}']
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
             'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
-            'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Rashi_on_{b}'],
+            'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
             'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',

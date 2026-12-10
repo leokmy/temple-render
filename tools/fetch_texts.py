@@ -53,9 +53,14 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-893 (סוכן ג, לילה מב): רש"י ויקרא ו,ד – הוצאת הדשן (משנה למלך תמידין ומוספין ב,יג)
          'Rashi_on_Leviticus',
          # T-916 (סוכן ג, לילה מג): ירושלמי חגיגה פ"ג – 93 האזכרות ור' חונא (hashkaat_hatamid; ברטנורא ותוי"ט תמיד ג,ד)
-         'Jerusalem_Talmud_Chagigah']
+         'Jerusalem_Talmud_Chagigah',
+         # T-945 (סוכן ג, לילה מד): הלכות איסורי מזבח (פרק ב – המומים; bikur_hatamid)
+         'Mishneh_Torah,_Things_Forbidden_on_the_Altar']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
+         # T-945 (סוכן ג, לילה מד)
+         'Mishneh_Torah,_Things_Forbidden_on_the_Altar': ['Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'Mishneh_Torah,_Forbidden_Things_on_the_Altar',
+                                                         'Mishneh_Torah,_Things_Forbidden_on_the_Alter'],
          'Beit_Yosef,_Orach_Chayim': ['Beit_Yosef,_Orach_Chayim', 'Beit_Yosef,_Orach_Chaim'],
          'Bereshit_Rabbah': ['Bereshit_Rabbah', 'Genesis_Rabbah'],
          'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': [
@@ -87,7 +92,7 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-623 (סוכן ג, לילה ל): סנהדרין כו,א – "טלטולא דגברא" (ישעיה כב,יז)
           'Sanhedrin',
           # T-688 / T-686 / T-675 (סוכן ג, לילה לג): מפרשי הבבלי כספרים מלאים לפי דף – רש"י זבחים ויומא, תוספות סוכה, רש"י תמיד ומנחות
-          'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Rashi_on_Tamid', 'Rashi_on_Menachot',
+          'Rashi_on_Zevachim', 'Rashi_on_Yoma', 'Tosafot_on_Sukkah', 'Commentary_of_the_Rosh_on_Tamid', 'Rashi_on_Menachot',
           # T-755 (סוכן ג, לילה לו): תוספות על יומא (עשרה ניסים, הגורלות)
           'Tosafot_on_Yoma',
           # T-755 (סוכן ג, לילה לו): כריתות ו,א–ב – ברייתא פיטום הקטורת (ketoret chain/8)
@@ -104,9 +109,11 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           'Beitzah']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
-TALIAS = {'Rashi_on_Tamid': ['Rashi_on_Tamid', 'Commentary_on_Tamid', 'Perush_on_Tamid', 'Rashi_on_Tamid_(attributed)']}
-TLINK = {'Rashi_on_Tamid': (['Tamid.28b', 'Tamid.26a', 'Tamid.29a'], ['Rashi', 'רש"י', 'Commentary', 'פירוש', 'מפרש'])}
-START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
+# T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
+# כדי שהשם במאגר לא ייחס אותו לרש"י. verify_quote קורא את השם החדש (ואת הישן כגיבוי).
+TALIAS = {'Commentary_of_the_Rosh_on_Tamid': ['Commentary_of_the_Rosh_on_Tamid', 'Rashi_on_Tamid']}
+TLINK = {'Commentary_of_the_Rosh_on_Tamid': (['Tamid.28b', 'Tamid.26a', 'Tamid.29a'], ['Rashi', 'רש"י', 'Commentary', 'פירוש', 'מפרש', 'Rosh'])}
+START = {'Tamid': 25, 'Meilah': 15, 'Commentary_of_the_Rosh_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
 OPEN_HE = ['Torat Emet 357', 'Mishnah, ed. Romm, Vilna 1913', 'Torat Emet 363', 'Miqra according to the Masorah']
@@ -231,7 +238,12 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Beit_Yosef,_Orach_Chayim.48', 'Beit_Yosef,_Orach_Chaim.48',
           'Radak_on_Ezekiel.40.39', 'Radak_on_Ezekiel.40.41', 'Radak_on_Ezekiel.40.42', 'Metzudat_David_on_Ezekiel.40.39', 'Metzudat_David_on_Ezekiel.40.41', 'Metzudat_David_on_Ezekiel.40.42',
           'Malbim_on_Ezekiel.40.39', 'Malbim_on_Ezekiel.40.40', 'Malbim_on_Ezekiel.40.42', 'Rashi_on_Ezekiel.40.39', 'Rashi_on_Ezekiel.40.42',
-          'Rashi_on_II_Chronicles.4.9', 'Metzudat_David_on_II_Chronicles.4.9', 'Metzudat_Zion_on_II_Chronicles.4.9', 'Radak_on_II_Chronicles.4.9', 'Malbim_on_II_Chronicles.4.9']
+          'Rashi_on_II_Chronicles.4.9', 'Metzudat_David_on_II_Chronicles.4.9', 'Metzudat_Zion_on_II_Chronicles.4.9', 'Radak_on_II_Chronicles.4.9', 'Malbim_on_II_Chronicles.4.9',
+          # T-941 (סוכן ג, לילה מד): טור או"ח – שיר של יום ופסוקי דזמרה (גם כמראה מקום בודד, לתיעוד הגרסה)
+          'Tur,_Orach_Chayim.133', 'Tur,_Orach_Chayim.51',
+          # T-945 (סוכן ג, לילה מד): רלב"ג על התורה, תרומה – "הקרנות" של לחם הפנים (כסף משנה תמידין ומוספין ה,ט); שמות שונים בספריא
+          'Ralbag_on_Torah,_Exodus.25.30', 'Ralbag_on_Torah,_Exodus.25.29', 'Ralbag_on_Exodus.25.30', 'Ralbag_on_Exodus.25.29',
+          'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29', 'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
@@ -285,5 +297,23 @@ if only and 'single' in only:
             print('נפתר דרך הקישורים', ref, len(hits))
         elif hits:
             out[ref].update({'resolved_via': hits, 'license': lic})
+    # T-945 (סוכן ג, לילה מד): רלב"ג על שמות כה – לא ידוע שם הספר בספריא; מאתרים דרך הקישורים של הפסוקים ושומרים
+    # כל קטע שכותרתו "Ralbag" (נוסח פתוח בלבד) תחת "Ralbag:<ref>".
+    for base in ['Exodus.25.23', 'Exodus.25.29', 'Exodus.25.30', 'Leviticus.24.6']:
+        try:
+            with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
+                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+        except Exception as e:
+            diag['ralbag:' + base] = {'error': str(e)}; continue
+        if not isinstance(links, list): diag['ralbag:' + base] = {'error': str(links)[:200]}; continue
+        hits = sorted({l.get('ref') for l in links if l.get('ref') and ('Ralbag' in str(l.get('index_title', '')) or 'רלב' in str((l.get('collectiveTitle') or {}).get('he', '')))})
+        diag['ralbag:' + base] = {'hits': hits, 'commentaries': sorted({str(l.get('index_title')) for l in links if l.get('category') == 'Commentary'})}
+        for h in hits:
+            k = 'Ralbag:' + h
+            if k in out and out[k].get('he'): continue
+            j = get1(h); time.sleep(0.4)
+            if not j or not j.get('he'): continue
+            lic = j.get('heLicense')
+            out[k] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic, 'resolved_via': [base]}
     json.dump(diag, open(f'{OUT}/single_diag.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(out, open(f'{OUT}/single_refs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('single', len(out))

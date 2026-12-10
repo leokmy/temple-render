@@ -4,20 +4,20 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 38,
-  "sources": 5,
-  "groups": 5,
-  "no_source": 32,
+  "occurrences": 37,
+  "sources": 6,
+  "groups": 6,
+  "no_source": 30,
   "reverify": 0,
-  "sync_warnings": 3,
-  "sync_refs": 3,
+  "sync_warnings": 4,
+  "sync_refs": 4,
   "open": 2,
-  "access_notes": 2,
-  "code_strings": 34,
+  "access_notes": 0,
+  "code_strings": 35,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 38
+   "לשון": 37
   },
   "by_file": {
    "tools/tamid_film_plan.py": 9,
@@ -31,12 +31,11 @@
    "data/measures.json": 1,
    "data/narration_film_final.json": 1,
    "entries/har_habayit.json": 1,
-   "entries/ptichat_shaarei_haazara.json": 1,
-   "entries/shir_shel_yom.json": 1,
    "tools/avoda_path.py": 1,
    "tools/build_animatic.py": 1,
    "tools/direction_check.py": 1,
    "tools/model_builds/v37_tex_t133.py": 1,
+   "tools/model_builds/v71_lechem_afui_tapuach_bdikot.py": 1,
    "tools/payis_roles.py": 1,
    "tools/rambam_order.py": 1,
    "tools/route_minimap.py": 1,
@@ -115,6 +114,23 @@
    "priority": 4
   },
   {
+   "ref": "מידות ג,ח",
+   "group": "מידות ג",
+   "count": 1,
+   "kinds": {
+    "לשון": 1
+   },
+   "files": {
+    "tools/model_builds/v71_lechem_afui_tapuach_bdikot.py": 1
+   },
+   "already_verified": true,
+   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
+   "url": "https://www.sefaria.org/Mishnah_Middot.3.8?lang=he",
+   "blocking": false,
+   "note": null,
+   "priority": 5
+  },
+  {
    "ref": "סוכה ד,ט",
    "group": "סוכה ד",
    "count": 1,
@@ -129,7 +145,7 @@
    "url": "https://mishnah.org/?p=942",
    "blocking": false,
    "note": null,
-   "priority": 5
+   "priority": 6
   }
  ]
 }
