@@ -311,7 +311,11 @@ HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
               # T-645 (לילה לב)
-              'Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': 'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings'}
+              'Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': 'Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
+              # T-735 (סוכן ג, לילה לה)
+              'Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': 'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
+              'Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure': 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
+              'Bartenura_on_Pirkei_Avot': 'Bartenura_on_Mishnah_Avot'}
 
 
 def parshan_keys(ref, quote=''):
