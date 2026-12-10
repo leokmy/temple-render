@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V72_pesachter_layla_g.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 46.3,
+  "clipped": 0.0,
+  "crushed": 0.99,
+  "std": 41.2,
+  "levels": 60,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

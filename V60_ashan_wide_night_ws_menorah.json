@@ -1,0 +1,159 @@
+{
+ "shot": "V60_ashan_wide_night_ws",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "before",
+ "n_model": 7,
+ "dim": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    763.0,
+    37.8,
+    763.2,
+    38.2
+   ],
+   "bbox_full": [
+    763.0,
+    37.5,
+    763.3,
+    38.3
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    765.3,
+    37.9,
+    765.4,
+    38.3
+   ],
+   "bbox_full": [
+    765.2,
+    37.6,
+    765.5,
+    38.3
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    767.6,
+    38.0,
+    767.7,
+    38.4
+   ],
+   "bbox_full": [
+    767.5,
+    37.7,
+    767.8,
+    38.4
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    769.1,
+    37.9,
+    769.3,
+    38.3
+   ],
+   "bbox_full": [
+    769.0,
+    37.5,
+    769.3,
+    38.3
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    770.6,
+    38.1,
+    770.7,
+    38.5
+   ],
+   "bbox_full": [
+    770.5,
+    37.8,
+    770.8,
+    38.5
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    772.8,
+    38.1,
+    773.0,
+    38.6
+   ],
+   "bbox_full": [
+    772.8,
+    37.8,
+    773.1,
+    38.6
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    775.1,
+    38.2,
+    775.3,
+    38.6
+   ],
+   "bbox_full": [
+    775.1,
+    37.9,
+    775.3,
+    38.6
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

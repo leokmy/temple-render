@@ -1,0 +1,58 @@
+[
+ {
+  "file": "V60_ashan_wide_night_ws2.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 91.3,
+  "clipped": 0.15,
+  "crushed": 1.23,
+  "std": 72.3,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "before",
+   "in_frame": 7,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 0/7 דולקים (7 בפריים, 0 גלויים; מלאים 0, עמומים 0; lamps_state=before) – מוסתרים: 1,2,3,4,5,6,7"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V60_ashan_wide_night_ws2_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 2.0,
+  "clipped": 0.79,
+  "crushed": 99.21,
+  "std": 22.5,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (2)",
+   "פיקסלים שחורים 99.2%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
