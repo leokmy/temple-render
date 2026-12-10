@@ -25,6 +25,11 @@ T-745 (הממציא, לילה לה) – הבד מגיב לאש ולתנועת ה
   אינרציה – CamInertia: קפיץ מרוסן (0.9 הרץ, ζ=0.3) שמונע בתאוצה האופקית של המצלמה; כשהמצלמה (צלם הולך / יד) נעצרת –
            שולי הבד ממשיכים מעט ושבים. displacement(lag=...) – מקדם -1..1. סגנוני (כמו "רעד יד" של shake), עוצמה קטנה.
   הכול נחתך רך (tanh) כך שהתזוזה לא עוברת CLAMP_PX; הראש והרגליים – בלי שינוי (hem = 0 שם).
+T-764 (לילה לו): fire_push(disp=...) – המרחק לאש תלת-ממדי (הפרש ה-disparity בין הדמות לכל פיקסל אש, FIRE_DEPTH_SCALE);
+  כהן שעומד הרחק לפני האש או מאחוריה בעומק נדחף פחות (K17: 0.20→0.17; כשהפער 0.4 – 0.06; K32b: 0.80→0.46 – האש הגדולה
+  שמאחור רחוקה בעומק, והמערכה השנייה הסמוכה היא הקובעת).
+T-766 (לילה לו): displacement(gait=הרץ) – בד בהליכה: נדנוד בקצב הצעדים במקום גל הנשימה של עומד; hem_dx_mean/peak_hz – בדיקת
+  הקצב. הרגליים אינן זזות (תמיד א,ג – הכהנים הולכים באבוקות; שמות ג,ה – יחפים, אין החלקה).
 בדיקה (rep): cloth_fire_corr – מתאם dx בשולי הבגד עם כיוון "הרחק מן האש" לאורך כל השוט (≥ fire_corr_need: FIRE_CORR_MIN
 כשהדחיפה ≥ 0.5, ובאופן יחסי לדחיפה חלשה – אש רחוקה).
 """
@@ -44,6 +49,10 @@ FIRE_REACH = 0.35      # מרחק הדעיכה (שבר מן הרוחב)
 FIRE_CORR_MIN = 0.5    # FAIL: מתאם מזערי של dx בשולי הבגד עם הכיוון "הרחק מן האש"
 INERTIA = 0.006        # משרעת האינרציה המרבית (שבר מגובה הדמות, ב-lag = 1)
 CLAMP_PX = 3.6         # חיתוך רך של התזוזה (פיקסלים) כשהתוספות פעילות
+FIRE_DEPTH_SCALE = 1.0 # T-764: הפרש disparity של 1 = מרחק של רוחב תמונה אחד בעומק
+GAIT_SWAY = 1.4        # T-766: משרעת נדנוד השוליים בהליכה (כפולה של SWAY)
+GAIT_BOB = 0.0025      # T-766: עלייה וירידה של פלג הגוף העליון בכל צעד (שבר מגובה הדמות; מעוגן ברגליים)
+GAIT_PEAK_TOL = 0.25   # T-766: FAIL אם התדירות השלטת של השוליים רחוקה מקצב הצעדים ביותר מזה (הרץ)
 
 
 def source_maps(shape, boxes, kmask=None, push=None):
@@ -75,19 +84,49 @@ def source_maps(shape, boxes, kmask=None, push=None):
     return fig, v, ph, fh
 
 
-def fire_push(boxes, fm, reach=FIRE_REACH, area_ref=0.012):
+def figure_disp(disp, box):
+    """T-764: ה-disparity של הדמות – חציון ברצועת השוליים (5%–35% מלמטה) בעמודה המרכזית (30% מן הרוחב), שם הבד ולא הרקע."""
+    H, W = disp.shape[:2]
+    x0, y0, x1, y1 = box; bh = max(y1 - y0, 1); bw = max(x1 - x0, 1)
+    ya, yb = int(max(0, y1 - 0.35 * bh)), int(min(H, y1 - 0.05 * bh) + 1)
+    xa, xb = int(max(0, x0 + 0.35 * bw)), int(min(W, x1 - 0.35 * bw) + 1)
+    if yb <= ya or xb <= xa: return None
+    return float(np.median(disp[ya:yb, xa:xb]))
+
+
+def fire_push(boxes, fm, reach=FIRE_REACH, area_ref=0.012, disp=None, depth_scale=None, info=None):
     """T-745: לכל דמות – מקדם -1..1: הסימן = הכיוון האופקי הרחק מן האש (+ ימינה), הגודל = קרבה ושטח האש.
-    הנקודה בדמות: גובה השוליים (20% מלמטה). fm – מסכת האש 0..1 (fire_mask). מוחזר גם (cx, cy) של מרכז האש לדוח."""
+    הנקודה בדמות: גובה השוליים (20% מלמטה). fm – מסכת האש 0..1 (fire_mask). מוחזר גם (cx, cy) של מרכז האש לדוח.
+    T-764: disp (מפת העומק 0..1, 1 = קרוב) – המרחק תלת-ממדי: לכל פיקסל אש נוסף רכיב עומק dz = |Δdisp|·depth_scale·W
+    (ההפרש בין הדמות לאותו פיקסל אש). כהן שעומד הרחק לפני האש או מאחוריה נדחף פחות, והאש הקרובה אליו בעומק (ולא הרחוקה
+    שנראית סמוכה בתמונה) היא שקובעת את הכיוון. info (רשות, מילון) – מקבל fig_disp, fire_disp, push_2d לכל דמות."""
     H, W = fm.shape[:2]
     sc = 8
     small = cv2.resize(fm.astype(np.float32), (max(W // sc, 1), max(H // sc, 1)), interpolation=cv2.INTER_AREA)
     ys, xs = np.nonzero(small > 0.05)
     if len(xs) == 0: return [0.0] * len(boxes), None
+    fd = None
+    if disp is not None:
+        ds = cv2.resize(disp.astype(np.float32), (small.shape[1], small.shape[0]), interpolation=cv2.INTER_AREA)
+        fd = ds[ys, xs].astype(np.float64)
+        depth_scale = FIRE_DEPTH_SCALE if depth_scale is None else depth_scale
     wv = small[ys, xs].astype(np.float64); xs = (xs + 0.5) * sc; ys = (ys + 0.5) * sc
     R = reach * W; out = []
+    if info is not None: info.update(fig_disp=[], fire_disp=None if fd is None else round(float((wv * fd).sum() / wv.sum()), 3),
+                                     push_2d=[])
     for (x0, y0, x1, y1) in boxes:
         cx = 0.5 * (x0 + x1); cy = y1 - 0.2 * (y1 - y0)
-        ddx = cx - xs; d = np.hypot(ddx, cy - ys) + 1e-3
+        ddx = cx - xs; d2 = np.hypot(ddx, cy - ys) + 1e-3
+        d = d2
+        if fd is not None:
+            gd = figure_disp(disp, (x0, y0, x1, y1))
+            if gd is not None:
+                d = np.sqrt(d2 * d2 + ((gd - fd) * depth_scale * W) ** 2) + 1e-3
+            if info is not None:
+                info['fig_disp'].append(None if gd is None else round(gd, 3))
+                e2 = wv * np.exp(-d2 / R)
+                info['push_2d'].append(round(float(np.clip((e2 * ddx / d2).sum() / max(e2.sum(), 1e-12)
+                                                           * min(1.0, float(e2.sum()) * sc * sc / (area_ref * H * W)), -1, 1)), 3))
         e = wv * np.exp(-d / R)
         if e.sum() < 1e-9: out.append(0.0); continue
         dirx = float((e * ddx / d).sum() / e.sum())
@@ -124,7 +163,7 @@ def weights(v):
     return wb, hem
 
 
-def displacement(fig, v, ph, fh, t, amp=1.0, seed=1, fire=None, fire_amp=1.0, lag=0.0, lag_amp=1.0):
+def displacement(fig, v, ph, fh, t, amp=1.0, seed=1, fire=None, fire_amp=1.0, lag=0.0, lag_amp=1.0, gait=0.0):
     """תזוזה (dx, dy) בפיקסלים למסך הנוכחי. הראש: dy אחיד (קשיח) ו-dx = 0.
     T-745: fire – ערוץ האוויר החם (מ-source_maps(push=...)), lag – מקדם האינרציה (CamInertia). בלעדיהם – כמו קודם."""
     r = np.random.RandomState(seed + 913)
@@ -136,7 +175,15 @@ def displacement(fig, v, ph, fh, t, amp=1.0, seed=1, fire=None, fire_amp=1.0, la
     wave = (0.65 * np.sin(2 * math.pi * 0.31 * t + ph * 1.3 - 5.0 * v) +
             0.35 * np.sin(2 * math.pi * 0.83 * t + ph * 0.7 - 9.0 * v + 1.1))
     dx = SWAY * amp * fh * hem * wave
-    extra = (fire is not None and fire_amp > 0) or (lag and lag_amp > 0)
+    if gait and gait > 0:
+        # T-766: כהן הולך – הבד מתנדנד בקצב הצעדים (gait הרץ) ולא בגל האיטי של עומד: דחיפה בכל צעד (gait) ונדנוד
+        # ימין-שמאל בקצב הפסיעה הכפולה (gait/2), גל שעולה מן השוליים; פלג הגוף העליון עולה ויורד מעט בכל צעד.
+        # הרגליים – hem = 0 ו-wb = 0 ברצועת כפות הרגליים: אין "החלקה" על הרצפה (התמונה עצמה אינה זזה).
+        sp = 2 * math.pi * gait * t + ph * 1.9
+        gw = 0.7 * np.sin(sp - 2.5 * v) + 0.3 * np.sin(0.5 * sp - 1.5 * v + 0.8)
+        dx = SWAY * GAIT_SWAY * amp * fh * hem * gw
+        dy = dy - GAIT_BOB * amp * fh * wb * np.cos(sp)
+    extra = (fire is not None and fire_amp > 0) or (lag and lag_amp > 0) or (gait and gait > 0)
     if fire is not None and fire_amp > 0:
         gust = 0.75 + 0.25 * (0.6 * np.sin(2 * math.pi * 0.47 * t + ph * 2.1) + 0.4 * np.sin(2 * math.pi * 1.13 * t + ph * 0.9 + 0.7))
         flut = np.sin(2 * math.pi * 2.1 * t + ph * 2.0 - 14.0 * v)
@@ -196,3 +243,27 @@ def fire_corr_need(push):
 def fire_corr(acc):
     if not acc or acc['sxx'] <= 0 or acc['syy'] <= 0: return None
     return acc['sxy'] / math.sqrt(acc['sxx'] * acc['syy'])
+
+
+def hem_dx_mean(dx, fig, v, ph=None):
+    """T-766: ממוצע dx בשולי הבגד – לכל דמות לחוד (ph מזהה את הדמות; בלי ph – ממוצע אחד). מחזיר רשימה (סדר קבוע לפי ph)."""
+    wb, hem = weights(v)
+    sel = (fig > 0.5) & (hem > 0.3)
+    if not sel.any(): return [0.0]
+    if ph is None: return [float(dx[sel].mean())]
+    ids = np.round(ph[sel], 1); x = dx[sel]
+    return [float(x[ids == u].mean()) for u in np.unique(ids)]
+
+
+def peak_hz(series, fps, fmin=0.15):
+    """T-766: התדירות השלטת (הרץ) בסדרה – סכום הספקטרום של כל הדמויות (כך ששתי דמויות בפאזה הפוכה אינן מבטלות זו את זו).
+    series: רשימת ערכים, או רשימת רשימות (פריים × דמויות; אורך משתנה – לפי המינימום)."""
+    rows = [r if hasattr(r, '__len__') else [r] for r in series]
+    if len(rows) < 8: return None
+    k = min(len(r) for r in rows)
+    x = np.array([r[:k] for r in rows], np.float64)
+    x = (x - x.mean(axis=0)) * np.hanning(len(x))[:, None]
+    n = 1 << int(math.ceil(math.log2(len(x) * 4)))
+    sp = (np.abs(np.fft.rfft(x, n, axis=0)) ** 2).sum(axis=1); fr = np.fft.rfftfreq(n, 1.0 / fps)
+    sp[fr < fmin] = 0
+    return float(fr[int(np.argmax(sp))])

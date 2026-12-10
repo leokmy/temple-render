@@ -88,5 +88,60 @@ img6c = img6.copy()
 for _ in S.render_shot(img6c, disp, None, 'dolly_in', ['lamps7'], 0.2, 25, 0.5, 1, static=st, report=rep6, flames=7): pass
 check('render_shot: מנורה של 6 נרות → נרשם כשל (lamps7_low)', bool(rep6.get('lamps7_low')))
 
+# 5. T-759 (לילה לו): נר שכבוי כבר במקור – ראשי קנים ידניים/לפי הגביעים, והדלקה מנר חברו
+def synth_dark(lit_idx, w=640, h=360):
+    im, xs_ = synth(7, w, h)
+    for i, x in enumerate(xs_):
+        if i in lit_idx: continue
+        im[76:100, x - 6:x + 7] = np.array((18, 22, 30), np.float32) / 255            # בלי להבה – רק הגביע
+        cv2.line(im, (x, 96), (x, 100), (0.08, 0.10, 0.12), 1)                         # פתילה כהה
+    return im, xs_
+imd, xsd = synth_dark({3, 4})
+heads_m = L7.parse_heads(','.join('%d' % x for x in xsd) + '@100', 640, 360)
+check('parse_heads: 7 ראשים, פיקסלים/שברים', len(heads_m) == 7 and
+      L7.parse_heads('0.5,0.6@0.25', 640, 360) == [(320.0, 90.0), (384.0, 90.0)] and L7.parse_heads('auto', 640, 360) is None)
+fa = L7.flames_at_heads(imd, heads_m)
+check('flames_at_heads: רק שתי להבות (באמצע) – %s' % [round(f['cx']) for f in fa],
+      len(fa) == 2 and abs(fa[0]['cx'] - xsd[3]) < 2 and abs(fa[1]['cx'] - xsd[4]) < 2)
+hc = L7.find_heads_by_cups(imd, box, 7)
+check('find_heads_by_cups: 7 ראשים לפי הגביעים (סטייה %s)' % (None if len(hc) != 7 else round(max(abs(a[0] - b) for a, b in zip(hc, xsd)), 1)),
+      len(hc) == 7 and max(abs(a[0] - b) for a, b in zip(hc, xsd)) <= 5 and all(95 <= y <= 106 for _, y in hc))
+mh = L7.merge_heads(fa, heads_m, 360, imd)
+check('merge_heads: 7 נרות, כבויים במקור %s, תורם קרוב' % [i for i, L in enumerate(mh) if L.get('src_dark')],
+      [i for i, L in enumerate(mh) if L.get('src_dark')] == [0, 1, 2, 5, 6] and mh[0]['donor'] == 3 and mh[6]['donor'] == 4)
+class _Id:
+    def point(self, x, y, d, cam): return x, y
+scr = L7.to_screen(mh, _Id(), None, 0.5)
+check('to_screen שומר src_dark/donor/dark_ref', all(('src_dark' in a) == ('src_dark' in b) and a.get('donor') == b.get('donor')
+                                                   for a, b in zip(mh, scr)))
+Fd = L7.LampFlicker(7, 3)
+lit0 = [0, 0, 0, 1, 1, 0, 0]
+c_off, _ = L7.apply_lamps(imd.copy(), mh, Fd, 0.3, lit=lit0)
+check('לפני ההדלקה – הכבויים נשארים כבויים (2 נראים, 0 זוהרים)', L7.lit_count_screen(c_off, mh, lit0) == (2, 0))
+lit1 = [0, 0, 0, 1, 1, 0, 1.0]
+c_on, _ = L7.apply_lamps(imd.copy(), mh, Fd, 0.3, lit=lit1)
+v_on = c_on.max(2); x6 = int(xsd[6])
+check('אחרי ההדלקה – בראש הקנה השביעי להבה (שיא %.2f ≥ 0.85)' % float(v_on[78:98, x6 - 4:x6 + 5].max()),
+      float(v_on[78:98, x6 - 4:x6 + 5].max()) >= 0.85)
+check('ספירה: 3 דולקים נראים', L7.lit_count_screen(c_on, mh, [0, 0, 0, 1, 1, 0, 1])[0] == 3)
+check('הגביע והרגל מתחת לנר הנדלק לא הוחלפו (הפרש מתחת לשפה ≤ 0.12)', float(np.abs(c_on[115:, :] - imd[115:, :]).max()) <= 0.12)
+c_half, _ = L7.apply_lamps(imd.copy(), mh, Fd, 0.3, lit=[0, 0, 0, 1, 1, 0, 0.3])
+check('הלהבה צומחת: חלקית קטנה מן המלאה', float(c_half[60:98, x6 - 8:x6 + 9].sum()) < float(c_on[60:98, x6 - 8:x6 + 9].sum()))
+imz, _ = synth_dark(set())
+mz = L7.merge_heads([], heads_m, 360, imz)
+cz, _ = L7.apply_lamps(imz.copy(), mz, Fd, 0.3, lit=[0, 0, 0, 0, 0, 0, 1.0])
+check('בלי שום נר דולק – להבה מדומה (שיא %.2f ≥ 0.8)' % float(cz.max(2)[60:100, x6 - 4:x6 + 5].max()),
+      all(L.get('donor') is None for L in mz) and float(cz.max(2)[60:100, x6 - 4:x6 + 5].max()) >= 0.8)
+cdr = (cz - imz)[..., 2] - (cz - imz)[..., 0]
+check('הלהבה המדומה – צהובה-כתומה, לא אדומה רוויה (אדום חדש %.5f)' % S.red_growth(np.clip(imz * 255, 0, 255).astype(np.uint8),
+      np.clip(cz * 255, 0, 255).astype(np.uint8)), S.red_growth(np.clip(imz * 255, 0, 255).astype(np.uint8),
+      np.clip(cz * 255, 0, 255).astype(np.uint8)) < 0.002)
+repd = {}
+for _ in S.render_shot(imd, disp, None, 'dolly_in', ['lamps7'], 1.6, 25, 0.5, 1, static=st, report=repd, lamps_lit='0001100',
+                       lamps_ignite=(99, 99, 99, 99, 0.4), lamp_heads=heads_m): pass
+check('render_shot עם lamp_heads: 7 נרות, הדלקה של השביעי, בלי חריגות ספירה (%s)' % (repd.get('lamps7_count_bad') or [])[:3],
+      repd.get('lamps7_n') == 7 and repd.get('lamps7_src_dark') == [0, 1, 2, 5, 6] and not repd['lamps7_count_bad']
+      and not repd['lamps7_merge_bad'] and not repd['lamps7_low'])
+
 print('%d/%d' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)

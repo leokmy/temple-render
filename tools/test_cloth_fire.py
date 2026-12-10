@@ -106,5 +106,53 @@ list(S.render_shot(img, disp, None, 'dolly_in', ['fire_soft', 'breath'], dur=1.0
                    report=rep2, breath_boxes=boxes[:2], cloth_fire=1.0))
 check('בהיכל (fire_soft בלי fire) – האוויר החם מדולג', bool(rep2.get('cloth_fire_skipped')) and 'cloth_fire_corr' not in rep2)
 
+print('\n— T-764: האוויר החם לפי עומק —')
+dsp = np.full((H, W), 0.5, np.float32)
+same_d = CB.fire_push(boxes, fm, disp=dsp)[0]
+check('עומק אחיד – כמו הדו-ממדי (%s ≈ %s)' % ([round(a, 3) for a in same_d], [round(a, 3) for a in push]),
+      max(abs(a - b) for a, b in zip(same_d, push)) < 2e-3)
+check('בלי disp – זהה בדיוק ל-T-745', CB.fire_push(boxes, fm)[0] == push)
+far = dsp.copy(); far[boxes[0][1]:boxes[0][3], boxes[0][0]:boxes[0][2]] = 0.9   # הדמות השמאלית קרובה למצלמה בהרבה מן האש
+pf = CB.fire_push(boxes, fm, disp=far)[0]
+check('פער עומק 0.4 – הדחיפה נחלשת לפחות פי 2 (%.3f ← %.3f)' % (pf[0], push[0]), abs(pf[0]) * 2 <= abs(push[0]) and pf[0] < 0)
+check('הדמות השנייה (באותו עומק) לא השתנתה (%.3f)' % pf[1], abs(pf[1] - push[1]) < 2e-3)
+fm2 = np.zeros((H, W), np.float32)
+cv2.ellipse(fm2, (120, 400), (60, 40), 0, 0, 360, 1.0, -1)       # אש משמאל לדמות 0, קרובה אליה בעומק
+cv2.ellipse(fm2, (380, 400), (60, 40), 0, 0, 360, 1.0, -1)       # אש מימינה – רחוקה בעומק (מאחור)
+d2 = np.full((H, W), 0.5, np.float32); d2[330:470, 300:460] = 0.1
+p2d = CB.fire_push(boxes[:1], fm2)[0][0]; p3d = CB.fire_push(boxes[:1], fm2, disp=d2)[0][0]
+check('שתי אשות משני הצדדים – הקרובה בעומק קובעת (2D %.3f, 3D %.3f > 0.1: נדחף ימינה, הרחק מן הקרובה)' % (p2d, p3d), p3d > 0.1 and p3d > p2d)
+inf = {}
+CB.fire_push(boxes, fm, disp=far, info=inf)
+check('info: fig_disp %s, fire_disp %s, push_2d' % (inf.get('fig_disp'), inf.get('fire_disp')),
+      abs(inf['fig_disp'][0] - 0.9) < 1e-3 and abs(inf['fire_disp'] - 0.5) < 1e-3 and len(inf['push_2d']) == 3)
+
+print('\n— T-766: בד בהליכה —')
+fgg, vg, pg, hg = CB.source_maps((H, W), boxes[:2])
+same = True
+for t in (0.0, 0.9):
+    a = CB.displacement(fgg, vg, pg, hg, t); b = CB.displacement(fgg, vg, pg, hg, t, gait=0.0)
+    same &= bool(np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1]))
+check('gait=0 – זהה לעומד', same)
+ser, ser0 = [], []; mxp = hdm = ftm = 0.0
+for k in range(150):
+    t = k / 25.0
+    dx, dy, _ = CB.displacement(fgg, vg, pg, hg, t, gait=1.7)
+    ser.append(CB.hem_dx_mean(dx, fgg, vg, pg)); ser0.append(CB.hem_dx_mean(CB.displacement(fgg, vg, pg, hg, t)[0], fgg, vg, pg))
+    px, hd, ft = CB.measure(dx, dy, fgg, vg, pg); mxp, hdm, ftm = max(mxp, px), max(hdm, hd), max(ftm, ft)
+pk, pk0 = CB.peak_hz(ser, 25), CB.peak_hz(ser0, 25)
+check('בהליכה – התדירות השלטת בשוליים %.2f ≈ 1.7 הרץ' % pk, abs(pk - 1.7) <= CB.GAIT_PEAK_TOL)
+check('עומד – התדירות השלטת %.2f < 1 הרץ (גל איטי)' % pk0, pk0 < 1.0)
+check('הרגליים אינן מחליקות (%.3f ≤ 0.05), הראש קשיח (%.4f ≤ 0.02), תזוזה %.2f ≤ %.1f' % (ftm, hdm, mxp, CB.BREATH_PX_MAX),
+      ftm <= 0.05 and hdm <= 0.02 and mxp <= CB.BREATH_PX_MAX)
+rep3 = {}
+list(S.render_shot(img, disp, None, 'truck_right', ['fire', 'breath'], dur=4.0, fps=12, amp=0.5, layers_n=2, subframes=1,
+                   report=rep3, breath_boxes=boxes[:2], cloth_gait=1.7))
+check('render_shot: cloth_gait_peak_hz %s ≈ 1.7; רגליים %.2f ≤ 0.3' % (rep3.get('cloth_gait_peak_hz'), rep3['breath_feet_px']),
+      rep3.get('cloth_gait_peak_hz') is not None and abs(rep3['cloth_gait_peak_hz'] - 1.7) <= CB.GAIT_PEAK_TOL
+      and rep3['breath_feet_px'] <= 0.3)
+sp_ = S.parse_torch_spec('walk=0.3:0.5:0.01:0:1.6', 2.0)
+check('walk= מעביר קצב צעדים (%.1f)' % sp_.get('gait_hz', 0), abs(sp_.get('gait_hz', 0) - 1.6) < 1e-9)
+
 print('\n%d/%d עברו' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)
