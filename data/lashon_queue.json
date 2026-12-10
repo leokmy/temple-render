@@ -4,38 +4,33 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 98,
-  "sources": 25,
-  "groups": 23,
-  "no_source": 71,
+  "occurrences": 88,
+  "sources": 24,
+  "groups": 22,
+  "no_source": 62,
   "reverify": 5,
   "sync_warnings": 7,
   "sync_refs": 7,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 90,
+   "לשון": 80,
    "לאמת מחדש": 5,
    "מספר הלכה": 3
   },
   "by_file": {
    "tools/tamid_film_plan.py": 9,
-   "entries/har_habayit.json": 4,
-   "entries/shaar_haheichal.json": 4,
    "entries/shaar_nikanor.json": 4,
-   "entries/ezrat_nashim.json": 3,
    "entries/hatavat_hanerot.json": 3,
    "entries/kevesh.json": 3,
    "entries/minchat_chavitin.json": 3,
    "entries/seder_haavoda_rambam.json": 3,
    "tools/narration_gpt_seq.py": 3,
    "data/measures.json": 2,
-   "entries/barkai.json": 2,
    "entries/beit_hamitbechayim.json": 2,
-   "entries/lishkat_hatlaim.json": 2,
    "entries/magrefa.json": 2,
-   "entries/mizbeach.json": 2,
    "entries/ptichat_shaarei_haazara.json": 2,
+   "entries/shaar_haheichal.json": 2,
    "entries/shir_shel_yom.json": 2,
    "entries/shulchan.json": 2,
    "entries/shulchan_hachalavim.json": 2,
@@ -48,17 +43,22 @@
    "data/narration_film_final.json": 1,
    "entries/ama.json": 1,
    "entries/azarat_yisrael.json": 1,
+   "entries/barkai.json": 1,
    "entries/beit_avtinas.json": 1,
    "entries/beit_hamoked.json": 1,
    "entries/bigdei_kohen_hedyot.json": 1,
    "entries/chut_hasikra.json": 1,
    "entries/duchan.json": 1,
+   "entries/ezrat_nashim.json": 1,
+   "entries/har_habayit.json": 1,
    "entries/ketoret.json": 1,
    "entries/kiddush_yadayim_veraglayim.json": 1,
    "entries/kriat_hagever.json": 1,
    "entries/lina.json": 1,
+   "entries/lishkat_hatlaim.json": 1,
    "entries/menorah.json": 1,
    "entries/mizbach_hazahav.json": 1,
+   "entries/mizbeach.json": 1,
    "entries/nisuch_hamayim.json": 1,
    "entries/tamid_shel_shachar.json": 1,
    "entries/ulam.json": 1,
@@ -298,23 +298,6 @@
    "priority": 13
   },
   {
-   "ref": "רמב\"ם בבית הבחירה ד",
-   "group": "רמב\"ם בבית הבחירה ד",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/shaar_haheichal.json": 1
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 14
-  },
-  {
    "ref": "רמב\"ם בתמידין ומוספין ה",
    "group": "רמב\"ם בתמידין ומוספין ה",
    "count": 1,
@@ -329,7 +312,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 15
+   "priority": 14
   },
   {
    "ref": "רמב\"ם מידות ה",
@@ -346,7 +329,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 16
+   "priority": 15
   },
   {
    "ref": "רמב\"ם על תמיד ב",
@@ -363,7 +346,7 @@
    "url": null,
    "blocking": false,
    "note": null,
-   "priority": 17
+   "priority": 16
   },
   {
    "ref": "זבחים נג,ב",
@@ -380,7 +363,7 @@
    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 18
+   "priority": 17
   },
   {
    "ref": "יומא נח,ב",
@@ -397,7 +380,7 @@
    "url": "https://www.sefaria.org/Yoma.58b?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 19
+   "priority": 18
   },
   {
    "ref": "מידות א,א",
@@ -414,7 +397,7 @@
    "url": "https://www.sefaria.org/Mishnah_Middot.1.1?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 20
+   "priority": 19
   },
   {
    "ref": "מידות א,ט",
@@ -431,7 +414,7 @@
    "url": "https://www.sefaria.org/Mishnah_Middot.1.9?lang=he",
    "blocking": false,
    "note": "עמוד ויקיטקסט לא נפתח בסבב זה; הציטוט בערך beit_hamoked נשען על בדיקת סוכן ד (8.12) – לא אומת מחדש",
-   "priority": 21
+   "priority": 20
   },
   {
    "ref": "מנחות ד,ה",
@@ -448,7 +431,7 @@
    "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 22
+   "priority": 21
   },
   {
    "ref": "סוכה ד,ט",
@@ -465,7 +448,7 @@
    "url": "https://mishnah.org/?p=942",
    "blocking": false,
    "note": null,
-   "priority": 23
+   "priority": 22
   },
   {
    "ref": "רמב\"ם כלי המקדש ז,ה",
@@ -482,7 +465,7 @@
    "url": "https://www.chabad.org/dailystudy/rambam.asp?tdate=5%2F3%2F2027",
    "blocking": false,
    "note": null,
-   "priority": 24
+   "priority": 23
   },
   {
    "ref": "שמות כז,ג",
@@ -499,7 +482,7 @@
    "url": "https://www.sefaria.org/Exodus.27.3?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 25
+   "priority": 24
   }
  ]
 }

@@ -118,11 +118,11 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1322,
+  "אומת": 1339,
   "אומת (כתיב)": 134,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 16,
-  "דומה (שינויי נוסח)": 2,
+  "דומה (שינויי נוסח)": 3,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
@@ -137,7 +137,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 897,
+   "אומת": 905,
    "אומת (כתיב)": 75,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 16,
@@ -145,9 +145,9 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 425,
+   "אומת": 434,
    "אומת (כתיב)": 59,
-   "דומה (שינויי נוסח)": 1,
+   "דומה (שינויי נוסח)": 2,
    "אומת בפרק (מספור הלכה שונה)": 2
   }
  },
@@ -1904,6 +1904,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.2?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין א,ב"
+   }
+  },
+  {
+   "file": "entries/barkai.json",
+   "path": "chain/9/quote_short",
+   "ref": "תמידין ומוספין ו,א",
+   "quote": "ומשקין את התמיד מים וזה שזכה בשחיטתו מושכו לבית המטבחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,א"
    }
   },
   {
@@ -4963,6 +4976,32 @@
    }
   },
   {
+   "file": "entries/ezrat_nashim.json",
+   "path": "chain/12/quote_short",
+   "ref": "בית הבחירה ה,ז–ט",
+   "quote": "והיא היתה ארך מאה אמה וחמשה ושלשים על רחב קל\"ה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,ז–ט"
+   }
+  },
+  {
+   "file": "entries/ezrat_nashim.json",
+   "path": "chain/13/quote_short",
+   "ref": "שופר וסוכה ולולב ח,יב–יד",
+   "quote": "היו מתקנין במקדש מקום לנשים מלמעלה ולאנשים מלמטה כדי שלא יתערבו אלו עם אלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Shofar,_Sukkah_and_Lulav.8.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Shofar,_Sukkah_and_Lulav.8.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "שופר וסוכה ולולב ח,יב–יד"
+   }
+  },
+  {
    "file": "entries/gefen_zahav.json",
    "path": "segula/items/0/quote_short",
    "ref": "פירוש המשניות לרמב\"ם, מידות ג,ח",
@@ -5770,6 +5809,32 @@
     "url": "https://www.sefaria.org/Pesachim.67a?lang=he",
     "version": "William Davidson Edition - Vocalized Aramaic",
     "matched_ref": "פסחים סז,א–סח"
+   }
+  },
+  {
+   "file": "entries/har_habayit.json",
+   "path": "chain/9/quote_short",
+   "ref": "בית הבחירה ה,א–ג",
+   "quote": "הר הבית והוא הר המוריה היה חמש מאות אמה על חמש מאות אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ה,א–ג"
+   }
+  },
+  {
+   "file": "entries/har_habayit.json",
+   "path": "chain/10/quote_short",
+   "ref": "בית הבחירה ז,יג–כב",
+   "quote": "עשר קדשות הן בארץ ישראל וזו למעלה מזו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ז,יג–כב"
    }
   },
   {
@@ -8907,6 +8972,19 @@
   },
   {
    "file": "entries/lishkat_hatlaim.json",
+   "path": "chain/6/quote_short",
+   "ref": "מנחות מט,ב; ערכין יג,ב; רמב\"ם תמידין ומוספין א,ט",
+   "quote": "ומשקין אותו מים בכוס של זהב כדי שיהיה נוח להפשט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,ט"
+   }
+  },
+  {
+   "file": "entries/lishkat_hatlaim.json",
    "path": "chain/7/quote_short",
    "ref": "פירוש המשניות לרמב\"ם, מידות א,ו (על יומא יז,א)",
    "quote": "דקאי בצפון ומחזיא בדרום דקאי בדרום ומחזיא בצפון ומסתברא דמערבית דרומית הוה קיימא",
@@ -10132,6 +10210,19 @@
     "url": "https://www.sefaria.org/Mishnah_Middot.5.2?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "מידות ה,ב"
+   }
+  },
+  {
+   "file": "entries/mizbeach.json",
+   "path": "chain/12/quote_short",
+   "ref": "יומא טז,ב",
+   "quote": "הא רובא דמזבח בדרום קאי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.16b",
+    "url": "https://www.sefaria.org/Yoma.16b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טז,ב"
    }
   },
   {
@@ -11590,6 +11681,19 @@
     "version": "Sefaria Vocalized Edition",
     "parshan": "רש\"י",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shaar_haheichal.json",
+   "path": "chain/15/quote_short",
+   "ref": "בית הבחירה ד,ו–ז",
+   "quote": "וארבע דלתות היו לו שתים בפנים ושתים בחוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה ד,ו–ז"
    }
   },
   {
@@ -20893,6 +20997,136 @@
     "version": "Torat-Emet",
     "parshan": "ברטנורא",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,א/quote",
+   "ref": "רמב\"ם בית הבחירה ה,א",
+   "quote": "הר הבית והוא הר המוריה היה חמש מאות אמה על חמש מאות אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,ג (לילה לח)/quote",
+   "ref": "רמב\"ם בית הבחירה ה,ג (לילה לח)",
+   "quote": "ולפנים מן הסורג החיל [גבהו] עשר אמות",
+   "result": {
+    "status": "דומה (שינויי נוסח)",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ז,יג/quote",
+   "ref": "רמב\"ם בית הבחירה ז,יג",
+   "quote": "עשר קדשות הן בארץ ישראל וזו למעלה מזו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.7.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.7.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ז,יג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ד,ז/quote",
+   "ref": "רמב\"ם בית הבחירה ד,ז",
+   "quote": "החיצונות נפתחות לתוך הפתח לכסות עביו של כתל והפנימיות נפתחות לתוך הבית לכסות אחורי הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.4.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ד,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין א,ט/quote",
+   "ref": "רמב\"ם תמידין ומוספין א,ט",
+   "quote": "ומשקין אותו מים בכוס של זהב כדי שיהיה נוח להפשט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מנחות מט,ב/quote",
+   "ref": "מנחות מט,ב",
+   "quote": "מנין לתמיד שטעון ביקור ארבעה ימים קודם שחיטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.49b",
+    "url": "https://www.sefaria.org/Menachot.49b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות מט,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה ה,ז/quote",
+   "ref": "רמב\"ם בית הבחירה ה,ז",
+   "quote": "והיא היתה ארך מאה אמה וחמשה ושלשים על רחב קל\"ה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם שופר וסוכה ולולב ח,יב/quote",
+   "ref": "רמב\"ם שופר וסוכה ולולב ח,יב",
+   "quote": "היו מתקנין במקדש מקום לנשים מלמעלה ולאנשים מלמטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Shofar,_Sukkah_and_Lulav.8.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Shofar,_Sukkah_and_Lulav.8.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם שופר וסוכה ולולב ח,יב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/יומא טז,ב/quote",
+   "ref": "יומא טז,ב",
+   "quote": "הא רובא דמזבח בדרום קאי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.16b",
+    "url": "https://www.sefaria.org/Yoma.16b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טז,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,א (לילה לח)/quote",
+   "ref": "רמב\"ם תמידין ומוספין ו,א (לילה לח)",
+   "quote": "ומשקין את התמיד מים וזה שזכה בשחיטתו מושכו לבית המטבחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,א"
    }
   }
  ]
