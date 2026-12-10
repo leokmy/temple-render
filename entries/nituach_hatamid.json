@@ -184,7 +184,8 @@
   "maarachot",
   "shulchanot_hakevesh",
   "hatavat_hanerot",
-  "haalaat_haevarim"
+  "haalaat_haevarim",
+  "hashkaat_hatamid"
  ],
  "sources_checked": [
   {
@@ -225,7 +226,8 @@
  ],
  "notes": [
   "לילה כ (סוכן ד, T-437): ערך חדש לתחנה 16. בתכנית (data/avoda_path.json) התחנה עדיין מקושרת לערך kevesh – מוצע לסוכן ב/א לשנות את entry של evarim_kevesh ל-nituach_hatamid.",
-  "אין בערך תיאור דם (החלטת מיכאל)."
+  "אין בערך תיאור דם (החלטת מיכאל).",
+  "T-890 (10.12.2026 לילה מב, סוכן ד): קישור חוזר לערך החדש hashkaat_hatamid."
  ],
  "status": "טיוטה",
  "updated": "2026-12-09"
