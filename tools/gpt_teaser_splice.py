@@ -60,8 +60,30 @@ def detect_cuts(path, n_shots, X, min_gap=1.8):
     return S, durs
 
 
+def body_lengths(pieces, S, bsh, X, n_base, min_body=2.5):
+    """T-1015 (סוכן ה, לילה מו): כמה זמן "נקי" (בלי מעבר) נשאר לכל שוט בסיס בגרסה החדשה.
+    שוט i תופס בבסיס [S[i], S[i]+dur_i] כולל המעברים שלו. החלק נחתך מן הבסיס בלי המעבר שבקצה (X), ובשרשור מוסר ממנו
+    עוד X בכל קצה שיש בו מעבר חדש – ולכן שוט בסיס בודד בין שני שוטים חדשים מאבד 4X (שוט של 5 ש׳ נשאר עם שנייה אחת).
+    זה שורש השחיקה של v24–v27 (K41b 1.0 ש׳, K04b 0.9). מחזיר [(אינדקס השוט ברשימה החדשה, גוף נקי בשניות)] לשוטים הקצרים."""
+    out = []
+    for n, p in enumerate(pieces):
+        if p['kind'] != 'base': continue
+        i, j = p['first_b'], p['last_b']
+        t0 = S[i] + (X if i > 0 else 0.0)
+        t1 = (S[j] + bsh[j]['dur']) if j == n_base - 1 else S[j] + bsh[j]['dur'] - X
+        if n > 0: t0 += X                            # המעבר החדש הנכנס
+        if n < len(pieces) - 1: t1 -= X              # המעבר החדש היוצא
+        for k, b in zip(p['shots'], range(i, j + 1)):
+            a0 = S[b] + (X if b > 0 else 0.0); a1 = S[b] + bsh[b]['dur'] - (X if b < n_base - 1 else 0.0)   # גוף הבסיס של השוט
+            body = min(a1, t1) - max(a0, t0)
+            if body < min_body: out.append((k, round(body, 2)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--min_body', type=float, default=2.5, help='T-1015: גוף נקי מזערי לשוט בסיס (שניות)')
+    ap.add_argument('--allow_short', action='store_true', help='T-1015: להמשיך גם כשיש שוט בסיס שגופו קצר (נרשם בפלט)')
     ap.add_argument('--detect_cuts', action='store_true', help='T-850: זמני הבסיס מן הסרטון (שיאי שינוי) ולא מן dur שברשימה')
     ap.add_argument('--base'); ap.add_argument('--base_shots'); ap.add_argument('--shots')
     ap.add_argument('--new_parts'); ap.add_argument('--new_shots'); ap.add_argument('--out')
@@ -108,6 +130,13 @@ def main():
                     [('בית המקדש השני', 56), ('תמונות מפתח: GPT · תנועה ואור: מנוע "תמונה חיה" · מידות והכרעה: לפי המקורות', 21)], ec)
         ff('-loop', '1', '-t', '4.0', '-i', ec, '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', f'{tmp}/end.mp4')
         pieces.append({'kind': 'end', 'shots': [], 'path': f'{tmp}/end.mp4'})
+    # T-1015 (לילה מו): בדיקת שחיקה – לפני החיתוך. שוט בסיס שגופו הנקי בגרסה החדשה קצר מ---min_body – נכשל, עם הצעה לרנדר אותו
+    short = body_lengths(pieces, S, bsh, X, len(bsh), A.min_body)
+    if short:
+        msg = '; '.join('%s %.2f ש׳' % (shots[k]['img'], b) for k, b in short)
+        print('T-1015: שוטי בסיס שגופם קצר מ-%.1f ש׳: %s' % (A.min_body, msg), flush=True)
+        if not A.allow_short:
+            raise SystemExit('FAIL T-1015 (שחיקת splice): %s – לרנדר אותם מחדש ("from_base": false), או --allow_short' % msg)
     for n, p in enumerate(pieces):
         if p['kind'] == 'base':
             i, j = p['first_b'], p['last_b']
