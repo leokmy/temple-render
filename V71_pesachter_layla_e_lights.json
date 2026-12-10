@@ -1,0 +1,41 @@
+{
+ "shot": "V71_pesachter_layla_e",
+ "w": 1280,
+ "h": 720,
+ "lens": 22.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.5323,
+   "v": 0.3799,
+   "z": 51.125,
+   "wu": 0.1284,
+   "visible": false,
+   "blocker": "mizbeach__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.308,
+   "v": 0.3711,
+   "z": 47.411,
+   "wu": 0.0518,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.4199,
+   "v": 0.4176,
+   "z": 60.664,
+   "wu": 0.029,
+   "visible": false,
+   "blocker": "kevesh__m_ffffff_0.00_1.00_tex"
+  }
+ ]
+}
