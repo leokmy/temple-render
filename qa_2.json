@@ -1,0 +1,159 @@
+[
+ {
+  "file": "V68_chatach_gagot_cap_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 124.4,
+  "clipped": 0.0,
+  "crushed": 2.82,
+  "std": 53.5,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 2.8%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "V68_path_011.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 63.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 15.7,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_023.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.8,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_035.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 80.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 24.8,
+  "levels": 26,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_047.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 29.1,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_059.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 113.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.8,
+  "levels": 32,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_071.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 79.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.4,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_083.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 114.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.1,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_095.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 39.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 5.3,
+  "levels": 10,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

@@ -1,0 +1,148 @@
+[
+ {
+  "file": "V68_path_006.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 86.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.2,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_018.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.2,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_030.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 81.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.0,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_042.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 39.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 25.5,
+  "levels": 38,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_054.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 60.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.9,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_066.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.9,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_078.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 86.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.6,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_090.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

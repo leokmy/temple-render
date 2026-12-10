@@ -1,0 +1,150 @@
+[
+ {
+  "file": "V68_path_001.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 83.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.3,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_013.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 67.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 23.1,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_025.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 114.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 28.9,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_037.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 27.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 14.7,
+  "levels": 40,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (27)"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V68_path_049.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.4,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_061.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V68_path_073.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 102.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 19.8,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_085.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 102.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.3,
+  "levels": 32,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

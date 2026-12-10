@@ -1,0 +1,147 @@
+[
+ {
+  "file": "V68_path_002.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 68.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 14.7,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_014.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 79.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 23.8,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_026.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 99.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 25.0,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_038.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 22.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 16.4,
+  "levels": 40,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (22)"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V68_path_050.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 62.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 14.7,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_062.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 50.5,
+  "clipped": 0.0,
+  "crushed": 7.47,
+  "std": 25.5,
+  "levels": 42,
+  "black_corners": [
+   "tl",
+   "bl"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פינה שחורה: tl,bl"
+  ],
+  "warn": [
+   "מעט פיקסלים שחורים 7.5%"
+  ],
+  "ok": false
+ },
+ {
+  "file": "V68_path_074.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 117.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.5,
+  "levels": 32,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_086.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 93.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 26.5,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,155 @@
+[
+ {
+  "file": "V68_aliya_pnim_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 53.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 10.6,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_009.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.4,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_021.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 21.7,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_033.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 97.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.7,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_045.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 23.6,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_057.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.3,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_069.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 95.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.6,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_081.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 125.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 17.7,
+  "levels": 30,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_093.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 40.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 6.7,
+  "levels": 12,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

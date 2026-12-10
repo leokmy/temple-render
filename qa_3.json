@@ -1,0 +1,138 @@
+[
+ {
+  "file": "V68_path_000.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.3,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_012.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 61.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 19.9,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_024.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 105.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.1,
+  "levels": 34,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_036.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 49.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.3,
+  "levels": 40,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_048.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 100.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 32.4,
+  "levels": 35,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_060.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 113.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 23.6,
+  "levels": 29,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_072.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 20.5,
+  "levels": 30,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V68_path_084.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 111.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 19.4,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
