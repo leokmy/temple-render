@@ -113,7 +113,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1198,
+  "אומת": 1206,
   "זוהר – אומת": 89,
   "אומת (כתיב)": 124,
   "זוהר – ממלכת הזוהר": 16,
@@ -122,7 +122,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 125,
+  "אומת": 131,
   "זוהר – אומת": 89,
   "אומת (כתיב)": 4,
   "זוהר – ממלכת הזוהר": 16,
@@ -132,7 +132,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 813,
+   "אומת": 821,
    "זוהר – אומת": 89,
    "אומת (כתיב)": 66,
    "זוהר – ממלכת הזוהר": 16,
@@ -5593,6 +5593,20 @@
    }
   },
   {
+   "file": "entries/hatavat_hanerot.json",
+   "path": "chain/20/quote_short",
+   "ref": "כסף משנה, תמידין ומוספין ו,ג",
+   "quote": "פליגי רבנן עליה ואמרי דלא הוה מפסיק בינייהו אלא בקטרת ופסק רבינו כרבנן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/hatavat_shtei_haneirot.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר, בהעלותך, מאמר ד, פסקה ג (קנ.)",
@@ -7781,6 +7795,20 @@
    }
   },
   {
+   "file": "entries/kvashim_ketanim.json",
+   "path": "chain/6/quote_short",
+   "ref": "כסף משנה, בית הבחירה ב,יד",
+   "quote": "מימרא דרב יהודה בפרק קדשי הקדשים ומסיים בה משום שנאמר סביב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.14",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.2.14?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/lina.json",
    "path": "chain/0/quote_short",
    "ref": "שמות ל,יט",
@@ -8738,6 +8766,33 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.9?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ב,ט"
+   }
+  },
+  {
+   "file": "entries/maarachot.json",
+   "path": "chain/11/quote_short",
+   "ref": "עבודת יום הכיפורים ב,ה",
+   "quote": "בכל יום ויום היו על המזבח שלש מערכות של אש והיום היו שם ארבע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.2.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "עבודת יום הכיפורים ב,ה"
+   }
+  },
+  {
+   "file": "entries/maarachot.json",
+   "path": "chain/12/quote_short",
+   "ref": "כסף משנה, תמידין ומוספין ב,ז–ט",
+   "quote": "ודברי הראב״ד על כל בבא זו אינם מוכרחים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.7",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.7?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
    }
   },
   {
@@ -10088,6 +10143,20 @@
    }
   },
   {
+   "file": "entries/nituach_hatamid.json",
+   "path": "chain/12/quote_short",
+   "ref": "כסף משנה, מעשה הקרבנות ו,ה",
+   "quote": "ודע שיש בספרי רבינו חסרון הניכר שאצל מה שכתב וחותך את הידים ונותנן לאחר צריך לכתוב וחותך רגל הימנית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.6.5",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/parochet.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"א, בראשית, מאמר לט, פסקה א (לב:)",
@@ -10559,6 +10628,20 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ו,א"
+   }
+  },
+  {
+   "file": "entries/ptichat_shaarei_haazara.json",
+   "path": "chain/10/quote_short",
+   "ref": "תוספות יום טוב, תמיד ג,ז",
+   "quote": "מצאתי כתוב דלמדין בגמ' אל פתח אהל מועד עד שתהא פתוח ומשם למדין לכל הקרבנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.3.7",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.3.7?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
    }
   },
   {
@@ -12899,6 +12982,20 @@
    }
   },
   {
+   "file": "entries/trumat_hadeshen.json",
+   "path": "chain/13/quote_short",
+   "ref": "כסף משנה, תמידין ומוספין ב,י–יד",
+   "quote": "אלא שלא אמרו שם כן אלא על הוצאת הדשן לא על תרומת הדשן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.10",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.10?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/ulam.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"א, ויחי, מאמר ס, פסקה ה (רלח.)",
@@ -13270,6 +13367,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין א,ג"
+   }
+  },
+  {
+   "file": "entries/zman_hatamid.json",
+   "path": "chain/13/quote_short",
+   "ref": "רמב\"ם תפילה ונשיאת כפים ג,א",
+   "quote": "וזמנה עד סוף שעה רביעית שהיא שלישית היום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.3.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.3.1?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפים ג,א"
    }
   },
   {
