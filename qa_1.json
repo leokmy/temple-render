@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V64_ochzim_ne_high.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 22.2,
+  "levels": 49,
+  "black_corners": [],
+  "red_sat": 0.05,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V64_ochzim_ne_high_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 29.2,
+  "clipped": 11.46,
+  "crushed": 88.54,
+  "std": 81.2,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (29)",
+   "פיקסלים שרופים 11.5%",
+   "פיקסלים שחורים 88.5%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

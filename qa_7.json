@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V64_medura_wide_e.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 125.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 35.9,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
