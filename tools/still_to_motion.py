@@ -38,7 +38,8 @@
   T-664 (לילה לב): --fx lamps7 – כל אחד משבעת נרות המנורה מהבהב לעצמו (tools/lamps7.py): בהירות, נשימת הלהבה ונטייה זעירה
       (היכל סגור), פאזה ותדר משלו; אף נר לא כבה (רצפה 94%), 7 בכל פריים, מתאם בין נרות ≤ 0.6 (במדבר ח,ב; רמב"ם בית הבחירה ג,ב).
   T-759/T-764/T-766/T-784 (הממציא, לילה לו): --lamp_heads (הדלקת נר שכבוי במקור, lamps7); --cloth_fire לפי מפת העומק
-    (--cloth_fire_flat לביטול); --cloth_gait (בד בקצב הצעד); --fx fire_shadow [--shadow_amp --shadow_mode] (tools/fire_shadow.py).
+    (--cloth_fire_flat לביטול); --cloth_gait (בד בקצב הצעד); --fx fire_shadow [--shadow_amp --shadow_mode] (tools/fire_shadow.py);
+  T-787 (לילה לז): עם --torch_path הצל החי יוצא מן האבוקות הנעות (--shadow_src auto|fire|torch).
   T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
       בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
 """
@@ -1167,7 +1168,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None,
                 lamps_lit=None, lamps_ignite=(), lamps_glint=True, breath_boxes=None, breath_kmask=None, breath_amp=1.0,
                 cloth_fire=0.0, cloth_inertia=0.0, cloth_fire_depth=True, cloth_gait=0.0, lamp_heads=None,
-                shadow_amp=1.0, shadow_mode='mod'):
+                shadow_amp=1.0, shadow_mode='mod', shadow_src='auto'):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -1299,7 +1300,25 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     sh_st, uv_maps = None, []        # T-784 (לילה לו): צל הכהנים זז עם להבות האש (tools/fire_shadow.py) – במרחב המקור
     if 'fire_shadow' in fx:
         import fire_shadow as _fs
-        if 'fire' not in fx:
+        use_torch = bool(torches) and shadow_src in ('auto', 'torch')
+        if use_torch and breath_boxes:      # T-787 (לילה לז): הצל מן האבוקות הנעות – כיוון ואורך בכל פריים
+            tqs_ = [tq if isinstance(tq, dict) else dict(path=tq) for tq in torches]
+            def _tfn(ts_, _t=tqs_):
+                return [torch_at(tq['path'], ts_, w, h, disp)[:2] for tq in _t]
+            g_hzs = [float(tq.get('gait_hz', 0.0) or 0.0) for tq in tqs_]; g_hz = max(g_hzs + [0.0])
+            sh_st = _fs.setup_torch(breath_boxes, breath_kmask, (h, w), _tfn, shadow_amp, g_hz)
+            if sh_st is None:
+                rep['shadow_skipped'] = 'לא נמצאו אבוקות או דמויות'
+            else:
+                Xs, Ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+                uv_maps = [Xs, Ys]
+                rep.update(shadow_src='torch', shadow_lit_figs=len(sh_st['lit_figs']),
+                           shadow_carriers={str(k): v for k, v in sh_st['carrier'].items()},
+                           shadow_anchor_px=round(_fs.anchor_px(sh_st, 0.0, seed), 2), shadow_on_figure=0.0,
+                           shadow_live=0.0, shadow_mode=shadow_mode, shadow_amp=shadow_amp, shadow_away_min=1.0,
+                           shadow_away_n=0, shadow_gait_hz=None, shadow_gait_need=[round(v_, 3) for v_ in g_hzs] if g_hz > 0 else None)
+                sh_sum = None; sh_sq = None; sh_n = 0; sh_mean_abs = []; sh_gait = [[] for _ in tqs_]
+        elif 'fire' not in fx:
             rep['shadow_skipped'] = 'אין fire בשוט (היכל/נר) – בלי צל אש'
         elif not breath_boxes:
             rep['shadow_skipped'] = 'אין תיבות כהנים (--protect kohanim)'
@@ -1411,6 +1430,15 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             sm_ = cv2.resize(d_src, (w // 8, h // 8), interpolation=cv2.INTER_AREA).astype(np.float64)
             sh_sum = sm_ if sh_sum is None else sh_sum + sm_; sh_sq = sm_ * sm_ if sh_sq is None else sh_sq + sm_ * sm_; sh_n += 1
             sh_mean_abs.append(float(np.abs(d_src).mean()))
+            if sh_st.get('torch_fn') is not None:          # T-787: הצל הולך הרחק מן האבוקה; אורכו בקצב הצעד
+                for li_, ser_ in enumerate(sh_gait): ser_.append(_fs.gait_len(sh_st, li_))
+                if f % 3 == 0:
+                    c_, n_ = _fs.away_cos(sh_st, ts, seed)
+                    if n_: rep['shadow_away_min'] = round(min(rep['shadow_away_min'], c_), 3); rep['shadow_away_n'] += n_
+                    rep['shadow_anchor_px'] = max(rep['shadow_anchor_px'], round(_fs.anchor_px(sh_st, ts, seed), 2))
+                if len(sh_gait[0]) >= 8:
+                    import cloth_breath as _cbp
+                    rep['shadow_gait_hz'] = [round(_cbp.peak_hz(ser_, fps), 3) if ser_ and any(ser_[0]) else None for ser_ in sh_gait]
             if sh_n >= 3:
                 var_ = sh_sq / sh_n - (sh_sum / sh_n) ** 2
                 rep['shadow_live'] = round(float(np.sqrt(np.maximum(var_, 0)).max()), 4)
@@ -1725,6 +1753,8 @@ def main(argv=None):
     ap.add_argument('--lamp_heads', default=None,
                     help='T-759 ראשי שבעת הקנים: "x1,..,x7@y" או "x:y,..." (שברים או פיקסלים), או auto – לפי הגביעים; להדלקת נר שכבוי במקור')
     ap.add_argument('--shadow_amp', type=float, default=1.0, help='T-784 עוצמת הצל החי (--fx fire_shadow; 1.0 = רגיל)')
+    ap.add_argument('--shadow_src', default='auto', choices=('auto', 'fire', 'torch'),
+                    help='T-787 מקור הצל החי: auto – האבוקות הנעות אם יש --torch_path, אחרת האש; fire / torch – בכפייה')
     ap.add_argument('--shadow_mode', default='mod', choices=('mod', 'cast'),
                     help='T-784 mod – רק תנודת הצל סביב הממוצע (ברירת מחדל: בלי צל כפול); cast – גם צל ממוצע (תמונה בלי צל)')
     ap.add_argument('--cloth_fire_flat', action='store_true', help='T-764 האוויר החם לפי מרחק דו-ממדי בלבד (בלי מפת העומק – כמו T-745)')
@@ -1808,7 +1838,7 @@ def main(argv=None):
                                 breath_boxes=kboxes if ('breath' in fx or 'fire_shadow' in fx) else None,
                                 breath_kmask=(km if kboxes else None) if ('breath' in fx or 'fire_shadow' in fx) else None, breath_amp=A.breath_amp,
                                 cloth_fire=A.cloth_fire, cloth_inertia=A.cloth_inertia, cloth_fire_depth=not A.cloth_fire_flat,
-                                shadow_amp=A.shadow_amp, shadow_mode=A.shadow_mode,
+                                shadow_amp=A.shadow_amp, shadow_mode=A.shadow_mode, shadow_src=A.shadow_src,
                                 lamp_heads=(A.lamp_heads if A.lamp_heads in (None, 'auto') else
                                             __import__('lamps7').parse_heads(A.lamp_heads, A.w, A.h)),
                                 cloth_gait=A.cloth_gait or next((parse_torch_spec(s_, A.dur).get('gait_hz', 0.0)
@@ -1862,6 +1892,15 @@ def main(argv=None):
             if rep.get('shadow_anchor_px', 0) > _fs.ANCHOR_MAX: fails.append('הצל אינו יוצא מכפות הרגליים (T-784)')
             if rep.get('shadow_on_figure', 0) > 1e-3: fails.append('הצל מחשיך את הכהן עצמו (T-784)')
             if rep.get('shadow_live', 0) < 0.002: fails.append('הצל אינו זז (T-784)')
+            if rep.get('shadow_src') == 'torch':   # T-787
+                print('צל האבוקה הנעה (T-787): דמויות מוארות %s, נושאים %s, הרחק מן האבוקה – קוסינוס מזערי %s (סף %.2f, %s בדיקות), '
+                      'קצב אורך הצל %s הרץ (צעד %s, או חציו)' % (rep.get('shadow_lit_figs'), rep.get('shadow_carriers'), rep.get('shadow_away_min'),
+                      _fs.AWAY_MIN, rep.get('shadow_away_n'), rep.get('shadow_gait_hz'), rep.get('shadow_gait_need')))
+                if rep.get('shadow_away_n', 0) and rep.get('shadow_away_min', 1) < _fs.AWAY_MIN:
+                    fails.append('הצל פונה אל האבוקה ולא הרחק ממנה (T-787)')
+                if rep.get('shadow_gait_need') and rep.get('shadow_gait_hz') and \
+                        not all(_fs.gait_ok(p_, n_) for p_, n_ in zip(rep['shadow_gait_hz'], rep['shadow_gait_need'])):
+                    fails.append('אורך הצל אינו בקצב הצעד (T-787)')
     if 'lamps7' in fx:               # T-664
         import lamps7 as _l7
         print('נרות חיים (lamps7): להבות %s/%s, בהירות מזערית %.3f (רצפה %.2f), שיא מזערי %.3f, מתאם בין נרות מרבי %s (סף %.2f)' % (

@@ -25,6 +25,10 @@
 בזמן של השינוי ברצועת הצל (> 0: הצל אכן חי); shadow_dir – כיוון הצל (סימן הפוך לכיוון האש).
 
 שימוש: still_to_motion.py ... --protect kohanim --fx fire,fire_shadow[,breath,...] [--shadow_amp 1.0] [--shadow_mode mod|cast]
+
+T-787 (הממציא, לילה לז) – צל האבוקה הנעה: עם --torch_path (walk=...) הצל יוצא מן האבוקות שבידי הכהנים ההולכים –
+כיוון מן הנקודה שמתחת לאבוקה (כפות רגלי הנושא) בכל פריים, אורך ≈ D/(Hl−h) בקצב הצעד, כל כת לאור האבוקה שלה
+(setup_torch; בדיקות shadow_away_min ו-shadow_gait_hz; tools/test_torch_shadow.py). מקור: תמיד א,ג.
 """
 import math
 import numpy as np
@@ -41,6 +45,15 @@ CLAMP = 0.12        # שינוי בהירות מרבי (שבר)
 ANCHOR_MAX = 3.0    # FAIL: שורש הצל רחוק מכפות הרגליים (פיקסלים)
 SC = 0.5            # רזולוציית החישוב (שבר מן התמונה)
 MEAN_N = 24         # מספר הדגימות לצל הממוצע
+# T-787 (הממציא, לילה לז) – צל האבוקה הנעה
+MEAN_N_TORCH = 48   # דגימות לצל הממוצע במקור נע (גם קצב הצעד וגם ההבהוב – צריך יותר)
+TORCH_HOLD = 1.15   # גובה האבוקה מעל הרצפה ביחס לגובה הנושא, כשאין נושא מזוהה (K15: היד מורמת מעל הראש)
+TORCH_LMAX = 1.8    # אורך הצל המרבי (ביחס לגובה הדמות) – רוויה רכה (אבוקה נמוכה כמעט כגובה הדמות → צל ארוך מאוד)
+TORCH_REACH = 0.45  # מעבר למרחק הזה (שבר מן הרוחב) האבוקה אינה מטילה צל נראה (כל כת – לאור האבוקה שלה)
+TORCH_CARRIER_MIN = 0.12  # נושא האבוקה: אם האבוקה כמעט מעל רגליו (מרחק < שבר זה מגובהו) – בלי צל (אין כיוון מוגדר)
+AWAY_MIN = 0.5      # FAIL: קוסינוס בין כיוון הצל לכיוון "הרחק מן האבוקה" – נמוך מזה
+TORCH_MOD_GAIN = 0.4  # במקור נע קצה הצל עובר מרחק גדול – ההפרש קטן יותר, כדי שיישאר בתחום הלינארי של ה-tanh (ממוצע אפס)
+GAIT_TOL = 0.25     # FAIL: התדר השלט של אורך הצל רחוק מקצב הצעד (או מחציו – הטלטול הצדדי) ביותר מזה (הרץ)
 
 
 def fire_base(fm):
@@ -93,32 +106,58 @@ def setup(boxes, kmask, fm, shape, amp=1.0):
     return dict(fire=fb, figs=figs, figm=figm, amp=amp, shape=(H, W), mean=None)
 
 
-def shadow_map(st, flick, sway):
-    """צל מוטל (0..1, ברזולוציה מלאה) ברגע אחד: flick ∈ [-1,1] (גובה/עוצמת הלהבה), sway ∈ [-1,1] (נטייתה)."""
+def _cast(g, hs, ws, dx, dy, L, strength):
+    """רסטר של צל דמות אחת (ברזולוציית החישוב): כיוון יחידה (dx,dy), אורך L (ביחס לגובה הדמות), עוצמה."""
+    a = dx * L; b = dy * L * FLOOR_SQUASH
+    px, py = dy, -dx * FLOOR_SQUASH                              # רוחב הגוף – בניצב לכיוון הצל, על הרצפה המקוצרת
+    fx, fy = g['feet'][0] * SC, g['feet'][1] * SC
+    # u = x − fx (רוחב), v = fy − y (גובה מעל הרגליים): x' = fx + px·u + a·v, y' = fy + py·u + b·v
+    M = np.float32([[px, -a, fx - px * fx + a * fy], [py, -b, fy - py * fx + b * fy]])
+    if g.get('_ms') is None or g['_ms'].shape != (hs, ws):
+        g['_ms'] = cv2.resize(g['m'], (ws, hs), interpolation=cv2.INTER_AREA)
+    m = g['_ms']
+    sh = cv2.warpAffine(m, M, (ws, hs), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    # ריכוך שגדל עם המרחק מן הרגליים (שני מעברים: חד ליד הרגליים, רך בקצה)
+    soft = cv2.GaussianBlur(sh, (0, 0), max(1.0, 0.035 * g['h'] * SC * 3))
+    yy, xx = np.mgrid[0:hs, 0:ws].astype(np.float32)
+    r = np.hypot(xx - fx, yy - fy) / max(g['h'] * SC * L, 1.0)
+    mix = np.clip(r * 1.4, 0, 1)
+    sh = cv2.GaussianBlur(sh, (0, 0), 1.0) * (1 - mix) + soft * mix
+    sh = sh * np.clip(1.15 - 0.6 * r, 0, 1)                      # דעיכה לקצה
+    return sh * strength
+
+
+def _rot(dx, dy, deg):
+    ang = math.radians(deg)
+    return dx * math.cos(ang) - dy * math.sin(ang), dx * math.sin(ang) + dy * math.cos(ang)
+
+
+def shadow_map(st, flick, sway, lights=None, per_fig=False):
+    """צל מוטל (0..1, ברזולוציה מלאה) ברגע אחד: flick ∈ [-1,1] (גובה/עוצמת הלהבה), sway ∈ [-1,1] (נטייתה).
+    lights (T-787): רשימת מקורות נעים מ-torch_lights – כל דמות מקבלת צל מכל אבוקה לפי מקומה ברגע זה (flick/sway לכל
+    מקור מתוך הרשימה; הפרמטרים הכלליים אינם בשימוש). per_fig – מחזיר גם רשימת (דמות, מקור, מפה) לבדיקת הכיוון."""
     H, W = st['shape']; hs, ws = max(8, int(H * SC)), max(8, int(W * SC))
-    acc = np.zeros((hs, ws), np.float32)
-    for g in st['figs']:
-        if g['str'] <= 0.01: continue
-        L = g['len'] * (1 - LEN_FLICK * flick)                     # הלהבה מתגבהת → הצל מתקצר
-        ang = math.radians(SWAY_DEG * sway)
-        dx, dy = g['dir']
-        dx, dy = dx * math.cos(ang) - dy * math.sin(ang), dx * math.sin(ang) + dy * math.cos(ang)
-        a = dx * L; b = dy * L * FLOOR_SQUASH
-        px, py = dy, -dx * FLOOR_SQUASH                              # רוחב הגוף – בניצב לכיוון הצל, על הרצפה המקוצרת
-        fx, fy = g['feet'][0] * SC, g['feet'][1] * SC
-        # u = x − fx (רוחב), v = fy − y (גובה מעל הרגליים): x' = fx + px·u + a·v, y' = fy + py·u + b·v
-        M = np.float32([[px, -a, fx - px * fx + a * fy], [py, -b, fy - py * fx + b * fy]])
-        m = cv2.resize(g['m'], (ws, hs), interpolation=cv2.INTER_AREA)
-        sh = cv2.warpAffine(m, M, (ws, hs), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-        # ריכוך שגדל עם המרחק מן הרגליים (שני מעברים: חד ליד הרגליים, רך בקצה)
-        soft = cv2.GaussianBlur(sh, (0, 0), max(1.0, 0.035 * g['h'] * SC * 3))
-        yy, xx = np.mgrid[0:hs, 0:ws].astype(np.float32)
-        r = np.hypot(xx - fx, yy - fy) / max(g['h'] * SC * L, 1.0)
-        mix = np.clip(r * 1.4, 0, 1)
-        sh = cv2.GaussianBlur(sh, (0, 0), 1.0) * (1 - mix) + soft * mix
-        sh = sh * np.clip(1.15 - 0.6 * r, 0, 1)                      # דעיכה לקצה
-        acc = np.maximum(acc, sh * g['str'] * (1 + DARK_FLICK * flick))
-    return cv2.resize(acc, (W, H), interpolation=cv2.INTER_LINEAR)
+    acc = np.zeros((hs, ws), np.float32); parts = []
+    if lights is None:
+        for g in st['figs']:
+            if g['str'] <= 0.01: continue
+            L = g['len'] * (1 - LEN_FLICK * flick)                     # הלהבה מתגבהת → הצל מתקצר
+            dx, dy = _rot(g['dir'][0], g['dir'][1], SWAY_DEG * sway)
+            sh = _cast(g, hs, ws, dx, dy, L, g['str'] * (1 + DARK_FLICK * flick))
+            acc = np.maximum(acc, sh)
+            if per_fig: parts.append((g, None, sh))
+    else:
+        for li, lt in enumerate(lights):
+            for gi, g in enumerate(st['figs']):
+                geo = torch_geom(st, g, lt)
+                if geo is None: continue
+                dx, dy, L, strength = geo
+                dx, dy = _rot(dx, dy, SWAY_DEG * 0.5 * lt['sway'])  # הלהבה הקטנה נוטה פחות מן המערכה
+                sh = _cast(g, hs, ws, dx, dy, L * (1 - LEN_FLICK * 0.5 * lt['flick']), strength * (1 + DARK_FLICK * lt['flick']))
+                acc = np.maximum(acc, sh)
+                if per_fig: parts.append((g, lt, sh))
+    full = cv2.resize(acc, (W, H), interpolation=cv2.INTER_LINEAR)
+    return (full, parts) if per_fig else full
 
 
 def flick_at(ts, seed=1, i=0):
@@ -128,35 +167,45 @@ def flick_at(ts, seed=1, i=0):
     return float(np.clip(f, -1, 1)), float(2 * j - 1)
 
 
+def map_at(st, ts, seed=1, per_fig=False):
+    """הצל ברגע ts: מן האש הקבועה (T-784) או מן האבוקות הנעות (T-787, st['torch_fn'])."""
+    if st.get('torch_fn') is not None:
+        return shadow_map(st, 0.0, 0.0, lights=torch_lights(st, ts, seed), per_fig=per_fig)
+    f, s = flick_at(ts, seed)
+    return shadow_map(st, f, s, per_fig=per_fig)
+
+
 def mean_map(st, dur, seed=1):
     if st['mean'] is None:
         acc = None
-        for k in range(MEAN_N):
-            f, s = flick_at(dur * (k + 0.5) / MEAN_N, seed)
-            m = shadow_map(st, f, s); acc = m if acc is None else acc + m
-        st['mean'] = acc / MEAN_N
+        n = MEAN_N if st.get('torch_fn') is None else MEAN_N_TORCH
+        for k in range(n):
+            m = map_at(st, dur * (k + 0.5) / n, seed); acc = m if acc is None else acc + m
+        st['mean'] = acc / n
     return st['mean']
 
 
 def delta(st, ts, dur, seed=1, mode='mod'):
     """שדה הכפל לבהירות (H,W): 1 − שינוי. mod – S(t) − S̄ (ממוצע אפס); cast – גם הצל הממוצע עצמו."""
-    f, s = flick_at(ts, seed)
-    S_t = shadow_map(st, f, s)
+    S_t = map_at(st, ts, seed)
     Sm = mean_map(st, dur, seed)
-    d = MOD_GAIN * (S_t - Sm) * DARK
+    d = (MOD_GAIN if st.get('torch_fn') is None else TORCH_MOD_GAIN) * (S_t - Sm) * DARK
     if mode == 'cast': d = d + Sm * DARK
-    d = d * st['amp'] * (1 - st['figm'])                           # לא על הדמות עצמה
+    if st.get('torch_fn') is None:
+        d = d * st['amp'] * (1 - st['figm'])                       # לא על הדמות עצמה
+    else:                                                          # T-787: מסכה רכה – מחצי ומעלה הדמות מוגנת לגמרי
+        d = d * st['amp'] * (1 - np.clip(2.0 * st['figm'], 0, 1))
     d = CLAMP * np.tanh(d / CLAMP)
     return (1 - d).astype(np.float32), d
 
 
 def anchor_px(st, ts, seed=1):
     """המרחק (פיקסלים) בין שורש הצל (הנקודה הכהה הקרובה לרגליים) לכפות הרגליים – לכל דמות, המרבי."""
-    f, s = flick_at(ts, seed)
-    S_t = shadow_map(st, f, s)
+    S_t = map_at(st, ts, seed)
     worst = 0.0
-    for g in st['figs']:
-        if g['str'] <= 0.01: continue
+    lit = st.get('lit_figs')
+    for gi, g in enumerate(st['figs']):
+        if (g['str'] <= 0.01) if lit is None else (gi not in lit): continue
         fx, fy = g['feet']
         r = int(max(6, 0.25 * g['h']))
         y0, y1 = int(max(0, fy - r)), int(min(S_t.shape[0], fy + r + 1)); x0, x1 = int(max(0, fx - r)), int(min(S_t.shape[1], fx + r + 1))
@@ -171,3 +220,139 @@ def anchor_px(st, ts, seed=1):
 def shadow_dir(st):
     """לדוח: כיוון הצל (dx, dy) לכל דמות, והכיוון אל האש (סימן הפוך)."""
     return [[round(g['dir'][0], 3), round(g['dir'][1], 3)] for g in st['figs']]
+
+
+# ---------------------------------------------------------------- T-787 (הממציא, לילה לז): צל האבוקה הנעה
+# ב-K15/K05 האור בא מן האבוקות שבידי הכהנים ההולכים ("ושתי אבוקות של אור בידם" – תמיד א,ג), לא מאש קבועה. האבוקה
+# נעה ביד בקצב הצעדים (walk= : נדנוד אנכי בקצב הצעד, טלטול צדדי בחצי הקצב) ומהבהבת – והצל של הכהנים שאחרי הנושא
+# צריך "ללכת" איתה: כיוונו מחושב בכל פריים מן האבוקה אל כפות הרגליים, ואורכו מן הגאומטריה של מקור נקודתי מעל הרצפה:
+#   אורך ≈ גובה הדמות · D / (Hl − h)   (D – מרחק אופקי מן הנקודה שמתחת לאבוקה, Hl – גובה האבוקה, h – גובה הדמות)
+# כשהאבוקה עולה – הצל מתקצר, וכשהיא יורדת בצעד – מתארך. ליד הנושא (Hl − h קטן) התנודה מוגברת – "מנוף" של צל, כמו
+# בהליכה אמיתית לאור לפיד. הרוויה רכה (TORCH_LMAX) והתנודה היחסית נשמרת: L(t) = L̄ · raw(t)/raw̄.
+# הנקודה שמתחת לאבוקה – כפות רגלי הנושא (התיבה הקרובה אופקית שהאבוקה בגובהה או מעל ראשה); בלי נושא – TORCH_HOLD.
+# הנושא עצמו: אם האבוקה כמעט מעליו – בלי צל (אין כיוון), אחרת צל קצר לצד השני.
+
+def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0):
+    """gait_hz – מספר, או רשימה לכל אבוקה (שתי הכיתות יכולות ללכת בקצב שונה)."""
+    """הכנה לשוט עם אבוקות נעות. torch_fn(ts) → רשימת (x, y) בפיקסלי המקור לכל אבוקה (למשל torch_at של כל מסלול)."""
+    figs = figures(boxes, kmask, shape)
+    if not figs or torch_fn is None: return None
+    pts0 = torch_fn(0.0)
+    if not pts0: return None
+    H, W = shape[:2]
+    figm = np.zeros((H, W), np.float32)
+    for g in figs: figm = np.maximum(figm, g['m']); g['str'] = 1.0
+    figm = cv2.dilate(figm, np.ones((5, 5), np.uint8))
+    st = dict(fire=tuple(float(v) for v in pts0[0]), figs=figs, figm=figm, amp=amp, shape=(H, W), mean=None,
+              torch_fn=torch_fn, gait_hz=gait_hz, carrier={}, raw_mean={})
+    # הנושא של כל אבוקה ונקודת הרצפה שמתחתיה – לפי מקומה בתחילת השוט (הנושא אינו מתחלף באמצע)
+    for li, (x, y) in enumerate(pts0):
+        best, bd = None, 1e9
+        for gi, g in enumerate(figs):
+            x0, y0, x1, y1 = g['box']
+            if not (y0 - 0.6 * g['h'] <= y <= y1): continue
+            d = max(0.0, x0 - x, x - x1)
+            if d <= 0.35 * (x1 - x0) and d < bd: best, bd = gi, d
+        st['carrier'][li] = best
+    st['carrier_dir'] = {}
+    hs = [g['h'] for g in figs]
+    st['h_med'] = float(np.median(hs))
+    # האורך הגאומטרי הממוצע (לרוויה) – מדגימות לאורך שנייה של הליכה
+    acc = {}
+    for k in range(24):
+        for li, lt in enumerate(torch_lights(st, k / 24.0 * 2.0, 1, raw_only=True)):
+            for gi, g in enumerate(figs):
+                r_ = _torch_raw(st, g, lt)
+                if r_ is not None: acc.setdefault((li, gi), []).append(r_[2])
+    st['raw_mean'] = {k: float(np.mean(v)) for k, v in acc.items()}
+    st['lit_figs'] = sorted({gi for (li, gi), v in st['raw_mean'].items() if _torch_raw(st, figs[gi], torch_lights(st, 0.0, 1, True)[li])[3] > 0.01})
+    return st
+
+
+def torch_lights(st, ts, seed=1, raw_only=False):
+    """המקורות ברגע ts: מיקום (x,y), נקודת הרצפה שמתחתיה (floor_y), הנושא, וההבהוב – אותו הבהוב של אור האבוקה
+    ב-still_to_motion (firelight_flicker(ts, 11+i)), כך שהצל והאור מסונכרנים."""
+    out = []
+    for li, (x, y) in enumerate(st['torch_fn'](ts)):
+        ci = st['carrier'].get(li)
+        if ci is not None:
+            fy = st['figs'][ci]['feet'][1]; hl = (fy - y) / st['figs'][ci]['h']
+        else:
+            fy = y + TORCH_HOLD * st.get('h_med', 100.0); hl = TORCH_HOLD
+        lt = dict(i=li, x=float(x), y=float(y), floor_y=float(fy), hl=float(hl), carrier=ci, flick=0.0, sway=0.0)
+        if not raw_only:
+            import still_to_motion as S
+            f, j = S.firelight_flicker(ts, 11 + li, seed)
+            lt['flick'] = float(np.clip(f, -1, 1)); lt['sway'] = float(2 * j - 1)
+        out.append(lt)
+    return out
+
+
+def _torch_raw(st, g, lt):
+    """(dx, dy, raw_len, strength) – כיוון יחידה מן הנקודה שמתחת לאבוקה אל כפות הרגליים, אורך גאומטרי (לא רווי), עוצמה."""
+    H, W = st['shape']
+    fx, fy = g['feet']
+    # על הרצפה (מבטלים את הקיצור האנכי של הפרספקטיבה): הכיוון והמרחק נמדדים במישור הרצפה, ו-_cast מקצר שוב –
+    # כך שבתמונה הצל ממשיך בדיוק את הקו שבין הנקודה שמתחת לאבוקה לבין כפות הרגליים
+    vx, vy = fx - lt['x'], (fy - lt['floor_y']) / FLOOR_SQUASH
+    D = math.hypot(vx, vy)
+    if lt['carrier'] is not None and st['figs'][lt['carrier']] is g:
+        # הנושא: ההכרעה (צל או לא) והכיוון נקבעים פעם אחת לשוט – כדי שהטלטול הצדדי של היד לא "יכבה ויתהפך" את צלו
+        cd = st.setdefault('carrier_dir', {})
+        if lt['i'] not in cd:
+            cd[lt['i']] = (vx / D, vy / D) if D >= TORCH_CARRIER_MIN * g['h'] else None
+        if cd[lt['i']] is None: return 0.0, 0.0, 0.0, 0.0
+        if D < TORCH_CARRIER_MIN * g['h'] or (vx * cd[lt['i']][0] + vy * cd[lt['i']][1]) <= 0:
+            D = TORCH_CARRIER_MIN * g['h']; vx, vy = cd[lt['i']][0] * D, cd[lt['i']][1] * D
+    if D < 1e-6: return 0.0, 0.0, 0.0, 0.0
+    dn = D / max(g['h'], 1.0)                         # מרחק "בגבהי אדם"
+    raw = dn / max(lt['hl'] - 1.0, 0.08)              # ≈ D/(Hl−h)
+    strength = float(np.clip(2.0 - 2.0 * (D / W) / TORCH_REACH, 0.0, 1.0))   # מלא עד חצי הטווח, ואפס בקצהו
+    return vx / D, vy / D, raw, strength
+
+
+def torch_geom(st, g, lt):
+    """(dx, dy, L, strength) לדמות g מן המקור lt, או None כשאין צל. L – רווי ברכות, עם התנודה היחסית של הצעד."""
+    gi = next(i for i, x in enumerate(st['figs']) if x is g)
+    r_ = _torch_raw(st, g, lt)
+    if r_ is None or r_[3] <= 0.01 or r_[2] <= 0: return None
+    dx, dy, raw, strength = r_
+    rm = st['raw_mean'].get((lt['i'], gi), raw)
+    Lm = TORCH_LMAX * math.tanh(rm / TORCH_LMAX)
+    L = Lm * float(np.clip(raw / max(rm, 1e-6), 0.6, 1.4))
+    st.setdefault('last_len', {})[(lt['i'], gi)] = L
+    return dx, dy, L, strength
+
+
+def away_cos(st, ts, seed=1):
+    """בדיקה: לכל דמות ומקור – הקוסינוס בין כיוון מרכז הכובד של הצל (מכפות הרגליים) לבין הכיוון הרחק מן הנקודה שמתחת
+    לאבוקה. מחזיר את המינימום (1 – בדיוק הרחק; < 0 – הצל פונה אל האבוקה) ומספר הזוגות שנבדקו."""
+    _, parts = map_at(st, ts, seed, per_fig=True)
+    worst, n = 1.0, 0
+    for g, lt, sh in parts:
+        if lt is None or sh.max() < 0.05: continue
+        ys, xs = np.nonzero(sh > 0.3 * sh.max())
+        w_ = sh[ys, xs]
+        cx, cy = float((xs * w_).sum() / w_.sum()) / SC, float((ys * w_).sum() / w_.sum()) / SC
+        fx, fy = g['feet']
+        sx, sy = cx - fx, (cy - fy) / FLOOR_SQUASH          # מבטלים את הקיצור האנכי – משווים כיוונים על הרצפה
+        ax, ay = fx - lt['x'], (fy - lt['floor_y']) / FLOOR_SQUASH
+        ns, na = math.hypot(sx, sy), math.hypot(ax, ay)
+        if ns < 1e-6 or na < 1e-6: continue
+        worst = min(worst, (sx * ax + sy * ay) / (ns * na)); n += 1
+    return worst, n
+
+
+def gait_len(st, li=None):
+    """לדוח הצעד: אורך הצל הגאומטרי (בלי הבהוב) של כל זוג (מקור, דמות) המואר – לסדרת peak_hz. li – מקור אחד בלבד."""
+    out = []
+    for (l_, gi), rm in sorted(st['raw_mean'].items()):
+        if gi not in st.get('lit_figs', []) or (li is not None and l_ != li): continue
+        out.append(st.get('last_len', {}).get((l_, gi), 0.0))
+    return out
+
+
+def gait_ok(peak, hz):
+    """הקצב תקין אם התדר השלט הוא קצב הצעד (נדנוד אנכי – כל צעד) או חציו (טלטול צדדי – צעד ימין ושמאל)."""
+    if peak is None or not hz: return True
+    return min(abs(peak - hz), abs(peak - hz / 2.0)) <= GAIT_TOL
