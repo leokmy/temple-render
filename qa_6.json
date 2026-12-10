@@ -1,0 +1,58 @@
+[
+ {
+  "file": "V73_shaar_gadol_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 174.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 67.8,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "before",
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 0, עמומים 0; lamps_state=before)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V73_shaar_gadol_a_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

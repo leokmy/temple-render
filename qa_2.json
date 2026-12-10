@@ -1,0 +1,51 @@
+[
+ {
+  "file": "V73_goref_layla_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 165.3,
+  "clipped": 0.03,
+  "crushed": 2.54,
+  "std": 68.8,
+  "levels": 64,
+  "black_corners": [
+   "tr"
+  ],
+  "red_sat": 0.01,
+  "fail": [
+   "פינה שחורה: tr"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V73_goref_layla_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 17.3,
+  "clipped": 6.8,
+  "crushed": 93.2,
+  "std": 64.2,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (17)",
+   "פיקסלים שרופים 6.8%",
+   "פיקסלים שחורים 93.2%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

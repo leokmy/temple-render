@@ -1,0 +1,19 @@
+{
+ "shot": "V73_goref_layla_b",
+ "w": 1280,
+ "h": 720,
+ "lens": 28.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.671,
+   "v": 0.2799,
+   "z": 13.71,
+   "wu": 0.7182,
+   "visible": true,
+   "blocker": ""
+  }
+ ]
+}

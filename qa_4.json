@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V73_snifin_mizrach_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 71.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 51.5,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 2.36,
+  "fail": [],
+  "warn": [
+   "אדום רווי 2.4% – לוודא שאינו נראה כדם (T-464)"
+  ],
+  "ok": true
+ }
+]
