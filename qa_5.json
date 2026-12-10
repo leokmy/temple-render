@@ -1,0 +1,27 @@
+[
+ {
+  "file": "V66_mesiba_olah.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 3.2,
+  "clipped": 0.0,
+  "crushed": 69.81,
+  "std": 4.5,
+  "levels": 5,
+  "black_corners": [
+   "tl",
+   "tr"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (3)",
+   "פיקסלים שחורים 69.8%",
+   "פינה שחורה: tl,tr"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

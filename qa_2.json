@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V66_ta_el_heichal.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 111.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 26.5,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

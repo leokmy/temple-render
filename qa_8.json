@@ -1,0 +1,43 @@
+[
+ {
+  "file": "V66_ochzim_yadayim_top.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 73.1,
+  "clipped": 0.0,
+  "crushed": 0.05,
+  "std": 28.4,
+  "levels": 31,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V66_ochzim_yadayim_top_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 123.6,
+  "clipped": 48.47,
+  "crushed": 51.53,
+  "std": 127.4,
+  "levels": 2,
+  "black_corners": [
+   "tr"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "פיקסלים שרופים 48.5%",
+   "פיקסלים שחורים 51.5%",
+   "פינה שחורה: tr"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

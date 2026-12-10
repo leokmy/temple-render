@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V66_kita_maarav_achsadra.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.3,
+  "clipped": 0.0,
+  "crushed": 0.44,
+  "std": 42.4,
+  "levels": 54,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V66_kita_maarav_achsadra_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

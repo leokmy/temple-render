@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V66_ta_shurat_taim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 108.4,
+  "clipped": 0.0,
+  "crushed": 1.63,
+  "std": 34.4,
+  "levels": 42,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

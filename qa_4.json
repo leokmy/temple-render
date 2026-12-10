@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V66_heichal_el_ta.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 115.9,
+  "clipped": 0.01,
+  "crushed": 0.1,
+  "std": 56.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V66_heichal_el_ta_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.7,
+  "clipped": 0.28,
+  "crushed": 99.72,
+  "std": 13.5,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (1)",
+   "פיקסלים שחורים 99.7%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
