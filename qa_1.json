@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V67_mesiba_rosh_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 68.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 17.7,
+  "levels": 30,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

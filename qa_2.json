@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V67_gagot_maarav_c.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 30.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 13.6,
+  "levels": 30,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (30)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
