@@ -261,8 +261,7 @@
   },
   {
    "title": "הוצאת הדשן חוץ לעיר",
-   "text": "כל הרוצה מוציא, בלי פיס; מניחים אותו במקום שאין הרוח מפזרת אותו, ואסור בהנאה.",
-   "ref": "רמב\"ם תמידין ומוספין ב,יד–טו; ויקרא ו,ד"
+   "entry_id": "shefech_hadeshen"
   },
   {
    "title": "נוי למזבח",
@@ -283,7 +282,8 @@
   "gefen_zahav",
   "parochet",
   "tamid_shel_shachar",
-  "pesachter"
+  "pesachter",
+  "shefech_hadeshen"
  ],
  "sources_checked": [
   {

@@ -204,6 +204,10 @@
    "title": "התפוח ברגלים",
    "text": "ברגלים אין מסלקים את התפוח – נוי הוא למזבח (סיכום, לפי הרמב\"ם; הלשון לא צוטטה).",
    "ref": "רמב\"ם תמידין ומוספין ב,יג"
+  },
+  {
+   "title": "הוצאת הדשן ושפך הדשן",
+   "entry_id": "shefech_hadeshen"
   }
  ],
  "related": [
@@ -217,7 +221,8 @@
   "esh_hamaaracha",
   "kriat_hagever",
   "lina",
-  "pesachter"
+  "pesachter",
+  "shefech_hadeshen"
  ],
  "sources_checked": [
   {

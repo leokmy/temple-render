@@ -422,9 +422,8 @@
    "entry_id": "shulchan"
   },
   {
-   "title": "הלשכה שבה עושים את לחם הפנים",
-   "text": "אחת מארבע הלשכות שבבית המוקד.",
-   "ref": "תמיד ג,ג"
+   "title": "הלשכה שבה עושים את לחם הפנים – בית גרמו",
+   "entry_id": "beit_garmu"
   },
   {
    "title": "אכילת הלחם",
@@ -449,7 +448,8 @@
   "mizbach_hazahav",
   "mizbeach",
   "dfusei_lechem_hapanim",
-  "kanim_vesnifin"
+  "kanim_vesnifin",
+  "beit_garmu"
  ],
  "sources_checked": [
   {

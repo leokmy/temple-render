@@ -248,6 +248,10 @@
    "title": "אין שבות במקדש – והשרץ",
    "text": "שרץ בשבת אין מוציאים אותו מכל מקום, אלא כופים עליו פסכתר.",
    "ref": "עירובין קד,ב; ברטנורא תמיד ה,ה"
+  },
+  {
+   "title": "הוצאת הדשן ושפך הדשן",
+   "entry_id": "shefech_hadeshen"
   }
  ],
  "related": [
@@ -258,7 +262,8 @@
   "machta",
   "kevesh",
   "maarachot",
-  "tamid_shel_shachar"
+  "tamid_shel_shachar",
+  "shefech_hadeshen"
  ],
  "sources_checked": [
   {

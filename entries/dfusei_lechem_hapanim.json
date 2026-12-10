@@ -323,8 +323,7 @@
   },
   {
    "title": "בית גרמו",
-   "text": "לא רצו ללמד שמא ילמד אדם שאינו מהוגן; ומעולם לא נמצאה פת נקייה ביד בניהם.",
-   "ref": "יומא ג,יא; יומא לח,א"
+   "entry_id": "beit_garmu"
   },
   {
    "title": "בית המוקד וארבע לשכותיו",
@@ -341,7 +340,8 @@
   "shulchan",
   "beit_hamoked",
   "asara_nisim",
-  "heichal"
+  "heichal",
+  "beit_garmu"
  ],
  "sources_checked": [
   {
