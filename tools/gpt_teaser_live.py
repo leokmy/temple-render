@@ -215,6 +215,9 @@ def run_live(A):
                 if sh.get('kohanim_boxes'): cmd += ['--kohanim_boxes', sh['kohanim_boxes']]
                 if 'kohanim' in prot: cmd += ['--kohanim_png', f'{tmp}/kohanim_{key}.png']
             if sh.get('smoke_src'): cmd += ['--smoke_src', sh['smoke_src']]   # v4 (T-477/T-485): מקור עמוד העשן
+            if sh.get('breath_amp') is not None: cmd += ['--breath_amp', str(sh['breath_amp'])]   # v12 (לילה לה; T-744): עוצמת הנשימה לפי מקום – 0.5 בהיכל
+            if sh.get('lamps_lit'): cmd += ['--lamps_lit', str(sh['lamps_lit'])]                  # v12 (T-740): מצב הטבה – אילו נרות דולקים
+            if sh.get('lamps_ignite'): cmd += ['--lamps_ignite', str(sh['lamps_ignite'])]         # v12 (T-740): הדלקה מחדש בזמן השוט
             for tp_ in sh.get('torch_path', []):              # v7 (לילה כז; T-544/T-547): אבוקה נעה – מסלול t:x:y[:d] בשברי התמונה (אחרי החיתוך)
                 cmd += ['--torch_path', tp_]
             if sh.get('torch_nodraw'): cmd += ['--torch_nodraw']
