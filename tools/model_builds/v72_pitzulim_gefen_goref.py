@@ -179,7 +179,7 @@ D.objects['gefen__m_e0a82a_0.90_0.24_']['T966'] = 'v72: +%d עלים, +%d אשכ
 print('T-966 leaves', nl, 'clusters', ne, 'envelope', sc['gefen_envelope_v71'][:])
 
 # ================= T-965: הכהן הגורף אל הפסכתר =================
-gc = D.collections.new('goref_pesachter_v72')
+gc = D.collections.new('goref_pesachter_v72'); gc.use_fake_user = True   # לא מקושר לסצנה – בלי fake user האוסף נמחק בשמירה
 for o in D.collections['kohen_A'].objects: gc.objects.link(o)
 nech = D.materials['nechoshet_pesachter_v69']
 # המגריפה: ידית מן הידיים אל הכף שלפני הכהן (הכהן פונה ל-y שלילי במערכת האוסף)

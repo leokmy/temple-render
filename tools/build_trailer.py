@@ -110,10 +110,30 @@ for k,(t0,*_) in enumerate(NEW):  # noqa
 run(['ffmpeg','-nostdin','-v','error','-y','-i',A.base,*sum([['-i',O+f'/n{k}.mp4'] for k in range(len(NEW))],[]),
      '-filter_complex',';'.join(fc)+f';[{prev}]format=yuv420p[vo]','-map','[vo]','-map','0:a','-c:v','libx264','-preset','veryfast','-crf','25',
      '-c:a','copy','-movflags','+faststart',A.out])
+# T-991 (סוכן א, לילה מה): קול שער הגדול בטריילר – קליפ חי עם "sfx": "gate_gadol" מקבל את tools/gate_sound.py במקומו
+# (מתחילת הקליפ + 0.2 ש' עד סוף החלון; ההלם לפני סוף החלון – G3). קליפ ש-gate_sound נכשל בו – הקובץ נשאר בלי הקול ונרשם בדוח.
+SFX_REP=[]
+if A.live:
+    import gate_sound
+    for k,(t0,*_) in enumerate(NEW):
+        spec=LIVE.get(round(float(t0),2))
+        if not spec: continue
+        rep_k=next((r['clips'] for r in LIVE_REP if r['t0']==spec['t0']),[])
+        okc=[(c,r) for c,r in zip(spec['clips'],rep_k) if r.get('ok',True)]
+        for (c,r),(a0,a1) in zip(okc,live_shot.clip_windows([{'w':r.get('dur',1)} for c,r in okc],SD)):
+            if c.get('sfx')!='gate_gadol': continue
+            at=float(t0)+a0+float(c.get('sfx_lead',0.2)); end=float(t0)+SD
+            tmp=os.path.splitext(A.out)[0]+'_gate.mp4'
+            rep=gate_sound.apply_to_video(A.out,tmp,at,shot_end=end,shot=(float(t0)+a0,end),
+                                          report=os.path.splitext(A.out)[0]+'_gate.json',panel_png=os.path.splitext(A.out)[0]+'_gate.png')
+            if rep['checks']['fails']: os.remove(tmp)
+            else: os.replace(tmp,A.out)
+            SFX_REP.append(dict(clip=c['frame'],at=round(at,2),end=round(end,2),fails=rep['checks']['fails'],timeline=rep['timeline']))
+            print('sfx gate_gadol',c['frame'],round(at,2),'FAIL '+', '.join(rep['checks']['fails']) if rep['checks']['fails'] else 'PASS',flush=True)
 if A.live:
     miss=[t0 for t0,*_ in NEW if round(float(t0),2) not in LIVE]
     rp={'live':A.live,'lens':A.lens if A.lens is not None else LV.get('lens'),'slots':LIVE_REP,'static_slots':miss,
-        'failed_clips':[r.get('fail_clip') for s in LIVE_REP for r in s['clips'] if not r.get('ok',True)]}
+        'failed_clips':[r.get('fail_clip') for s in LIVE_REP for r in s['clips'] if not r.get('ok',True)],'sfx':SFX_REP}
     json.dump(rp,open(os.path.splitext(A.out)[0]+'_live.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     if A.report: json.dump(rp,open(A.report,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     print('live: %d חלונות חיים, %d סטטיים %s, קליפים שנכשלו והוצאו %d' % (len(LIVE_REP),len(miss),miss,len(rp['failed_clips'])))

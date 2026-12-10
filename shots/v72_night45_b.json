@@ -1,0 +1,69 @@
+[
+ {
+  "name": "V72_goref_pesachter_a",
+  "loc": [
+   -72.6,
+   24.8,
+   28.4
+  ],
+  "target": [
+   -70.6,
+   33.5,
+   26.0
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v72 (סוכן א, לילה מה) T-965: כהן מגבו גורף במגריפה מן התפוח אל הפסכתר בראש המזבח – \"ומורידין בה את הדשן מעל גבי המזבח\" (תמיד ה,ה); דשן בלי גחלים (יום חול); תמיד ב,ב"
+ },
+ {
+  "name": "V72_goref_pesachter_b",
+  "loc": [
+   -75.8,
+   27.0,
+   29.2
+  ],
+  "target": [
+   -70.8,
+   33.6,
+   26.0
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.5,
+  "figures": [
+   {
+    "coll": "goref_pesachter_v72",
+    "loc": [
+     -71.0,
+     31.8,
+     25.333
+    ],
+    "rot": 180
+   }
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v72",
+  "station": "mizbeach",
+  "note": "v72 (סוכן א, לילה מה) T-965: נוסח ב – מבט שלושה-רבעים מדרום-מערב, חשיפה מפורשת"
+ }
+]
