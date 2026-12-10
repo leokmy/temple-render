@@ -76,7 +76,9 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           'הלכות סנהדרין': 'Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction',
           # T-779 (סוכן ד, לילה לז): הלכות שופר וסוכה ולולב (ח,יב–טו – שמחת בית השואבה)
           'שופר וסוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'שופר סוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
-          'הלכות לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'רמב"ם לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav'}
+          'הלכות לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'רמב"ם לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
+          # T-945/T-977 (סוכן ג, לילה מד): הלכות איסורי מזבח (פרק ב – המומים)
+          'איסורי מזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'איסורי המזבח': 'Mishneh_Torah,_Things_Forbidden_on_the_Altar'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
        'ביצה': 5, 'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
@@ -96,7 +98,7 @@ def norm_ref_text(s):
     return s.replace('״', '"').replace('׳', "'").replace('־', ' ')
 
 
-COMMENT = re.compile(r'רש"י|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
+COMMENT = re.compile(r'רש"י|רלב"ג|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום|'
                      r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש')   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
 
@@ -328,7 +330,8 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'רש"י', 'rashi'),
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
     (r'מצודת דוד', 'metzudat'), (r'מצודת ציון', 'metzion'), (r'רד"ק', 'radak'), (r'מלבי"ם', 'malbim'),   # T-817 (סוכן ג, לילה מב)
-    (r'רמב"ן', 'ramban'),   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
+    (r'רמב"ן', 'ramban'),
+    (r'רלב"ג', 'ralbag'),   # T-945/T-977 (סוכן ג, לילה מד): רלב"ג ביאור המילות על התורה – single_refs (Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30)   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
     # T-913 (סוכן ג, לילה מג): "המפרש" על בבלי תמיד (בספריא: Commentary of the Rosh on Tamid, דפוס וילנא); T-944 (לילה מד): הקובץ שונה ל-data/texts/Commentary_of_the_Rosh_on_Tamid.json
     (r'המפרש|פירוש הרא"ש', 'mefaresh'),
     (r'פירוש על|פירוש ב', 'anon'),
@@ -343,11 +346,12 @@ FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}']
             'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
             'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
+            'ralbag': ['Ralbag_Beur_HaMilot_on_Torah,_{b}'],
             'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
                'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
                'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות', 'mefaresh': 'המפרש (פירוש הרא"ש) על תמיד',
-               'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
+               'ralbag': 'רלב"ג', 'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
               # T-645 (לילה לב)
@@ -386,7 +390,7 @@ def parshan_refs(ref, quote, texts):
         if file in BIBLE.values() or kind == 'dafs':
             fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else []) + (['mefaresh'] if 'mefaresh' in keys and kind == 'dafs' else [])
             if file in BIBLE.values():   # T-817 (לילה מב): מפרשי נביאים – רק כשנזכרו במפורש
-                fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim') if k in keys]
+                fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim', 'ralbag') if k in keys]
         elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':
             fam = MISHNAH_FAM
         elif file.startswith('Mishneh_Torah'):

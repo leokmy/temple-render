@@ -60,7 +60,8 @@
   "T-954",
   "T-948",
   "T-942",
-  "T-944"
+  "T-944",
+  "T-945"
  ],
  "verified_on": "2026-12-08",
  "by": "סוכן מקורות וקריינות (סבב 8.12 לילה ו)",
@@ -4160,6 +4161,43 @@
    "task": "T-942",
    "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
    "quote": "ואח\"כ נכנסין ללשכת הכלים כו' עד השני שזכה בדישון המנורה"
+  },
+  "רלב\"ג שמות כה,ל": {
+   "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30",
+   "site": "ספריא (data/texts)",
+   "task": "T-945",
+   "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
+   "quote": "לא היתה החלה בעלת ארבעה צלעות בשלמות אבל היתה בעלת שמנה צלעות ארבע צלעות לצד הזויות באלכסון והם אשר קראום קרנות",
+   "quote2": "ולזאת הסבה תמהנו על הרב רבינו משה במה שפירש וקרנותיו שבע שעובי החלה היה שבע אצבעות"
+  },
+  "רלב\"ג שמות כה,כט": {
+   "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29",
+   "site": "ספריא (data/texts)",
+   "task": "T-945",
+   "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
+   "quote": "והיו שם ארבעה קשות היו קבועים בקרקע כנגד בדי השלחן",
+   "quote2": "ואחר מניח שלש מנקיות על הלחם ההוא והם נסמכות בקשות ועליה היה מניח הלחם השני"
+  },
+  "רמב\"ם איסורי מזבח ב,א": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.1",
+   "site": "ספריא (data/texts)",
+   "task": "T-945",
+   "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
+   "quote": "כל המומין הפוסלין באדם ובבהמה חמשים וכבר נמנו"
+  },
+  "רמב\"ם איסורי מזבח א,א": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.1.1",
+   "site": "ספריא (data/texts)",
+   "task": "T-945",
+   "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
+   "quote": "מצות עשה להיות כל הקרבנות תמימין ומבחרין שנאמר תמים יהיה לרצון"
+  },
+  "רמב\"ם איסורי מזבח ב,ב": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.2",
+   "site": "ספריא (data/texts)",
+   "task": "T-945",
+   "verified_on": "2026-12-10 (לילה מד, סוכן ג; data/texts)",
+   "quote": "ויש מומין אחרים מיחדין בבהמה ואינן ראויין להיות באדם. ושלשה ועשרים הם"
   }
  },
  "not_verified": {

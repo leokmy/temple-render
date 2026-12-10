@@ -89,6 +89,7 @@
   "Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
   "Mishneh_Torah,_The_Chosen_Temple",
   "Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+  "Mishneh_Torah,_Things_Forbidden_on_the_Altar",
   "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
   "Nehemiah",
   "Numbers",
@@ -144,7 +145,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1677,
+  "אומת": 1684,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 21,
@@ -153,7 +154,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 302,
+  "אומת": 306,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 21,
@@ -171,7 +172,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 561,
+   "אומת": 568,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -25894,6 +25895,101 @@
     "version": "Torat Emet 363",
     "parshan": "כסף משנה",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רלב\"ג שמות כה,ל/quote",
+   "ref": "רלב\"ג שמות כה,ל",
+   "quote": "לא היתה החלה בעלת ארבעה צלעות בשלמות אבל היתה בעלת שמנה צלעות ארבע צלעות לצד הזויות באלכסון והם אשר קראום קרנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30",
+    "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30?lang=he",
+    "version": "Ralbag on Torah, Venice, 1547",
+    "parshan": "רלב\"ג",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רלב\"ג שמות כה,ל/quote2",
+   "ref": "רלב\"ג שמות כה,ל",
+   "quote": "ולזאת הסבה תמהנו על הרב רבינו משה במה שפירש וקרנותיו שבע שעובי החלה היה שבע אצבעות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30",
+    "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30?lang=he",
+    "version": "Ralbag on Torah, Venice, 1547",
+    "parshan": "רלב\"ג",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רלב\"ג שמות כה,כט/quote",
+   "ref": "רלב\"ג שמות כה,כט",
+   "quote": "והיו שם ארבעה קשות היו קבועים בקרקע כנגד בדי השלחן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29",
+    "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29?lang=he",
+    "version": "Ralbag on Torah, Venice, 1547",
+    "parshan": "רלב\"ג",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רלב\"ג שמות כה,כט/quote2",
+   "ref": "רלב\"ג שמות כה,כט",
+   "quote": "ואחר מניח שלש מנקיות על הלחם ההוא והם נסמכות בקשות ועליה היה מניח הלחם השני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29",
+    "url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29?lang=he",
+    "version": "Ralbag on Torah, Venice, 1547",
+    "parshan": "רלב\"ג",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם איסורי מזבח ב,א/quote",
+   "ref": "רמב\"ם איסורי מזבח ב,א",
+   "quote": "כל המומין הפוסלין באדם ובבהמה חמשים וכבר נמנו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ב,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם איסורי מזבח א,א/quote",
+   "ref": "רמב\"ם איסורי מזבח א,א",
+   "quote": "מצות עשה להיות כל הקרבנות תמימין ומבחרין שנאמר תמים יהיה לרצון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.1.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.1.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח א,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם איסורי מזבח ב,ב/quote",
+   "ref": "רמב\"ם איסורי מזבח ב,ב",
+   "quote": "ויש מומין אחרים מיחדין בבהמה ואינן ראויין להיות באדם. ושלשה ועשרים הם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.2.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ב,ב"
    }
   }
  ]
