@@ -51,7 +51,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-817 (סוכן ג, לילה לט, ריצה שנייה): ירושלמי יומא ג,א (barkai – "להזכיר זכות אבות" בחברון)
          'Jerusalem_Talmud_Yoma',
          # T-893 (סוכן ג, לילה מב): רש"י ויקרא ו,ד – הוצאת הדשן (משנה למלך תמידין ומוספין ב,יג)
-         'Rashi_on_Leviticus']
+         'Rashi_on_Leviticus',
+         # T-916 (סוכן ג, לילה מג): ירושלמי חגיגה פ"ג – 93 האזכרות ור' חונא (hashkaat_hatamid; ברטנורא ותוי"ט תמיד ג,ד)
+         'Jerusalem_Talmud_Chagigah']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
          'Beit_Yosef,_Orach_Chayim': ['Beit_Yosef,_Orach_Chayim', 'Beit_Yosef,_Orach_Chaim'],
@@ -97,7 +99,13 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-817 (סוכן ג, לילה לט, ריצה שנייה): עירובין ג,ב–ד,א (ama chain/5 – משנת כלים בסוגיית שיעורי אמה)
           'Eruvin',
           # T-893 (סוכן ג, לילה מב): חולין צ,ב ורש"י שם – הוצאת הדשן (גיד הנשה)
-          'Rashi_on_Chullin']
+          'Rashi_on_Chullin',
+          # T-916 (סוכן ג, לילה מג): ביצה מ,א – השקאת הבהמה סמוך לשחיטה (פיה"מ ויכין תמיד ג,ד)
+          'Beitzah']
+# T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
+# מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
+TALIAS = {'Rashi_on_Tamid': ['Rashi_on_Tamid', 'Commentary_on_Tamid', 'Perush_on_Tamid', 'Rashi_on_Tamid_(attributed)']}
+TLINK = {'Rashi_on_Tamid': (['Tamid.28b', 'Tamid.26a', 'Tamid.29a'], ['Rashi', 'רש"י', 'Commentary', 'פירוש', 'מפרש'])}
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
@@ -139,15 +147,40 @@ for b in BOOKS:
         print('אין טקסט בשם', src, file=sys.stderr)
     if not d['chapters']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['chapters']))
-for b in TALMUD:
-    if only and b not in only: continue
-    d = {'ref': b, 'dafs': {}, 'versions': []}; miss = 0; n = START.get(b, 2)
+def links_titles(base):
+    try:
+        with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
+                                                           headers={'User-Agent': 'temple-render'}), timeout=60) as r: L = json.load(r)
+    except Exception as e:
+        return {'error': str(e)}
+    if not isinstance(L, list): return {'error': str(L)[:200]}
+    return {'commentaries': sorted({str(l.get('index_title')) for l in L if l.get('category') in ('Commentary', 'Talmud', 'Mishnah') or 'on' in str(l.get('index_title'))}),
+            'refs': sorted({str(l.get('ref')) for l in L})[:80]}
+def fetch_talmud(src, b):
+    d = {'ref': src, 'dafs': {}, 'versions': []}; miss = 0; n = START.get(b, 2)
     while miss < 4 and n < 200:
         for s in 'ab':
-            j = get(f'{b}.{n}{s}')
+            j = get(f'{src}.{n}{s}')
             if not j or not j.get('he'): miss += 1; continue
             miss = 0; d['dafs'][f'{n}{s}'] = [clean(x) for x in j['he']]; ver(d, j); time.sleep(0.4)
         n += 1
+    return d
+for b in TALMUD:
+    if only and b not in only: continue
+    for src in TALIAS.get(b, [b]):
+        d = fetch_talmud(src, b)
+        if d['dafs']: break
+        print('אין טקסט בשם', src, file=sys.stderr)
+    if not d['dafs'] and b in TLINK:
+        bases, keys = TLINK[b]; diag = {}
+        for base in bases:
+            diag[base] = links_titles(base)
+        cands = sorted({t for v in diag.values() for t in v.get('commentaries', []) if any(k in t for k in keys) and 'Tamid' in t})
+        diag['_candidates'] = cands
+        for c in cands:
+            d = fetch_talmud(c.replace(' ', '_'), b)
+            if d['dafs']: diag['_used'] = c; break
+        json.dump(diag, open(f'{OUT}/links_diag_tamid.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if not d['dafs']: print('ריק – לא נכתב', b, file=sys.stderr); continue
     json.dump(d, open(f'{OUT}/{b}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0); print(b, len(d['dafs']))
 
