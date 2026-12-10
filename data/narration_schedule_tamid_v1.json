@@ -5,8 +5,9 @@
  "model": "v51",
  "wps": 2.3,
  "summary": {
-  "PASS": 566,
-  "INFO": 1
+  "PASS": 752,
+  "INFO": 2,
+  "WARN": 1
  },
  "schedule": [
   {
@@ -295,8 +296,7 @@
    "scene_time": "morning",
    "source": "תמיד ג,ו",
    "entry_id": "shaar_haheichal",
-   "lag": 0,
-   "pause_after": 1.75
+   "lag": 0
   },
   {
    "station": 11,
@@ -304,8 +304,8 @@
    "sentence": 2,
    "text": "האחד נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
    "words": 12,
-   "start": 84.21,
-   "end": 89.43,
+   "start": 82.46,
+   "end": 87.68,
    "window": [
     78.5,
     96.18
@@ -314,7 +314,8 @@
    "scene_time": "morning",
    "source": "תמיד ג,ז; מידות ד,ב",
    "entry_id": "shaar_haheichal",
-   "lag": 0
+   "lag": 0,
+   "pause_after": 1.75
   },
   {
    "station": 11,
@@ -1193,8 +1194,7 @@
     "scene_time": "morning",
     "source": "תמיד ג,ו",
     "entry_id": "shaar_haheichal",
-    "lag": 0,
-    "pause_after": 1.75
+    "lag": 0
    },
    {
     "station": 11,
@@ -1202,8 +1202,8 @@
     "sentence": 2,
     "text": "האחד נכנס בפשפש הצפוני, מן התא אל ההיכל, ופותח את השער הגדול.",
     "words": 12,
-    "start": 85.52,
-    "end": 90.74,
+    "start": 83.77,
+    "end": 88.99,
     "window": [
      79.81,
      97.74
@@ -1212,7 +1212,8 @@
     "scene_time": "morning",
     "source": "תמיד ג,ז; מידות ד,ב",
     "entry_id": "shaar_haheichal",
-    "lag": 0
+    "lag": 0,
+    "pause_after": 1.75
    },
    {
     "station": 11,

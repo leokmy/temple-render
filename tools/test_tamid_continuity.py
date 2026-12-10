@@ -178,4 +178,13 @@ check('V3 – כתובית שונה ממשפט, כתובית בלי משפט; ט
       and s3['narration_claimed_unverified'] == 0, s3)
 r = tc.build(mk(narr=N3, vtt=V3))
 check('V3 – רק קובץ הנגן של תמיד נבדק', r['summary']['vtt_checked'] == 0)
+# 10. T-1008 (סוכן ג, לילה מו): O4 – קול השער הגדול קודם לתקיעות לפתיחת שערי העזרה, בפער ≥ 1 ש' (יכין תמיד א,א; ג,ז; T-979)
+G = {'id': 'S11_shaar_gadol', 'station': 'hatava5', 't0': 12.0, 't1': 13.0}
+K = {'id': 'S11_tekiot_ptichat_shearim', 'station': 'hatava5', 't0': 14.2, 't1': 15.0}
+r = tc.build(mk(cues=CUES + [G, K]))
+check('O4 – שער ← ≥1 ש\' ← תקיעות = תקין', not any(i['code'] == 'O4' for i in r['issues']), r['issues'])
+r = tc.build(mk(cues=CUES + [G, dict(K, t0=10.0, t1=11.0)]))
+check('O4 – תקיעות לפני השער = FAIL', any(i['code'] == 'O4' and i['severity'] == 'FAIL' for i in r['issues']))
+r = tc.build(mk(cues=CUES + [G, dict(K, t0=13.5, t1=14.5)]))
+check('O4 – פער קטן מ-1 ש\' = FAIL', any(i['code'] == 'O4' for i in r['issues']))
 print('test_tamid_continuity: %d PASS' % ok)

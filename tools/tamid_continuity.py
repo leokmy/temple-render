@@ -20,6 +20,7 @@
 #   T3 film_seconds של התכנית = סוף השורה האחרונה
 #   T4 רמז קול של תחנה נופל בחלון התחנה (סבולת 0.5 ש') – לפי שעון הרמזים: data/animatic_t377_timeline.json
 #      (suggested_timing אחרי retime, כמו sound_map_cues) אם קיים; אחרת – לפי חלונות התכנית
+#   O4 (T-1008, לילה מו) סדר קולות מן המקור: S11_shaar_gadol ← (≥1 ש') S11_tekiot_ptichat_shearim (יכין תמיד א,א; ג,ז; T-979) – FAIL אם הפוך
 #   T5 שני השעונים: חלון התחנה בתכנית מול האנימטיק (סטייה מעל 1 ש' בתחילת תחנה – התכנית לא תוזמנה מחדש)
 # T-426 (הממציא, לילה יט):
 #   N2 זמני משפטי הקריינות (data/narration_schedule_tamid_v1.json, schedule[].start/end) נופלים בחלון התחנה
@@ -58,6 +59,8 @@ TOL_T, TOL_CUE = 0.05, 0.5
 TOL_NARR = 0.5
 TIMELINES = ['data/animatic_t407_timeline.json', 'data/animatic_t377_timeline.json']
 SCHEDULE = 'data/narration_schedule_tamid_v1.json'
+# O4 (T-1008): זוגות רמזים שסדרם מן המקור – (קודם, אחריו, פער מינימלי בשניות, מקור)
+CUE_ORDER = [('S11_shaar_gadol', 'S11_tekiot_ptichat_shearim', 1.0, 'יכין תמיד א,א; ג,ז; data/decision_t979.md')]
 
 
 def default_timeline(root):
@@ -378,6 +381,16 @@ def build(root, timeline_rel=None, lashon_check=True):
     fs = plan.get('film_seconds')
     if isinstance(fs, (int, float)) and rows and abs(fs - film_end) > 0.1:
         flag('WARN', 'T3', 'film_seconds %.2f ≠ סוף השורה האחרונה %.2f' % (fs, film_end))
+    # O4 (T-1008, סוכן ג, לילה מו): סדר קולות שיש לו מקור – קול השער הגדול של ההיכל קודם לתקיעות לפתיחת שערי העזרה,
+    # ובפער ≥ 1 ש' (יכין תמיד א,א: "שלא היו פותחין שום שער, עד בששומעין שנפתח שער הגדול"; ג,ז; data/decision_t979.md).
+    by_id = {c.get('id'): c for c in tcues}
+    for a_id, b_id, gap, src in CUE_ORDER:
+        a, b = by_id.get(a_id), by_id.get(b_id)
+        if not a or not b or not isinstance(a.get('t0'), (int, float)) or not isinstance(b.get('t0'), (int, float)):
+            continue
+        if b['t0'] < a['t1'] + gap - 0.005:
+            flag('FAIL', 'O4', 'סדר קולות: %s (%.2f) חייב לבוא ≥ %.1f ש\' אחרי סוף %s (%.2f) – %s' % (
+                b_id, b['t0'], gap, a_id, a['t1'], src), b.get('station'))
     stray = sorted({c.get('station') for c in cues + events if c.get('station') and c.get('station') not in by_key})
     if stray:
         flag('WARN', 'A3', 'רמזי קול לתחנה שאינה ב-avoda_path: %s' % ', '.join(stray))
