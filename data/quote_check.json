@@ -152,7 +152,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1878,
+  "אומת": 1890,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 23,
@@ -161,7 +161,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 369,
+  "אומת": 371,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 23,
@@ -179,7 +179,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 627,
+   "אומת": 639,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -26230,6 +26230,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נג,ב/quote2",
+   "ref": "סוכה נג,ב",
+   "quote": "רבי יהודה סבר: תקיעה תרועה תקיעה — אחת היא, ורבנן סברי: תקיעה לחוד ותרועה לחוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.53b",
+    "url": "https://www.sefaria.org/Sukkah.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נג,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/פסחים סז,א/quote",
    "ref": "פסחים סז,א",
    "quote": "וטמא מת מותר ליכנס למחנה לויה",
@@ -28384,6 +28397,32 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם פרה אדומה ה,ה/quote2",
+   "ref": "רמב\"ם פרה אדומה ה,ה",
+   "quote": "יצאו וחזרו לעזרה הנושא אותן בעזרה טהור עד שיצא בהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Red_Heifer.5.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Red_Heifer.5.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם פרה אדומה ה,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם פרה אדומה ה,ה/quote3",
+   "ref": "רמב\"ם פרה אדומה ה,ה",
+   "quote": "הואיל וכבר יצאו לחוץ והרי זה המושכם בחוץ הרי הוא ספק טמא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Red_Heifer.5.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Red_Heifer.5.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם פרה אדומה ה,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/רמב\"ם פרה אדומה ה,ד/quote",
    "ref": "רמב\"ם פרה אדומה ה,ד",
    "quote": "כל החטאות הנשרפות מן הפרים ומן השעירים השורפם מטמא בגדים בשעת שרפתו עד שיעשו אפר",
@@ -28483,6 +28522,20 @@
    "path": "refs/כסף משנה פרה אדומה ה,ה/quote",
    "ref": "כסף משנה פרה אדומה ה,ה",
    "quote": "מאימתי מטמאים בגדים וכו'. משנה סוף פרק טבול יום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer.5.5",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer.5.5?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה פרה אדומה ה,ה/quote2",
+   "ref": "כסף משנה פרה אדומה ה,ה",
+   "quote": "אלא פשיטא דבעינן שיצאו גם האנשים עם הפרים",
    "result": {
     "status": "אומת",
     "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer.5.5",
@@ -28595,6 +28648,111 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
     "version": "Torat Emet 370",
     "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים קה,א/quote",
+   "ref": "זבחים קה,א",
+   "quote": "בעי רבי אלעזר: פרים ושעירים הנשרפים שיצאו וחזרו, מהו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.105a",
+    "url": "https://www.sefaria.org/Zevachim.105a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים קה,א/quote2",
+   "ref": "זבחים קה,א",
+   "quote": "מי אמרינן: כיון דנפקי להו – איטמו להו; או דלמא, כיון דהדור הדור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.105a",
+    "url": "https://www.sefaria.org/Zevachim.105a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים קה,א/quote3",
+   "ref": "זבחים קה,א",
+   "quote": "אמר רבינא: ותסברא?! הא בעינא ״ואחר יבא אל המחנה״, וליכא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.105a",
+    "url": "https://www.sefaria.org/Zevachim.105a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/זבחים קה,א/quote4",
+   "ref": "זבחים קה,א",
+   "quote": "אלא רבי אלעזר היכי בעי לה? כגון דנקיטי לה בבקולסי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.105a",
+    "url": "https://www.sefaria.org/Zevachim.105a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים קה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נא,ב/quote",
+   "ref": "סוכה נא,ב",
+   "quote": "באבני שישא כוחלא ומרמרא. אפיק שפה ועייל שפה, כי היכי דלקבל סידא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.51b",
+    "url": "https://www.sefaria.org/Sukkah.51b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נא,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוכה נא,ב/quote2",
+   "ref": "סוכה נא,ב",
+   "quote": "סבר למשעייה בדהבא, אמרו ליה רבנן: שבקיה, דהכי שפיר טפי, דמיתחזי כאדותא דימא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.51b",
+    "url": "https://www.sefaria.org/Sukkah.51b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נא,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם ערכין ב,ו/quote",
+   "ref": "פירוש המשניות לרמב\"ם ערכין ב,ו",
+   "quote": "ודע שהחצוצרת מוסיפין על מניינם עד ק\"כ ולא יותר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Arakhin.2.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Arakhin.2.6?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ראש השנה ד,ט/quote",
+   "ref": "ראש השנה ד,ט",
+   "quote": "שעור תקיעה כשלש תרועות. שעור תרועה כשלש יבבות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Rosh_Hashanah.4.9",
+    "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.4.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ראש השנה ד,ט"
    }
   },
   {

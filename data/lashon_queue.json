@@ -4,20 +4,20 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 36,
+  "occurrences": 35,
   "sources": 4,
   "groups": 4,
-  "no_source": 31,
+  "no_source": 30,
   "reverify": 0,
   "sync_warnings": 2,
   "sync_refs": 2,
   "open": 2,
   "access_notes": 0,
-  "code_strings": 34,
+  "code_strings": 33,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 36
+   "לשון": 35
   },
   "by_file": {
    "tools/tamid_film_plan.py": 9,
@@ -34,7 +34,6 @@
    "tools/avoda_path.py": 1,
    "tools/build_animatic.py": 1,
    "tools/direction_check.py": 1,
-   "tools/model_builds/v37_tex_t133.py": 1,
    "tools/payis_roles.py": 1,
    "tools/rambam_order.py": 1,
    "tools/sound_map.py": 1,
