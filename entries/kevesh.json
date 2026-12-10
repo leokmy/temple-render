@@ -219,9 +219,9 @@
    "access": "לשון המקור נבדקה מול data/texts (ספריא, William Davidson Edition - Vocalized Aramaic) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
-   "ref": "רמב\"ם – כלל הימין והחריג (מקום ההלכה)",
-   "url": null,
-   "access": "לא נגיש בסבב 9.12.2026 לילה ט (ויקיטקסט, mishnah.org, he.chabad.org וספריא – חסומים בפרוקסי המכולה, curl 403; בקשת WebFetch לא נענתה); הלשון לא צוטטה – לא אומת; גם מספר הפרק וההלכה לא אומת"
+   "ref": "רמב\"ם מעשה הקרבנות ז,יא",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.7.11",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json); מקום ההלכה זוהה ב-data/texts: מעשה הקרבנות ז,יא (הכלל והחריג – \"נפנין על השמאל\")"
   },
   {
    "ref": "זבחים ו,ג – לשון החריג (שלושה החוזרים על עקביהם)",

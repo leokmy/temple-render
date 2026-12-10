@@ -391,9 +391,9 @@
    "access": "נבדק לילה יט (סוכן ג) – chabad.org; data/lashon_verified.json"
   },
   {
-   "ref": "טור או\"ח מח; בית יוסף",
-   "url": "https://asif.co.il/wp-content/uploads/2026/03/17.-124-131.pdf",
-   "access": "לא אומת – לניווט בלבד, דרך מאמר באסיף; הלשון לא נקראה"
+   "ref": "טור או\"ח מח",
+   "url": "https://www.sefaria.org/Tur,_Orach_Chayim.48",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json); בית יוסף – לא צוטט; מאמר באסיף – לניווט"
   }
  ],
  "notes": [

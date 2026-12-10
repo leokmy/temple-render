@@ -143,8 +143,8 @@
   },
   {
    "ref": "שקלים ו,ד; תמיד ד,ג; יחזקאל מ,לט–מב; ברטנורא ותפא\"י תמיד ז,ג; רמב\"ם תמידין ומוספין ו",
-   "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4?lang=he",
-   "access": "לא אומת – WebFetch לוויקיטקסט (משנה תמיד ז ג) – PROVENANCE_REQUIRED, ההרשאה לא נענתה (סבב בלי צופה); ספריא חסומה. מה שלא בלשון_מאומתת – \"לא אומת\"."
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.6.4",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json)"
   },
   {
    "ref": "רמב\"ם כלי המקדש ז,ה (מניין התקיעות); רמב\"ם תמידין ומוספין ו,ו (שני הכהנים על שלחן החלבים – אומת מול data/texts, T-870); תוי\"ט תמיד ז,ג",

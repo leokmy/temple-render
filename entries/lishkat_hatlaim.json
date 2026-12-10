@@ -276,9 +276,9 @@
    "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
-   "ref": "בבלי תמיד; מנחות מט; רמב\"ם תמידין ומוספין א; רמב\"ם בית הבחירה; מפרשי המשנה",
-   "url": null,
-   "access": "לא אומת – ויקיטקסט לא נפתח מן הסבב (WebFetch נחסם)"
+   "ref": "רמב\"ם תמידין ומוספין א,ט; בבלי תמיד; מנחות מט; בית הבחירה; מפרשי המשנה",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.9",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json)"
   }
  ],
  "notes": [

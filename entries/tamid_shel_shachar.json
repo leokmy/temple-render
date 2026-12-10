@@ -334,9 +334,9 @@
    "access": "אומת בסבב 8.12 (ערך payis)"
   },
   {
-   "ref": "רמב\"ם תמידין ומוספין ו",
-   "url": "https://y2jcpa.github.io/mishneh-torah/avodah/daily-offerings-and-additional-offerings/6/",
-   "access": "לא נגיש בסבב 9.12.2026 (הפרוקסי חסם) – מספרי ההלכות לא אומתו"
+   "ref": "רמב\"ם תמידין ומוספין ו,א",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json); מספרי ההלכות (ו,א–ה) אומתו מול data/texts"
   },
   {
    "ref": "בבלי יומא לג,א; ברכות כו,ב",

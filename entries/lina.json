@@ -160,9 +160,9 @@
    "access": "אומת בלילה טו (he.chabad.org) – data/lashon_verified.json"
   },
   {
-   "ref": "רמב\"ם ביאת מקדש ה",
-   "url": null,
-   "access": "לא אומת – ויקיטקסט url_not_found (לילה טו); ספריא חסומה"
+   "ref": "רמב\"ם ביאת מקדש ה,יד",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Entering_the_Sanctuary.5.14",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json)"
   }
  ],
  "status": "נבדק",

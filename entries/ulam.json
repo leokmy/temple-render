@@ -233,9 +233,9 @@
    "access": "לשון המקור נבדקה מול data/texts (ספריא, Torat Emet 357) – verify_quote, 9.12.2026 לילה כב (סוכן ג); אין בערך ציטוט ישיר ממקור זה (סיכום בלבד)"
   },
   {
-   "ref": "רמב\"ם בית הבחירה ד; ו",
-   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.3",
-   "access": "לא נגיש בסבב 8.12.2026 (ספריא, ויקיטקסט וחב\"ד חסומים בפרוקסי המכולה); הלשון לא צוטטה – לא אומת"
+   "ref": "רמב\"ם בית הבחירה ד,ה; ו",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.5",
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json)"
   },
   {
    "ref": "data/measures.json – M038–M048, M051",

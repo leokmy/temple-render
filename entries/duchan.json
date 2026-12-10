@@ -241,9 +241,9 @@
    "access": "נבדק – ויקיטקסט (תמיד ז,ג) ו-mishnah.org (תמיד ז,ד) (data/lashon_verified.json)"
   },
   {
-   "ref": "רמב\"ם כלי המקדש ג",
+   "ref": "רמב\"ם כלי המקדש ג,ג",
    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
-   "access": "לא נגיש בסבב 8.12.2026 (ספריא, ויקיטקסט וחב\"ד חסומים בפרוקסי המכולה); הלשון לא צוטטה – לא אומת"
+   "access": "אומת – data/texts (ספריא), verify_quote 10.12.2026 לילה מג (סוכן ג, lashon_audit; הלשון – data/lashon_verified.json)"
   },
   {
    "ref": "data/measures.json – M014, M016–M019, M104–M108",
