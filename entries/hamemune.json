@@ -1,0 +1,347 @@
+{
+ "id": "hamemune",
+ "title": "הממונה",
+ "parent": "tamid_shel_shachar",
+ "aliases": [
+  "הממונה על הפייסות",
+  "ממונה",
+  "חמשה עשר ממונים",
+  "מתיא בן שמואל",
+  "אמר להם הממונה",
+  "שלשה עשר ממונים"
+ ],
+ "model_objects": [
+  "kohen_payis_memune"
+ ],
+ "image": null,
+ "summary": "הממונה מנהל את סדר העבודה בכל בוקר: דופק על בית המוקד, מפיס, שולח את הצופה (\"ברקאי\"), ומורה \"ברכו\" ו\"הקטר\".\nהוא אחד מחמישה עשר ממונים שבמקדש – \"מתיא בן שמואל על הפייסות\".\nלרש\"י – הממונה הוא הסגן; לרמב\"ם ולתפארת ישראל – הממונה שעל הפייסות.\nבלשכת הגזית נוטל מצנפת מראש אחד הכהנים, וממנו מתחיל למנות.\nמקור: שקלים ה,א; תמיד א,ב; ג,א–ב; ה,א; רמב\"ם כלי המקדש ז,א; תמידין ומוספין ד,א–ג.",
+ "measures": [],
+ "role": "החוט המקשר של תמיד של שחר: כל מעבר בין שלבי העבודה נפתח ב\"אמר להם הממונה\". בסרט ובסיור – הדמות kohen_payis_memune בעיגול הפייס בלשכת הגזית (data/figure_stations.json, payis2), ומשם קולו מוביל: \"באו והפיסו\", \"צאו וראו\", \"ברכו ברכה אחת\", \"הקטר\".",
+ "segula": null,
+ "chain": [
+  {
+   "level": "פסוק",
+   "ref": "שמואל א טו,ד",
+   "point": "\"ויפקדם בטלאים\" – אין מונים את ישראל לגולגלותם; לכן הממונה מונה אצבעות ולא אנשים (רמב\"ם תמידין ומוספין ד,ד מביא את הפסוק).",
+   "quote_short": "וַיִּפְקְדֵם בַּטְּלָאִים",
+   "quote_from": "ספריא (Miqra according to the Masorah, CC-BY-SA) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/I_Samuel.15.4?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "שקלים ה,א",
+   "point": "רשימת הממונים שהיו במקדש – וביניהם הממונה על הפייסות.",
+   "quote_short": "אֵלּוּ הֵן הַמְמֻנִּין שֶׁהָיוּ בַּמִּקְדָּשׁ",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "שקלים ה,א",
+   "point": "שמו של הממונה על הגורלות.",
+   "quote_short": "מַתִּתְיָה בֶּן שְׁמוּאֵל עַל הַפְּיָסוֹת",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד א,ב",
+   "point": "בלילה: הממונה בא לבית המוקד בשעה לא קבועה, דופק ומזמין את הטובלים לפייס.",
+   "quote_short": "הַמְמֻנֶּה בָא וְדוֹפֵק עֲלֵיהֶם, וְהֵם פָּתְחוּ לוֹ. אָמַר לָהֶן, מִי שֶׁטָּבַל יָבֹא וְיָפִיס",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ג,א",
+   "point": "הפייס השני – שלוש עשרה עבודות התמיד.",
+   "quote_short": "אָמַר לָהֶם הַמְמֻנֶּה, בֹּאוּ וְהָפִיסוּ, מִי שׁוֹחֵט, מִי זוֹרֵק",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ג,ב",
+   "point": "הממונה שולח לראות אם הגיע זמן השחיטה.",
+   "quote_short": "אמר להם הממנה, צאו וראו אם הגיע זמן השחיטה",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ה,א",
+   "point": "אחרי הנחת האברים על הכבש – הממונה פותח בקריאת שמע ובברכות.",
+   "quote_short": "אמר להם הממנה, ברכו ברכה אחת, והן ברכו",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.5.1?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "תמיד ו,ג",
+   "point": "המקטיר אינו מקטיר עד שהממונה אומר לו \"הקטר\".",
+   "quote_short": "לא היה המקטיר מקטיר עד שהממנה אומר לו, הקטר",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he"
+  },
+  {
+   "level": "משנה",
+   "ref": "יומא ב,א",
+   "point": "גם בפייס הראשון: כששניים שווים בריצה – הממונה אומר \"הצביעו\".",
+   "quote_short": "ואם היו שניהם שוין, הממנה אומר להם הצביעו",
+   "quote_from": "ספריא (Torat Emet 357, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא כה,א",
+   "point": "מעשה הפייס בלשכת הגזית: הכהנים עומדים בעיגול, והממונה נוטל מצנפת מראש אחד מהם – ממנו מתחילים למנות (ראיה שהפייס בבגדי כהונה).",
+   "quote_short": "והממונה בא ונוטל מצנפת מראשו של אחד מהן, ויודעין שממנו פייס מתחיל",
+   "quote_from": "ספריא (William Davidson, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Yoma.25a?lang=he"
+  },
+  {
+   "level": "גמרא",
+   "ref": "יומא כג,א",
+   "point": "המוציא אגודל בפייס לוקה מן הממונה \"בפקיע\"; אביי: \"פקיע\" – רצועה, ולא פתילה.",
+   "quote_short": "שלוקה מן הממונה בפקיע",
+   "quote_from": "ספריא (William Davidson, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Yoma.23a?lang=he"
+  },
+  {
+   "level": "ראשונים",
+   "ref": "רש\"י יומא כח,א (וכן טו,ב)",
+   "point": "רש\"י מזהה את הממונה שבמשנה עם הסגן.",
+   "quote_short": "אמר להם הממונה - הוא הסגן",
+   "quote_from": "ספריא (Vilna, Public Domain) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Rashi_on_Yoma.28a?lang=he"
+  },
+  {
+   "level": "ראשונים",
+   "ref": "ר' עובדיה מברטנורא, שקלים ה,א",
+   "point": "הממונים אינם בני דור אחד – אלא הכשרים שבכל דור, או שנקראו על שם הממונים הראשונים; ו\"על הפייסות\" – להורות את סדר הגורל.",
+   "quote_short": "עַל הַפְּיָסוֹת. לְהוֹרוֹת סֵדֶר הַגּוֹרָל מִי יִזְכֶּה בָּעֲבוֹדָה זוֹ וּמִי בְּזוֹ",
+   "quote_from": "ספריא (Torat-Emet, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.5.1?lang=he"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "כלי המקדש ז,א",
+   "point": "חמשה עשר ממונים – ממונה אחד על כל דבר, וביניהם \"על הפיסות\".",
+   "quote_short": "חמשה עשר ממנין היו במקדש וכן ממנים לעולם על כל דבר מחמשה עשר דברים אלו ממנה אחד",
+   "quote_from": "ספריא (Torat Emet 363, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.1?lang=he"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "תמידין ומוספין ד,א",
+   "point": "הממונה שעל הפייסות עם הכהנים בלשכת הגזית, ונוטל מצנפת מראש אחד מהם.",
+   "quote_short": "והממנה שעל הפיסות עמהן והן עומדין בהקפה והממנה נוטל מצנפת מעל ראשו של אחד מהן",
+   "quote_from": "ספריא (Torat Emet 363, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.1?lang=he"
+  },
+  {
+   "level": "רמב\"ם",
+   "ref": "תמידין ומוספין ד,ג",
+   "point": "הממונה אומר \"הצביעו\" ומונה על האצבעות עד המניין שהסכימו עליו.",
+   "quote_short": "ומתחיל הממנה למנות מן האיש הידוע שהסיר מצנפתו תחלה",
+   "quote_from": "ספריא (Torat Emet 363, CC-BY-NC) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.3?lang=he"
+  },
+  {
+   "level": "פוסקים",
+   "ref": "תפארת ישראל (יכין), תמיד ג,א; ה,א",
+   "point": "\"אמר להם הממונה\" – הוא הממונה על הפייסות שהוזכר בפרק א.",
+   "quote_short": "אמר להם הממונה הוא הממונה על הפייסות",
+   "quote_from": "ספריא (Vilna 1913, Public Domain) – אומת מול data/texts, 10.12.2026 לילה לה (verify_quote)",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.1?lang=he"
+  },
+  {
+   "level": "הכרעה",
+   "ref": "data/figure_stations.json (kohen_payis_memune, payis2); T-283",
+   "point": "כרמב\"ם: הממונה שעל הפייסות – כהן בבגדי כהונה, עומד מחוץ לעיגול הכהנים בלשכת הגזית; מגבו או מרחוק, בלי פנים מזוהות. בקריינות – \"הממונה\" בלי זיהוי כסגן. השם מתיא בן שמואל – כיתוב בלבד, לא דמות היסטורית מזוהה.",
+   "url": null
+  }
+ ],
+ "disputes": [
+  {
+   "question": "מיהו \"הממונה\" שבמשנה (תמיד, יומא)?",
+   "views": [
+    {
+     "who": "רש\"י",
+     "view": "הסגן",
+     "ref": "רש\"י יומא כח,א; טו,ב"
+    },
+    {
+     "who": "רמב\"ם",
+     "view": "\"הממנה שעל הפיסות\" – אחד מחמשה עשר הממונים",
+     "ref": "תמידין ומוספין ד,א; כלי המקדש ז,א"
+    },
+    {
+     "who": "תפארת ישראל",
+     "view": "הממונה על הפייסות (כרמב\"ם)",
+     "ref": "יכין תמיד ג,א; ה,א"
+    }
+   ],
+   "model_decision": "כרמב\"ם – הממונה על הפייסות; דמות אחת (kohen_payis_memune) בעיגול הפייס.",
+   "why": "בררת המחדל – הרמב\"ם; ותוי\"ט מפנה ליומא ג,א לדיון (לא נקרא)."
+  },
+  {
+   "question": "מה הוא \"פקיע\" (בן בבי על הפקיע)?",
+   "views": [
+    {
+     "who": "אביי (בבלי)",
+     "view": "רצועה להלקאה – \"נגדא\"; לוקה מן הממונה בפקיע",
+     "ref": "יומא כג,א"
+    },
+    {
+     "who": "ירושלמי (כפי שמביא ברטנורא)",
+     "view": "הפתילות של המנורה ושל בית השואבה",
+     "ref": "ברטנורא שקלים ה,א"
+    },
+    {
+     "who": "רמב\"ם",
+     "view": "\"על השומרים\" – איש הר הבית המלקה את הישן במשמרו",
+     "ref": "כלי המקדש ז,ד"
+    }
+   ],
+   "model_decision": "לא מוצג במודל; בערך – כאביי והרמב\"ם.",
+   "why": "אין לכך ביטוי חזותי בתמיד של שחר."
+  },
+  {
+   "question": "רשימת הממונים – אנשים מדור אחד?",
+   "views": [
+    {
+     "who": "ברטנורא (פירוש א)",
+     "view": "הכשרים שבכל דור – ולא בזמן אחד היו",
+     "ref": "ברטנורא שקלים ה,א"
+    },
+    {
+     "who": "ברטנורא בשם רבותיו",
+     "view": "על שם הממונים הראשונים נקראו כל הבאים אחריהם",
+     "ref": "ברטנורא שקלים ה,א"
+    },
+    {
+     "who": "רמב\"ם",
+     "view": "מונה תפקידים ולא שמות – \"וכן ממנים לעולם\"",
+     "ref": "כלי המקדש ז,א"
+    }
+   ],
+   "model_decision": "השמות – כיתוב היסטורי בלבד; בדמות – תפקיד.",
+   "why": "כרמב\"ם: המינוי לתפקיד הוא העיקר."
+  }
+ ],
+ "halachot": [
+  {
+   "title": "הפייס – ארבעה בכל בוקר",
+   "entry_id": "payis",
+   "ref": "יומא ב,א–ד; תמידין ומוספין ד"
+  },
+  {
+   "title": "דפיקה בבית המוקד",
+   "entry_id": "beit_hamoked",
+   "ref": "תמיד א,ב"
+  },
+  {
+   "title": "\"צאו וראו\" – ברקאי",
+   "entry_id": "barkai",
+   "ref": "תמיד ג,ב"
+  },
+  {
+   "title": "\"ברכו ברכה אחת\" – קריאת שמע במקדש",
+   "entry_id": "kriat_shema_bamikdash",
+   "ref": "תמיד ה,א"
+  },
+  {
+   "title": "\"הקטר\" – הקטורת",
+   "entry_id": "ketoret",
+   "ref": "תמיד ו,ג"
+  },
+  {
+   "title": "מונים אצבעות ולא אנשים",
+   "text": "הממונה מונה על האצבעות שהוציאו ולא על האנשים עצמם, שאסור למנות את ישראל אלא על ידי דבר אחר; אגודל אין מוציאים.",
+   "ref": "יומא ב,א; כב,א–כג,א; רמב\"ם תמידין ומוספין ד,ג–ד"
+  },
+  {
+   "title": "מצנפת – תחילת המניין",
+   "text": "הממונה נוטל מצנפת מראש אחד הכהנים ומחזירה; ממנו מתחילים למנות – ומכאן שהפייס בבגדי כהונה.",
+   "ref": "יומא כה,א; רמב\"ם תמידין ומוספין ד,א"
+  },
+  {
+   "title": "שאר הממונים",
+   "text": "על הזמנים (הכרוז), נעילת שערים, השומרים, המשוררים, הצלצל, הקינים, החותמות, הנסכים, החולים, המים, לחם הפנים, הקטורת, הפרוכת ובגדי הכהונה.",
+   "ref": "שקלים ה,א; רמב\"ם כלי המקדש ז,א"
+  }
+ ],
+ "related": [
+  "payis",
+  "lishkat_hagazit",
+  "beit_hamoked",
+  "barkai",
+  "kriat_hagever",
+  "kriat_shema_bamikdash",
+  "ketoret",
+  "tamid_shel_shachar",
+  "ish_har_habayit",
+  "ben_arza",
+  "beit_avtinas",
+  "shechitat_hatamid",
+  "bigdei_kohen_hedyot"
+ ],
+ "sources_checked": [
+  {
+   "ref": "משנה שקלים ה,א",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
+   "access": "נבדק – data/texts (ספריא, Torat Emet 357), 10.12.2026 לילה לה"
+  },
+  {
+   "ref": "משנה תמיד א,ב; ג,א–ב; ה,א; ו,ג",
+   "url": "https://www.sefaria.org/Mishnah_Tamid.3.1?lang=he",
+   "access": "נבדק – data/texts (ספריא), 10.12.2026 לילה לה"
+  },
+  {
+   "ref": "משנה יומא ב,א",
+   "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he",
+   "access": "נבדק – data/texts (ספריא)"
+  },
+  {
+   "ref": "בבלי יומא כג,א; כה,א",
+   "url": "https://www.sefaria.org/Yoma.25a?lang=he",
+   "access": "נבדק – data/texts (ספריא, William Davidson)"
+  },
+  {
+   "ref": "רש\"י יומא טו,ב; כח,א",
+   "url": "https://www.sefaria.org/Rashi_on_Yoma.28a?lang=he",
+   "access": "נבדק – data/texts (ספריא, Vilna)"
+  },
+  {
+   "ref": "ברטנורא שקלים ה,א",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.5.1?lang=he",
+   "access": "נבדק – data/texts (ספריא)"
+  },
+  {
+   "ref": "רמב\"ם כלי המקדש ז,א–ו; תמידין ומוספין ד,א–ו",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.1?lang=he",
+   "access": "נבדק – data/texts (ספריא, Torat Emet 363)"
+  },
+  {
+   "ref": "תפארת ישראל (יכין) תמיד ג,א; ה,א",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.1?lang=he",
+   "access": "נבדק – data/texts (ספריא, Vilna 1913)"
+  },
+  {
+   "ref": "תוספות יום טוב יומא ג,א (\"עמ\"ש ברפ\"ג דיומא\")",
+   "url": null,
+   "access": "לא נקרא – אין Tosafot_Yom_Tov_on_Mishnah_Yoma ב-data/texts (T-735)"
+  },
+  {
+   "ref": "זוהר – \"ממלכת הזוהר\"",
+   "url": null,
+   "access": "חיפוש (ממונה על הפייס; מתתיה בן שמואל; פקידא ממנא) – לא נמצא מאמר ענייני; segula ריק במכוון"
+  }
+ ],
+ "notes": [
+  "10.12.2026 לילה לה (סוכן ד): ערך חדש, תת-ערך של tamid_shel_shachar. בלי מספרים בתקציר (אין מידה). רשימת חמשה עשר הממונים: במשנה – שמות; ברמב\"ם – תפקידים (על הזמנים = גביני כרוז; על השומרים – לפי הרמב\"ם ז,ד איש הר הבית). ההתאמה בין הרשימות – לבודק."
+ ],
+ "status": "טיוטה",
+ "updated": "2026-12-10"
+}
