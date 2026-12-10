@@ -70,6 +70,14 @@ def check(img_path, probe=None):
     if probe.get('n_model') != 7: fail.append('במודל %s להבות מנורה, לא 7 (רמב"ם בית הבחירה ג,ז)' % probe.get('n_model'))
     for f in probe['flames']:
         r = dict(ner=f['ner'], dim_exp=bool(f['dim']), in_frame=f['in_frame'], visible=f['visible'])
+        # T-1030 (א) (סוכן א, לילה מז): lamps_state=found2 – "מצא שני נרות מזרחיים דולקים" (תמיד ו,א; ג,ט): רק העמומים (two) דולקים,
+        # חמשת האחרים כבים (מוסתרים ברינדור בכוונה). נר כבה שנראה דולק – כשל; עמום שלא נמדד (רחוק) – אזהרה בלבד.
+        off_exp = probe.get('lamps_state') == 'found2' and not f['dim']; r['off_exp'] = off_exp
+        if off_exp:
+            if f['in_frame'] and f['visible'] and f.get('bbox') and not f.get('hidden'):
+                sc = lambda b: [b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy]; w1 = _win(sc(f['bbox']), H, W)
+                if w1 and hot[w1[1]:w1[3], w1[0]:w1[2]].any(): fail.append('נר %d דולק, ולפי found2 צריך להיות כבה (תמיד ו,א)' % f['ner'])
+            r['state'] = 'כבוי (found2)'; rows.append(r); continue
         if f.get('hidden'): fail.append('נר %d מוסתר ברינדור (hide_render)' % f['ner'])
         if not (f['in_frame'] and f['visible'] and f.get('bbox')): rows.append(r); continue
         sc = lambda b: [b[0] * sx, b[1] * sy, b[2] * sx, b[3] * sy]
@@ -85,7 +93,9 @@ def check(img_path, probe=None):
         elif r['top'] < DIM_MAX: r['state'] = 'עמום'
         else: r['state'] = 'לא ברור'
         rows.append(r)
-        if r['state'] == 'כבוי':
+        if r['state'] == 'כבוי' and probe.get('lamps_state') == 'found2':
+            warn.append('נר %d (עמום לפי found2) לא נמדד דולק בפריים – רחוק/קטן' % f['ner'])
+        elif r['state'] == 'כבוי':
             fail.append('נר %d אינו דולק בפריים (שבעת נרותיה מעכבין – רמב"ם בית הבחירה ג,ז)' % f['ner'])
         elif r['state'] == 'עמום' and not r['dim_exp']:
             fail.append('נר %d עמום, ולפי lamps_state=%s צריך להיות מלא (יומא לג,א)' % (f['ner'], probe.get('lamps_state')))
@@ -96,7 +106,7 @@ def check(img_path, probe=None):
     vis = [r for r in rows if r.get('lit') is not None]
     out = dict(n_model=probe.get('n_model'), lamps_state=probe.get('lamps_state'),
                in_frame=sum(1 for f in probe['flames'] if f['in_frame']), visible=len(vis),
-               lit=sum(1 for r in vis if r['lit']), full=sum(1 for r in vis if r.get('state') == 'מלא'),
+               lit=sum(1 for r in vis if r.get('lit')), full=sum(1 for r in vis if r.get('state') == 'מלא'),
                dim=sum(1 for r in vis if r.get('state') == 'עמום'), measured=rows, fail=fail, warn=warn)
     if out['in_frame'] == 0:
         out['summary'] = 'מנורה: אינה בפריים (n_model=%s)' % out['n_model']; return out

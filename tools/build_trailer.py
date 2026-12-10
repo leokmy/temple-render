@@ -71,9 +71,14 @@ def seq_shot(k,x):
     # הפריימים מ---frames, נמתחים על כל אורך החלון (SD); LUT, גרעין ותמונת הכותרת כמו בשאר השוטים.
     nf=int(x.get('n',0)) or len([f for f in os.listdir(R) if f.startswith(x['seq'].split('%')[0]) and f.endswith('.jpg')])
     fr=nf/SD
+    # T-1042 (סוכן א, לילה מז): "caption" – כתובית משנה (BA Vilna Regular) בראש המסך, מ-"cap_at" (ברירת מחדל 0.3) עד SD-0.3
+    cap=[]
+    if x.get('caption'): cap_img(x['caption'],O+f'/c{k}_s.png'); cap=['-loop','1','-i',O+f'/c{k}_s.png']
+    ca=float(x.get('cap_at',0.3))
     fc=(f"[0:v]scale={W}:{H},fps={FPS},lut3d=file='{LUT}',noise=alls=5:allf=t,vignette=PI/5[v];"
-        f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay,format=yuv420p')
-    run(['ffmpeg','-nostdin','-v','error','-y','-framerate',f'{fr:.4f}','-i',f"{R}/{x['seq']}.jpg",'-loop','1','-i',O+f'/t{k}.png',
+        f'[1]format=rgba,fade=in:st=0.5:d=0.6:alpha=1,fade=out:st={SD-1.0}:d=0.6:alpha=1[t];[v][t]overlay'
+        +(f'[b];[2]format=rgba,fade=in:st={ca:.2f}:d=0.4:alpha=1,fade=out:st={SD-0.7:.2f}:d=0.4:alpha=1[c];[b][c]overlay' if cap else '')+',format=yuv420p')
+    run(['ffmpeg','-nostdin','-v','error','-y','-framerate',f'{fr:.4f}','-i',f"{R}/{x['seq']}.jpg",'-loop','1','-i',O+f'/t{k}.png',*cap,
          '-filter_complex',fc,'-t',str(SD),'-r',str(FPS),O+f'/n{k}.mp4'])
 LIVE={}; LIVE_REP=[]
 if A.live:
