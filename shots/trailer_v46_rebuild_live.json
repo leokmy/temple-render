@@ -1,0 +1,39 @@
+{
+ "note": "טריילר v46 – נבנה מעל v45 (סוכן א, לילה לח). חלון 5.5 בלבד: ראשי פספסין – השבכה לפני כותל הטרקלין (V65_pispasin_shevacha_e, T-788) ← לשונות הלהבה במדורת בית המוקד (V65_medura_lehavot_close, T-791) ← שתי הכיתות יוצאות באכסדרא של אבן (V65_achsadra_kitot_night, T-770). חלון 30.5 נשאר כמו v45 (תקריב הידיים V65_ochzim_yadayim_w עבר QA אך הטלה והידיים לא קריאים – T-789 נשאר פתוח). פריימים: ריצות 48469822721, 48472365924 (מודל v65).",
+ "depth_dir": "work/v46/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד – ראשי פספסין, המדורה, והכיתות באכסדרא",
+   "clips": [
+    {
+     "frame": "V65_pispasin_shevacha_e",
+     "move": "truck_right",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 461,
+     "protect": "",
+     "caption": "וראשי פספסין מבדילין בין קדש לחל · מידות א,ו"
+    },
+    {
+     "frame": "V65_medura_lehavot_close",
+     "move": "dolly_in",
+     "fx": "embers,firelight",
+     "w": 0.9,
+     "seed": 462,
+     "protect": "",
+     "caption": "במדורת בית המוקד · שבת א,יא"
+    },
+    {
+     "frame": "V65_achsadra_kitot_night",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 1.1,
+     "seed": 463,
+     "protect": "kohanim",
+     "caption": "באכסדראות של בנין · תמיד כח,ב"
+    }
+   ]
+  }
+ ]
+}
