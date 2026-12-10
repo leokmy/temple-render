@@ -945,4 +945,78 @@ if bpy.data.objects.get('taim_tzafon_v66') is not None:
         if _b: _bu.append((_nm,_hh))
     ok=not _bu; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'no small built object is buried inside another solid (ray test, T-812)',_bu,'| T-788 lesson (v64 shevacha inside beit ha-moked)')
+# --- v67 (סוכן א, לילה מ): התאים בדרום ובמערב, בית הורדת המים (T-830), המסבה וגגות התאים עד פתחה של עלייה (T-831), הטלה (T-833); M168–M171 ---
+if bpy.data.objects.get('taim_maarav_v67') is not None:
+    _sc=bpy.context.scene; _dg=bpy.context.evaluated_depsgraph_get(); _B='bayit__m_ffffff_0.00_0.60_tex'
+    def _r7(p,d,skip=('taim_','beit_horadat_hamayim_v67','gagot_hataim_v67','L_')):
+        p=Vector(p); d=Vector(d)
+        for _ in range(8):
+            r=_sc.ray_cast(_dg,p,d)
+            if not r[0]: return None,None
+            if r[4].name.startswith(skip) or r[4].hide_render: p=r[1]+d*1e-3; continue
+            return r[4].name,r[1]
+        return None,None
+    _L=(67.0-4.0)/5; _nc=0; _bad=[]
+    for _s,_z in ((0,24.0),(1,34.0),(2,44.0)):
+        for _i in range(5):
+            _xc=-131.0-_i*(_L+1)-_L/2; _n,_h=_r7((_xc,25.5,_z),(0,0,-1))
+            if _h is not None and abs(_h.z-(22.0+10*_s))<0.01: _nc+=1
+            else: _bad.append((_s,_i))
+    ok=_nc==15; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'fifteen cells in the south: five on five and five on them',_nc,_bad,'| Middot 4,3 "chamisha asar ba-darom"')
+    _w=[]
+    for _z in (26,36,46):
+        _n1,_h1=_r7((-137,25.5,_z),(0,-1,0)); _n2,_h2=_r7((-137,25.5,_z),(0,1,0)); _w.append((round(_h1.y,2) if _h1 else None,round(_h2.y,2) if _h2 else None))
+    ok=_w==[(23.0,28.0),(23.0,29.0),(23.0,30.0)]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'south cells: three stories 5/6/7 wide, cell wall face at y 23 (mirror of the north)',_w,'| Middot 4,4; Rambam BH 4,9 (M153-M155)')
+    _n,_h=_r7((-136,25.5,24),(0,1,0)); _n2,_h2=_r7((-119,26,24),(-1,0,0))
+    ok=_h is not None and abs(_h.y-28.0)<0.01 and _n2=='heichal_pishpash_S'; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'SE corner cell: no opening to the heichal, the south wicket stays closed',(round(_h.y,2) if _h else None,_n2),'| Middot 4,2 "lo nichnas bo adam me-olam"; 4,3 (five openings only in the NE corner)')
+    _o=bpy.data.objects['taim_maarav_v67']; _cells=[tuple(float(x) for x in c.split(':')[1].split('-')) + (int(c.split(':')[0][1:]),) for c in _o['cells'].split('; ')]
+    _ok=[]; _st=[0,0,0]
+    for _y0,_y1,_s in _cells:
+        _z=22.0+10*_s; _n,_h=_r7((-201.5,(_y0+_y1)/2,_z+2),(0,0,-1)); _n2,_h2=_r7((-201.5,(_y0+_y1)/2,_z+2),(0,0,1))
+        if _h is not None and _h2 is not None and abs(_h.z-_z)<0.01 and abs(_h2.z-_z-9)<0.01: _st[_s]+=1
+    ok=_st==[3,3,2]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'eight cells in the west: three on three and two on them',_st,'| Middot 4,3 "u-she-ba-maarav shlosha al gabei shlosha u-shnayim al gabeihem" (M169)')
+    _w=[]
+    for _s in range(3):
+        _y=[(a+b)/2 for a,b,s in _cells if s==_s][0]; _n,_h=_r7((-201.5,_y,22.0+10*_s+2),(1,0,0)); _n2,_h2=_r7((-201.5,_y,22.0+10*_s+2),(-1,0,0))
+        _w.append((round(_h2.x,2) if _h2 else None,round(_h.x,2) if _h else None))
+    ok=_w==[(-204.0,-199.0),(-204.0,-198.0),(-204.0,-197.0)]; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'west cells: 5/6/7 wide (rovad in the wall of the kodesh ha-kodashim), cell wall face at x -204 (6+6+5=17)',_w,'| Middot 4,4; 4,7 "kotel ha-heichal shesh ve-ha-ta shesh ve-kotel ha-ta chamesh"')
+    _n,_h=_r7((-190.0,64.5,24.0),(-1,0,0)); _n2,_h2=_r7((-190.0,25.5,24.0),(-1,0,0))
+    _n3,_h3=_r7((-201.0,64.5,24.0),(0,-1,0)); _n4,_h4=_r7((-201.0,25.5,24.0),(0,1,0))
+    ok=all(q is not None for q in (_h,_h2,_h3,_h4)) and abs(_h.x+204)<0.01 and abs(_h2.x+204)<0.01 and _h3.y<55 and _h4.y>35; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'the cells are one ring: the corner cells turn into the west row, with openings to the next cell',[round(q.x if i<2 else q.y,2) if q else None for i,q in enumerate((_h,_h2,_h3,_h4))],'| Middot 4,3 "echad la-ta min ha-yamin ve-echad la-ta min ha-smol" (M169)')
+    _n,_h=_r7((-160,16.5,30),(0,-1,0)); _n2,_h2=_r7((-160,16.5,30),(0,1,0)); _n3,_h3=_r7((-190,16.5,30),(0,0,-1)); _n4,_h4=_r7((-140,16.5,30),(0,0,-1)); _n5,_h5=_r7((-160,16.5,30),(0,0,1))
+    ok=_h and _h2 and abs(_h.y-15)<0.01 and abs(_h2.y-18)<0.01 and _h3 and _h4 and 22.0<=_h4.z<_h3.z<=22.61 and _h5 and abs(_h5.z-52)<0.4; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'beit horadat ha-mayim: 3 amot between the cell wall (18-23) and the outer wall (10-15), floor drains east (model M170)',[round(q,2) if q else None for q in ((_h.y if _h else 0),(_h2.y if _h2 else 0),(_h3.z if _h3 else 0),(_h4.z if _h4 else 0),(_h5.z if _h5 else 0))],'| Middot 4,7 "u-veit horadat ha-mayim shalosh amot" (M152)')
+    _n,_h=_r7((-202.5,50,56),(1,0,0)); _n2,_h2=_r7((-202.5,50,56),(-1,0,0)); _n3,_h3=_r7((-202.5,70,55.5),(0,-1,0)); _n4,_h4=_r7((-199.0,73.5,53.5),(0,-1,0))
+    _n5,_h5=_r7((-197.0,73.5,55.0),(-1,0,0))
+    ok=_h and _h2 and abs(_h.x+201)<0.01 and abs(_h2.x+204)<0.01 and _h3 and abs(_h3.y-23)<0.05 and _h5 and abs(_h5.x+204)<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'from the top of the mesiba (NW corner) over the cell roofs: turns south along all of the west (3 wide) to the south',[round(q,2) if q else None for q in ((_h.x if _h else 0),(_h2.x if _h2 else 0),(_h3.y if _h3 else 0),(_h5.x if _h5 else 0))],'| Middot 4,5 "higia la-maarav ve-hafach panav la-darom, halach kol pnei maarav ad she-higia la-darom"')
+    _n,_h=_r7((-196.0,24.5,57.0),(1,0,0)); _fl=[]
+    for _x in (-185.0,-172.0,-160.0):
+        _n2,_h2=_r7((_x,24.5,54.0+(_x+192.0)/34.0*13.0+3.0),(0,0,-1)); _fl.append(round(_h2.z,2) if _h2 else None)
+    _n3,_h3=_r7((-154.0,24.5,69.0),(0,1,0))
+    ok=_h is not None and _h.x>-190.0 and all(_fl) and _fl[0]<_fl[1]<_fl[2] and (_h3 is None or _h3.y>45.0); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'in the south he faces east and walks, rising, to the door of the aliyah - open to the south (sill at the aliyah floor z 67)',(round(_h.x,2) if _h else None,_fl,(_n3,round(_h3.y,2) if _h3 else None)),'| Middot 4,5 "hafach panav la-mizrach ... ad she-higia le-pitcha shel aliya, she-pitcha shel aliya patuach la-darom"; M161-M165 (M171)')
+    _ls=[o for o in bpy.data.objects if o.name.startswith('L_mesiba_v67_')]; _dk=[]
+    for o in _ls:
+        _n,_h=_r7(o.location,(0,0,-1)); _n2,_h2=_r7(o.location,(0,0,1))
+        if not (_h and _h2 and _h2.z-_h.z<=7.05 and o.data.energy>0): _dk.append(o.name)
+    ok=len(_ls)==7 and not _dk; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'seven dim warm lights inside the mesiba and the roof walk (none buried)',len(_ls),_dk,'| shot V66_mesiba_olah failed QA dark (night 39)')
+    _bu=[]
+    for _nm in ('heichal_ta_petach_v66','heichal_pishpash_N','heichal_pishpash_S','heichal_pishpash_N_frame','tale_tamid'):
+        _b,_hh=buried(bpy.data.objects[_nm],skip=('taim_','beit_horadat_hamayim_v67','gagot_hataim_v67','L_'))
+        if _b: _bu.append((_nm,_hh))
+    ok=not _bu; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'after the south/west cuts no small object is buried (ray test, T-812)',_bu,'| T-788 lesson')
+    _t=bpy.data.objects['tale_tamid']; _mn={m.name for m in _t.data.materials if m}
+    _red=[m.name for m in _t.data.materials if m and m.node_tree and 'Principled BSDF' in m.node_tree.nodes and (lambda c:c[0]>0.5 and c[0]>2*c[1] and c[0]>2*c[2])(m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)]
+    _fz=[(_t.matrix_world@v.co).z for v in _t.data.vertices]
+    ok=len(_t.data.vertices)>6000 and _mn=={'m_tale_wool','m_tale_hoof','m_tale_face'} and not _red and float(_t.get('hoof_gap_fore_hind',9))<0.35 and min(_fz)>=16.02-0.01 and max(_fz)-min(_fz)<0.85; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lamb (T-833): wool body, smooth face, thin legs, akud (fore and hind hooves together, no rope), lying on the floor, no red',len(_t.data.vertices),sorted(_mn),_t.get('hoof_gap_fore_hind'),round(min(_fz),2),round(max(_fz)-min(_fz),2),'| Tamid 4,1 "lo hayu koftin et ha-tale ela meakdin oto"; Michael: no blood')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
