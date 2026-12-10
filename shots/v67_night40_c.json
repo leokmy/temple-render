@@ -1,0 +1,82 @@
+[
+{
+"name": "V67_mesiba_olah_c",
+"loc": [
+-131.9,
+73.5,
+24.6
+],
+"target": [
+-165.0,
+73.5,
+37.0
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: המסבה עולה מקרן מזרחית צפונית מערבה, באור עמום (מידות ד,ה \"ומסבה היתה עולה מקרן מזרחית צפונית לקרן צפונית מערבית\"); רוחב 3 (מידות ד,ז) | _c: האור אינו משתקף בשיש (visible_glossy=False; בריצה 48486015330 – עיגולי אור)",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_mesiba_rosh_c",
+"loc": [
+-188.0,
+73.5,
+51.2
+],
+"target": [
+-203.0,
+66.0,
+54.6
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: ראש המסבה בקרן צפונית מערבית – היציאה לגגות התאים; \"הגיע למערב והפך פניו לדרום\" (מידות ד,ה) | _c: האור אינו משתקף בשיש (visible_glossy=False; בריצה 48486015330 – עיגולי אור)",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_gagot_maarav_c",
+"loc": [
+-202.5,
+73.0,
+56.6
+],
+"target": [
+-202.5,
+30.0,
+56.6
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: על גגות התאים שבמערב – \"הלך כל פני מערב עד שהוא מגיע לדרום\" (מידות ד,ה; M171) | _c: האור אינו משתקף בשיש (visible_glossy=False; בריצה 48486015330 – עיגולי אור)",
+"model_min": "v67",
+"depth": true
+},
+{
+"name": "V67_petach_aliya_c",
+"loc": [
+-199.0,
+24.5,
+58.6
+],
+"target": [
+-156.0,
+25.6,
+69.0
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v67 T-831: בדרום, פניו למזרח, עולה אל פתחה של עלייה – \"שפתחה של עלייה פתוח לדרום\" (מידות ד,ה) | _c: האור אינו משתקף בשיש (visible_glossy=False; בריצה 48486015330 – עיגולי אור)",
+"model_min": "v67",
+"depth": true
+}
+]

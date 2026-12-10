@@ -1005,9 +1005,9 @@ if bpy.data.objects.get('taim_maarav_v67') is not None:
     _ls=[o for o in bpy.data.objects if o.name.startswith('L_mesiba_v67_')]; _dk=[]
     for o in _ls:
         _n,_h=_r7(o.location,(0,0,-1)); _n2,_h2=_r7(o.location,(0,0,1))
-        if not (_h and _h2 and _h2.z-_h.z<=7.05 and o.data.energy>0): _dk.append(o.name)
+        if not (_h and _h2 and _h2.z-_h.z<=7.05 and o.data.energy>0 and not o.visible_glossy): _dk.append(o.name)
     ok=len(_ls)==11 and not _dk; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'eleven dim warm lights inside the mesiba and the roof walk (none buried)',len(_ls),_dk,'| shot V66_mesiba_olah failed QA dark (night 39)')
+    print(('PASS' if ok else 'FAIL'),'eleven dim warm lights inside the mesiba and the roof walk (none buried, not seen in the glossy marble)',len(_ls),_dk,'| shot V66_mesiba_olah failed QA dark (night 39)')
     _bu=[]
     for _nm in ('heichal_ta_petach_v66','heichal_pishpash_N','heichal_pishpash_S','heichal_pishpash_N_frame','tale_tamid'):
         _b,_hh=buried(bpy.data.objects[_nm],skip=('taim_','beit_horadat_hamayim_v67','gagot_hataim_v67','L_'))

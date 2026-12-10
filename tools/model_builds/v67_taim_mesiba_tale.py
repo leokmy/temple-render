@@ -216,6 +216,7 @@ LIGHTS += [(-202.5, 50.0, 57.2), (-175.0, 24.5, 64.5), (-202.5, 30.0, 57.6), (-1
 for k, p in enumerate(LIGHTS):   # 300W ורך (1.2) – בריצה 48484518185 השתקפויות חדות בכותלי השיש
     ld = D.lights.new('L_mesiba_v67_%d' % k, 'POINT'); ld.energy = 300.0; ld.color = (1.0, 0.74, 0.50); ld.shadow_soft_size = 1.2
     lo_ = D.objects.new('L_mesiba_v67_%d' % k, ld); lo_.location = p; sc.collection.objects.link(lo_)
+    lo_.visible_glossy = False   # בריצה 48486015330 נראו בשיש עיגולי אור (השתקפות המקור) – האור מאיר ואינו משתקף
 
 # ---- עצמי תווית (לא מרונדרים) לסיור ולערך taim ----
 def label(name, a, b, title, mid, src_, extra=None):
