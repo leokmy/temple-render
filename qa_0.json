@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V69_shulchan_zahav_karov_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 200.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 37.8,
+  "levels": 42,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

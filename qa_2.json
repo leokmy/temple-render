@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V69_shulchanot_ulam_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 140.2,
+  "clipped": 0.0,
+  "crushed": 0.21,
+  "std": 58.4,
+  "levels": 60,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

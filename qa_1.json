@@ -1,0 +1,31 @@
+[
+ {
+  "file": "V69_shulchan_shayish_karov_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 156.4,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 52.0,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": null,
+   "in_frame": 3,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 0/7 דולקים (3 בפריים, 0 גלויים; מלאים 0, עמומים 0; lamps_state=None) – מוסתרים: 1,2,3"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
