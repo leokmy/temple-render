@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V66_pishpash_ulam_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 118.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 28.1,
+  "levels": 37,
+  "black_corners": [],
+  "red_sat": 0.02,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V66_pishpash_ulam_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 13.4,
+  "clipped": 5.24,
+  "crushed": 94.76,
+  "std": 56.8,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (13)",
+   "פיקסלים שרופים 5.2%",
+   "פיקסלים שחורים 94.8%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
