@@ -1,0 +1,348 @@
+[
+ {
+  "name": "V70_lechem_hapanim_a",
+  "loc": [
+   -156.6,
+   47.2,
+   24.9
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   23.9
+  ],
+  "lens": 30,
+  "frame": 10801,
+  "exposure": -3.0,
+  "lamps_state": "7of7",
+  "interior": true,
+  "depth": true,
+  "model_min": "v70",
+  "station": "heichal",
+  "note": "v70 (סוכן א, לילה מג) T-912: שולחן הזהב ולחם הפנים כתיבה פרוצה – שתי מערכות של שש, קנים וסניפין; רמב\"ם תמידין ומוספין ה,ט; מנחות צד,ב | בדיקה מקומית 480×270: ‎-2 בהיר מדי – ‎-3"
+ },
+ {
+  "name": "V70_lechem_hapanim_karov",
+  "loc": [
+   -158.3,
+   49.6,
+   24.7
+  ],
+  "target": [
+   -161.0,
+   52.5,
+   24.2
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -3.0,
+  "lamps_state": "7of7",
+  "interior": true,
+  "depth": true,
+  "model_min": "v70",
+  "station": "heichal",
+  "note": "v70 (סוכן א, לילה מג) T-912: תקריב – החלה: תחתית ברוחב השולחן ושתי דפנות זקופות בקו שפתו, רוח באמצע; שלושה קנים בין חלה לחלה"
+ },
+ {
+  "name": "V70_kelim_kesef_a",
+  "loc": [
+   -87.4,
+   -4.6,
+   19.0
+  ],
+  "target": [
+   -83.0,
+   -1.4,
+   17.5
+  ],
+  "lens": 35,
+  "scene_time": "morning",
+  "depth": true,
+  "model_min": "v70",
+  "station": "kevesh",
+  "note": "v70 (סוכן א, לילה מג) T-918: שני השולחנות במערב הכבש – על של כסף כלי שרת (שקלים ו,ד): מזרקים, כוסות ובזיכים חלקים"
+ },
+ {
+  "name": "V70_kelim_kesef_karov",
+  "loc": [
+   -85.0,
+   -2.6,
+   18.3
+  ],
+  "target": [
+   -83.0,
+   -1.45,
+   17.55
+  ],
+  "lens": 45,
+  "scene_time": "morning",
+  "depth": true,
+  "model_min": "v70",
+  "station": "kevesh",
+  "note": "v70 (סוכן א, לילה מג) T-918: תקריב הכלים – כסף וזהב, ריקים, בלי דם"
+ },
+ {
+  "name": "V70_pesachter_layla",
+  "loc": [
+   -54.5,
+   -11.5,
+   17.6
+  ],
+  "target": [
+   -60.0,
+   -4.5,
+   16.9
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "depth": true,
+  "lights": true,
+  "model_min": "v70",
+  "station": "kevesh",
+  "note": "v70 (סוכן א, לילה מג) T-907: הפסכתר בלילה לאור המערכה – תמיד ה,ה; רמב\"ם תמידין ומוספין ב,יג | בדיקה מקומית: מצלמה קרובה ונמוכה יותר"
+ },
+ {
+  "name": "V51_menorah_5of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "5of7",
+  "station": "hatava5",
+  "model_min": "v70",
+  "note": "T-393 (v50): חמש נרות מוטבות ושתיים (3,4) עמומות – אחרי הטבת חמש וקודם לזריקת התמיד (יומא לג,א; תמיד ג,ט; ו,א); מנורה בקנים עגולים | טריילר v27 (לילה יט): רונדר מחדש מ-v51 | T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe",
+  "src_shot": "V50_menorah_5of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_menorah_7of7",
+  "loc": [
+   -157.2,
+   38.9,
+   25.6
+  ],
+  "target": [
+   -161.0,
+   37.5,
+   24.6
+  ],
+  "lens": 40,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "7of7",
+  "station": "hatava2",
+  "model_min": "v70",
+  "note": "T-393 (v50): שבע הנרות מוטבות – אחר הטבת שתי נרות (תמיד ו,א) | טריילר v27 (לילה יט): רונדר מחדש מ-v51 | T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe",
+  "src_shot": "V50_menorah_7of7",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "TF_15_hatava5_a",
+  "loc": [
+   -149.65,
+   37.5,
+   24.23
+  ],
+  "target": [
+   -158.65,
+   37.5,
+   23.63
+  ],
+  "lens": 24,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava5",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_15_hatava5_b",
+  "loc": [
+   -151.72,
+   40.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   37.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava5",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_22_hatava2_a",
+  "loc": [
+   -149.65,
+   38.5,
+   24.23
+  ],
+  "target": [
+   -158.65,
+   38.5,
+   23.63
+  ],
+  "lens": 24,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava2",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_22_hatava2_b",
+  "loc": [
+   -151.72,
+   41.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   38.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava2",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_21_hatava2_a",
+  "loc": [
+   -149.65,
+   38.5,
+   24.23
+  ],
+  "target": [
+   -158.65,
+   38.5,
+   23.63
+  ],
+  "lens": 24,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava2",
+  "src_list": "tamid_film_v1",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_21_hatava2_b",
+  "loc": [
+   -151.72,
+   41.73,
+   24.18
+  ],
+  "target": [
+   -158.65,
+   38.5,
+   23.63
+  ],
+  "lens": 28,
+  "frame": 10801,
+  "exposure": -2.0,
+  "lamps_state": "hatava2",
+  "src_list": "tamid_film_v1",
+  "depth": true,
+  "note": "T-925 (לילה מג): רינדור מחדש על v70 עם menorah_probe"
+ },
+ {
+  "name": "TF_04_kiyor1_a",
+  "loc": [
+   -82.77,
+   11.0,
+   21.0
+  ],
+  "target": [
+   -94.77,
+   11.0,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "src_list": "tamid_film_v1",
+  "exposure": 4.0,
+  "t377": "T-377: חשיפה 3.0 (היה 0 – בהירות 34 FAIL; מקומית 74)",
+  "note": " | T-430 (לילה כ): המצלמה מ-shots/v50_tamid_fix3.json (T-377 – עברה visual_qa בריצה 48251769283) הועתקה לרשימה הראשית | לילה מג: רינדור מחדש על v70 לחלונות 10.5/55.5 של טריילר v51",
+  "t430_v51": "לילה כא: v51 חשוך מדי (30/31) בחשיפה 3.0 – חשיפה 4.0",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_shir_hisht_gate",
+  "loc": [
+   -14.0,
+   45.0,
+   21.5
+  ],
+  "target": [
+   -60.0,
+   45.0,
+   16.0
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "model_min": "v51",
+  "station": "shir",
+  "lamps_state": "7of7",
+  "show": [
+   "yisrael_hisht_"
+  ],
+  "hide": [
+   "yisrael_am_"
+  ],
+  "src_shot": "V51_shir_hisht_gate",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51 | לילה מג: רינדור מחדש על v70 לחלונות 10.5/55.5 של טריילר v51",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ },
+ {
+  "name": "V51_ULAM_full_a",
+  "loc": [
+   -48,
+   12,
+   38
+  ],
+  "target": [
+   -108.4,
+   45,
+   42
+  ],
+  "lens": 28,
+  "frame": 9500,
+  "fix_T261": "v38: הוזזה דרומה – עמוד העשן הסתיר את מרכז הפריים (shot_audit 15)",
+  "src_shot": "V49_ULAM_full_a",
+  "model_min": "v51",
+  "note": "טריילר v27 (לילה יט): רונדר מחדש מ-v51 | לילה מג: רינדור מחדש על v70 לחלונות 10.5/55.5 של טריילר v51",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ]
+ }
+]

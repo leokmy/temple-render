@@ -1087,4 +1087,22 @@ if bpy.data.objects.get('pesachter_v69') is not None:
     _s=bb('shulchan_shayish_ulam_v69'); _z=bb('shulchan_zahav_ulam_v69')
     ok=not _bad and (_s[1][1]<=40.0)!=(_z[1][1]<=40.0); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-844: two tables inside the ulam at the door of the house, one of marble and one of gold, beside (not in) the heichal door',_bad,'| Menachot 11,7; Shekalim 6,4 "u-shnayim ba-ulam mi-bifnim al petach ha-bayit, echad shel shayish ve-echad shel zahav"')
+# --- v70 (סוכן א, לילה מג): לחם הפנים כתיבה פרוצה (T-912) וכלי השרת על שולחן הכסף (T-918) ---
+if bpy.context.scene.get('model_version') not in (None,) and bpy.data.objects.get('lechem_hapanim') is not None and bpy.data.objects['lechem_hapanim'].get('shape')=='teiva_prutza':
+    _lo=bpy.data.objects['lechem_hapanim']; _w=[_lo.matrix_world@v.co for v in _lo.data.vertices]; _t1,_t2=bb('shulchan__m_e0a82a_0.90_0.24_')
+    _zt=min(v.z for v in _w); _nv=int(_lo['verts_per_loaf']); _l0=_w[:_nv]; _H=max(v.z for v in _l0)-min(v.z for v in _l0)
+    # הדפנות זקופות בקו שפת השולחן: בגובה חצי הרום, הפני החוץ של החלה בדיוק בשפה הצפונית ובשפה הדרומית
+    _z0=min(v.z for v in _l0); _ws=[v.z-_z0 for v in _l0 if abs(v.y-_t1[1])<0.005]; _wn=[v.z-_z0 for v in _l0 if abs(v.y-_t2[1])<0.005]
+    _up=bool(_ws) and bool(_wn) and max(_ws)-min(_ws)>_H*0.5 and max(_wn)-min(_wn)>_H*0.5
+    # "רוח באמצע": במרכז החלה (y אמצע) אין חומר מעל התחתית (עובי < חצי הרום)
+    _cy=(_t1[1]+_t2[1])/2; _hollow=not [v for v in _l0 if abs(v.y-_cy)<0.3 and v.z-_z0>_H*0.5]
+    ok=_up and _hollow and abs(_zt-_t2[2]+0.033)<0.05 and islands('lechem_hapanim')==12; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-912 showbread as an open box (teiva prutza): flat base the width of the table, upright walls flush with its north and south edges, open in the middle',_up,_hollow,round(_H*24,2),'etzbaot | Menachot 94b (R. Chanina); Rashi there; Rambam Temidin 5,9 "kol challah mehen meruba\'at ... ve-yishaer bein shnei ha-ktzavot ruach ba-emtza"; data/decision_t894.md')
+    _k=bpy.data.objects['lechem_kanim']; _ky=bb('lechem_kanim'); _s=bb('lechem_snifin')
+    ok=int(_k.get('count',0))==28 and _ky[0][1]<_t1[1] and _ky[1][1]>_t2[1] and _s[0][1]<_t1[1] and _s[1][1]>_t2[1] and _s[1][2]>max(v.z for v in _w); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-912 kanim span the table north-south onto the snifin, snifin beside the table and above the top loaf',_k.get('count'),'| Rambam BH 3,13-15; Menachot 97a')
+if bpy.data.objects.get('kelim_al_shulchan_kesef') is not None and bpy.data.objects['kelim_al_shulchan_kesef'].get('T')=='T-918':
+    _o=bpy.data.objects['kelim_al_shulchan_kesef']; _mm=[m.name for m in _o.data.materials]; _used={p.material_index for p in _o.data.polygons}
+    ok=int(_o.get('vessels',0))>=6 and _mm[:1]==['silver_klei_sharet'] and 'gold' in _mm and _used=={0,1} and 'M147' in str(_o.get('measure_id','')); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-918 plain silver and gold vessels (mizrakim, kosot, bezichim) on the silver table west of the kevesh',_o.get('vessels'),_mm,'| Shekalim 6,4 "ve-al shel kesef klei sharet"; Rambam Temidin 6,1; Tiferet Yisrael Tamid 3,4')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
