@@ -230,7 +230,7 @@
   {
    "ref": "רמב\"ם תמידין ומוספין ה",
    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.5.1",
-   "access": "הלשון כפי שנרשמה ב-data/measures.json (נבדקה בסבב קודם); לא אומתה מחדש בסבב זה"
+   "access": "אומת מחדש מול data/texts (ספריא, Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings 5,9; The_Chosen_Temple 3,12) – verify_quote, לילה מא 10.12.2026 (T-817)"
   },
   {
    "ref": "ויקרא כד,ה–ז",
