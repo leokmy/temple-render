@@ -245,7 +245,11 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Tur,_Orach_Chayim.133', 'Tur,_Orach_Chayim.51',
           # T-945 (סוכן ג, לילה מד): רלב"ג על התורה, תרומה – "הקרנות" של לחם הפנים (כסף משנה תמידין ומוספין ה,ט); שמות שונים בספריא
           'Ralbag_on_Torah,_Exodus.25.30', 'Ralbag_on_Torah,_Exodus.25.29', 'Ralbag_on_Exodus.25.30', 'Ralbag_on_Exodus.25.29',
-          'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29', 'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30']
+          'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.29', 'Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30',
+          # T-1013 (סוכן ג, לילה מו): תמורה לד,א ("ושמו – בנחת"; כסף משנה תמידין ומוספין ב,טו), תוספתא יומא (כיפורים) פ"ב
+          # (בית גרמו ובית אבטינס – שמות שונים בספריא), רש"י ירמיהו לא,מ ("והדשן" – שפך הדשן)
+          'Temurah.34a', 'Rashi_on_Temurah.34a', 'Rashi_on_Jeremiah.31.40', 'Rashi_on_Jeremiah.31.39',
+          'Tosefta_Kippurim_(Lieberman).2', 'Tosefta_Kippurim.2', 'Tosefta_Yoma.2', 'Tosefta_Yoma_(Lieberman).2']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
