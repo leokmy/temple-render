@@ -3644,6 +3644,34 @@
    "site": "ספריא (data/texts)",
    "task": "T-839",
    "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts; נבדק לראשונה ב-T-819, לילה לט)"
+  },
+  "בית יוסף או\"ח מח": {
+   "quote": "מאחר שמצאו העולם שאביי סדר הסדר אליבא דאבא שאול משמע דס\"ל דהכי הלכתא ולכן לא רצו לשנות הסדר ההוא",
+   "url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim.48?lang=he",
+   "site": "ספריא – בית יוסף (data/texts/single_refs; Tur Orach Chaim, Vilna 1923, Public Domain)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
+  },
+  "רש\"י דברי הימים ב ד,ט": {
+   "quote": "והעזרה הגדולה. זו עזרת ישראל",
+   "url": "https://www.sefaria.org/Rashi_on_II_Chronicles.4.9?lang=he",
+   "site": "ספריא – רש\"י על דברי הימים (data/texts/single_refs)",
+   "task": "T-838",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
+  },
+  "מצודת דוד יחזקאל מ,מב": {
+   "quote": "השולחנות היו מאבני גזית וזהו על כי האבן מקרר ושומר הבשר מן הסרחון",
+   "url": "https://www.sefaria.org/Metzudat_David_on_Ezekiel.40.42?lang=he",
+   "site": "ספריא – מצודת דוד (data/texts/single_refs)",
+   "task": "T-862",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
+  },
+  "רש\"י יחזקאל מ,מב": {
+   "quote": "עליהם מניחין הסכינין והמזרקות שמקבלין בהן את הדם, שיהיו מוכנים לשוחטים שם קדשי קדשים בצפון",
+   "url": "https://www.sefaria.org/Rashi_on_Ezekiel.40.42?lang=he",
+   "site": "ספריא – רש\"י על יחזקאל (data/texts)",
+   "task": "T-862",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
