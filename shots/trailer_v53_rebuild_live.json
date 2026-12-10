@@ -1,0 +1,140 @@
+{
+ "note": "טריילר v53 – נבנה מעל v52 (סוכן א, לילה מה). חלון 10.5 – הכיור בלילה (T-967). חלון 30.5 – קול שער הגדול (T-991). חלון 40.5 – הגפן של זהב (T-966). חלון 55.5 – הפסכתר בלי המון (T-968) ועמוד העשן בלילה (T-967). פריימים: ריצות 48530126358, 48531846762, 48531924109 (v72; ws4 נכשל ב-visual_qa – פינה שחורה – ולא נכנס) ופריימי v52.",
+ "depth_dir": "work/v53/frames",
+ "shots": [
+  {
+   "t0": 10.5,
+   "note": "v53 (T-967): הכיור בלילה אמיתי – TF_04_kiyor1_a_ws2 (v72, world_scale 1.0, חשיפה 2.0; ההמון מוסתר T-968) ← K11 ← K02 (תמונות GPT מתיקייה 04, עומק heuristic)",
+   "clips": [
+    {
+     "frame": "TF_04_kiyor1_a_ws2",
+     "move": "orbit_left",
+     "fx": "dust,shake",
+     "w": 0.9,
+     "seed": 21,
+     "protect": "kohanim"
+    },
+    {
+     "image": "work/gpt/K11_trumat_hadeshen.png",
+     "depth": "heuristic",
+     "move": "crane_up",
+     "fx": "fire,embers,firelight",
+     "w": 1.0,
+     "seed": 22,
+     "protect": "kohanim",
+     "note": "לילה כד: smoke_column נטה 2.13° (>2°) – FAIL; בתמונה כבר יש עשן, לכן אש וגצים בלבד",
+     "firelight_src_max": 1,
+     "firelight_note": "תמיד א,ד \"מהלך לאור המערכה\" – מקור אור אחד בלבד"
+    },
+    {
+     "image": "work/gpt/K02_mizbeach.png",
+     "depth": "heuristic",
+     "move": "crane_up",
+     "fx": "fire,embers,smoke_column,firelight",
+     "w": 1.3,
+     "seed": 23,
+     "protect": "kohanim"
+    }
+   ]
+  },
+  {
+   "t0": 30.5,
+   "note": "v53 (T-991): קול שער הגדול (tools/gate_sound.py) מתחילת קליף הפשפש עד סוף החלון – ההלם לפני סוף החלון; כתובית הטלה: \"לא היה שוחט השוחט עד ששומע קול שער הגדול שנפתח\" (תמיד ג,ז; אומת ב-data/narration_trailer_v51.json). השחיטה אינה מוצגת.",
+   "clips": [
+    {
+     "frame": "V70_kelim_kesef_karov",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 0.8,
+     "seed": 521,
+     "protect": "",
+     "caption": "ועל של כסף כלי שרת · שקלים ו,ד"
+    },
+    {
+     "frame": "V66_pishpash_ulam_b",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.4,
+     "seed": 472,
+     "protect": "kohanim",
+     "caption": "ופתח את הפשפש · תמיד ג,ז",
+     "sfx": "gate_gadol"
+    },
+    {
+     "frame": "V67_tale_karov_b",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.8,
+     "seed": 481,
+     "protect": "",
+     "caption": "לא היה שוחט השוחט עד ששומע קול שער הגדול שנפתח · תמיד ג,ז"
+    }
+   ]
+  },
+  {
+   "t0": 40.5,
+   "note": "v53 (T-966): + הגפן של זהב הצפופה בזהב מרוקע (v72) כקליף ראשון; השאר כמו v52",
+   "clips": [
+    {
+     "frame": "V72_gefen_karov",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.0,
+     "seed": 531,
+     "protect": "",
+     "caption": "וגפן של זהב היתה עומדת על פתחו של היכל · מידות ג,ח"
+    },
+    {
+     "frame": "V68_ulam_shalshelot",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.9,
+     "seed": 492,
+     "protect": "",
+     "caption": "ושרשרות של זהב היו קבועות בתקרת האולם · מידות ג,ח"
+    },
+    {
+     "frame": "V69_shulchanot_ulam_b",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.0,
+     "seed": 501,
+     "protect": "",
+     "caption": "אחד של שיש ואחד של זהב · שקלים ו,ד"
+    },
+    {
+     "frame": "V71_lechem_hapanim_a",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.2,
+     "seed": 511,
+     "protect": "",
+     "caption": "כמין תיבה פרוצה · מנחות צד,ב"
+    }
+   ]
+  },
+  {
+   "t0": 55.5,
+   "note": "v53 (T-968, T-967): הפסכתר בלילה בלי המון ישראל בעזרה (hide_at_night) ← עמוד העשן בלילה אמיתי (v72)",
+   "clips": [
+    {
+     "frame": "V72_pesachter_layla_g",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 0.9,
+     "seed": 551,
+     "protect": "kohanim",
+     "caption": "ופסכתר היתה כלי גדול מחזקת לתך · תמיד ה,ה"
+    },
+    {
+     "frame": "V60_ashan_wide_night_ws3",
+     "move": "crane_up",
+     "fx": "dust,firelight",
+     "w": 1.1,
+     "seed": 553,
+     "protect": "kohanim"
+    }
+   ]
+  }
+ ]
+}
