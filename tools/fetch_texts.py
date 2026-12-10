@@ -35,9 +35,12 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Bartenura_on_Mishnah_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Yoma', 'Bartenura_on_Mishnah_Yoma',
          'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement', 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
          # T-755 / T-758 (סוכן ג, לילה לו): תוי"ט על אבות (עשרה ניסים); תפארת ישראל על מידות (נוסח הצפון והדרום בלשכות) ועל יומא
-         'Tosafot_Yom_Tov_on_Pirkei_Avot', 'Yachin_on_Mishnah_Middot', 'Boaz_on_Mishnah_Middot', 'Yachin_on_Mishnah_Yoma']
+         'Tosafot_Yom_Tov_on_Pirkei_Avot', 'Yachin_on_Mishnah_Middot', 'Boaz_on_Mishnah_Middot', 'Yachin_on_Mishnah_Yoma',
+         # T-779 (סוכן ד, לילה לז): שמחת בית השואבה – רמב"ם הלכות שופר וסוכה ולולב (ח,יב–טו) ומפרשי משנה סוכה
+         'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Bartenura_on_Mishnah_Sukkah', 'Tosafot_Yom_Tov_on_Mishnah_Sukkah', 'Rambam_on_Mishnah_Sukkah', 'Yachin_on_Mishnah_Sukkah']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Tosafot_Yom_Tov_on_Pirkei_Avot': ['Tosafot_Yom_Tov_on_Pirkei_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Avot'],
+ALIAS = {'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav': ['Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Mishneh_Torah,_Shofar,_Sukkah,_and_Lulav'],
+         'Tosafot_Yom_Tov_on_Pirkei_Avot': ['Tosafot_Yom_Tov_on_Pirkei_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Avot'],
          'Bartenura_on_Mishnah_Avot': ['Bartenura_on_Pirkei_Avot', 'Bartenura_on_Mishnah_Avot'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': ['Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
                                                                           'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement'],
