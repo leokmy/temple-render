@@ -336,6 +336,11 @@ def parshan_refs(ref, quote, texts):
     if extra and base and base[0][0] in BIBLE.values():
         bk = [k for k, v in BIBLE.items() if v == base[0][0]][0]
         base = base + parse_ref(bk + ' ' + extra[0], texts)
+    # T-758 (סוכן ג, לילה לו): "פירוש המשניות לרמב"ם, מידות ה" – פרק שלם בלי מספר משנה ← כל הפרק אצל המפרש
+    if not base:
+        m = re.search(r'(?<![א-ת])(?P<book>' + _alts(set(MISHNAH)) + r')\s+(?P<c>' + NUM + r')(?![א-ת,])\s*(?:$|[;)\]])', r.strip())
+        if m and gem(m.group('c')):
+            base = [(MISHNAH[m.group('book')], 'chapters', [(str(gem(m.group('c'))), None)], m.group(0).strip())]
     out = []
     for file, kind, locs, label in base or []:
         if file in BIBLE.values() or kind == 'dafs':
@@ -432,11 +437,43 @@ def verify_parshan(quote, ref, texts, quote_from=''):
 
 
 
+# T-755 (סוכן ג, לילה לו): מראי מקום שאין להם ספר מלא ב-data/texts אבל יש להם דף/סימן ב-single_refs.json
+# (טור אורח חיים מח ← Tur,_Orach_Chayim.48; עירובין מו,ב ← Eruvin.46b; בבא בתרא ג,ב ← Bava_Batra.3b)
+SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra'}
+RX_TUR = re.compile(r'טור\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
+RX_SDAF = re.compile(r'(?<![א-ת])(?P<book>' + '|'.join(SINGLE_BOOKS) + r')\s+(?P<d>' + NUM + r')\s*,\s*(?P<a>[אב])(?![א-ת])')
+
+
+def single_target(ref, texts):
+    r = norm_ref_text(ref or '')
+    m = RX_TUR.search(r)
+    if m and gem(m.group('s')):
+        return f"Tur,_Orach_Chayim.{gem(m.group('s'))}"
+    m = RX_SDAF.search(r)
+    if m and gem(m.group('d')):
+        return f"{SINGLE_BOOKS[m.group('book')]}.{gem(m.group('d'))}{'a' if m.group('a') == 'א' else 'b'}"
+    return None
+
+
+def verify_single(quote, sref, texts):
+    e = texts.get('single_refs', {}).get(sref)
+    if not e or not e.get('he'):
+        return {'status': 'אין טקסט', 'books': [sref]}
+    q = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', quote)
+    pieces = [p for p in re.split(r'\s*(?:…|\.\.\.)\s*|\s+[-–—]\s+', q) if norm(p)]
+    res = [check_piece(p, flat(e['he']), []) for p in pieces]
+    st = max((x[0] for x in res), key=RANK.index) if res else 'ריק'
+    return {'status': st, 'sefaria': sref, 'url': SEFARIA_URL.format(sref), 'version': e.get('version'), 'matched_ref': sref}
+
+
 def verify(quote, ref, texts, quote_from=''):
     targets = parse_ref(ref, texts)
     if targets == 'פרשן':
         return verify_parshan(quote, ref, texts, quote_from)
     if not targets:
+        sr = single_target(ref, texts)
+        if sr:
+            return sr if isinstance(sr, dict) else verify_single(quote, sr, texts)
         return {'status': 'אין מראה מקום מזוהה'}
     have = [tg for tg in targets if tg[0] in texts]
     if not have:
