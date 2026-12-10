@@ -237,6 +237,10 @@
   {
    "title": "הכתות והאבוקות",
    "entry_id": "kitot"
+  },
+  {
+   "title": "ביקור ארבעה ימים – שני פירושי רש\"י",
+   "entry_id": "bikur_hatamid"
   }
  ],
  "related": [
@@ -247,7 +251,8 @@
   "kitot",
   "tamid_shel_shachar",
   "payis",
-  "zman_hatamid"
+  "zman_hatamid",
+  "bikur_hatamid"
  ],
  "sources_checked": [
   {

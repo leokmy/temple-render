@@ -197,6 +197,10 @@
    "title": "לחם הפנים – מצה",
    "text": "לחם הפנים נאפה מצה, בדפוס, בערב שבת.",
    "ref": "מנחות יא,א–ב"
+  },
+  {
+   "title": "לחם הפנים – צורת החלה, הקנים והסניפים",
+   "entry_id": "lechem_hapanim"
   }
  ],
  "related": [
@@ -204,7 +208,8 @@
   "mizbach_hazahav",
   "heichal",
   "parochet",
-  "shulchanot_haulam"
+  "shulchanot_haulam",
+  "lechem_hapanim"
  ],
  "sources_checked": [
   {

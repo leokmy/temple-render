@@ -248,6 +248,10 @@
   {
    "title": "הפשט העור והניתוח",
    "entry_id": "nituach_hatamid"
+  },
+  {
+   "title": "ביקור התמיד – ארבעה ימים",
+   "entry_id": "bikur_hatamid"
   }
  ],
  "related": [
@@ -259,7 +263,8 @@
   "shechitat_hatamid",
   "nituach_hatamid",
   "kitot",
-  "seder_haavoda_rambam"
+  "seder_haavoda_rambam",
+  "bikur_hatamid"
  ],
  "sources_checked": [
   {
