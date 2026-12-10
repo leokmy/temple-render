@@ -1,0 +1,28 @@
+[
+ {
+  "file": "T900_ta_el_heichal.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 113.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 29.0,
+  "levels": 45,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "fail": [],
+   "warn": [
+    "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+   ],
+   "summary": "מנורה: לא נבדק"
+  },
+  "fail": [],
+  "warn": [
+   "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+  ],
+  "ok": true
+ }
+]

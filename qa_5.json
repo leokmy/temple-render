@@ -1,0 +1,65 @@
+[
+ {
+  "file": "T900_heichal_el_ta_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 115.2,
+  "clipped": 0.01,
+  "crushed": 0.1,
+  "std": 56.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "menorah": {
+   "fail": [],
+   "warn": [
+    "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+   ],
+   "summary": "מנורה: לא נבדק"
+  },
+  "fail": [],
+  "warn": [
+   "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+  ],
+  "ok": true
+ },
+ {
+  "file": "T900_heichal_el_ta_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 8.6,
+  "clipped": 3.37,
+  "crushed": 96.63,
+  "std": 46.0,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "menorah": {
+   "fail": [],
+   "warn": [
+    "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+   ],
+   "summary": "מנורה: לא נבדק"
+  },
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (9)",
+   "פיקסלים שרופים 3.4%",
+   "פיקסלים שחורים 96.6%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [
+   "שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)"
+  ],
+  "ok": false
+ }
+]
