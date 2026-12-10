@@ -58,6 +58,9 @@ POLE_MOD_GAIN = 0.8 # T-807: אבוקות נייחות – רק ההבהוב מ�
 DOUBLE_MIN = 0.05   # T-807: צל "נראה" ממקור אחד – עוצמה מרבית מעל זה
 DOUBLE_SEP_DEG = 25.0  # T-807: שני צלים נחשבים נפרדים רק אם כיווניהם (על הרצפה) רחוקים זה מזה ביותר מזה
 GAIT_TOL = 0.25     # FAIL: התדר השלט של אורך הצל רחוק מקצב הצעד (או מחציו – הטלטול הצדדי) ביותר מזה (הרץ)
+# T-827 (הממציא, לילה לט) – הצל נוטה עם הלהבה המצוירת
+FLAME_N = 48        # דגימות לסטטיסטיקה של הלהבה המצוירת (נרמול הנטייה וההבהוב)
+FLAME_CORR_MIN = 0.6  # FAIL: מתאם בין נטיית הצל לבין תזוזת קצה הלהבה שנמדדה בפלט – נמוך מזה
 
 
 def fire_base(fm):
@@ -70,8 +73,9 @@ def fire_base(fm):
     return x, y
 
 
-def figures(boxes, kmask, shape):
-    """לכל דמות: מסכה (רכה) בתוך התיבה, כפות הרגליים (cx, y1), גובה."""
+def figures(boxes, kmask, shape, kind='kohen'):
+    """לכל דמות: מסכה (רכה) בתוך התיבה, כפות הרגליים (cx, y1), גובה. kind – 'kohen' או 'other' (T-825: דמות שאינה
+    כהן – הטלה – מטילה צל בלבד: בלי נשימה, בלי הקפאה, ואינה נושאת אבוקה ואינה קנה מידה לגובה האבוקה)."""
     H, W = shape[:2]
     out = []
     for (x0, y0, x1, y1) in boxes:
@@ -85,14 +89,28 @@ def figures(boxes, kmask, shape):
             cv2.ellipse(m, ((x0 + x1) // 2, (y0 + y1) // 2), ((x1 - x0) // 2, (y1 - y0) // 2), 0, 0, 360, 1.0, -1)
         ys, xs = np.nonzero(m[max(y1 - max(3, (y1 - y0) // 12), y0):y1] > 0.5)
         fx = float(xs.mean()) if len(xs) else 0.5 * (x0 + x1)
-        out.append(dict(m=m, feet=(fx, float(y1 - 1)), h=float(y1 - y0), box=(x0, y0, x1, y1)))
+        out.append(dict(m=m, feet=(fx, float(y1 - 1)), h=float(y1 - y0), box=(x0, y0, x1, y1), kind=kind))
     return out
 
 
-def setup(boxes, kmask, fm, shape, amp=1.0):
-    """הכנה (פעם אחת לשוט): כיוון הצל לכל דמות. מחזיר dict או None אם אין אש/דמויות."""
+def all_figures(boxes, kmask, shape, extra=None):
+    """T-825: הכהנים ואחריהם הדמויות הנוספות (extra = (תיבות, מסכה) – הטלה). סדר האינדקסים: הכהנים קודם."""
+    figs = figures(boxes, kmask, shape) if boxes else []
+    if extra and extra[0]:
+        figs += figures(extra[0], extra[1], shape, kind='other')
+    return figs
+
+
+def kohanim_of(figs):
+    """הכהנים בלבד (קנה המידה לגובה האבוקה ולנושא); אם אין – כל הדמויות."""
+    k = [g for g in figs if g.get('kind', 'kohen') == 'kohen']
+    return k or figs
+
+
+def setup(boxes, kmask, fm, shape, amp=1.0, extra=None):
+    """הכנה (פעם אחת לשוט): כיוון הצל לכל דמות. מחזיר dict או None אם אין אש/דמויות. extra (T-825) – דמויות נוספות."""
     fb = fire_base(fm)
-    figs = figures(boxes, kmask, shape)
+    figs = all_figures(boxes, kmask, shape, extra)
     if fb is None or not figs: return None
     H, W = shape[:2]
     for g in figs:
@@ -236,12 +254,12 @@ def shadow_dir(st):
 # הנקודה שמתחת לאבוקה – כפות רגלי הנושא (התיבה הקרובה אופקית שהאבוקה בגובהה או מעל ראשה); בלי נושא – TORCH_HOLD.
 # הנושא עצמו: אם האבוקה כמעט מעליו – בלי צל (אין כיוון), אחרת צל קצר לצד השני.
 
-def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0, floors=None):
+def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0, floors=None, extra=None):
     """gait_hz – מספר, או רשימה לכל אבוקה (שתי הכיתות יכולות ללכת בקצב שונה).
     floors (T-807) – רשימה לכל אבוקה: y (פיקסלים) של נקודת הרצפה שמתחתיה (בסיס המוט), או None לאבוקה ביד. אבוקה עם
     floor אינה ביד אף אחד (אין נושא), גובהה נמדד מבסיס המוט, והיא מאירה עד POLE_REACH."""
     """הכנה לשוט עם אבוקות נעות. torch_fn(ts) → רשימת (x, y) בפיקסלי המקור לכל אבוקה (למשל torch_at של כל מסלול)."""
-    figs = figures(boxes, kmask, shape)
+    figs = all_figures(boxes, kmask, shape, extra)      # T-825: extra – דמויות שאינן כהנים (צל בלבד)
     if not figs or torch_fn is None: return None
     pts0 = torch_fn(0.0)
     if not pts0: return None
@@ -260,13 +278,14 @@ def setup_torch(boxes, kmask, shape, torch_fn, amp=1.0, gait_hz=0.0, floors=None
             st['carrier'][li] = None; continue
         best, bd = None, 1e9
         for gi, g in enumerate(figs):
+            if g.get('kind') == 'other': continue        # T-825: הטלה אינו נושא אבוקה
             x0, y0, x1, y1 = g['box']
             if not (y0 - 0.6 * g['h'] <= y <= y1): continue
             d = max(0.0, x0 - x, x - x1)
             if d <= 0.35 * (x1 - x0) and d < bd: best, bd = gi, d
         st['carrier'][li] = best
     st['carrier_dir'] = {}
-    hs = [g['h'] for g in figs]
+    hs = [g['h'] for g in kohanim_of(figs)]
     st['h_med'] = float(np.median(hs))
     # האורך הגאומטרי הממוצע (לרוויה) – מדגימות לאורך שנייה של הליכה
     acc = {}
@@ -288,20 +307,72 @@ def torch_lights(st, ts, seed=1, raw_only=False):
         ci = st['carrier'].get(li)
         fls = st.get('floors') or []; fl = fls[li] if li < len(fls) else None
         if fl is not None:                    # T-807: בסיס המוט – גובה האבוקה בגבהי הדמות שעומדת באותו עומק (רגליה הקרובות ל-fl)
-            gref = min(st['figs'], key=lambda g_: abs(g_['feet'][1] - fl))
-            fy = float(fl); hl = (fy - y) / max(gref['h'], 1.0)
+            gref = min(kohanim_of(st['figs']), key=lambda g_: abs(g_['feet'][1] - fl))   # T-825: קנה המידה – כהן, לא הטלה
+            fy = float(fl); href = max(gref['h'], 1.0); hl = (fy - y) / href
         elif ci is not None:
-            fy = st['figs'][ci]['feet'][1]; hl = (fy - y) / st['figs'][ci]['h']
+            fy = st['figs'][ci]['feet'][1]; href = st['figs'][ci]['h']; hl = (fy - y) / href
         else:
-            fy = y + TORCH_HOLD * st.get('h_med', 100.0); hl = TORCH_HOLD
-        lt = dict(i=li, x=float(x), y=float(y), floor_y=float(fy), hl=float(hl), carrier=ci, flick=0.0, sway=0.0,
-                  reach=POLE_REACH if fl is not None else TORCH_REACH, pole=fl is not None)
+            href = st.get('h_med', 100.0); fy = y + TORCH_HOLD * href; hl = TORCH_HOLD
+        lt = dict(i=li, x=float(x), y=float(y), floor_y=float(fy), hl=float(hl), href=float(href), carrier=ci, flick=0.0, sway=0.0,
+                  reach=POLE_REACH if fl is not None else TORCH_REACH, pole=fl is not None, src='gen')
         if not raw_only:
-            import still_to_motion as S
-            f, j = S.firelight_flicker(ts, 11 + li, seed)
-            lt['flick'] = float(np.clip(f, -1, 1)); lt['sway'] = float(2 * j - 1)
+            ob = flame_obs(st, ts, li)
+            if ob is not None:                # T-827: ההבהוב והנטייה – מן הלהבה המצוירת עצמה
+                lt['flick'], lt['sway'], dxp = ob; lt['x'] += dxp; lt['src'] = 'drawn'
+            else:
+                import still_to_motion as S
+                f, j = S.firelight_flicker(ts, 11 + li, seed)
+                lt['flick'] = float(np.clip(f, -1, 1)); lt['sway'] = float(2 * j - 1)
         out.append(lt)
     return out
+
+
+# ---------------------------------------------------------------- T-827 (הממציא, לילה לט): הצל נוטה עם הלהבה המצוירת
+# באבוקות על מוטות הלהבה שבתמונה מהבהבת (fx fire – שדה רעש שמכפיל את בהירות הלהבה), אבל הצל קיבל את ההבהוב והנטייה
+# ממחולל נפרד (firelight_flicker(ts, 11+i)) – כך שהלהבה נטתה ימינה והצל נטה לפעמים לכיוון אחר. כאן st['flame_fn'](ts)
+# מחזיר לכל אבוקה (dx, I): תזוזת מרכז הכובד של אור הלהבה (פיקסלי מקור, + ימינה) ועוצמתה היחסית – כפי שה-fire יצייר אותה
+# בפריים הזה. ההבהוב (flick) והנטייה (sway) מנורמלים לפי FLAME_N דגימות לאורך השוט (ממוצע 0, סטיית תקן כמו במחולל),
+# והאבוקה עצמה זזה ב-dx – הצל נוטה הרחק מן הלהבה באותו רגע (גאומטריה, לא סיבוב שרירותי).
+
+def attach_flame(st, flame_fn, dur, n=FLAME_N):
+    """מחבר מדידת להבה (T-827). flame_fn(ts) → רשימה לכל אבוקה: (dx, I) או None (לא נמצאה להבה מצוירת – מחולל).
+    מחזיר רשימת מקורות לכל אבוקה: 'drawn' / 'gen'."""
+    if st is None or flame_fn is None: return None
+    samp = [flame_fn(dur * (k + 0.5) / n) for k in range(n)]
+    L = len(samp[0]) if samp else 0
+    stats = {}
+    for li in range(L):
+        ser = [s_[li] for s_ in samp if s_ and s_[li] is not None]
+        if len(ser) < n // 2: continue
+        dx = np.array([a for a, _ in ser]); I = np.array([b for _, b in ser])
+        if dx.std() < 1e-4 and I.std() < 1e-4: continue
+        stats[li] = dict(dx_m=float(dx.mean()), dx_s=float(max(dx.std(), 1e-4)), I_m=float(I.mean()), I_s=float(max(I.std(), 1e-4)))
+    st['flame_fn'] = flame_fn; st['flame_stats'] = stats; st['flame_cache'] = {}
+    st['mean'] = None                       # הצל הממוצע מחושב מחדש עם ההבהוב החדש
+    return ['drawn' if li in stats else 'gen' for li in range(L)]
+
+
+def flame_obs(st, ts, li):
+    """(flick, sway, dx_px) לאבוקה li ברגע ts מן הלהבה המצוירת, או None."""
+    fn = st.get('flame_fn'); stt = (st.get('flame_stats') or {}).get(li)
+    if fn is None or stt is None: return None
+    c = st['flame_cache']; key = round(float(ts), 5)
+    if key not in c:
+        if len(c) > 4096: c.clear()
+        c[key] = fn(ts)
+    ob = c[key][li] if c[key] and li < len(c[key]) else None
+    if ob is None: return None
+    dx, I = ob
+    sway = float(np.clip((dx - stt['dx_m']) / (2.0 * stt['dx_s']), -1, 1))     # ±2σ → ±1 (כמו 2j−1 של המחולל)
+    flick = float(np.clip((I - stt['I_m']) / (2.5 * stt['I_s']), -1, 1))
+    return flick, sway, float(dx - stt['dx_m'])
+
+
+def flame_corr(a, b):
+    """מתאם פירסון (None כשאחת הסדרות קבועה)."""
+    a = np.asarray(a, np.float64); b = np.asarray(b, np.float64)
+    if len(a) < 6 or a.std() < 1e-9 or b.std() < 1e-9: return None
+    return float(np.corrcoef(a, b)[0, 1])
 
 
 def _torch_raw(st, g, lt):
@@ -322,7 +393,10 @@ def _torch_raw(st, g, lt):
             D = TORCH_CARRIER_MIN * g['h']; vx, vy = cd[lt['i']][0] * D, cd[lt['i']][1] * D
     if D < 1e-6: return 0.0, 0.0, 0.0, 0.0
     dn = D / max(g['h'], 1.0)                         # מרחק "בגבהי אדם"
-    raw = dn / max(lt['hl'] - 1.0, 0.08)              # ≈ D/(Hl−h)
+    hl = lt['hl']
+    if g.get('kind') == 'other' and lt.get('href'):   # T-825: גובה האבוקה בגבהי הטלה (נמוך – האבוקה "גבוהה" יחסית אליו)
+        hl = lt['hl'] * lt['href'] / max(g['h'], 1.0)
+    raw = dn / max(hl - 1.0, 0.08)                    # ≈ D/(Hl−h)
     strength = float(np.clip(2.0 - 2.0 * (D / W) / lt.get('reach', TORCH_REACH), 0.0, 1.0))   # מלא עד חצי הטווח, ואפס בקצהו
     return vx / D, vy / D, raw, strength
 
@@ -357,6 +431,11 @@ def away_cos(st, ts, seed=1):
         if ns < 1e-6 or na < 1e-6: continue
         worst = min(worst, (sx * ax + sy * ay) / (ns * na)); n += 1
     return worst, n
+
+
+def other_figs(st):
+    """T-825: אינדקסי הדמויות שאינן כהנים (לדוח)."""
+    return [gi for gi, g in enumerate(st['figs']) if g.get('kind') == 'other']
 
 
 def double_shadows(st, ts, seed=1):
