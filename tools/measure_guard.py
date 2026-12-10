@@ -1078,12 +1078,12 @@ if bpy.data.objects.get('pesachter_v69') is not None:
     ok=abs(_vol-1.125)/1.125<0.02 and abs(_lo[2]-16.0)<0.01 and _clr and _ch is not None and int(_ch.get('links',0))>=30 and _p.get('measure_id')=='M173'; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-891 pesachter: round vessel holding a letech (15 se\'a = 1.125 cubic amot, M173), on the azara floor beside the foot of the kevesh, two chains',round(_vol,3),[round(v,2) for v in _lo+_hi],_ch and _ch.get('links'),'| Tamid 5,5 "kli gadol machazeket letech u-shtei sharsherot hayu bah"; Rambam Temidin 2,13')
     _bad=[]
-    for _n,_mat in (('shulchan_shayish_ulam_v69','shayish'),('shulchan_zahav_ulam_v69','gold')):
+    for _n,_mat in (('shulchan_shayish_ulam_v69','shayish'),('shulchan_zahav_ulam_v69','zahav')):
         _o=bpy.data.objects.get(_n)
         if _o is None: _bad.append(_n+':missing'); continue
         _a,_b=bb(_n); _mm=[m.name for m in _o.data.materials]
         if not (-125.0<=_a[0] and _b[0]<=-114.0 and abs(_a[2]-22.0)<0.01 and (_b[1]<=40.0 or _a[1]>=50.0) and abs(_b[2]-23.5)<0.01): _bad.append(_n+':place')
-        if not any(_mat in m for m in _mm): _bad.append(_n+':mat'+str(_mm))
+        if not any(_mat in m or (_mat=='zahav' and m=='gold') for m in _mm): _bad.append(_n+':mat'+str(_mm))
     _s=bb('shulchan_shayish_ulam_v69'); _z=bb('shulchan_zahav_ulam_v69')
     ok=not _bad and (_s[1][1]<=40.0)!=(_z[1][1]<=40.0); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'T-844: two tables inside the ulam at the door of the house, one of marble and one of gold, beside (not in) the heichal door',_bad,'| Menachot 11,7; Shekalim 6,4 "u-shnayim ba-ulam mi-bifnim al petach ha-bayit, echad shel shayish ve-echad shel zahav"')

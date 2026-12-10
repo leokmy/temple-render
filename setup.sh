@@ -30,6 +30,18 @@ cp -n "$REPO"/assets/tex/* "$WORK/tex/" 2>/dev/null || true
 xz -dkc "$REPO/models/temple_current.blend.xz" > "$WORK/model.blend"
 python3 -I "$REPO/tools/relink_tex.py" "$WORK/model.blend" "$WORK/tex" 2>&1 | grep relinked
 rm -f "$WORK/model.blend1"
+# T-903 (סוכן א, לילה מב): הגרסה הפרוסה = models/VERSION, וגם = ה-VERSION שב-origin/main (בלילה מב נפרס v53 מצ'קאאוט ישן
+# בזמן שבמאגר כבר היה v68). אי-התאמה – עצירה: להריץ git pull ואז setup.sh שוב.
+MV=$(python3 -I - "$WORK/model.blend" <<'EOF' 2>/dev/null | grep '^MV=' | cut -d= -f2
+import sys, bpy
+bpy.ops.wm.open_mainfile(filepath=sys.argv[-1]); print('MV=%s' % bpy.context.scene.get('model_version', '?'))
+EOF
+)
+FV=$(cat "$REPO/models/VERSION" 2>/dev/null | tr -d '[:space:]')
+RV=$(cd "$REPO" && git fetch -q origin main 2>/dev/null && git show origin/main:models/VERSION 2>/dev/null | tr -d '[:space:]')
+echo "גרסת המודל: פרוס $MV, models/VERSION $FV, origin/main ${RV:-?}"
+if [ -n "$MV" ] && [ "$MV" != "$FV" ]; then echo "T-903: המודל הפרוס ($MV) אינו models/VERSION ($FV)"; exit 1; fi
+if [ -n "$RV" ] && [ "$RV" != "$FV" ]; then echo "T-903: הצ'קאאוט ישן – models/VERSION $FV, ב-origin/main $RV. הרץ git pull ואז setup.sh שוב"; exit 1; fi
 
 # 4. תאימות לסקריפטים הישנים (r0xx.py, trailer*.py) שמצפים ל-/home/claude/proto
 if [ -w /home/claude ] 2>/dev/null || [ "$(id -u)" = 0 ]; then
