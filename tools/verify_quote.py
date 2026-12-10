@@ -36,7 +36,8 @@ def gem(w):
 
 
 # שם עברי ← (קובץ משנה/ספר, קובץ גמרא)
-MISHNAH = {'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומא': 'Mishnah_Yoma', 'זבחים': 'Mishnah_Zevachim',
+MISHNAH = {'בבא קמא': 'Mishnah_Bava_Kamma',   # T-797 (לילה לח): בבא קמא ז,ז – אין מגדלין תרנגולים בירושלים
+           'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומא': 'Mishnah_Yoma', 'זבחים': 'Mishnah_Zevachim',
            'מנחות': 'Mishnah_Menachot', 'ערכין': 'Mishnah_Arakhin', 'סוכה': 'Mishnah_Sukkah', 'שקלים': 'Mishnah_Shekalim',
            'אבות': 'Pirkei_Avot', 'כלים': 'Mishnah_Kelim', 'מגילה': 'Mishnah_Megillah', 'ברכות': 'Mishnah_Berakhot',
            'פסחים': 'Mishnah_Pesachim', 'סוטה': 'Mishnah_Sotah', 'עדויות': 'Mishnah_Eduyot', 'ראש השנה': 'Mishnah_Rosh_Hashanah',
@@ -46,9 +47,10 @@ TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מ
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
           'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah',
           'סנהדרין': 'Sanhedrin',   # T-623 (לילה ל)
-          'כריתות': 'Keritot'}      # T-795 (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
+          'כריתות': 'Keritot',      # T-795
+          'יבמות': 'Yevamot'}       # T-797 (לילה לח): תוספות יבמות ז,ב – שער נקנור (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
 # T-795: מסכתות שאין להן קובץ משנה ב-data/texts – "ו,א"/"ו,ב" שלהן הוא תמיד דף ועמוד בבבלי
-DAF_ONLY = {'כריתות'}
+DAF_ONLY = {'כריתות', 'יבמות'}
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
@@ -116,6 +118,25 @@ def sifrei_targets(r):
     return out, RX_SIFREI.sub(sub, r)
 
 
+# T-797 (סוכן ג, לילה לח): ירושלמי (פרק,הלכה) ומדרש רבה (פרשה,סימן) – לפני ניתוח המשנה, אחרת "ירושלמי סוכה ה,א" נקרא כמשנה סוכה ה,א
+YERUSHALMI = {'סוכה': 'Jerusalem_Talmud_Sukkah'}
+MIDRASH = {'בראשית רבה': 'Bereshit_Rabbah'}
+RX_YER = re.compile(r'(?:ירושלמי|תלמוד ירושלמי)\s+(?P<book>' + _alts(YERUSHALMI) + r')\s+(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
+RX_MID = re.compile(r'(?P<book>' + _alts(MIDRASH) + r')\s+(?:פרשה\s+)?(?P<c>' + NUM + r')\s*[,:]\s*(?P<a>' + NUM + r')')
+
+
+def yer_midrash_targets(r):
+    out = []
+    def sub(m, table):
+        c, a = gem(m.group('c')), gem(m.group('a'))
+        if c and a:
+            out.append((table[m.group('book')], 'chapters', [(str(c), a)], m.group(0).strip()))
+        return ' '
+    r = RX_YER.sub(lambda m: sub(m, YERUSHALMI), r)
+    r = RX_MID.sub(lambda m: sub(m, MIDRASH), r)
+    return out, r
+
+
 def parse_ref(ref, texts, allow_comment=False):
     """רשימת יעדים [(file, kind, locs, label)] – kind: chapters/dafs; locs: רשימת (chapter_key, index|None)."""
     if not ref:
@@ -126,6 +147,11 @@ def parse_ref(ref, texts, allow_comment=False):
         if sif:
             rest = parse_ref(r, texts, allow_comment) if r.strip(' ;,') else []
             return sif + (rest if isinstance(rest, list) else [])
+    if 'ירושלמי' in r or any(k in r for k in MIDRASH):
+        ym, r = yer_midrash_targets(r)
+        if ym:
+            rest = parse_ref(r, texts, allow_comment) if r.strip(' ;,()') else []
+            return ym + (rest if isinstance(rest, list) else [])
     if COMMENT.search(r) and not allow_comment:
         return 'פרשן'
     if allow_comment:

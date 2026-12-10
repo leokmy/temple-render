@@ -5,12 +5,15 @@
   "Arakhin",
   "Avodah_Zarah",
   "Bartenura_on_Mishnah_Avot",
+  "Bartenura_on_Mishnah_Menachot",
   "Bartenura_on_Mishnah_Middot",
   "Bartenura_on_Mishnah_Shekalim",
   "Bartenura_on_Mishnah_Sukkah",
   "Bartenura_on_Mishnah_Tamid",
   "Bartenura_on_Mishnah_Yoma",
+  "Bartenura_on_Mishnah_Zevachim",
   "Berakhot",
+  "Bereshit_Rabbah",
   "Boaz_on_Mishnah_Middot",
   "Boaz_on_Mishnah_Tamid",
   "Chagigah",
@@ -27,6 +30,7 @@
   "I_Samuel",
   "Isaiah",
   "Jeremiah",
+  "Jerusalem_Talmud_Sukkah",
   "Job",
   "Joel",
   "Keritot",
@@ -43,6 +47,7 @@
   "Menachot",
   "Mishnah_Arakhin",
   "Mishnah_Avodah_Zarah",
+  "Mishnah_Bava_Kamma",
   "Mishnah_Bekhorot",
   "Mishnah_Berakhot",
   "Mishnah_Chagigah",
@@ -65,6 +70,8 @@
   "Mishnah_Tamid",
   "Mishnah_Yoma",
   "Mishnah_Zevachim",
+  "Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+  "Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure",
   "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Mishneh_Torah,_Disqualified_Offerings",
   "Mishneh_Torah,_Entering_the_Sanctuary",
@@ -85,6 +92,7 @@
   "Rambam_on_Mishnah_Sukkah",
   "Rambam_on_Mishnah_Tamid",
   "Ramban_on_Exodus",
+  "Rashi_on_Arakhin",
   "Rashi_on_Exodus",
   "Rashi_on_Menachot",
   "Rashi_on_Numbers",
@@ -103,13 +111,16 @@
   "Tosafot_Yom_Tov_on_Mishnah_Tamid",
   "Tosafot_Yom_Tov_on_Mishnah_Yoma",
   "Tosafot_Yom_Tov_on_Pirkei_Avot",
+  "Tosafot_on_Arakhin",
   "Tosafot_on_Sukkah",
+  "Tosafot_on_Yevamot",
   "Tosafot_on_Yoma",
   "Yachin_on_Mishnah_Middot",
   "Yachin_on_Mishnah_Shekalim",
   "Yachin_on_Mishnah_Sukkah",
   "Yachin_on_Mishnah_Tamid",
   "Yachin_on_Mishnah_Yoma",
+  "Yevamot",
   "Yoma",
   "Zevachim",
   "single_diag",
@@ -118,7 +129,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1339,
+  "אומת": 1351,
   "אומת (כתיב)": 134,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 16,
@@ -127,7 +138,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 166,
+  "אומת": 169,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 7,
   "זוהר – ממלכת הזוהר": 16,
@@ -137,7 +148,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 905,
+   "אומת": 908,
    "אומת (כתיב)": 75,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 16,
@@ -145,7 +156,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 434,
+   "אומת": 443,
    "אומת (כתיב)": 59,
    "דומה (שינויי נוסח)": 2,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -4854,6 +4865,19 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "עבודת יום הכיפורים ד,א"
+   }
+  },
+  {
+   "file": "entries/ezrat_nashim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "ירושלמי סוכה ה,א; בראשית רבה ע,ח",
+   "quote": "למה נקרא שמה בית שואבה. שמשם שואבים רוח הקודש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Sukkah.5.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah.5.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי סוכה ה,א"
    }
   },
   {
@@ -10065,6 +10089,19 @@
    }
   },
   {
+   "file": "entries/minchat_chavitin.json",
+   "path": "chain/16/quote_short",
+   "ref": "מעשה הקרבנות יג,ב–ד",
+   "quote": "ובולל הסלת בשמן וחולטה ברותחין. ולש מכל חצי עשרון שש חלות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.13.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.13.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות יג,ב–ד"
+   }
+  },
+  {
    "file": "entries/mizbach_hazahav.json",
    "path": "chain/1/quote_short",
    "ref": "כלים יז,י",
@@ -11735,6 +11772,19 @@
     "url": "https://www.sefaria.org/Leviticus.14.11?lang=he",
     "version": "Miqra according to the Masorah",
     "matched_ref": "ויקרא יד,יא"
+   }
+  },
+  {
+   "file": "entries/shaar_nikanor.json",
+   "path": "chain/7/quote_short",
+   "ref": "פסחים פה,ב",
+   "quote": "מפני מה לא נתקדשה שער נקנור? מפני שמצורעין עומדין שם ומכניסין בהונות ידם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.85b",
+    "url": "https://www.sefaria.org/Pesachim.85b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פה,ב"
    }
   },
   {
@@ -19443,7 +19493,7 @@
    "file": "data/lashon_verified.json",
    "path": "refs/סוכה נ,ב/quote",
    "ref": "סוכה נ,ב",
-   "quote": "עיקר שירה בכלי, ועבודה היא, ודוחה את השבת",
+   "quote": "מאן דתני שואבה לא משתבש, דכתיב: ״ושאבתם מים בששון״",
    "result": {
     "status": "אומת",
     "sefaria": "Sukkah.50b",
@@ -21127,6 +21177,126 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם תמידין ומוספין ו,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פסחים פה,ב/quote",
+   "ref": "פסחים פה,ב",
+   "quote": "מפני מה לא נתקדשה שער נקנור? מפני שמצורעין עומדין שם ומכניסין בהונות ידם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.85b",
+    "url": "https://www.sefaria.org/Pesachim.85b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פה,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יבמות ז,ב/quote",
+   "ref": "תוספות יבמות ז,ב",
+   "quote": "שכל השערים נתקדשו חוץ משערי נקנור ששם מצורע עומד ומכניס ידיו לבהונות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yevamot.7b",
+    "url": "https://www.sefaria.org/Tosafot_on_Yevamot.7b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוטה א,ה/quote",
+   "ref": "סוטה א,ה",
+   "quote": "מעלין אותה לשער המזרח שעל פתח שער נקנור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.1.5",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.1.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוטה א,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/בבא קמא ז,ז/quote",
+   "ref": "בבא קמא ז,ז",
+   "quote": "אין מגדלין תרנגולים בירושלים, מפני הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Bava_Kamma.7.7",
+    "url": "https://www.sefaria.org/Mishnah_Bava_Kamma.7.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "בבא קמא ז,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י ערכין י,ב/quote",
+   "ref": "רש\"י ערכין י,ב",
+   "quote": "מגריפה - שבה גורפין את דשן המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Arakhin.10b",
+    "url": "https://www.sefaria.org/Rashi_on_Arakhin.10b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות ערכין י,ב/quote",
+   "ref": "תוספות ערכין י,ב",
+   "quote": "שני מיני מגריפות היו אחת לדשן ואחת של שיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Arakhin.10b",
+    "url": "https://www.sefaria.org/Tosafot_on_Arakhin.10b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ירושלמי סוכה ה,א/quote",
+   "ref": "ירושלמי סוכה ה,א",
+   "quote": "למה נקרא שמה בית שואבה. שמשם שואבים רוח הקודש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Sukkah.5.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah.5.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי סוכה ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/בראשית רבה ע,ח/quote",
+   "ref": "בראשית רבה ע,ח",
+   "quote": "למה היו קוראים אותו בית השואבה, שמשם היו שואבים רוח הקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bereshit_Rabbah.70.8",
+    "url": "https://www.sefaria.org/Bereshit_Rabbah.70.8?lang=he",
+    "version": "Midrash Rabbah -- TE",
+    "matched_ref": "בראשית רבה ע,ח"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם מעשה הקרבנות יג,ב/quote",
+   "ref": "רמב\"ם מעשה הקרבנות יג,ב",
+   "quote": "ובולל הסלת בשמן וחולטה ברותחין. ולש מכל חצי עשרון שש חלות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.13.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.13.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות יג,ב"
    }
   }
  ]

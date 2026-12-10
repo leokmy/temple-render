@@ -85,6 +85,14 @@ def test_keritot_daf_only():
     assert v.verify('אחד עשר סממנין נאמרו לו למשה בסיני', 'כריתות ו,ב', T)['status'] == 'אומת'
 
 
+def test_yerushalmi_and_midrash():
+    # T-797 (לילה לח): "ירושלמי סוכה ה,א" – פרק ה הלכה א בירושלמי, לא משנה סוכה ה,א; "בראשית רבה ע,ח" – פרשה ע סימן ח
+    assert v.parse_ref('ירושלמי סוכה ה,א', {})[0][:3] == ('Jerusalem_Talmud_Sukkah', 'chapters', [('5', 1)])
+    r = v.parse_ref('ירושלמי סוכה ה,א; בראשית רבה ע,ח', {})
+    assert [x[0] for x in r] == ['Jerusalem_Talmud_Sukkah', 'Bereshit_Rabbah'] and r[1][2] == [('70', 8)]
+    assert v.parse_ref('סוכה ה,א', {})[0][0] == 'Mishnah_Sukkah'
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

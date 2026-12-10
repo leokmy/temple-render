@@ -2440,16 +2440,11 @@
    "note": "\"מגריפה היתה במקדש\" – בסוף י,ב (רבא בר שילא אמר רב מתנה אמר שמואל); עשרה הנקבים ו\"גוזמא\" (רב נחמן בר יצחק) – ביא,א. שני הקצוות אומתו."
   },
   "סוכה נ,ב": {
-   "quote": "עיקר שירה בכלי, ועבודה היא, ודוחה את השבת",
+   "quote": "מאן דתני שואבה לא משתבש, דכתיב: ״ושאבתם מים בששון״",
    "url": "https://www.sefaria.org/Sukkah.50b?lang=he",
-   "site": "ספריא – גמרא (data/texts)",
-   "sefaria_check": {
-    "status": "אומת",
-    "version": "William Davidson Edition - Vocalized Aramaic",
-    "on": "9.12.2026 (verify_quote, לילה כט)"
-   },
-   "task": "T-594 (סוכן ג, לילה כט)",
-   "verified_on": "2026-12-09 (לילה כט)"
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
   },
   "סוכה נא,א": {
    "quote": "דמאן דאמר עבדים היו, קסבר: עיקר שירה בפה. ומאן דאמר לוים היו, קסבר: עיקר שירה בכלי",
@@ -3485,6 +3480,69 @@
   "רמב\"ם תמידין ומוספין ו,א (לילה לח)": {
    "quote": "ומשקין את התמיד מים וזה שזכה בשחיטתו מושכו לבית המטבחים",
    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "פסחים פה,ב": {
+   "quote": "מפני מה לא נתקדשה שער נקנור? מפני שמצורעין עומדין שם ומכניסין בהונות ידם",
+   "url": "https://www.sefaria.org/Pesachim.85b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "תוספות יבמות ז,ב": {
+   "quote": "שכל השערים נתקדשו חוץ משערי נקנור ששם מצורע עומד ומכניס ידיו לבהונות",
+   "url": "https://www.sefaria.org/Tosafot_on_Yevamot.7b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "סוטה א,ה": {
+   "quote": "מעלין אותה לשער המזרח שעל פתח שער נקנור",
+   "url": "https://www.sefaria.org/Mishnah_Sotah.1.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "בבא קמא ז,ז": {
+   "quote": "אין מגדלין תרנגולים בירושלים, מפני הקדשים",
+   "url": "https://www.sefaria.org/Mishnah_Bava_Kamma.7.7?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רש\"י ערכין י,ב": {
+   "quote": "מגריפה - שבה גורפין את דשן המזבח",
+   "url": "https://www.sefaria.org/Rashi_on_Arakhin.10b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "תוספות ערכין י,ב": {
+   "quote": "שני מיני מגריפות היו אחת לדשן ואחת של שיר",
+   "url": "https://www.sefaria.org/Tosafot_on_Arakhin.10b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "ירושלמי סוכה ה,א": {
+   "quote": "למה נקרא שמה בית שואבה. שמשם שואבים רוח הקודש",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah.5.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "בראשית רבה ע,ח": {
+   "quote": "למה היו קוראים אותו בית השואבה, שמשם היו שואבים רוח הקדש",
+   "url": "https://www.sefaria.org/Bereshit_Rabbah.70.8?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-797 – המשך \"לא אומת\"",
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+  },
+  "רמב\"ם מעשה הקרבנות יג,ב": {
+   "quote": "ובולל הסלת בשמן וחולטה ברותחין. ולש מכל חצי עשרון שש חלות",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.13.2?lang=he",
    "site": "ספריא (data/texts)",
    "task": "T-797 – המשך \"לא אומת\"",
    "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
