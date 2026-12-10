@@ -1,0 +1,52 @@
+[
+ {
+  "name": "V60_ashan_wide_night_ws3",
+  "loc": [
+   -32,
+   42,
+   52
+  ],
+  "target": [
+   -66,
+   37,
+   34
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v72 (סוכן א, לילה מה) T-967: עמוד העשן בלילה אמיתי – סבב ג: ws/ws2 נראו כיום (בהירות 91) – world_scale 0.3, חשיפה -1.0",
+  "world_scale": 0.3,
+  "exposure": -1.0,
+  "model_min": "v72"
+ },
+ {
+  "name": "V60_ashan_wide_night_ws4",
+  "loc": [
+   -32,
+   42,
+   52
+  ],
+  "target": [
+   -66,
+   37,
+   34
+  ],
+  "lens": 32,
+  "scene_time": "night",
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v72 (סוכן א, לילה מה) T-967: עמוד העשן בלילה אמיתי – סבב ג: ws/ws2 נראו כיום (בהירות 91) – world_scale 0.3, חשיפה -2.0",
+  "world_scale": 0.3,
+  "exposure": -2.0,
+  "model_min": "v72"
+ }
+]
