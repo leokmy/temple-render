@@ -1,0 +1,24 @@
+[
+ {
+  "file": "V62_medura_wide.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.6,
+  "clipped": 0.0,
+  "crushed": 1.34,
+  "std": 60.3,
+  "levels": 64,
+  "black_corners": [
+   "tl",
+   "bl"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פינה שחורה: tl,bl"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

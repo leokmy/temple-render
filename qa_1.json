@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V62_medura_lehavot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 121.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 43.5,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
