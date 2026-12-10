@@ -1,0 +1,46 @@
+[
+ {
+  "file": "V63_ochzim_nw_low.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 78.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.5,
+  "levels": 49,
+  "black_corners": [],
+  "red_sat": 0.08,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V63_ochzim_nw_low_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 89.3,
+  "clipped": 35.04,
+  "crushed": 64.96,
+  "std": 121.7,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "פיקסלים שרופים 35.0%",
+   "פיקסלים שחורים 65.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

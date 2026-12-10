@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V63_mesiba_petach.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 66.6,
+  "clipped": 0.01,
+  "crushed": 0.27,
+  "std": 57.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
