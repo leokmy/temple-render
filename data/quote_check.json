@@ -152,29 +152,29 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1938,
+  "אומת": 1968,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
-  "זוהר – ממלכת הזוהר": 24,
+  "זוהר – ממלכת הזוהר": 25,
   "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 391,
+  "אומת": 398,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
-  "זוהר – ממלכת הזוהר": 24,
+  "זוהר – ממלכת הזוהר": 25,
   "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1289,
+   "אומת": 1319,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
-   "זוהר – ממלכת הזוהר": 24,
+   "זוהר – ממלכת הזוהר": 25,
    "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
@@ -16922,6 +16922,416 @@
     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.15?lang=he",
     "version": "Torat Emet 363",
     "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, שמיני, מאמר ו, פסקה ה (לט.)",
+   "quote": "וְיָרְתִין לֵיוָאֵי לִסְטַר שְׂמָאלָא, וְקַיְימֵי לְזַמְּרָא לְאַרְמָא קָלָא, וְקַיְימֵי בְּדִינָא",
+   "result": {
+    "status": "זוהר – ממלכת הזוהר",
+    "note": "לא בספריא; מקושר לממלכת הזוהר (quote_from/url) – נבדק שם",
+    "zohar_check": {
+     "status": "לא נבדק"
+    }
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/0/quote_short",
+   "ref": "דברים יח,ז",
+   "quote": "ככל אחיו הלוים העמדים שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Deuteronomy.18.7",
+    "url": "https://www.sefaria.org/Deuteronomy.18.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברים יח,ז"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/1/quote_short",
+   "ref": "דברי הימים ב כט,כח",
+   "quote": "וכל הקהל משתחוים והשיר משורר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "II_Chronicles.29.28",
+    "url": "https://www.sefaria.org/II_Chronicles.29.28?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים ב כט,כח"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/2/quote_short",
+   "ref": "ערכין ב,ג",
+   "quote": "אין פוחתין משני נבלין ולא מוסיפין על ששה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.3",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ג"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/3/quote_short",
+   "ref": "ערכין ב,ד",
+   "quote": "ועבדי הכהנים היו, דברי רבי מאיר. רבי יוסי אומר, משפחות בית הפגרים ובית צפריא ומאמאום היו משיאין לכהנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.4",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ד"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/4/quote_short",
+   "ref": "ערכין ב,ד",
+   "quote": "רבי חנניא בן אנטיגנוס אומר, לוים היו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.4",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ד"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/5/quote_short",
+   "ref": "ערכין ב,ה",
+   "quote": "אין פוחתין מתשעה כנורות, ומוסיפין עד לעולם. והצלצל לבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ה"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/6/quote_short",
+   "ref": "ערכין ב,ו",
+   "quote": "אין פוחתין משנים עשר לוים עומדים על הדוכן, ומוסיפין עד לעולם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ו"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/7/quote_short",
+   "ref": "ערכין ב,ו",
+   "quote": "ולא היו אומרים בנבל וכנור אלא בפה, כדי לתן תבל בנעימה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ו"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/8/quote_short",
+   "ref": "ערכין ב,ו",
+   "quote": "אין עולין למנין, ואין עומדים על הדוכן, אלא בארץ היו עומדין, וראשיהן מבין רגלי הלוים, וצוערי הלוים היו נקראין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.6",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ו"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/9/quote_short",
+   "ref": "תמיד ז,ג",
+   "quote": "והקיש בן ארזא בצלצל, ודברו הלוים בשיר. הגיעו לפרק, תקעו, והשתחוו העם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/10/quote_short",
+   "ref": "ערכין יא,א",
+   "quote": "מנין לעיקר שירה מן התורה? שנאמר: ״ושרת בשם ה׳ אלהיו״, איזהו שירות שבשם? הוי אומר: זה שירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.11a",
+    "url": "https://www.sefaria.org/Arakhin.11a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יא,א"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/11/quote_short",
+   "ref": "ערכין יא,א",
+   "quote": "מנין שאין אומרים שירה אלא על היין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.11a",
+    "url": "https://www.sefaria.org/Arakhin.11a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יא,א"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/12/quote_short",
+   "ref": "ערכין יא,א",
+   "quote": "לעולם קסבר: עיקר שירה בפה, והכא במעלין מדוכן ליוחסין ולמעשרות קמיפלגי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.11a",
+    "url": "https://www.sefaria.org/Arakhin.11a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יא,א"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/13/quote_short",
+   "ref": "ערכין יא,א",
+   "quote": "השיר מעכב את הקרבן, דברי רבי מאיר; וחכמים אומרים: אינו מעכב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.11a",
+    "url": "https://www.sefaria.org/Arakhin.11a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יא,א"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/14/quote_short",
+   "ref": "ערכין יג,ב",
+   "quote": "כנגד תשעה כנורות … נבלים וצלצל אחד, שנאמר: ״הוא ובניו ואחיו שנים עשר״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.13b",
+    "url": "https://www.sefaria.org/Arakhin.13b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יג,ב"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/15/quote_short",
+   "ref": "ערכין יג,ב",
+   "quote": "כיון דהני קטין קלייהו, והני עב קלייהו, הני מקטטי והני לא מקטטי, קרי להו ״צערי״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Arakhin.13b",
+    "url": "https://www.sefaria.org/Arakhin.13b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "ערכין יג,ב"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/16/quote_short",
+   "ref": "רש\"י ערכין יג,ב",
+   "quote": "אז נכנסים לוים קטנים לשורר עמהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Arakhin.13b",
+    "url": "https://www.sefaria.org/Rashi_on_Arakhin.13b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/17/quote_short",
+   "ref": "רש\"י ערכין יג,ב",
+   "quote": "דלא מנו אותן לוים למנין שנים עשר לוים הצריכין לדוכן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Arakhin.13b",
+    "url": "https://www.sefaria.org/Rashi_on_Arakhin.13b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/18/quote_short",
+   "ref": "תוספות ערכין יג,ב",
+   "quote": "שנים לנבלים וט' כינורות וצלצל הרי י\"ב ושתי חצוצרות כהנים תוקעים בהן ולא לוים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Arakhin.13b",
+    "url": "https://www.sefaria.org/Tosafot_on_Arakhin.13b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/19/quote_short",
+   "ref": "תוספות ערכין יא,א",
+   "quote": "שיר מעכב את הקרבן היינו ניסוך שאם אין שירה אין ניסוך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Arakhin.11a",
+    "url": "https://www.sefaria.org/Tosafot_on_Arakhin.11a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/20/quote_short",
+   "ref": "פירוש המשניות ערכין ב,ד",
+   "quote": "והכל מודים שהשיר אין אומרים אותן אלא לוים ואין מחלוקת אלא במנגנים על השיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Arakhin.2.4",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Arakhin.2.4?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/21/quote_short",
+   "ref": "פירוש המשניות ערכין ב,ו",
+   "quote": "שהאומרים השיר על הכלים ואין אומרים בפה אינן עולין ממנין י\"ב לוים ואין עומדים עם לוים על הדוכן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Arakhin.2.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Arakhin.2.6?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/22/quote_short",
+   "ref": "כלי המקדש ג,ב",
+   "quote": "ויהיו מהן משוררין לשורר על הקרבן בכל יום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ב"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/23/quote_short",
+   "ref": "כלי המקדש ג,ב",
+   "quote": "ומתי אומר שירה על כל עולות הצבור החובה ועל שלמי עצרת בעת נסוך היין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ב"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/24/quote_short",
+   "ref": "כלי המקדש ג,ג",
+   "quote": "ואחרים היו עומדים שם מנגנין בכלי שיר. מהן לוים ומהן ישראלים מיחסין המשיאין לכהנה. שאין עולה על הדוכן אלא מיחס",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ג"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/25/quote_short",
+   "ref": "כלי המקדש ג,ג",
+   "quote": "ואין אלו המשוררים על פי הכלים עולין למנין השנים עשר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ג"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/26/quote_short",
+   "ref": "כלי המקדש ג,ד",
+   "quote": "ואין פוחתין מתשעה כנורות ומוסיפין עד לעולם. והצלצל אחד בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ד"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/27/quote_short",
+   "ref": "כלי המקדש ג,ח",
+   "quote": "אין הלוי נפסל בשנים ולא במומין אלא בקול שיתקלקל קולו מרב הזקנה יפסל לעבודתו במקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ח"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/28/quote_short",
+   "ref": "כלי המקדש ג,י",
+   "quote": "שלא יסיע המשורר לשוער ולא השוער למשורר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,י"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/29/quote_short",
+   "ref": "משנה למלך כלי המקדש ג,ה",
+   "quote": "דכיון דפסק דעיקר השירה בפה ומאי דמצרכינן כלי אינו אלא לבסומי קלא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.5",
+    "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.5?lang=he",
+    "version": "Warsaw, 1881",
+    "parshan": "משנה למלך",
     "kind": "פרשן"
    }
   },
