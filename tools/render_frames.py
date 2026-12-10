@@ -7,6 +7,7 @@
 #   {"name":"DUCHAN_a", "loc":[x,y,z], "target":[x,y,z], "lens":30, "frame":6000} – מצלמה חופשית
 #   שדה רשות "cut": {"z":50, "prefix":["bayit__",...]} – חתך לרינדור בלבד (T-214): עותק זמני של הרשת של כל אובייקט ששמו מתחיל
 #   באחת הקידומות נחתך במישור z (כל מה שמעליו מוסר), ואחרי הרינדור הרשת המקורית חוזרת. הקובץ לא משתנה; האור נכנס מלמעלה.
+#   "cap": true (T-857, v68) – מכסה בחומר chatach_cap_v68 על מישור החתך (הקירות מלאים, החללים פתוחים).
 #   שדה רשות "hide": ["prefix",...] – מוסתרים לרינדור השוט הזה בלבד (מוחזרים אחריו).
 #   שדה רשות "show": ["prefix",...] (v51) – עצמים מוסתרים (hide_render) מוצגים לשוט הזה בלבד, למשל המשתחווים yisrael_hisht_.
 #   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
@@ -282,8 +283,22 @@ for sh in mine:
             if o.type != 'MESH' or not o.name.startswith(pre) or o.hide_render: continue
             bm = bmesh.new(); bm.from_mesh(o.data); inv = o.matrix_world.inverted()
             co = inv @ Vector((0, 0, cz)); no = (inv.to_3x3().transposed() @ Vector((0, 0, 1))).normalized()
-            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_outer=True)
-            m = o.data.copy(); bm.to_mesh(m); bm.free(); swapped.append((o, o.data)); o.data = m
+            r_ = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_outer=True)
+            m = o.data.copy()
+            if sh['cut'].get('cap'):          # T-857 (v68): מכסה על מישור החתך – הקירות נראים מלאים, החללים פתוחים (scanfill עם חורים)
+                ce = [e for e in r_['geom_cut'] if isinstance(e, bmesh.types.BMEdge) and e.is_valid]
+                capm = bpy.data.materials.get('chatach_cap_v68')
+                if ce:
+                    ci = 0
+                    if capm is not None:
+                        if capm.name not in [x.name for x in m.materials if x]: m.materials.append(capm)
+                        ci = [x.name if x else '' for x in m.materials].index(capm.name)
+                    try:
+                        tf = bmesh.ops.triangle_fill(bm, use_beauty=False, use_dissolve=False, edges=ce)
+                        for fc in tf['geom']:
+                            if isinstance(fc, bmesh.types.BMFace): fc.material_index = ci
+                    except Exception as ex: print('cap failed', o.name, ex, flush=True)
+            bm.to_mesh(m); bm.free(); swapped.append((o, o.data)); o.data = m
         print('cut', cz, len(swapped), flush=True)
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)

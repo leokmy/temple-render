@@ -1019,4 +1019,39 @@ if bpy.data.objects.get('taim_maarav_v67') is not None:
     _fz=[(_t.matrix_world@v.co).z for v in _t.data.vertices]
     ok=len(_t.data.vertices)>6000 and _mn=={'m_tale_wool','m_tale_hoof','m_tale_face'} and not _red and float(_t.get('hoof_gap_fore_hind',9))<0.35 and min(_fz)>=16.02-0.01 and max(_fz)-min(_fz)<0.85; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'lamb (T-833): wool body, smooth face, thin legs, akud (fore and hind hooves together, no rope), lying on the floor, no red',len(_t.data.vertices),sorted(_mn),_t.get('hoof_gap_fore_hind'),round(min(_fz),2),round(max(_fz)-min(_fz),2),'| Tamid 4,1 "lo hayu koftin et ha-tale ela meakdin oto"; Michael: no blood')
+# --- v68 (סוכן א, לילה מא): פנים מט (T-857), רצפת העלייה וכלונסות הארז בפתחה (T-858), שרשרות הזהב באולם (T-865) ---
+if bpy.data.objects.get('aliyah_klonsaot_v68') is not None:
+    _sc=bpy.context.scene; _dg=bpy.context.evaluated_depsgraph_get()
+    def _r8(p,d,skip=('L_','taim_','gagot_','beit_horadat')):
+        p=Vector(p); d=Vector(d)
+        for _ in range(8):
+            r=_sc.ray_cast(_dg,p,d)
+            if not r[0]: return None,None
+            if r[4].name.startswith(skip) or r[4].hide_render: p=r[1]+d*1e-3; continue
+            return r[4].name,r[1]
+        return None,None
+    _b=bpy.data.objects['bayit__m_ffffff_0.00_0.60_tex']; _mi=[m.name for m in _b.data.materials].index('bayit_pnim_mat_v68') if 'bayit_pnim_mat_v68' in [m.name for m in _b.data.materials] else -1
+    _mw=_b.matrix_world; _nin=0; _nout=0
+    for _p in _b.data.polygons:
+        _c=_mw@_p.center; _on=abs(_c.x+209)<0.05 or abs(_c.y-10)<0.05 or abs(_c.y-95)<0.05
+        if _p.material_index==_mi:
+            _nin+=1; _nout+=_on
+    _pm=bpy.data.materials.get('bayit_pnim_mat_v68')
+    ok=_mi>0 and _nin>500 and _nout==0 and _pm is not None and _pm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value>=0.8 and bpy.data.materials.get('chatach_cap_v68') is not None; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'T-857: interior faces of the house (cells, mesiba, roofs, aliyah) have a separate matte material; outer faces unchanged',_mi,_nin,_nout,'| aesthetic (Michael 9.12 photoreal); no measure change')
+    _n,_h=_r8((-160,45,80),(0,0,-1)); _n2,_h2=_r8((-154,30,69),(0,0,-1))
+    ok=_h is not None and abs(_h.z-67.0)<0.01 and _h2 is not None and abs(_h2.z-67.0)<0.01; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'aliyah floor at z 67 = door sill (heichal 40 + kiyor 1 + beit dilfa 2 + tikra 1 + maaziva 1)',(round(_h.z,2) if _h else None,round(_h2.z,2) if _h2 else None),'| Middot 4,6 (M161-M164)')
+    _k=bpy.data.objects['aliyah_klonsaot_v68']; _bb=[_k.matrix_world@Vector(c) for c in _k.bound_box]
+    _lo=[min(v[i] for v in _bb) for i in range(3)]; _hi=[max(v[i] for v in _bb) for i in range(3)]
+    _n3,_h3=_r8((-154.0,24.5,69.0),(0,1,0))
+    ok=abs(_lo[2]-67.0)<0.02 and _hi[2]>=107.0 and _lo[1]>35.0 and _lo[0]<-155.0 and _hi[0]>-153.0 and int(_k.get('rungs',0))>=30 and _n3 is not None and not _n3.startswith('aliyah_klonsaot'); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'two cedar posts at the door of the aliyah, inside, from its floor up to the roof, rungs between them; the doorway stays clear',[round(v,2) for v in _lo+_hi],_k.get('rungs'),_n3,'| Middot 4,5 "u-ve-pitcha shel aliya hayu shnei klonsaot shel erez"; Tosfot Yom Tov (R"Sh) "u-vein ha-klonsaot shlivot"')
+    _sh=[o for o in bpy.data.objects if o.name.startswith('shalshelot_zahav_v68_')]; _bad=[]
+    for o in _sh:
+        _bb=[o.matrix_world@Vector(c) for c in o.bound_box]; _lo=[min(v[i] for v in _bb) for i in range(3)]; _hi=[max(v[i] for v in _bb) for i in range(3)]
+        if not (-125<_lo[0] and _hi[0]<-114 and (_hi[1]<35 or _lo[1]>55) and _hi[2]<=62.1 and _hi[2]>61.5 and _lo[2]>22.5): _bad.append(o.name)
+    _rd=[n for n in ('klonsaot_arez_S','klonsaot_arez_N') if len(bpy.data.objects[n].data.polygons)<20]
+    ok=len(_sh)==4 and not _bad and not _rd; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'four gold chains hang from the ulam ceiling (inside the 11-amah ulam, clear of the openings); the cedar beams are round',len(_sh),_bad,_rd,'| Middot 3,8 "ve-sharsherot shel zahav hayu kvuot be-tikrat ha-ulam"; Tosfot Yom Tov there')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

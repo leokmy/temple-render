@@ -1,0 +1,193 @@
+[
+{
+"name": "V68_aliya_klonsaot",
+"loc": [
+-154.0,
+46.0,
+72.5
+],
+"target": [
+-154.0,
+35.5,
+70.0
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-858: מתוך העלייה אל הפתח שבדרום – שני כלונסות של ארז ושליבות ביניהם (מידות ד,ה; תוי\"ט שם בשם הר\"ש); רצפת העלייה ב-67 (מידות ד,ו)",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_petach_aliya_klonsaot",
+"loc": [
+-154.0,
+24.2,
+69.4
+],
+"target": [
+-154.0,
+40.0,
+71.5
+],
+"lens": 26,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-858: מן הרחבה שלפני פתחה של עלייה צפונה – השליבות שבין הכלונסות נראות בפתח (מידות ד,ה)",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_aliya_pnim",
+"loc": [
+-188.0,
+45.0,
+76.0
+],
+"target": [
+-152.0,
+38.0,
+71.0
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-858: העלייה מבפנים, רצפתה בגובה הסף (מידות ד,ו \"ואמה כיור, ואמתים בית דלפה, ואמה תקרה, ואמה מעזיבה\")",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_ulam_shalshelot",
+"loc": [
+-115.2,
+3.0,
+25.5
+],
+"target": [
+-119.5,
+30.0,
+44.0
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-865: שרשרות של זהב בתקרת האולם והכלונסות העגולות (מידות ג,ח)",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_ulam_klonsaot",
+"loc": [
+-115.5,
+30.0,
+28.0
+],
+"target": [
+-120.0,
+45.0,
+46.5
+],
+"lens": 24,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-865: כלונסות של ארז עגולות מכותל ההיכל לכותל האולם והגפן מודלה עליהן (מידות ג,ח; תוי\"ט שם)",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_chatach_taim_cap",
+"loc": [
+-150.0,
+-10.0,
+95.0
+],
+"target": [
+-168.0,
+40.0,
+24.0
+],
+"lens": 26,
+"scene_time": "noon",
+"cut": {
+"z": 30.5,
+"prefix": [
+"bayit__",
+"heichal",
+"dvir",
+"parochet",
+"archv",
+"menorah",
+"mzahav",
+"lechem",
+"levona",
+"bazichin",
+"gefen",
+"klonsaot",
+"ulam"
+],
+"cap": true
+},
+"station": "ptichat_heichal",
+"note": "v68 T-857: חתך בקומה התחתונה – 38 התאים סביב ההיכל: 15 בצפון, 15 בדרום, 8 במערב; המסבה בצפון ובית הורדת המים בדרום (מידות ד,ג; ד,ז) | מכסה חתך וחומר מט בפנים",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_chatach_gagot_cap",
+"loc": [
+-140.0,
+-15.0,
+110.0
+],
+"target": [
+-172.0,
+45.0,
+50.0
+],
+"lens": 26,
+"scene_time": "noon",
+"cut": {
+"z": 60.5,
+"prefix": [
+"bayit__",
+"heichal",
+"dvir",
+"parochet",
+"archv",
+"gefen",
+"klonsaot",
+"ulam"
+],
+"cap": true
+},
+"station": "ptichat_heichal",
+"note": "v68 T-857: חתך מעל גגות התאים – המעבר מראש המסבה, במערב ובדרום, אל פתחה של עלייה (מידות ד,ה; M171) | מכסה חתך וחומר מט בפנים",
+"model_min": "v68",
+"depth": true
+},
+{
+"name": "V68_mesiba_rosh_mat",
+"loc": [
+-188.0,
+73.5,
+51.2
+],
+"target": [
+-203.0,
+66.0,
+54.6
+],
+"lens": 22,
+"scene_time": "morning",
+"interior": true,
+"station": "ptichat_heichal",
+"note": "v68 T-857: ראש המסבה בחומר מט (בלי השתקפות חדה של האור); v67 T-831: ראש המסבה בקרן צפונית מערבית – היציאה לגגות התאים; \"הגיע למערב והפך פניו לדרום\" (מידות ד,ה) | _c: האור אינו משתקף בשיש (visible_glossy=Fals",
+"model_min": "v68",
+"depth": true
+}
+]
