@@ -91,6 +91,12 @@ console.log(JSON.stringify(res));
         case('השיר: תיבת קול עם כפתור השמעה והשתק', 'class="asfx"' in sh and 'agp' in sh and 'agm' in sh)
         case('השיר: ההרכב 12 / 9 / 2 / 1 / 2 ו"נשמע"', all(('<td class="n">%s</td>' % n) in sh for n in (12, 9, 2, 1)) and sh.count('נשמע ✓') == 5)
         case('השיר: בלי חליל ביום חול', 'לא ביום חול' in sh and 'החליל מכה לפני המזבח' in sh)
+        case('השיר (T-1112): גבולות הכלים – לויים וכנורות עד לעולם, נבלים עד שישה, צלצל אחד בלבד, חצוצרות עד מאה ועשרים',
+             'בלויים ובכנורות מוסיפים עד לעולם, בנבלים עד שישה, והצלצל אחד בלבד' in sh and 'והצלצל אחד בלבד</q>' in sh
+             and 'ולא מוסיפין על עשרים ומאה' in sh and 'המינימום שבמשנה ("ומוסיפין עד לעולם")' not in sh)
+        case('השיר (T-1113): הקיצור מסומן גם בתיבה עצמה וגם ב"בהרחבה" – אות אחת במקום שלוש, תשע תקיעות',
+             'אות אחת במקום שלוש' in sh.split('<details')[0] and 'ותוקעין תשע תקיעות על פרקי השיר' in sh
+             and 'וכל התקיעות שעל התמיד תשע' in sh and 'Daily_Offerings_and_Additional_Offerings.6.5' in sh)
         case('השיר: כפתורים רק לערכים קיימים (shir_halviim עדיין לא קיים)', 'data-id="klei_hashir"' in sh and 'data-id="shir_halviim"' not in sh)
         case('השיר: בלי ניגון אוטומטי', r['auto'] is False)
         case('השיר: הקטע הקיים נבלע ‎−40 dB בזמן ההשמעה, ומחוצה לה – מלא', abs(r['duck'] - 0.01) < 1e-6 and r['duck0'] == 1)
@@ -99,6 +105,18 @@ console.log(JSON.stringify(res));
         case('הנרות: הכתובית החדשה בדף', 'מטיב חמישה, ואחר כך שניים' in r['lamp'] and 'מזרחיים' not in r['lamp'])
 else:
     print('SKIP node – לא נמצא; ה-JS לא הורץ')
+
+# ---- 3ב. T-1100 – "בן גבר" ב"גם בערך" של שערי העזרה (ה-bundle של הסיור בלבד)
+bun = json.load(open(os.path.join(ROOT, 'entries', 'bundle.json'), encoding='utf-8'))
+mi0 = dict(bun['model_index']); objs = bun['entries']['shaarei_haazara']['model_objects']
+added = r48.tour_bundle(bun)
+case('בן גבר: הערך קיים ואין לו עצם במודל', 'ben_gever' in bun['entries'] and not bun['entries']['ben_gever'].get('model_objects'))
+case('בן גבר: מופיע ב"גם בערך" של כל עצמי שערי העזרה (%d)' % len(objs),
+     bool(objs) and all('ben_gever' in bun['model_all'][o] and 'shaarei_haazara' in bun['model_all'][o] for o in objs) and sorted(added.get('ben_gever', [])) == sorted(objs))
+case('בן גבר: הלחיצה הימנית פותחת את אותו ערך כמקודם (model_index לא שונה)', bun['model_index'] == mi0)
+case('בן גבר: שער ניקנור נשאר ראשון ב"גם בערך" של דלתותיו', all(bun['model_all'][o][0] == 'shaar_nikanor' for o in objs if mi0.get(o) == 'shaar_nikanor'))
+n1 = json.dumps(bun['model_all'], sort_keys=True); r48.tour_bundle(bun)
+case('בן גבר: הפעלה חוזרת אינה מכפילה', json.dumps(bun['model_all'], sort_keys=True) == n1)
 
 # ---- 4. לוח הזמנים של השיר מול sfx_shir.timeline (אם numpy ו-scipy מותקנים)
 try:

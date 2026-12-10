@@ -15,6 +15,10 @@
 #      "בהרחבה": טבלת ההרכב 12 / 9 / 2 / 1 / 2 עם "נשמע", ולשון ערכין ב,ג–ו; כפתורים לערכים הקיימים (klei_hashir, shir_shel_yom,
 #      chatzotzrot, ו-shir_halviim אם יתווסף – T-1068).
 #  (4) ה-bundle המלא של הערכים מוטמע מחדש (כולל תיקון ערך birkat_kohanim); measures.json מעודכן.
+#  (5) סבב "תחנה 2": T-1112 – המשפט שמתחת לטבלת ההרכב דויק (לויים וכנורות – "מוסיפין עד לעולם"; נבלים – עד שישה; הצלצל – אחד
+#      בלבד; חצוצרות – עד מאה ועשרים; ערכין ב,ג; ב,ה; ב,ו; רמב"ם כלי המקדש ג,ד). T-1113 – סימון גלוי שכל תקיעה שנשמעת היא אות
+#      אחת במקום שלוש (תקיעה, תרועה, תקיעה): שלושה פרקים – תשע תקיעות (רמב"ם תמידין ומוספין ו,ה; ו,ז). T-1100 – "בן גבר" מקושר
+#      ב"גם בערך" של שערי העזרה (tour_bundle – שינוי ב-bundle של הסיור בלבד; לערך אין עצם במודל; רמב"ם כלי המקדש ז,ג).
 # לא נכלל: T-1051 ("פגיעה עדיפה" לכנפי דלתות ההיכל) – דורש את קוד ה-raycast של הדף, שאינו במאגר.
 # שימוש: python3 -I tools/tour_r48.py <index.html של גרסה 47> <תיקיית פלט> [--audio]
 #        (לפני כן: python3 -I tools/build_entries_bundle.py --out <תיקיית פלט>/entries_bundle.json)
@@ -31,6 +35,8 @@ U_TEF = SEF + 'Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he'
 U_A23, U_A25, U_A26 = (SEF + 'Mishnah_Arakhin.2.%d?lang=he' % n for n in (3, 5, 6))
 U_T73 = SEF + 'Mishnah_Tamid.7.3?lang=he'
 U_KM = SEF + 'Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he'
+U_KM4 = U_KM.replace('.3.3?', '.3.4?')
+U_TM5, U_TM7 = (SEF + 'Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.%d?lang=he' % n for n in (5, 7))
 
 # key: (quote, ref for verify, display ref, url)
 Q = {
@@ -45,6 +51,11 @@ Q = {
     'shir_9': ('אין פוחתין מתשעה כנורות, ומוסיפין עד לעולם. והצלצל לבד', 'ערכין ב,ה', 'ערכין ב,ה', U_A25),
     'shir_2': ('אין פוחתין משני נבלין ולא מוסיפין על ששה', 'ערכין ב,ג', 'ערכין ב,ג', U_A23),
     'shir_chalil': ('ובשנים עשר יום בשנה החליל מכה לפני המזבח', 'ערכין ב,ג', 'ערכין ב,ג', U_A23),
+    # station 2: T-1112 (the limits of each instrument), T-1113 (nine tekiot – three for each perek)
+    'shir_tz': ('והצלצל אחד בלבד', 'רמב"ם כלי המקדש ג,ד', 'רמב"ם כלי המקדש ג,ד', U_KM4),
+    'shir_hatz120': ('ואין פוחתין משתי חצוצרות ולא מוסיפין על עשרים ומאה', 'רמב"ם כלי המקדש ג,ד', 'רמב"ם כלי המקדש ג,ד', U_KM4),
+    'shir_9tk': ('ותוקעין תשע תקיעות על פרקי השיר', 'רמב"ם תמידין ומוספין ו,ה', 'רמב"ם תמידין ומוספין ו,ה', U_TM5),
+    'shir_9all': ('על כל פרק תקיעה ועל כל תקיעה השתחויה. וכל התקיעות שעל התמיד תשע', 'רמב"ם תמידין ומוספין ו,ז', 'רמב"ם תמידין ומוספין ו,ז', U_TM7),
     'shir_rmb': ('ואין אומרין שירה אלא בפה בלא כלי שעקר השירה שהיא עבודתם בפה', 'רמב"ם כלי המקדש ג,ג', 'רמב"ם כלי המקדש ג,ג', U_KM),
 }
 
@@ -88,7 +99,7 @@ SFX.shir={url:'shir48.wav',gain:.9,main:__SHIR_SPAN__,D:-40,H:-40,hush:1.6,back:
   k:['"והקיש בן ארזא בצלצל, ודברו הלוים בשיר" (תמיד ז,ג)','"הגיעו לפרק, תקעו, והשתחוו העם" (תמיד ז,ג)'],
   q:R48Q.shir_t73,
   n:[R48Q.shir_hatz,R48Q.shir_rmb],
-  note:'הקול מסונתז (tools/sfx_shir.py) – עיצוב, לא הקלטה: המנגינה לא נמסרה, ולכן הלחן, הסולם והגבהים הם עיצוב; בלי מילים מובחנות. התקיעה בתחילת כל פרק – הכרעת הפרויקט כרמב"ם (תמידין ומוספין ו,ז). הקול מושמע רק בלחיצה.',
+  note:'הקול מסונתז (tools/sfx_shir.py) – עיצוב, לא הקלטה: המנגינה לא נמסרה, ולכן הלחן, הסולם והגבהים הם עיצוב; בלי מילים מובחנות. קיצור: כל תקיעה שנשמעת כאן היא אות אחת במקום שלוש – תקיעה, תרועה ותקיעה; שלושה פרקים, תשע תקיעות (רמב"ם תמידין ומוספין ו,ה). התקיעה בתחילת כל פרק – הכרעת הפרויקט כרמב"ם (תמידין ומוספין ו,ז). הקול מושמע רק בלחיצה.',
   ent:['shir_halviim','klei_hashir','shir_shel_yom','chatzotzrot'],
   more:()=>{const L=o=>'<q>'+esc(o.q)+'</q> <small>('+link(o.r,o.u)+')</small>';
     const row=(n,w,src,h)=>'<tr><td class="n">'+n+'</td><td>'+w+(src?' – '+src:'')+'</td><td class="h">'+h+'</td></tr>';
@@ -97,12 +108,13 @@ SFX.shir={url:'shir48.wav',gain:.9,main:__SHIR_SPAN__,D:-40,H:-40,hush:1.6,back:
      row(12,'לויים בפה',L(R48Q.shir_12),'נשמע ✓')+
      row(9,'כנורות',L(R48Q.shir_9),'נשמע ✓')+
      row(2,'נבלים',L(R48Q.shir_2),'נשמע ✓')+
-     row(1,'צלצל – בן ארזא','"והצלצל לבד" (ערכין ב,ה)','נשמע ✓')+
+     row(1,'צלצל – בן ארזא','"והצלצל לבד" (ערכין ב,ה); '+L(R48Q.shir_tz),'נשמע ✓')+
      row(2,'חצוצרות של כסף, בידי כהנים',L(R48Q.shir_hatz),'נשמע ✓')+
      row('—','חליל',L(R48Q.shir_chalil),'לא ביום חול')+
      '</table>'+
      '<p class="agdec">עיקר השירה בפה: '+L(R48Q.shir_pe)+'; וכן הרמב"ם: '+L(R48Q.shir_rmb)+'. לכן הקולות גוברים על הכלים. '+
-     'המספרים הם המינימום שבמשנה ("ומוסיפין עד לעולם") – הנחת מודל שביום חול עומד המינימום.</p></details>';}};
+     'המספרים הם המינימום שבמשנה; בלויים ובכנורות מוסיפים עד לעולם, בנבלים עד שישה, והצלצל אחד בלבד; בחצוצרות – '+L(R48Q.shir_hatz120)+'. הנחת מודל שביום חול עומד המינימום.</p>'+
+     '<p class="agdec a9">תשע תקיעות: '+L(R48Q.shir_9tk)+'; '+L(R48Q.shir_9all)+'. שלוש לכל פרק – תקיעה, תרועה ותקיעה. בסיור ובסרט נשמעת בכל פרק אות אחת במקום השלוש – קיצור, לא שיטה.</p></details>';}};
 window.__r48={NOTE48,note48HTML,note48Bind};
 '''
 
@@ -122,6 +134,25 @@ def edits(js):
         # auto:false – no autoplay on entering the station (shir)
         ("if(SX.last!==tour.i){SX.last=tour.i;if(!GATE.muted)sfxPlay(k);}", "if(SX.last!==tour.i){SX.last=tour.i;if(!GATE.muted&&SFX[k].auto!==false)sfxPlay(k);}"),
     ]
+
+
+# T-1100 – "ben gever" has no object in the model (entries/ben_gever.json: model_objects is empty on purpose), so a right click can
+# not reach it. In the bundle of the tour only: every object of shaarei_haazara lists ben_gever in model_all ("gam ba-erech").
+# model_index is not touched – the click still opens the same entry as before.
+ALSO48 = {'shaarei_haazara': ['ben_gever']}
+def tour_bundle(bun):
+    ents, mi, ma = bun['entries'], bun['model_index'], bun.setdefault('model_all', {})
+    added = {}
+    for host, extra in ALSO48.items():
+        if host not in ents: continue
+        for o in ents[host].get('model_objects', []):
+            cur = list(ma.get(o) or ([mi[o]] if o in mi else [host]))
+            if host not in cur: cur.append(host)
+            for e in extra:
+                if e in ents and e not in cur:
+                    cur.append(e); added.setdefault(e, []).append(o)
+            if len(cur) > 1: ma[o] = cur
+    return added
 
 
 def check():
@@ -190,10 +221,12 @@ def main(src_html, outdir, do_audio):
     s = open(src_html, encoding='utf-8').read()
     s = patch(s, lash)
     bun = json.load(open(os.path.join(outdir, 'entries_bundle.json'), encoding='utf-8'))
+    print('גם בערך (T-1100):', tour_bundle(bun))
     s = sub1(s, '(גרסה 47 · 10.12.2026 – חדש: ',
              '(גרסה 48 · 10.12.2026 – חדש: בתחנת ברכת כהנים – מה העם עונה: "ברוך ה\' אלהים אלהי ישראל מן העולם ועד העולם" (רמב"ם תפילה ונשיאת כפיים יד,ט), ברכה אחת ובלי אמן. '
              'בתחנת השיר – "ודברו הלוים בשיר": קול מסונתז בלחיצה, ו"בהרחבה" – ההרכב 12 / 9 / 2 / 1 / 2 (ערכין ב,ג–ו; תמיד ז,ג). '
              'כתובית הנרות תוקנה: "מצא נרות דולקים ונרות שכבו – מטיב חמישה, ואחר כך שניים". '
+             'לחיצה ימנית על שערי העזרה – "גם בערך": בן גבר, הממונה על נעילת שערים. '
              'המחלקה העיונית: ' + str(len(bun['entries'])) + ' ערכים. קודם לכן (גרסה 47 · 10.12.2026): ')
     s = sub1(s, '<div id="help">', '<div id="help">חדש: מה העם עונה אחרי ברכת כהנים; שיר הלויים – קול בלחיצה. ')
     meas = json.load(open(os.path.join(ROOT, 'data', 'measures.json'), encoding='utf-8'))
@@ -213,14 +246,16 @@ def main(src_html, outdir, do_audio):
 
 
 def write_lashon(lash, aud=None, built=True):
-    json.dump({'title': 'סיור גרסה 48 – לשון המקורות', 'tasks': ['T-1038', 'T-1054', 'T-1080', 'T-1070'],
+    json.dump({'title': 'סיור גרסה 48 – לשון המקורות', 'tasks': ['T-1038', 'T-1054', 'T-1080', 'T-1070', 'T-1112', 'T-1113', 'T-1100'],
                'checked': '10.12.2026 (verify_quote.verify מול data/texts)',
                'state': 'נבנה על דף גרסה 47' if built else 'מוכן לפרסום, ממתין לגישה לדף: הכלי נבדק בלי דף הבסיס (tools/test_tour_r48.py); טרם הורץ על index.html של גרסה 47 וטרם נבדק בדפדפן',
                'quotes': lash, 'display_note': 'בדף השם מוצג "ה\'" במקום "יי׳" שבנוסח ספריא – תצוגה בלבד; הלשון שאומתה היא זו שבשדה q',
                'audio': aud,
                'model_assumptions': [
                    'תשובת העם אחרי ברכת כהנים – כרמב"ם תפילה יד,ט; "ברוך שם כבוד מלכותו" (תענית טז,ב; יומא ו,ב) – הערה בלבד (data/decision_t1038.md)',
-                   'שיר הלויים – סינתזה (tools/sfx_shir.py); הלחן, הסולם והגבהים – עיצוב; ההרכב 12/9/2/1/2 – המינימום שבמשנה',
+                   'שיר הלויים – סינתזה (tools/sfx_shir.py); הלחן, הסולם והגבהים – עיצוב; ההרכב 12/9/2/1/2 – המינימום שבמשנה (בנבלים עד שישה, הצלצל אחד בלבד, בחצוצרות עד מאה ועשרים – T-1112)',
+                   'כל תקיעה שנשמעת בתחנת השיר היא אות אחת במקום שלוש (תקיעה, תרועה, תקיעה) – קיצור מסומן בתיבה וב"בהרחבה" (T-1113; רמב"ם תמידין ומוספין ו,ה; ו,ז; data/decision_t686.md)',
+                   '"בן גבר" ב"גם בערך" של שערי העזרה – שינוי ב-bundle של הסיור בלבד (tour_bundle); לערך אין עצם במודל (T-1100)',
                    'הקול בתחנת השיר מושמע רק בלחיצה (auto:false), כי בתחנה מתנגן קטע "מה מנגן עכשיו" (T-383) – הנחת עיצוב שלא נבדקה בדפדפן',
                    'כתובית הנרות – נוסח הבודק ההלכתי (T-1080); אילו שניים דולקים במודל – הנחת מודל (T-718)']},
               open(os.path.join(ROOT, 'data', 'tour_r48_lashon.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
