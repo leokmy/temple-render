@@ -218,6 +218,9 @@ def run_live(A):
             if sh.get('breath_amp') is not None: cmd += ['--breath_amp', str(sh['breath_amp'])]   # v12 (לילה לה; T-744): עוצמת הנשימה לפי מקום – 0.5 בהיכל
             if sh.get('lamps_lit'): cmd += ['--lamps_lit', str(sh['lamps_lit'])]                  # v12 (T-740): מצב הטבה – אילו נרות דולקים
             if sh.get('lamps_ignite'): cmd += ['--lamps_ignite', str(sh['lamps_ignite'])]         # v12 (T-740): הדלקה מחדש בזמן השוט
+            if sh.get('lamp_heads'): cmd += ['--lamp_heads', str(sh['lamp_heads'])]               # v14 (לילה לז; T-786): ראשי הקנים – הדלקת נר שכבוי במקור מנר חברו
+            for k_ in ('shadow_amp', 'shadow_mode'):                                             # v14 (לילה לז; T-785): הצל החי
+                if sh.get(k_) is not None: cmd += [f'--{k_}', str(sh[k_])]
             for k_ in ('cloth_fire', 'cloth_inertia', 'cloth_gait'):                             # v13 (לילה לו; T-763/T-766): אוויר חם, אינרציה, הליכה
                 if sh.get(k_): cmd += [f'--{k_}', str(sh[k_])]
             for tp_ in sh.get('torch_path', []):              # v7 (לילה כז; T-544/T-547): אבוקה נעה – מסלול t:x:y[:d] בשברי התמונה (אחרי החיתוך)
@@ -236,6 +239,14 @@ def run_live(A):
             for _try in range(2):                           # v9 (לילה כט): ffmpeg שנקטע מבחוץ (BrokenPipe – תהליכים מקבילים במכולה) – ניסיון חוזר
                 if not r.returncode or not os.path.exists(raw) or os.path.exists(f'{tmp}/rep_{key}.json'): break
                 print('שוט %s נקטע – ניסיון חוזר %d' % (key, _try + 1), flush=True); r = subprocess.run(cmd)
+            if r.returncode and 'fire_shadow' in sh['fx']:  # v14 (לילה לז; T-785): הצל החי נכשל (שורש > 3 פיקס', צל על הדמות, צל קפוא) – ניסיון בלי הצל, ונרשם
+                print('שוט %s נכשל עם fire_shadow – ניסיון בלי הצל החי' % key, flush=True)
+                try:
+                    with open(f'{tmp}/shadow_fail_{key}.json', 'w', encoding='utf-8') as f_:
+                        json.dump(json.load(open(f'{tmp}/rep_{key}.json', encoding='utf-8')), f_, ensure_ascii=False)
+                except Exception:
+                    pass
+                k = cmd.index('--fx'); cmd[k + 1] = ','.join(x for x in sh['fx'] if x != 'fire_shadow'); r = subprocess.run(cmd)
             if r.returncode and sh.get('fallback_fx'):      # v6: שוט שנכשל (למשל נטיית עמוד העשן) – ניסיון שני באפקטים חלופיים
                 print('שוט %s נכשל – ניסיון חלופי באפקטים %s' % (key, sh['fallback_fx']), flush=True)
                 k = cmd.index('--fx'); cmd[k + 1] = ','.join(sh['fallback_fx']); r = subprocess.run(cmd)
