@@ -1,0 +1,35 @@
+{
+ "note": "טריילר v43 – נבנה מעל v42 (סוכן א, לילה לה), חלון 25.5: המדורה בבית המוקד – אש נפחית מדורגת עם קצה שקוף (v62, T-726; כתובית \"ומדורה היתה שם · תמיד א,א\") ← ראש המסיבה מעל הפתח – המדרגות העליונות והנר (v62 shots, T-727) ← המסיבה והנרות (V60_mesiba_a). פריימים: ריצה 48450646743 (shots/v62_night35.json) ו-48427189986; עומק גאומטרי – blender_depth על מודל v62.",
+ "depth_dir": "work/v62/depth",
+ "shots": [
+  {
+   "t0": 25.5,
+   "note": "המדורה → פתח המסיבה → המסיבה",
+   "clips": [
+    {
+     "frame": "V62_medura_lehavot",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 0.9,
+     "seed": 621,
+     "caption": "ומדורה היתה שם · תמיד א,א"
+    },
+    {
+     "frame": "V62_mesiba_petach_c",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 622,
+     "caption": "יוצא והולך לו במסבה ההולכת תחת הבירה · תמיד א,א"
+    },
+    {
+     "frame": "V60_mesiba_a",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 252
+    }
+   ]
+  }
+ ]
+}
