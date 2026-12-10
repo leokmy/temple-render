@@ -893,7 +893,7 @@ if _tg is not None:
     t1,t2=bb('fire__moked_medura_lehavot_v65'); b1,b2=bb('fire__moked_medura_bed'); f1,f2=bb('fire__moked_medura_vol_v62')
     ok=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_tg.data.polygons)>=11*12*10; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'medura flame tongues: within the coal bed, height <= 0.9 (as v53/v62)',round(t2[2]-f1[2],3),'| Mishnah Shabbat 1,11 "medurat beit ha-moked"; Middot 1,7 (T-791)')
-# --- v66 (סוכן א, לילה לט): התאים כחלל בגוש הבית בצפון (T-818; M151, M150, M153–M155; M166 מידת מודל) ---
+# --- v66 (סוכן א, לילה לט): התאים כחלל בגוש הבית בצפון (T-818; M151, M150, M153–M155; M168 מידת מודל (תוקן מ-M166, T-832)) ---
 if bpy.data.objects.get('taim_tzafon_v66') is not None:
     _dg=bpy.context.evaluated_depsgraph_get(); _sc=bpy.context.scene; _B='bayit__m_ffffff_0.00_0.60_tex'
     def _ray(p,d,skip=('taim_tzafon_v66','L_')):

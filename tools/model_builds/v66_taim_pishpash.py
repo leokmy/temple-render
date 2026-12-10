@@ -13,7 +13,7 @@
 #   מידות ד,ב; תמיד ג,ז: "נטל את המפתח ופתח את הפשפש, ונכנס לתא, ומן התא אל ההיכל" – הפשפש הצפוני פתוח (הדלת סובבה פנימה).
 #     הפשפש הדרומי נשאר סגור ("לא נכנס בו אדם מעולם").
 #   מידות ד,ה: "ומסבה היתה עולה מקרן מזרחית צפונית לקרן צפונית מערבית" – כאן נבנה רק הקטע הצפוני העולה (z 22 → 52).
-# מידת מודל M166 (אין לה מקור): קומה פנימית 9, תקרה אמה (רצפות z 22/32/42, גג התאים 52), מחיצות בין התאים אמה, פתחים 2×4,
+# מידת מודל M168 (אין לה מקור; במקור נכתב כאן M166, שתפוס למעקה – תוקן ב-T-832): קומה פנימית 9, תקרה אמה (רצפות z 22/32/42, גג התאים 52), מחיצות בין התאים אמה, פתחים 2×4,
 #   פתח לתא שעל גביו 1.5×1.5, המסבה גובה 7. אין שינוי בשום מידה קיימת.
 import bpy, bmesh, sys, math
 from mathutils import Vector, Matrix
@@ -26,7 +26,7 @@ assert sc.get('model_version') == 'v65', sc.get('model_version')
 
 X0, X1 = -131.0, -198.0            # פני הכותל שבין האולם לתאים (המשך כותל ההיכל, x -125..-131) עד פני כותל קה"ק המערבי מבחוץ
 YH, YT, YW, YM = 55.0, 67.0, 72.0, 75.0   # פני ההיכל, פני כותל התא, פני כותל המסבה הפנימיים, סוף המסבה (כותל המסבה 75..80)
-FLOORS = [22.0, 32.0, 42.0]; CLEAR = 9.0  # M166
+FLOORS = [22.0, 32.0, 42.0]; CLEAR = 9.0  # M168
 CELL_Y0 = [YH + 7, YH + 6, YH + 5]       # 62, 61, 60 – יציע 5/6/7 (M153–M155)
 PART = 1.0; NC = 5
 L = (X0 - X1 - PART * (NC - 1)) / NC     # 12.6
@@ -218,11 +218,11 @@ bm = bmesh.new(); box(bm, (X1, CELL_Y0[0], 22.1), (X0, YT, 22.12))   # מעל ה
 me4 = D.meshes.new('taim_tzafon_v66'); bm.to_mesh(me4); bm.free()
 for mt in bay.data.materials: me4.materials.append(mt)
 o4 = D.objects.new('taim_tzafon_v66', me4); sc.collection.objects.link(o4); o4.hide_render = True; o4.display_type = 'WIRE'
-o4['title_he'] = 'התאים שבצפון'; o4['entry_id'] = 'taim'; o4['info'] = 'taim'; o4['measure_id'] = 'M166'
+o4['title_he'] = 'התאים שבצפון'; o4['entry_id'] = 'taim'; o4['info'] = 'taim'; o4['measure_id'] = 'M168'
 o4['source'] = 'מידות ד,ג–ה,ז; רמב"ם בית הבחירה ד,ד–ה; ד,ט'
 o4['cells'] = '%d x %d; L=%.2f; y0=%s; floors=%s; clear=%.1f' % (NC, len(FLOORS), L, CELL_Y0, FLOORS, CLEAR)
 
 sc['model_version'] = 'v66'
-sc['taim_v66'] = 'T-818: north cell band (3 stories 5/6/7), cell wall 5, mesiba 3 (rising), NE corner cell with 5 openings; M166 model measure'
+sc['taim_v66'] = 'T-818: north cell band (3 stories 5/6/7), cell wall 5, mesiba 3 (rising), NE corner cell with 5 openings; M168 model measure'
 bpy.ops.wm.save_as_mainfile(filepath=f, compress=False)
 print('saved v66')
