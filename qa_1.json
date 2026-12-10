@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V72_goref_pesachter_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 183.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 47.6,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V72_goref_pesachter_b_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 14.9,
+  "clipped": 5.83,
+  "crushed": 94.17,
+  "std": 59.8,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (15)",
+   "פיקסלים שרופים 5.8%",
+   "פיקסלים שחורים 94.2%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
