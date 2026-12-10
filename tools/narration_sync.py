@@ -451,8 +451,8 @@ def main(argv=None):
     sug['recheck_summary'] = c2.summary(); sug['recheck_problems'] = [i for i in c2.items if i['status'] in ('FAIL', 'WARN') and i['id'] == 'N8']
     sug['schedule_after_retime'] = sched2
     os.makedirs(A.out, exist_ok=True)
-    meta = 'קריינות: %s · תסריט: %s (מודל %s) · %s' % (os.path.relpath(A.narration, ROOT), os.path.relpath(A.plan, ROOT), plan.get('model'), c.summary())
-    rep = dict(tool='narration_sync', narration=os.path.relpath(A.narration, ROOT), plan=os.path.relpath(A.plan, ROOT), model=plan.get('model'),
+    meta = 'קריינות: %s · תסריט: %s (מודל %s) · %s' % (os.path.relpath(A.narration, ROOT).replace(os.sep, '/'), os.path.relpath(A.plan, ROOT).replace(os.sep, '/'), plan.get('model'), c.summary())
+    rep = dict(tool='narration_sync', narration=os.path.relpath(A.narration, ROOT).replace(os.sep, '/'), plan=os.path.relpath(A.plan, ROOT).replace(os.sep, '/'), model=plan.get('model'),
                wps=A.wps, summary=c.summary(), checks=c.items, schedule=sched, captions=caps, suggested_timing=sug, stations_without_narration=missing,
                lashon='לשון הקריינות – כפי שנכתבה בקובץ הקריינות; ההשוואה ללשון המקור רק מול data/lashon_verified.json')
     json.dump(rep, open(os.path.join(A.out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -613,7 +613,7 @@ def collect(root):
             ref = o.get('ref') or o.get('source_ref') or o.get('source')
             for k, v in o.items():
                 if QKEY.match(k) and isinstance(v, str) and v.strip():
-                    items.append({'file': os.path.relpath(f, root), 'path': f'{path}/{k}', 'ref': ref, 'quote': v,
+                    items.append({'file': os.path.relpath(f, root).replace(os.sep, '/'), 'path': f'{path}/{k}', 'ref': ref, 'quote': v,
                                   'quote_from': ' '.join(str(o.get(x) or '') for x in ('quote_from', 'url'))})
     lv = json.load(open(os.path.join(root, 'data', 'lashon_verified.json'), encoding='utf-8'))
     for ref, o in lv.get('refs', {}).items():
