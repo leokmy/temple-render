@@ -211,7 +211,7 @@
  ],
  "notes": [
   "לילה כ (סוכן ד, T-436): ערך חדש. model_objects ריק בכוונה – הלחיצה על השערים פותחת את shaarei_haazara ו-shaar_haheichal, וערך זה נפתח מהם ומתחנת השחיטה.",
-  "המשימה ציינה \"רמב\"ם כלי המקדש ז,ה – מספר לא אומת\"; בפועל אומת בלילה טו לפי עמוד chabad.org (data/lashon_verified.json).",
+  "המשימה ציינה שמספר ההלכה \"רמב\"ם כלי המקדש ז,ה\" טרם נבדק; בפועל אומת בלילה טו לפי עמוד chabad.org (data/lashon_verified.json).",
   "תחנה 11 (shaar_heichal) מקושרת היום לערך heichal – מוצע לקשר אותה ל-ptichat_shaarei_haazara או ל-shaar_haheichal.",
   "(9.12.2026 לילה כט (סוכן ד, T-593)) סנכרון \"לא אומת\": הוסף ציטוט מ-data/texts (ספריא) שאומת ב-verify_quote, והוסר הסימון בפריט המתאים."
  ],
