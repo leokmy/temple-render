@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # בדיקות יחידה ל-nisuch_shir_sync.py (T-1072, הממציא, תחנה 1). הרצה: python3 -I tools/test_nisuch_shir_sync.py
 # רץ בלי scipy, בלי ffmpeg ובלי bpy. ציר זמן סינתטי תקין + בקרות שליליות (כל אחת מכשילה רק את הבדיקה שלה),
-# ובסוף – הנתונים האמיתיים: סדר המשנה (N1–N8, N12) חייב לעבור; N9–N11 מדווחות ולא נאכפות כאן (ראה T-1101).
+# ובסוף – הנתונים האמיתיים: סדר המשנה (N1–N8, N12) חייב לעבור; N9–N11 מדווחות ולא נאכפות כאן (ראה T-1102).
 import os, sys, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nisuch_shir_sync as N
@@ -150,7 +150,7 @@ case('ייבוא בלי scipy לא משאיר מודול מדומה', all(type(s
 # --- הנתונים האמיתיים ---
 real = st(N.run())
 case('אמיתי: סדר המשנה והרמב"ם (N1–N8, N12) – אין FAIL', [k for k in ('N0', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N12') if real.get(k) == 'FAIL'], [])
-print('INFO אמיתי: N9=%s N10=%s N11=%s N6b=%s (מדווח, לא נאכף כאן – T-1101, T-1102)' % (real.get('N9'), real.get('N10'), real.get('N11'), real.get('N6b')))
+print('INFO אמיתי: N9=%s N10=%s N11=%s N6b=%s (מדווח, לא נאכף כאן – T-1102, T-1103)' % (real.get('N9'), real.get('N10'), real.get('N11'), real.get('N6b')))
 
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)
