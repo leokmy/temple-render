@@ -3772,6 +3772,20 @@
    "site": "ספריא – רמב\"ם (data/texts)",
    "task": "T-894",
    "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רש\"י ויקרא ו,ד": {
+   "quote": "הצבור בתפוח, כשהוא הרבה ואין מקום למערכה, מוציאו משם; ואין זה חובה לכל יום, אבל התרומה חובה בכל יום",
+   "url": "https://www.sefaria.org/Rashi_on_Leviticus.6.4?lang=he",
+   "site": "ספריא – רש\"י על התורה (data/texts)",
+   "task": "T-893",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "רש\"י חולין צ,ב": {
+   "quote": "שהיו גורפין האפר תמיד וצוברין שם וכשהוא רבה מוציאין אותו לחוץ",
+   "url": "https://www.sefaria.org/Rashi_on_Chullin.90b?lang=he",
+   "site": "ספריא – רש\"י על חולין (data/texts)",
+   "task": "T-893",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
