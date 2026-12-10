@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+# nisuch_shir_sync.py – "ניסוך היין והשיר בסנכרון" (T-1072, הממציא, סבב תחנה 1, 10.12.2026).
+#
+# בודק את ציר הזמן של סוף התמיד – מן החצוצרות שעל שלחן החלבים ועד סוף השיר – בשלושה קבצים יחד:
+#   data/sound_map_cues.json (הרמזים, בזמני הסרט), data/shir_shel_yom_film.json (פרקי השיר והכתוביות),
+#   ו-tools/sfx_shir.py / tools/sfx_chatzotzrot.py (מה שהקול הסינתטי משמיע בפועל בתוך כל רמז שיש לו "sfx").
+# הכלי אינו מסנתז קול ואינו צריך scipy/ffmpeg/bpy – רק JSON וחשבון זמנים, ולכן רץ בתחנה.
+#
+# מקור (הלשונות אומתו מול data/texts בלילות קודמים – decision_t686.md, sfx_shir.py):
+#   תמיד ז,ג – "תקעו והריעו ותקעו. באו ועמדו אצל בן ארזא, אחד מימינו ואחד משמאלו. שחה לנסך, והניף הסגן בסודרים,
+#     והקיש בן ארזא בצלצל, ודברו הלוים בשיר. הגיעו לפרק, תקעו, והשתחוו העם. על כל פרק, תקיעה".
+#   רמב"ם תמידין ומוספין ו,ז – "הקיש זה בצלצל ותקעו אלו בחצוצרות ודברו הלוים בשיר. הגיעו לפרק תקעו";
+#     ו,ה – "ותוקעין תשע תקיעות על פרקי השיר" (בסרט: אות אחת לכל פרק – קיצור מסומן, decision_t686).
+#   רמב"ם כלי המקדש ג,ב ("בעת ניסוך היין"); ג,ד ("והצלצל אחד בלבד"); ערכין ב,ה ("והצלצל לבד"); ערכין ב,ג (חליל – לא בחול).
+#   הכרעת הפרויקט (T-686): התקיעה בתחילת כל פרק, כרמב"ם ותוספות סוכה נד,א; הדעה האחרת (ברטנורא) – בסוף הפרק.
+#
+# בדיקות (FAIL – סדר שסותר את המשנה/הרמב"ם או קבצים שסותרים זה את זה; WARN – עיצוב):
+#   N1  החצוצרות (תר"ת) נגמרות לפני הנפת הסודרין.
+#   N2  הסודרין לפני הצלצל (FAIL); הפער ביניהם ≤ 0.5 ש' (WARN).
+#   N3  השיר מתחיל אחרי הצלצל: S26_shir.t0 ≥ S25_tziltzal.t0 (לשון T-1072).
+#   N4  אין שיר/כינור/נבל (רמז או sfx) שמתחיל לפני הצלצל.
+#   N5  שלוש תקיעות פרקים בדיוק.
+#   N6  התקיעה הראשונה: אחרי תחילת הצלצל ונגמרת לפני השירה (FAIL); סמוכה לצלצל ≤ 1 ש' (WARN – "הקיש זה... ותקעו אלו").
+#   N7  התקיעות השנייה והשלישית בתוך חלון השיר; אין תקיעה אחרי סוף השיר.
+#   N8  data/shir_shel_yom_film.json תואם לרמזים: כל פרק מתחיל כשהתקיעה שלפניו נגמרת (±0.05), הפרק האחרון נגמר עם השיר,
+#       וכל כתובית בתוך הפרק שלה ולא בזמן תקיעה.
+#   N9  מה שנשמע בפועל כשמיישמים כל רמז לפי שדה ה-"sfx" שלו: שלוש תקיעות פרקים בדיוק (לא כפולות).
+#       הקול shir_halviim כולל בתוכו צלצל ותקיעה לכל פרק; אם גם הרמזים S26_tekiot_prakim נושאים sfx "tekia" – כל תקיעה נשמעת פעמיים.
+#   N10 צלצל אחד בלבד נשמע (ערכין ב,ה; רמב"ם כלי המקדש ג,ד).
+#   N11 חלונות השירה שבתוך shir_halviim תואמים לפרקים שבקובץ הסרט (±0.3 ש') – אחרת הכתוביות אינן על השירה.
+#   N12 יום חול: אין חליל ואין שופר ברמזי S25/S26.
+#
+# שימוש: python3 -I tools/nisuch_shir_sync.py [--cues data/sound_map_cues.json] [--film data/shir_shel_yom_film.json] [--json out.json]
+# קוד יציאה 1 אם יש FAIL.
+import os, sys, json
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.join(ROOT, 'tools')
+CUES = os.path.join(ROOT, 'data', 'sound_map_cues.json')
+FILM = os.path.join(ROOT, 'data', 'shir_shel_yom_film.json')
+
+TRT, SUD, TZI, SHIR, TEK = 'S25_chatzotzrot_trt', 'S25_sudarin', 'S25_tziltzal', 'S26_shir', 'S26_tekiot_prakim'
+SHIR_INSTR = ('שיר', 'כינור', 'נבל')
+CHOL_FORBIDDEN = ('חליל', 'שופר')
+SRC = 'תמיד ז,ג; רמב"ם תמידין ומוספין ו,ה–ז; רמב"ם כלי המקדש ג,ב–ד; ערכין ב,ג; ב,ה'
+EPS = 0.05
+
+
+def _sfx_modules():
+    """sfx_shir, sfx_chatzotzrot – בשביל timeline() בלבד (חשבון זמנים). בלי scipy: מייבאים עם scipy מדומה, ומנקים אחר כך."""
+    sys.path.insert(0, HERE) if HERE not in sys.path else None
+    try:
+        import sfx_shir, sfx_chatzotzrot
+        return sfx_shir, sfx_chatzotzrot
+    except ImportError:
+        from unittest import mock
+        names = ['scipy', 'scipy.signal', 'scipy.io', 'scipy.io.wavfile']
+        own = ['sfx_shir', 'sfx_chatzotzrot', 'sfx_gever', 'gate_sound', 'sfx_library']
+        for m in own: sys.modules.pop(m, None)
+        fake = {n: mock.MagicMock() for n in names}
+        with mock.patch.dict(sys.modules, fake):
+            import sfx_shir, sfx_chatzotzrot
+        for m in own: sys.modules.pop(m, None)          # שלא יישאר מודול עם scipy מדומה למי שמייבא אחרינו
+        return sfx_shir, sfx_chatzotzrot
+
+
+def heard(cues, mods=None):
+    """מה נשמע כשכל רמז מיושם לפי ה-sfx שלו (או, בלי sfx, לפי הכלי שברמז): רשימת (זמן, סוג, מזהה הרמז).
+    סוגים: 'tekia' (אות חצוצרות אחת), 'terua', 'tziltzal', 'shir' (חלון שירה: זמן = תחילתו, ועוד שדה סוף)."""
+    S, C = mods or _sfx_modules()
+    ev = []
+    for c in cues:
+        t0, t1, k = float(c['t0']), float(c['t1']), c.get('sfx')
+        if k == 'shir_halviim':
+            T = S.timeline(span=max(t1 - t0, 0.1))
+            ev.append(dict(t=t0 + T['tziltzal'], kind='tziltzal', cue=c['id']))
+            for p in range(1, T['prakim'] + 1):
+                ev.append(dict(t=t0 + T['tekia%d' % p][0], kind='tekia', cue=c['id'], perek=p))
+                ev.append(dict(t=t0 + T['shir%d' % p][0], t1=t0 + T['shir%d' % p][1], kind='shir', cue=c['id'], perek=p))
+        elif k in ('tekia', 'chatzotzrot'):
+            T = C.timeline('T' if k == 'tekia' else 'TRT', tekia=min(0.9, max(0.45, (t1 - t0 - 0.28) / 3)) if k == 'chatzotzrot' else 0.9)
+            for name, v in T.items():
+                if name == 'end': continue
+                ev.append(dict(t=t0 + v[0], kind='tekia' if name.startswith('tekia') else 'terua', cue=c['id']))
+        elif c.get('instrument') == 'צלצל':
+            ev.append(dict(t=t0, kind='tziltzal', cue=c['id']))
+        elif c.get('instrument') == 'חצוצרה':
+            ev.append(dict(t=t0, kind='tekia', cue=c['id']))
+        elif c.get('instrument') in SHIR_INSTR:
+            ev.append(dict(t=t0, t1=t1, kind='shir', cue=c['id']))
+    return sorted(ev, key=lambda e: e['t'])
+
+
+def _clusters(ts, tol=0.3):
+    out = []
+    for t in sorted(ts):
+        if out and t - out[-1][-1] <= tol: out[-1].append(t)
+        else: out.append([t])
+    return out
+
+
+def compute(cues, film=None, mods=None, day='chol'):
+    """מחזיר רשימת תוצאות: dict(id, status PASS/FAIL/WARN/SKIP, msg)."""
+    res = []
+    def add(i, ok, msg, warn=False):
+        res.append(dict(id=i, status='PASS' if ok else ('WARN' if warn else 'FAIL'), msg=msg))
+    by = {c['id']: c for c in cues}
+    teks = sorted([c for c in cues if c['id'].startswith(TEK)], key=lambda c: c['t0'])
+    missing = [i for i in (TRT, SUD, TZI, SHIR) if i not in by]
+    if missing:
+        add('N0', False, 'חסרים רמזים: ' + ', '.join(missing)); return res
+    trt, sud, tzi, shir = by[TRT], by[SUD], by[TZI], by[SHIR]
+
+    add('N1', trt['t1'] <= sud['t0'] + 1e-6, 'תר"ת נגמרת %.2f, הסודרין %.2f' % (trt['t1'], sud['t0']))
+    add('N2', sud['t1'] <= tzi['t0'] + 1e-6, 'הסודרין נגמרים %.2f, הצלצל %.2f' % (sud['t1'], tzi['t0']))
+    if sud['t1'] <= tzi['t0'] + 1e-6 and tzi['t0'] - sud['t1'] > 0.5:
+        add('N2b', False, 'פער של %.2f ש\' בין הסודרין לצלצל (הסודרין הם האות לצלצל)' % (tzi['t0'] - sud['t1']), warn=True)
+    add('N3', shir['t0'] >= tzi['t0'] - 1e-6, 'הצלצל %.2f, השיר %.2f' % (tzi['t0'], shir['t0']))
+    early = [c['id'] for c in cues if (c.get('instrument') in SHIR_INSTR or c.get('sfx') == 'shir_halviim') and c['t0'] < tzi['t0'] - 1e-6]
+    add('N4', not early, 'שיר לפני הצלצל: ' + ', '.join(early) if early else 'אין שיר או כלי שיר לפני הצלצל')
+    ev = heard(cues, mods)
+    # תחילת השירה בפה: ברמז עם sfx shir_halviim – חלון השירה הראשון שבתוך הקול (הרמז עצמו כולל גם את הצלצל והתקיעה)
+    sing0 = min([e['t'] for e in ev if e['kind'] == 'shir' and e['cue'] == SHIR] or [shir['t0']])
+    add('N5', len(teks) == 3, '%d תקיעות פרקים (צריך 3)' % len(teks))
+    if teks:
+        k1 = teks[0]
+        add('N6', k1['t0'] >= tzi['t0'] - 1e-6 and k1['t1'] <= sing0 + EPS,
+            'התקיעה הראשונה %.2f–%.2f; הצלצל %.2f, השירה %.2f' % (k1['t0'], k1['t1'], tzi['t0'], sing0))
+        gap = k1['t0'] - tzi['t1']
+        if gap > 1.0:
+            add('N6b', False, 'התקיעה הראשונה %.2f ש\' אחרי סוף הצלצל – ברמב"ם הן סמוכות ("הקיש זה בצלצל ותקעו אלו")' % gap, warn=True)
+        late = [c['id'] for c in teks[1:] if not (shir['t0'] - EPS <= c['t0'] and c['t1'] <= shir['t1'] + EPS)]
+        after = [c['id'] for c in teks if c['t0'] >= shir['t1'] - EPS]
+        add('N7', not late and not after, ('מחוץ לחלון השיר: ' + ', '.join(late + after)) if late or after else 'התקיעות השנייה והשלישית בתוך השיר, ואין תקיעה אחריו')
+
+    prakim = None
+    if film is None:
+        res.append(dict(id='N8', status='SKIP', msg='אין קובץ סרט'))
+    else:
+        prakim = film.get('prakim', {}).get('list', []); bad = []
+        if len(prakim) != len(teks): bad.append('%d פרקים מול %d תקיעות' % (len(prakim), len(teks)))
+        for p in prakim:
+            tb = by.get(p.get('tekia_before'))
+            if tb is None: bad.append('פרק %s: tekia_before לא קיים ברמזים' % p.get('perek')); continue
+            if abs(p['t0'] - tb['t1']) > EPS: bad.append('פרק %s מתחיל %.2f, התקיעה שלפניו נגמרת %.2f' % (p['perek'], p['t0'], tb['t1']))
+        if prakim and abs(prakim[-1]['t1'] - shir['t1']) > EPS: bad.append('הפרק האחרון נגמר %.2f, השיר %.2f' % (prakim[-1]['t1'], shir['t1']))
+        pk = {p['perek']: p for p in prakim}
+        for s in film.get('subtitles', {}).get('cues', []):
+            p = pk.get(s.get('perek'))
+            if p is None or s['t0'] < p['t0'] - 1e-6 or s['t1'] > p['t1'] + 1e-6: bad.append('כתובית %s מחוץ לפרק שלה' % s.get('id'))
+            if any(s['t0'] < c['t1'] - 1e-6 and c['t0'] < s['t1'] - 1e-6 for c in teks): bad.append('כתובית %s בזמן תקיעה' % s.get('id'))
+        add('N8', not bad, '; '.join(bad) if bad else 'קובץ הסרט תואם לרמזים (%d פרקים)' % len(prakim))
+
+    tk = [e['t'] for e in ev if e['kind'] == 'tekia' and tzi['t0'] - 1e-6 <= e['t'] <= shir['t1'] + 1.0]
+    cl = _clusters(tk)
+    srcs = sorted({e['cue'] for e in ev if e['kind'] == 'tekia' and tzi['t0'] - 1e-6 <= e['t'] <= shir['t1'] + 1.0})
+    add('N9', len(cl) == 3, '%d תקיעות פרקים נשמעות (צריך 3): %s; מקורן: %s' % (len(cl), ', '.join('%.2f' % c[0] for c in cl), ', '.join(srcs)))
+    tz = [e for e in ev if e['kind'] == 'tziltzal']
+    add('N10', len(_clusters([e['t'] for e in tz])) == 1,
+        '%d הקשות צלצל נשמעות (צריך 1): %s' % (len(tz), ', '.join('%s %.2f' % (e['cue'], e['t']) for e in tz)))
+    win = [e for e in ev if e['kind'] == 'shir' and 'perek' in e]
+    if prakim and win:
+        bad = ['פרק %d: השירה נשמעת %.2f–%.2f, בקובץ הסרט %.2f–%.2f' % (e['perek'], e['t'], e['t1'], p['t0'], p['t1'])
+               for e in win for p in prakim if p['perek'] == e['perek'] and (abs(e['t'] - p['t0']) > 0.3 or abs(e['t1'] - p['t1']) > 0.3)]
+        if len(win) != len(prakim): bad.append('%d חלונות שירה מול %d פרקים' % (len(win), len(prakim)))
+        add('N11', not bad, '; '.join(bad) if bad else 'חלונות השירה שבקול תואמים לפרקים')
+    else:
+        res.append(dict(id='N11', status='SKIP', msg='אין sfx של שיר או אין קובץ סרט'))
+    if day == 'chol':
+        forb = [c['id'] for c in cues if c['id'].startswith(('S25', 'S26')) and (c.get('instrument') in CHOL_FORBIDDEN or c.get('sfx') in ('shofar', 'chalil'))]
+        add('N12', not forb, 'כלי אסור ביום חול: ' + ', '.join(forb) if forb else 'אין חליל ואין שופר')
+    return res
+
+
+def run(cues_path=CUES, film_path=FILM):
+    d = json.load(open(cues_path, encoding='utf-8'))
+    film = json.load(open(film_path, encoding='utf-8')) if film_path and os.path.exists(film_path) else None
+    return compute(d['cues'], film, day=d.get('day', 'chol'))
+
+
+if __name__ == '__main__':
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument('--cues', default=CUES); ap.add_argument('--film', default=FILM); ap.add_argument('--json')
+    A = ap.parse_args()
+    res = run(A.cues, A.film)
+    for r in res: print(r['status'], r['id'], r['msg'])
+    nf = sum(r['status'] == 'FAIL' for r in res); nw = sum(r['status'] == 'WARN' for r in res)
+    print('nisuch_shir_sync: %s – %d FAIL, %d WARN (מקור: %s)' % ('FAIL' if nf else 'PASS', nf, nw, SRC))
+    if A.json:
+        json.dump(dict(tool='nisuch_shir_sync', task='T-1072', source=SRC, results=res), open(A.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sys.exit(1 if nf else 0)
