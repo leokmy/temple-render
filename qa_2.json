@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V73_gefen_geza.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 159.3,
+  "clipped": 0.41,
+  "crushed": 0.0,
+  "std": 51.7,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V73_gefen_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 158.1,
+  "clipped": 0.01,
+  "crushed": 0.0,
+  "std": 48.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
