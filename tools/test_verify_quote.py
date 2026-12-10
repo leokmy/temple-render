@@ -77,6 +77,14 @@ def test_sifrei_bamidbar():
     assert v.parse_ref('ספרי דברים פיסקא א', T) == []
 
 
+def test_keritot_daf_only():
+    # T-795 (לילה לח): כריתות – אין קובץ משנה; "ו,א" הוא דף ו עמוד א בבבלי, לא משנה ו,א
+    assert v.parse_ref('כריתות ו,א', {}) [0][:3] == ('Keritot', 'dafs', [('6a', None)])
+    assert v.parse_ref('כריתות ו,ב', {}) [0][2] == [('6b', None)]
+    T = dict(TEXTS, Keritot={'dafs': {'6b': ['אחד עשר סממנין נאמרו לו למשה בסיני']}})
+    assert v.verify('אחד עשר סממנין נאמרו לו למשה בסיני', 'כריתות ו,ב', T)['status'] == 'אומת'
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

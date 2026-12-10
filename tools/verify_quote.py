@@ -45,7 +45,10 @@ MISHNAH = {'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומ�
 TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
           'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah',
-          'סנהדרין': 'Sanhedrin'}   # T-623 (לילה ל)
+          'סנהדרין': 'Sanhedrin',   # T-623 (לילה ל)
+          'כריתות': 'Keritot'}      # T-795 (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
+# T-795: מסכתות שאין להן קובץ משנה ב-data/texts – "ו,א"/"ו,ב" שלהן הוא תמיד דף ועמוד בבבלי
+DAF_ONLY = {'כריתות'}
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
@@ -72,7 +75,7 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           'שופר וסוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'שופר סוכה ולולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav',
           'הלכות לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'רמב"ם לולב': 'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
-       'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5}
+       'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
 
 NUM = r'[א-ת]{1,4}["\'׳״]?'
@@ -156,7 +159,7 @@ def parse_ref(ref, texts, allow_comment=False):
             continue
         mfile = MISHNAH.get(book)
         nch = max(len(texts.get(mfile, {}).get('chapters', {})) if mfile in texts else 0, NCH.get(book, 0)) or 99
-        is_daf = book in TALMUD and (c > nch or (m.group('pre') or '').startswith('בבלי'))  # לילה כז (T-556): "בבלי" מפורש – דף
+        is_daf = book in TALMUD and (book in DAF_ONLY or c > nch or (m.group('pre') or '').startswith('בבלי'))  # לילה כז (T-556): "בבלי" מפורש – דף
         if is_daf and m.group('a') in ('א', 'ב'):
             locs = [(f"{c}{'a' if m.group('a') == 'א' else 'b'}", None)]
             if b == 2 and m.group('a') == 'א':

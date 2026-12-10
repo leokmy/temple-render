@@ -37,9 +37,18 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-755 / T-758 (סוכן ג, לילה לו): תוי"ט על אבות (עשרה ניסים); תפארת ישראל על מידות (נוסח הצפון והדרום בלשכות) ועל יומא
          'Tosafot_Yom_Tov_on_Pirkei_Avot', 'Yachin_on_Mishnah_Middot', 'Boaz_on_Mishnah_Middot', 'Yachin_on_Mishnah_Yoma',
          # T-779 (סוכן ד, לילה לז): שמחת בית השואבה – רמב"ם הלכות שופר וסוכה ולולב (ח,יב–טו) ומפרשי משנה סוכה
-         'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Bartenura_on_Mishnah_Sukkah', 'Tosafot_Yom_Tov_on_Mishnah_Sukkah', 'Rambam_on_Mishnah_Sukkah', 'Yachin_on_Mishnah_Sukkah']
+         'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Bartenura_on_Mishnah_Sukkah', 'Tosafot_Yom_Tov_on_Mishnah_Sukkah', 'Rambam_on_Mishnah_Sukkah', 'Yachin_on_Mishnah_Sukkah',
+         # T-797 (סוכן ג, לילה לח): "לא אומת" שנשארו – ברטנורא זבחים (kevesh), משנה בבא קמא ז,ז (kriat_hagever), ירושלמי סוכה ה,א ובראשית רבה ע,ח
+         # (ezrat_nashim – סגולה), משנה למלך על תמידין ומוספין ועל מעשה הקרבנות (minchat_chavitin), ברטנורא ותוי"ט על מנחות
+         'Bartenura_on_Mishnah_Zevachim', 'Mishnah_Bava_Kamma', 'Jerusalem_Talmud_Sukkah', 'Bereshit_Rabbah',
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings',
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure', 'Bartenura_on_Mishnah_Menachot']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav': ['Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Mishneh_Torah,_Shofar,_Sukkah,_and_Lulav'],
+ALIAS = {'Bereshit_Rabbah': ['Bereshit_Rabbah', 'Genesis_Rabbah'],
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings': [
+             'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings', 'Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings'],
+         'Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure': ['Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure'],
+         'Mishneh_Torah,_Shofar,_Sukkah_and_Lulav': ['Mishneh_Torah,_Shofar,_Sukkah_and_Lulav', 'Mishneh_Torah,_Shofar,_Sukkah,_and_Lulav'],
          'Tosafot_Yom_Tov_on_Pirkei_Avot': ['Tosafot_Yom_Tov_on_Pirkei_Avot', 'Tosafot_Yom_Tov_on_Mishnah_Avot'],
          'Bartenura_on_Mishnah_Avot': ['Bartenura_on_Pirkei_Avot', 'Bartenura_on_Mishnah_Avot'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': ['Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
@@ -69,7 +78,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-755 (סוכן ג, לילה לו): תוספות על יומא (עשרה ניסים, הגורלות)
           'Tosafot_on_Yoma',
           # T-755 (סוכן ג, לילה לו): כריתות ו,א–ב – ברייתא פיטום הקטורת (ketoret chain/8)
-          'Keritot']
+          'Keritot',
+          # T-797 (סוכן ג, לילה לח): רש"י ותוספות ערכין (magrefa notes/3), יבמות ז,ב ותוספות שם (shaar_nikanor)
+          'Rashi_on_Arakhin', 'Tosafot_on_Arakhin', 'Yevamot', 'Tosafot_on_Yevamot']
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
