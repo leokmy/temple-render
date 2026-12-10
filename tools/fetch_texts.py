@@ -55,9 +55,16 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-916 (סוכן ג, לילה מג): ירושלמי חגיגה פ"ג – 93 האזכרות ור' חונא (hashkaat_hatamid; ברטנורא ותוי"ט תמיד ג,ד)
          'Jerusalem_Talmud_Chagigah',
          # T-945 (סוכן ג, לילה מד): הלכות איסורי מזבח (פרק ב – המומים; bikur_hatamid)
-         'Mishneh_Torah,_Things_Forbidden_on_the_Altar']
+         'Mishneh_Torah,_Things_Forbidden_on_the_Altar',
+         # T-1029 (סוכן ג, לילה מז): טומאת שורפי הפרים – הלכות פרה אדומה, שאר אבות הטומאות, ופיה"מ זבחים/יומא/פרה
+         'Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Other_Sources_of_Impurity', 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer',
+         'Rambam_on_Mishnah_Zevachim', 'Rambam_on_Mishnah_Yoma', 'Rambam_on_Mishnah_Parah']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
+ALIAS = {'Mishneh_Torah,_Other_Sources_of_Impurity': ['Mishneh_Torah,_Other_Sources_of_Impurity', 'Mishneh_Torah,_Other_Sources_of_Defilement',
+                                                     'Mishneh_Torah,_Other_Fathers_of_Impurity', 'Mishneh_Torah,_Shaar_Avot_HaTumot'],
+         'Mishneh_Torah,_Red_Heifer': ['Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Parah_Adumah'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer': ['Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer', 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer'],
+         'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
          # T-945 (סוכן ג, לילה מד)
          'Mishneh_Torah,_Things_Forbidden_on_the_Altar': ['Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'Mishneh_Torah,_Forbidden_Things_on_the_Altar',
                                                          'Mishneh_Torah,_Things_Forbidden_on_the_Alter'],
