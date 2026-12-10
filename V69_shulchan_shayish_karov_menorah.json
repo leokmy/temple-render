@@ -1,0 +1,151 @@
+{
+ "shot": "V69_shulchan_shayish_karov",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1258.0,
+    62.3,
+    1259.3,
+    64.8
+   ],
+   "bbox_full": [
+    1258.0,
+    62.3,
+    1259.3,
+    64.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1266.9,
+    62.2,
+    1268.2,
+    64.7
+   ],
+   "bbox_full": [
+    1266.9,
+    62.2,
+    1268.2,
+    64.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1275.8,
+    62.2,
+    1277.2,
+    64.7
+   ],
+   "bbox_full": [
+    1275.8,
+    62.2,
+    1277.2,
+    64.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1282.1,
+    62.2,
+    1283.4,
+    64.6
+   ],
+   "bbox_full": [
+    1282.1,
+    62.2,
+    1283.4,
+    64.6
+   ],
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1287.9,
+    62.1,
+    1289.2,
+    64.6
+   ],
+   "bbox_full": [
+    1287.9,
+    62.1,
+    1289.2,
+    64.6
+   ],
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1297.0,
+    62.0,
+    1298.3,
+    64.5
+   ],
+   "bbox_full": [
+    1297.0,
+    62.0,
+    1298.3,
+    64.5
+   ],
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1306.1,
+    62.0,
+    1307.5,
+    64.5
+   ],
+   "bbox_full": [
+    1306.1,
+    62.0,
+    1307.5,
+    64.5
+   ],
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
