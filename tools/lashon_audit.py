@@ -163,8 +163,15 @@ def walk(o, path, parent=None):
         yield path, o, parent
 
 
+LABEL_Q = '"\'״”“׳'
+
+
 def occurrences(text):
     for m in MARK.finditer(text):
+        # לילה לז (סוכן ג, T-775): "לא אומת" כשם תווית בתוך מרכאות בדיוק ("לא אומת" / 'לא אומת') – אזכור של התווית
+        #   (בכלים: ערך סטטוס; בהערות: 'מסומן "לא אומת"'), ולא סימון של לשון מקור. אינו נספר.
+        if m.start() > 0 and m.end() < len(text) and text[m.start() - 1] in LABEL_Q and text[m.end()] in LABEL_Q:
+            continue
         yield m
 
 

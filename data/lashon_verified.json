@@ -377,7 +377,9 @@
    "variants_prev": {
     "quote": "הלכו ונתנום מחצי כבש ולמטה במערבו ומלחום"
    },
-   "sefaria_nusach_note": "לילה כב (סוכן ג): הלשון הוחלפה לנוסח ספריא הפתוח (data/texts); הנוסח הקודם ב-variants_prev"
+   "sefaria_nusach_note": "לילה כב (סוכן ג): הלשון הוחלפה לנוסח ספריא הפתוח (data/texts); הנוסח הקודם ב-variants_prev",
+   "url_sefaria": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
+   "quote2_note": "לילה לז (סוכן ג): \"הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום\" אומת שוב מול data/texts/Mishnah_Tamid.json"
   },
   "מידות ד,ב": {
    "quote": "ושני פשפשין היו לו לשער הגדול, אחד בצפון ואחד בדרום. שבדרום, לא נכנס בו אדם מעולם",
@@ -1490,7 +1492,10 @@
    },
    "sefaria_nusach_note": "לילה כב (סוכן ג): הלשון הוחלפה לנוסח ספריא הפתוח (data/texts); הנוסח הקודם ב-variants_prev",
    "quote2": "מטיב זה שבהיכל חמש נרות ויוצאין שניהן מן ההיכל",
-   "card_note": "T-574 (לילה כח, סוכן ג): לכרטיס הזריקה – \"ואחר שזורקין… מטיב זה שבהיכל חמש נרות\" (בלי המילה \"דם\", החלטת מיכאל); אומת מול data/texts (Torat Emet 363)"
+   "card_note": "T-574 (לילה כח, סוכן ג): לכרטיס הזריקה – \"ואחר שזורקין… מטיב זה שבהיכל חמש נרות\" (בלי המילה \"דם\", החלטת מיכאל); אומת מול data/texts (Torat Emet 363)",
+   "quote3": "ושל מוספין היו נותנין אותן מחצי כבש ולמטה במזרחו",
+   "url_sefaria": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+   "quote3_note": "לילה לז (סוכן ג): אומת מול data/texts"
   },
   "רמב\"ם תמידין ומוספין ו,ד": {
    "quote": "ואחר שמעלין האיברים לכבש מתכנסין כלן ללשכת הגזית",
@@ -1746,7 +1751,8 @@
     "version": "William Davidson Edition - Vocalized Aramaic",
     "on": "9.12.2026 (verify_quote, לילה כא)"
    },
-   "quote3": "והכהנים מוקפין ועומדין כמין (ב)כוליאר, והממונה בא ונוטל מצנפת מראשו של אחד מהן"
+   "quote3": "והכהנים מוקפין ועומדין כמין (ב)כוליאר, והממונה בא ונוטל מצנפת מראשו של אחד מהן",
+   "quote4": "לשכת הגזית כמין בסילקי גדולה היתה, פייס במזרחה, וזקן יושב במערבה"
   },
   "יומא כו,א": {
    "quote": "הפייס השלישי חדשים לקטרת באו והפיסו",
@@ -2058,7 +2064,8 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6?lang=he",
     "version": "Torat Emet 363",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote3": "היו שני כהנים עומדין על שלחן החלבים ושתי חצוצרות בידן"
   },
   "רמב\"ם תמידין ומוספין ו,ח": {
    "quote": "אין אומרין שירה אלא על עולות הצבור וזבחי שלמיהם האמורין בתורה",
@@ -3037,7 +3044,9 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction.14.12?lang=he",
     "version": "ספריא – Torat Emet 363 (data/texts)",
     "on": "9.12.2026 (verify_quote/data/texts, לילה לא – סוכן ג)"
-   }
+   },
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
   },
   "רמב\"ם סנהדרין יד,יא": {
    "quote": "אין דנין דיני נפשות אלא בפני הבית והוא שיהיה בית דין הגדול שם בלשכה שבמקדש",
@@ -3164,7 +3173,8 @@
    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.10?lang=he",
    "site": "ספריא – משנה תורה, בית הבחירה ה,י (data/texts)",
    "task": "לילה לד – I34_mesiba",
-   "verified_on": "10.12.2026 (data/texts, לילה לד – סוכן ג, קריינות המסיבה I34_mesiba)"
+   "verified_on": "10.12.2026 (data/texts, לילה לד – סוכן ג, קריינות המסיבה I34_mesiba)",
+   "quote2": "מערבית דרומית לשכת הטלאים"
   },
   "רמב\"ם בית הבחירה ה,יא": {
    "quote": "היורד לבית הטבילה מלשכה זו היה הולך במסבה ההולכת תחת המקדש כלו והנרות דולקות מכאן ומכאן עד שמגיע לבית הטבילה",
@@ -3189,6 +3199,85 @@
    "site": "ספריא – משנה תורה, תמידין ומוספין ד,ד (data/texts)",
    "task": "לילה לו – I36_memune",
    "verified_on": "10.12.2026 (data/texts, לילה לו – סוכן ג)"
+  },
+  "תפארת ישראל תמיד ז,ג": {
+   "quote": "ולרמב\"ם בכל התחלת פרק תקעו. וכן כתבו התוס' ... ולר\"ב כאן בסוף כל פרק תקעו",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+   "site": "ספריא – יכין על משנה תמיד (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "ברטנורא תמיד ג,ב": {
+   "quote": "ברקאי. האיר והבריק השחר",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.3.2?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "רש\"י שמות כז,ג": {
+   "quote": "ויעיו. כתרגומו, מגרפות שנוטלים בהם הדשן",
+   "url": "https://www.sefaria.org/Rashi_on_Exodus.27.3?lang=he",
+   "site": "ספריא – רש\"י על שמות (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "רש\"י זבחים סד,ב": {
+   "quote": "שמאל הוא – מערבו של כבש שמאל הוי כשהאיש פניו למזבח",
+   "url": "https://www.sefaria.org/Rashi_on_Zevachim.64b?lang=he",
+   "site": "ספריא – רש\"י על זבחים (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "רמב\"ם בית הבחירה ד,ו": {
+   "quote": "ושבצפון בו נכנסין. ומהלך בין שני הכתלים עד שמגיע למקום פתוח לקדש משמאלו ונכנס לתוך ההיכל",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.6?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "מנחות נא,ב": {
+   "quote": "מנין שתהא מנחתו קריבה משל יורשין? תלמוד לומר: והכהן המשיח תחתיו מבניו יעשה אתה",
+   "url": "https://www.sefaria.org/Menachot.51b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "כריתות ו,ב": {
+   "quote": "אחד עשר סממנין נאמרו לו למשה בסיני",
+   "url": "https://www.sefaria.org/Keritot.6b?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "תוספות יום טוב תמיד ג,ג": {
+   "quote": "דלשכת הטלאים לפי האמת מערבית דרומית היא",
+   "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.3.3?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "תפארת ישראל מידות א,ד": {
+   "quote": "שבדרום שער הדלק סמוך למערב היה",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.4?lang=he",
+   "site": "ספריא – יכין על משנה מידות (data/texts)",
+   "task": "T-775",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "פירוש המשניות לרמב\"ם מידות א,ו": {
+   "quote": "עשו בקרקעיתם ממעל שבכות להבדיל קרקע השתים של הקדש מקרקע שתים של חול",
+   "quote2": "ופשפש הוא דבר קטן מפסיק מנוקב נקבים קטנים",
+   "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he",
+   "site": "ספריא – פירוש המשניות לרמב\"ם (data/texts)",
+   "task": "לילה לז – קריינות ראשי פספסין (T-777)",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
+  },
+  "ברטנורא תמיד ד,א": {
+   "quote": "לא היו כופתין אותו. את התמיד בשתי ידיו לעצמן או בשתי רגליו לעצמן, כדי שלא לעשות כחקות הגויים",
+   "quote2": "אלא מעקידין אותו. היד עם הרגל, כעקדת יצחק",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.1?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "task": "לילה לז – קריינות האוחזים (T-769)",
+   "verified_on": "2026-12-10 (לילה לז, סוכן ג; data/texts)"
   }
  },
  "not_verified": {

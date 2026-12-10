@@ -26,6 +26,11 @@ _v = {'תמיד ג,ב': {'key': 'תמיד ג,ב'}, 'יומא כח,א': {'key': '
 check('רשימה אחרי "לא אומת:" – הראשון שלא אומת', la.locate(_t, la.MARK.search(_t), '', _v)[2] == 'תמיד ה,ב',
       la.locate(_t, la.MARK.search(_t), '', _v))
 
+# תווית בתוך מרכאות אינה סימון (לילה לז, T-775)
+check('"לא אומת" במרכאות – אזכור תווית, לא נספר', list(la.occurrences('הסטטוס "אומת"/"לא אומת" לכל קול')) == []
+      and list(la.occurrences("{'לא אומת'}")) == [] and len(list(la.occurrences('תמיד ז,ג – לא אומת'))) == 1
+      and len(list(la.occurrences('"רמב"ם ז,ה – מספר לא אומת"'))) == 1)
+
 # 2. מאגר זעיר
 T = tempfile.mkdtemp()
 for d in ('data', 'entries', 'tools'):

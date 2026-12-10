@@ -1460,6 +1460,118 @@
      "shot": "V62_mesiba_petach"
     }
    ]
+  },
+  {
+   "id": "I37_pispasin",
+   "task": "לילה לז (סוכן ג) – ראשי פספסין בבית המוקד כרמב\"ם (T-777, v64; shots/v64_night37.json)",
+   "shots": [
+    "V64_pispasin_trqlin_e",
+    "V64_pispasin_medura"
+   ],
+   "station": 1,
+   "key": "moked",
+   "entry_id": "beit_hamoked",
+   "scene_time": "night",
+   "max_words": 25,
+   "note": "בא אחרי I36_mesiba_petach (לשון המשנה \"וראשי פספסין מבדילין\"); כאן פירוש הרמב\"ם – שבכה מנוקבת, כמו במודל v64. דעת ברטנורא ותוספות יום טוב (ראשי קורות מצד החול) – בערך beit_hamoked, לא בקול.",
+   "sentences": [
+    {
+     "text": "ראשי פספסין – לפי הרמב\"ם: שבכות, להבדיל קרקע השתים של הקודש מקרקע שתים של חול.",
+     "words": 15,
+     "source": "פירוש המשניות לרמב\"ם מידות א,ו",
+     "sources": [
+      {
+       "ref": "פירוש המשניות לרמב\"ם מידות א,ו",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he"
+      }
+     ],
+     "shot": "V64_pispasin_trqlin_e"
+    },
+    {
+     "text": "ופשפש – דבר קטן מפסיק, מנוקב נקבים קטנים.",
+     "words": 8,
+     "source": "פירוש המשניות לרמב\"ם מידות א,ו",
+     "sources": [
+      {
+       "ref": "פירוש המשניות לרמב\"ם מידות א,ו",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.1.6?lang=he"
+      }
+     ],
+     "shot": "V64_pispasin_medura"
+    }
+   ]
+  },
+  {
+   "id": "I37_maakdin",
+   "task": "לילה לז (סוכן ג) – האוחזים בתנוחת אחיזה (T-769, v64 kohen_ochez; shots/v64_night37.json)",
+   "shots": [
+    "V64_ochzim_north",
+    "V64_ochzim_back_close"
+   ],
+   "station": 13,
+   "key": "shechita",
+   "entry_id": "shechitat_hatamid",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "בא אחרי I36_ochzim. בלי שחיטה ובלי דם: רק טעם העקידה (ברטנורא). הכהנים מגבם, יחפים, בלי פנים.",
+   "sentences": [
+    {
+     "text": "לא היו כופתין אותו, כדי שלא לעשות כחקות הגויים; אלא מעקידין אותו – היד עם הרגל, כעקדת יצחק.",
+     "words": 18,
+     "source": "ברטנורא תמיד ד,א",
+     "sources": [
+      {
+       "ref": "ברטנורא תמיד ד,א",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.1?lang=he"
+      }
+     ],
+     "shot": "V64_ochzim_back_close"
+    }
+   ]
+  },
+  {
+   "id": "I37_melicha",
+   "task": "לילה לז (סוכן ג) – האיברים על הכבש ומליחתם, לתמונה K43 של סוכן ה",
+   "shots": [
+    "K43"
+   ],
+   "station": 16,
+   "key": "evarim_kevesh",
+   "entry_id": "kevesh",
+   "scene_time": "morning",
+   "max_words": 25,
+   "note": "לשון המשנה כמות שהיא (המשפט הראשי בתחנה 16 – בלשוננו). בלי דם: האיברים על הכבש ומלח. \"זורקין מלח\" (רמב\"ם ו,ג) הושמט – כלל הקול \"זורק\".",
+   "sentences": [
+    {
+     "text": "הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום.",
+     "words": 7,
+     "source": "תמיד ד,ג",
+     "sources": [
+      {
+       "ref": "תמיד ד,ג",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he"
+      }
+     ],
+     "shot": "K43"
+    },
+    {
+     "text": "ושל מוספין – היו נותנין אותן מחצי כבש ולמטה במזרחו.",
+     "words": 10,
+     "source": "רמב\"ם תמידין ומוספין ו,ג",
+     "sources": [
+      {
+       "ref": "רמב\"ם תמידין ומוספין ו,ג",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he"
+      }
+     ],
+     "shot": "K43"
+    }
+   ]
   }
  ],
  "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק.",
@@ -1467,5 +1579,6 @@
  "date_night33": "10.12.2026 לילה לג (סוכן ג): insert I33_ashan – עמוד העשן בלילה (יומא כא,א–ב; אבות ה,ה) לשוטי V59_ashan_*.",
  "date_night34": "10.12.2026 לילה לד (סוכן ג): insert I34_mesiba – המסיבה ובית הטבילה (רמב\"ם בית הבחירה ה,י–יא; תמיד א,א; מידות א,ו; א,ט) לשוטי V60_mesiba_*.",
  "date_night35": "10.12.2026 לילה לה (סוכן ג): insert I35_hatava_chai – קריינות 'הכהן חי' בהטבה (תמיד ג,ט; רמב\"ם תמידין ומוספין ג,יב)",
- "date_night36": "10.12.2026 לילה לו (סוכן ג): inserts I36_memune (רמב\"ם תמידין ומוספין ד,ג–ד; שקלים ה,א), I36_ochzim (תמיד ד,א; רמב\"ם א,י–יא), I36_mesiba_petach (מידות א,ו)"
+ "date_night36": "10.12.2026 לילה לו (סוכן ג): inserts I36_memune (רמב\"ם תמידין ומוספין ד,ג–ד; שקלים ה,א), I36_ochzim (תמיד ד,א; רמב\"ם א,י–יא), I36_mesiba_petach (מידות א,ו)",
+ "date_night37": "10.12.2026 (לילה לז, סוכן ג): inserts I37_pispasin, I37_maakdin, I37_melicha – לשון מאומתת מול data/texts."
 }
