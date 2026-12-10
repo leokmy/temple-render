@@ -1,0 +1,47 @@
+[
+ {
+  "file": "V65_achsadra_kitot_night.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 127.2,
+  "clipped": 0.07,
+  "crushed": 0.78,
+  "std": 43.6,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V65_achsadra_kitot_night_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 9.4,
+  "clipped": 3.68,
+  "crushed": 96.32,
+  "std": 48.0,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (9)",
+   "פיקסלים שרופים 3.7%",
+   "פיקסלים שחורים 96.3%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

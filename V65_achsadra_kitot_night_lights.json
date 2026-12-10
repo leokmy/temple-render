@@ -1,0 +1,41 @@
+{
+ "shot": "V65_achsadra_kitot_night",
+ "w": 1280,
+ "h": 720,
+ "lens": 30.0,
+ "lights": [
+  {
+   "name": "fire__volume_T104_gedolah",
+   "kind": "maaracha_gedola",
+   "rel": 1.0,
+   "u": 0.76,
+   "v": 0.4157,
+   "z": 145.635,
+   "wu": 0.0683,
+   "visible": false,
+   "blocker": "bayit__m_ffffff_0.00_0.60_tex"
+  },
+  {
+   "name": "fire__volume_T104_ketoret",
+   "kind": "maaracha_ketoret",
+   "rel": 0.6,
+   "u": 0.8579,
+   "v": 0.4106,
+   "z": 131.422,
+   "wu": 0.0272,
+   "visible": false,
+   "blocker": "bayit__m_ffffff_0.00_0.60_tex"
+  },
+  {
+   "name": "fire__volume_T104_kiyum",
+   "kind": "maaracha_kiyum",
+   "rel": 0.5,
+   "u": 0.762,
+   "v": 0.4114,
+   "z": 131.867,
+   "wu": 0.0191,
+   "visible": false,
+   "blocker": "bayit__m_ffffff_0.00_0.60_tex"
+  }
+ ]
+}

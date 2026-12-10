@@ -1,0 +1,24 @@
+[
+ {
+  "file": "V65_achsadra_west_s.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 36.0,
+  "clipped": 0.0,
+  "crushed": 9.38,
+  "std": 30.2,
+  "levels": 49,
+  "black_corners": [
+   "tr"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 9.4%",
+   "פינה שחורה: tr"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

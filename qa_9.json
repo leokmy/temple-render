@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V65_medura_lehavot_low.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 114.3,
+  "clipped": 0.03,
+  "crushed": 0.0,
+  "std": 56.5,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "V65_achsadra_north_sun.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 16.1,
+  "clipped": 0.0,
+  "crushed": 10.42,
+  "std": 9.0,
+  "levels": 11,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (16)",
+   "פיקסלים שחורים 10.4%"
+  ],
+  "warn": [],
+  "ok": false
+ },
+ {
+  "file": "V65_achsadra_north_sun_kohanim.png",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 0.0,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 0.0,
+  "levels": 1,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (0)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
