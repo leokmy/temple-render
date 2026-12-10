@@ -106,7 +106,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-893 (סוכן ג, לילה מב): חולין צ,ב ורש"י שם – הוצאת הדשן (גיד הנשה)
           'Rashi_on_Chullin',
           # T-916 (סוכן ג, לילה מג): ביצה מ,א – השקאת הבהמה סמוך לשחיטה (פיה"מ ויכין תמיד ג,ד)
-          'Beitzah']
+          'Beitzah',
+          # T-983 (סוכן ג, לילה מה): תוספות מנחות צד,א ("אי אפשר לברר…") – עד עכשיו רק דרך לחם משנה תמידין ומוספין ה,ח
+          'Tosafot_on_Menachot']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
@@ -310,6 +312,37 @@ if only and 'single' in only:
         diag['ralbag:' + base] = {'hits': hits, 'commentaries': sorted({str(l.get('index_title')) for l in links if l.get('category') == 'Commentary'})}
         for h in hits:
             k = 'Ralbag:' + h
+            if k in out and out[k].get('he'): continue
+            j = get1(h); time.sleep(0.4)
+            if not j or not j.get('he'): continue
+            lic = j.get('heLicense')
+            out[k] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic, 'resolved_via': [base]}
+    # T-983 (סוכן ג, לילה מה): הרא"ם (ר' אליהו מזרחי, על רש"י) לשמות כה – לחם הפנים (לחם משנה תמידין ומוספין ה,ח).
+    # שם הספר בספריא אינו ודאי ("Mizrachi, Exodus" / "Mizrachi on Exodus"); מנסים ישירות, ואחר כך דרך הקישורים של
+    # הפסוקים ושל רש"י עליהם. נשמר תחת "Mizrachi:<ref>" (נוסח פתוח בלבד); הקישורים – single_diag.json תחת "mizrachi:<base>".
+    for ref in ['Mizrachi,_Exodus.25.29', 'Mizrachi,_Exodus.25.30', 'Mizrachi_on_Exodus.25.29', 'Mizrachi_on_Exodus.25.30',
+                'Mizrachi,_Exodus.25.23', 'Mizrachi_on_Exodus.25.23']:
+        k = 'Mizrachi:' + ref
+        if k in out and out[k].get('he'): continue
+        j = get1(ref); time.sleep(0.4)
+        if not j or not j.get('he'): out.setdefault(k, {'he': None, 'version': None, 'license': None, 'missing': True}); continue
+        lic = j.get('heLicense')
+        out[k] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic}
+    for base in ['Exodus.25.29', 'Exodus.25.30', 'Rashi_on_Exodus.25.29', 'Rashi_on_Exodus.25.30', 'Rashi_on_Exodus.25.29.1', 'Rashi_on_Exodus.25.30.1']:
+        try:
+            with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
+                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+        except Exception as e:
+            diag['mizrachi:' + base] = {'error': str(e)}; continue
+        if not isinstance(links, list): diag['mizrachi:' + base] = {'error': str(links)[:200]}; continue
+        def is_m(l):
+            ct = l.get('collectiveTitle') or {}
+            t = ' '.join([str(l.get('index_title', '')), str(ct.get('en', '')), str(ct.get('he', ''))])
+            return 'Mizrachi' in t or 'מזרחי' in t or 'רא"ם' in t
+        hits = sorted({l.get('ref') for l in links if l.get('ref') and is_m(l)})
+        diag['mizrachi:' + base] = {'hits': hits, 'commentaries': sorted({str(l.get('index_title')) for l in links if l.get('category') == 'Commentary'})[:60]}
+        for h in hits:
+            k = 'Mizrachi:' + h
             if k in out and out[k].get('he'): continue
             j = get1(h); time.sleep(0.4)
             if not j or not j.get('he'): continue
