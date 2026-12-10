@@ -1,0 +1,77 @@
+[
+ {
+  "file": "V74_gate_pov_in_08.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 53.9,
+  "clipped": 0.04,
+  "crushed": 0.21,
+  "std": 29.3,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V74_gate_pov_out_01.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 67.1,
+  "clipped": 0.06,
+  "crushed": 0.0,
+  "std": 28.4,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V74_gate_ulam_03.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 186.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 49.7,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "found2",
+   "in_frame": 7,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [
+    "נר 1 מוסתר ברינדור (hide_render)",
+    "נר 2 מוסתר ברינדור (hide_render)",
+    "נר 5 מוסתר ברינדור (hide_render)",
+    "נר 6 מוסתר ברינדור (hide_render)",
+    "נר 7 מוסתר ברינדור (hide_render)"
+   ],
+   "warn": [],
+   "summary": "מנורה: 0/7 דולקים (7 בפריים, 0 גלויים; מלאים 0, עמומים 0; lamps_state=found2) – מוסתרים: 1,2,3,4,5,6,7"
+  },
+  "fail": [
+   "נר 1 מוסתר ברינדור (hide_render)",
+   "נר 2 מוסתר ברינדור (hide_render)",
+   "נר 5 מוסתר ברינדור (hide_render)",
+   "נר 6 מוסתר ברינדור (hide_render)",
+   "נר 7 מוסתר ברינדור (hide_render)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

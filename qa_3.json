@@ -1,0 +1,82 @@
+[
+ {
+  "file": "V74_gate_pov_gap_02.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 66.0,
+  "clipped": 0.04,
+  "crushed": 0.22,
+  "std": 26.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V74_gate_pov_in_03.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 64.0,
+  "clipped": 0.0,
+  "crushed": 0.25,
+  "std": 20.8,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ },
+ {
+  "file": "V74_gate_pov_out_08.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 121.6,
+  "clipped": 1.17,
+  "crushed": 0.0,
+  "std": 64.1,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.2%"
+  ],
+  "ok": true
+ },
+ {
+  "file": "V74_lechem_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 1.6,
+  "clipped": 0.0,
+  "crushed": 100.0,
+  "std": 1.1,
+  "levels": 2,
+  "black_corners": [
+   "tl",
+   "tr",
+   "bl",
+   "br"
+  ],
+  "red_sat": 0.0,
+  "fail": [
+   "פריים ריק או בצבע אחד",
+   "חשוך מדי (2)",
+   "פיקסלים שחורים 100.0%",
+   "פינה שחורה: tl,tr,bl,br"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

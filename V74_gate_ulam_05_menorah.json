@@ -1,0 +1,154 @@
+{
+ "shot": "V74_gate_ulam_05",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "found2",
+ "n_model": 7,
+ "dim": [
+  3,
+  4
+ ],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    492.0,
+    675.3,
+    492.6,
+    676.8
+   ],
+   "bbox_full": [
+    492.0,
+    675.3,
+    492.6,
+    676.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    496.5,
+    675.3,
+    497.1,
+    676.8
+   ],
+   "bbox_full": [
+    496.5,
+    675.3,
+    497.1,
+    676.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    501.1,
+    676.0,
+    501.5,
+    676.8
+   ],
+   "bbox_full": [
+    501.0,
+    675.3,
+    501.6,
+    676.8
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    504.3,
+    676.0,
+    504.7,
+    676.8
+   ],
+   "bbox_full": [
+    504.2,
+    675.3,
+    504.8,
+    676.8
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    507.0,
+    675.3,
+    507.6,
+    676.8
+   ],
+   "bbox_full": [
+    507.0,
+    675.3,
+    507.6,
+    676.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    511.6,
+    675.3,
+    512.1,
+    676.8
+   ],
+   "bbox_full": [
+    511.6,
+    675.3,
+    512.1,
+    676.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    516.1,
+    675.3,
+    516.7,
+    676.8
+   ],
+   "bbox_full": [
+    516.1,
+    675.3,
+    516.7,
+    676.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
