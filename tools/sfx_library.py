@@ -15,6 +15,8 @@
 #      הכרעה – כרמב"ם: כלי שיר בעשרה נקבים. הדעה האחרת (מגרפת הדשן – ראה תוספות יום טוב שם, שדוחה אותה) – הערה בדוח.
 #      הסדר: הזריקה (משב אוויר) ← הכלי נוחת על הרצפה ← עשרה קולות נפתחים יחד, קול גדול שמכסה הכל, והד ארוך.
 #      הגבהים של עשרת הנקבים – עיצוב (המקור אינו מפרט); עשרה קולות נפרדים – מן המקור.
+#  (2ב) kriat_hagever – "קריאת הגבר", קול גביני הכרוז (T-1020, לילה מו): tools/sfx_gever.py – קול אדם אחד רחוק, שלוש קריאות
+#      בלי מילים מובחנות, בלי תרנגול (יומא כ,ב כרב; פיה"מ לרמב"ם תמיד ג,ח), בדיקות K1–K9.
 #  (3) חסימה: שופר וחליל אינם נשמעים ביום חול.
 #      חליל: ערכין ב,ג ("ובשנים עשר יום בשנה החליל מכה לפני המזבח...") ורמב"ם כלי המקדש ג,ו – אומתו.
 #      שופר: אין שופר בתמיד של חול; בחול התקיעות בחצוצרות (תמיד ז,ג: "ושתי חצוצרות של כסף בידם, תקעו והריעו ותקעו");
@@ -211,7 +213,7 @@ def mix_event(music, at, sfx, T, peak_t, peak_win, level_db, duck=None, sr=SR):
         seg = out[i:j]; seg *= lim / pk; out[i:j] = seg
     abs_T = {k: (tuple(round(at + x, 3) for x in v) if isinstance(v, tuple) else round(at + v, 3)) for k, v in T.items() if k != 'rotation'}
     return out.astype(np.float32), dict(at=round(at, 3), timeline=abs_T, duck=info, music_ref_db=round(ref, 1), level_db=level_db,
-                                        sfx_len=round(len(sfx) / sr, 2), event_end=round(j / sr, 3), gain=g, sfx=sfx)
+                                        sfx_len=round(len(sfx) / sr, 2), event_end=float(np.ceil(j / sr * 1000) / 1000), gain=g, sfx=sfx)
 
 
 def mix_mochni(music, at, shot_end=None, span=None, seed=11, sr=SR):
@@ -236,7 +238,7 @@ def mix_magrefa(music, at, shot_end=None, kol=None, seed=5, sr=SR):
 def _common(music, out, meta, shot, start_key, end_t, sr=SR):
     T = meta['timeline']; st = T[start_key][0] if isinstance(T[start_key], tuple) else T[start_key]
     in_shot = True if not shot else (shot[0] <= st and end_t <= shot[1])
-    pre = int((meta['duck']['duck_from'] - 0.01) * sr); post = int(max(meta['duck']['back_by'], meta['event_end']) * sr)
+    pre = int((meta['duck']['duck_from'] - 0.01) * sr); post = int(round(max(meta['duck']['back_by'], meta['event_end']) * sr))
     diff = max(float(np.max(np.abs(out[:max(pre, 0)] - music[:max(pre, 0)]))) if pre > 0 else 0.0,
                float(np.max(np.abs(out[post:] - music[post:]))) if post < len(out) else 0.0)
     i, j = int(meta['at'] * sr), int(meta['event_end'] * sr)
@@ -333,10 +335,13 @@ NOTES = {
 }
 SFX = {
     'gate_gadol': 'קול שער הגדול שנפתח (תמיד ג,ז–ח) – tools/gate_sound.py',
+    'kriat_hagever': 'קריאת הגבר – קול גביני הכרוז, בלי תרנגול (תמיד א,ב; ג,ח; יומא כ,ב כרב; פיה"מ לרמב"ם תמיד ג,ח) – tools/sfx_gever.py',
     'mochni': 'קול העץ שעשה בן קטין מוכני לכיור (תמיד א,ד; ג,ח; יומא לז,א)',
     'magrefa': 'קול המגריפה (תמיד ה,ו; ג,ח; פיה"מ לרמב"ם; ערכין יא,א)',
 }
-MIX = {'mochni': (mix_mochni, checks_mochni), 'magrefa': (mix_magrefa, checks_magrefa)}
+import sfx_gever   # T-1020 (לילה מו)
+SOURCES['kriat_hagever'] = sfx_gever.SOURCE; NOTES['kriat_hagever'] = sfx_gever.NOTE
+MIX = {'mochni': (mix_mochni, checks_mochni), 'magrefa': (mix_magrefa, checks_magrefa), 'kriat_hagever': (sfx_gever.mix, sfx_gever.checks)}
 
 
 def apply_to_video(kind, video, out, at, shot_end=None, report=None, wav=None, shot=None, kbps=128):
