@@ -80,6 +80,17 @@ def body_lengths(pieces, S, bsh, X, n_base, min_body=2.5):
     return out
 
 
+def jericho_after(video):
+    """T-1047 (סוכן ה, לילה מז): jericho_check (תמיד ג,ח) על הסרט שנבנה – J4 נרשם (WARN, לא מעכב); J3 (קול אסור ביום חול) מעכב."""
+    r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'jericho_check.py'), '--video', video],
+                       capture_output=True, text=True)
+    summ = (r.stdout.strip().splitlines() or ['(אין פלט)'])[0]
+    print('jericho_check:', summ, flush=True)
+    if r.returncode == 2:
+        raise SystemExit('FAIL J3 (jericho_check): קול אסור ביום חול – אסור להעלות: ' + r.stdout)
+    return dict(code=r.returncode, summary=summ, lines=r.stdout.strip().splitlines()[1:])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--min_body', type=float, default=2.5, help='T-1015: גוף נקי מזערי לשוט בסיס (שניות)')
@@ -201,6 +212,7 @@ def main():
     if any(s.get('sfx') for s in shots):
         sys.path.insert(0, HERE); import gate_sound
         sfx_rep = gate_sound.apply_sfx(A.out, shots, [starts[k] for k in range(len(shots))], X, report_dir=tmp)
+    jer = jericho_after(A.out)                    # T-1047 (סוכן ה, לילה מז)
     # 5. גיליון מגע מאמצע כל שוט
     tiles = []
     for k in range(len(shots)):
@@ -212,7 +224,7 @@ def main():
     sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; cs.save(sheet, quality=88)
     rep = {'out': A.out, 'seconds': round(total, 2), 'shots': len(shots), 'size_mb': round(os.path.getsize(A.out) / 1e6, 2),
            'pieces': [{'kind': p['kind'], 'shots': [shots[k]['img'] for k in p['shots']], 'base_t': p.get('t')} for p in pieces],
-           'joins': log, 'sfx': sfx_rep, 'song_a0': round(a0, 2), 'contact': sheet, 'mid_frames': tiles}
+           'joins': log, 'sfx': sfx_rep, 'jericho': jer, 'song_a0': round(a0, 2), 'contact': sheet, 'mid_frames': tiles}
     json.dump(rep, open(os.path.splitext(A.out)[0] + '_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ('out', 'seconds', 'shots', 'size_mb', 'song_a0')}, ensure_ascii=False))
 

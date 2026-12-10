@@ -1259,8 +1259,10 @@ class FlameProbe:
         for F in self.fl:
             if F is None: out.append(None); continue
             px, py = self.Wp.point(F['xs'], F['ys'], F['d'], cam)
-            s_ = cv2.remap(nf, px.reshape(1, -1).astype(np.float32), py.reshape(1, -1).astype(np.float32),
-                           cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0].astype(np.float64)
+            # לילה מז (סוכן ה): OpenCV 5 אוסר מפה ברוחב ≥ 32767 – מקפלים לשורות של 4096 ומחזירים לשורה אחת
+            px_, py_ = px.reshape(-1).astype(np.float32), py.reshape(-1).astype(np.float32); n_ = px_.size; pad_ = (-n_) % 4096
+            px_ = np.pad(px_, (0, pad_), mode='edge').reshape(-1, 4096); py_ = np.pad(py_, (0, pad_), mode='edge').reshape(-1, 4096)
+            s_ = cv2.remap(nf, px_, py_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1)[:n_].astype(np.float64)
             fl = 1 + 0.45 * (s_ - 0.5) * 2 * F['mv'] + 0.10 * math.sin(ts * 9.1) * F['mv']
             wv = np.minimum(F['lum'] * fl, 1.0) * F['mv']
             sw = max(float(wv.sum()), 1e-9)

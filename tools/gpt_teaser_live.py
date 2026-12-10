@@ -326,6 +326,8 @@ def run_live(A):
     if any(s.get('sfx') for s in shots):   # T-952: קול שער הגדול (tools/gate_sound.py)
         sys.path.insert(0, HERE); import gate_sound
         gate_sound.apply_sfx(A.out, shots, [(starts[k], durs[k]) for k in range(len(shots))], X, report_dir=tmp)
+    # T-1047 (סוכן ה, לילה מז): jericho_check אוטומטי – J4 נרשם (WARN), J3 מעכב
+    sys.path.insert(0, HERE); import gpt_teaser_splice as _gs; _gs.jericho_after(A.out)
     # גיליון מגע: פריים מאמצע כל שוט
     sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; tiles = []
     for k, st in enumerate(starts[:-1]):
