@@ -10,10 +10,12 @@
 #   ואינו מגיע אל המזבח ("והמזבח היה שלא במקום הסכך" – ברטנורא; כאן הרוחק 8 ומעלה).
 #   מידות: עומק הבליטה 4 אמות, תחתית בגובה 8 אמות מרצפת עזרת הכהנים (z 24), עובי אמה, זיז כל 4 אמות – מידת מודל
 #   (M160, כמו M007): אין לה מקור במשנה, בגמרא או ברמב"ם. אין שינוי בשום מידה קיימת.
-# T-788: השבכה של ראשי פספסין (v64) הוזזה חצי אמה מן הכותל, כדי שנקביה ייראו (הנחת מודל, בלי מידה חדשה).
-# T-791: האש במדורה (fire__moked_medura_vol_v62) נראתה כיפה בהירה ומטושטשת. נוספו 11 לשונות להבה (משטח פולט עם שקיפות
-#   לפי הגובה, נפרם בקצה) מעל ערש הגחלים, בגובה 0.40–0.88 מעל הבסיס – בתוך הגובה המרבי של v53/v62 (0.9). עוצמת הנפח
-#   ירדה מ-14 ל-8 כדי שהלשונות ייראו. אין שינוי במקום, בגובה המרבי, באור L_moked_medura או בשום מידה (תמיד א,א; מידות א,ז).
+# T-788: השבכה של ראשי פספסין (v64) הייתה קבורה בגוף בית המוקד (פני הטרקלין ב-y 118.5); הועברה לפני כותל הטרקלין מצד החול,
+#   והישנים זזו 0.2 צפונה (הנחת מודל, בלי מידה חדשה).
+# T-791: האש במדורה (fire__moked_medura_vol_v62) נראתה כיפה בהירה ומטושטשת. נוספו 19 לשונות להבה דקות (משטח פולט עם שקיפות
+#   לפי הגובה, נפרם בקצה) מעל ערש הגחלים, בגובה 0.30–0.88 מעל הבסיס – בתוך הגובה המרבי של v53/v62 (0.9). עוצמת הנפח
+#   ירדה מ-14 ל-8 כדי שהלשונות ייראו. אין שינוי במקום, בגובה המרבי, באור L_moked_medura או בשום מידה (משנה שבת א,יא "במדורת בית המוקד"; מידות א,ז).
+#   הערה: "ומדורה היתה שם" (תמיד א,א) נאמר על בית הטבילה שבמסיבה, לא על המדורה שבבית המוקד.
 import bpy, bmesh, sys, math, random
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -28,6 +30,15 @@ assert sc.get('model_version') == 'v64', sc.get('model_version')
 def bbw(o):
     v = [o.matrix_world @ Vector(c) for c in o.bound_box]
     return [min(p[i] for p in v) for i in range(3)], [max(p[i] for p in v) for i in range(3)]
+
+
+def bvh_world(o, dg):
+    """BVH בקואורדינטות עולם (FromObject בונה בקואורדינטות מקומיות – שגוי לעצם שהוזז ב-location)."""
+    e = o.evaluated_get(dg); me = e.to_mesh()
+    if me is None: raise ValueError(o.name)
+    vs = [e.matrix_world @ v.co for v in me.vertices]; ps_ = [tuple(p.vertices) for p in me.polygons]
+    e.to_mesh_clear()
+    return BVHTree.FromPolygons(vs, ps_)
 
 
 # ---------------- T-770 ----------------
@@ -121,7 +132,7 @@ for o in D.objects:
     if o.type != 'MESH' or o.hide_render or o.name.startswith(skip): continue
     a, b = bbw(o)
     if b[2] < ZB - 3.2 or a[2] > ZB + TH or a[0] > WE + 0.1 or b[0] < WW - 0.1 or a[1] > WN + 0.1 or b[1] < WS - 0.1: continue
-    try: ot = BVHTree.FromObject(o, dg)
+    try: ot = bvh_world(o, dg)
     except ValueError: continue
     if at.overlap(ot): hit.append(o.name)
 print('achsadra overlaps', hit); assert not hit, hit
@@ -139,14 +150,14 @@ Z0 = bbw(vol)[0][2]                                 # 16.68 – בסיס הלה�
 R = min(qb[0] - qa[0], qb[1] - qa[1]) / 2 - 0.2
 rnd = random.Random(791)
 bm = bmesh.new(); hl = bm.verts.layers.float.new('h')
-NT = 11; RINGS, SEGS = 12, 10
+NT = 19; RINGS, SEGS = 14, 10
 for k in range(NT):
     ang = rnd.uniform(0, 2 * math.pi); rr = R * (0.15 + 0.85 * math.sqrt(rnd.random())) * (0.0 if k == 0 else 1.0)
     bx, by = cx + rr * math.cos(ang), cy + rr * math.sin(ang)
-    H = 0.88 if k == 0 else rnd.uniform(0.40, 0.80) * (1.0 - 0.35 * rr / R)
-    w0 = rnd.uniform(0.16, 0.26) * (1.25 if k == 0 else 1.0); asp = rnd.uniform(0.35, 0.55)
+    H = 0.88 if k == 0 else rnd.uniform(0.30, 0.82) * (1.0 - 0.35 * rr / R)
+    w0 = rnd.uniform(0.08, 0.15) * (1.4 if k == 0 else 1.0); asp = rnd.uniform(0.30, 0.50)
     lean = rnd.uniform(-0.12, 0.12); twist = rnd.uniform(-1.2, 1.2); rot = rnd.uniform(0, math.pi)
-    wob = rnd.uniform(0.04, 0.09); ph = rnd.uniform(0, 6.28)
+    wob = rnd.uniform(0.05, 0.12); ph = rnd.uniform(0, 6.28); jit = random.Random(k * 31 + 7)
     prev = None; first = None
     for i in range(RINGS + 1):
         t = i / RINGS
@@ -157,7 +168,8 @@ for k in range(NT):
         ring = []
         for j in range(SEGS):
             a = 2 * math.pi * j / SEGS
-            lx, ly = rad * math.cos(a), rad * asp * math.sin(a)
+            rj = 1.0 + 0.35 * t * (jit.random() - 0.5)
+            lx, ly = rad * rj * math.cos(a), rad * rj * asp * math.sin(a)
             v = bm.verts.new((bx + ox + lx * math.cos(th) - ly * math.sin(th),
                               by + oy + lx * math.sin(th) + ly * math.cos(th), Z0 + 0.01 + t * H))
             v[hl] = t; ring.append(v)
@@ -178,7 +190,7 @@ at_ = N.new('ShaderNodeAttribute'); at_.attribute_name = 'h'; at_.attribute_type
 tc = N.new('ShaderNodeTexCoord')
 nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Detail'].default_value = 4.0
 Lk.new(tc.outputs['Object'], nz.inputs['Vector'])
-lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.45
+lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.6
 
 
 def M(op, a, b=None):
@@ -194,25 +206,25 @@ h = at_.outputs['Fac']
 # שקיפות: חזקה בבסיס, נפרמת בקצה לפי רעש, ורכה בשולי הלשון (facing)
 ragged = M('SUBTRACT', M('ADD', h, M('MULTIPLY', M('SUBTRACT', nz.outputs['Fac'], 0.5), 0.6)), 0.0)
 alpha = M('MULTIPLY', M('POWER', M('MAXIMUM', M('SUBTRACT', 1.0, ragged), 0.0), 0.8),
-          M('SUBTRACT', 1.0, M('MULTIPLY', lw.outputs['Facing'], 0.7)))
+          M('MULTIPLY', M('SUBTRACT', 1.0, lw.outputs['Facing']), 0.8))
 alpha = M('MINIMUM', M('MAXIMUM', alpha, 0.0), 1.0)
 ramp = N.new('ShaderNodeValToRGB'); Lk.new(h, ramp.inputs['Fac'])
 e = ramp.color_ramp.elements
-e[0].position = 0.0; e[0].color = (1.0, 0.86, 0.52, 1)       # בסיס: צהוב-לבן
+e[0].position = 0.0; e[0].color = (1.0, 0.66, 0.22, 1)       # בסיס: צהוב-כתום
 e[1].position = 1.0; e[1].color = (0.55, 0.06, 0.0, 1)       # קצה: אדום כהה
-e.new(0.45).color = (1.0, 0.42, 0.06, 1)                      # גוף: כתום
+e.new(0.40).color = (1.0, 0.36, 0.04, 1)                      # גוף: כתום
 em = N.new('ShaderNodeEmission'); Lk.new(ramp.outputs['Color'], em.inputs['Color'])
-Lk.new(M('ADD', M('MULTIPLY', M('SUBTRACT', 1.0, h), 9.0), 2.0), em.inputs['Strength'])
+Lk.new(M('ADD', M('MULTIPLY', M('SUBTRACT', 1.0, h), 3.5), 1.0), em.inputs['Strength'])
 tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
 Lk.new(alpha, mx.inputs['Fac']); Lk.new(tr.outputs[0], mx.inputs[1]); Lk.new(em.outputs[0], mx.inputs[2])
 Lk.new(mx.outputs[0], out.inputs['Surface'])
-mat['v65'] = 'T-791: לשונות להבה – פליטה צהוב→כתום→אדום לפי h, שקיפות נפרמת בקצה (רעש) ובשוליים (facing); עוצמה 11→2'
+mat['v65'] = 'T-791: לשונות להבה – פליטה צהוב→כתום→אדום לפי h, שקיפות נפרמת בקצה (רעש) ובשוליים (facing); עוצמה 4.5→1, שקיפות בשוליים ובקצה'
 me.materials.append(mat)
 tg = D.objects.new('fire__moked_medura_lehavot_v65', me); vol.users_collection[0].objects.link(tg)
 tg.visible_shadow = False
 tg['T'] = 'T-791'; tg['version'] = 'v65'
-tg['source'] = 'תמיד א,א ("ומדורה היתה שם"); מידות א,ז – מקום וגובה כמו v53/v62'
-tg['design'] = '11 לשונות להבה מעל ערש הגחלים, גובה 0.40–0.88 (≤ 0.9 של v53) – תיקון רינדור, הנחת מודל'
+tg['source'] = 'משנה שבת א,יא ("ומאחיזין את האור במדורת בית המוקד"); מידות א,ז – מקום וגובה כמו v53/v62'
+tg['design'] = '19 לשונות להבה דקות מעל ערש הגחלים, גובה 0.30–0.88 (≤ 0.9 של v53) – תיקון רינדור, הנחת מודל'
 # עוצמת הנפח 14 → 8 (הכיפה הבהירה)
 for n in vol.data.materials[0].node_tree.nodes:
     if n.type == 'MATH' and n.operation == 'MULTIPLY' and abs(n.inputs[1].default_value - 14.0) < 1e-3 and n.inputs[0].is_linked:
@@ -228,18 +240,29 @@ print('T-791 ok')
 
 
 # ---------------- T-788 (חלק המודל) ----------------
-# ב-v64 השבכה הוצמדה לכותל (y 117.52): הנקבים נראו על רקע הכותל עצמו, והשבכה נראתה כחיפוי ולא כשבכה.
-# היא הוזזה חצי אמה צפונה מן הכותל (y 118.02–118.27), עדיין מצד החול ולפני הכותל שהקו עובר בתוכו – הנחת מודל, בלי מידה חדשה.
+# ממצא: ב-v64 השבכה (y 117.52–117.77) נקברה בתוך גוף בית המוקד – פני הכותל הדרומי של הטרקלין הם y 118.5 (לא 117.5),
+# ולכן לא נראתה באף שוט (ray_cast מן הטרקלין פוגע ב-moked__ ב-118.5). התיקון: השבכה עוברת לפני הכותל של הטרקלין,
+# y 118.52–118.77 (עדיין מצד החול, לפני הכותל שקו הקודש והחול עובר בתוכו); שישה הישנים (yashen_perach_*) זזים 0.2 צפונה
+# כדי שהשבכה לא תעבור בכסתות. הנחת מודל, בלי מידה חדשה.
 ps = D.objects['moked_pispasin_v64']
-for v in ps.data.vertices: v.co.y += 0.5
-ps.data.update(); bpy.context.view_layer.update()
-ps['T_v65'] = 'T-788: הוזזה 0.5 מן הכותל (y 118.02–118.27) כדי שהנקבים ייראו; עדיין מצד החול – הנחת מודל'
-ps['design'] = ps['design'].replace('צמודה לפניו מצד החול', 'לפניו מצד החול, חצי אמה מן הכותל (v65)')
+for v in ps.data.vertices: v.co.y += 1.0
+ps.data.update()
+moved = []
+for o in D.objects:
+    if o.name.startswith('yashen_perach_') and (o.parent is None or not o.parent.name.startswith('yashen_perach_')):
+        o.location.y += 0.2; moved.append(o.name)
+print('yashen moved', len(moved))
+bpy.context.view_layer.update()
+ps['T_v65'] = 'T-788: v64 נקברה בגוף בית המוקד (פני הטרקלין y 118.5) – הועברה ל-y 118.52–118.77, לפני כותל הטרקלין מצד החול; הישנים זזו 0.2 צפונה – הנחת מודל'
+ps['design'] = ps['design'].replace('צמודה לפניו מצד החול', 'לפני כותל הטרקלין מצד החול (v65: y 118.52–118.77)')
+r = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector((-170.1, 120.0, 17.44)), Vector((0, -1, 0)))
+print('ray from the traklin hits', r[4].name if r[0] else None, round(r[1].y, 3) if r[0] else None)
+assert r[0] and r[4].name == 'moked_pispasin_v64'
 dg = bpy.context.evaluated_depsgraph_get(); pt = BVHTree.FromObject(ps, dg); hit = []
 for o in D.objects:
-    if o.type != 'MESH' or o.hide_render or o is ps or o.name.startswith(('archv', 'moked__')): continue
-    if not any(k in o.name for k in ('moked_', 'fire__moked', 'yashen', 'mesiba', 'rovdin')): continue
-    try: ot = BVHTree.FromObject(o, dg)
+    if o.type != 'MESH' or o.hide_render or o is ps or o.name.startswith(('archv',)): continue
+    if not any(k in o.name for k in ('moked', 'fire__moked', 'yashen', 'mesiba', 'rovdin')): continue
+    try: ot = bvh_world(o, dg)
     except ValueError: continue
     if pt.overlap(ot): hit.append(o.name)
 print('pispasin v65 overlaps', hit); assert not hit, hit
@@ -247,6 +270,6 @@ print('pispasin v65 overlaps', hit); assert not hit, hit
 sc['model_version'] = 'v65'
 sc['v65_note'] = ('T-770: אכסדראות של אבן – גוף בולט מפני כותלי העזרה סביב כולה על זיזי אבן, בלי עץ ובלי עמודים, נקטע לפני '
                   'השערים והלשכות (תמיד א,ג; תמיד כח,ב; רמב"ם בית הבחירה א,ט; פיה"מ תמיד א,ג); מידות – מידת מודל M160. '
-                  'T-791: 11 לשונות להבה במדורת בית המוקד, נפח 14→8 (תמיד א,א; מידות א,ז)')
+                  'T-791: 19 לשונות להבה במדורת בית המוקד, נפח 14→8 (משנה שבת א,יא; מידות א,ז)')
 bpy.ops.wm.save_as_mainfile(filepath=f, compress=False)
 print('saved v65')
