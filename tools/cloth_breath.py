@@ -25,7 +25,8 @@ T-745 (הממציא, לילה לה) – הבד מגיב לאש ולתנועת ה
   אינרציה – CamInertia: קפיץ מרוסן (0.9 הרץ, ζ=0.3) שמונע בתאוצה האופקית של המצלמה; כשהמצלמה (צלם הולך / יד) נעצרת –
            שולי הבד ממשיכים מעט ושבים. displacement(lag=...) – מקדם -1..1. סגנוני (כמו "רעד יד" של shake), עוצמה קטנה.
   הכול נחתך רך (tanh) כך שהתזוזה לא עוברת CLAMP_PX; הראש והרגליים – בלי שינוי (hem = 0 שם).
-בדיקה (rep): cloth_fire_corr – מתאם dx בשולי הבגד עם כיוון "הרחק מן האש" לאורך כל השוט (≥ FIRE_CORR_MIN).
+בדיקה (rep): cloth_fire_corr – מתאם dx בשולי הבגד עם כיוון "הרחק מן האש" לאורך כל השוט (≥ fire_corr_need: FIRE_CORR_MIN
+כשהדחיפה ≥ 0.5, ובאופן יחסי לדחיפה חלשה – אש רחוקה).
 """
 import math
 import numpy as np
@@ -183,6 +184,13 @@ def fire_corr_accum(acc, dx, fig, v, fire):
         a = np.sign(fire[sel]).astype(np.float64); x = dx[sel].astype(np.float64)
         acc['sxy'] += float((a * x).sum()); acc['sxx'] += float((x * x).sum()); acc['syy'] += float((a * a).sum())
     return acc
+
+
+def fire_corr_need(push):
+    """T-745: הסף למתאם לפי עוצמת הדחיפה: מלא (FIRE_CORR_MIN) כשהדחיפה החזקה ≥ 0.5; ליד אש רחוקה הנטייה חלשה במכוון
+    (הנדנוד העצמאי שולט) – הסף יורד באופן יחסי."""
+    m = max([abs(p) for p in push] or [0.0])
+    return FIRE_CORR_MIN * min(1.0, m / 0.5)
 
 
 def fire_corr(acc):

@@ -1342,7 +1342,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if br_maps:                  # T-743: הדמות נושמת והבד זז – לפני כל האפקטים (הם חלים על הדמות שכבר זזה)
             fg_ = np.clip(acc[..., br_ch], 0, 1); vv_ = acc[..., br_ch + 1] / np.maximum(fg_, 1e-3)
             ph_ = acc[..., br_ch + 2] / np.maximum(fg_, 1e-3); fh_ = acc[..., br_ch + 3] / np.maximum(fg_, 1e-3)
-            pu_ = acc[..., br_ch + 4] / np.maximum(fg_, 1e-3) if len(br_maps) > 4 else None
+            pu_ = np.clip(acc[..., br_ch + 4] / np.maximum(fg_, 1e-3), -1, 1) if len(br_maps) > 4 else None
             lag_ = cin.step(cam[0]) if cin is not None else 0.0
             if cin is not None: rep['cloth_lag_max'] = max(rep['cloth_lag_max'], abs(lag_))
             bdx, bdy, _ = _cb.displacement(fg_, vv_, ph_, fh_, ts, breath_amp, seed, fire=pu_, fire_amp=cloth_fire,
@@ -1759,9 +1759,11 @@ def main(argv=None):
                     print('אוויר חם (T-745): דולג – %s' % rep['cloth_fire_skipped'])
                 else:
                     cc_ = rep.get('cloth_fire_corr')
+                    need_ = _cb.fire_corr_need(rep.get('cloth_fire_push') or [])
+                    rep['cloth_fire_corr_need'] = round(need_, 3)
                     print('אוויר חם (T-745): דחיפה לכל דמות %s, מרכז האש %s, מתאם "הרחק מן האש" %s (סף %.2f)' % (
-                        rep.get('cloth_fire_push'), rep.get('cloth_fire_center'), None if cc_ is None else round(cc_, 3), _cb.FIRE_CORR_MIN))
-                    if cc_ is None or cc_ < _cb.FIRE_CORR_MIN: fails.append('שולי הבגד אינם נוטים הרחק מן האש (T-745)')
+                        rep.get('cloth_fire_push'), rep.get('cloth_fire_center'), None if cc_ is None else round(cc_, 3), need_))
+                    if cc_ is None or cc_ < need_: fails.append('שולי הבגד אינם נוטים הרחק מן האש (T-745)')
             if A.cloth_inertia > 0:
                 print('אינרציה (T-745): lag מרבי %.3f' % rep.get('cloth_lag_max', 0.0))
     if 'lamps7' in fx:               # T-664
