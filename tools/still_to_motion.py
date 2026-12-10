@@ -596,23 +596,54 @@ FIRELIGHT_PROTECT_K = 0.5     # עוצמת האור על האזור המוגן �
 FIRELIGHT_TINT = np.array([0.55, 0.80, 1.0], np.float32)   # BGR – אור אש חם (כתום-צהוב, לא אדום)
 
 
-def firelight_sources(fm, img, disp, max_n=FIRELIGHT_SRC_MAX, min_px=6):
+FLAME_CORE_MIN = 0.08        # T-878: שבר מינימלי של "ליבה לוהטת" (V>0.96, S<0.45) ברכיב גדול כדי שייחשב להבה
+FLAME_CORE_AREA = 120        # T-878: רכיבים מעל השטח הזה (בפריים 1280) נבדקים; נרות (נר המנורה) פטורים
+FLAME_POWER_FLOOR = 0.25     # T-878: רכיב קטן (לא נבדק בליבה) שעוצמתו פחות מ-25% מן החזק ביותר – בהק, לא מקור אור
+
+
+def flame_core_frac(img, sel):
+    """T-878: שבר הפיקסלים הלוהטים-לבנים בתוך הרכיב. בלהבה אמיתית הליבה כמעט לבנה (צהוב-לבן, רוויה נמוכה);
+    כתם אור חם על עמוד, קיר או שולי בגד – כתום ורווי, אף פעם לא לבן. מדידה ב-K38: אבוקות 0.20–0.28, כתם העמוד 0, שולי הגלימה 0."""
+    c = np.clip(img, 0, 1).astype(np.float32)
+    v = c.max(axis=2); mn = c.min(axis=2); sat = (v - mn) / np.maximum(v, 1e-6)
+    hot = (v > 0.96) & (sat < 0.45)
+    return float(np.count_nonzero(hot & sel)) / max(1, int(np.count_nonzero(sel)))
+
+
+def firelight_sources(fm, img, disp, max_n=FIRELIGHT_SRC_MAX, min_px=6, flame_test=True):
     """מקורות האור: רכיבי מסכת האש, ממוינים לפי עוצמה (שטח × בהירות). מחזיר רשימת dict: x,y (מרכז), d (disparity
-    חציוני), w (רוחב), rel (עוצמה יחסית 0..1, שורש)."""
+    חציוני), w (רוחב), rel (עוצמה יחסית 0..1, שורש).
+    T-878 (לילה מא, flame_test): (1) רכיב גדול בלי ליבה לוהטת (flame_core_frac < FLAME_CORE_MIN) – כתם אור, לא אש;
+    (2) השתקפות – רכיב שיש מעליו להבה (עם ליבה) באותו x ובפער אנכי – יוצא גם כשהוא חזק מן הלהבה (ברצפה רטובה
+    ההשתקפות גדולה מן האבוקה עצמה; כך K05/K15 בחרו את ההשתקפות כמקור הראשון)."""
     n, lab, st, _ = cv2.connectedComponentsWithStats((fm > 0.5).astype(np.uint8))
     v = img.max(axis=2); out = []
+    h_, w_ = fm.shape; area_min = FLAME_CORE_AREA * (w_ / 1280.0) ** 2
     for i in range(1, n):
         if st[i, 4] < min_px: continue
         sel = lab == i; ys, xs = np.nonzero(sel)
-        out.append(dict(x=float(xs.mean()), y=float(ys.mean()), d=float(np.median(disp[sel])), w=float(st[i, 2]),
-                        power=float(st[i, 4]) * float(v[sel].mean())))
+        s_ = dict(x=float(xs.mean()), y=float(ys.mean()), d=float(np.median(disp[sel])), w=float(st[i, 2]),
+                  power=float(st[i, 4]) * float(v[sel].mean()), y0=float(st[i, 1]), y1=float(st[i, 1] + st[i, 3]),
+                  big=bool(st[i, 4] >= area_min))
+        s_['core'] = flame_core_frac(img, sel) if (flame_test and s_['big']) else 1.0
+        out.append(s_)
+    if flame_test and not any(s['big'] and s['core'] >= FLAME_CORE_MIN for s in out):
+        flame_test = False   # אין בפריים אף להבה עם ליבה לבנה (רינדור כהה, תמונה סינתטית) – אין על מה להישען; ההתנהגות הקודמת
+    if flame_test:
+        out = [s for s in out if not s['big'] or s['core'] >= FLAME_CORE_MIN]
+        flames = [s for s in out if s['core'] >= FLAME_CORE_MIN and s['power'] >= 0.05 * max([o['power'] for o in out] or [1])]
+        out = [s for s in out if not any(f is not s and f['y1'] + 0.5 * (f['y1'] - f['y0']) < s['y0']
+                                         and abs(f['x'] - s['x']) < 0.6 * max(f['w'], s['w']) for f in flames)]
     out.sort(key=lambda s: -s['power'])
     keep = []
     for s in out:      # השתקפות האש ברצפה (רטובה/מלוטשת) – רכיב חלש יותר שנמצא ישר מתחת למקור חזק – אינה מקור אור
         if any(abs(s['x'] - k['x']) < 0.6 * max(k['w'], s['w']) and s['y'] > k['y'] for k in keep): continue
         keep.append(s)
+    if flame_test and keep: keep = [s for s in keep if s['big'] or s['power'] >= FLAME_POWER_FLOOR * keep[0]['power']]
     out = keep[:max_n]
-    for s in out: s['rel'] = math.sqrt(s['power'] / out[0]['power'])
+    for s in out:
+        s['rel'] = math.sqrt(s['power'] / out[0]['power'])
+        for k_ in ('y0', 'y1', 'big', 'core'): s.pop(k_, None)
     return out
 
 
