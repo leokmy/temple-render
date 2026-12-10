@@ -361,7 +361,7 @@
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"
    },
-   "quote6": "שחט השוחט, וקבל המקבל. בא לו לקרן מזרחית צפונית, ונותן מזרחה צפונה",
+   "quote6": "מי שזכו באברים, אוחזים בו",
    "quote6_note": "T-574 (לילה כח): סדר המתנות – אומת מול data/texts/Mishnah_Tamid.json (ד,א)"
   },
   "תמיד ד,ג": {
@@ -2227,7 +2227,8 @@
    "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
    "site": "ספריא – Torat Emet 357 (data/texts)",
    "task": "T-399/T-435 (סוכן ג, לילה כח)",
-   "verified_on": "2026-12-09 (לילה כח)"
+   "verified_on": "2026-12-09 (לילה כח)",
+   "quote4": "מתתיה בן שמואל על הפייסות"
   },
   "כלים א,ט": {
    "quote": "בין האולם ולמזבח מקדש ממנה, שאין בעלי מומין ופרועי ראש נכנסים לשם",
@@ -3173,6 +3174,21 @@
    "task": "לילה לד – I34_mesiba",
    "verified_on": "10.12.2026 (data/texts, לילה לד – סוכן ג, קריינות המסיבה I34_mesiba)",
    "note": "הרמב\"ם: \"תחת המקדש כלו\"; במשנה (תמיד א,א; מידות א,ט): \"תחת הבירה\"; ר' אליעזר בן יעקב (מידות א,ט): \"תחת החיל\". הקריינות כלשון הרמב\"ם."
+  },
+  "רמב\"ם תמידין ומוספין ד,ג": {
+   "quote": "והממנה אומר להם הצביעו והן מוציאין אצבעותיהן אחת או שתים",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.3?lang=he",
+   "site": "ספריא – משנה תורה, תמידין ומוספין ד,ג (data/texts)",
+   "task": "לילה לו – I36_memune",
+   "verified_on": "10.12.2026 (data/texts, לילה לו – סוכן ג)"
+  },
+  "רמב\"ם תמידין ומוספין ד,ד": {
+   "quote": "ולא היה מונה על האנשים עצמן לפי שאסור למנות ישראל אלא על ידי דבר אחר",
+   "quote2": "ויפקדם בטלאים",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4?lang=he",
+   "site": "ספריא – משנה תורה, תמידין ומוספין ד,ד (data/texts)",
+   "task": "לילה לו – I36_memune",
+   "verified_on": "10.12.2026 (data/texts, לילה לו – סוכן ג)"
   }
  },
  "not_verified": {

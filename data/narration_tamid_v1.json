@@ -1334,11 +1334,138 @@
      "shot": "hatava_chai"
     }
    ]
+  },
+  {
+   "id": "I36_memune",
+   "task": "לילה לו (סוכן ג) – הממונה בפייס (entries/hamemune; T-757: entry_id לכהן הממונה kohen_payis_memune)",
+   "shots": [
+    "AP02_payis1",
+    "T221_02_payis1_a"
+   ],
+   "station": 2,
+   "key": "payis1",
+   "entry_id": "hamemune",
+   "scene_time": "night",
+   "max_words": 30,
+   "note": "הממונה מגבו, בבגדי לבן; הכהנים בעיגול מוציאים אצבע או שתיים – בלי פנים מזוהות. כרמב\"ם (ד,א; כלי המקדש ז,א): הממונה על הפייסות; דעת רש\"י וברטנורא (\"הוא הסגן\") – דעה אחרת, לא בקול (entries/hamemune). לא חוזר על payis1 (\"מי שטבל יבוא ויפיס\").",
+   "sentences": [
+    {
+     "text": "והממונה אומר להם: הצביעו; והן מוציאין אצבעותיהן, אחת או שתים.",
+     "words": 10,
+     "source": "רמב\"ם תמידין ומוספין ד,ג",
+     "sources": [
+      {
+       "ref": "רמב\"ם תמידין ומוספין ד,ג",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.3?lang=he"
+      }
+     ],
+     "shot": "T221_02_payis1_a"
+    },
+    {
+     "text": "ומונה על האצבעות, ולא על האנשים – שנאמר: ויפקדם בטלאים.",
+     "words": 9,
+     "source": "רמב\"ם תמידין ומוספין ד,ד",
+     "sources": [
+      {
+       "ref": "רמב\"ם תמידין ומוספין ד,ד",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4?lang=he"
+      }
+     ],
+     "shot": "T221_02_payis1_a"
+    },
+    {
+     "text": "והממונה על הפייסות – מתתיה בן שמואל.",
+     "words": 6,
+     "source": "שקלים ה,א",
+     "sources": [
+      {
+       "ref": "שקלים ה,א",
+       "lashon": "אומת",
+       "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he"
+      }
+     ],
+     "shot": "AP02_payis1"
+    }
+   ]
+  },
+  {
+   "id": "I36_ochzim",
+   "task": "לילה לו (סוכן ג) – האוחזים בתמיד (T-734 בערך shechitat_hatamid; T-756 – שישה אוחזים במודל)",
+   "shots": [
+    "AP13_shechita",
+    "T320_shechita_north"
+   ],
+   "station": 13,
+   "key": "shechita",
+   "entry_id": "shechitat_hatamid",
+   "scene_time": "morning",
+   "max_words": 30,
+   "note": "בלי שחיטה גלויה ובלי דם: הקול על העקידה והאוחזים בלבד, לפני הסכין. הכהנים מגבם, יחפים. \"מי שזכו באברים\" – לרמב\"ם (תמידין ומוספין ד,ו) החמישי עד העשירי בפייס השני (T-756); אם במודל רק שני אוחזים – משפט 1 בלי \"מי שזכו באברים\" אינו נדרש; הנוסח נשאר כלשון המשנה.",
+   "sentences": [
+    {
+     "text": "לא היו כופתין את הטלה, אלא מעקדין אותו; מי שזכו באברים – אוחזים בו.",
+     "words": 13,
+     "source": "תמיד ד,א",
+     "sources": [
+      {
+       "ref": "תמיד ד,א",
+       "lashon": "אומת",
+       "url": "https://www.mishnah.org/?p=2634"
+      }
+     ],
+     "shot": "T320_shechita_north"
+    },
+    {
+     "text": "אוחזין ידיו ורגליו בידיהן; ראשו לדרום ופניו למערב.",
+     "words": 8,
+     "source": "רמב\"ם תמידין ומוספין א,י–יא",
+     "sources": [
+      {
+       "ref": "רמב\"ם תמידין ומוספין א,י–יא",
+       "lashon": "אומת",
+       "url": "https://www.chabad.org/library/article_cdo/aid/1013253/jewish/Temidin-uMusafim-Chapter-1.htm"
+      }
+     ],
+     "shot": "AP13_shechita"
+    }
+   ]
+  },
+  {
+   "id": "I36_mesiba_petach",
+   "task": "לילה לו (סוכן ג) – פתח המסיבה מן הטרקלין (T-727, shots/v62_night35.json; T-754 – לשכות בית המוקד בקודש ובחול)",
+   "shots": [
+    "V62_mesiba_petach",
+    "V62_mesiba_petach_c"
+   ],
+   "station": 1,
+   "key": "moked",
+   "entry_id": "beit_hamoked",
+   "scene_time": "night",
+   "max_words": 25,
+   "note": "בא לפני I34_mesiba (\"צפונית מערבית – בה יורדין לבית הטבילה\"). המדורה בבית המוקד – אש חיה (v62); הלשכה הצפונית מערבית בחול (data/decision_t736.md).",
+   "sentences": [
+    {
+     "text": "וארבע לשכות היו בבית המוקד, כקיטונות פתוחות לטרקלין – שתים בקודש ושתים בחול, וראשי פספסין מבדילין בין קודש לחול.",
+     "words": 18,
+     "source": "מידות א,ו",
+     "sources": [
+      {
+       "ref": "מידות א,ו",
+       "lashon": "אומת",
+       "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%93%D7%95%D7%AA_%D7%90_%D7%95"
+      }
+     ],
+     "shot": "V62_mesiba_petach"
+    }
+   ]
   }
  ],
  "date_night30": "9.12.2026 לילה ל (סוכן ג): inserts – קריינות לשוטי v57 (הטבלא של מפתחות העזרה בבית המוקד; ניסוך היין בספל המזרחי), עד 25 מילים לשוט, כל משפט עם מקור מאומת; narration_sync N12 בודק.",
  "date_night31": "9.12.2026 לילה לא (סוכן ג): T-638 – inserts I31_gefen (מידות ג,ח), I31_kuz (תמיד ג,ט), I31_kuz_netila (תמיד ו,א); לשון אומתה מול data/texts.",
  "date_night33": "10.12.2026 לילה לג (סוכן ג): insert I33_ashan – עמוד העשן בלילה (יומא כא,א–ב; אבות ה,ה) לשוטי V59_ashan_*.",
  "date_night34": "10.12.2026 לילה לד (סוכן ג): insert I34_mesiba – המסיבה ובית הטבילה (רמב\"ם בית הבחירה ה,י–יא; תמיד א,א; מידות א,ו; א,ט) לשוטי V60_mesiba_*.",
- "date_night35": "10.12.2026 לילה לה (סוכן ג): insert I35_hatava_chai – קריינות 'הכהן חי' בהטבה (תמיד ג,ט; רמב\"ם תמידין ומוספין ג,יב)"
+ "date_night35": "10.12.2026 לילה לה (סוכן ג): insert I35_hatava_chai – קריינות 'הכהן חי' בהטבה (תמיד ג,ט; רמב\"ם תמידין ומוספין ג,יב)",
+ "date_night36": "10.12.2026 לילה לו (סוכן ג): inserts I36_memune (רמב\"ם תמידין ומוספין ד,ג–ד; שקלים ה,א), I36_ochzim (תמיד ד,א; רמב\"ם א,י–יא), I36_mesiba_petach (מידות א,ו)"
 }

@@ -113,9 +113,9 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1206,
+  "אומת": 1209,
   "זוהר – אומת": 89,
-  "אומת (כתיב)": 124,
+  "אומת (כתיב)": 125,
   "זוהר – ממלכת הזוהר": 16,
   "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1,
@@ -140,8 +140,8 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 385,
-   "אומת (כתיב)": 58,
+   "אומת": 388,
+   "אומת (כתיב)": 59,
    "דומה (שינויי נוסח)": 1,
    "אומת בפרק (מספור הלכה שונה)": 2
   }
@@ -14231,7 +14231,7 @@
    "file": "data/lashon_verified.json",
    "path": "refs/תמיד ד,א/quote6",
    "ref": "תמיד ד,א",
-   "quote": "שחט השוחט, וקבל המקבל. בא לו לקרן מזרחית צפונית, ונותן מזרחה צפונה",
+   "quote": "מי שזכו באברים, אוחזים בו",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.4.1",
@@ -17730,6 +17730,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ה,א/quote4",
+   "ref": "שקלים ה,א",
+   "quote": "מתתיה בן שמואל על הפייסות",
+   "result": {
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/כלים א,ט/quote",
    "ref": "כלים א,ט",
    "quote": "בין האולם ולמזבח מקדש ממנה, שאין בעלי מומין ופרועי ראש נכנסים לשם",
@@ -19196,6 +19209,45 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.11?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "רמב\"ם בית הבחירה ה,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ד,ג/quote",
+   "ref": "רמב\"ם תמידין ומוספין ד,ג",
+   "quote": "והממנה אומר להם הצביעו והן מוציאין אצבעותיהן אחת או שתים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ד,ד/quote",
+   "ref": "רמב\"ם תמידין ומוספין ד,ד",
+   "quote": "ולא היה מונה על האנשים עצמן לפי שאסור למנות ישראל אלא על ידי דבר אחר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ד,ד/quote2",
+   "ref": "רמב\"ם תמידין ומוספין ד,ד",
+   "quote": "ויפקדם בטלאים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ד"
    }
   }
  ]
