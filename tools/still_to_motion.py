@@ -43,6 +43,9 @@
   T-807 (לילה לח): --torch_path pole=x:y:floor_y – אבוקה נעוצה במוט (בלי נושא; צל כפול לכל כהן; האור מן התמונה).
   T-825 (לילה לט): --shadow_boxes – דמות שאינה כהן (הטלה) מטילה צל חי בלבד. T-827: עם fire – ההבהוב והנטייה של
       הצל מן הלהבה המצוירת עצמה (FlameProbe; rep shadow_flame_corr ≥ 0.6, FAIL); --shadow_noflame – המחולל הישן.
+  T-852/T-853 (הממציא, לילה מ): עם fire – אור האש על הקירות (firelight) ופס ההשתקפות של הלהבה ברצפה הרטובה מהבהבים
+      מן הלהבה המצוירת עצמה (tools/flame_sync.py; rep firelight_flame_corr, reflect_corr ≥ 0.6, reflect_outside_max = 0 –
+      FAIL); --firelight_noflame – המחולל הישן; --reflect_amp (0 – בלי פס). ההשתקפות – רק לאבוקות על מוטות / להבות קבועות.
   T-765 (לילה לח): smoke_column + breath + cloth_fire → rep['smoke_wind'] – אין רוח בבד שסותרת את עמוד העשן.
   T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
       בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
@@ -678,13 +681,14 @@ def firelight_flicker(ts, i, seed=1):
     return f, min(max(j, 0.0), 1.0)
 
 
-def firelight_delta(Ls, ts, seed=1, amp=FIRELIGHT_AMP):
+def firelight_delta(Ls, ts, seed=1, amp=FIRELIGHT_AMP, flick=None):
     """Ls – רשימת זוגות מפות (שמאל, ימין) אחרי עיוות המצלמה. מחזיר שדה שינוי האור (h,w): ההבהוב (סביב 0) ועוד תזוזת
-    הצל (ההפרש בין המפה הנוכחית לממוצע שתי ההטיות)."""
+    הצל (ההפרש בין המפה הנוכחית לממוצע שתי ההטיות). flick(ts, i) → (f, j) או None (T-852: מן הלהבה המצוירת)."""
     delta = None
     for i in range(0, len(Ls), 2):
         a, b = Ls[i], Ls[i + 1]
-        f, j = firelight_flicker(ts, i // 2, seed)
+        fj = flick(ts, i // 2) if flick is not None else None
+        f, j = fj if fj is not None else firelight_flicker(ts, i // 2, seed)
         cur = a * (1 - j) + b * j
         dd = cur * f + 0.8 * (cur - 0.5 * (a + b))
         delta = dd if delta is None else delta + dd
@@ -1251,6 +1255,23 @@ class FlameProbe:
         return out
 
 
+    def measure_I(self, before, after, m, Wp, cam):
+        """T-852: בפלט – לכל להבה יחס הבהירות (סכום) בחלון הלהבה, אחרי ה-fire מול לפניו."""
+        out = []
+        H, Wd = m.shape
+        for F in self.fl:
+            if F is None: out.append(None); continue
+            cx, cy = Wp.point(F['x'], F['y'], F['dp'], cam)
+            R = self.r * Wp.z0 * 1.3
+            x0, x1 = int(max(0, cx - R)), int(min(Wd, cx + R + 1)); y0, y1 = int(max(0, cy - 1.6 * R)), int(min(H, cy + R + 1))
+            if x1 - x0 < 3 or y1 - y0 < 3: out.append(None); continue
+            mm = np.clip(m[y0:y1, x0:x1], 0, 1).astype(np.float64)
+            a = float((np.clip(after[y0:y1, x0:x1], 0, 1).max(axis=2) * mm).sum())
+            b = float((np.clip(before[y0:y1, x0:x1], 0, 1).max(axis=2) * mm).sum())
+            out.append(a / b if b > 1e-6 else None)
+        return out
+
+
 def flame_probe(img, fm, disp, pts, w, h, fps, dur, move, amp, shake, seed, subframes):
     return FlameProbe(img, fm, disp, pts, w, h, fps, dur, move, amp, shake, seed, subframes)
 
@@ -1261,7 +1282,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 firelight_src_max=FIRELIGHT_SRC_MAX, torches=None, torch_amp=TORCH_AMP, torch_draw=True, firelight_src=None,
                 lamps_lit=None, lamps_ignite=(), lamps_glint=True, breath_boxes=None, breath_kmask=None, breath_amp=1.0,
                 cloth_fire=0.0, cloth_inertia=0.0, cloth_fire_depth=True, cloth_gait=0.0, lamp_heads=None,
-                shadow_amp=1.0, shadow_mode='mod', shadow_src='auto', shadow_boxes=None, shadow_kmask=None, shadow_flame=True):
+                shadow_amp=1.0, shadow_mode='mod', shadow_src='auto', shadow_boxes=None, shadow_kmask=None, shadow_flame=True,
+                flame_sync=True, reflect_amp=None):
     """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
@@ -1449,8 +1471,44 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                            shadow_anchor_px=round(_fs.anchor_px(sh_st, 0.0, seed), 2), shadow_on_figure=0.0,
                            shadow_live=0.0, shadow_mode=shadow_mode, shadow_amp=shadow_amp)
                 sh_sum = None; sh_sq = None; sh_n = 0; sh_mean_abs = []
+    # T-852/T-853 (הממציא, לילה מ): להבה, אור והשתקפות – מהבהבים כאחד (tools/flame_sync.py)
+    fsync, refl = None, []
+    if flame_sync and 'fire' in fx and 'fire_soft' not in fx and float(fm.sum()) > 20:
+        import flame_sync as _fsy
+        fs_src_ = fl_src if fl_maps else firelight_sources(fm, img, disp, max_n=int(firelight_src_max))
+        if fs_src_:
+            fs_pts_ = [(s_['x'], s_['y']) for s_ in fs_src_]
+            fs_probe = flame_probe(img, fm, disp, fs_pts_, w, h, fps, dur, move, amp, shake_amt_(fx), seed, subframes)
+            if fs_probe.any():
+                fsync = _fsy.FlameSync(fs_probe.fn, dur, len(fs_pts_))
+                if not fsync.any(): fsync = None
+            if fsync is not None:
+                rep['flame_sync_src'] = fsync.src()
+                ra_ = _fsy.REFLECT_AMP if reflect_amp is None else float(reflect_amp)
+                if ra_ > 0 and any(not (isinstance(tq, dict) and tq.get('pole')) for tq in (torches or [])):
+                    rep['reflect_skipped'] = 'אבוקה נעה – ההשתקפות שלה זזה איתה (לא בכלי זה)'; ra_ = 0.0
+                if ra_ > 0:
+                    floors_ = []
+                    for (px_, py_) in fs_pts_:          # בסיס המוט (T-807) – אם יש אבוקה על מוט בעמודה של הלהבה
+                        fy_ = None
+                        for tq in (torches or []):
+                            if isinstance(tq, dict) and tq.get('floor') is not None:
+                                tx_, ty_ = torch_at(tq['path'], 0.0, w, h, disp)[:2]
+                                if abs(tx_ - px_) < 0.04 * w and abs(ty_ - py_) < 0.08 * h: fy_ = tq['floor'] * h
+                        floors_.append(fy_)
+                    if any(v_ is not None for v_ in floors_):   # יש מוטות: השתקפות רק מתחת ללהבות שעל מוטות (לא כתם אור על עמוד)
+                        fl_r_ = [F_ if floors_[i_] is not None else None for i_, F_ in enumerate(fs_probe.fl)]
+                    else: fl_r_ = fs_probe.fl
+                    refl = [(i_, R_) for i_, R_ in _fsy.reflection_masks(img, fm, fl_r_, floors_) if i_ in fsync.stats]
+                    if float(static.max()) > 0.01:       # לא על אזור מוגן (כהנים, מנורה)
+                        kz_ = 1 - np.clip(cv2.dilate(static, np.ones((9, 9), np.uint8)) * 1.5, 0, 1)
+                        refl = [(i_, R_ * kz_) for i_, R_ in refl if float((R_ * kz_ > 0.3).sum()) >= _fsy.REFLECT_MIN_PX]
+                    rep.update(reflect_amp=ra_, reflect_strips=[dict(i=i_, px=int((R_ > 0.3).sum())) for i_, R_ in refl],
+                               reflect_outside_max=0.0, reflect_corr=None)
+                fs_ser = dict(I={}, ring={}, gen={}, refl={})
     layers = build_layers(img, disp, layers_n, extra=np.dstack([fm, static, disp] + fl_maps + [sp['R'].astype(np.float32) for sp in follow]
-                                                              + br_maps + uv_maps))
+                                                              + br_maps + uv_maps + [R_ for _, R_ in refl]))
+    rf_ch = 6 + len(fl_maps) + len(follow) + len(br_maps) + len(uv_maps)
     for k_, sp in enumerate(follow): sp['ch'] = 6 + len(fl_maps) + k_
     br_ch = 6 + len(fl_maps) + len(follow)
     W = Warper(w, h)
@@ -1573,9 +1631,25 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 fl = np.maximum(1 + 0.10 * (nf - 0.5) * 2 * m + 0.03 * math.sin(ts * 9.1) * m, 0.9)
             else:
                 fl = 1 + 0.45 * (nf - 0.5) * 2 * m + 0.10 * math.sin(ts * 9.1) * m
+            if refl:                 # T-853: רעש האש אינו חל על פס ההשתקפות – הפס מהבהב עם הלהבה שמעליו
+                rw_tot = np.clip(sum(acc[..., rf_ch + k_] for k_ in range(len(refl))), 0, 1)
+                fl = 1 + (fl - 1) * (1 - rw_tot)
             col = col * fl[..., None]
             glow = cv2.GaussianBlur(m, (0, 0), 35) * (0.85 + 0.25 * math.sin(ts * 5.3) + 0.15 * (nf.mean() - 0.5))
             col = col + glow[..., None] * np.array([0.05, 0.16, 0.34], np.float32)
+            if fsync is not None and 'fire_soft' not in fx:   # T-852: עוצמת הלהבה כפי שצוירה בפלט
+                fI_ = fs_probe.measure_I(base, col, m, W, cam)
+                for li_, v_ in enumerate(fI_):
+                    if v_ is not None and li_ in fsync.stats: fs_ser['I'].setdefault(li_, []).append((f, v_))
+                if refl:             # T-853: הפס מוכפל ב-(1 + amp·f) וזז עם הלהבה
+                    pre_r = col
+                    for k_, (li_, _) in enumerate(refl):
+                        ob_ = fsync.obs(ts, li_)
+                        if ob_ is None: continue
+                        col = _fsy.apply_reflection(col, np.clip(acc[..., rf_ch + k_], 0, 1), ob_[0], ob_[2] * W.z0, ra_)
+                    out_ = rw_tot < _fsy.OUTSIDE_EPS
+                    if out_.any():
+                        rep['reflect_outside_max'] = max(rep['reflect_outside_max'], float(np.abs(col - pre_r)[out_].max()))
             if fl_probe is not None and 'fire_soft' not in fx:   # T-827: נטיית הלהבה כפי שצוירה בפלט מול נטיית הצל
                 lts_ = _fs.torch_lights(sh_st, ts, seed)
                 for li_, dxm_ in enumerate(fl_probe.measure_out(base, col, m, W, cam)):
@@ -1671,7 +1745,8 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 if cs_: rep['lamps7_glint_corr_min'] = round(min(cs_), 3)
             col_l7 = col.copy()
         if fl_maps:                  # T-534: אור האש על הקירות, הרצפה והכהנים – אחרי ההקפאה, כדי שגם הדמות תואר (רך בלבד)
-            fd = firelight_delta([acc[..., 6 + i] for i in range(len(fl_maps))], ts, seed, firelight_amp)
+            fd = firelight_delta([acc[..., 6 + i] for i in range(len(fl_maps))], ts, seed, firelight_amp,
+                                 flick=fsync.flicker if fsync is not None else None)
             if k_st.max() > 0.01:
                 kz = cv2.GaussianBlur(k_st[..., 0], (0, 0), 3)
                 fd = fd * (1 - kz) + cv2.GaussianBlur(fd, (0, 0), 6) * FIRELIGHT_PROTECT_K * kz
@@ -1757,6 +1832,32 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if gain is None:     # T-459: שמירת החשיפה של המקור – מקדם קבוע מן הפריים הראשון (בלי "נשימת" חשיפה)
             gain = float(np.clip(src_mean / max(float(col.mean()), 1e-4), 1.0, 1.6))
         col = col * gain
+        if fsync is not None:        # T-852/T-853: בפלט (לפני הגרעין) – הטבעת שבה אור הלהבה שולט, ופס ההשתקפות
+            b_ = base * vig * gain
+            rt_ = np.clip(sum(acc[..., rf_ch + k_] for k_ in range(len(refl))), 0, 1) if refl else np.zeros((h, w), np.float32)
+            if fl_maps and f % 2 == 0:
+                Lp_ = [0.5 * (acc[..., 6 + 2 * i_] + acc[..., 7 + 2 * i_]) for i_ in range(len(fl_maps) // 2)]
+                for i_, mk_ in enumerate(_fsy.ring_masks(Lp_, m, rt_, k_st[..., 0])):
+                    if i_ not in fsync.stats: continue
+                    r_ = _fsy.region_ratio(col, b_, mk_)
+                    if r_ is not None:
+                        fs_ser['ring'].setdefault(i_, []).append((f, r_)); fs_ser['gen'].setdefault(i_, []).append((f, firelight_flicker(ts, i_, seed)[0]))
+            for k_, (li_, _) in enumerate(refl):
+                r_ = _fsy.region_ratio(col, b_, np.clip(acc[..., rf_ch + k_], 0, 1) ** 2)
+                if r_ is not None: fs_ser['refl'].setdefault(li_, []).append((f, r_))
+            def _cr(ser_, tag_):
+                cs_ = {}
+                for i_, v_ in ser_.items():
+                    Id_ = dict(fs_ser['I'].get(i_, []))
+                    pr_ = [(Id_[f_], x_) for f_, x_ in v_ if f_ in Id_]
+                    if len(pr_) >= 8:
+                        c_ = _fsy.corr([a_ for a_, _ in pr_], [b2_ for _, b2_ in pr_])
+                        if c_ is not None: cs_[i_] = round(c_, 3)
+                return cs_
+            if f % 5 == 4 or f == N - 1:
+                c1_ = _cr(fs_ser['ring'], 'ring'); c0_ = _cr(fs_ser['gen'], 'gen'); c2_ = _cr(fs_ser['refl'], 'refl')
+                if c1_: rep.update(firelight_flame_corr=min(c1_.values()), firelight_flame_corr_all=c1_, firelight_flame_corr_gen=c0_)
+                if c2_: rep.update(reflect_corr=min(c2_.values()), reflect_corr_all=c2_)
         g = rng.normal(0, 0.018, (h // 2, w // 2)).astype(np.float32)
         pre_grain = col
         col = col + cv2.resize(g, (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * (0.4 + 0.6 * (1 - col.mean(axis=2, keepdims=True)))
@@ -1900,6 +2001,8 @@ def main(argv=None):
                     help='תיבות ידניות לכהנים (במקום האיתור האוטומטי): "x0,y0,x1,y1;..." בשברים 0..1 של התמונה אחרי חיתוך 16:9')
     ap.add_argument('--shadow_boxes', default=None,
                     help='T-825 דמויות שאינן כהנים (הטלה) שמטילות צל חי בלבד – "x0,y0,x1,y1;..." (שברים); בלי נשימה ובלי הקפאה')
+    ap.add_argument('--firelight_noflame', action='store_true', help='T-852 בלי סנכרון: אור האש והשתקפות הלהבה מן המחולל הישן')
+    ap.add_argument('--reflect_amp', type=float, default=None, help='T-853 עוצמת הבהוב פס ההשתקפות ברצפה הרטובה (0 – בלי)')
     ap.add_argument('--shadow_noflame', action='store_true', help='T-827 בלי מדידת הלהבה המצוירת – ההבהוב מן המחולל (כמו לפני)')
     ap.add_argument('--kohanim_png', default=None, help='שמירת תמונת בקרה: מסכת הכהנים ואזורי הראש על התמונה')
     ap.add_argument('--smoke_src', default=None, help='T-477 מקור עמוד העשן x,y (שבר 0..1); ברירת מחדל – ראש אש המערכה')
@@ -1982,6 +2085,7 @@ def main(argv=None):
                                 cloth_fire=A.cloth_fire, cloth_inertia=A.cloth_inertia, cloth_fire_depth=not A.cloth_fire_flat,
                                 shadow_amp=A.shadow_amp, shadow_mode=A.shadow_mode, shadow_src=A.shadow_src,
                                 shadow_boxes=sboxes, shadow_kmask=skm, shadow_flame=not A.shadow_noflame,
+                                flame_sync=not A.firelight_noflame, reflect_amp=A.reflect_amp,
                                 lamp_heads=(A.lamp_heads if A.lamp_heads in (None, 'auto') else
                                             __import__('lamps7').parse_heads(A.lamp_heads, A.w, A.h)),
                                 cloth_gait=A.cloth_gait or next((parse_torch_spec(s_, A.dur).get('gait_hz', 0.0)
@@ -2104,6 +2208,18 @@ def main(argv=None):
             rep['firelight_protect_hf'], FIRELIGHT_PROTECT_HF))
         if rep['firelight_expo_max'] > A.firelight_expo_max: fails.append('אור האש משנה את חשיפת הפריים כולו (%.3f)' % rep['firelight_expo_max'])
         if rep['firelight_protect_hf'] > FIRELIGHT_PROTECT_HF: fails.append('אור האש יצר קצוות על האזור המוגן (%.4f)' % rep['firelight_protect_hf'])
+    if rep.get('flame_sync_src'):    # T-852/T-853
+        import flame_sync as _fsy
+        print('להבה↔אור↔השתקפות (T-852/853): מקור %s; מתאם אור %s (≥ %.2f; במחולל הישן %s); פסי השתקפות %s, מתאם %s, '
+              'מחוץ לפס %.5f' % (rep['flame_sync_src'], rep.get('firelight_flame_corr_all'), _fsy.CORR_MIN,
+                                  rep.get('firelight_flame_corr_gen'), rep.get('reflect_strips'), rep.get('reflect_corr_all'),
+                                  rep.get('reflect_outside_max', 0.0)))
+        if rep.get('firelight_flame_corr') is not None and rep['firelight_flame_corr'] < _fsy.CORR_MIN:
+            fails.append('אור האש על הקירות אינו עוקב אחרי הלהבה המצוירת (%.3f)' % rep['firelight_flame_corr'])
+        if rep.get('reflect_strips') and (rep.get('reflect_corr') is None or rep['reflect_corr'] < _fsy.CORR_MIN):
+            fails.append('השתקפות הלהבה ברצפה אינה מהבהבת עם הלהבה (%s)' % rep.get('reflect_corr'))
+        if rep.get('reflect_outside_max', 0.0) > 1e-4:
+            fails.append('השתקפות הלהבה שינתה פיקסלים מחוץ לפס (%.5f)' % rep['reflect_outside_max'])
     if A.torch_path and rep.get('torch_light') == 'pole_shadow_only':   # T-807
         print('אבוקות על מוטות: %d – האור מן הלהבות שבתמונה (firelight), המסלול משמש לצל בלבד' % len(A.torch_path))
     elif A.torch_path:               # T-537
