@@ -3630,6 +3630,20 @@
    "site": "ספריא – פירוש המשניות לרמב\"ם (data/texts/single_refs)",
    "task": "T-838",
    "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
+  },
+  "מידות ד,ו": {
+   "quote": "ושלש אמות מעקה, ואמה כלה עורב",
+   "url": "https://www.sefaria.org/Mishnah_Middot.4.6?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-839",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts; נבדק לראשונה ב-T-819, לילה לט)"
+  },
+  "רמב\"ם בית הבחירה ד,ג": {
+   "quote": "וטס של ברזל כמו סיף גבהו אמה על גבי המעקה סביב כדי שלא ינוחו עליו העופות",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.3?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-839",
+   "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts; נבדק לראשונה ב-T-819, לילה לט)"
   }
  },
  "not_verified": {
