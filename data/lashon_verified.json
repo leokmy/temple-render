@@ -3672,6 +3672,34 @@
    "site": "ספריא – רש\"י על יחזקאל (data/texts)",
    "task": "T-862",
    "verified_on": "2026-12-10 (לילה מ, סוכן ג; data/texts)"
+  },
+  "פירוש המשניות לרמב\"ם תמיד ה,ה": {
+   "quote": "ולתך מדה מחזקת ט\"ו סאה",
+   "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.5.5?lang=he",
+   "site": "ספריא – פירוש המשניות לרמב\"ם (Vilna, Public Domain)",
+   "task": "T-892",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "ברטנורא תמיד ה,ה": {
+   "quote": "לתך. חצי כור, חמש עשרה סאין, שהכור שלשים סאין",
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.5.5?lang=he",
+   "site": "ספריא – ברטנורא (data/texts)",
+   "task": "T-892",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "תפארת ישראל תמיד ה,ה": {
+   "quote": "ופסכתר היתה כלי גדול מחזקת לתך הוא ט\"ו סאין שהוא חצי כור",
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.5.32?lang=he",
+   "site": "ספריא – יכין (data/texts)",
+   "task": "T-892",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
+  },
+  "עירובין ד,ב": {
+   "quote": "אמה על אמה ברום שלש אמות. ושיערו חכמים מי מקוה ארבעים סאה",
+   "url": "https://www.sefaria.org/Eruvin.4b.5?lang=he",
+   "site": "ספריא – בבלי עירובין (data/texts)",
+   "task": "T-892",
+   "verified_on": "2026-12-10 (לילה מב, סוכן ג; data/texts)"
   }
  },
  "not_verified": {
