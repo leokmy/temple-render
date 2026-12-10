@@ -9,6 +9,8 @@
   bloom – הילה סביב אורות (הלציה חמה-כתומה של פילם, לא אדומה – אין דם, T-464).
   ca    – סטייה כרומטית עדינה בשולי הפריים (עדשה אמיתית).
   weave – "ריקוד" עדין של הפילם בשער המצלמה (תת-פיקסל) והבהוב חשיפה של אחוז.
+  red_cap (T-720, לילה לד) – אחרי haze/bloom: רוויית אדום חדשה מוגבלת (red_guard) – אור העדשה על פרוכת ארגמן לא יהפוך לאדום
+          רווי שלא היה במקור (אין דם, T-464). מכבים ב---lens ...  ו-o['red_cap']=0.
 הכלי אינו מוסיף ואינו מוחק תוכן: רק אוויר, עדשה ואור. כל מספר כאן הוא עיצוב צילום, לא מידה.
 
 שימוש: מתוך still_to_motion.py – `--lens all` או `--lens haze,focus,bloom` ו-`--focus 0.85,0.35`;
@@ -19,7 +21,7 @@ import numpy as np
 import cv2
 
 ALL = ('haze', 'focus', 'bloom', 'ca', 'weave')
-DEFAULTS = dict(haze=0.38, bloom=0.30, ca=0.0016, weave=0.35, coc=0.0075)
+DEFAULTS = dict(haze=0.38, bloom=0.30, ca=0.0016, weave=0.35, coc=0.0075, red_cap=0.64)
 
 
 def _ease(t): return 0.5 - 0.5 * math.cos(math.pi * min(max(t, 0.0), 1.0))
@@ -109,6 +111,31 @@ def bloom(col, amt):
     return col + b * amt * 2.2 * tint
 
 
+RED_HUE = 6          # T-720: רצועת האדום (OpenCV 0..180): גוון ≤ 6 או ≥ 174 (0–12°, 348–360°) – רחבה מעט מבדיקת "אין דם" (0–8°)
+
+
+def red_guard(out, ref, cap=DEFAULTS['red_cap']):
+    """T-720 (הממציא, לילה לד): העדשה (bloom/haze) מוסיפה אור כתום על פרוכת ארגמן כהה – והתוצאה עלולה לעבור לאדום רווי
+    (גוון 0–8°, S > 0.7) שלא היה במקור: "אדום חדש" (K19 – 0.23% מול סף 0.20%). כאן: בכל פיקסל שגוונו ברצועת האדום ושרווייתו
+    אחרי העדשה > cap – הרוויה מוגבלת ל-max(הרוויה שלפני העדשה, cap), בלי לשנות גוון ובהירות (הערוץ המרבי נשאר).
+    אדום רווי שכבר היה במקור (ref) – לא נוגעים בו; פיקסל שהאוויר (haze) הזיז את גוונו מארגמן או מכתום אל האדום – מוגבל. מקור: אין דם – החלטת מיכאל; T-464."""
+    o = np.clip(out, 0, None).astype(np.float32)
+    mx = o.max(axis=2); mn = o.min(axis=2)
+    s = (mx - mn) / np.maximum(mx, 1e-6)
+    i8 = np.clip(o * 255, 0, 255).astype(np.uint8)
+    hue = cv2.cvtColor(i8, cv2.COLOR_BGR2HSV)[..., 0]
+    red = ((hue <= RED_HUE) | (hue >= 180 - RED_HUE)) & (s > cap) & (mx > 0.15)
+    if not red.any(): return out, 0.0
+    r = np.clip(ref, 0, None).astype(np.float32)
+    rmx = r.max(axis=2); s_ref = (rmx - r.min(axis=2)) / np.maximum(rmx, 1e-6)
+    rhue = cv2.cvtColor(np.clip(r * 255, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)[..., 0]
+    ref_red = ((rhue <= 4) | (rhue >= 176)) & (s_ref > 0.7) & (rmx > 50 / 255)   # אדום רווי שכבר נראה (כמו red_mask) – נשאר
+    tgt = np.where(ref_red, np.inf, cap)               # גוון שזז אל האדום (ארגמן/כתום → אדום) – מוגבל
+    k = np.where(red, np.minimum(1.0, tgt / np.maximum(s, 1e-6)), 1.0)[..., None]
+    res = mx[..., None] - (mx[..., None] - o) * k
+    return np.where(red[..., None], res, out).astype(np.float32), float((red & (s > tgt)).mean())
+
+
 def chroma(col, e):
     """סטייה כרומטית רדיאלית: הערוץ האדום מוגדל מעט, הכחול מוקטן – רק בשוליים (מרכז ללא שינוי)."""
     h, w = col.shape[:2]; cx, cy = (w - 1) / 2, (h - 1) / 2
@@ -133,6 +160,7 @@ def apply(col, disp, ts, dur, o, seed=1, static=None):
     """col: BGR float 0..1 (אחרי אפקטי האש), disp: עומק מעוות לאותו פריים (1 = קרוב). מחזיר col חדש."""
     on = o['on']; t = ts / max(dur, 1e-6)
     disp = np.clip(disp, 0, 1).astype(np.float32)
+    ref = col
     if 'haze' in on: col = haze(col, disp, ts, o['haze'], seed)
     if 'focus' in on:
         f = o['f0'] + (o['f1'] - o['f0']) * _ease((t - 0.15) / 0.6)    # המיקוד נודד בין 15% ל-75% מן השוט
@@ -140,6 +168,9 @@ def apply(col, disp, ts, dur, o, seed=1, static=None):
     if 'bloom' in on: col = bloom(col, o['bloom'])
     if 'ca' in on: col = chroma(col, o['ca'])
     if 'weave' in on: col = weave(col, ts, o['weave'], seed)
+    if o.get('red_cap') and on & {'haze', 'bloom'}:            # T-720: בלי אדום רווי חדש מן העדשה
+        if 'weave' in on: ref = weave(ref, ts, o['weave'], seed)   # אותה הזזה – השוואה פיקסל מול פיקסל
+        col, o['_red_fixed'] = red_guard(col, ref, o['red_cap'])
     return col.astype(np.float32)
 
 

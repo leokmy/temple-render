@@ -43,6 +43,11 @@ FLOOR_REFLECT = 0.10  # T-693: פס ההשתקפות ברצפה ליחידת ה�
 GLINT_TINT = np.array([0.55, 0.85, 1.0], np.float32)  # BGR – זהב חם
 GLINT_CORR_MIN = 0.7  # T-693: מתאם מזערי בין ברק הנר לבין ההבהוב שלו
 IGNITE_S = 0.5        # T-692: משך צמיחת הלהבה מן הפתילה בהדלקה מחדש (שניות)
+HALO_RING = (1.0, 1.5)   # T-721: טבעת הבדיקה סביב נר כבוי (בגבהי להבה)
+HALO_FAR = (3.0, 4.0)    # T-721: הרקע הרחוק
+HALO_RATIO_MAX = 1.05    # T-721: FAIL אם הטבעת בהירה מן הרקע הרחוק ביותר מזה (נר כבוי – בלי אור)
+DEHALO_R = (1.8, 3.2)   # T-721: מודל ההילה – משקל מלא עד 1.8 גבהים, דועך לאפס ב-3.2; הרקע נמשך מ-3.0 ומעלה
+DEHALO_KEEP = 0.20       # T-721: הסרת ההילה לא תחשיך פיקסל מתחת ל-20% מערכו
 
 
 def _v(img):
@@ -193,7 +198,7 @@ def max_corr(series):
     return float(np.abs(c).max())
 
 
-def apply_lamps(col, lamps, fl, t, halo=HALO, lit=None):
+def apply_lamps(col, lamps, fl, t, halo=HALO, lit=None, dehalo_on=True):
     """col: פריים float BGR 0..1 (נכתב במקום ומוחזר). lamps: רשימת להבות בקואורדינטות המסך (cx, tip, base, w, h).
     lit (T-692): לכל נר שבר "דולק" 0..1 (None = כולם דולקים). נר כבוי – הלהבה מוסרת ונשארת פתילה כהה.
     מחזיר (col, info): info = לכל נר (gain, peak_ratio) – peak_ratio = הבהירות המרבית בליבה אחרי/לפני (בדיקת "לא כבה");
@@ -207,6 +212,11 @@ def apply_lamps(col, lamps, fl, t, halo=HALO, lit=None):
     orig = None
     if lit is not None and min(lit) < 1:      # T-692: מעבר מקדים – כל הנרות הכבויים מוסרים (ברצף, כך ששכן אינו "מחזיר" להבה)
         orig = col.copy()
+        for i, L in enumerate(lamps):                # T-721: קודם ההילה שבמקור (מודל רדיאלי, מן המקור) – ואז הלהבה
+            a = float(lit[i])
+            if a >= 1 or not dehalo_on: continue
+            (hx0, hy0, hx1, hy1), dl = dehalo(orig, lamps, i, lit)
+            col[hy0:hy1, hx0:hx1] -= (1 - a) * dl
         for i, L in enumerate(lamps):
             a = float(lit[i])
             if a >= 1: continue
@@ -250,30 +260,118 @@ def apply_lamps(col, lamps, fl, t, halo=HALO, lit=None):
     return col, info
 
 
+def _halo_geom(shape, lamps, i, r_out=HALO_FAR[1]):
+    """חלון סביב נר i (עד r_out גבהים) + מרחק מנורמל (בגבהי להבה) + מסכת "שייך לנר הזה" (ורונוי בין הנרות, מעל הפתילה)."""
+    H, W = shape[:2]; L = lamps[i]; h = max(L['h'], 4.0)
+    cy = L['base'] - 0.5 * L['h']; R = r_out * h + 2
+    x0, x1 = int(max(0, L['cx'] - R)), int(min(W, L['cx'] + R + 1))
+    y0, y1 = int(max(0, cy - R)), int(min(H, cy + R + 1))
+    Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    d = np.hypot(X - L['cx'], Y - cy) / h
+    own = np.ones_like(d, bool)
+    for j, M in enumerate(lamps):                      # פיקסלים קרובים יותר לנר אחר – שייכים לו (ולהילה שלו, שנשארת)
+        if j == i: continue
+        dj = np.hypot(X - M['cx'], Y - (M['base'] - 0.5 * M['h'])) / max(M['h'], 4.0)
+        own &= dj > d
+    upper = Y <= L['base']                             # מעל הפתילה – בלי הגביע והקנה המוזהבים
+    return (x0, y0, x1, y1), d, own & upper, Y
+
+
+def halo_ratio(col, lamps, i):
+    """T-721 בדיקה: בהירות ממוצעת בטבעת 1–1.5 גבהים סביב נר i ÷ הרקע הרחוק (3–4 גבהים), רק מעל הפתילה ובתחום הנר."""
+    (x0, y0, x1, y1), d, sel, _ = _halo_geom(col.shape, lamps, i)
+    v = col[y0:y1, x0:x1].max(axis=2)
+    ring = sel & (d >= HALO_RING[0]) & (d <= HALO_RING[1]); far = sel & (d >= HALO_FAR[0]) & (d <= HALO_FAR[1])
+    if ring.sum() < 8 or far.sum() < 8: return None
+    return float(v[ring].mean()) / max(float(v[far].mean()), 1e-4)
+
+
+def dehalo(col, lamps, i, lit=None):
+    """T-721: ההילה שבתמונת המקור סביב להבה (פיזור האור באוויר ובעדשה) – מודל אור רך, לא תיקון פיקסל-פיקסל:
+    1. רקע בלי הילה: קונבולוציה מנורמלת (טשטוש רחב, σ = גובה להבה) של התמונה כשהעיגול d < 2.2 גבהים מוסתר – כך הרקע
+       "נמשך" פנימה מן הקיר שסביב, בבהירות המקומית שלו (קיר זהב משמאל, פרוכת כהה במרכז).
+    2. ההילה = העודף של התמונה על הרקע, מוחלק (σ = 0.35 גובה) – רק התדר הנמוך; המרקם (רקמת הפרוכת, פסי הזהב) נשאר.
+    3. משקל: 1 עד 1.6 גבהים, דועך ל-0 ב-2.4; רק מעל הפתילה (מעבר רך של 0.3 גובה) – הגביע והקנה המוזהבים אינם נוגעים
+       (העמעום שלהם – apply_glints); ובתחום הנר הזה בלבד (מעבר רך מול נר שכן – ההילה שלו נשארת).
+    מחזיר (תיבה, דלתא) – מה להחסיר מן החלון כשהנר כבה. לעולם לא מחשיך פיקסל מתחת ל-DEHALO_KEEP מערכו."""
+    box, d, _, Y = _halo_geom(col.shape, lamps, i)
+    x0, y0, x1, y1 = box
+    L = lamps[i]; h = max(L['h'], 4.0)
+    p = col[y0:y1, x0:x1].astype(np.float32)
+    if p.shape[0] < 8 or p.shape[1] < 8: return box, np.zeros_like(p)
+    X = np.mgrid[y0:y1, x0:x1][1].astype(np.float32)
+    # מקורות הרקע: קיר/פרוכת רחוקים מעל הפתילה – לא הגביעים והקנים המוזהבים שמתחת, ולא הילת נר שכן (רחוק מכל להבה)
+    src_ok = (d >= DEHALO_R[1] - 0.2) & (Y <= L['base'])
+    for j, M in enumerate(lamps):
+        if j == i: continue
+        src_ok &= np.hypot(X - M['cx'], Y - (M['base'] - 0.5 * M['h'])) / max(M['h'], 4.0) >= DEHALO_R[1] - 0.2
+    hole = src_ok.astype(np.float32)
+    sg = max(2.0, 1.2 * h)
+    num = cv2.GaussianBlur(p * hole[..., None], (0, 0), sg, borderType=cv2.BORDER_REFLECT)
+    den = cv2.GaussianBlur(hole, (0, 0), sg, borderType=cv2.BORDER_REFLECT)[..., None]
+    bg = num / np.maximum(den, 1e-3)
+    # במקום שהטשטוש לא הגיע (den קטן) – אין הערכה; משקל אפס
+    conf = (den[..., 0] > 1e-5).astype(np.float32)       # הממוצע המנורמל תקף גם הרחק מן המקורות (רק לא באפס מוחלט)
+    ex = np.maximum(p - bg, 0)
+    ex = cv2.GaussianBlur(ex, (0, 0), max(1.0, 0.2 * h), borderType=cv2.BORDER_REFLECT)
+    w = np.clip((DEHALO_R[1] - d) / (DEHALO_R[1] - DEHALO_R[0]), 0, 1)
+    w = w * np.clip((L['base'] + 0.15 * h - Y) / (0.3 * h), 0, 1)             # מעל הפתילה בלבד, מעבר רך
+    for j, M in enumerate(lamps):                                        # חלוקה בין הנרות: כל פיקסל מוחסר פעם אחת; שכן דולק – ההילה שלו נשארת
+        if j == i: continue
+        dj = np.hypot(X - M['cx'], Y - (M['base'] - 0.5 * M['h'])) / max(M['h'], 4.0)
+        wid = 0.4 if (lit is None or float(lit[j]) <= 0) else 1.0           # שכן דולק – מעבר רחב (בלי "קו" בהילה שלו)
+        w = w * np.clip((dj - d) / wid + 0.5, 0, 1)
+    delta = ex * (w * conf)[..., None]
+    delta = np.minimum(delta, p * (1 - DEHALO_KEEP))
+    return box, delta.astype(np.float32)
+
+
 def extinguish(patch, L, px0, py0):
-    """T-692: נר כבוי – הלהבה (אליפסה מן הפתילה עד מעל הקצה) מוסרת ב-inpaint מן הסביבה; פתילה כהה קטנה במקומה."""
+    """T-692: נר כבוי – הלהבה מוסרת ופתילה כהה קטנה במקומה.
+    T-721 (לילה לד): (א) המסכה – אליפסה מעט מעל הקצה ועד שפת הגביע (לא נכנסת לשפה – בלי "חריץ" בגביע), ועוד שרידי קצה
+    בהירים בעמודת הלהבה; (ב) המילוי – לא inpaint (שמשך את ההילה הכתומה פנימה ויצר "ביצה" בהירה) אלא קונבולוציה מנורמלת
+    של הסביבה (אחרי dehalo) – התדר הנמוך – ועליו המרקם של הקיר/הפרוכת שמעל (הפסים האנכיים ממשיכים); (ג) תקרה – לא בהיר
+    מחציון הטבעת; (ד) מעבר רך (σ ≈ 0.1 גובה) – בלי "ביצה" חדה."""
     ph, pw = patch.shape[:2]
     m = np.zeros((ph, pw), np.uint8)
-    cx, cy = L['cx'] - px0, (L['base'] - 0.5 * L['h']) - py0
-    cv2.ellipse(m, (int(round(cx)), int(round(cy))), (int(round(0.9 * L['w'] + 2)), int(round(0.62 * L['h'] + 2))), 0, 0, 360, 255, -1)
-    # גם ההילה הבהירה שבמקור סביב הלהבה (פיקסלים בהירים מאוד שנוגעים בה)
+    cx = L['cx'] - px0
+    top, bot = L['tip'] - 0.15 * L['h'] - py0, L['base'] - 0.06 * L['h'] - py0
+    cy, ry = 0.5 * (top + bot), 0.5 * (bot - top)
+    cv2.ellipse(m, (int(round(cx)), int(round(cy))), (int(round(0.85 * L['w'] + 2)), int(round(ry + 1))), 0, 0, 360, 255, -1)
     v = patch.max(axis=2)
-    near = cv2.dilate(m, np.ones((5, 5), np.uint8)) > 0
-    m[(v > 0.8) & near] = 255
-    i8 = np.clip(patch * 255, 0, 255).astype(np.uint8)
-    r = max(3, int(round(0.4 * L['w'] + 2)))
-    out = cv2.inpaint(i8, cv2.dilate(m, np.ones((3, 3), np.uint8)), r, cv2.INPAINT_TELEA).astype(np.float32) / 255
-    # האזור שמולא – כהה מעט (אין להבה שמאירה אותו): לא בהיר מן החציון שסביבו
-    ring = (cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0) & (m == 0)
+    col_ = np.zeros_like(m); x0_, x1_ = int(max(0, cx - L['w'])), int(min(pw, cx + L['w'] + 1))
+    col_[int(max(0, top - 1.0 * L['h'])):int(max(0, bot)), x0_:x1_] = 1
+    vr = np.median(v[cv2.dilate(m, np.ones((15, 15), np.uint8)) == 0]) if (m == 0).any() else 0.2
+    m[(v > max(0.55, vr + 0.3)) & (col_ > 0)] = 255
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+    above = (np.arange(ph)[:, None] < (L['base'] - py0 - 0.1 * L['h'])) & np.ones((1, pw), bool)   # בלי הגביע המוזהב
+    hole = ((m == 0) & above).astype(np.float32)
+    sg = max(1.5, 0.45 * L['h'])
+    num = cv2.GaussianBlur(patch * hole[..., None], (0, 0), sg, borderType=cv2.BORDER_REFLECT)
+    den = cv2.GaussianBlur(hole, (0, 0), sg, borderType=cv2.BORDER_REFLECT)[..., None]
+    lf = num / np.maximum(den, 1e-3)                        # התדר הנמוך – מן הסביבה (אחרי dehalo)
+    ring = (cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0) & (m == 0) & above
     if ring.any():
-        cap = float(np.median(out.max(axis=2)[ring]))
-        mm = (m > 0)[..., None]
-        vv = out.max(axis=2, keepdims=True)
-        out = np.where(mm & (vv > cap), out * (cap / np.maximum(vv, 1e-6)), out)
-    wx, wy = int(round(cx)), int(round(L['base'] - py0 - 0.12 * L['h']))
-    cv2.ellipse(out, (wx, wy), (max(1, int(round(0.10 * L['w']))), max(1, int(round(0.07 * L['h'])))), 0, 0, 360, (0.07, 0.10, 0.13), -1)
-    ms = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)).astype(np.float32) / 255, (0, 0), 1.5)
-    return out, np.clip(ms * 1.3, 0, 1)
+        cap = float(np.quantile(patch[ring].max(axis=1), 0.5))
+        fv = lf.max(axis=2, keepdims=True)
+        lf = np.where(fv > cap, lf * (cap / np.maximum(fv, 1e-6)), lf)
+    # המרקם – מן הקיר/הפרוכת שמעל (פסים אנכיים ממשיכים), בלי התדר הנמוך שלו
+    sh = float(bot - top) + 0.3 * L['h']
+    up = cv2.warpAffine(patch, np.float32([[1, 0, 0], [0, 1, sh]]), (pw, ph), flags=cv2.INTER_LINEAR,
+                        borderMode=cv2.BORDER_REFLECT)
+    tex = up - cv2.GaussianBlur(up, (0, 0), sg, borderType=cv2.BORDER_REFLECT)
+    fill = np.clip(lf + tex, 0, 1)
+    if ring.any():                                          # גם עם המרקם – לא בהיר מן הטבעת (פס זהב מוחזר לא "מדליק" נר)
+        cap2 = float(np.quantile(patch[ring].max(axis=1), 0.6))
+        fv = fill.max(axis=2, keepdims=True)
+        fill = np.where(fv > cap2, fill * (cap2 / np.maximum(fv, 1e-6)), fill)
+    out = patch.copy()
+    big = cv2.dilate(m, np.ones((7, 7), np.uint8)) > 0     # המילוי גם בשולי המעבר הרך
+    out[big] = fill[big]
+    wx, wy = int(round(cx)), int(round(L['base'] - py0 - 0.10 * L['h']))
+    cv2.ellipse(out, (wx, wy), (max(1, int(round(0.10 * L['w']))), max(1, int(round(0.06 * L['h'])))), 0, 0, 360, (0.07, 0.10, 0.13), -1)
+    ms = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)).astype(np.float32) / 255, (0, 0), max(1.5, 0.1 * L['h']))
+    return out, np.clip(ms * 1.4, 0, 1)
 
 
 def lit_count_screen(col, lamps, lit_mask, thr_rel=0.85, ignore=()):
