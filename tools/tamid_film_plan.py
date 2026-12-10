@@ -8,7 +8,7 @@
 #      לא בקודש הקדשים, בהיכל נשאר בהיכל ובחוץ לא נכנס להיכל/לאולם.
 #   2. שעת היום לכל שוט לפי הדקה בציר הזמן: לפני עלות השחר – "night" (באבוקות, תמיד א,ג; ‎--predawn dawn לשמור על האנימטיק),
 #      סביב ברקאי – "dawn", אחריו – "morning"; שוטי ההיכל שומרים את החשיפה שכוילה (‎-2, פריים 10801).
-#   3. "כרטיס מקור" לכל שוט: שם התחנה, מראי המקום (מן הנתונים – לשון המקורות לא אומתה), שורת תיאור במילים שלנו (עד 25 מילים),
+#   3. "כרטיס מקור" לכל שוט: שם התחנה, מראי המקום (מן הנתונים; סימון הלשון לכל כרטיס ולתכנית כולה מחושב מ-data/lashon_verified.json – T-552, T-1094), שורת תיאור במילים שלנו (עד 25 מילים),
 #      הערך במחלקה העיונית (entries/<id>.json), וטיוטת קריינות. תחנות בלי דימוי (שתי הכתות, ברקאי, הזריקה) – כתובית בלבד
 #      מעל השוט הבא; הזריקה – טקסט בלבד, בלי מצלמה ובלי זמן מסך משלה (אין דם – החלטת מיכאל).
 #   4. בודק סדר (גם לכל רשימת שוטים קיימת, ‎--check): הסדר לפי n של התחנות (תמיד א–ז), 12 שלבי אביי, "חמש נרות ← דם התמיד ←
@@ -93,12 +93,26 @@ def lashon_of(src, prefix='במילים שלנו'):
     if not ok: return prefix + ' – לשון המקורות לא אומתה'
     return prefix + ' – אומת: ' + ', '.join(ok) + ((' | לא אומת: ' + ', '.join(no)) if no else '')
 
+def plan_lashon(plan):
+    """T-1094 (סוכן ג, תחנה 2): שורת הלשון של התכנית כולה – מחושבת לפי מקור מול data/lashon_verified.json (כמו lashon_of),
+    במקום התווית הגורפת הישנה. מונה כל מראה מקום פעם אחת (כרטיסי השוטים והכתוביות); מה שלא אומת – נרשם בשמו."""
+    seen, ok, no = set(), [], []
+    cards = [(r.get('card') or {}).get('refs') or [] for r in plan.get('rows', [])] + [o.get('refs') or [] for o in plan.get('overlays', [])]
+    for refs in cards:
+        for r in refs:
+            base = str(r).split(' (')[0].strip()
+            if base in seen: continue
+            seen.add(base); (ok if _is_verified(r, base) else no).append(base)
+    if not seen: return 'אין מראי מקום בתכנית'
+    if not no: return 'לשון המקורות: כל %d מראי המקום אומתו (data/lashon_verified.json)' % len(ok)
+    return 'לשון המקורות: %d מתוך %d מראי מקום אומתו (data/lashon_verified.json) | לא אומתו: %s' % (len(ok), len(seen), ', '.join(no))
+
 def spoken(text):
     """(הנאמר, הערת ההפקה): משפטים שמתחילים ב"במודל" – הערת הפקה, לא נאמרים ולא מוצגים."""
     parts = re.split(r'(?<=\.)\s+', text.strip())
     keep = [x for x in parts if not x.startswith('במודל')]; note = [x for x in parts if x.startswith('במודל')]
     return ' '.join(keep), ' '.join(note)
-# כתוביות לתחנות שאין להן דימוי (במילים שלנו; לשון המקורות לא אומתה)
+# כתוביות לתחנות שאין להן דימוי (במילים שלנו; סימון הלשון – lashon_of / TEXT_CARD_LASHON)
 TEXT_CARDS = {
     'kitot': 'שתי כתות יוצאות באבוקות, זו במזרח וזו במערב, ובודקות את העזרה עד מקום עשיית החביתין',
     'barkai': '"האיר פני כל המזרח" – הממונה שואל, והצופה משיב: ברקאי. מעתה כשרה שחיטת התמיד',
@@ -555,7 +569,7 @@ def last_cue_end(path=SOUND_CUES):
 # ---------------------------------------------------------------- פלטים
 def vtt(plan, path):
     def ts(x): return '%02d:%02d:%06.3f' % (x // 3600, (x % 3600) // 60, x % 60)
-    out = ['WEBVTT', '', 'NOTE תמיד של שחר – כרטיסי מקור (tools/tamid_film_plan.py). לשון המקורות לא אומתה.', '']
+    out = ['WEBVTT', '', 'NOTE תמיד של שחר – כרטיסי מקור (tools/tamid_film_plan.py). %s.' % plan_lashon(plan), '']
     # כרטיס התחנה על כל זמן התחנה (a+b); אם יש כתובית לתחנה שאין לה דימוי – היא קודמת, והכרטיס מתחיל אחריה
     ev = []
     for r in plan['rows']:
@@ -600,13 +614,13 @@ table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
 li.FAIL{color:#b02a1e}li.WARN{color:#b0751a}ul{padding-right:18px}.wrap{overflow-x:auto}small{opacity:.8}
 </style></head><body>
 <h1>תמיד של שחר – מקריאת הגבר לשיר</h1>
-<div class="sub">תסריט צילום · @N@ שוטים · @SEC@ שניות · מודל @VER@ · סדר: תמיד א–ז, אביי (יומא לג,א), רמב"ם תמידין ומוספין ו · לשון המקורות לא אומתה; התיאורים במילים שלנו · הזריקה – כתובית בלבד</div>
+<div class="sub">תסריט צילום · @N@ שוטים · @SEC@ שניות · מודל @VER@ · סדר: תמיד א–ז, אביי (יומא לג,א), רמב"ם תמידין ומוספין ו · @LASHON@; התיאורים במילים שלנו · הזריקה – כתובית בלבד</div>
 <div class="bar">@BAR@</div>
 <div class="sub">לילה (באבוקות) · שחר · בוקר · פנים ההיכל</div>
 <h2>בדיקות</h2><ul>@CK@</ul>
 <h2>השוטים</h2><div class="wrap"><table><tr><th>שניות</th><th>תחנה</th><th>שעה</th><th>שוט</th><th>כרטיס מקור</th><th>ערך</th></tr>@TR@</table></div>
 </body></html>'''
-    for k, v in (('@N@', str(len(plan['rows']))), ('@SEC@', '%.0f' % film_seconds), ('@VER@', E(model_version())), ('@BAR@', bar), ('@CK@', ck), ('@TR@', ''.join(trs))):
+    for k, v in (('@N@', str(len(plan['rows']))), ('@LASHON@', E(plan_lashon(plan))), ('@SEC@', '%.0f' % film_seconds), ('@VER@', E(model_version())), ('@BAR@', bar), ('@CK@', ck), ('@TR@', ''.join(trs))):
         doc = doc.replace(k, v)
     open(path, 'w', encoding='utf-8').write(doc)
 
@@ -666,7 +680,7 @@ def main(argv):
         f.write('[\n' + ',\n'.join(json.dumps(s, ensure_ascii=False) for s in shots) + '\n]\n')
     doc = dict(tool='tamid_film_plan', model=model_version(), title='תמיד של שחר – מקריאת הגבר לשיר: תסריט צילום',
                film_seconds=FS, film_seconds_timeline=TL['film_seconds'], predawn=predawn, shots_file=os.path.relpath(sp, ROOT),
-               order_source='תמיד א–ז; יומא לג,א (אביי); רמב"ם תמידין ומוספין ו', lashon='לשון המקורות לא אומתה; כרטיסים במילים שלנו',
+               order_source='תמיד א–ז; יומא לג,א (אביי); רמב"ם תמידין ומוספין ו', lashon=plan_lashon(plan) + '; כרטיסים במילים שלנו',
                no_blood='הזריקה – כתובית בלבד, בלי מצלמה ובלי זמן מסך משלה (החלטת מיכאל)', model_checked=geo.M is not None,
                **plan, summary=C.summary(), checks=C.items)
     json.dump(doc, open(pp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

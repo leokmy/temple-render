@@ -4,23 +4,23 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.",
  "summary": {
-  "occurrences": 35,
-  "sources": 4,
-  "groups": 4,
-  "no_source": 30,
+  "occurrences": 34,
+  "sources": 5,
+  "groups": 5,
+  "no_source": 29,
   "reverify": 0,
-  "sync_warnings": 2,
-  "sync_refs": 2,
-  "open": 2,
+  "sync_warnings": 4,
+  "sync_refs": 4,
+  "open": 4,
   "access_notes": 0,
-  "code_strings": 33,
+  "code_strings": 30,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 35
+   "לשון": 34
   },
   "by_file": {
-   "tools/tamid_film_plan.py": 9,
+   "tools/tamid_film_plan.py": 6,
    "tools/narration_gpt_seq.py": 3,
    "tools/avoda_timeline.py": 2,
    "tools/director_board.py": 2,
@@ -30,6 +30,8 @@
    "data/avoda_timeline.json": 1,
    "data/measures.json": 1,
    "data/narration_film_final.json": 1,
+   "entries/batei_hadeshen.json": 1,
+   "entries/ben_gever.json": 1,
    "entries/har_habayit.json": 1,
    "tools/avoda_path.py": 1,
    "tools/build_animatic.py": 1,
@@ -43,23 +45,6 @@
   }
  },
  "queue": [
-  {
-   "ref": "רמב\"ם תמידין ומוספין ו",
-   "group": "רמב\"ם תמידין ומוספין ו",
-   "count": 2,
-   "kinds": {
-    "לשון": 2
-   },
-   "files": {
-    "tools/tamid_film_plan.py": 2
-   },
-   "already_verified": false,
-   "action": "לאמת מול מקור פתוח (ויקיטקסט / mishnah.org), עד 25 מילים, ולרשום ב-lashon_verified",
-   "url": null,
-   "blocking": false,
-   "note": null,
-   "priority": 1
-  },
   {
    "ref": "מידות א,ב",
    "group": "מידות א",
@@ -75,7 +60,7 @@
    "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%A0%D7%94_%D7%9E%D7%99%D7%93%D7%95%D7%AA_%D7%90_%D7%91",
    "blocking": false,
    "note": null,
-   "priority": 2
+   "priority": 1
   },
   {
    "ref": "זבחים נג,ב",
@@ -92,7 +77,7 @@
    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
    "blocking": false,
    "note": null,
-   "priority": 3
+   "priority": 2
   },
   {
    "ref": "מידות א,א",
@@ -109,7 +94,41 @@
    "url": "https://www.sefaria.org/Mishnah_Middot.1.1?lang=he",
    "blocking": false,
    "note": null,
+   "priority": 3
+  },
+  {
+   "ref": "רמב\"ם פרה אדומה ה,ד",
+   "group": "רמב\"ם פרה אדומה ה",
+   "count": 1,
+   "kinds": {
+    "לשון": 1
+   },
+   "files": {
+    "entries/batei_hadeshen.json": 1
+   },
+   "already_verified": true,
+   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Red_Heifer.5.4",
+   "blocking": false,
+   "note": null,
    "priority": 4
+  },
+  {
+   "ref": "שקלים ה,א",
+   "group": "שקלים ה",
+   "count": 1,
+   "kinds": {
+    "לשון": 1
+   },
+   "files": {
+    "entries/ben_gever.json": 1
+   },
+   "already_verified": true,
+   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
+   "blocking": false,
+   "note": null,
+   "priority": 5
   }
  ]
 }

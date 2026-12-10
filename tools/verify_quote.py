@@ -498,7 +498,8 @@ SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra', 'ת
 RX_BY = re.compile(r'בית\s+יוסף\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 RX_TUR = re.compile(r'טור\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 # T-1013 (סוכן ג, לילה מו): תוספתא יומא (בספריא Tosefta_Yoma – וילנא, Public Domain; וגם "כיפורים") <פרק>[,<הלכה>] ← Tosefta_Yoma.<פרק>
-RX_TOSEFTA = re.compile(r'תוספתא\s+(?:יומא|כיפורים|כפורים|יום\s+הכיפורים)\s+(?:פרק\s+)?(?P<c>' + NUM + r')(?:\s*,\s*(?P<h>' + NUM + r'))?')
+# T-1095 (סוכן ג, תחנה 2): גם תוספתא סוכה (Tosefta_Sukkah – וילנא, Public Domain) – אותו מנגנון, רק שם הספר נוסף
+RX_TOSEFTA = re.compile(r'תוספתא\s+(?P<tb>יומא|כיפורים|כפורים|יום\s+הכיפורים|סוכה)\s+(?:פרק\s+)?(?P<c>' + NUM + r')(?:\s*,\s*(?P<h>' + NUM + r'))?')
 RX_SDAF = re.compile(r'(?<![א-ת])(?P<book>' + '|'.join(SINGLE_BOOKS) + r')\s+(?P<d>' + NUM + r')\s*,\s*(?P<a>[אב])(?![א-ת])')
 
 
@@ -512,7 +513,7 @@ def single_target(ref, texts):
         return f"Tur,_Orach_Chayim.{gem(m.group('s'))}"
     m = RX_TOSEFTA.search(r)
     if m and gem(m.group('c')):
-        return f"Tosefta_Yoma.{gem(m.group('c'))}"
+        return f"Tosefta_{'Sukkah' if m.group('tb') == 'סוכה' else 'Yoma'}.{gem(m.group('c'))}"
     m = RX_SDAF.search(r)
     if m and gem(m.group('d')):
         return f"{SINGLE_BOOKS[m.group('book')]}.{gem(m.group('d'))}{'a' if m.group('a') == 'א' else 'b'}"

@@ -260,7 +260,9 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           # T-1095 (סוכן ג, תחנה 2): השגת הראב"ד פרה אדומה ה,ה (T-1056 – שורפי הפרים); תוספתא סוכה פ"ג–ד (T-1066 – תקיעות, שמחת בית השואבה)
           'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.5', 'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.4',
           'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5',
-          'Tosefta_Sukkah.3', 'Tosefta_Sukkah.4', 'Tosefta_Sukkah_(Lieberman).3', 'Tosefta_Sukkah_(Lieberman).4']
+          'Tosefta_Sukkah.3', 'Tosefta_Sukkah.4', 'Tosefta_Sukkah_(Lieberman).3', 'Tosefta_Sukkah_(Lieberman).4',
+          # T-1126 (סוכן ג, תחנה 2): ירושלמי ופיה"מ שקלים ה,א – בן גבר (הבודק, תחנה 1: "אינם ב-data/texts")
+          'Jerusalem_Talmud_Shekalim.5.1', 'Jerusalem_Talmud_Shekalim.5', 'Rambam_on_Mishnah_Shekalim.5.1', 'Bartenura_on_Mishnah_Shekalim.5.1']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
