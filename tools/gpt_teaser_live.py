@@ -312,6 +312,9 @@ def run_live(A):
     subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *ins, '-i', A.audio, '-filter_complex', fc,
                     '-map', last, '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-c:a', 'aac',
                     '-b:a', '160k', '-movflags', '+faststart', A.out], check=True)
+    if any(s.get('sfx') for s in shots):   # T-952: קול שער הגדול (tools/gate_sound.py)
+        sys.path.insert(0, HERE); import gate_sound
+        gate_sound.apply_sfx(A.out, shots, [(starts[k], durs[k]) for k in range(len(shots))], X, report_dir=tmp)
     # גיליון מגע: פריים מאמצע כל שוט
     sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; tiles = []
     for k, st in enumerate(starts[:-1]):

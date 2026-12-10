@@ -100,6 +100,14 @@ def main():
                 pieces.append({'kind': 'base', 'shots': [k], 'first_b': i, 'last_b': i})
         else:
             pieces.append({'kind': 'new', 'shots': [k], 'path': os.path.join(A.new_parts, 's%02d.mp4' % nidx[sh['img']])})
+    if not shots[-1].get('from_base'):
+        # לילה מד (סוכן ה): השוט האחרון חדש – כרטיס הסיום של הבסיס אינו נכלל, ולכן נבנה כרטיס סיום חדש (4 ש') כחלק נוסף
+        sys.path.insert(0, HERE); import gpt_teaser_live as _gl
+        ec = f'{tmp}/end.png'; fonts = os.environ.get('TEASER_FONTS', 'work/fonts')
+        _gl.end_png(os.path.join(fonts, 'vilna-medium.ttf'),
+                    [('בית המקדש השני', 56), ('תמונות מפתח: GPT · תנועה ואור: מנוע "תמונה חיה" · מידות והכרעה: לפי המקורות', 21)], ec)
+        ff('-loop', '1', '-t', '4.0', '-i', ec, '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', f'{tmp}/end.mp4')
+        pieces.append({'kind': 'end', 'shots': [], 'path': f'{tmp}/end.mp4'})
     for n, p in enumerate(pieces):
         if p['kind'] == 'base':
             i, j = p['first_b'], p['last_b']
@@ -113,7 +121,7 @@ def main():
         a, b = pieces[n - 1], pieces[n]
         a_tail = cut(a['path'], a['len'] - X, a['len'], f'{tmp}/tail{n:02d}.mp4')
         b_head = cut(b['path'], 0, X, f'{tmp}/head{n:02d}.mp4')
-        sh = shots[b['shots'][0]]; tr = sh.get('transition_in') or {}
+        sh = shots[b['shots'][0]] if b['shots'] else {'img': 'END'}; tr = sh.get('transition_in') or {}
         seg = f'{tmp}/join{n:02d}.mp4'; rec = {'join': n, 'into': sh['img'], 'mode': 'xfade'}
         if tr.get('mode') == 'depth':
             rp = f'{tmp}/join{n:02d}.json'
@@ -147,7 +155,7 @@ def main():
     # זמני תחילה לכל שוט (לשיר ולגיליון)
     for n, p in enumerate(pieces):
         if p['kind'] == 'new': starts[p['shots'][0]] = (p['start'], shots[p['shots'][0]]['dur'])
-        else:
+        elif p['kind'] == 'base':
             for k, i in zip(p['shots'], range(p['first_b'], p['last_b'] + 1)):   # זמן בסיס τ ↦ τ − t0 + start
                 starts[k] = (max(S[i] - p['t'][0] + p['start'], p['start']), bsh[i]['dur'])
     cue = next((k for k, s in enumerate(shots) if s.get('song_cue')), len(shots) - 1)
@@ -159,6 +167,11 @@ def main():
        '-b:v', f'{A.kbps}k', '-pass', '1', '-passlogfile', pl, '-an', '-f', 'mp4', os.devnull)
     ff('-i', vid, '-i', A.audio, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow',
        '-b:v', f'{A.kbps}k', '-pass', '2', '-passlogfile', pl, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', A.out)
+    # 4ב. T-952: אפקטי קול לפי השוט ("sfx": "gate_gadol" – קול שער הגדול, tools/gate_sound.py)
+    sfx_rep = []
+    if any(s.get('sfx') for s in shots):
+        sys.path.insert(0, HERE); import gate_sound
+        sfx_rep = gate_sound.apply_sfx(A.out, shots, [starts[k] for k in range(len(shots))], X, report_dir=tmp)
     # 5. גיליון מגע מאמצע כל שוט
     tiles = []
     for k in range(len(shots)):
@@ -170,7 +183,7 @@ def main():
     sheet = os.path.splitext(A.out)[0] + '_contact.jpg'; cs.save(sheet, quality=88)
     rep = {'out': A.out, 'seconds': round(total, 2), 'shots': len(shots), 'size_mb': round(os.path.getsize(A.out) / 1e6, 2),
            'pieces': [{'kind': p['kind'], 'shots': [shots[k]['img'] for k in p['shots']], 'base_t': p.get('t')} for p in pieces],
-           'joins': log, 'song_a0': round(a0, 2), 'contact': sheet, 'mid_frames': tiles}
+           'joins': log, 'sfx': sfx_rep, 'song_a0': round(a0, 2), 'contact': sheet, 'mid_frames': tiles}
     json.dump(rep, open(os.path.splitext(A.out)[0] + '_report.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ('out', 'seconds', 'shots', 'size_mb', 'song_a0')}, ensure_ascii=False))
 
