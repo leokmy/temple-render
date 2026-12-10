@@ -232,7 +232,7 @@ def scan(root, ver=None):
     for f in data_files + entry_files:
         if os.path.basename(f) in skip:
             continue
-        rel = os.path.relpath(f, root)
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
         try:
             d = json.load(open(f, encoding='utf-8'))
         except Exception as e:
@@ -264,7 +264,7 @@ def scan(root, ver=None):
     for f in sorted(glob.glob(os.path.join(root, 'tools', '*.py')) + glob.glob(os.path.join(root, 'tools', 'model_builds', '*.py'))):
         if os.path.basename(f) in me:
             continue
-        rel = os.path.relpath(f, root)
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
         lines = open(f, encoding='utf-8', errors='replace').read().split('\n')
         for i, line in enumerate(lines):
             for m in occurrences(line):
