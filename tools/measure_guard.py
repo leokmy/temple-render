@@ -2,7 +2,7 @@
 # Usage: python3 -I measure_guard.py file.blend   -> prints PASS/FAIL lines, exit code 1 on any FAIL.
 # Until GPT's measures.csv (T-043) arrives, the checks are the sourced values already decided in the journal.
 import bpy, sys, math
-from mathutils import Vector
+from mathutils import Vector, Matrix
 f=sys.argv[-1]; bpy.ops.wm.open_mainfile(filepath=f)
 TOL=0.05; fails=0
 def bb(nm):
@@ -595,7 +595,7 @@ if bpy.data.objects.get('kohen_ochez_tamid_S'):
     _bad=[]
     for _nm,_lg in _legs.items():
         _k=bpy.data.objects[_nm]; _rz=_k.rotation_euler[2]; _h=Vector((_k.location.x+0.62*math.sin(_rz),_k.location.y-0.62*math.cos(_rz)))
-        if (_h-_lg.to_2d()).length>1.0 or _k.instance_collection.name!='kohen_omed' or not (5<=int(_k.get('payis_n',0))<=13): _bad.append((_nm,round((_h-_lg.to_2d()).length,2)))
+        if (_h-_lg.to_2d()).length>1.0 or _k.instance_collection.name not in ('kohen_omed','kohen_ochez') or not (5<=int(_k.get('payis_n',0))<=13): _bad.append((_nm,round((_h-_lg.to_2d()).length,2)))
     ok=not _bad; fails+=not ok
     print(('PASS' if ok else 'FAIL'),'lamb holders within reach (<1 amah) and from the nine limb-winners (payis roles 5-13)',_bad,'| Tamid 4,1 "mi shezachu baevarim ochazin bo"')
 # --- v48 (T-366): the chel is a wall 10 amot high (Rambam BH 5,3; Meiri) - Rashi's 10-amah strip stays as a note; openings at every inner gate ---
@@ -790,7 +790,7 @@ if bpy.context.scene.get('model_version') not in (None,) and bpy.data.objects.ge
     for o in _och:
         _rz=o.rotation_euler[2]; _hx=o.location.x+0.62*math.sin(_rz); _hy=o.location.y-0.62*math.cos(_rz)
         _d=math.hypot(max(_l0[0]-_hx,0,_hx-_l1[0]),max(_l0[1]-_hy,0,_hy-_l1[1]))
-        if _d>1.0 or o.instance_collection.name!='kohen_omed': _bad.append((o.name,round(_d,2)))
+        if _d>1.0 or o.instance_collection.name not in ('kohen_omed','kohen_ochez'): _bad.append((o.name,round(_d,2)))
     _all=_och+[bpy.data.objects['kohen_shochet_tamid']]
     _gap=min(math.hypot(a.location.x-b.location.x,a.location.y-b.location.y) for i,a in enumerate(_all) for b in _all[i+1:])
     ok=_ns==[5,6,7,8,9,10] and not _bad and _gap>=0.85; fails+=not ok
@@ -803,4 +803,30 @@ if bpy.context.scene.get('model_version') not in (None,) and bpy.data.objects.ge
     print(('PASS' if ok else 'FAIL'),'water gate g-65: beit avtinas note verified (no "lo umat"), entry_id beit_avtinas; memune entry_id hamemune','| Rambam Perush Hamishnayot Middot 5; Yachin Tamid 1,1; Rashi Yoma 19a (T-757)')
     ok=all('כסף משנה בית הבחירה א,ט' in bpy.data.objects[k]['design'] for k in ('klonsaot_arez_S','klonsaot_arez_N')); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'klonsaot design attributes "lo kvuim mamash" to Kesef Mishneh BH 1,9 (quoted in TYT Middot 3,8)','| T-753, T-728')
+# --- v64 (סוכן א, לילה לז): ראשי פספסין (T-777), אב-טיפוס האוחז (T-769), לשכת העץ = פרהדרין (T-774) ---
+if bpy.data.objects.get('moked_pispasin_v64') is not None:
+    mn,mx=bb('moked_pispasin_v64'); _p=bpy.data.objects['moked_pispasin_v64']; _mm=[m.name.lower() for m in _p.data.materials if m]
+    ok=(mn[1]>=117.5-1e-3 and mx[1]<=118.0 and mx[2]-mn[2]<=1.0+1e-3 and abs(mn[2]-16.5)<0.02 and mn[0]>=-181.0 and mx[0]<=-159.0
+        and not any(k in n for n in _mm for k in ('wood','etz','arez','cedar')) and len(_p.data.polygons)>200); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'rashei pispasin: low pierced stone lattice (not wood) on the kodesh/chol line of beit ha-moked, chol side of the azara wall, height <= 1 amah (model assumption)',[round(x,2) for x in mn],[round(x,2) for x in mx],_mm,'| Middot 1,6; Rambam Perush Hamishnayot "shevachot"; Deut 16,21 (T-777)')
+    from mathutils.bvhtree import BVHTree
+    _dg=bpy.context.evaluated_depsgraph_get(); _pt=BVHTree.FromObject(_p,_dg); _hit=[]
+    for _o in bpy.data.objects:
+        if _o.type=='MESH' and not _o.hide_render and _o is not _p and not _o.name.startswith(('archv','moked__')) and any(k in _o.name for k in ('moked_','fire__moked','yashen','mesiba')):
+            if _pt.overlap(BVHTree.FromObject(_o,_dg)): _hit.append(_o.name)
+    ok=not _hit; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'rashei pispasin do not block the medura, the rovdin, the sleepers, the chambers or the mesiba',_hit,'| Tamid 1,1; Middot 1,6-9 (T-777)')
+if bpy.data.collections.get('kohen_ochez') is not None:
+    _c=bpy.data.collections['kohen_ochez']; _zs=[(o.matrix_world@v.co).z for o in _c.all_objects if o.type=='MESH' for v in o.data.vertices]
+    _och=[o for o in bpy.data.collections['tamid_shechita_v45'].all_objects if o.name.startswith('kohen_ochez_tamid_')]
+    _t=bpy.data.objects['tale_tamid']; _lt=BVHTree.FromObject(_t,_dg); _b=[o for o in _c.all_objects if o.name.startswith('body_')][0]
+    _hd=[v.co.copy() for v in _b.data.vertices if v.co.y<-0.6 and 1.6<v.co.z<2.5][::9]
+    _dmin=min((_lt.find_nearest(_t.matrix_world.inverted()@(o.matrix_world@Matrix.Translation(-_c.instance_offset)@_b.matrix_world@h))[3] or 9) for o in _och for h in _hd)
+    _eyes=len([o for o in _c.all_objects if o.name.startswith('eye_')])
+    ok=abs(max(_zs)-min(_zs)-3.5)<0.1 and len(_och)==6 and all(o.instance_collection is _c for o in _och) and _dmin>=0.1 and _eyes==2; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'ochez prototype: slight bow, hands reaching toward the lamb without touching (no binding), 3.5 amot (+-0.1 in the bow), all six holders use it',round(max(_zs)-min(_zs),3),round(_dmin,2),'| Tamid 4,1 "lo hayu koftin ... ela meakdin"; Rambam Temidin 4,6 (T-769)')
+_etz=[o for o in bpy.data.objects if o.get('info')=='etz' and not o.name.startswith('archv')]
+if _etz and bpy.context.scene.get('model_version') not in ('v43','v44','v45','v46','v47','v48','v49','v50','v51','v52','v53','v54','v55','v56','v57','v58','v59','v60','v61','v62','v63'):
+    ok=all(o.get('entry_id')=='lishchot_haazara' and 'פרהדרין' in o.get('title_alt','') and 'decision_t758' in o.get('source_alt','') and o.get('side')=='צפון' for o in _etz); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'lishkat ha-etz labelled "lishkat kohen gadol - lishkat parhedrin", entry lishchot_haazara, still in the north','| Rambam PH Middot 5; Rambam BH 5,17; Yoma 19a; data/decision_t758.md (T-774)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

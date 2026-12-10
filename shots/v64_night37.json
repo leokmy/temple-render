@@ -1,0 +1,253 @@
+[
+ {
+  "name": "V64_ochzim_north",
+  "loc": [
+   -82.6,
+   79.5,
+   20.5
+  ],
+  "target": [
+   -82.9,
+   70.0,
+   16.8
+  ],
+  "lens": 40,
+  "note": "v64 T-769: ששת האוחזים (5–10) באב-הטיפוס החדש – גחון קל וידיים מושטות אל הטלה, בלי מגע של כפיתה (\"לא היו כופתין ... אלא מעקדין\"); מגבם, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – כמו V63_ochzim_north",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v64",
+  "src_shot": "V63_ochzim_north"
+ },
+ {
+  "name": "V64_ochzim_ne_high",
+  "loc": [
+   -73.42,
+   79.05,
+   25.0
+  ],
+  "target": [
+   -83.02,
+   69.95,
+   17.0
+  ],
+  "lens": 38,
+  "note": "v64 T-769: ששת האוחזים (5–10) באב-הטיפוס החדש – גחון קל וידיים מושטות אל הטלה, בלי מגע של כפיתה (\"לא היו כופתין ... אלא מעקדין\"); מגבם, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – כמו V63_ochzim_ne_high",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v64",
+  "src_shot": "V63_ochzim_ne_high"
+ },
+ {
+  "name": "V64_ochzim_nw_low",
+  "loc": [
+   -89.5,
+   76.5,
+   19.5
+  ],
+  "target": [
+   -82.9,
+   70.2,
+   16.9
+  ],
+  "lens": 40,
+  "note": "v64 T-769: ששת האוחזים (5–10) באב-הטיפוס החדש – גחון קל וידיים מושטות אל הטלה, בלי מגע של כפיתה (\"לא היו כופתין ... אלא מעקדין\"); מגבם, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – כמו V63_ochzim_nw_low",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v64",
+  "src_shot": "V63_ochzim_nw_low"
+ },
+ {
+  "name": "V64_ochzim_back_close",
+  "loc": [
+   -83.4,
+   75.2,
+   19.2
+  ],
+  "target": [
+   -82.9,
+   70.2,
+   16.9
+  ],
+  "lens": 35,
+  "note": "v64 T-769: ששת האוחזים (5–10) באב-הטיפוס החדש – גחון קל וידיים מושטות אל הטלה, בלי מגע של כפיתה (\"לא היו כופתין ... אלא מעקדין\"); מגבם, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – קרוב יותר מצפון, בגובה כתף, גב האוחזים הצפוניים",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v64"
+ },
+ {
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "name": "V64_pispasin_trqlin_e",
+  "loc": [
+   -160.0,
+   119.9,
+   19.4
+  ],
+  "target": [
+   -177.0,
+   117.8,
+   16.9
+  ],
+  "lens": 22,
+  "note": "v64 T-777: ראשי פספסין – שבכת אבן נמוכה מנוקבת בקו הקודש והחול של בית המוקד, מצד החול לפני כותל העזרה (מידות א,ו; פירוש המשניות לרמב\"ם – שבכות; הדעה האחרת: ברטנורא ותוי\"ט – ראשי קורות); הנחת מודל במקום ובמידה",
+  "station": "moked",
+  "model_min": "v64"
+ },
+ {
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "name": "V64_pispasin_medura",
+  "loc": [
+   -167.5,
+   121.2,
+   20.6
+  ],
+  "target": [
+   -175.5,
+   117.7,
+   16.8
+  ],
+  "lens": 22,
+  "note": "v64 T-777: ראשי פספסין – שבכת אבן נמוכה מנוקבת בקו הקודש והחול של בית המוקד, מצד החול לפני כותל העזרה (מידות א,ו; פירוש המשניות לרמב\"ם – שבכות; הדעה האחרת: ברטנורא ותוי\"ט – ראשי קורות); הנחת מודל במקום ובמידה",
+  "station": "moked",
+  "model_min": "v64"
+ },
+ {
+  "name": "V64_medura_wide_c",
+  "loc": [
+   -176.8,
+   124.9,
+   20.6
+  ],
+  "target": [
+   -179.8,
+   123.5,
+   16.8
+  ],
+  "lens": 18,
+  "scene_time": "night",
+  "exposure": 0.5,
+  "lights": true,
+  "note": "v64 T-768: המצלמה עברה דרך הפתח אל תוך הלשכה (x < -176.6) – במקום צמצום העדשה; המשקוף כבר לא בפריים (תמיד א,א; מידות א,ו–ז)",
+  "depth": true,
+  "src_shot": "V63_medura_wide",
+  "model_min": "v64",
+  "interior": true,
+  "station": "moked"
+ },
+ {
+  "name": "V64_medura_wide_e",
+  "loc": [
+   -176.75,
+   123.75,
+   20.4
+  ],
+  "target": [
+   -180.2,
+   123.75,
+   16.9
+  ],
+  "lens": 18,
+  "scene_time": "night",
+  "exposure": 0.5,
+  "lights": true,
+  "note": "v64 T-768: המצלמה עברה דרך הפתח אל תוך הלשכה (x < -176.6) – במקום צמצום העדשה; המשקוף כבר לא בפריים (תמיד א,א; מידות א,ו–ז)",
+  "depth": true,
+  "src_shot": "V63_medura_wide",
+  "model_min": "v64",
+  "interior": true,
+  "station": "moked"
+ },
+ {
+  "name": "V64_moked_yeshenim_low_b",
+  "loc": [
+   -164.3,
+   119.8,
+   18.0
+  ],
+  "target": [
+   -175.64,
+   124.41,
+   17.5
+  ],
+  "lens": 26,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v64 T-768: V63_moked_yeshenim_low נכשל (פינה שחורה bl) – הוגבה 0.3 וסובב 5° ימינה; הישנים על הרובדין (תמיד א,א; מידות א,ו–ט)",
+  "src_shot": "V63_moked_yeshenim_low",
+  "model_min": "v64",
+  "station": "moked"
+ },
+ {
+  "name": "V64_moked_yeshenim_low_c",
+  "loc": [
+   -164.3,
+   119.8,
+   18.0
+  ],
+  "target": [
+   -176.0,
+   123.4,
+   17.5
+  ],
+  "lens": 26,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v64 T-768: V63_moked_yeshenim_low נכשל (פינה שחורה bl) – הוגבה 0.3; הישנים על הרובדין (תמיד א,א; מידות א,ו–ט)",
+  "src_shot": "V63_moked_yeshenim_low",
+  "model_min": "v64",
+  "station": "moked"
+ }
+]
