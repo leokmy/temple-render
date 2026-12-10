@@ -1,0 +1,38 @@
+[
+ {
+  "file": "V76_lechem_a2_e25.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 32.9,
+  "clipped": 0.0,
+  "crushed": 6.93,
+  "std": 25.1,
+  "levels": 61,
+  "black_corners": [
+   "br"
+  ],
+  "red_sat": 0.02,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": null,
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 7,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 7, עמומים 0; lamps_state=None)"
+  },
+  "fail": [
+   "חשוך מדי (33)",
+   "פינה שחורה: br"
+  ],
+  "warn": [
+   "מעט פיקסלים שחורים 6.9%"
+  ],
+  "ok": false
+ }
+]
