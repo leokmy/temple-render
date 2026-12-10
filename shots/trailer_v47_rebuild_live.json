@@ -1,0 +1,72 @@
+{
+ "note": "טריילר v47 – נבנה מעל v46 (סוכן א, לילה לט). חלון 5.5: השבכה (V65_pispasin_shevacha_e) ← המדורה (V65_medura_lehavot_close) ← כת המערב באכסדרא אחורי בית הכפורת (V66_kita_maarav_achsadra_b, T-808). חלון 30.5: הפשפש הצפוני הפתוח מן האולם (V66_pishpash_ulam_b) ← מן התא אל ההיכל (V66_ta_el_heichal) ← הידיים מעל הטלה ממעל (V66_ochzim_yadayim_top, T-789). פריימים: ריצות 48472365924 (v65), 48478364248, 48479427700 (v66).",
+ "depth_dir": "work/v47/frames",
+ "shots": [
+  {
+   "t0": 5.5,
+   "note": "בית המוקד – השבכה, המדורה, וכת המערב באכסדרא",
+   "clips": [
+    {
+     "frame": "V65_pispasin_shevacha_e",
+     "move": "truck_right",
+     "fx": "dust,firelight",
+     "w": 1.0,
+     "seed": 461,
+     "protect": "",
+     "caption": "וראשי פספסין מבדילין בין קדש לחל · מידות א,ו"
+    },
+    {
+     "frame": "V65_medura_lehavot_close",
+     "move": "dolly_in",
+     "fx": "embers,firelight",
+     "w": 0.9,
+     "seed": 462,
+     "protect": "",
+     "caption": "במדורת בית המוקד · שבת א,יא"
+    },
+    {
+     "frame": "V66_kita_maarav_achsadra_b",
+     "move": "dolly_in",
+     "fx": "dust,firelight",
+     "w": 1.1,
+     "seed": 471,
+     "protect": "kohanim",
+     "caption": "ואלו הולכים באכסדרא דרך המערב · תמיד א,ג"
+    }
+   ]
+  },
+  {
+   "t0": 30.5,
+   "note": "הפשפש, התא וההיכל – והאוחזים בטלה",
+   "clips": [
+    {
+     "frame": "V66_pishpash_ulam_b",
+     "move": "dolly_in",
+     "fx": "dust,rays",
+     "w": 1.1,
+     "seed": 472,
+     "protect": "kohanim",
+     "caption": "ופתח את הפשפש · תמיד ג,ז"
+    },
+    {
+     "frame": "V66_ta_el_heichal",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 0.9,
+     "seed": 473,
+     "protect": "",
+     "caption": "ומן התא אל ההיכל · מידות ד,ב"
+    },
+    {
+     "frame": "V66_ochzim_yadayim_top",
+     "move": "dolly_in",
+     "fx": "dust",
+     "w": 1.0,
+     "seed": 474,
+     "protect": "kohanim",
+     "caption": "לא היו כופתין את הטלה אלא מעקדין · תמיד ד,א"
+    }
+   ]
+  }
+ ]
+}
