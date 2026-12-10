@@ -282,5 +282,121 @@
    "Steinsaltz on Leviticus",
    "Torah Temimah on Torah"
   ]
+ },
+ "mizrachi:Exodus.25.29": {
+  "hits": [
+   "Mizrachi, Exodus 25:29:1",
+   "Mizrachi, Exodus 25:29:2",
+   "Mizrachi, Exodus 25:29:3",
+   "Mizrachi, Exodus 25:29:4",
+   "Mizrachi, Exodus 25:29:5",
+   "Mizrachi, Exodus 25:29:6",
+   "Mizrachi, Exodus 25:29:7"
+  ],
+  "commentaries": [
+   "Bekhor Shor",
+   "Birkat Asher on Torah",
+   "Cassuto on Exodus",
+   "Chizkuni",
+   "Divrei David on Rashi",
+   "HaKtav VeHaKabalah",
+   "Haamek Davar on Exodus",
+   "Hadar Zekenim on Torah",
+   "Ibn Ezra HaKatzar on Exodus",
+   "Ibn Ezra on Exodus",
+   "Kli Yakar on Exodus",
+   "Levush HaOrah",
+   "Malbim on Exodus",
+   "Maskil LeDavid",
+   "Mechokekei Yehudah; Karnei Ohr",
+   "Mechokekei Yehudah; Yahel Ohr",
+   "Minchat Shai on Torah",
+   "Minei Targuma on Torah",
+   "Mizrachi",
+   "Netinah LaGer",
+   "Paaneach Raza",
+   "Pardes Yosef",
+   "Rabbeinu Bahya",
+   "Ralbag Beur HaMilot on Torah",
+   "Ramban on Exodus",
+   "Rashbam on Exodus",
+   "Rashi on Exodus",
+   "Rav Hirsch on Torah",
+   "Reggio on Torah",
+   "Riva on Torah",
+   "Sforno on Exodus",
+   "Shadal on Exodus",
+   "Siftei Chakhamim",
+   "Siftei Kohen on Torah",
+   "Steinsaltz on Exodus",
+   "The Torah; A Women's Commentary",
+   "Torah Temimah on Torah",
+   "Tur HaArokh",
+   "Tze'enah Ure'enah",
+   "Yeriot Shlomo on Torah"
+  ]
+ },
+ "mizrachi:Exodus.25.30": {
+  "hits": [],
+  "commentaries": [
+   "Abarbanel on Torah",
+   "Cassuto on Exodus",
+   "Chizkuni",
+   "Em LaMikra",
+   "HaKtav VeHaKabalah",
+   "Ibn Ezra on Exodus",
+   "Mechokekei Yehudah; Karnei Ohr",
+   "Mechokekei Yehudah; Yahel Ohr",
+   "Pardes Yosef",
+   "Rabbeinu Bahya",
+   "Ralbag Beur HaMilot on Torah",
+   "Ramban on Exodus",
+   "Rashbam on Exodus",
+   "Rashi on Exodus",
+   "Rav Hirsch on Torah",
+   "Reggio on Torah",
+   "Steinsaltz on Exodus",
+   "The Torah; A Women's Commentary",
+   "Torah Temimah on Torah",
+   "Tur HaArokh",
+   "Tzafnat Pa'neach on Torah"
+  ]
+ },
+ "mizrachi:Rashi_on_Exodus.25.29": {
+  "hits": [
+   "Mizrachi, Exodus 25:29:1",
+   "Mizrachi, Exodus 25:29:2",
+   "Mizrachi, Exodus 25:29:3",
+   "Mizrachi, Exodus 25:29:4",
+   "Mizrachi, Exodus 25:29:5",
+   "Mizrachi, Exodus 25:29:6",
+   "Mizrachi, Exodus 25:29:7"
+  ],
+  "commentaries": [
+   "Divrei David on Rashi",
+   "Maskil LeDavid",
+   "Mizrachi",
+   "Siftei Chakhamim",
+   "Yeriot Shlomo on Torah"
+  ]
+ },
+ "mizrachi:Rashi_on_Exodus.25.30": {
+  "hits": [],
+  "commentaries": []
+ },
+ "mizrachi:Rashi_on_Exodus.25.29.1": {
+  "hits": [
+   "Mizrachi, Exodus 25:29:2",
+   "Mizrachi, Exodus 25:29:3"
+  ],
+  "commentaries": [
+   "Divrei David on Rashi",
+   "Mizrachi",
+   "Siftei Chakhamim"
+  ]
+ },
+ "mizrachi:Rashi_on_Exodus.25.30.1": {
+  "hits": [],
+  "commentaries": []
  }
 }
