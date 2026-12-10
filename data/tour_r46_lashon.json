@@ -1,0 +1,126 @@
+{
+ "title": "סיור גרסה 46 – לשון המקורות",
+ "tasks": [
+  "T-1023",
+  "T-1021",
+  "T-1007",
+  "T-705",
+  "T-1005"
+ ],
+ "checked": "10.12.2026 (verify_quote.verify מול data/texts)",
+ "quotes": {
+  "mochni_t14": {
+   "q": "עד ששומעין קול העץ שעשה בן קטין מוכני לכיור, והן אומרים הגיע עת",
+   "r": "תמיד א,ד",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.1.4?lang=he",
+   "words": 13,
+   "status": "אומת"
+  },
+  "mochni_t38": {
+   "q": "מיריחו היו שומעין קול העץ שעשה בן קטין מוכני לכיור",
+   "r": "תמיד ג,ח",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+   "words": 10,
+   "status": "אומת"
+  },
+  "mochni_y37": {
+   "q": "מאי מוכני? אמר אביי: גילגלא דהוה משקעא ליה",
+   "r": "יומא לז,א",
+   "u": "https://www.sefaria.org/Yoma.37a?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "magrefa_t56": {
+   "q": "אין אדם שומע קול חברו בירושלים מקול המגרפה",
+   "r": "תמיד ה,ו",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "magrefa_t56b": {
+   "q": "נטל אחד את המגרפה וזורקה בין האולם ולמזבח",
+   "r": "תמיד ה,ו",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
+   "words": 8,
+   "status": "אומת"
+  },
+  "magrefa_t38": {
+   "q": "מיריחו היו שומעין קול המגרפה",
+   "r": "תמיד ג,ח",
+   "u": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+   "words": 5,
+   "status": "אומת"
+  },
+  "magrefa_ar": {
+   "q": "עשרה נקבים היו בה, כל אחד ואחד מוציא עשרה מיני זמר",
+   "r": "ערכין יא,א",
+   "u": "https://www.sefaria.org/Arakhin.11a?lang=he",
+   "words": 11,
+   "status": "אומת"
+  },
+  "nerot_r312": {
+   "q": "ונר שמצאו שלא כבה מתקנו",
+   "r": "רמב\"ם תמידין ומוספין ג,יב",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.12?lang=he",
+   "words": 5,
+   "status": "אומת"
+  },
+  "nerot_r313": {
+   "q": "שאר הנרות כל נר שכבה מהן מדליקו מנר חברו",
+   "r": "רמב\"ם תמידין ומוספין ג,יג",
+   "u": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.13?lang=he",
+   "words": 9,
+   "status": "אומת"
+  },
+  "nerot_km": {
+   "q": "שהוא סובר שמשנה זו כרבי ולא קי\"ל כוותיה",
+   "r": "כסף משנה בית הבחירה ג,יב",
+   "u": "https://www.sefaria.org/Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.3.12?lang=he",
+   "words": 8,
+   "status": "אומת"
+  }
+ },
+ "audio": {
+  "mochni": {
+   "file": "mochni.mp3 (קובץ של הארטיפקט, לא במאגר)",
+   "sec": 6.2,
+   "timeline": {
+    "galgal": [
+     0.0,
+     2.75
+    ],
+    "sharsheret": [
+     0.22,
+     2.75
+    ],
+    "mayim": [
+     1.45,
+     3.05
+    ],
+    "atzira": 3.2,
+    "rotation": 0.62
+   }
+  },
+  "magrefa": {
+   "file": "magrefa.mp3 (קובץ של הארטיפקט, לא במאגר)",
+   "sec": 10.46,
+   "timeline": {
+    "zrika": [
+     0.0,
+     0.42
+    ],
+    "nechita": 0.5,
+    "kol": [
+     0.56,
+     3.96
+    ]
+   }
+  }
+ },
+ "model_assumptions": [
+  "מצב \"לפני ההטבה\": שניים דולקים (LAMPS.two – נר 3 ו-4 מצפון, האמצעי \"נר מערבי\" לשיטת צפון–דרום; T-718) וחמשה כבים – כלשון המשנה (כרבי); לרמב\"ם אין מספר קבוע",
+  "הקולות (מוכני, מגריפה) – סינתזה, עיצוב; הסדר (גלגל ← שרשרת ← עליית הכיור ← עצירה; זריקה ← נחיתה ← עשרה קולות) – מן המקורות ומן sfx_library",
+  "המגריפה – כלי שיר בעשרה נקבים כרמב\"ם (פירוש המשניות תמיד ג,ח); הדעה האחרת – מגרפת הדשן",
+  "תגי הכתות: חלוקת שמונת הכהנים 4+4 לפי המודל (kohen_kita_E/W_1–4)"
+ ]
+}
