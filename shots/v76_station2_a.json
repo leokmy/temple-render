@@ -1,0 +1,270 @@
+[
+ {
+  "name": "V76_pishpash_a",
+  "loc": [
+   -117.5,
+   58.5,
+   24.4
+  ],
+  "target": [
+   -125.0,
+   63.3,
+   23.7
+  ],
+  "lens": 35,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "model_min": "v76",
+  "station": "ulam",
+  "note": "v76 (סוכן א, תחנה 2) T-1111: הפשפש הצפוני כרמב\"ם – שני המנעולים, בלי חור בכותל (פיה\"מ תמיד ג,ו). מחליף את V75_pishpash_a"
+ },
+ {
+  "name": "V76_pishpash_b",
+  "loc": [
+   -121.3,
+   61.0,
+   23.9
+  ],
+  "target": [
+   -125.0,
+   62.8,
+   23.4
+  ],
+  "lens": 38,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "model_min": "v76",
+  "station": "ulam",
+  "note": "v76 (סוכן א, תחנה 2) T-1111: הפשפש הצפוני כרמב\"ם – שני המנעולים, בלי חור בכותל (פיה\"מ תמיד ג,ו). מחליף את V75_pishpash_b"
+ },
+ {
+  "name": "V76_pishpash_c",
+  "loc": [
+   -120.5,
+   64.0,
+   24.2
+  ],
+  "target": [
+   -126.0,
+   64.0,
+   23.3
+  ],
+  "lens": 30,
+  "scene_time": "morning",
+  "interior": true,
+  "model_min": "v76",
+  "station": "ulam",
+  "note": "v76 (סוכן א, תחנה 2) T-1111: הפשפש הצפוני כרמב\"ם – שני המנעולים, בלי חור בכותל (פיה\"מ תמיד ג,ו). מחליף את V75_pishpash_c"
+ },
+ {
+  "name": "V76_pishpash_bartenura_b",
+  "loc": [
+   -121.3,
+   61.0,
+   23.9
+  ],
+  "target": [
+   -125.0,
+   62.8,
+   23.4
+  ],
+  "lens": 38,
+  "scene_time": "dawn",
+  "interior": true,
+  "exposure": -3.2,
+  "model_min": "v76",
+  "station": "ulam",
+  "note": "v76 (סוכן א, תחנה 2) T-1111: דעת הברטנורא בלבד – החור שבכותל אצל הפשפש (\"מכניס אמת ידו בחור שבכתל עד בית השחי\", ברטנורא תמיד ג,ו). לא כרמב\"ם; להצגה רק בסימון \"דעת הברטנורא\"",
+  "chor_bartenura": true
+ },
+ {
+  "name": "V76_shulchan_chalavim_a",
+  "loc": [
+   -92.0,
+   8.0,
+   19.6
+  ],
+  "target": [
+   -83.0,
+   2.0,
+   19.3
+  ],
+  "lens": 35,
+  "scene_time": "morning",
+  "model_min": "v76",
+  "station": "mizbeach",
+  "show": [
+   "al_shulchan_chalavim_kohen"
+  ],
+  "hide": [
+   "kohen_chatzotzra_"
+  ],
+  "note": "v76 (סוכן א, תחנה 2) T-1083: שני כהנים בחצוצרות כסף עומדים על שלחן החלבים – שלחן השיש שבמערב הכבש – לפני שבאו אצל בן ארזא (תמיד ז,ג; פיה\"מ שם; שקלים ו,ד)"
+ },
+ {
+  "name": "V76_shulchan_chalavim_b",
+  "loc": [
+   -76.5,
+   9.5,
+   20.2
+  ],
+  "target": [
+   -83.0,
+   2.0,
+   19.2
+  ],
+  "lens": 35,
+  "scene_time": "morning",
+  "model_min": "v76",
+  "station": "mizbeach",
+  "show": [
+   "al_shulchan_chalavim_kohen"
+  ],
+  "hide": [
+   "kohen_chatzotzra_"
+  ],
+  "note": "v76 (סוכן א, תחנה 2) T-1083: שני כהנים בחצוצרות כסף עומדים על שלחן החלבים – שלחן השיש שבמערב הכבש – לפני שבאו אצל בן ארזא (תמיד ז,ג; פיה\"מ שם; שקלים ו,ד)"
+ },
+ {
+  "name": "V76_shulchan_chalavim_c",
+  "loc": [
+   -83.0,
+   -9.0,
+   19.4
+  ],
+  "target": [
+   -83.0,
+   2.0,
+   19.3
+  ],
+  "lens": 32,
+  "scene_time": "morning",
+  "model_min": "v76",
+  "station": "mizbeach",
+  "show": [
+   "al_shulchan_chalavim_kohen"
+  ],
+  "hide": [
+   "kohen_chatzotzra_"
+  ],
+  "note": "v76 (סוכן א, תחנה 2) T-1083: שני כהנים בחצוצרות כסף עומדים על שלחן החלבים – שלחן השיש שבמערב הכבש – לפני שבאו אצל בן ארזא (תמיד ז,ג; פיה\"מ שם; שקלים ו,ד)"
+ },
+ {
+  "name": "V76_shulchan_chalavim_wide",
+  "loc": [
+   -98.0,
+   16.0,
+   23.5
+  ],
+  "target": [
+   -80.0,
+   0.0,
+   18.5
+  ],
+  "lens": 28,
+  "scene_time": "morning",
+  "model_min": "v76",
+  "station": "mizbeach",
+  "show": [
+   "al_shulchan_chalavim_kohen"
+  ],
+  "hide": [
+   "kohen_chatzotzra_"
+  ],
+  "note": "v76 (סוכן א, תחנה 2) T-1083: שני כהנים בחצוצרות כסף עומדים על שלחן החלבים – שלחן השיש שבמערב הכבש – לפני שבאו אצל בן ארזא (תמיד ז,ג; פיה\"מ שם; שקלים ו,ד)"
+ },
+ {
+  "name": "V76_lechem_a2_e15",
+  "loc": [
+   -157.6,
+   54.2,
+   24.5
+  ],
+  "target": [
+   -161.4,
+   48.0,
+   24.2
+  ],
+  "lens": 34,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "model_min": "v76",
+  "station": "heichal",
+  "note": "v76 (סוכן א, תחנה 2) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל – תיקון חשיפה (חשיפה מפורשת -1.5 במקום 0) (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)",
+  "exposure": -1.5
+ },
+ {
+  "name": "V76_lechem_a2_e25",
+  "loc": [
+   -157.6,
+   54.2,
+   24.5
+  ],
+  "target": [
+   -161.4,
+   48.0,
+   24.2
+  ],
+  "lens": 34,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "model_min": "v76",
+  "station": "heichal",
+  "note": "v76 (סוכן א, תחנה 2) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל – תיקון חשיפה (חשיפה מפורשת -2.5 במקום 0) (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)",
+  "exposure": -2.5
+ },
+ {
+  "name": "V76_lechem_a_e20",
+  "loc": [
+   -159.4,
+   54.3,
+   24.7
+  ],
+  "target": [
+   -161.2,
+   44.0,
+   24.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "film_lens": "all",
+  "protect": "menorah",
+  "model_min": "v76",
+  "station": "heichal",
+  "note": "v76 (סוכן א, תחנה 2) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל – תיקון חשיפה (חשיפה מפורשת -2.0 במקום 0) (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)",
+  "exposure": -2.0
+ },
+ {
+  "name": "V76_lechem_a_e30",
+  "loc": [
+   -159.4,
+   54.3,
+   24.7
+  ],
+  "target": [
+   -161.2,
+   44.0,
+   24.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "interior": true,
+  "world_scale": 0.3,
+  "depth": true,
+  "film_lens": "all",
+  "protect": "menorah",
+  "model_min": "v76",
+  "station": "heichal",
+  "note": "v76 (סוכן א, תחנה 2) T-1049: לחם הפנים ביום חול, המצלמה בתוך ההיכל – תיקון חשיפה (חשיפה מפורשת -3.0 במקום 0) (מנחות צח,ב; רמב\"ם בית הבחירה ג,יב)",
+  "exposure": -3.0
+ }
+]

@@ -1198,7 +1198,11 @@ if bpy.context.scene.get('neger_potchot_v75'):
             # במצב הפתוח: ברווח שבין הכנף (x -131.1) לכותל (-131.0), בלי לחדור לכותל; במצב הסגור (שיקוף סביב הציר) – עד אמה מקו המפגש y 45
             _yc=2*_py-(_a[1]+_b[1])/2
             _ok&=_a[0]>=-131.1-1e-3 and _b[0]<=-131.0+1e-3 and abs(_yc-45)<=1.0 and _h.get('object')=='potachat_v75_'+_k and _h.get('pivot')==_H['in_'+_k]['pivot']
-        _fa,_fb=bb('heichal_pishpash_N_frame'); _a,_b=bb('pishpash_N_chor_v75')
+        # T-1111 (סוכן א, תחנה 2, v76): החור הוא דעת הברטנורא בלבד (בפיה"מ לרמב"ם תמיד ג,ו אין חור) – חייב להיות מוסתר כברירת מחדל
+        # (hide_render וגם hide_viewport), בשם שמציין זאת, ולא נמחק; בדיקות המקום שלו נשארות כפי שהיו.
+        _cn=[n for n in _j.loads(bpy.context.scene['neger_potchot_v75'])['objects'] if n.startswith('pishpash_N_chor')][0]; _co=bpy.data.objects[_cn]
+        _ok&='bartenura' in _cn and bool(_co.hide_render) and bool(_co.hide_viewport) and 'pishpash_N_chor_v75' not in bpy.data.objects
+        _fa,_fb=bb('heichal_pishpash_N_frame'); _a,_b=bb(_cn)
         # החור "אצלו": בפני הכותל שבאולם, עד אמה מן המסגרת, מחוץ לה, ונמוך מגובה הפתח
         _ok&=abs(_a[0]-(-125))<0.02 and _b[0]<=-124.9 and (_b[1]<=_fa[1]+1e-3 or _a[1]>=_fb[1]-1e-3) and min(abs(_b[1]-_fa[1]),abs(_a[1]-_fb[1]))<=1.0 and 22.5<_a[2] and _b[2]<26
         _a,_b=bb('pishpash_N_manul_tachton_v75'); _c,_d=bb('pishpash_N_manul_elyon_v75')
@@ -1207,5 +1211,20 @@ if bpy.context.scene.get('neger_potchot_v75'):
         _ok&=23.5<=_c[2] and _d[2]<=24.5 and _d[0]<-125 and 63-1e-3<=_c[1] and _d[1]<=65+1e-3
         _ok&=sum(len(bpy.data.objects[n].data.polygons) for n in _j.loads(bpy.context.scene['neger_potchot_v75'])['objects'])<=400
     fails+=not _ok
-    print(('PASS' if _ok else 'FAIL'),'T-1057 neger across the back of the inner heichal doors (hidden while open), 2 potchot riding the leaves, north pishpash: hole beside it, lower lock inside at the bottom, second lock at hand height; no measure changed','| Tamid 3:6-7; Bartenura there; Rambam PhM Tamid 3:6')
+    print(('PASS' if _ok else 'FAIL'),'T-1057/T-1111 neger across the back of the inner heichal doors (hidden while open), 2 potchot riding the leaves, north pishpash: lower lock inside at the bottom, second lock at hand height; the wall hole beside it is Bartenura only - hidden by default (Rambam: no hole); no measure changed','| Tamid 3:6-7; Rambam PhM Tamid 3:6; Bartenura there')
+# --- v76 (T-1083, סוכן א, תחנה 2): שני הכהנים בחצוצרות על שלחן החלבים = שלחן השיש שבמערב הכבש (פיה"מ תמיד ז,ג) – מצב ראשון, מוסתר כברירת מחדל ---
+if bpy.context.scene.get('al_shulchan_chalavim_v76'):
+    import json as _j
+    _J=_j.loads(bpy.context.scene['al_shulchan_chalavim_v76']); _ok=len(_J['objects'])==2 and all(n in bpy.data.objects for n in _J['objects']) and _J['table']=='shulchan_shayish_maarav_kevesh'
+    if _ok:
+        _ta,_tb=bb(_J['table']); _src=bpy.data.objects['kohen_chatzotzra_1']
+        for _n in _J['objects']:
+            _o=bpy.data.objects[_n]; _l=_o.location; _ok&=_o.parent is None   # עצם מוסתר בתצוגה – matrix_world אינו מחושב בטעינה; בלי הורה, location הוא מקום העולם
+            # עומדים על פני השלחן (כפות הרגליים בגובה פני השלחן), בתוך שטחו, אותו כהן בחצוצרת כסף (מופע של אותו אוסף, בלי שינוי קנה מידה), ומוסתרים כברירת מחדל
+            _ok&=abs(_l[2]-_tb[2])<1e-3 and _ta[0]+0.2<=_l[0]<=_tb[0]-0.2 and _ta[1]+0.2<=_l[1]<=_tb[1]-0.2
+            _ok&=_o.instance_collection is not None and _o.instance_collection==_src.instance_collection and tuple(round(v,4) for v in _o.scale)==tuple(round(v,4) for v in _src.scale)
+            _ok&=bool(_o.hide_render) and bool(_o.hide_viewport)
+        _ok&=not bpy.data.objects['kohen_chatzotzra_1'].hide_render and not bpy.data.objects['kohen_chatzotzra_2'].hide_render
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'T-1083 two kohanim with silver trumpets standing on the table of the fats (the marble table west of the ramp), first stage - hidden by default; the pair beside Ben Arza stays the default; no measure changed','| Tamid 7:3; Rambam PhM Tamid 7:3; Shekalim 6:4')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

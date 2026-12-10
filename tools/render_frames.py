@@ -333,6 +333,12 @@ for sh in mine:
         _ng = [o for o in bpy.data.objects if o.name.startswith('neger_v75') and o.hide_render and o not in shown]
         for o in _ng: o.hide_render = False
         shown += _ng
+    # T-1111 (סוכן א, תחנה 2): החור שבכותל אצל הפשפש הצפוני הוא דעת הברטנורא בלבד (בפיה"מ לרמב"ם תמיד ג,ו אין חור) ומוסתר במודל;
+    # "chor_bartenura": true מציג אותו לשוט הזה בלבד – שוט כזה חייב להיות מסומן "דעת הברטנורא" בכל מקום שהוא מוצג.
+    if sh.get('chor_bartenura'):
+        _cb = [o for o in bpy.data.objects if o.name.startswith('pishpash_N_chor_bartenura') and o.hide_render and o not in shown]
+        for o in _cb: o.hide_render = False
+        shown += _cb
     # T-933 (סוכן א, לילה מד): "world_scale" – מכפיל את אור השמיים (צבע ה-Background של העולם) לשוט הזה בלבד, בצומת כפל זמני
     # בין ה-Mix ל-Background (העוצמה עצמה מונפשת ולכן אינה ניתנת לשינוי ישיר). ללילה אמיתי: 0.2–0.35 – השמיים כהים, אור המערכה עיקר.
     ws_node = None
