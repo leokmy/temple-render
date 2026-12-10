@@ -1,0 +1,196 @@
+[
+ {
+  "name": "V63_ochzim_north",
+  "loc": [
+   -82.6,
+   79.5,
+   20.5
+  ],
+  "target": [
+   -82.9,
+   70.0,
+   16.8
+  ],
+  "lens": 40,
+  "note": "v63 T-756: שישה אוחזים – מי שזכו באברים (5–10) סביב הטלה, ראשו לדרום ופניו למערב, השוחט במזרח; מגבם/מרחוק, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – מצפון, גבם של האוחזים הצפוניים, המזבח ברקע",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_ochzim_ne_high",
+  "loc": [
+   -73.42,
+   79.05,
+   25.0
+  ],
+  "target": [
+   -83.02,
+   69.95,
+   17.0
+  ],
+  "lens": 38,
+  "note": "v63 T-756: שישה אוחזים – מי שזכו באברים (5–10) סביב הטלה, ראשו לדרום ופניו למערב, השוחט במזרח; מגבם/מרחוק, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – כמו V51_shechita_ne_high",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_ochzim_nw_low",
+  "loc": [
+   -89.5,
+   76.5,
+   19.5
+  ],
+  "target": [
+   -82.9,
+   70.2,
+   16.9
+  ],
+  "lens": 40,
+  "note": "v63 T-756: שישה אוחזים – מי שזכו באברים (5–10) סביב הטלה, ראשו לדרום ופניו למערב, השוחט במזרח; מגבם/מרחוק, בלי פנים, בלי דם ובלי סכין (תמיד ד,א; רמב\"ם תמידין ומוספין ד,ו) – מצפון-מערב בגובה עין, גבם של האוחזים המערביים",
+  "scene_time": "morning",
+  "station": "shechita",
+  "hide": [
+   "kohen_12_"
+  ],
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_moked_yeshenim_low",
+  "loc": [
+   -164.3,
+   119.8,
+   17.7
+  ],
+  "target": [
+   -176.0,
+   123.4,
+   17.2
+  ],
+  "lens": 26,
+  "scene_time": "night",
+  "exposure": 4.6,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v63 T-749: אותה מצלמה של V56_moked_yeshenim_low על המודל עם המדורה הנפחית (v62, T-726) – במקום החרוטים הלבנים של v53 (תמיד א,א; מידות א,ו–ז)",
+  "src_shot": "V56_moked_yeshenim_low",
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_moked_medura_a",
+  "loc": [
+   -163.9,
+   119.4,
+   19.6
+  ],
+  "target": [
+   -177.5,
+   123.8,
+   18.0
+  ],
+  "lens": 22,
+  "scene_time": "night",
+  "exposure": 4.0,
+  "lamps_state": "before",
+  "depth": true,
+  "masks": [
+   "kohanim"
+  ],
+  "lights": true,
+  "note": "v63 T-749: אותה מצלמה של V56_moked_medura_a על המודל עם המדורה הנפחית (v62, T-726) – במקום החרוטים הלבנים של v53 (תמיד א,א; מידות א,ו–ז)",
+  "src_shot": "V56_moked_medura_a",
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_medura_wide",
+  "loc": [
+   -174.6,
+   122.9,
+   19.4
+  ],
+  "target": [
+   -179.3,
+   123.9,
+   17.2
+  ],
+  "lens": 30,
+  "scene_time": "night",
+  "exposure": 0.5,
+  "lights": true,
+  "note": "v63 T-746: V62_medura_wide נכשל (פינות שחורות tl,bl – משקוף הפתח) – עדשה 30 במקום 24 (תמיד א,א; מידות א,ו–ז)",
+  "depth": true,
+  "src_shot": "V62_medura_wide",
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_mesiba_petach",
+  "loc": [
+   -176.0,
+   123.4,
+   20.0
+  ],
+  "target": [
+   -177.4,
+   124.75,
+   14.9
+  ],
+  "lens": 22,
+  "scene_time": "night",
+  "exposure": 1.0,
+  "hide": [
+   "yashen_"
+  ],
+  "lights": true,
+  "note": "v63 T-746: V62_mesiba_petach נכשל (פינה שחורה bl) – המצלמה פנימה מעבר לכותל (x ‎-176.0) ועדשה 22 (מידות א,ט; תמיד א,א)",
+  "depth": true,
+  "src_shot": "V62_mesiba_petach",
+  "model_min": "v63"
+ },
+ {
+  "name": "V63_mesiba_petach_c",
+  "loc": [
+   -175.6,
+   122.8,
+   19.9
+  ],
+  "target": [
+   -177.6,
+   125.0,
+   15.6
+  ],
+  "lens": 18,
+  "scene_time": "night",
+  "exposure": 1.0,
+  "hide": [
+   "yashen_"
+  ],
+  "lights": true,
+  "note": "v63: אותה מצלמה של V62_mesiba_petach_c עם עומק (T-746 \"depth\": true בשוטי הלילה) – לשוט \"בעל קרי יורד\" (T-704)",
+  "depth": true,
+  "src_shot": "V62_mesiba_petach_c",
+  "model_min": "v63"
+ }
+]

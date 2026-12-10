@@ -781,4 +781,26 @@ if bpy.data.objects.get('fire__moked_medura_vol_v62') is not None:
     ok=(mn[0]>=bmn[0]-1e-3 and mx[0]<=bmx[0]+1e-3 and mn[1]>=bmn[1]-1e-3 and mx[1]<=bmx[1]+1e-3 and mx[2]-mn[2]<=0.9+1e-3
         and bpy.data.objects['fire__moked_medura_flames'].hide_render and bpy.data.objects.get('archv61_fire__moked_medura_flames') is not None); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'moked medura fire: volume within the ember bed footprint, height <= 0.9 (as v53), old cones hidden and archived',[round(x,2) for x in mn],[round(x,2) for x in mx],'| Tamid 1,1; Middot 1,6-7 (render fix, T-726)')
+# --- v63 (סוכן א, לילה לו): שישה אוחזים (T-756), בית אבטינס בשער המים (T-757), ייחוס הכלונסות (T-753) ---
+if bpy.context.scene.get('model_version') not in (None,) and bpy.data.objects.get('kohen_ochez_tamid_10') is not None:
+    _t=bpy.data.objects['tale_tamid']; _lv=[_t.matrix_world@v.co for v in _t.data.vertices]
+    _l0=(min(v.x for v in _lv),min(v.y for v in _lv)); _l1=(max(v.x for v in _lv),max(v.y for v in _lv))
+    _och=[o for o in bpy.data.collections['tamid_shechita_v45'].all_objects if o.name.startswith('kohen_ochez_tamid_')]
+    _ns=sorted(int(o.get('payis_n',0)) for o in _och); _bad=[]
+    for o in _och:
+        _rz=o.rotation_euler[2]; _hx=o.location.x+0.62*math.sin(_rz); _hy=o.location.y-0.62*math.cos(_rz)
+        _d=math.hypot(max(_l0[0]-_hx,0,_hx-_l1[0]),max(_l0[1]-_hy,0,_hy-_l1[1]))
+        if _d>1.0 or o.instance_collection.name!='kohen_omed': _bad.append((o.name,round(_d,2)))
+    _all=_och+[bpy.data.objects['kohen_shochet_tamid']]
+    _gap=min(math.hypot(a.location.x-b.location.x,a.location.y-b.location.y) for i,a in enumerate(_all) for b in _all[i+1:])
+    ok=_ns==[5,6,7,8,9,10] and not _bad and _gap>=0.85; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'six lamb holders = limb-winners 5..10 (kohen_omed), hands within 1 amah of the body, no overlap',_ns,_bad,round(_gap,2),'| Tamid 4,1 "mi shezachu baevarim ochazim bo"; Rambam Temidin 4,6 (T-756)')
+    _ms={m.name.lower() for ob in bpy.data.collections['tamid_shechita_v45'].all_objects if ob.type=='MESH' for m in ob.data.materials if m}
+    ok=not any(k in n for n in _ms for k in ('dam','blood','knife','sakin')); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'shechita group after v63: still no blood and no knife',sorted(_ms),'| Michael: no blood')
+    _g=[o for o in bpy.data.objects if o.get('info')=='g-65']
+    ok=bool(_g) and all(o.get('entry_id')=='beit_avtinas' and 'לא אומת' not in o.get('note','') and 'שער המים' in o.get('note','') for o in _g) and bpy.data.objects['kohen_payis_memune'].get('entry_id')=='hamemune'; fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'water gate g-65: beit avtinas note verified (no "lo umat"), entry_id beit_avtinas; memune entry_id hamemune','| Rambam Perush Hamishnayot Middot 5; Yachin Tamid 1,1; Rashi Yoma 19a (T-757)')
+    ok=all('כסף משנה בית הבחירה א,ט' in bpy.data.objects[k]['design'] for k in ('klonsaot_arez_S','klonsaot_arez_N')); fails+=not ok
+    print(('PASS' if ok else 'FAIL'),'klonsaot design attributes "lo kvuim mamash" to Kesef Mishneh BH 1,9 (quoted in TYT Middot 3,8)','| T-753, T-728')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
