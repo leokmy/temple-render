@@ -1340,8 +1340,9 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     rep.update(flames_bad=[], red_bad=[], red_max_seen=0.0, frames=0, flames_expected=flames,
                sharpen_bad=[], sharpen_max_seen=0.0)
     follow = []                      # T-542: הלהבות שנגזרות מן התמונה ונעות עם המסלול
+    fm0 = img_pre_follow = None      # T-920: מסכת האש והתמונה לפני גזירת האבוקות – לאיתור מקורות האור (firelight)
     if torches and any(isinstance(tq, dict) and tq.get('follow') for tq in torches):
-        fm0 = fire_mask(img)
+        fm0 = fire_mask(img); img_pre_follow = img.copy()
         rep.update(torch_follow=[], torch_follow_missing=0, torch_flames_bad=[], torch_hole_max=0.0, torch_hole_n=0)
         for i_, tq in enumerate(torches):
             if not (isinstance(tq, dict) and tq.get('follow')): continue
@@ -1411,7 +1412,13 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         if firelight_src:
             fl_src = [dict(s_) for s_ in firelight_src][:int(firelight_src_max)]; rep['firelight_from'] = 'model'
         else:
-            fl_src = firelight_sources(fm, img, disp, max_n=int(firelight_src_max)); rep['firelight_from'] = 'color'
+            if follow and fm0 is not None:
+                # T-920 (הממציא, לילה מג): האבוקות נגזרו מן התמונה (torch_follow) – במסכה שאחרי הגזירה נשארו רק
+                # השתקפויותיהן ברצפה הרטובה (K15: 3 "מקורות" ב-y≈624–671, כולם השתקפויות), ומבחן "יש להבה מעליו"
+                # של T-878 אינו מוצא את הלהבה. לכן המקורות נמצאים בתמונה שלפני הגזירה – שם הלהבה וההשתקפות יחד.
+                fl_src = firelight_sources(fm0, img_pre_follow, disp, max_n=int(firelight_src_max)); rep['firelight_from'] = 'color_pre_follow'
+            else:
+                fl_src = firelight_sources(fm, img, disp, max_n=int(firelight_src_max)); rep['firelight_from'] = 'color'
         fl_maps = firelight_maps(disp, fl_src, fm)
         firelight_amp, fl_pred = firelight_autolimit(img, fl_maps, firelight_amp) if fl_maps else (firelight_amp, 0.0)
         rep['firelight_amp'] = round(firelight_amp, 4)
@@ -1506,7 +1513,7 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
     fsync, refl = None, []
     if flame_sync and 'fire' in fx and 'fire_soft' not in fx and float(fm.sum()) > 20:
         import flame_sync as _fsy
-        fs_src_ = fl_src if fl_maps else firelight_sources(fm, img, disp, max_n=int(firelight_src_max))
+        fs_src_ = fl_src if (fl_maps and not follow) else firelight_sources(fm, img, disp, max_n=int(firelight_src_max))   # T-920: עם torch_follow – כמו קודם (הבדיקה על התמונה שאחרי הגזירה)
         if fs_src_:
             fs_pts_ = [(s_['x'], s_['y']) for s_ in fs_src_]
             fs_probe = flame_probe(img, fm, disp, fs_pts_, w, h, fps, dur, move, amp, shake_amt_(fx), seed, subframes)

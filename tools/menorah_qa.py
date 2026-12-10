@@ -31,7 +31,7 @@ FULL_MIN = 0.10             # top ≥ – להבה מלאה (נמדד ברינד
 DIM_MAX = 0.06              # top < – להבה עמומה (נמדד: 0.00–0.03); בין השניים – אזהרה (לא ברור)
 LIT_H, LIT_TOP = 8.0, 0.70  # להבה בגובה 8 פיקסלים ומעלה: 'דולק' נמדד רק ב-70% העליונים שלה (נר שנמחק – ברק הפיה נשאר בתחתית; נמדד 0 מול 41 ומעלה)
 MIN_H = 4.0                 # גובה מזערי (פיקסלים) של חלון הגודל המלא כדי להכריע מלאה/עמומה
-NAME_RE = re.compile(r'menorah|hatava|nerot|heichal', re.I)
+NAME_RE = re.compile(r'menora|hatava|nerot|heichal', re.I)   # T-927: גם menora (שמות GPT_K33b_menora_...)
 
 
 def hot_mask(a):
@@ -109,10 +109,22 @@ def check(img_path, probe=None):
 
 
 def fallback(img_path):
-    """בלי _menorah.json (פריים ישן, תמונה מבחוץ) ושם שוט של מנורה/היכל – רק הערה: לא ניתן לספור מן המודל."""
+    """בלי _menorah.json (פריים ישן, תמונת GPT/Gemini) ושם שוט של מנורה/היכל: ספירה מן התמונה עצמה (T-927,
+    menorah_still_qa – שורת שבעה גביעים, להבה מעל כל ראש). כשל רק על ראש קנה שמיני או להבה שאינה על קנה; הדפוס – הערה."""
     if not NAME_RE.search(os.path.basename(img_path)): return None
-    return dict(fail=[], warn=['שוט מנורה/היכל בלי _menorah.json – ספירת הנרות לא נבדקה (לרנדר מחדש ב-render_frames של T-900)'],
-                summary='מנורה: לא נבדק')
+    out = dict(fail=[], warn=['שוט מנורה/היכל בלי _menorah.json – ספירת הנרות מן המודל לא נבדקה (לרנדר מחדש ב-render_frames של T-900)'],
+               summary='מנורה: לא נבדק')
+    try:
+        import cv2, menorah_still_qa as S
+        img = cv2.imread(img_path)
+        r = S.check_img(img) if img is not None else None
+    except Exception as ex:
+        out['warn'].append('ספירה מן התמונה נכשלה: %s' % ex); return out
+    if r and r['found']:
+        out['fail'] += r['fail']; out['warn'] += r['warn']
+        out['summary'] = 'מנורה (מן התמונה, T-927): ' + r['summary'].split(': ', 1)[-1]
+        out['pattern'] = r['pattern']
+    return out
 
 
 def main(argv):
