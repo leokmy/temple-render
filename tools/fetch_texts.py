@@ -49,7 +49,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
          'Mishneh_LaMelech_on_Mishneh_Torah,_Disqualified_Offerings',
          # T-817 (סוכן ג, לילה לט, ריצה שנייה): ירושלמי יומא ג,א (barkai – "להזכיר זכות אבות" בחברון)
-         'Jerusalem_Talmud_Yoma']
+         'Jerusalem_Talmud_Yoma',
+         # T-893 (סוכן ג, לילה מב): רש"י ויקרא ו,ד – הוצאת הדשן (משנה למלך תמידין ומוספין ב,יג)
+         'Rashi_on_Leviticus']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
          'Beit_Yosef,_Orach_Chayim': ['Beit_Yosef,_Orach_Chayim', 'Beit_Yosef,_Orach_Chaim'],
@@ -93,7 +95,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-817 (סוכן ג, לילה לט): רש"י שבת כב,ב (hatavat_hanerot – נר מערבי)
           'Rashi_on_Shabbat',
           # T-817 (סוכן ג, לילה לט, ריצה שנייה): עירובין ג,ב–ד,א (ama chain/5 – משנת כלים בסוגיית שיעורי אמה)
-          'Eruvin']
+          'Eruvin',
+          # T-893 (סוכן ג, לילה מב): חולין צ,ב ורש"י שם – הוצאת הדשן (גיד הנשה)
+          'Rashi_on_Chullin']
 START = {'Tamid': 25, 'Meilah': 15, 'Rashi_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
