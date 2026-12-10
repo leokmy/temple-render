@@ -29,6 +29,7 @@ HOT_V, HOT_S = 0.90, 0.35   # ליבה לוהטת (0..1)
 TOP = 0.50                  # חלון top: מ-15% מעל ראש הלהבה המלאה ועד מחציתה (להבה עמומה, 0.55 מן הבסיס, אינה מגיעה לשם)
 FULL_MIN = 0.10             # top ≥ – להבה מלאה (נמדד ברינדור v68, 640 פיקסלים: 0.17–0.33)
 DIM_MAX = 0.06              # top < – להבה עמומה (נמדד: 0.00–0.03); בין השניים – אזהרה (לא ברור)
+LIT_H, LIT_TOP = 8.0, 0.70  # להבה בגובה 8 פיקסלים ומעלה: 'דולק' נמדד רק ב-70% העליונים שלה (נר שנמחק – ברק הפיה נשאר בתחתית; נמדד 0 מול 41 ומעלה)
 MIN_H = 4.0                 # גובה מזערי (פיקסלים) של חלון הגודל המלא כדי להכריע מלאה/עמומה
 NAME_RE = re.compile(r'menorah|hatava|nerot|heichal', re.I)
 
@@ -44,6 +45,7 @@ def _win(b, h_img, w_img, top_only=False):
     m = 0.5 if top_only else 1.0          # תיבת הלהבה כפי שרונדרה – פיקסל שוליים לכל צד (להבה עמומה קטנה, הילה של העדשה)
     X0, X1 = int(np.floor(x0 - m)), int(np.ceil(x1 + m))
     if top_only: Y0, Y1 = int(np.floor(y0 - 0.15 * hh)), int(np.ceil(y0 + TOP * hh))
+    elif hh >= LIT_H: Y0, Y1 = int(np.floor(y0 - m)), int(np.ceil(y0 + LIT_TOP * hh))   # בלי תחתית הלהבה – שם ברק הפתילה והפיה
     else: Y0, Y1 = int(np.floor(y0 - m)), int(np.ceil(y1 + m))
     X0, Y0 = max(X0, 0), max(Y0, 0); X1, Y1 = min(X1, w_img), min(Y1, h_img)
     return (X0, Y0, X1, Y1) if X1 > X0 and Y1 > Y0 else None
@@ -96,6 +98,8 @@ def check(img_path, probe=None):
                in_frame=sum(1 for f in probe['flames'] if f['in_frame']), visible=len(vis),
                lit=sum(1 for r in vis if r['lit']), full=sum(1 for r in vis if r.get('state') == 'מלא'),
                dim=sum(1 for r in vis if r.get('state') == 'עמום'), measured=rows, fail=fail, warn=warn)
+    if out['in_frame'] == 0:
+        out['summary'] = 'מנורה: אינה בפריים (n_model=%s)' % out['n_model']; return out
     out['summary'] = 'מנורה: %d/%d דולקים (%d בפריים, %d גלויים; מלאים %d, עמומים %d; lamps_state=%s)' % (
         out['lit'], 7, out['in_frame'], out['visible'], out['full'], out['dim'], out['lamps_state'])
     if out['visible'] < out['in_frame']:

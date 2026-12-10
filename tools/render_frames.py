@@ -136,9 +136,11 @@ MENORAH_OCC = ('menorah', 'L_ner_')   # T-900: הקרן אל הלהבה פוגע
 def menorah_probe(sh, dim):
     """T-900 (הממציא, לילה מב): הטלת שבע להבות המנורה (menorah_flames_n1..n7) אל המצלמה של השוט, אחרי הרינדור.
     לכל נר: ner, bbox (פיקסלים, בגודל שרונדר), bbox_full (בגודל מלא – בלי dim_scale; חלון המדידה ב-visual_qa), dim
-    (עמום לפי lamps_state), in_frame, visible (קרן מן המצלמה אל מרכז הלהבה אינה נחסמת). None אם אף להבה אינה בפריים.
+    (עמום לפי lamps_state), in_frame, visible (קרן מן המצלמה אל מרכז הלהבה אינה נחסמת). None אם אף להבה אינה בפריים
+    (ושם השוט אינו של מנורה/היכל – לשוט כזה נכתב הקובץ גם כשהמנורה מחוץ לפריים, כדי ש-visual_qa ידע שנבדק).
     visual_qa (menorah_check) בודק בתמונה עצמה שבכל חלון יש להבה לוהטת, ושהעמומים – ורק הם – קטנים.
     "שבעת נרותיה מעכבין זה את זה" (רמב"ם בית הבחירה ג,ז); הטבת חמש ושתיים (יומא לג,א; תמיד ג,ט; ו,א)."""
+    import re
     from bpy_extras.object_utils import world_to_camera_view
     from mathutils import Matrix
     cam = sc.camera
@@ -165,7 +167,7 @@ def menorah_probe(sh, dim):
             vis = (not hit) or (hp - co).length >= dist * 0.97 or nm.startswith(MENORAH_OCC)
         out.append(dict(ner=int(i), bbox=b, bbox_full=bf, dim=i in (dim or []), in_frame=inf, visible=bool(vis),
                         hidden=bool(o.hide_render), scale=round(float(sc_.z), 3)))
-    if not any(f['in_frame'] for f in out): return None
+    if not any(f['in_frame'] for f in out) and not re.search(r'menorah|hatava|nerot|heichal', sh['name'], re.I): return None
     return dict(shot=sh['name'], w=W, h=H, lamps_state=sh.get('lamps_state'), n_model=len(FLAMES), dim=list(dim or []),
                 flames=out, source='רמב"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א')
 

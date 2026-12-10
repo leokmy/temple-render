@@ -56,6 +56,9 @@ r, _ = run(frame(dim=(4, 5)), probe(dim=(3, 4), state='hatava5'))
 check('העמומים בקנים הלא נכונים (4,5 במקום 3,4) → FAIL על 3 ועל 5', sorted(x.split()[1] for x in r['fail']) == ['3', '5'])
 r, _ = run(frame(off=(6,)), probe(state='7of7'))
 check('נר 6 חסר ברינדור → FAIL "אינו דולק"', any('נר 6 אינו דולק' in x for x in r['fail']))
+im = frame(off=(6,)); ImageDraw.Draw(im).rectangle([XS[5] - 3, YB - 3, XS[5] + 3, YB], fill=(255, 252, 235))   # ברק לבן על הפיה, בלי להבה
+r, _ = run(im, probe(state='before', dim=range(1, 8)))
+check('נר 6 חסר וברק לבן על הפיה בתחתית החלון – עדיין "אינו דולק" (גם במצב before)', any('נר 6 אינו דולק' in x for x in r['fail']))
 r, _ = run(frame(off=(6,)), probe(state='7of7', hide=(6,)))
 check('נר 6 מוסתר (עמוד/כהן) – לא נספר ואינו כשל; 6/7 גלויים', not r['fail'] and r['visible'] == 6 and 'מוסתרים: 6' in r['summary'])
 r, _ = run(frame(), probe(state='7of7', n=6))
@@ -65,6 +68,10 @@ pr = probe(state='hatava5', dim=(3, 4))
 for f in pr['flames']: f['bbox_full'] = [f['bbox_full'][0], YB - 3, f['bbox_full'][2], YB]
 r, _ = run(frame(dim=(3, 4)), pr)
 check('להבות רחוקות (<%g פיקסלים) – רק "דולק", בלי הכרעה מלא/עמום' % M.MIN_H, not r['fail'] and r['full'] == 0 and r['lit'] == 7)
+pr = probe(state=None)
+for f in pr['flames']: f['in_frame'] = False; f['visible'] = False
+r, _ = run(frame(off=range(1, 8)), pr, 'T900_heichal_el_ta')
+check('שוט היכל שהמנורה מחוץ לפריים – בלי כשל ובלי אזהרה (%s)' % r['summary'], not r['fail'] and not r['warn'] and 'אינה בפריים' in r['summary'])
 # שילוב ב-visual_qa
 r, p = run(frame(off=(2,)), probe(state='7of7'), 'T900_menorah_vq')
 q = V.check(p)
