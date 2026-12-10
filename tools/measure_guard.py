@@ -774,5 +774,5 @@ if bpy.data.objects.get('tavla_shayish') is not None and bpy.context.scene.get('
         ok=abs(mn[0]+125)<=0.06 and abs(mx[0]+114)<=0.06 and mn[0]>-125.0 and mx[0]<-114.0; fails+=not ok
         print(('PASS' if ok else 'FAIL'),_k+' ends touch the heichal and ulam wall faces, not set into them',round(mn[0],3),round(mx[0],3),'| Middot 3,8; Tosafot Yom Tov "lo kvuim mamash ... be-lo binyan" (T-709)')
     ok=not _hit; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'klonsaot do not intersect the heichal/ulam walls (BVH)',_hit,'| Tosafot Yom Tov Middot 3,8 (T-709)')
+    print(('PASS' if ok else 'FAIL'),'klonsaot do not intersect the heichal/ulam walls (BVH)',_hit,'| Kesef Mishneh Beit HaBechira 1,9, quoted in Tosafot Yom Tov Middot 3,8 (T-709, T-728)')
 print('RESULT', 'PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
