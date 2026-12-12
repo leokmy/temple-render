@@ -349,7 +349,7 @@ import sfx_gever   # T-1020 (לילה מו)
 import sfx_chatzotzrot, sfx_shir   # T-1040, T-1039 (לילה מז)
 SOURCES['kriat_hagever'] = sfx_gever.SOURCE; NOTES['kriat_hagever'] = sfx_gever.NOTE
 SFX['chatzotzrot'] = 'שתי חצוצרות של כסף – תקיעה, תרועה, תקיעה (תמיד ז,ג; במדבר י,ב; ערכין ב,ה) – tools/sfx_chatzotzrot.py'
-SFX['tekia'] = 'תקיעה אחת בשתי החצוצרות – "הגיעו לפרק, תקעו" (תמיד ז,ג; רמב"ם תמידין ומוספין ו,ז) – tools/sfx_chatzotzrot.py'
+SFX['tekia'] = 'אות אחת בשתי החצוצרות לכל פרק, קיצור של תקיעה-תרועה-תקיעה – "הגיעו לפרק, תקעו" (תמיד ז,ג; רמב"ם תמידין ומוספין ו,ה; ו,ז) – tools/sfx_chatzotzrot.py'
 SFX['shir_halviim'] = 'שיר הלויים: צלצל, 12 קולות, 9 כנורות, 2 נבלים, תקיעה בכל פרק (תמיד ז,ג; ערכין ב,ג–ו; רמב"ם כלי המקדש ג,ג–ד) – tools/sfx_shir.py'
 SOURCES['chatzotzrot'] = SOURCES['tekia'] = sfx_chatzotzrot.SOURCE; NOTES['chatzotzrot'] = NOTES['tekia'] = sfx_chatzotzrot.NOTE
 SOURCES['shir_halviim'] = sfx_shir.SOURCE; NOTES['shir_halviim'] = sfx_shir.NOTE
