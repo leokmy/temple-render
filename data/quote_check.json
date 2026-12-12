@@ -159,7 +159,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2082,
+  "אומת": 2087,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -167,7 +167,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 447,
+  "אומת": 452,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -183,7 +183,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 662,
+   "אומת": 667,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -31336,6 +31336,76 @@
     "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.5?lang=he",
     "version": "Torat-Emet",
     "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ריטב\"א יומא כו,ב/quote",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "חתיכות של עץ ארוכות ככל רחב המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ריטב\"א יומא כו,ב/quote2",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "וכהן שזכה בו שחרית זוכה בו ערבית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ריטב\"א יומא כו,ב/quote3",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "זכה עמי לערב בגזיר השני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ריטב\"א יומא כב,א/quote",
+   "ref": "ריטב\"א יומא כב,א",
+   "quote": "שהזוכה בו יזכה בסדור מערכה ושני גזרי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.22a",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.22a?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ריטב\"א יומא כה,א/quote",
+   "ref": "ריטב\"א יומא כה,א",
+   "quote": "מפני שמן הסתם הזורק הוא המקטיר כדי שתעשה עבודת הדם והבשר בכהן אחד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.25a",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.25a?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
     "kind": "פרשן"
    }
   }
