@@ -79,4 +79,33 @@ json.dump(pc, open(pf, 'w'), ensure_ascii=False)
 r = run(os.path.join(ROOT, 'tools', 'temp_track.py'), '--cues', pf, '--out', os.path.join(T, 'tt_p2'), '--duration', '7')
 t9 = [c for c in json.load(open(os.path.join(T, 'tt_p2', 'report.json'), encoding='utf-8'))['checks'] if c['check'].startswith('T9')][0]
 check('T9 השתחוויה בתוך חלון שקט – FAIL וקוד 1', r.returncode == 1 and t9['status'] == 'FAIL' and t9['bad'], t9)
+# T-1299 (תחנה 7): ההשתחוויה היא של המון – שני הערוצים כמעט בלתי תלויים (בתוך T9)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import temp_track as TT
+t9 = [c for c in rp['checks'] if c['check'].startswith('T9')][0]
+cc = t9.get('channel_corr') or []
+check('T9 המתאם בין הערוצים נמדד בכל השתחוויה ובתחום ההמון [%.1f, %.1f]: %s' % (TT.HISHT_CORR_MIN, TT.HISHT_CORR_MAX, cc),
+      len(cc) == 2 and all(v is not None and TT.HISHT_CORR_MIN <= v <= TT.HISHT_CORR_MAX for v in cc), t9)
+xs = __import__('wave').open(os.path.join(T, 'tt_p', 'stems', 'hisht_1.wav'))
+lr = np.frombuffer(xs.readframes(xs.getnframes()), dtype='<i2').astype(float).reshape(-1, 2) / 32768
+c_file = TT.channel_corr(lr[int(2.0 * 48000):int(3.2 * 48000)])
+check('T9 המתאם שנמדד כאן מן הקובץ (%.3f) זהה לדוח (%s) – הקובץ באמת סטראו' % (c_file, cc[0]),
+      abs(c_file - cc[0]) < 0.01 and float(np.abs(lr[:, 0] - lr[:, 1]).max()) > 1e-3)
+ym, mm = TT.hishtachavaya_layer(1); ys, ms = TT.hishtachavaya_layer(1, stereo=True)
+check('hishtachavaya_layer: מונו (n,) כמו קודם; סטראו (n,2), מתאם %s ≤ %.1f' % (ms.get('channel_corr_synth'), TT.HISHT_CORR_MAX),
+      ym.ndim == 1 and 'stereo' not in mm and ys.shape == (len(ym), 2) and ms['channel_corr_synth'] <= TT.HISHT_CORR_MAX)
+en = float((ys.astype(float) ** 2).sum()) / float((ym.astype(float) ** 2).sum())
+check('הסטראו שומר על עוצמת ההמון (יחס האנרגיה לשני הערוצים מול המונו %.2f, בין 0.5 ל-2)' % en, 0.5 <= en <= 2.0)
+check('channel_corr: אות משוכפל → 1, הפוך → -1, ערוץ שקט → None',
+      abs(TT.channel_corr(np.stack([ym, ym], 1)) - 1) < 1e-6 and abs(TT.channel_corr(np.stack([ym, -ym], 1)) + 1) < 1e-6
+      and TT.channel_corr(np.stack([ym, np.zeros_like(ym)], 1)) is None)
+# בקרה שלילית: ההשתחוויה במונו משוכפל – T9 חייב להיכשל
+class _A: hishtachavaya = 'on'
+tek_ = TT.prakim_tekiot(pc['cues'][:3])
+mono_ = [dict(after=c['id'], t0=c['t1'], t1=c['t1'] + 1.2, stem='x', cut=False, onset=c['t1'], in_silence=False, channel_corr=1.0) for c in tek_]
+r9 = TT.hishtachavaya_checks(_A, pc['cues'][:3], mono_, np.zeros(7 * 48000))[0]
+check('T9 בקרה שלילית: השתחוויה במונו משוכפל (מתאם 1.0) – FAIL', r9['status'] == 'FAIL' and any('T-1299' in b['why'] for b in r9['bad']), r9)
+for h_ in mono_: h_['channel_corr'] = 0.25
+r9 = TT.hishtachavaya_checks(_A, pc['cues'][:3], mono_, np.zeros(7 * 48000))[0]
+check('T9 בקרה: אותו דוח עם מתאם 0.25 – PASS', r9['status'] == 'PASS', r9)
 print(f'{ok}/{ok}')

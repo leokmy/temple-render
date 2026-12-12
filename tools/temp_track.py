@@ -204,6 +204,13 @@ def shir_ensemble(c, cues):
 HISHTACHAVAYA_DUR = 1.2
 HISHTACHAVAYA_LEVEL = 2
 HISHTACHAVAYA_PEOPLE = 64
+# T-1299 (הממציא, תחנה 7; משלים את T-1107): ההשתחוויה היא של **המון** ("והשתחוו העם" – תמיד ז,ג) – כל אדם במקום אחר
+#   בעזרה, ולכן הקול בסטראו: כל אחד מן ה-64 ממוקם בצד משלו (רובו בערוץ אחד), ושני הערוצים כמעט בלתי תלויים.
+#   בדיקה (בתוך T9): המתאם בין הערוץ השמאלי לימני בחלון ההשתחוויה, כפי שנמדד בקובץ ה-stem, בתחום
+#   [HISHT_CORR_MIN, HISHT_CORR_MAX]. מתאם גבוה = קול אחד משוכפל (מונו) ולא המון; מתאם שלילי חזק = הערוצים מבטלים
+#   זה את זה בהשמעה במונו. המיקום עצמו (מי בימין ומי בשמאל) – עיצוב, אין לו מקור.
+HISHT_CORR_MAX = 0.6
+HISHT_CORR_MIN = -0.3
 
 
 def _band_noise(n, rng, lo, hi):
@@ -215,10 +222,28 @@ def _band_noise(n, rng, lo, hi):
     return y / (np.max(np.abs(y)) or 1)
 
 
-def hishtachavaya_layer(k, dur=HISHTACHAVAYA_DUR, people=HISHTACHAVAYA_PEOPLE):
-    """השתחוויה אחת של רבים (מונו): רשרוש בגדים + נקישות רכות על אבן. k – מספר ההשתחוויה (seed)."""
+def channel_corr(lr):
+    """T-1299: מתאם פירסון בין שני הערוצים של אות (n, 2). None אם אחד הערוצים שקט."""
+    lr = np.asarray(lr, dtype=np.float64)
+    if lr.ndim != 2 or lr.shape[1] != 2 or len(lr) < 2: return None
+    l, r = lr[:, 0] - lr[:, 0].mean(), lr[:, 1] - lr[:, 1].mean()
+    den = math.sqrt(float((l * l).sum()) * float((r * r).sum()))
+    return None if den <= 1e-12 else float((l * r).sum() / den)
+
+
+def hishtachavaya_layer(k, dur=HISHTACHAVAYA_DUR, people=HISHTACHAVAYA_PEOPLE, stereo=False):
+    """השתחוויה אחת של רבים: רשרוש בגדים + נקישות רכות על אבן. k – מספר ההשתחוויה (seed).
+    stereo=False – מונו (n,), כמו ב-T-382 (לא השתנה). stereo=True (T-1299) – (n, 2): כל אדם במקום משלו; סכום הערוצים
+    בריבוע שומר על העוצמה (פנורמה בהספק קבוע), והמיקומים מגרלה נפרדת – כך שהאות עצמו זהה לזה של המונו."""
     n = int(round(dur * SR)); t = np.arange(n) / SR
     rng = np.random.default_rng(382 + k)
+    prng = np.random.default_rng(1299 + k)            # מיקום האנשים – מגרלה נפרדת, כדי לא לשנות את האות
+    L = np.zeros(n); R = np.zeros(n)
+
+    def _put(sig):                                    # אדם: רובו בצד אחד (0..0.22 או 0.78..1 מן הרוחב)
+        if not stereo: return
+        p = float(prng.uniform(0.0, 0.22)); p = p if prng.random() < 0.5 else 1.0 - p
+        L[:] += sig * math.cos(p * math.pi / 2); R[:] += sig * math.sin(p * math.pi / 2)
     cloth_src = _band_noise(n, rng, 1800, 7000)       # צמר ופשתן – רשרוש בהיר
     body_src = _band_noise(n, rng, 250, 1200)         # תנועת גוף – רחש עמום
     y = np.zeros(n)
@@ -227,22 +252,40 @@ def hishtachavaya_layer(k, dur=HISHTACHAVAYA_DUR, people=HISHTACHAVAYA_PEOPLE):
         ln = float(rng.uniform(0.25, 0.55))
         env = np.clip((t - on) / 0.04, 0, 1) * np.exp(-np.maximum(t - on, 0) / ln * 2.2) * (t >= on)
         sh = int(rng.integers(0, n))
-        y += env * (0.55 * np.roll(cloth_src, sh) + 0.45 * np.roll(body_src, sh)) * float(rng.uniform(0.5, 1.0))
+        s_ = env * (0.55 * np.roll(cloth_src, sh) + 0.45 * np.roll(body_src, sh)) * float(rng.uniform(0.5, 1.0))
+        y += s_; _put(s_)
         # נקישה רכה על האבן (כף יד/ברך) – אחרי הרשרוש
         tk = on + float(rng.uniform(0.18, 0.45))
         if tk < dur - 0.1 and rng.random() < 0.6:
             tt = t - tk
             f0 = float(rng.uniform(90, 170))
-            y += 0.9 * np.sin(2 * np.pi * f0 * tt) * np.exp(-np.maximum(tt, 0) * 28) * (tt >= 0)
-    a = int(0.01 * SR); y[:a] *= np.linspace(0, 1, a)
-    r = int(0.25 * SR); y[-r:] *= np.linspace(1, 0, r)
-    return y.astype(np.float32), {'people': people, 'dur_s': dur, 'seed': 382 + k}
+            s_ = 0.9 * np.sin(2 * np.pi * f0 * tt) * np.exp(-np.maximum(tt, 0) * 28) * (tt >= 0)
+            y += s_; _put(s_)
+    a = int(0.01 * SR); r = int(0.25 * SR)
+    for v in ((y, L, R) if stereo else (y,)):
+        v[:a] *= np.linspace(0, 1, a); v[-r:] *= np.linspace(1, 0, r)
+    meta = {'people': people, 'dur_s': dur, 'seed': 382 + k}
+    if not stereo: return y.astype(np.float32), meta
+    lr = np.stack([L, R], axis=1)
+    cc = channel_corr(lr)
+    meta.update(stereo=True, channel_corr_synth=None if cc is None else round(cc, 3))
+    return lr.astype(np.float32), meta
 
 
 def write_wav(p, x):
+    """מונו (n,) או סטראו (n, 2 – T-1299); מנורמל לשיא 0.9 (בסטראו – השיא של שני הערוצים יחד, היחס ביניהם נשמר)."""
+    x = np.asarray(x)
     with wave.open(p, 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(2 if x.ndim == 2 else 1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(x / (np.max(np.abs(x)) or 1) * 0.9, -1, 1) * 32767).astype('<i2').tobytes())
+
+
+def read_wav_channels(p):
+    """T-1299: (n, ch) – בלי מיזוג הערוצים."""
+    with wave.open(p, 'rb') as w:
+        n, ch = w.getnframes(), w.getnchannels()
+        a = np.frombuffer(w.readframes(n), dtype='<i2').astype(np.float32) / 32768.0
+    return a.reshape(-1, ch)
 
 
 def read_wav(p):
@@ -269,7 +312,7 @@ def hishtachavaya_stems(a, cues, total, stems_dir, mute, silences):
         t0 = float(c['t1'])
         if t0 >= total - 0.05:
             out.append({'after': c['id'], 't0': round(t0, 3), 'stem': None, 'cut': True}); continue
-        y, meta = hishtachavaya_layer(k)
+        y, meta = hishtachavaya_layer(k, stereo=True)     # T-1299: המון – שני ערוצים כמעט בלתי תלויים
         raw = os.path.join(stems_dir, f'hisht_{k}_raw.wav'); stem = os.path.join(stems_dir, f'hisht_{k}.wav')
         write_wav(raw, y)
         r = read_wav(raw); pk = float(np.max(np.abs(r))) or 1.0
@@ -282,6 +325,9 @@ def hishtachavaya_stems(a, cues, total, stems_dir, mute, silences):
         pk2 = float(np.max(np.abs(xs)))
         nz = np.flatnonzero(np.abs(xs) > 0.01 * (pk2 or 1))
         muted = any(s0 < t0 + HISHTACHAVAYA_DUR and t0 < s1 for s0, s1, _ in silences)
+        ch = read_wav_channels(stem)                      # T-1299: המתאם בין הערוצים – נמדד בקובץ עצמו, בחלון ההשתחוויה
+        cc = channel_corr(ch[int(t0 * SR):int((t0 + HISHTACHAVAYA_DUR) * SR)]) if ch.shape[1] == 2 else None
+        meta['channel_corr'] = None if cc is None else round(cc, 3)
         out.append(dict(meta, after=c['id'], t0=round(t0, 3), t1=round(t0 + HISHTACHAVAYA_DUR, 3), stem=stem, cut=False,
                         onset=round(float(nz[0] / SR), 3) if len(nz) and pk2 > 1e-4 else None, in_silence=muted,
                         source='תמיד ז,ג ("והשתחוו העם" – אומת); אבות ה,ה ("משתחוים רוחים" – אומת)'))
@@ -306,12 +352,19 @@ def hishtachavaya_checks(a, cues, hisht, mix):
             bad.append({'after': h['after'], 'why': 'בתוך חלון שקט – לא נשמעת'})
     # עוצמה נמוכה: שיא הרמה של ההשתחוויה מתחת לרמת התקיעה (level 4) לפחות ב-6dB
     low = LEVEL_DB[HISHTACHAVAYA_LEVEL] <= LEVEL_DB[4] - 6
+    for h in heard:                                       # T-1299: המון, לא קול אחד משוכפל
+        if h['in_silence']: continue                      # כבר נרשם; בחלון שקט אין מה למדוד
+        cc = h.get('channel_corr')
+        if cc is None or not (HISHT_CORR_MIN <= cc <= HISHT_CORR_MAX):
+            bad.append({'after': h['after'], 'why': 'המתאם בין הערוצים אינו של המון (T-1299)', 'channel_corr': cc,
+                        'range': [HISHT_CORR_MIN, HISHT_CORR_MAX]})
     st = 'PASS' if (len(heard) == len(expected) and not bad and low) else 'FAIL'
     cut = [c['id'] for c in tek if c not in expected]
     return [{'id': 'hishtachavaya', 'check': 'T9 והשתחוו העם – השתחוויה אחרי כל תקיעת פרק (תמיד ז,ג; אבות ה,ה)',
              'status': st if not cut or st == 'FAIL' else 'WARN', 'tekiot_prakim': len(tek), 'tekiot_in_video': len(expected),
              'hishtachavayot': len(heard), 'cut_after_video_end': cut, 'bad': bad,
              'level_dbfs_peak': LEVEL_DB[HISHTACHAVAYA_LEVEL], 'dur_s': HISHTACHAVAYA_DUR,
+             'channel_corr': [h.get('channel_corr') for h in heard], 'channel_corr_range': [HISHT_CORR_MIN, HISHT_CORR_MAX],
              'times': [[h['t0'], h['t1']] for h in heard]}]
 
 

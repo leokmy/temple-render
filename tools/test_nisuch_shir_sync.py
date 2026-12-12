@@ -192,8 +192,49 @@ case('הציר הישן לא השתנה (span=9, בלי plan)', (S.timeline(9.0)
 case('_clusters', [len(c) for c in N._clusters([1.0, 1.1, 2.0, 5.0, 5.25])], [2, 1, 2])
 case('ייבוא בלי scipy לא משאיר מודול מדומה', all(type(sys.modules.get(m)).__name__ != 'MagicMock' for m in ('scipy', 'scipy.signal')), True)
 
+# --- T-1299: N13 – "ועל כל תקיעה השתחויה" (תמיד ז,ג), מול דוח פס הקול ---
+cues, film = good()
+TEKS = sorted([c for c in cues if c['id'].startswith('S26_tekiot_prakim')], key=lambda c: c['t0'])
+def track(corr=0.2, delay=0.007):
+    return dict(hishtachavayot=[dict(after=c['id'], t0=c['t1'], t1=c['t1'] + 1.2, onset=round(c['t1'] + delay, 3), cut=False,
+                                     in_silence=False, channel_corr=corr) for c in TEKS])
+def n13(tr, cu=None):
+    return {r['id']: r['status'] for r in N.compute(cu or cues, film, MODS, track=tr) if r['id'].startswith('N13')}
+case('N13: בלי דוח פס קול – SKIP (ואין N13b)', n13(None), {'N13': 'SKIP'})
+case('N13: שלוש השתחוויות בזמנן, המון – PASS', n13(track()), {'N13': 'PASS', 'N13b': 'PASS'})
+case('N13: התקין עם דוח פס קול – אין FAIL ואין WARN בכל הבדיקות',
+     [r['id'] for r in N.compute(cues, film, MODS, track=track()) if r['status'] in ('FAIL', 'WARN')], [])
+t = track(); t['hishtachavayot'].pop()
+case('N13: רק שתי השתחוויות – FAIL', n13(t)['N13'], 'FAIL')
+t = track(); t['hishtachavayot'].append(dict(t['hishtachavayot'][0]))
+case('N13: השתחוויה כפולה לאותה תקיעה (ארבע) – FAIL', n13(t)['N13'], 'FAIL')
+t = track(); t['hishtachavayot'][1]['after'] = 'S25_chatzotzrot_trt'
+case('N13: השתחוויה אחרי תר"ת ולא אחרי תקיעת פרק – FAIL', n13(t)['N13'], 'FAIL')
+case('N13: תחילה 0.30 ש\' אחרי התקיעה – עדיין PASS', n13(track(delay=0.30))['N13'], 'PASS')
+case('N13: תחילה 0.35 ש\' אחרי התקיעה – FAIL', n13(track(delay=0.35))['N13'], 'FAIL')
+case('N13: תחילה 0.2 ש\' לפני סוף התקיעה – FAIL', n13(track(delay=-0.2))['N13'], 'FAIL')
+t = track(); t['hishtachavayot'][2]['onset'] = None
+case('N13: השתחוויה שאינה נשמעת (אין onset) – FAIL', n13(t)['N13'], 'FAIL')
+t = track(); t['hishtachavayot'][0]['in_silence'] = True
+case('N13: השתחוויה בחלון שקט – FAIL', n13(t)['N13'], 'FAIL')
+t = track(); t['hishtachavayot'][2]['cut'] = True
+case('N13: השתחוויה שנחתכה מסוף הסרט אינה נספרת – FAIL (שתיים)', n13(t)['N13'], 'FAIL')
+cu2 = copy.deepcopy(cues)
+for c in cu2:
+    if c['id'] == 'S26_tekiot_prakim#2': c['t0'] -= 1.0; c['t1'] -= 1.0
+case('N13: הרמזים זזו אחרי שפס הקול נבנה (פס קול ישן) – FAIL', n13(track(), cu2)['N13'], 'FAIL')
+case('N13b: מתאם 0.95 (קול אחד משוכפל) – FAIL', n13(track(corr=0.95)), {'N13': 'PASS', 'N13b': 'FAIL'})
+case('N13b: מתאם -0.8 (הערוצים מבטלים זה את זה) – FAIL', n13(track(corr=-0.8))['N13b'], 'FAIL')
+case('N13b: פס קול בלי מדידה (לפני T-1299) – WARN, לא FAIL', n13(track(corr=None)), {'N13': 'PASS', 'N13b': 'WARN'})
+t = track(); t['hishtachavayot'][1]['channel_corr'] = None
+case('N13b: מדידה חסרה רק באחת – FAIL', n13(t)['N13b'], 'FAIL')
+case('N13: דוח בלי hishtachavayot כלל – FAIL', n13({})['N13'], 'FAIL')
+case('latest_track: הדוח בעל הגרסה הגבוהה ביותר קיים', bool(N.latest_track()) and os.path.isfile(N.latest_track()), True)
+
 # --- הנתונים האמיתיים ---
 real = st(N.run())
+case('אמיתי (T-1299): N13 – שלוש השתחוויות בזמנן בפס הקול האחרון שבמאגר', real.get('N13'), 'PASS')
+print('INFO אמיתי: N13b=%s (WARN עד שייבנה פס קול חדש עם ההשתחוויה בסטראו – T-1330)' % real.get('N13b'))
 case('אמיתי: סדר המשנה והרמב"ם (N1–N8, N12) – אין FAIL', [k for k in ('N0', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N12') if real.get(k) == 'FAIL'], [])
 case('אמיתי (T-1102 / T-1114): תקיעה אחת לכל פרק, צלצל אחד, השירה על הפרקים – N9, N10, N11 עוברות',
      (real.get('N9'), real.get('N10'), real.get('N11')), ('PASS', 'PASS', 'PASS'))

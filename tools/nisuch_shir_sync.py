@@ -29,12 +29,19 @@
 #   N10 צלצל אחד בלבד נשמע (ערכין ב,ה; רמב"ם כלי המקדש ג,ד).
 #   N11 חלונות השירה שבתוך shir_halviim תואמים לפרקים שבקובץ הסרט (±0.3 ש') – אחרת הכתוביות אינן על השירה.
 #   N12 יום חול: אין חליל ואין שופר ברמזי S25/S26.
+#   N13 (T-1299, תחנה 7 – משלים את T-1107) "ועל כל תקיעה השתחויה" (תמיד ז,ג; רמב"ם תמידין ומוספין ו,ז – "תקעו והשתחוו כל העם"):
+#       בדוח של פס הקול (temp_track: "hishtachavayot") – שלוש השתחוויות בדיוק, אחת לכל תקיעת פרק (לפי "after"), כל אחת
+#       מתחילה בסוף התקיעה שלה או עד 0.3 ש' אחריו (לפי ה-onset שנמדד בקול, מול זמני הרמזים **הנוכחיים**), ואינה בחלון שקט.
+#       בלי דוח פס קול – SKIP. N13b: המתאם בין הערוצים של כל השתחוויה (המון ולא קול משוכפל) בתחום [-0.3, 0.6] – FAIL אם חורג;
+#       WARN אם פס הקול נבנה לפני T-1299 ואין בו מדידה.
 #
 # T-1102 / T-1114 (תחנה 2): מקור אחד לכל קול. ברמז S26_shir – "sfx_args": {"plan": "film", "tekiot": false, "tziltzal": false}:
 #   השיר אינו משמיע צלצל ותקיעות (הם באים מ-S25_tziltzal, sfx "tziltzal", ומ-S26_tekiot_prakim, sfx "tekia"), וחלונות השירה
 #   נלקחים מפרקי data/shir_shel_yom_film.json (sfx_shir.plan_from_film). בלי sfx_args – הקול העצמאי (צלצל ותקיעות בתוכו).
 #
-# שימוש: python3 -I tools/nisuch_shir_sync.py [--cues data/sound_map_cues.json] [--film data/shir_shel_yom_film.json] [--json out.json]
+# שימוש: python3 -I tools/nisuch_shir_sync.py [--cues data/sound_map_cues.json] [--film data/shir_shel_yom_film.json]
+#           [--track assets/audio/temp_track_vN_report.json | --track none] [--json out.json]
+#        ברירת המחדל של --track: הדוח בעל מספר הגרסה הגבוה ביותר ב-assets/audio (היום v3).
 # קוד יציאה 1 אם יש FAIL.
 import os, sys, json
 
@@ -48,6 +55,51 @@ SHIR_INSTR = ('שיר', 'כינור', 'נבל')
 CHOL_FORBIDDEN = ('חליל', 'שופר')
 SRC = 'תמיד ז,ג; רמב"ם תמידין ומוספין ו,ה–ז; רמב"ם כלי המקדש ג,ב–ד; ערכין ב,ג; ב,ה'
 EPS = 0.05
+HISHT_MAX_DELAY = 0.3       # N13: תחילת ההשתחוויה – עד 0.3 ש' אחרי סוף התקיעה (T-1107)
+HISHT_EARLY_TOL = 0.04      # N13: ולא לפני סוף התקיעה (סבילות המדידה של temp_track, ONSET_TOL)
+HISHT_CORR = (-0.3, 0.6)    # N13b: כמו temp_track.HISHT_CORR_MIN / HISHT_CORR_MAX
+
+
+def latest_track():
+    """דוח פס הקול בעל מספר הגרסה הגבוה ביותר (assets/audio/temp_track_vN_report.json), או None."""
+    import glob, re
+    best = (-1, None)
+    for p in glob.glob(os.path.join(ROOT, 'assets', 'audio', 'temp_track_v*_report.json')):
+        m = re.search(r'temp_track_v(\d+)_report\.json$', p)
+        if m and int(m.group(1)) > best[0]: best = (int(m.group(1)), p)
+    return best[1]
+
+
+def hishtachavaya_results(teks, track):
+    """N13 / N13b – ראה הערת הפתיחה. teks – רמזי תקיעות הפרקים (הנוכחיים); track – דוח temp_track (dict) או None."""
+    if track is None:
+        return [dict(id='N13', status='SKIP', msg='אין דוח פס קול (--track) – ההשתחוויות לא נבדקו')]
+    hs = [h for h in track.get('hishtachavayot') or [] if not h.get('cut')]
+    bad = []; delays = []
+    if len(hs) != 3: bad.append('%d השתחוויות בפס הקול (צריך 3)' % len(hs))
+    ids = [c['id'] for c in teks]
+    for c in teks:
+        m = [h for h in hs if h.get('after') == c['id']]
+        if len(m) != 1: bad.append('%s: %d השתחוויות (צריך 1)' % (c['id'], len(m))); continue
+        h = m[0]
+        if h.get('in_silence'): bad.append('%s: ההשתחוויה בחלון שקט – אינה נשמעת' % c['id'])
+        on = h.get('onset')
+        if on is None: bad.append('%s: ההשתחוויה אינה נשמעת (אין onset)' % c['id']); continue
+        d = float(on) - float(c['t1']); delays.append(round(d, 3))
+        if d < -HISHT_EARLY_TOL: bad.append('%s: ההשתחוויה מתחילה %.2f ש\' לפני סוף התקיעה' % (c['id'], -d))
+        elif d > HISHT_MAX_DELAY + 1e-6: bad.append('%s: ההשתחוויה מתחילה %.2f ש\' אחרי סוף התקיעה (עד %.1f)' % (c['id'], d, HISHT_MAX_DELAY))
+    orphan = [str(h.get('after')) for h in hs if h.get('after') not in ids]
+    if orphan: bad.append('השתחוויה בלי תקיעת פרק: ' + ', '.join(orphan))
+    res = [dict(id='N13', status='FAIL' if bad else 'PASS',
+                msg='; '.join(bad) if bad else 'שלוש השתחוויות, אחת לכל תקיעה; האיחור אחרי סוף התקיעה %s ש\' (עד %.1f)' % (delays, HISHT_MAX_DELAY))]
+    cc = [h.get('channel_corr') for h in hs]
+    if hs and all(v is None for v in cc):
+        res.append(dict(id='N13b', status='WARN', msg='בפס הקול אין מדידת מתאם בין הערוצים (נבנה לפני T-1299 – ההשתחוויה במונו)'))
+    elif hs:
+        out = ['%s: %s' % (h.get('after'), v) for h, v in zip(hs, cc) if v is None or not (HISHT_CORR[0] <= v <= HISHT_CORR[1])]
+        res.append(dict(id='N13b', status='FAIL' if out else 'PASS',
+                        msg=('המתאם בין הערוצים אינו של המון: ' + ', '.join(out)) if out else 'המתאם בין הערוצים %s – המון (בתחום %s)' % (cc, list(HISHT_CORR))))
+    return res
 
 
 def _sfx_modules():
@@ -116,7 +168,7 @@ def _clusters(ts, tol=0.3):
     return out
 
 
-def compute(cues, film=None, mods=None, day='chol'):
+def compute(cues, film=None, mods=None, day='chol', track=None):
     """מחזיר רשימת תוצאות: dict(id, status PASS/FAIL/WARN/SKIP, msg)."""
     res = []
     def add(i, ok, msg, warn=False):
@@ -189,20 +241,27 @@ def compute(cues, film=None, mods=None, day='chol'):
     if day == 'chol':
         forb = [c['id'] for c in cues if c['id'].startswith(('S25', 'S26')) and (c.get('instrument') in CHOL_FORBIDDEN or c.get('sfx') in ('shofar', 'chalil'))]
         add('N12', not forb, 'כלי אסור ביום חול: ' + ', '.join(forb) if forb else 'אין חליל ואין שופר')
+    res += hishtachavaya_results(teks, track)       # T-1299: N13, N13b
     return res
 
 
-def run(cues_path=CUES, film_path=FILM):
+def run(cues_path=CUES, film_path=FILM, track_path='auto'):
+    """track_path: 'auto' – הדוח האחרון ב-assets/audio; None / 'none' – בלי (N13 מדולג); או נתיב לדוח של temp_track."""
     d = json.load(open(cues_path, encoding='utf-8'))
     film = json.load(open(film_path, encoding='utf-8')) if film_path and os.path.exists(film_path) else None
-    return compute(d['cues'], film, day=d.get('day', 'chol'))
+    if track_path == 'auto': track_path = latest_track()
+    elif track_path in (None, 'none'): track_path = None
+    elif not os.path.exists(track_path): raise SystemExit('FAIL: דוח פס הקול לא נמצא: %s' % track_path)
+    track = json.load(open(track_path, encoding='utf-8')) if track_path else None
+    return compute(d['cues'], film, day=d.get('day', 'chol'), track=track)
 
 
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--cues', default=CUES); ap.add_argument('--film', default=FILM); ap.add_argument('--json')
+    ap.add_argument('--track', default='auto', help='T-1299: דוח temp_track לבדיקת ההשתחוויות (N13); auto – האחרון ב-assets/audio; none – בלי')
     A = ap.parse_args()
-    res = run(A.cues, A.film)
+    res = run(A.cues, A.film, A.track)
     for r in res: print(r['status'], r['id'], r['msg'])
     nf = sum(r['status'] == 'FAIL' for r in res); nw = sum(r['status'] == 'WARN' for r in res)
     print('nisuch_shir_sync: %s – %d FAIL, %d WARN (מקור: %s)' % ('FAIL' if nf else 'PASS', nf, nw, SRC))
