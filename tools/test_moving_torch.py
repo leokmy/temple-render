@@ -4,6 +4,7 @@
 # עמוד, על הכהן הנושא – אור רך בלבד (≤ FIRELIGHT_PROTECT_K), אין דם, החשיפה נשמרת, FAIL אוטומטי. תמונות סינתטיות בלבד.
 # מקור: משנה תמיד א,ג "ושתי אבוקות של אור בידם"; רמב"ם בית הבחירה ח,יא.
 # שימוש: python3 -I tools/test_moving_torch.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, tempfile, subprocess, json
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -131,9 +132,9 @@ ip = os.path.join(tmp, 'scene.png'); cv2.imwrite(ip, (np.clip(img, 0, 1) * 255).
 dp = os.path.join(tmp, 'd.png'); cv2.imwrite(dp, (disp * 255).astype(np.uint8))
 tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py')
 def cli(extra, out):
-    return subprocess.run([sys.executable, '-I', tool, '--img', ip, '--depth', dp, '--fx', 'dust', '--dur', '1.0', '--fps', '10',
+    return subprocess.run([sys.executable, '-X', 'utf8', '-I', tool, '--img', ip, '--depth', dp, '--fx', 'dust', '--dur', '1.0', '--fps', '10',
                            '--w', '480', '--h', '270', '--out', out, '--report', out[:-4] + '.json', '--torch_path', path_s] + extra,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
 okp = os.path.join(tmp, 'ok.mp4'); rc_ = cli([], okp)
 rj = json.load(open(okp[:-4] + '.json', encoding='utf-8')) if os.path.exists(okp[:-4] + '.json') else {}
 check('CLI --torch_path: עובר (rc=%d), דוח בלי fails' % rc_.returncode,

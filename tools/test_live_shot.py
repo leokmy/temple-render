@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # test_live_shot.py – בדיקות ל-build_trailer --live (T-463, סוכן א, לילה כב). תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
 # שימוש: python3 -I tools/test_live_shot.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, tempfile, subprocess
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,7 +69,7 @@ spec = {'t0': 5.5, 'clips': [{'image': sp, 'depth': 'heuristic', 'move': 'dolly_
 outv = os.path.join(tmp, 'slot.mp4'); cache = os.path.join(tmp, 'cache')
 reps = L.build_slot(spec, 2.0, outv, tmp, tmp, None, cache, 320, 180, 10, log=lambda *a: None)
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', outv],
-                           capture_output=True, text=True).stdout)
+                           capture_output=True, text=True, encoding='utf-8', errors='replace').stdout)
 check('build_slot: וידאו באורך החלון (%.2f ש\')' % dur, abs(dur - 2.0) < 0.15)
 check('build_slot: כל הקליפים עברו את בדיקת האדום', all(r['ok'] for r in reps))
 mt = [os.path.getmtime(r['clip']) for r in reps]

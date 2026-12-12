@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # test_route_minimap.py – בדיקות ל-route_minimap.py: ריצה נקייה עוברת, וקלקולים מכוונים נתפסים (הממציא, 9.12.2026).
 # דורש את המטמון work/route_minimap/grid.npz (ריצה אחת עם --blend). שימוש: python3 -I tools/test_route_minimap.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, copy, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, 'tools', 'route_minimap.py')
@@ -12,8 +13,8 @@ def run(path=None, plan=None, extra=()):
     pp, pl = os.path.join(TMP, 'path.json'), os.path.join(TMP, 'plan.json')
     json.dump(path or PATH0, open(pp, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(plan or PLAN0, open(pl, 'w', encoding='utf-8'), ensure_ascii=False)
-    r = subprocess.run([sys.executable, '-I', TOOL, '--check', '--path', pp, '--plan', pl, '--out', os.path.join(TMP, 'out')] + list(extra),
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', TOOL, '--check', '--path', pp, '--plan', pl, '--out', os.path.join(TMP, 'out')] + list(extra),
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
     rep = json.load(open(os.path.join(TMP, 'out', 'report.json'), encoding='utf-8'))
     return r.returncode, {c['id']: c['status'] for c in rep['checks']}
 

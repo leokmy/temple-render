@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # test_film_board.py – בדיקות ל-film_board.py (T-108): ריצה נקייה עוברת וקלקולים מכוונים נתפסים (הממציא, לילה ט 9.12.2026).
 # הרמטית: אינדקס פריימים מלאכותי (בלי git ובלי תמונות), במצב --check. שימוש: python3 -I tools/test_film_board.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, copy, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOL = os.path.join(ROOT, 'tools', 'film_board.py')
@@ -19,8 +20,8 @@ def run(idx=None, narr=None, scn=None):
     json.dump(IDX0 if idx is None else idx, open(pi, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(narr or NARR0, open(pn, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(scn or SCN0, open(ps, 'w', encoding='utf-8'), ensure_ascii=False)
-    r = subprocess.run([sys.executable, '-I', TOOL, '--check', '--index', pi, '--narration', pn, '--scenes', ps, '--out', os.path.join(TMP, 'out')],
-                       capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', TOOL, '--check', '--index', pi, '--narration', pn, '--scenes', ps, '--out', os.path.join(TMP, 'out')],
+                       capture_output=True, text=True, encoding='utf-8', errors='replace')
     rep = json.load(open(os.path.join(TMP, 'out', 'report.json'), encoding='utf-8'))
     return r.returncode, {c['id']: c['status'] for c in rep['checks']}, {s['scene']: s for s in rep['scenes']}
 

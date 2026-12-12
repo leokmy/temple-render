@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # בדיקות ל-temp_track.py (T-363; T-369 – שכבת השיר, T8) ול-av_sync_board.py (הממציא, לילה טו) על נתונים זעירים מסונתזים.
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp()
 ok = 0
 def run(*a):
-    return subprocess.run([sys.executable, '-I'] + list(a), capture_output=True, text=True)
+    return subprocess.run([sys.executable, '-X', 'utf8', '-I'] + list(a), capture_output=True, text=True, encoding='utf-8', errors='replace')
 def check(name, cond, info=''):
     global ok
     print(('PASS ' if cond else 'FAIL ') + name, '' if cond else info); ok += bool(cond)

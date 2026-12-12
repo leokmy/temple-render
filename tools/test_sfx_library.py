@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # בדיקות ל-sfx_library.py (T-993): המוכני (תמיד א,ד; ג,ח; יומא לז,א), המגריפה (תמיד ה,ו; פיה"מ לרמב"ם תמיד ג,ח; ערכין יא,א),
 # וחסימת שופר וחליל ביום חול (ערכין ב,ג; תמיד ז,ג; ראש השנה ג,ג–ד). הרצה: python3 -I tools/test_sfx_library.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, shutil, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -145,10 +146,10 @@ v3 = f'{TMP}/v3.mp4'; shutil.copy(vid, v3); before = open(v3, 'rb').read()
 reps = G.apply_sfx(v3, [{'img': 'X', 'sfx': 'chalil'}, {'img': 'Y', 'sfx': 'shofar'}], [(0.0, 5.0), (5.0, 5.0)], 1.0)
 case('apply_sfx: חליל ושופר בחול – נחסמים, הקובץ לא שונה', all('נחסם' in r.get('error', '') for r in reps) and open(v3, 'rb').read() == before)
 case('apply_sfx: לא נשאר קובץ ביניים', not any('_sfx' in f for f in os.listdir(TMP)))
-r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'sfx_library.py'), '--check_cues'], capture_output=True, text=True)
+r = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'sfx_library.py'), '--check_cues'], capture_output=True, text=True, encoding='utf-8', errors='replace')
 case('CLI --check_cues: PASS', r.returncode == 0 and 'PASS' in r.stdout, r.stdout + r.stderr)
-r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'sfx_library.py'), '--kind', 'chalil', '--video', vid, '--out', f'{TMP}/x.mp4', '--at', '5'],
-                   capture_output=True, text=True)
+r = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'sfx_library.py'), '--kind', 'chalil', '--video', vid, '--out', f'{TMP}/x.mp4', '--at', '5'],
+                   capture_output=True, text=True, encoding='utf-8', errors='replace')
 case('CLI: חליל ביום חול – BLOCKED (יציאה 2)', r.returncode == 2 and 'BLOCKED' in r.stdout and not os.path.exists(f'{TMP}/x.mp4'))
 
 shutil.rmtree(TMP, ignore_errors=True)

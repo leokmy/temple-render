@@ -2,6 +2,7 @@
 # test_firelight.py – בדיקות ל-T-534 (הממציא, לילה כה): fx firelight של still_to_motion – אור אש חי על הסביבה לפי עומק,
 # צל רך, הבהוב לכל מקור, אור רך בלבד על האזור המוגן (כהנים/מנורה), החשיפה נשמרת, אין דם, FAIL אוטומטי. תמונות סינתטיות בלבד.
 # שימוש: python3 -I tools/test_firelight.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, tempfile, subprocess, json, math
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -115,9 +116,9 @@ ip = os.path.join(tmp, 'scene.png'); cv2.imwrite(ip, (img * 255).astype(np.uint8
 dp = os.path.join(tmp, 'd.png'); cv2.imwrite(dp, (disp * 255).astype(np.uint8))
 tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py')
 def cli(extra, out):
-    return subprocess.run([sys.executable, '-I', tool, '--img', ip, '--depth', dp, '--fx', 'fire,firelight,embers', '--dur', '0.8',
+    return subprocess.run([sys.executable, '-X', 'utf8', '-I', tool, '--img', ip, '--depth', dp, '--fx', 'fire,firelight,embers', '--dur', '0.8',
                            '--fps', '10', '--w', '480', '--h', '270', '--out', out, '--report', out[:-4] + '.json'] + extra,
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
 okp = os.path.join(tmp, 'ok.mp4'); rc = cli([], okp)
 rj = json.load(open(okp[:-4] + '.json', encoding='utf-8')) if os.path.exists(okp[:-4] + '.json') else {}
 check('CLI --fx fire,firelight,embers: עובר (rc=%d), דוח עם מקורות ובלי fails' % rc.returncode,

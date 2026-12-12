@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # בדיקות ל-gate_sound.py (T-952, קול שער הגדול – תמיד ג,ז–ח; T-1009 – שני זוגות דלתות, מידות ד,א–ב; רמב"ם בית הבחירה ד,ו–ז). הרצה: python3 -I tools/test_gate_sound.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, shutil, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -146,7 +147,7 @@ outv = f'{TMP}/o.mp4'; rp = f'{TMP}/r.json'; pn = f'{TMP}/p.png'
 rep = G.apply_to_video(vid, outv, s0 + 0.35, shot_end=s1, report=rp, panel_png=pn, shot=(s0, s1))
 case('apply_to_video: PASS', not rep['checks']['fails'], rep['checks']['fails'])
 probe = lambda p: json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', p],
-                                             capture_output=True, text=True).stdout)
+                                             capture_output=True, text=True, encoding='utf-8', errors='replace').stdout)
 pi, po = probe(vid), probe(outv)
 case('apply_to_video: אותו משך', abs(float(pi['format']['duration']) - float(po['format']['duration'])) < 0.1)
 vi = [s for s in pi['streams'] if s['codec_type'] == 'video'][0]; vo = [s for s in po['streams'] if s['codec_type'] == 'video'][0]

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # test_still_to_motion.py – בדיקות (+ T-489 heat, T-487 rain, T-485 pillar – לילה כד) למנוע "תמונה חיה" (T-459, הממציא, לילה כא; T-462 מנורה, T-464 אין דם, T-470 עדשה ואוויר – לילה כב). רץ על תמונות סינתטיות בלבד (בלי GPT ובלי מודל).
 # שימוש: python3 -I tools/test_still_to_motion.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, tempfile, subprocess
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -125,10 +126,10 @@ rr1 = {}
 list(S.render_shot(alt, disp, None, 'dolly_in', ['fire'], dur=0.3, fps=10, layers_n=2, report=rr1, lens={'on': set()}))
 film_lens.apply = _orig
 check('T-464 אפקט שמוסיף כתם אדום – נתפס בכל פריים (%d/3)' % len(rr1['red_bad']), len(rr1['red_bad']) == 3)
-rc = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', os.path.join(tmp, 'menorah.png'),
+rc = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', os.path.join(tmp, 'menorah.png'),
                      '--depth', 'heuristic', '--fx', 'fire,dust', '--dur', '0.4', '--fps', '10', '--w', '480', '--h', '270',
                      '--protect', 'menorah', '--lens', 'all', '--out', os.path.join(tmp, 'mn.mp4'), '--report', os.path.join(tmp, 'mn.json')]
-                    if cv2.imwrite(os.path.join(tmp, 'menorah.png'), (mi * 255).astype(np.uint8)) else [], capture_output=True, text=True)
+                    if cv2.imwrite(os.path.join(tmp, 'menorah.png'), (mi * 255).astype(np.uint8)) else [], capture_output=True, text=True, encoding='utf-8', errors='replace')
 check('CLI --protect menorah --lens all: עובר, 7 נרות, דוח נכתב (rc=%d)' % rc.returncode, rc.returncode == 0 and os.path.exists(os.path.join(tmp, 'mn.json')) and 'נדרש 7, במקור 7, פריימים חריגים 0' in rc.stdout)
 # ---------------- T-470: עדשה ואוויר
 dl = np.tile(np.linspace(0, 1, W, dtype=np.float32), (H, 1))
@@ -224,10 +225,10 @@ list(S.render_shot(big_fire, np.full((Hb, Wb), 0.4, np.float32), None, 'crane_up
 check('T-477 בשוט: העמוד נוצר מעל האש, ישר (%.2f°), בלי אדום רווי' % rsc.get('smoke_tilt_max', -1),
       isinstance(rsc.get('smoke_column'), dict) and rsc['smoke_tilt_max'] < S.SMOKE_TILT_MAX and not rsc['red_bad'])
 kp_ = os.path.join(tmp, 'koh.png'); cv2.imwrite(kp_, (ks * 255).astype(np.uint8))
-rc2 = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', kp_,
+rc2 = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', kp_,
                       '--depth', 'heuristic', '--fx', 'dust', '--dur', '0.4', '--fps', '10', '--w', '640', '--h', '360',
                       '--protect', 'kohanim', '--lens', 'all', '--kohanim_png', os.path.join(tmp, 'kc.png'),
-                      '--out', os.path.join(tmp, 'kh.mp4'), '--report', os.path.join(tmp, 'kh.json')], capture_output=True, text=True)
+                      '--out', os.path.join(tmp, 'kh.mp4'), '--report', os.path.join(tmp, 'kh.json')], capture_output=True, text=True, encoding='utf-8', errors='replace')
 import json as _json
 kr = _json.load(open(os.path.join(tmp, 'kh.json'), encoding='utf-8')) if os.path.exists(os.path.join(tmp, 'kh.json')) else {}
 check('CLI --protect kohanim --lens all: עובר, 2 כהנים בדוח, תמונת בקרה (rc=%d)' % rc2.returncode,
@@ -288,9 +289,9 @@ _, rpl = _run(['fire', 'pillar'])
 check('T-485 pillar → smoke_column: עמוד נוצר, נבדקה נטייה (%.2f°), דוח pillar נשמר לתאימות' % rpl.get('smoke_tilt_max', -1),
       isinstance(rpl.get('smoke_column'), dict) and rpl['pillar'].get('alias') == 'smoke_column' and rpl['smoke_tilt_max'] < S.SMOKE_TILT_MAX)
 hp_ = os.path.join(tmp, 'heat.png'); cv2.imwrite(hp_, (alt_h * 255).astype(np.uint8))
-rc3 = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', hp_,
+rc3 = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'still_to_motion.py'), '--img', hp_,
                       '--depth', 'heuristic', '--fx', 'fire,smoke_column,heat,rain', '--dur', '0.4', '--fps', '10', '--w', '640', '--h', '360',
-                      '--lens', 'all', '--out', os.path.join(tmp, 'ht.mp4'), '--report', os.path.join(tmp, 'ht.json')], capture_output=True, text=True)
+                      '--lens', 'all', '--out', os.path.join(tmp, 'ht.mp4'), '--report', os.path.join(tmp, 'ht.json')], capture_output=True, text=True, encoding='utf-8', errors='replace')
 check('CLI --fx fire,smoke_column,heat,rain --lens all: עובר, דוח (rc=%d)' % rc3.returncode,
       rc3.returncode == 0 and 'אוויר רועד' in rc3.stdout and 'גשם' in rc3.stdout and os.path.exists(os.path.join(tmp, 'ht.json')))
 

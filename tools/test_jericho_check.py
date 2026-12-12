@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # בדיקות ל-jericho_check.py (T-1022, "שקט ליריחו" – תמיד ג,ח; ערכין ב,ג; תמיד ז,ג; ראש השנה ג,ג–ד).
 # הרצה: python3 -I tools/test_jericho_check.py
+# T-1170 (הממציא, תחנה 4): תהליך בן עם פלט עברי – '-X utf8' ו-encoding='utf-8', כדי שהבדיקה תרוץ גם ב-Windows; תוכן הבדיקות לא שונה.
 import os, sys, json, copy, shutil, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
@@ -57,9 +58,9 @@ case('רמז שקט שמזכיר צלצל אינו נחשב לקול', 'S25_suda
 # 4. CLI – קוד יציאה 2 על J3
 bad = dict(D); bad['cues'] = cues + [dict(id='X_shofar', kind='כלי', instrument='שופר', level=4, label='שופר', jericho=True)]
 json.dump(bad, open(f'{TMP}/bad.json', 'w', encoding='utf-8'), ensure_ascii=False)
-p = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--cues', f'{TMP}/bad.json'], capture_output=True, text=True)
+p = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--cues', f'{TMP}/bad.json'], capture_output=True, text=True, encoding='utf-8', errors='replace')
 case('CLI: J3 – קוד יציאה 2', p.returncode == 2 and 'J3' in p.stdout, p.stdout)
-p = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--out', TMP], capture_output=True, text=True)
+p = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--out', TMP], capture_output=True, text=True, encoding='utf-8', errors='replace')
 case('CLI: הסרט – PASS, קוד 0, דוח', p.returncode == 0 and os.path.exists(f'{TMP}/jericho_check.json'), p.stdout)
 
 # 5. J4 – סרטון: apply_sfx כותב קובץ צמוד, וכל קול נשמע בסרט הסופי
@@ -77,7 +78,7 @@ sj = f'{TMP}/v.sfx.json'
 case('apply_sfx: קובץ צמוד נכתב', os.path.exists(sj) and len(json.load(open(sj, encoding='utf-8'))['reports']) == 3)
 j4 = J.check_video(vid, sj)
 case('J4: שלושה קולות – כולם PASS ונשמעים', len(j4) == 3 and all(r['ok'] for r in j4), j4)
-p = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--video', vid], capture_output=True, text=True)
+p = subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(ROOT, 'tools', 'jericho_check.py'), '--video', vid], capture_output=True, text=True, encoding='utf-8', errors='replace')
 case('CLI --video: J4 3/3', p.returncode == 0 and 'J4 3/3' in p.stdout, p.stdout)
 silent = f'{TMP}/silent.mp4'
 subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', vid, '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{TMP}/m.f32',
