@@ -10,6 +10,12 @@
 - **נוסח הפנורמה של K68b נכתב במלואו** (בלי "להדביק כאן").
 - **K69 – חדש:** לשכת הגזית, קריאת שמע (תחנה 17 ב-data/avoda_path.json) – התחנה היחידה במסלול שאין לה תמונה כלל ב-data/gpt_keyframes_review.md.
 
+## תיקוני תחנה 4 (T-1191, 12.12.2026 בלילה) – לפי הערות הבודק ההלכתי
+
+- **K68b – נוסף משפט על הכיור** בשני הנוסחים (16:9 ופנורמה): בין האולם למזבח, משוך לדרום (שמאל), לא על הציר ולא מול הפתח; נחושת, בלי דמויות חיות. מקור: מידות ג,ו ("הכיור היה בין האולם ולמזבח, ומשוך כלפי הדרום"); M101 (מיקום), M102 (מידות הכיור – החלטת עיצוב, אין מקור; לכן בנוסח רק "כקומת אדם"); שמות ל,יח (נחושת).
+- **K69 – נמחק "or lightly raised"** ונוסף "Nobody raises his hands", שלא ייראה כנשיאת כפיים (תמיד ה,א – קריאת שמע בלשכת הגזית; ברכת כהנים – על מעלות האולם, תמיד ז,ב).
+- התמונות שהופקו בערב 12.12 (K68b ×4, K65b ×3, K69) הופקו **בנוסח שלפני התיקון** – ראה data/gpt_keyframes_review.md, "סבב תחנה 4". הפקה חוזרת של K68b ושל K69 – בנוסח המתוקן שכאן, או בשיטת "מן הרינדור" (data/gemini_request_12-12_station4.md).
+
 ## כללים לכל התמונות (כתובים במפורש בכל נוסח)
 
 - כהנים יחפים, בבגדי פשתן לבנים (כתונת, מצנפת, אבנט), מגבם או רחוקים, בלי פנים מזוהות; קומת כהן 3.5 אמות.
@@ -42,6 +48,8 @@ THE ALTAR IS CLOSE TO THE PORCH: the whole distance from the west side of the al
 
 On the LEFT (south) side of the altar a long smooth stone RAMP rises to its top: 32 cubits long, 16 cubits wide (half the altar's width), a plain inclined plane with NO STEPS.
 
+In the gap between the altar and the porch, but shifted to the LEFT (south) off the central axis, so that it does not stand in front of the porch opening, stands one bronze laver: a plain round copper basin on a plain round base, about as tall as a man, with plain small spouts – no animal figures, no lion feet, no animal-head taps.
+
 From the fire on top of the altar a single narrow column of pale smoke rises PERFECTLY STRAIGHT AND VERTICAL, like a pillar, high above the porch roof into a clear sky; it does not bend or drift although a light wind moves the edges of the priests' garments.
 
 A few priests far away, small, seen from behind or too distant for any face: barefoot, white linen tunics to the ankles, white linen turbans, woven sashes striped blue, purple and crimson (a priest is 3.5 cubits tall – about one third of the altar's height). No recognizable faces.
@@ -64,6 +72,8 @@ THE ALTAR IS CLOSE TO THE PORCH: the whole distance from the west side of the al
 
 On the LEFT (south) side of the altar a long smooth stone RAMP rises to its top: 32 cubits long, 16 cubits wide, a plain inclined plane with NO STEPS.
 
+In the gap between the altar and the porch, but shifted to the LEFT (south) off the central axis, so that it does not stand in front of the porch opening, stands one bronze laver: a plain round copper basin on a plain round base, about as tall as a man, with plain small spouts – no animal figures, no lion feet, no animal-head taps.
+
 From the fire on top of the altar a single narrow column of pale smoke rises PERFECTLY STRAIGHT AND VERTICAL, like a pillar, high above the porch roof into a clear sky.
 
 To the left and right (south and north) the plain stone court walls with a flat top, no battlements, with tall rectangular gates, each 20 cubits high and 10 wide. Behind the viewer (the two side edges of the image) the east gate of the court. Open sky above, stone pavement below the viewer. No people near the camera.
@@ -73,7 +83,7 @@ A few priests far away near the altar, small, seen from behind or too distant fo
 If a lampstand is visible anywhere it has exactly seven lamps, three branches on each side of a central shaft, with round curved branches. No animals, no blood, no slaughter, no statues, no animal figures, no carved human or angel figures, no modern buildings, no modern objects, no text, no watermark.
 ```
 
-בדיקה אחרי ההפקה: (א) המזבח בציר האולם ובתוך רוחבו; (ב) גובה המזבח כעשירית מגובה האולם; (ג) **הרווח בין המזבח לכותל האולם, כולל המעלות, צר מרוחב המזבח (22 מול 32), והמעלות צמודות לכותל האולם**; (ד) הכבש בשמאל (דרום), חלק, ברוחב חצי המזבח; (ה) עמוד העשן אנכי (נטייה עד 2 מעלות); (ו) אין פנים מזוהות, אין דם, אין שיני חומה; (ז) בפנורמה – יחס 2:1 בדיוק, כיסוי מלא, התפר מתחבר.
+בדיקה אחרי ההפקה: (א) המזבח בציר האולם ובתוך רוחבו; (ב) גובה המזבח כעשירית מגובה האולם; (ג) **הרווח בין המזבח לכותל האולם, כולל המעלות, צר מרוחב המזבח (22 מול 32), והמעלות צמודות לכותל האולם**; (ד) הכבש בשמאל (דרום), חלק, ברוחב חצי המזבח; (ה) עמוד העשן אנכי (נטייה עד 2 מעלות); (ה2) הכיור בין המזבח לאולם, משמאל לציר (דרום), בלי דמויות חיות; (ו) אין פנים מזוהות, אין דם, אין שיני חומה; (ז) בפנורמה – יחס 2:1 בדיוק, כיסוי מלא, התפר מתחבר.
 
 ---
 
@@ -116,14 +126,14 @@ Polished white marble and gold, plain geometric ornament only. No statues, no an
 ```
 Photorealistic cinematic still, 16:9, soft morning daylight. Interior of the Chamber of Hewn Stone in the Second Temple in Jerusalem: a large plain hall built of big, smooth, squared limestone blocks, a stone floor, a flat timber ceiling, no furniture. Daylight enters from one tall plain doorway on the far side and falls across the floor.
 
-A group of about twelve priests stands together in the middle of the hall, all SEEN FROM BEHIND, facing away from the camera toward one priest (the appointed officer) who stands a few steps in front of them, also turned away or too far and too shadowed for any face. They stand upright and still, hands at their sides or lightly raised, reciting together. Nobody sits, nobody kneels. No scrolls, no books, no objects in their hands.
+A group of about twelve priests stands together in the middle of the hall, all SEEN FROM BEHIND, facing away from the camera toward one priest (the appointed officer) who stands a few steps in front of them, also turned away or too far and too shadowed for any face. They stand upright and still, hands at their sides, reciting together. Nobody raises his hands. Nobody sits, nobody kneels. No scrolls, no books, no objects in their hands.
 
 Every priest: barefoot on the stone floor, white linen tunic to the ankles, white linen turban, a long woven sash striped blue, purple and crimson. No recognizable faces anywhere in the frame. A priest is 3.5 cubits tall; the doorway is far taller than the men.
 
 Plain stone only: no carvings, no statues, no animal figures, no human or angel figures. No blood, no slaughter, no animals. No altar in this room; if an altar is seen through the doorway it has a smooth ramp and NO STEPS. No lampstand in this room; if one is seen anywhere it has exactly seven lamps, three branches on each side of a central shaft, with round curved branches. No modern buildings, no modern objects, no text, no watermark.
 ```
 
-בדיקה אחרי ההפקה: (א) כל הכהנים מגבם או רחוקים – אין פנים מזוהות; (ב) יחפים, פשתן לבן, מצנפת, אבנט; (ג) עומדים – לא יושבים ולא כורעים; (ד) אין ספר או מגילה בידיהם; (ה) אבני גזית חלקות, בלי עיטור דמויות.
+בדיקה אחרי ההפקה: (א) כל הכהנים מגבם או רחוקים – אין פנים מזוהות; (ב) יחפים, פשתן לבן, מצנפת, אבנט; (ג) עומדים – לא יושבים ולא כורעים; (ד) אין ספר או מגילה בידיהם; (ד2) אין ידיים מורמות; (ה) אבני גזית חלקות, בלי עיטור דמויות.
 
 ---
 
