@@ -11,7 +11,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(R, p)))
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 
-CLIP_T0, CLIP_T1 = 171.0, 184.5          # מן הסודרין והצלצל (171.06; 171.56) ועד אחרי התקיעה השלישית (183.07–183.97)
+CLIP_T0, CLIP_T1 = 171.0, 184.5          # מן הסודרין והצלצל (173.17; 173.67 – T-1203) ועד אחרי התקיעה השלישית (183.07–183.97)
 MELODY_STEPS = 12                          # len(SHIR_MELODY) ב-temp_track.py
 KINOR_RING, NEVEL_RING = 0.6, 1.0          # כמה זמן נחשב כלי "מנגן" אחרי פריטה (תצוגה בלבד)
 
