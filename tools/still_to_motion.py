@@ -47,6 +47,9 @@
       מן הלהבה המצוירת עצמה (tools/flame_sync.py; rep firelight_flame_corr, reflect_corr ≥ 0.6, reflect_outside_max = 0 –
       FAIL); --firelight_noflame – המחולל הישן; --reflect_amp (0 – בלי פס). ההשתקפות – רק לאבוקות על מוטות / להבות קבועות.
   T-765 (לילה לח): smoke_column + breath + cloth_fire → rep['smoke_wind'] – אין רוח בבד שסותרת את עמוד העשן.
+  T-1298 (= T-1220; הממציא, תחנה 7): --fire_src "x,y[;x,y]" – מקורות אש ידניים (שתי אשים בשוט: תמיד ב,ה). האוויר החם (--cloth_fire) והצל
+      (--fx fire_shadow) – מן האש הקרובה לכל דמות (cloth_breath.nearest_src), הבהוב נפרד לכל אש; rep fire_src, cloth_fire_nearest,
+      shadow_fire_nearest, shadow_away_src_min (≥ 0.99, FAIL – fire_src_check). בדיקות: tools/test_fire_src.py.
   T-537 (לילה כו): --torch_path "t:x:y[:d];..." – אבוקה נעה (האור). T-542 (לילה כז): --torch_follow – גם הלהבה המצוירת
       בתמונה נגזרת ונעה עם המסלול (מקומה ממולא); --torch_path "walk=x:y[:vx:vy[:hz[:bob]]]" – נדנוד ביד בקצב הצעדים.
 """
