@@ -158,7 +158,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2029,
+  "אומת": 2030,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -167,7 +167,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 430,
+  "אומת": 431,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -176,7 +176,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1368,
+   "אומת": 1369,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
@@ -18279,6 +18279,20 @@
   {
    "file": "entries/shnei_gizrei_etzim.json",
    "path": "chain/22/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ב,ג",
+   "quote": "וכבר ביאר הגמרא ואמר מי שזכה בתרומת הדשן יזכה בסדור מערכה ובשני גזירי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.2.3",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.2.3?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/23/quote_short",
    "ref": "תמידין ומוספין ב,ב",
    "quote": "וכן מצוה להעלות שני גזרים של עץ עם תמיד של שחר יותר על עצי המערכה",
    "result": {
@@ -18291,7 +18305,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "תמידין ומוספין ב,ב",
    "quote": "וכן מוסיפין שני גזרים עם תמיד של בין הערבים",
    "result": {
@@ -18304,7 +18318,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "תמידין ומוספין ב,ג",
    "quote": "שני גזרים של בין הערבים מעלין אותן שני כהנים. כל אחד ואחד בעץ יחידי בידו",
    "result": {
@@ -18317,7 +18331,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/25/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "תמידין ומוספין ד,ה",
    "quote": "והוא מסדר את המערכה. והוא מעלה שני גזרי עצים למזבח",
    "result": {
@@ -18330,7 +18344,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/26/quote_short",
+   "path": "chain/27/quote_short",
    "ref": "תמידין ומוספין ו,א",
    "quote": "ואחר כך מעלה שני גזרי עצים ומניחן על מערכה גדולה להרבות האש",
    "result": {
@@ -18343,7 +18357,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/27/quote_short",
+   "path": "chain/28/quote_short",
    "ref": "ביאת מקדש ט,ה",
    "quote": "והמסדר שני גזרי עצים על המערכה הרי הוא כמקטיר איברים וחיב מיתה שהעצים קרבן הוא",
    "result": {
@@ -18356,7 +18370,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/28/quote_short",
+   "path": "chain/29/quote_short",
    "ref": "איסורי מזבח ז,ג",
    "quote": "והגזרין שעשה משה אמה ארכן ואמה רחבן ועבין כמחק גדיש של סאה וכמותן עושין לדורות",
    "result": {
@@ -18369,7 +18383,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/29/quote_short",
+   "path": "chain/30/quote_short",
    "ref": "כסף משנה תמידין ומוספין ד,ה",
    "quote": "אחר שסידר המערכה והדלקה נותן לרוחב המערכה שני עצים ארוכים ארכן לרוחב המערכה",
    "result": {
@@ -18383,7 +18397,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/30/quote_short",
+   "path": "chain/31/quote_short",
    "ref": "כסף משנה תמידין ומוספין ד,ח",
    "quote": "שמי שזכה בהם בבקר אומר בערב לחבירו זכה עמי בעץ שני",
    "result": {
@@ -18397,7 +18411,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/31/quote_short",
+   "path": "chain/32/quote_short",
    "ref": "לחם משנה תמידין ומוספין ב,ב",
    "quote": "דהאי קרא לא אתי לסדור מערכה הגדולה אלא לסדור שני גזרי עצים של המערכה הגדולה",
    "result": {
@@ -18411,7 +18425,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/32/quote_short",
+   "path": "chain/33/quote_short",
    "ref": "תפארת ישראל (יכין), יומא ב,ה",
    "quote": "אבל ב' גזירין שבבוקר הזוכה בתרומת הדשן מעלן",
    "result": {
