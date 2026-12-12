@@ -23,6 +23,8 @@
 #       ללשון המאומתת (≥ 80% מן המילים) – אחרת FAIL; אין דם; הזמן (at: start/gap_before + offset, dur) בתוך חלון התחנה;
 #       קריאה של עד CAP_WPS מילים לשנייה; mode "caption" – בראש המסך (line:8%) בלי לגעת בלוח הקריינות; mode "voice" –
 #       דורש pause_after במשפט שלפניו (שלא יישמע מתחת לקריינות) – אחרת WARN.
+#       T-1122 (סוכן ג, תחנה 3): "subtext" – שורת הערה שלנו מתחת ללשון המקור (בסוגריים ב-VTT): עד CAP_SUB_MAX מילים, חייבת
+#       subtext_kind עם "הערת עריכה", בלי דם – אחרת FAIL; מילותיה נספרות במשך הכתובית. בדיקת הלשון של text אינה משתנה.
 #   N12 קריינות לשוטים נוספים (T-638, סוכן ג, לילה ל): "inserts" בקובץ הקריינות – משפטים לשוטים שאינם בתסריט (למשל v57: הטבלא
 #       של מפתחות העזרה; ניסוך היין בספל המזרחי). לכל insert: עד max_words (25) מילים בכל המשפטים יחד – אחרת FAIL; לכל משפט מקור,
 #       ו"אומת" ⇒ ב-lashon_verified עם קישור זהה (FAIL); מילים קרובות ללשון המאומתת ≥ 50% (WARN); אין דם (FAIL); מספר+יחידה –
@@ -41,6 +43,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WPS, GAP, LEAD, SPILL, DENSE_FAIL, MAX_WORDS, MIN_STATION = 2.3, 0.35, 0.3, 1.5, 3.2, 25, 3.0
 BRIDGE_MAX, DUP_FRAC = 20, 0.6
 CAP_WPS, CAP_MIN = 3.2, 1.6   # T-596: קצב קריאת כתובית; משך מזערי
+CAP_SUB_MAX = 8               # T-1122: שורת הערה (subtext) בכתובית – עד 8 מילים
 NIQ = re.compile('[֑-ׇ]')
 BLOOD = {'דם', 'הדם', 'בדם', 'ודם', 'לדם', 'מדם', 'זורק', 'הזורק', 'זריקה', 'זריקת', 'זרק', 'וזרק'}
 NIGHT_W = {'בלילה', 'לילה', 'באבוקות', 'אבוקות', 'אבוקה'}
@@ -333,6 +336,13 @@ def captions(N, plan, W, LV, c, sched):
         c.add('N11', 'PASS' if hit >= 0.8 else 'FAIL', 'נוסח הכתובית בלשון המקור המאומתת', '%.0f%% מן המילים' % (100 * hit), cp.get('source'), where)
         bad = [w for w in ws if _n(w) in BLOOD]
         c.add('N11', 'FAIL' if bad else 'PASS', 'אין דם בכתובית', ' '.join(bad) or '—', where=where)
+        sub = cp.get('subtext')   # T-1122: שורת הערה שלנו מתחת ללשון המקור – אינה נבדקת כלשון, אך מוגבלת, מסומנת ונספרת בקצב
+        if sub:
+            sw = words(sub); sbad = [w for w in sw if _n(w) in BLOOD]
+            c.add('N11', 'PASS' if len(sw) <= CAP_SUB_MAX and 'הערת עריכה' in (cp.get('subtext_kind') or '') and not sbad else 'FAIL',
+                  'שורת הערה בכתובית: עד %d מילים, מסומנת "הערת עריכה", בלי דם' % CAP_SUB_MAX,
+                  '%d מילים; %s%s' % (len(sw), cp.get('subtext_kind') or 'לא מסומנת', ('; ' + ' '.join(sbad)) if sbad else ''), where=where)
+            ws = ws + sw
         w = W.get(cp.get('station'))
         if not w: c.add('N11', 'FAIL', 'לכתובית אין תחנה בסרט', str(cp.get('station')), where=where); continue
         t0 = w['t0'] + float(cp.get('offset', 0) or 0)
@@ -349,6 +359,7 @@ def captions(N, plan, W, LV, c, sched):
             over = [x for x in sched if x['start'] < t1 and x['end'] > t0]
             c.add('N11', 'WARN' if over else 'PASS', 'קול הדמות בלי קריינות מעליו', ', '.join('%s.%s' % (x['station'], x['sentence']) for x in over) or '—', where=where)
         out.append(dict(id=cp.get('id'), station=cp.get('station'), key=cp.get('key'), speaker=cp.get('speaker'), text=cp['text'], mode=mode,
+                        **({'subtext': sub} if sub else {}),
                         start=round(t0, 2), end=round(t1, 2), shot=r['shot'], scene_time=r.get('scene_time'), source=cp.get('source'),
                         sound_event=cp.get('sound_event')))
     return out
@@ -402,7 +413,7 @@ def vtt(sched, caps=()):
                     x['text'], '']
         else:   # T-596: כתובית קול – בראש המסך, עם שם הדובר (תג v של WebVTT)
             out += ['cap-%s' % x['id'], '%s --> %s line:8%% position:50%% align:center' % (ts(x['start']), ts(x['end'])),
-                    ('<v %s>' % x['speaker'] if x.get('speaker') else '') + x['text'], '']
+                    ('<v %s>' % x['speaker'] if x.get('speaker') else '') + x['text']] + (['(%s)' % x['subtext']] if x.get('subtext') else []) + ['']
     return '\n'.join(out)
 
 

@@ -126,8 +126,8 @@ check('עיצוב נשמר (indent 1, שורה אחרונה)', after.startswith(
 pl = json.loads(after)
 check('תכנית: lashon_refs משורה (card.refs)', pl['rows'][2]['lashon_refs'] == ['תמיד ו,ב–ג'])
 check('ריצה שנייה – אין שינוי', lr.apply(T, check=True)[1] == 0)
-rc = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'tamid_continuity.py'), '--root', T, '--out', os.path.join(T, 'out')],
-                    capture_output=True, text=True)
+rc = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(ROOT, 'tools', 'tamid_continuity.py'), '--root', T, '--out', os.path.join(T, 'out')],
+                    capture_output=True, text=True, encoding='utf-8')   # T-1124 (תחנה 3): Windows – פלט עברי
 check('CLI: md ו-json, קוד 0', rc.returncode == 0 and os.path.exists(os.path.join(T, 'out', 'tamid_continuity.md'))
       and os.path.exists(os.path.join(T, 'out', 'tamid_continuity.json')), rc.stdout + rc.stderr)
 

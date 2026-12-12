@@ -107,6 +107,15 @@ N = copy.deepcopy(N0); N['captions'][0]['offset'] = 9.5
 case('N11 caption outside station window', has(capc(N)[0], 'N11', 'FAIL'))
 N = copy.deepcopy(N0); N['captions'][0]['text'] += ' ודם'
 case('N11 blood in caption', has(capc(N)[0], 'N11', 'FAIL'))
+# T-1122: שורת הערה (subtext) – מוגבלת ומסומנת; לשון ה-text נבדקת כרגיל
+case('T-1122 kitzur caption passes, subtext in vtt', any(x['id'] == 'S26_tekiot_kitzur' and x.get('subtext') for x in caps)
+     and '(בסרט – אות אחת לכל פרק)' in NS.vtt(sched, caps))
+N = copy.deepcopy(N0); N['captions'][-1]['subtext'] = 'הערה ארוכה מדי שיש בה הרבה יותר משמונה מילים בסך הכול'
+case('T-1122 subtext too long', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); del N['captions'][-1]['subtext_kind']
+case('T-1122 subtext not marked', has(capc(N)[0], 'N11', 'FAIL'))
+N = copy.deepcopy(N0); N['captions'][-1]['text'] = 'תקיעה אחת כאן היא קיצור שלנו ולא לשון של מקור כלשהו'
+case('T-1122 subtext does not excuse non-source text', has(capc(N)[0], 'N11', 'FAIL'))
 N = copy.deepcopy(N0); N['captions'][0]['mode'] = 'voice'
 case('N11 voice over narration warns', has(capc(N)[0], 'N11', 'WARN'))
 

@@ -154,7 +154,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1985,
+  "אומת": 1989,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -163,7 +163,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 410,
+  "אומת": 412,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -181,7 +181,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 656,
+   "אומת": 660,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -23968,6 +23968,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ה/quote6",
+   "ref": "רמב\"ם תמידין ומוספין ו,ה",
+   "quote": "ותוקעין תשע תקיעות על פרקי השיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/רמב\"ם תמידין ומוספין ו,ז/quote",
    "ref": "רמב\"ם תמידין ומוספין ו,ז",
    "quote": "שחה המנסך לנסך, מניף הסגן בסודרין",
@@ -23997,6 +24010,19 @@
    "path": "refs/רמב\"ם תמידין ומוספין ו,ז/quote3",
    "ref": "רמב\"ם תמידין ומוספין ו,ז",
    "quote": "הגיעו לפרק - תקעו, והשתחוו כל העם שבעזרה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ז/quote4",
+   "ref": "רמב\"ם תמידין ומוספין ו,ז",
+   "quote": "על כל פרק תקיעה ועל כל תקיעה השתחויה. וכל התקיעות שעל התמיד תשע",
    "result": {
     "status": "אומת",
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7",
@@ -30067,6 +30093,34 @@
     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.1?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא סוכה ה,ה/quote",
+   "ref": "ברטנורא סוכה ה,ה",
+   "quote": "ועל כל פרק ופרק היו הכהנים תוקעים שלש תקיעות תקיעה תרועה תקיעה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Sukkah.5.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא סוכה ה,ה/quote2",
+   "ref": "ברטנורא סוכה ה,ה",
+   "quote": "תקיעה תרועה תקיעה חשיב להו לשלש, הרי תשע תקיעות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Sukkah.5.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
     "kind": "פרשן"
    }
   }

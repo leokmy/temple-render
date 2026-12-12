@@ -5,9 +5,8 @@
  "model": "v51",
  "wps": 2.3,
  "summary": {
-  "PASS": 752,
-  "INFO": 2,
-  "WARN": 1
+  "PASS": 760,
+  "INFO": 2
  },
  "schedule": [
   {
@@ -694,6 +693,21 @@
    "scene_time": "night",
    "source": "יומא כ,ב (רב: \"קרא גברא\"); שקלים ה,א (\"גביני כרוז\"); תמיד ג,ח (\"קול גביני כרוז\")",
    "sound_event": "S02_kriat_hagever"
+  },
+  {
+   "id": "S26_tekiot_kitzur",
+   "station": 26,
+   "key": "shir",
+   "speaker": null,
+   "text": "ועל כל פרק ופרק היו הכהנים תוקעים שלש תקיעות: תקיעה, תרועה, תקיעה",
+   "mode": "caption",
+   "subtext": "בסרט – אות אחת לכל פרק",
+   "start": 174.57,
+   "end": 180.57,
+   "shot": "TF_26_shir_b",
+   "scene_time": "morning",
+   "source": "ברטנורא סוכה ה,ה; רמב\"ם תמידין ומוספין ו,ה (\"ותוקעין תשע תקיעות על פרקי השיר\"); ו,ז (\"וכל התקיעות שעל התמיד תשע\")",
+   "sound_event": "S26_tekiot_prakim#1"
   }
  ],
  "suggested_timing": {
