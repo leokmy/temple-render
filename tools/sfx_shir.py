@@ -28,6 +28,15 @@
 #   H8 עיקר השירה בפה: בחלונות השיר הקולות ≥ הכלים + 3 dB.
 #   H9 בלי מילים מובחנות: בכל גרון – אין אפנון הברתי (≤ −6 dB), ובסכום – אין עיצורים (מעל 3 קה"ץ < 3%).
 #   H10 בתוך השוט. H11 המוזיקה נבלעת ≥10 dB. H12 מחוץ לאירוע – כמו המקור. H13 בלי קטימה.
+#
+# T-1102 / T-1114 (הממציא, תחנה 2, 10.12.2026) – "על כל פרק, תקיעה" (תמיד ז,ג): תקיעה **אחת** לכל פרק; "והצלצל אחד בלבד"
+#   (רמב"ם כלי המקדש ג,ד; ערכין ב,ה "והצלצל לבד"; תמיד ז,ג "והקיש בן ארזא בצלצל" – פעם אחת). שני מצבים:
+#   (א) עצמאי (ברירת המחדל, קול שמוצמד לשוט – apply_sfx): הצלצל והתקיעות בתוך הקול, כמו קודם.
+#   (ב) מונע-רמזים (data/sound_map_cues.json): הצלצל (S25_tziltzal, sfx "tziltzal") והתקיעות (S26_tekiot_prakim, sfx "tekia")
+#       נשמעים מן הרמזים שלהם, והשיר מקבל tekiot=False, tziltzal=False ו-plan – רשימת (תחילת תקיעה, סוף תקיעה, סוף פרק)
+#       מ-data/shir_shel_yom_film.json (plan_from_film). כך אין תקיעה כפולה ואין צלצל כפול, והשירה יושבת על הפרקים והכתוביות.
+#       במצב הזה H5/H7 דורשות שבקול השיר **אין** צלצל/חצוצרה (האחד בא מן הרמז; הסך נבדק ב-nisuch_shir_sync N9/N10),
+#       ו-H14: הלויים שותקים בזמן התקיעה ("הגיעו לפרק, תקעו" – רמב"ם תמידין ומוספין ו,ז).
 import os, sys
 import numpy as np
 from scipy import signal
@@ -55,8 +64,45 @@ CENT_STEP = 40.0 / 11                         # פיזור טבעי של מקה�
 cents_for = lambda nv: (np.arange(nv) - (nv - 1) / 2) * CENT_STEP
 
 
-def timeline(span=9.0, prakim=3, tekia=None):
-    """tziltzal – הקשה (נקודה); perek_k – (תחילה, סוף) של הפרק; tekia_k – התקיעה בתחילתו; shir_k – השירה; hold_k – צליל הסיום."""
+LEAD, TAIL = 0.12, 0.1        # השירה מתחילה 0.12 ש' אחרי סוף התקיעה ונגמרת 0.1 ש' לפני סוף הפרק (עיצוב)
+
+
+def plan_from_film(film, cues, at):
+    """T-1102: רשימת (תחילת תקיעה, סוף תקיעה, סוף פרק) – בשניות יחסית ל-at – מ-data/shir_shel_yom_film.json ומן הרמזים.
+    כל פרק מצביע ב-tekia_before על רמז התקיעה שלו ("על כל פרק, תקיעה" – תמיד ז,ג)."""
+    by = {c['id']: c for c in cues}; out = []
+    for p in sorted(film['prakim']['list'], key=lambda p: p['perek']):
+        tb = by[p['tekia_before']]
+        out.append((round(float(tb['t0']) - at, 4), round(float(tb['t1']) - at, 4), round(float(p['t1']) - at, 4)))
+    return out
+
+
+def _timeline_plan(plan, tekiot=True, tziltzal=True):
+    """ציר זמן לפי plan. תקיעה/צלצל שנשמעים מרמז נפרד אינם מקבלים מפתח tekia_k / tziltzal אלא ext_tekia_k (חלון שתיקה)."""
+    plan = [tuple(float(v) for v in p) for p in plan]
+    if not plan: raise ValueError('plan ריק')
+    T = {}
+    if tziltzal: T['tziltzal'] = 0.0
+    prev = None
+    for k, (ta, tb, pe) in enumerate(plan, 1):
+        if not (ta < tb < pe): raise ValueError('plan: פרק %d – צריך תחילת תקיעה < סוף תקיעה < סוף פרק' % k)
+        if prev is not None and ta < prev - 1e-6: raise ValueError('plan: התקיעה של פרק %d מתחילה לפני סוף הפרק הקודם' % k)
+        if (tekiot or tziltzal) and ta < 0: raise ValueError('plan: תקיעה/צלצל שבתוך הקול אינם יכולים להתחיל לפני תחילתו')
+        s0, s1 = tb + LEAD, pe - TAIL
+        if s0 < 0: raise ValueError('plan: השירה של פרק %d מתחילה לפני תחילת הקול' % k)
+        if s1 - s0 < 1.0: raise ValueError('plan: פרק %d קצר מדי לשירה (%.2f ש\')' % (k, s1 - s0))
+        T['perek%d' % k] = (round(ta, 4), round(pe, 4)); T[('tekia%d' if tekiot else 'ext_tekia%d') % k] = (round(ta, 4), round(tb, 4))
+        T['shir%d' % k] = (round(s0, 4), round(s1, 4))
+        hold = max(1.1, 0.38 * (s1 - s0)); hold = min(hold, 0.75 * (s1 - s0)); T['hold%d' % k] = (round(s1 - hold, 4), round(s1, 4))
+        prev = pe
+    T['end'] = round(plan[-1][2], 4); T['prakim'] = len(plan)
+    return T
+
+
+def timeline(span=9.0, prakim=3, tekia=None, plan=None, tekiot=True, tziltzal=True):
+    """tziltzal – הקשה (נקודה); perek_k – (תחילה, סוף) של הפרק; tekia_k – התקיעה בתחילתו; shir_k – השירה; hold_k – צליל הסיום.
+    plan / tekiot=False / tziltzal=False – T-1102 (ראה למעלה); בלעדיהם – הציר הישן בדיוק."""
+    if plan is not None: return _timeline_plan(plan, tekiot, tziltzal)
     P = (span - 0.25) / prakim
     tk = float(np.clip(0.2 * P, 0.45, 0.8)) if tekia is None else tekia
     T = dict(tziltzal=0.0); t = 0.25
@@ -68,6 +114,9 @@ def timeline(span=9.0, prakim=3, tekia=None):
         hold = max(1.1, 0.38 * (s1 - s0)); T['hold%d' % k] = (round(s1 - hold, 4), round(s1, 4))
         t = b
     T['end'] = round(t, 4); T['prakim'] = prakim
+    if not tziltzal: del T['tziltzal']
+    if not tekiot:
+        for k in range(1, prakim + 1): T['ext_tekia%d' % k] = T.pop('tekia%d' % k)
     return T
 
 
@@ -125,8 +174,13 @@ def _flute(f0, dur, rng, sr=SR):
 
 
 def synth_stems(span=9.0, prakim=3, seed=31, n_voices=N_VOICES, n_kinor=N_KINOR, n_nevel=N_NEVEL, n_tziltzal=1,
-                n_trumpets=2, chalil=False, voice_gain=1.0, tekiot=True, sr=SR):
-    rng = np.random.default_rng(seed); T = timeline(span, prakim)
+                n_trumpets=2, chalil=False, voice_gain=1.0, tekiot=True, tziltzal=True, plan=None, sing_in_tekia=False, sr=SR):
+    """tekiot=False / tziltzal=False – התקיעות / הצלצל נשמעים מרמז נפרד ואינם בקול הזה (T-1102). plan – ראה timeline.
+    sing_in_tekia – בקרה שלילית בלבד (קול אחד ממשיך לשיר בזמן התקיעה)."""
+    rng = np.random.default_rng(seed)
+    if plan is not None: prakim = len(plan)
+    T = timeline(span, prakim, plan=plan, tekiot=tekiot, tziltzal=tziltzal)
+    if not tziltzal: n_tziltzal = 0
     n = int((T['end'] + 0.4) * sr)
     st = dict(kol=[], kinor=[], nevel=[], tziltzal=[], chatzotzra=[], chalil=[])
     f0c = np.zeros(n); env = np.zeros(n); vmask = np.zeros(n); notes_at = []
@@ -165,7 +219,7 @@ def synth_stems(span=9.0, prakim=3, seed=31, n_voices=N_VOICES, n_kinor=N_KINOR,
             y[i:j] += p[:j - i]
         st['nevel'].append(y / np.sqrt(max(n_nevel, 1)) * 2.8)
     for q in range(n_tziltzal):   # "והצלצל לבד" – הקשה אחת; בבקרה השלילית – יותר
-        y = np.zeros(n); p = _cymbal(2.6, rng, sr); i = int((T['tziltzal'] + 0.6 * q) * sr); j = min(n, i + len(p)); y[i:j] += p[:j - i]
+        y = np.zeros(n); p = _cymbal(2.6, rng, sr); i = int((T.get('tziltzal', 0.0) + 0.6 * q) * sr); j = min(n, i + len(p)); y[i:j] += p[:j - i]
         st['tziltzal'].append(y * 0.35)
     if tekiot and n_trumpets:
         for k in range(1, prakim + 1):
@@ -174,6 +228,10 @@ def synth_stems(span=9.0, prakim=3, seed=31, n_voices=N_VOICES, n_kinor=N_KINOR,
             for q, s in enumerate(stems_t):
                 if len(st['chatzotzra']) <= q: st['chatzotzra'].append(np.zeros(n))
                 i = int(a * sr); j = min(n, i + len(s)); st['chatzotzra'][q][i:j] += s[:j - i] * 0.7
+    if sing_in_tekia and st['kol'] and 'ext_tekia2' in T:    # בקרה שלילית בלבד – גרון אחד שר בזמן התקיעה השנייה
+        a, b = T['ext_tekia2']; i0, i1 = int(a * sr), int(b * sr); f2 = np.zeros(n); e2 = np.zeros(n)
+        f2[i0:i1] = MIDI(FINAL); e2[i0:i1] = np.hanning(i1 - i0)
+        st['kol'][0] = st['kol'][0] + _voice(f2, e2, 0.0, rng, np.zeros(n), sr) / np.sqrt(n_voices) * 3.2
     if chalil:    # בקרה שלילית בלבד
         y = np.zeros(n); a, b = T['shir1']; p = _flute(MIDI(74), b - a, rng, sr); i = int(a * sr); y[i:i + len(p)] += p * 0.2
         st['chalil'].append(y)
@@ -262,23 +320,76 @@ def count_voices(vsum, T, sr=SR, harm=12):
     return C.count_sources(seg, MIDI(FINAL), sr, harm=harm, span_hz=MIDI(FINAL) * (2 ** (110 / 1200) - 1), prom_db=6.0, min_sep=1.0)
 
 
+# ---------- הצלצל כקול עצמאי (T-1102): "והקיש בן ארזא בצלצל" – הקשה אחת ----------
+TZ_SOURCE = ('תמיד ז,ג ("והקיש בן ארזא בצלצל"); ערכין ב,ה ("והצלצל לבד"); רמב"ם כלי המקדש ג,ד ("והצלצל אחד בלבד"); '
+             'רמב"ם תמידין ומוספין ו,ז ("הקיש זה בצלצל")')
+TZ_NOTE = 'הקשה אחת בצלצל אחד – מן המקור; גוון המתכת, משך הצלצול וההד – עיצוב'
+TZ_LEN = 2.6
+
+
+def count_strikes(x, sr=SR):
+    """כמה הקשות: קפיצות של ≥3 dB בתוך 15 ms ברצועה שמעל 3 קה"ץ (רעש המתכת – חלק, בלי פעימות), במרחק ≥0.1 ש'."""
+    hp = signal.lfilter(*signal.butter(4, 3000 / (sr / 2), 'high'), np.concatenate([np.zeros(int(0.05 * sr)), x]))   # שקט לפני – שגם הקשה בדגימה 0 תיספר
+    k = int(0.005 * sr); wl = int(0.02 * sr); win = np.hanning(wl); win /= win.sum()
+    e = np.sqrt(np.convolve(hp ** 2, win, 'same')[::k])
+    if e.max() <= 0: return 0
+    db = 20 * np.log10(e / e.max() + 1e-6); n = 0; last = -99
+    for i in np.flatnonzero((db[3:] - db[:-3] >= 3.0) & (db[3:] >= -30)):
+        if i + 3 - last >= 20: n += 1
+        last = i + 3
+    return n
+
+
+def synth_tziltzal(seed=31, n_strikes=1, gap=0.6, sr=SR):
+    rng = np.random.default_rng(seed); n = int((TZ_LEN + gap * (n_strikes - 1) + 0.2) * sr); y = np.zeros(n)
+    for q in range(n_strikes):
+        p = _cymbal(TZ_LEN, rng, sr); i = int(gap * q * sr); j = min(n, i + len(p)); y[i:j] += p[:j - i]
+    return y * 0.35
+
+
+def mix_tziltzal(music, at, shot_end=None, level_db=4.0, seed=31, sr=SR, ref_db=None, n_strikes=1):
+    import sfx_library as L
+    dry = synth_tziltzal(seed, n_strikes, sr=sr); x = mixdown(dict(tziltzal=[dry]), seed=seed, sr=sr)
+    T = dict(tziltzal=(0.0, 0.9), end=TZ_LEN)
+    out, meta = L.mix_event(music, at, x, T, 0.0, 0.5, level_db, duck=dict(duck_db=-10.0, hush_db=-12.0, hush=0.9, back=1.2, pre=0.2), sr=sr, ref_db=ref_db)
+    meta.update(kind='tziltzal', stems=[dry]); return out, meta
+
+
+def checks_tziltzal(music, out, meta, shot=None, sr=SR):
+    import sfx_library as L
+    T = meta['timeline']; dry = meta['stems'][0]; res = {}; fails = []
+    ns = count_strikes(dry, sr); lab, info = classify(dry, sr)
+    res['Z1_strikes'] = ns; res['Z2_class'] = lab
+    in_shot, diff, pk = L._common(music, out, meta, shot, 'tziltzal', T['tziltzal'][1], sr)   # ההקשה בתוך השוט; הצלצול דועך אחריו
+    res['Z3_in_shot'] = in_shot; res['Z4_outside_diff'] = diff; res['Z5_peak_dbfs'] = pk
+    for name, ok in [('Z1 הקשה אחת בלבד', ns == 1), ('Z2 הקול מסווג צלצל (מתכת)', lab == 'tziltzal'), ('Z3 ההקשה בתוך השוט', in_shot),
+                     ('Z4 מחוץ לאירוע – כמו המקור', diff <= 1e-4), ('Z5 בלי קטימה', pk <= -0.9)]:
+        if not ok: fails.append(name)
+    res['fails'] = fails; return res
+
+
 # ---------- מיקס ובדיקות ----------
 def mix(music, at, shot_end=None, span=None, prakim=3, level_db=4.0, seed=31, sr=SR, ref_db=None, **kw):
     import sfx_library as L
     if span is None:
         span = 9.0 if shot_end is None else float(np.clip(shot_end - 0.4 - at, 5.4, 12.0))
     x, T, st = synth(span, prakim, seed, **kw)
+    if kw.get('plan') is not None: span = T['end']
     Tm = {k: v for k, v in T.items() if k != 'prakim'}
     a1, b1 = T['shir1']
     out, meta = L.mix_event(music, at, x, Tm, a1, min(2.0, b1 - a1), level_db,
                             duck=dict(duck_db=-12.0, hush_db=-16.0, hush=T['end'] - a1, back=1.6, pre=0.3), sr=sr, ref_db=ref_db)
     meta['timeline']['prakim'] = T['prakim']
-    meta.update(kind='shir_halviim', span=round(span, 3), stems=st); return out, meta
+    meta.update(kind='shir_halviim', span=round(span, 3), stems=st,
+                external=dict(tekiot='tekia1' not in T, tziltzal='tziltzal' not in T)); return out, meta
 
 
 def checks(music, out, meta, shot=None, day='chol', sr=SR):
     import sfx_library as L
     T = meta['timeline']; at = meta['at']; st = meta['stems']; res = {}; fails = []; P = T['prakim']
+    ext = meta.get('external') or {}; ext_tek = bool(ext.get('tekiot')); ext_tz = bool(ext.get('tziltzal'))   # T-1102
+    res['external'] = dict(tekiot=ext_tek, tziltzal=ext_tz)
+    TK = 'ext_tekia%d' if ext_tek else 'tekia%d'
     rel = lambda v: (v[0] - at, v[1] - at)
     # סיווג כל ערוץ מן הקול שלו
     labels = {}
@@ -286,8 +397,8 @@ def checks(music, out, meta, shot=None, day='chol', sr=SR):
         for i, s in enumerate(lst):
             lab, _ = classify(s, sr); labels.setdefault(lab, 0); labels[lab] += 1
     res['classified'] = labels
-    order = T['tziltzal'] <= T['tekia1'][0] < T['shir1'][0] and all(
-        T['tekia%d' % k][1] <= T['shir%d' % k][0] and (k == 1 or T['shir%d' % (k - 1)][1] <= T['tekia%d' % k][0]) for k in range(1, P + 1))
+    order = (ext_tz or T['tziltzal'] <= T[TK % 1][0]) and T[TK % 1][0] < T['shir1'][0] and all(
+        T[TK % k][1] <= T['shir%d' % k][0] and (k == 1 or T['shir%d' % (k - 1)][1] <= T[TK % k][0]) for k in range(1, P + 1))
     res['H1_order'] = order
     vsum = sum(st['kol']) if st['kol'] else np.zeros(10)
     Tr = {k: (rel(v) if isinstance(v, tuple) else v) for k, v in T.items() if k.startswith('hold') or k == 'prakim'}
@@ -297,20 +408,34 @@ def checks(music, out, meta, shot=None, day='chol', sr=SR):
     h3 = labels.get('kinor', 0) >= 9; h4 = 2 <= labels.get('nevel', 0) <= 6
     tz = [s for s in st['tziltzal']]
     tz_first = True
-    if tz:
+    if tz and not ext_tz:
         k = int(0.001 * sr); e = np.abs(tz[0]); i0 = int(np.argmax(e > 0.1 * e.max()))
-        tz_first = i0 / sr <= T['tekia1'][0] - at + 0.02
-    h5 = labels.get('tziltzal', 0) == 1 and len(st['tziltzal']) == 1 and tz_first
+        tz_first = i0 / sr <= T[TK % 1][0] - at + 0.02
+    if ext_tz:   # הצלצל האחד נשמע מן הרמז שלו – בקול השיר אסור שיהיה צלצל נוסף
+        h5 = labels.get('tziltzal', 0) == 0 and len(st['tziltzal']) == 0
+    else:
+        h5 = labels.get('tziltzal', 0) == 1 and len(st['tziltzal']) == 1 and tz_first
     ok_day, why = L.allowed('chalil', day) if labels.get('chalil') else (True, '')
     h6 = labels.get('chalil', 0) == 0 or ok_day
     res['H6_no_chalil'] = dict(chalil=labels.get('chalil', 0), why=why)
-    sil = []
-    for s in st['chatzotzra']:
-        a, b = rel(T['tekia1']); sil.append(C.silver_ok(s[int((a + 0.12) * sr):int((b - 0.05) * sr)], sr)[0])
-    starts = all(np.sqrt(np.mean(sum(st['chatzotzra'])[int(rel(T['tekia%d' % k])[0] * sr):int(rel(T['tekia%d' % k])[1] * sr)] ** 2)) > 1e-4
-                 for k in range(1, P + 1)) if st['chatzotzra'] else False
-    h7 = 2 <= labels.get('chatzotzra', 0) <= 120 and all(sil) and starts
-    res['H7_trumpets'] = dict(count=labels.get('chatzotzra', 0), silver=sil, tekia_each_perek=starts)
+    sil = []; h14 = True
+    if ext_tek:  # התקיעה האחת של כל פרק נשמעת מן הרמז שלה – בקול השיר אסור שתהיה חצוצרה נוספת
+        h7 = labels.get('chatzotzra', 0) == 0 and len(st['chatzotzra']) == 0
+        res['H7_trumpets'] = dict(count=labels.get('chatzotzra', 0), external=True)
+        # H14: הלויים שותקים בזמן התקיעה – רמת הקולות בחלון התקיעה ≤ −30 dB מרמתם בשירה (רק חלונות שבתוך הקול)
+        sing = _rms_db(np.concatenate([vsum[max(0, int(rel(T['shir%d' % k])[0] * sr)):int(rel(T['shir%d' % k])[1] * sr)] for k in range(1, P + 1)]))
+        worst = -200.0
+        for k in range(1, P + 1):
+            a, b = rel(T[TK % k]); a = max(a + 0.06, 0.0)          # 0.06 – זנב השחרור של הפרק הקודם (עיצוב)
+            if b - a > 0.1: worst = max(worst, _rms_db(vsum[int(a * sr):int(b * sr)]) - sing)
+        res['H14_silent_in_tekia_db'] = round(float(worst), 1); h14 = worst <= -30.0
+    else:
+        for s in st['chatzotzra']:
+            a, b = rel(T['tekia1']); sil.append(C.silver_ok(s[int((a + 0.12) * sr):int((b - 0.05) * sr)], sr)[0])
+        starts = all(np.sqrt(np.mean(sum(st['chatzotzra'])[int(rel(T['tekia%d' % k])[0] * sr):int(rel(T['tekia%d' % k])[1] * sr)] ** 2)) > 1e-4
+                     for k in range(1, P + 1)) if st['chatzotzra'] else False
+        h7 = 2 <= labels.get('chatzotzra', 0) <= 120 and all(sil) and starts
+        res['H7_trumpets'] = dict(count=labels.get('chatzotzra', 0), silver=sil, tekia_each_perek=starts)
     inst = sum(s for nm in ('kinor', 'nevel', 'chalil') for s in st[nm]) if any(st[nm] for nm in ('kinor', 'nevel', 'chalil')) else np.zeros_like(vsum)
     vv = []; ii = []
     for k in range(1, P + 1):
@@ -321,13 +446,15 @@ def checks(music, out, meta, shot=None, day='chol', sr=SR):
     # כל גרון בנפרד: מילים נהגות בפי כל זמר; הפעימות בין 12 גרונות (מקהלה) אינן הברות ואינן נמדדות כאן
     mr = max(V.mod_ratio_db(v[int(a * sr):int(b * sr)]) for v in st['kol']) if st['kol'] else 0.0; cons = _band_frac(np.concatenate(vv), 3000, 12000, sr)
     res['H9_no_words'] = dict(mod_3_8_vs_0_2_db=round(mr, 1), above_3k=round(cons, 4)); h9 = mr <= -6 and cons < 0.03
-    in_shot, diff, pk = L._common(music, out, meta, shot, 'tekia1', T['end'], sr)
-    if shot: in_shot = in_shot and shot[0] <= T['tziltzal']
+    in_shot, diff, pk = L._common(music, out, meta, shot, 'shir1' if ext_tek else 'tekia1', T['end'], sr)
+    if shot and not ext_tz: in_shot = in_shot and shot[0] <= T['tziltzal']
     res['H10_in_shot'] = in_shot; res['H11_duck_db'] = L._gain_db(meta['gain'], T['shir1'][0], T['end'] - 0.3, sr)
     res['H12_outside_diff'] = diff; res['H13_peak_dbfs'] = pk
     for name, ok in [('H1 סדר: צלצל ← תקיעה ← שיר, בכל פרק תקיעה', order), ('H2 שנים עשר לוים (≥12 קולות, ≥12 גרונות בצליל הסיום)', h2),
-                     ('H3 ≥9 כנורות', h3), ('H4 נבלים 2–6', h4), ('H5 צלצל אחד בלבד, ראשון', h5), ('H6 בלי חליל ביום חול', h6),
-                     ('H7 חצוצרות 2–120 בגוון כסף, תקיעה בכל פרק', h7), ('H8 עיקר השירה בפה (קולות ≥ כלים + 3 dB)', h8),
+                     ('H3 ≥9 כנורות', h3), ('H4 נבלים 2–6', h4),
+                     ('H5 הצלצל האחד בא מן הרמז – אין צלצל נוסף בקול השיר' if ext_tz else 'H5 צלצל אחד בלבד, ראשון', h5), ('H6 בלי חליל ביום חול', h6),
+                     ('H7 התקיעה האחת של כל פרק באה מן הרמז – אין חצוצרה נוספת בקול השיר' if ext_tek else 'H7 חצוצרות 2–120 בגוון כסף, תקיעה בכל פרק', h7),
+                     ('H14 הלויים שותקים בזמן התקיעה', h14), ('H8 עיקר השירה בפה (קולות ≥ כלים + 3 dB)', h8),
                      ('H9 בלי מילים מובחנות', h9), ('H10 הקול בתוך השוט', in_shot), ('H11 המוזיקה נבלעת ≥10 dB', res['H11_duck_db'] <= -10),
                      ('H12 מחוץ לאירוע – כמו המקור', diff <= 1e-4), ('H13 בלי קטימה', pk <= -0.9)]:
         if not ok: fails.append(name)

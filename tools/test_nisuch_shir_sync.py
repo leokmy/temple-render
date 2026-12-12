@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # בדיקות יחידה ל-nisuch_shir_sync.py (T-1072, הממציא, תחנה 1). הרצה: python3 -I tools/test_nisuch_shir_sync.py
 # רץ בלי scipy, בלי ffmpeg ובלי bpy. ציר זמן סינתטי תקין + בקרות שליליות (כל אחת מכשילה רק את הבדיקה שלה),
-# ובסוף – הנתונים האמיתיים: סדר המשנה (N1–N8, N12) חייב לעבור; N9–N11 מדווחות ולא נאכפות כאן (ראה T-1102).
+# ובסוף – הנתונים האמיתיים: סדר המשנה (N1–N8, N12) חייב לעבור; מאז T-1102 / T-1114 (תחנה 2) גם N9–N11 נאכפות:
+# תקיעה אחת לכל פרק (תמיד ז,ג), צלצל אחד (רמב"ם כלי המקדש ג,ד), והשירה על הפרקים.
 import os, sys, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nisuch_shir_sync as N
@@ -144,13 +145,59 @@ def f_n11(by, cues, film):
     film['prakim']['list'][0]['t1'] -= 0.8; film['subtitles']['cues'][0]['t1'] -= 0.8
 case('N11: פרק בקובץ הסרט שאינו על השירה', mod(f_n11, True), ['N11'])
 
+# --- T-1102: מיקס מונע-רמזים – הצלצל והתקיעות מן הרמזים, השיר בלי צלצל ובלי תקיעות, וחלונות השירה מקובץ הסרט ---
+def good_ext():
+    cues, film = good(); cues = copy.deepcopy(cues); film = copy.deepcopy(film); by = {c['id']: c for c in cues}
+    by['S25_tziltzal']['sfx'] = 'tziltzal'; by['S25_chatzotzrot_trt']['sfx'] = 'chatzotzrot'
+    for k in (1, 2, 3): by['S26_tekiot_prakim#%d' % k]['sfx'] = 'tekia'
+    by['S26_shir'].update(sfx='shir_halviim', sfx_args=dict(plan='film', tekiot=False, tziltzal=False))
+    return cues, film
+
+def mod_ext(fn):
+    cues, film = good_ext(); by = {c['id']: c for c in cues}; fn(by, cues, film); return fails(cues, film)
+
+ce, fe = good_ext(); re_ = st(N.compute(ce, fe, MODS))
+case('מונע-רמזים: אין FAIL ואין WARN', [k for k, v in re_.items() if v in ('FAIL', 'WARN')], [])
+case('מונע-רמזים: N9, N10, N11 נבדקות ועוברות', (re_['N9'], re_['N10'], re_['N11']), ('PASS', 'PASS', 'PASS'))
+ev = N.heard(ce, MODS, fe)
+case('heard מונע-רמזים: השיר אינו משמיע צלצל ותקיעה; צלצל אחד ושלוש תקיעות פרקים מן הרמזים',
+     (sum(e['kind'] in ('tziltzal', 'tekia') and e['cue'] == 'S26_shir' for e in ev), sum(e['kind'] == 'tziltzal' for e in ev),
+      sum(e['kind'] == 'tekia' and e['cue'].startswith('S26_tekiot') for e in ev)), (0, 1, 3))
+kw = N.shir_kwargs({c['id']: c for c in ce}['S26_shir'], ce, fe)
+case('plan מקובץ הסרט: (תחילת תקיעה, סוף תקיעה, סוף פרק) יחסית לתחילת רמז השיר', kw['plan'], [(-0.9, 0.0, 2.2), (2.2, 3.1, 5.3), (5.3, 6.2, 8.0)])
+
+def f_e9(by, cues, film): del by['S26_shir']['sfx_args']['tekiot']
+case('N9: תקיעות גם בתוך השיר וגם ברמזים – נדחה (התקיעה שבקול הייתה מתחילה לפני הרמז)', mod_ext(f_e9), ['N9'])
+
+def f_e10(by, cues, film): del by['S26_shir']['sfx_args']['tziltzal']
+case('צלצל גם בתוך השיר וגם ברמז – נדחה (FAIL)', mod_ext(f_e10), ['N9'])
+
+def f_e11(by, cues, film): del by['S26_shir']['sfx_args']['plan']
+case('N11: בלי plan – השירה אינה על הפרקים', mod_ext(f_e11), ['N11'])
+
+def f_e9b(by, cues, film):
+    for k in (1, 2, 3): by['S26_tekiot_prakim#%d' % k].update(instrument=None, kind='סימון'); del by['S26_tekiot_prakim#%d' % k]['sfx']
+case('N9: התקיעות הוצאו מן השיר ואין להן רמז שמשמיע – אפס תקיעות', mod_ext(f_e9b), ['N9'])
+
+def f_e10b(by, cues, film): by['S25_tziltzal'].update(instrument=None, kind='סימון'); del by['S25_tziltzal']['sfx']
+case('N10: הצלצל הוצא מן השיר ואין לו רמז שמשמיע – אפס הקשות', mod_ext(f_e10b), ['N10'])
+
+for bad_plan, why in (([(0.0, 0.9, 0.5)], 'סוף פרק לפני סוף התקיעה'), ([(0.0, 0.9, 3.0), (2.5, 3.4, 6.0)], 'תקיעה לפני סוף הפרק הקודם'), ([(0.0, 0.9, 1.5)], 'פרק קצר מדי')):
+    try: S.timeline(plan=bad_plan); got = 'אין שגיאה'
+    except ValueError: got = 'ValueError'
+    case('plan שגוי (%s) נדחה' % why, got, 'ValueError')
+case('הציר הישן לא השתנה (span=9, בלי plan)', (S.timeline(9.0)['tziltzal'], S.timeline(9.0)['tekia1'], S.timeline(9.0)['shir1'], S.timeline(9.0)['end']),
+     (0.0, (0.25, 0.8333), (0.9533, 3.0667), 9.0))
+
 case('_clusters', [len(c) for c in N._clusters([1.0, 1.1, 2.0, 5.0, 5.25])], [2, 1, 2])
 case('ייבוא בלי scipy לא משאיר מודול מדומה', all(type(sys.modules.get(m)).__name__ != 'MagicMock' for m in ('scipy', 'scipy.signal')), True)
 
 # --- הנתונים האמיתיים ---
 real = st(N.run())
 case('אמיתי: סדר המשנה והרמב"ם (N1–N8, N12) – אין FAIL', [k for k in ('N0', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N12') if real.get(k) == 'FAIL'], [])
-print('INFO אמיתי: N9=%s N10=%s N11=%s N6b=%s (מדווח, לא נאכף כאן – T-1102, T-1103)' % (real.get('N9'), real.get('N10'), real.get('N11'), real.get('N6b')))
+case('אמיתי (T-1102 / T-1114): תקיעה אחת לכל פרק, צלצל אחד, השירה על הפרקים – N9, N10, N11 עוברות',
+     (real.get('N9'), real.get('N10'), real.get('N11')), ('PASS', 'PASS', 'PASS'))
+print('INFO אמיתי: N6b=%s (WARN – מדווח, לא נאכף כאן – T-1103)' % real.get('N6b'))
 
 print('%d/%d' % (OK, OK + FAIL))
 sys.exit(1 if FAIL else 0)

@@ -91,6 +91,39 @@ for kw, h in NEG:
 out, meta = S.mix(M, 3.0, shot_end=12.5, chalil=True); r = S.checks(M, out, meta, shot=(2.65, 12.5), day='sukkot')
 case('חליל בחג הסוכות ("ובשמונת ימי החג", ערכין ב,ג) – מותר', not any(f.startswith('H6') for f in r['fails']), r['fails'])
 
+# ========== T-1102 / T-1114 (תחנה 2): תקיעה אחת לכל פרק וצלצל אחד – מיקס מונע-רמזים ==========
+# מקור: תמיד ז,ג ("על כל פרק, תקיעה"; "והקיש בן ארזא בצלצל"); רמב"ם כלי המקדש ג,ד ("והצלצל אחד בלבד"); רמב"ם תמידין ומוספין ו,ז.
+PLAN = [(-0.9, 0.0, 2.2), (2.2, 3.1, 5.3), (5.3, 6.2, 8.0)]       # כמו data/shir_shel_yom_film.json יחסית ל-S26_shir.t0
+T = S.timeline(plan=PLAN, tekiot=False, tziltzal=False)
+case('plan חיצוני: אין מפתח צלצל ואין tekia_k; השירה בתוך כל פרק, אחרי התקיעה שלו',
+     'tziltzal' not in T and not any(k.startswith('tekia') for k in T) and T['prakim'] == 3 and
+     all(PLAN[k - 1][1] <= T['shir%d' % k][0] and T['shir%d' % k][1] <= PLAN[k - 1][2] for k in (1, 2, 3)), T)
+out, meta = S.mix(M, 4.0, plan=PLAN, tekiot=False, tziltzal=False); r = S.checks(M, out, meta, shot=(3.0, 13.0))
+case('מונע-רמזים: כל הבדיקות PASS', not r['fails'], r['fails'])
+case('מונע-רמזים: בקול השיר אין צלצל ואין חצוצרה (מסווג מן הקול); 12 קולות, 9 כנורות, 2 נבלים',
+     r['classified'] == {'kol': 12, 'kinor': 9, 'nevel': 2}, r['classified'])
+case('H14: הלויים שותקים בזמן התקיעה (≤ −30 dB)', r['H14_silent_in_tekia_db'] <= -30, r['H14_silent_in_tekia_db'])
+hname = lambda r: [f.split(' ')[0] for f in r['fails']]
+extra, _ = C.synth_dry('T', 0.9, seed=9, n_tr=1); n_ = len(meta['stems']['kol'][0]); tr = np.zeros(n_); tr[int(2.2 * SR):int(2.2 * SR) + len(extra[0])] = extra[0] * 0.7
+meta['stems']['chatzotzra'].append(tr); r = S.checks(M, out, meta, shot=(3.0, 13.0)); meta['stems']['chatzotzra'].pop()
+case('בקרה: חצוצרה בתוך קול השיר כשהתקיעה באה מן הרמז → H7 נכשל (ורק הוא) – תקיעה כפולה', hname(r) == ['H7'], r['fails'])
+cy = np.zeros(n_); c_ = S.synth_tziltzal(seed=4); cy[:min(n_, len(c_))] = c_[:n_]
+meta['stems']['tziltzal'].append(cy); r = S.checks(M, out, meta, shot=(3.0, 13.0)); meta['stems']['tziltzal'].pop()
+case('בקרה: צלצל בתוך קול השיר כשהצלצל בא מן הרמז → H5 נכשל (ורק הוא) – צלצל כפול', hname(r) == ['H5'], r['fails'])
+out, meta = S.mix(M, 4.0, plan=PLAN, tekiot=False, tziltzal=False, sing_in_tekia=True); r = S.checks(M, out, meta, shot=(3.0, 13.0))
+case('בקרה: לוי ששר בזמן התקיעה → H14 נכשל (ורק הוא)', hname(r) == ['H14'], (r['fails'], r.get('H14_silent_in_tekia_db')))
+out, meta = S.mix(M, 4.0, plan=[(0.25, 0.95, 3.2), (3.2, 3.9, 6.1), (6.1, 6.8, 9.0)]); r = S.checks(M, out, meta, shot=(3.65, 13.5))
+case('plan עצמאי (צלצל ותקיעות בתוך הקול, בזמנים נתונים): H1–H13 PASS, צלצל אחד ושתי חצוצרות',
+     not r['fails'] and r['classified'].get('tziltzal') == 1 and r['classified'].get('chatzotzra') == 2, (r['fails'], r['classified']))
+# הצלצל כקול עצמאי – הקשה אחת
+cs = [(S.count_strikes(S.synth_tziltzal(seed=sd)), S.count_strikes(S.synth_tziltzal(seed=sd, n_strikes=2)), S.count_strikes(S.synth_tziltzal(seed=sd, n_strikes=3))) for sd in (1, 2, 3, 4, 5)]
+case('count_strikes: הקשה אחת נספרת 1, שתיים – 2, שלוש – 3 (5 זרעים)', cs == [(1, 2, 3)] * 5, cs)
+out, meta = S.mix_tziltzal(M, 4.0); r = S.checks_tziltzal(M, out, meta, shot=(3.65, 5.5))
+case('tziltzal: Z1–Z5 PASS – הקשה אחת, מסווג צלצל', not r['fails'] and r['Z1_strikes'] == 1, r)
+out, meta = S.mix_tziltzal(M, 4.0, n_strikes=2); r = S.checks_tziltzal(M, out, meta, shot=(3.65, 5.5))
+case('בקרה: שתי הקשות → Z1 נכשל (ורק הוא)', hname(r) == ['Z1'], r['fails'])
+case('sfx_library: tziltzal רשום עם מקור (רמב"ם כלי המקדש ג,ד)', 'tziltzal' in L.SFX and 'tziltzal' in L.MIX and 'כלי המקדש ג,ד' in L.SOURCES['tziltzal'] and L.allowed('tziltzal')[0])
+
 # ========== הספרייה, יריחו ורמזים ==========
 case('sfx_library: shir_halviim, chatzotzrot, tekia רשומים עם מקור', all(k in L.SFX and k in L.MIX and 'תמיד ז,ג' in L.SOURCES[k] for k in ('shir_halviim', 'chatzotzrot', 'tekia')))
 case('allowed: חצוצרות ושיר מותרים בחול; שופר וחליל לא', L.allowed('chatzotzrot')[0] and L.allowed('shir_halviim')[0] and not L.allowed('shofar')[0] and not L.allowed('chalil')[0])

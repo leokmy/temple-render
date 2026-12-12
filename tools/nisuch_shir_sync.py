@@ -30,6 +30,10 @@
 #   N11 חלונות השירה שבתוך shir_halviim תואמים לפרקים שבקובץ הסרט (±0.3 ש') – אחרת הכתוביות אינן על השירה.
 #   N12 יום חול: אין חליל ואין שופר ברמזי S25/S26.
 #
+# T-1102 / T-1114 (תחנה 2): מקור אחד לכל קול. ברמז S26_shir – "sfx_args": {"plan": "film", "tekiot": false, "tziltzal": false}:
+#   השיר אינו משמיע צלצל ותקיעות (הם באים מ-S25_tziltzal, sfx "tziltzal", ומ-S26_tekiot_prakim, sfx "tekia"), וחלונות השירה
+#   נלקחים מפרקי data/shir_shel_yom_film.json (sfx_shir.plan_from_film). בלי sfx_args – הקול העצמאי (צלצל ותקיעות בתוכו).
+#
 # שימוש: python3 -I tools/nisuch_shir_sync.py [--cues data/sound_map_cues.json] [--film data/shir_shel_yom_film.json] [--json out.json]
 # קוד יציאה 1 אם יש FAIL.
 import os, sys, json
@@ -64,7 +68,19 @@ def _sfx_modules():
         return sfx_shir, sfx_chatzotzrot
 
 
-def heard(cues, mods=None):
+def shir_kwargs(c, cues, film):
+    """הפרמטרים ש-sfx_shir.timeline / mix מקבלים עבור רמז השיר, לפי "sfx_args" שלו (T-1102). plan: "film" – מקובץ הסרט."""
+    a = dict(c.get('sfx_args') or {}); kw = dict(tekiot=bool(a.get('tekiot', True)), tziltzal=bool(a.get('tziltzal', True)))
+    if a.get('plan') == 'film':
+        if film is None: raise ValueError('%s: plan "film" בלי קובץ סרט' % c['id'])
+        import sfx_shir
+        kw['plan'] = sfx_shir.plan_from_film(film, cues, float(c['t0']))
+    elif a.get('plan'):
+        kw['plan'] = [tuple(p) for p in a['plan']]
+    return kw
+
+
+def heard(cues, mods=None, film=None):
     """מה נשמע כשכל רמז מיושם לפי ה-sfx שלו (או, בלי sfx, לפי הכלי שברמז): רשימת (זמן, סוג, מזהה הרמז).
     סוגים: 'tekia' (אות חצוצרות אחת), 'terua', 'tziltzal', 'shir' (חלון שירה: זמן = תחילתו, ועוד שדה סוף)."""
     S, C = mods or _sfx_modules()
@@ -72,17 +88,18 @@ def heard(cues, mods=None):
     for c in cues:
         t0, t1, k = float(c['t0']), float(c['t1']), c.get('sfx')
         if k == 'shir_halviim':
-            T = S.timeline(span=max(t1 - t0, 0.1))
-            ev.append(dict(t=t0 + T['tziltzal'], kind='tziltzal', cue=c['id']))
+            kw = shir_kwargs(c, cues, film)
+            T = S.timeline(span=max(t1 - t0, 0.1), **kw)
+            if 'tziltzal' in T: ev.append(dict(t=t0 + T['tziltzal'], kind='tziltzal', cue=c['id']))
             for p in range(1, T['prakim'] + 1):
-                ev.append(dict(t=t0 + T['tekia%d' % p][0], kind='tekia', cue=c['id'], perek=p))
+                if 'tekia%d' % p in T: ev.append(dict(t=t0 + T['tekia%d' % p][0], kind='tekia', cue=c['id'], perek=p))
                 ev.append(dict(t=t0 + T['shir%d' % p][0], t1=t0 + T['shir%d' % p][1], kind='shir', cue=c['id'], perek=p))
         elif k in ('tekia', 'chatzotzrot'):
             T = C.timeline('T' if k == 'tekia' else 'TRT', tekia=min(0.9, max(0.45, (t1 - t0 - 0.28) / 3)) if k == 'chatzotzrot' else 0.9)
             for name, v in T.items():
                 if name == 'end': continue
                 ev.append(dict(t=t0 + v[0], kind='tekia' if name.startswith('tekia') else 'terua', cue=c['id']))
-        elif c.get('instrument') == 'צלצל':
+        elif k == 'tziltzal' or c.get('instrument') == 'צלצל':
             ev.append(dict(t=t0, kind='tziltzal', cue=c['id']))
         elif c.get('instrument') == 'חצוצרה':
             ev.append(dict(t=t0, kind='tekia', cue=c['id']))
@@ -118,7 +135,10 @@ def compute(cues, film=None, mods=None, day='chol'):
     add('N3', shir['t0'] >= tzi['t0'] - 1e-6, 'הצלצל %.2f, השיר %.2f' % (tzi['t0'], shir['t0']))
     early = [c['id'] for c in cues if (c.get('instrument') in SHIR_INSTR or c.get('sfx') == 'shir_halviim') and c['t0'] < tzi['t0'] - 1e-6]
     add('N4', not early, 'שיר לפני הצלצל: ' + ', '.join(early) if early else 'אין שיר או כלי שיר לפני הצלצל')
-    ev = heard(cues, mods)
+    try:
+        ev = heard(cues, mods, film)
+    except (ValueError, KeyError) as e:      # sfx_args שאי אפשר לממש (למשל תקיעה בתוך קול השיר שמתחילה לפני תחילת הרמז)
+        add('N9', False, 'sfx_args של רמז השיר אינם ישימים: %s' % e); return res
     # תחילת השירה בפה: ברמז עם sfx shir_halviim – חלון השירה הראשון שבתוך הקול (הרמז עצמו כולל גם את הצלצל והתקיעה)
     sing0 = min([e['t'] for e in ev if e['kind'] == 'shir' and e['cue'] == SHIR] or [shir['t0']])
     add('N5', len(teks) == 3, '%d תקיעות פרקים (צריך 3)' % len(teks))
