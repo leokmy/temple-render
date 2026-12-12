@@ -131,7 +131,12 @@ w('queue/new_tasks_12-12_station4_z.md', '''# תחנה 4
 os.makedirs(os.path.join(TMP, 'tools')); os.makedirs(os.path.join(TMP, 'docs'))
 w('tools/new_tool.py', '# כלי חדש\n'); w('tools/night_report.py', '# T-9: דוח לילה\n')
 w('docs/report.md', 'דוח: T-42 בוצעה – דוח הלשון נכתב. T-12 הושלמה.\n')
+# T-1227 (תחנה 6): תמונת מצב של התור מחוץ ל-queue/ (ושם הכלי עצמו) אינה ראיה – המשימה מופיעה שם דווקא כי היא פתוחה
+os.makedirs(os.path.join(TMP, 'work', 'out', 't1102'))
+w('work/out/t1102/OPEN.md', '- **T-43** [תחנה] דבר שאין לו שום ראיה\n'); w('work/out/t1102/open.json', '{"open": ["T-43", "T-41"]}\n')
+w('tools/queue_audit.py', '# דוגמה: T-43\n'); w('tools/test_queue_audit.py', '# דוגמה: T-43, T-41\n')
 a5 = Q.audit(TMP); op5 = {t['n']: t for t in a5['open_tasks']}
+case('T-1227: אזכור רק בתמונת מצב של התור (work/out/.../OPEN.md, open.json) או בכלי הביקורת עצמו – אינו ראיה', (op5[43]['likely'], op5[41]['likely']), ([], []))
 case('T-40: הקובץ שהמשימה ביקשה קיים – כנראה נסגרה', op5[40]['likely'], ['הקובץ קיים: tools/new_tool.py'])
 case('T-41: הקובץ לא קיים – פתוחה בלי ראיה', op5[41]['likely'], [])
 case('T-42: אזכור בדוח docs/ – כנראה נסגרה', op5[42]['likely'], ['נזכרת ב-docs/report.md'])

@@ -116,6 +116,10 @@ def commit_numbers(root):
 
 TEXT_EXT = ('.py', '.json', '.md', '.sh', '.txt', '.js', '.html', '.yml', '.yaml', '.csv', '.srt')
 SKIP_DIRS = {'.git', 'queue', '.locks', 'node_modules', '__pycache__'}
+# T-1227 (הממציא, תחנה 6): קבצים שאזכור בהם אינו ראיה לביצוע – תמונות מצב של התור עצמו (OPEN.md / open.json / queue_audit.json
+# שנשמרו מחוץ ל-queue/, למשל work/out/t1102/OPEN.md – שם המשימה מופיעה דווקא כי היא *פתוחה*), והכלי הזה ובדיקותיו (מספרים כדוגמאות).
+# נמצא בתחנה 6: T-1035, T-1043, T-1046, T-1075, T-1108 סומנו "כנראה נסגרה" רק בגלל תמונת מצב כזאת, ולא בוצעו.
+NOT_EVIDENCE = {'OPEN.md', 'open.json', 'queue_audit.json', 'queue_audit.py', 'test_queue_audit.py'}
 PATH_RE = re.compile(r'(?<![\w/.-])((?:tools|data|shots|entries|player|assets|docs|work|models)/[\w./-]*\w\.\w{1,5}|[\w-]+\.(?:py|sh|json|md|js|html|mp4|wav|glb|srt))(?![\w/-])')
 
 
@@ -125,7 +129,7 @@ def mentions_outside_queue(root):
     for dp, dns, fns in os.walk(root):
         dns[:] = sorted(d for d in dns if d not in SKIP_DIRS)
         for fn in sorted(fns):
-            if not fn.endswith(TEXT_EXT): continue
+            if not fn.endswith(TEXT_EXT) or fn in NOT_EVIDENCE: continue
             p = os.path.join(dp, fn)
             try:
                 if os.path.getsize(p) > 2 * 1024 * 1024: continue
