@@ -1,0 +1,138 @@
+{
+ "tool": "film_inserts",
+ "task": "T-1119",
+ "by": "סוכן ה – במאי התמונות (תחנה 3, 12.12.2026)",
+ "title": "שוטי ביניים ממודל v76 ברצף הסרט \"תמיד של שחר\"",
+ "plan": "data/tamid_film_plan.json",
+ "cues": "data/sound_map_cues.json",
+ "method": "שוט ביניים (cutaway) מעל שוט קיים בתכנית: התמונה מוחלפת בחלון [at, at+dur], הזמנים, הקריינות והקול אינם זזים. אין שינוי ב-data/tamid_film_plan.json.",
+ "frames_run": "48581861964",
+ "frames_branch": "frames/48581861964",
+ "model": "v76",
+ "qa_passed": [
+  "V76_pishpash_a",
+  "V76_pishpash_b",
+  "V76_pishpash_c",
+  "V76_pishpash_bartenura_b",
+  "V76_shulchan_chalavim_a",
+  "V76_shulchan_chalavim_c",
+  "V76_shulchan_chalavim_wide"
+ ],
+ "qa_failed": [
+  "V76_shulchan_chalavim_b",
+  "V76_lechem_a2_e15",
+  "V76_lechem_a2_e25",
+  "V76_lechem_a_e20",
+  "V76_lechem_a_e30"
+ ],
+ "not_for_use": {
+  "V75_pishpash_a": "הוחלף ב-V76_pishpash_a – ב-v75 נראה החור שבכותל, שאינו כרמב\"ם (פיה\"מ תמיד ג,ו)",
+  "V75_pishpash_b": "הוחלף ב-V76_pishpash_b – כנ\"ל",
+  "V75_pishpash_c": "הוחלף ב-V76_pishpash_c – כנ\"ל",
+  "V76_pishpash_bartenura_b": "החור שבכותל – דעת הברטנורא ותפארת ישראל (תמיד ג,ו), לא כרמב\"ם; לא ברצף הסרט, רק בסיור בסימון הדעה",
+  "V76_shulchan_chalavim_b": "נכשל ב-visual_qa בחווה (פריים שחור)"
+ },
+ "inserts": [
+  {
+   "id": "I11_pishpash_a",
+   "frame": "V76_pishpash_a",
+   "replaces": "V75_pishpash_a",
+   "over_shot": "TF_11_shaar_heichal_a",
+   "station_n": 11,
+   "at": 78.5,
+   "dur": 2.9,
+   "title": "הפשפש הצפוני – שני מנעולים",
+   "refs": [
+    "תמיד ג,ו",
+    "תמיד ג,ז"
+   ],
+   "line": "בא אל הפשפש הצפוני שבצד השער הגדול; שני מנעולים לו, אחד למטה ואחד כנגד היד.",
+   "source": "תמיד ג,ו–ז; פירוש המשניות לרמב\"ם תמיד ג,ו (שני מנעולים, בלי חור בכותל)",
+   "move": "dolly_in",
+   "amp": 0.08
+  },
+  {
+   "id": "I11_pishpash_c",
+   "frame": "V76_pishpash_c",
+   "replaces": "V75_pishpash_c",
+   "over_shot": "TF_11_shaar_heichal_a",
+   "station_n": 11,
+   "at": 81.4,
+   "dur": 2.9,
+   "title": "פתח את הפשפש – נכנס לתא",
+   "refs": [
+    "תמיד ג,ז"
+   ],
+   "line": "נוטל את המפתח ופותח את הפשפש, נכנס לתא ומן התא אל ההיכל.",
+   "source": "תמיד ג,ז; פירוש המשניות לרמב\"ם תמיד ג,ו",
+   "move": "dolly_in",
+   "amp": 0.08
+  },
+  {
+   "id": "I25_shulchan_wide",
+   "frame": "V76_shulchan_chalavim_wide",
+   "over_shot": "TF_25_nesachim_a",
+   "station_n": 25,
+   "at": 167.97,
+   "dur": 1.1,
+   "sound_cue": "S25_chatzotzrot_trt",
+   "title": "שני כהנים על שלחן החלבים",
+   "refs": [
+    "תמיד ז,ג",
+    "שקלים ו,ד"
+   ],
+   "line": "שני כהנים עומדים על שלחן השיש שבמערב הכבש, ושתי חצוצרות של כסף בידם.",
+   "source": "תמיד ז,ג; פירוש המשניות לרמב\"ם שם; שקלים ו,ד",
+   "move": "dolly_in",
+   "amp": 0.06
+  },
+  {
+   "id": "I25_shulchan_a",
+   "frame": "V76_shulchan_chalavim_a",
+   "over_shot": "TF_25_nesachim_a",
+   "station_n": 25,
+   "at": 169.07,
+   "dur": 1.1,
+   "sound_cue": "S25_chatzotzrot_trt",
+   "title": "תקיעה, תרועה ותקיעה",
+   "refs": [
+    "תמיד ז,ג"
+   ],
+   "line": "תוקעים, מריעים ותוקעים – ורק אחר כך באים ועומדים אצל בן ארזא.",
+   "source": "תמיד ז,ג",
+   "move": "dolly_in",
+   "amp": 0.06
+  }
+ ],
+ "spare": {
+  "V76_pishpash_b": "רזרבה לתחנה 11 (שחר; מחליף את V75_pishpash_b)",
+  "V76_shulchan_chalavim_c": "רזרבה לתחנה 25"
+ },
+ "order": [
+  {
+   "rule": "הפשפש לפני קול השער הגדול",
+   "before_cue": "S11_shaar_gadol",
+   "inserts": [
+    "I11_pishpash_a",
+    "I11_pishpash_c"
+   ],
+   "source": "תמיד ג,ז"
+  },
+  {
+   "rule": "התקיעות שעל שלחן החלבים בתוך חלון הרמז שלהן, לפני הצלצל ולפני השיר",
+   "within_cue": "S25_chatzotzrot_trt",
+   "before_cue": "S25_tziltzal",
+   "before_shot": "TF_26_shir_a",
+   "inserts": [
+    "I25_shulchan_wide",
+    "I25_shulchan_a"
+   ],
+   "source": "תמיד ז,ג"
+  }
+ ],
+ "notes": [
+  "V76_pishpash_a מרונדר באור שחר והשוט שמתחתיו (TF_11) באור בוקר – הבדל גוון; לתיקון צבע בעריכה או לרינדור מחדש (ראו התור).",
+  "המעבר של שני הכהנים מן השלחן אל בן ארזא אינו מוצג – אין עדיין שוט רצף (T-1120).",
+  "הסרט עצמו לא נבנה מחדש בסבב הזה; הקובץ הוא הנחיית עריכה לבנייה הבאה."
+ ]
+}
