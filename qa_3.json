@@ -1,0 +1,21 @@
+[
+ {
+  "file": "TF_05_trumat_hadeshen_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 175.1,
+  "clipped": 1.03,
+  "crushed": 0.45,
+  "std": 56.7,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.0%"
+  ],
+  "ok": true
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "file": "TF_07_maarachot_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 166.7,
+  "clipped": 1.28,
+  "crushed": 0.45,
+  "std": 72.2,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.3%"
+  ],
+  "ok": true
+ }
+]
