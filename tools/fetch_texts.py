@@ -132,7 +132,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-983 (סוכן ג, לילה מה): תוספות מנחות צד,א ("אי אפשר לברר…") – עד עכשיו רק דרך לחם משנה תמידין ומוספין ה,ח
           'Tosafot_on_Menachot',
           # T-1212(א) (סוכן ג, תחנה 5): חידושי הריטב"א ליומא (כב,א; כו,א) – לציטוט ממקורו בערכים payis ו-shnei_gizrei_etzim
-          'Ritva_on_Yoma']
+          'Ritva_on_Yoma',
+          # T-1248 (סוכן ג, תחנה 6): תוספות זבחים (נא,א; נג,ב) – "תן יסוד למזבחה של עולה", מחלוקת רב ושמואל (zrikat_dam_hatamid)
+          'Tosafot_on_Zevachim']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
@@ -200,7 +202,10 @@ def links_titles(base):
             'refs': sorted({str(l.get('ref')) for l in L})[:80]}
 def fetch_talmud(src, b):
     d = {'ref': src, 'dafs': {}, 'versions': []}; miss = 0; n = START.get(b, 2)
-    while miss < 4 and n < 200:
+    # T-1244 (סוכן ג, תחנה 6): במפרש על הבבלי יש רצפי עמודים בלי שום דיבור – עוצרים רק אחרי 12 עמודים ריקים רצופים
+    # (6 דפים), לא אחרי 4; בגמרא עצמה – כמו קודם
+    lim = 12 if '_on_' in src else 4
+    while miss < lim and n < 200:
         for s in 'ab':
             j = get(f'{src}.{n}{s}')
             if not j or not j.get('he'): miss += 1; continue

@@ -143,6 +143,7 @@
   "Tosafot_on_Sukkah",
   "Tosafot_on_Yevamot",
   "Tosafot_on_Yoma",
+  "Tosafot_on_Zevachim",
   "Tur,_Orach_Chayim",
   "Yachin_on_Mishnah_Middot",
   "Yachin_on_Mishnah_Shekalim",
@@ -159,7 +160,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2087,
+  "אומת": 2092,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -167,7 +168,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 452,
+  "אומת": 457,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -183,7 +184,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 667,
+   "אומת": 672,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -31406,6 +31407,76 @@
     "url": "https://www.sefaria.org/Ritva_on_Yoma.25a?lang=he",
     "version": "Chiddushei HaRitva, Berlin, 1860.",
     "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות זבחים נא,ב/quote",
+   "ref": "תוספות זבחים נא,ב",
+   "quote": "תן יסוד למזבח של עולה שכל תחילת מתן דמים שעל מזבח העולה יהיו כנגד היסוד בר מחטאת דכתיב בהדיא קרנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.51b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.51b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות זבחים נא,ב/quote2",
+   "ref": "תוספות זבחים נא,ב",
+   "quote": "דדרשינן מן הפסוק תרתי מילי תחילת דמים ומיתורא דמזבח דרשינן שירים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.51b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.51b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות זבחים נא,ב/quote3",
+   "ref": "תוספות זבחים נא,ב",
+   "quote": "דקודם יש לי להעמיד פשטא דקרא דתחילת מתנות והייתור לשירים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.51b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.51b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות זבחים נד,א/quote",
+   "ref": "תוספות זבחים נד,א",
+   "quote": "אף על גב דלמטה לא הוי רבוע למעלה במקום המערכה הוי רבוע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.54a",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.54a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות זבחים נד,א/quote2",
+   "ref": "תוספות זבחים נד,א",
+   "quote": "ועשו כמין בליטה ועל אותה בליטה היה שופך שירים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.54a",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.54a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
     "kind": "פרשן"
    }
   }
