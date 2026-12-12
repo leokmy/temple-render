@@ -158,37 +158,35 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1994,
+  "אומת": 2029,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
-  "דומה (שינויי נוסח)": 4,
   "זוהר – אומת (מראה מקום תוקן)": 1,
-  "אומת בפרק (מספור הלכה שונה)": 2
+  "אומת בפרק (מספור הלכה שונה)": 2,
+  "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 417,
+  "אומת": 430,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
-  "דומה (שינויי נוסח)": 2,
   "זוהר – אומת (מראה מקום תוקן)": 1
  },
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1334,
+   "אומת": 1368,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
-   "דומה (שינויי נוסח)": 1,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 660,
+   "אומת": 661,
    "אומת (כתיב)": 61,
-   "דומה (שינויי נוסח)": 3,
-   "אומת בפרק (מספור הלכה שונה)": 2
+   "אומת בפרק (מספור הלכה שונה)": 2,
+   "דומה (שינויי נוסח)": 2
   }
  },
  "items": [
@@ -5513,9 +5511,9 @@
    "file": "entries/chatzotzrot.json",
    "path": "chain/8/quote_short",
    "ref": "ר' עובדיה מברטנורא, סוכה ה,ה",
-   "quote": "ושלשה פרקים היו מפסיקים בו, ועל כל פרק ופרק היו הכהנים תוקעים ג' תקיעות",
+   "quote": "ושלשה פרקים היו מפסיקים בו, ועל כל פרק ופרק היו הכהנים תוקעים שלש תקיעות",
    "result": {
-    "status": "דומה (שינויי נוסח)",
+    "status": "אומת",
     "sefaria": "Bartenura_on_Mishnah_Sukkah.5.5",
     "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah.5.5?lang=he",
     "version": "Torat-Emet",
@@ -17986,6 +17984,446 @@
    }
   },
   {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא ו,ה",
+   "quote": "ובער עליה הכהן עצים בבקר בבקר וערך עליה העלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.6.5",
+    "url": "https://www.sefaria.org/Leviticus.6.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ו,ה"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא א,ז",
+   "quote": "ונתנו בני אהרן הכהן אש על המזבח וערכו עצים על האש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.7",
+    "url": "https://www.sefaria.org/Leviticus.1.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ז"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/2/quote_short",
+   "ref": "יומא ב,ה",
+   "quote": "בין הערבים, באחד עשר, הוא עצמו בתשעה, ושנים בידם שני גזירי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ב,ה"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ב,ג",
+   "quote": "החלו מעלין בגזרין לסדר אש המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.2.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.2.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ב,ג"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/4/quote_short",
+   "ref": "שקלים ו,ו",
+   "quote": "האומר, הרי עלי עצים, לא יפחות משני גזרין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.6.6",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.6.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ו,ו"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/5/quote_short",
+   "ref": "יומא כב,א",
+   "quote": "מי שזכה בתרומת הדשן יזכה בסידור מערכה ובשני גזירי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.22a",
+    "url": "https://www.sefaria.org/Yoma.22a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כב,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא כו,ב",
+   "quote": "מניין לתמיד של בין הערבים שטעון שני גזירי עצים בשני כהנים, שנאמר: וערכו עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26b",
+    "url": "https://www.sefaria.org/Yoma.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא לג,א",
+   "quote": "מערכה שניה של קטורת קודמת לסידור שני גזירי עצים, וסידור שני גזירי עצים קודם לדישון מזבח הפנימי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/8/quote_short",
+   "ref": "יומא לג,א",
+   "quote": "עליה, ולא על חברתה. מכלל דאיתא לחברתה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/9/quote_short",
+   "ref": "יומא לג,א",
+   "quote": "אפילו הכי מכשיר עדיף. מכשיר מאי ניהו — שני גזירי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/10/quote_short",
+   "ref": "יומא כד,ב",
+   "quote": "מר סבר: עבודה תמה היא, ומר סבר: לאו עבודה תמה היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.24b",
+    "url": "https://www.sefaria.org/Yoma.24b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כד,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/11/quote_short",
+   "ref": "יומא כז,ב",
+   "quote": "זר שסידר שני גזירי עצים חייב, הואיל ועבודת יום היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.27b",
+    "url": "https://www.sefaria.org/Yoma.27b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כז,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/12/quote_short",
+   "ref": "ירושלמי יומא ב,א",
+   "quote": "ובלבד שני גיזירי עצים שהכתוב מזהיר עליהן לעבודת כהונה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Yoma.2.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי יומא ב,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/13/quote_short",
+   "ref": "יומא לט,א",
+   "quote": "ולא היו כהנים צריכין להביא עצים למערכה, חוץ משני גזירי עצים כדי לקיים מצות עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.39a",
+    "url": "https://www.sefaria.org/Yoma.39a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לט,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/14/quote_short",
+   "ref": "זבחים סב,ב",
+   "quote": "גזירין שעשה משה – אורכן אמה, ורוחבן אמה, ועוביין כמחק גודש סאה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.62b",
+    "url": "https://www.sefaria.org/Zevachim.62b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים סב,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/15/quote_short",
+   "ref": "רש\"י יומא כב,א",
+   "quote": "שני בקעיות עצים ארוכים כמדת רוחב המערכה ונותן אותן ממעל עצי המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.22a",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.22a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/16/quote_short",
+   "ref": "רש\"י זבחים סב,ב",
+   "quote": "לתמיד של שחר בכהן אחד ולתמיד של בין הערבים בשני כהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.62b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.62b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/17/quote_short",
+   "ref": "תוספות יומא כו,א",
+   "quote": "שאותם של בוקר היו בכהן הזוכה בתרומת הדשן ושני כהנים זוכין בהן בערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.26a",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.26a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/18/quote_short",
+   "ref": "ברטנורא תמיד ב,ג",
+   "quote": "שני עצים ארכים ומשופין היו נותנים לתוך ארך המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.2.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.2.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/19/quote_short",
+   "ref": "ברטנורא יומא ב,ה",
+   "quote": "שנים בידם שני גזירי עצים להוסיף על עצי מערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/20/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם יומא ב,ה",
+   "quote": "ובאה הקבלה כי זה נאמר בתמיד של בין הערבים כי בשל שחר כבר נאמר בו בפירוש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/21/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ב,ג",
+   "quote": "אף על פי שהאש היה יורד מן השמים מצוה להביא מן ההדיוט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.2.3",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.2.3?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/22/quote_short",
+   "ref": "תמידין ומוספין ב,ב",
+   "quote": "וכן מצוה להעלות שני גזרים של עץ עם תמיד של שחר יותר על עצי המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ב,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/23/quote_short",
+   "ref": "תמידין ומוספין ב,ב",
+   "quote": "וכן מוסיפין שני גזרים עם תמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ב,ב"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/24/quote_short",
+   "ref": "תמידין ומוספין ב,ג",
+   "quote": "שני גזרים של בין הערבים מעלין אותן שני כהנים. כל אחד ואחד בעץ יחידי בידו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ב,ג"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/25/quote_short",
+   "ref": "תמידין ומוספין ד,ה",
+   "quote": "והוא מסדר את המערכה. והוא מעלה שני גזרי עצים למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ד,ה"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/26/quote_short",
+   "ref": "תמידין ומוספין ו,א",
+   "quote": "ואחר כך מעלה שני גזרי עצים ומניחן על מערכה גדולה להרבות האש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,א"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/27/quote_short",
+   "ref": "ביאת מקדש ט,ה",
+   "quote": "והמסדר שני גזרי עצים על המערכה הרי הוא כמקטיר איברים וחיב מיתה שהעצים קרבן הוא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Admission_into_the_Sanctuary.9.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Admission_into_the_Sanctuary.9.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "ביאת מקדש ט,ה"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/28/quote_short",
+   "ref": "איסורי מזבח ז,ג",
+   "quote": "והגזרין שעשה משה אמה ארכן ואמה רחבן ועבין כמחק גדיש של סאה וכמותן עושין לדורות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.7.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.7.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "איסורי מזבח ז,ג"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/29/quote_short",
+   "ref": "כסף משנה תמידין ומוספין ד,ה",
+   "quote": "אחר שסידר המערכה והדלקה נותן לרוחב המערכה שני עצים ארוכים ארכן לרוחב המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.5",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.5?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/30/quote_short",
+   "ref": "כסף משנה תמידין ומוספין ד,ח",
+   "quote": "שמי שזכה בהם בבקר אומר בערב לחבירו זכה עמי בעץ שני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/31/quote_short",
+   "ref": "לחם משנה תמידין ומוספין ב,ב",
+   "quote": "דהאי קרא לא אתי לסדור מערכה הגדולה אלא לסדור שני גזרי עצים של המערכה הגדולה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.2?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/32/quote_short",
+   "ref": "תפארת ישראל (יכין), יומא ב,ה",
+   "quote": "אבל ב' גזירין שבבוקר הזוכה בתרומת הדשן מעלן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/shnei_haseflim.json",
    "path": "chain/0/quote_short",
    "ref": "סוכה ד,ט",
@@ -22689,9 +23127,9 @@
    "file": "data/lashon_verified.json",
    "path": "refs/ברכות ד,א (כו,א)/quote2",
    "ref": "ברכות ד,א (כו,א)",
-   "quote": "(ברטנורא) \"שכן תמיד של שחר קרב עד חצות לרבנן, ולר׳ יהודה אינו קרב אלא עד ארבע שעות ביום\"",
+   "quote": "(ברטנורא) \"שכן תמיד של שחר קרב עד חצות לרבנן, ולרבי יהודה אינו קרב אלא עד ארבע שעות ביום\"",
    "result": {
-    "status": "דומה (שינויי נוסח)",
+    "status": "אומת",
     "sefaria": "Bartenura_on_Mishnah_Berakhot.4.1",
     "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Berakhot.4.1?lang=he",
     "version": "Torat-Emet",
