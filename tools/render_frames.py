@@ -333,8 +333,8 @@ for sh in mine:
         _ng = [o for o in bpy.data.objects if o.name.startswith('neger_v75') and o.hide_render and o not in shown]
         for o in _ng: o.hide_render = False
         shown += _ng
-    # T-1111 (סוכן א, תחנה 2): החור שבכותל אצל הפשפש הצפוני הוא דעת הברטנורא בלבד (בפיה"מ לרמב"ם תמיד ג,ו אין חור) ומוסתר במודל;
-    # "chor_bartenura": true מציג אותו לשוט הזה בלבד – שוט כזה חייב להיות מסומן "דעת הברטנורא" בכל מקום שהוא מוצג.
+    # T-1111 (סוכן א, תחנה 2): החור שבכותל אצל הפשפש הצפוני הוא דעת הברטנורא ותפארת ישראל (T-1151; בפיה"מ לרמב"ם תמיד ג,ו אין חור) ומוסתר במודל;
+    # "chor_bartenura": true מציג אותו לשוט הזה בלבד – שוט כזה חייב להיות מסומן "ברטנורא ותפארת ישראל; לפיה"מ לרמב"ם אין חור" בכל מקום שהוא מוצג.
     if sh.get('chor_bartenura'):
         _cb = [o for o in bpy.data.objects if o.name.startswith('pishpash_N_chor_bartenura') and o.hide_render and o not in shown]
         for o in _cb: o.hide_render = False
