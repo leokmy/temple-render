@@ -24,18 +24,45 @@ _S2M_WRAP = ("import sys; sys.path.insert(0, %r); import still_to_motion as S; _
 
 _LTR = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9.\-/:]*[A-Za-z0-9])?')
 
+# T-1139 (הממציא, תחנה 3, 12.12.2026): בלי libraqm (Pillow ב-Windows) אסור להעביר ל-Pillow direction / features – הוא זורק
+# KeyError. הכותרת ממילא מצוירת אות-אות מימין לשמאל (כל אות מונחת משמאל לקודמתה, ריווח 0.2), ולכן בלי raqm מציירים כל אות
+# בפריסה הבסיסית: לאות עברית בודדת אין כיוון ואין kerning, והתוצאה זהה. סימני ניקוד/טעמים (אם יהיו) נצמדים לאות שלפניהם
+# ואינם מקבלים ריווח. העיצוב לא משתנה: BA Vilna, ריווח 0.2 מגודל הגופן. עם raqm – הקוד הישן בדיוק.
+try:
+    from PIL import features as _pil_features
+    RAQM = bool(_pil_features.check('raqm'))
+except Exception:
+    RAQM = False
+_MARK = re.compile(r'[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]')
+
+
+def _kw(rtl=False):
+    """הפרמטרים ש-Pillow מקבל רק עם libraqm."""
+    if not RAQM: return {}
+    return dict(direction='rtl', features=['-kern']) if rtl else dict(features=['-kern'])
+
 
 def _runs(t):
     """T-493 (לילה כה): פירוק לרצפים – עברית תו-תו מימין לשמאל, ורצף לטיני/ספרות (GPT, T-460, 3.5) נשמר בסדר שמאל-לימין.
     בלי זה "GPT" צויר הפוך ("TPG") – כי כל תו הונח משמאל לקודמו."""
     out, i = [], 0
     for m in _LTR.finditer(t):
-        out += [(ch, False) for ch in t[i:m.start()]]; out.append((m.group(0), True)); i = m.end()
-    return out + [(ch, False) for ch in t[i:]]
+        out += _heb(t[i:m.start()]); out.append((m.group(0), True)); i = m.end()
+    return out + _heb(t[i:])
+
+
+def _heb(seg):
+    """קטע עברי לרשימת (אות, False). בלי raqm – סימן ניקוד נצמד לאות שלפניו (יחידה אחת, בלי ריווח ביניהם)."""
+    if RAQM: return [(ch, False) for ch in seg]
+    out = []
+    for ch in seg:
+        if out and _MARK.match(ch): out[-1] = (out[-1][0] + ch, False)
+        else: out.append((ch, False))
+    return out
 
 
 def _run_w(d, s, f, trk):
-    return sum(d.textlength(ch, font=f, features=['-kern']) for ch in s) + trk * (len(s) - 1)
+    return sum(d.textlength(ch, font=f, **_kw()) for ch in s) + trk * (len(s) - 1)
 
 
 def _track(d, t, f, x, y, fill, shadow=None):
@@ -45,18 +72,18 @@ def _track(d, t, f, x, y, fill, shadow=None):
             x -= _run_w(d, s, f, trk); xx = x
             for ch in s:
                 if shadow is not None: shadow.text((xx + 2, y + 2), ch, font=f, fill=(0, 0, 0, 190))
-                d.text((xx, y), ch, font=f, fill=fill); xx += d.textlength(ch, font=f, features=['-kern']) + trk
+                d.text((xx, y), ch, font=f, fill=fill); xx += d.textlength(ch, font=f, **_kw()) + trk
         else:
-            x -= d.textlength(s, font=f, direction='rtl', features=['-kern'])
-            if shadow is not None: shadow.text((x + 2, y + 2), s, font=f, fill=(0, 0, 0, 190))
-            d.text((x, y), s, font=f, fill=fill)
+            x -= d.textlength(s, font=f, **_kw(True))
+            if shadow is not None: shadow.text((x + 2, y + 2), s, font=f, fill=(0, 0, 0, 190), **_kw(True))
+            d.text((x, y), s, font=f, fill=fill, **_kw(True))
         x -= trk
     return x
 
 
 def _width(d, t, f):
     trk = 0.2 * f.size; rs = _runs(t)
-    return sum(_run_w(d, s, f, trk) if l else d.textlength(s, font=f, direction='rtl', features=['-kern']) for s, l in rs) + trk * (len(rs) - 1)
+    return sum(_run_w(d, s, f, trk) if l else d.textlength(s, font=f, **_kw(True)) for s, l in rs) + trk * (len(rs) - 1)
 
 
 TITLE_Y = {'bottom': H - 140, 'top': 56}
