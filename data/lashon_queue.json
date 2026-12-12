@@ -4,20 +4,20 @@
  "for": "סוכן ג – מקורות וקריינות",
  "note": "תור עבודה: כל מראה מקום שמסומן \"לא אומת\" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py --write.",
  "summary": {
-  "occurrences": 35,
-  "sources": 6,
-  "groups": 6,
+  "occurrences": 33,
+  "sources": 4,
+  "groups": 4,
   "no_source": 29,
   "reverify": 0,
-  "sync_warnings": 5,
-  "sync_refs": 5,
-  "open": 5,
+  "sync_warnings": 3,
+  "sync_refs": 3,
+  "open": 3,
   "access_notes": 0,
   "code_strings": 30,
   "fail": 0,
   "status": "WARN",
   "by_kind": {
-   "לשון": 35
+   "לשון": 33
   },
   "by_file": {
    "tools/tamid_film_plan.py": 6,
@@ -30,8 +30,6 @@
    "data/avoda_timeline.json": 1,
    "data/measures.json": 1,
    "data/narration_film_final.json": 1,
-   "entries/batei_hadeshen.json": 1,
-   "entries/ben_gever.json": 1,
    "entries/har_habayit.json": 1,
    "entries/shir_halviim.json": 1,
    "tools/avoda_path.py": 1,
@@ -113,40 +111,6 @@
    "blocking": false,
    "note": "T-348: אין צורך – ערכין ב,ג, ב,ה, ב,ו אומתו בלילה יג (T-342)",
    "priority": 4
-  },
-  {
-   "ref": "רמב\"ם פרה אדומה ה,ד",
-   "group": "רמב\"ם פרה אדומה ה",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/batei_hadeshen.json": 1
-   },
-   "already_verified": true,
-   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
-   "url": "https://www.sefaria.org/Mishneh_Torah,_Red_Heifer.5.4",
-   "blocking": false,
-   "note": null,
-   "priority": 5
-  },
-  {
-   "ref": "שקלים ה,א",
-   "group": "שקלים ה",
-   "count": 1,
-   "kinds": {
-    "לשון": 1
-   },
-   "files": {
-    "entries/ben_gever.json": 1
-   },
-   "already_verified": true,
-   "action": "לסנכרן – אומת ב-lashon_verified; לתקן את הסימון במקומות הרשומים (או לציין איזה חלק לא אומת)",
-   "url": "https://www.sefaria.org/Mishnah_Shekalim.5.1?lang=he",
-   "blocking": false,
-   "note": null,
-   "priority": 6
   }
  ]
 }
