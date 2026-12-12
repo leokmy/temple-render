@@ -158,12 +158,11 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2030,
-  "אומת (כתיב)": 142,
+  "אומת": 2031,
+  "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1,
-  "אומת בפרק (מספור הלכה שונה)": 2,
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
@@ -183,9 +182,8 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 661,
-   "אומת (כתיב)": 61,
-   "אומת בפרק (מספור הלכה שונה)": 2,
+   "אומת": 662,
+   "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
  },
@@ -23400,30 +23398,28 @@
   },
   {
    "file": "data/lashon_verified.json",
-   "path": "refs/רמב\"ם כלי המקדש ז,ה/quote3",
-   "ref": "רמב\"ם כלי המקדש ז,ה",
-   "quote": "תקיעה תרועה ותקיעה",
+   "path": "refs/רמב\"ם כלי המקדש ז,ו/quote",
+   "ref": "רמב\"ם כלי המקדש ז,ו",
+   "quote": "שלוש לפתיחת שער התחתון",
    "result": {
-    "status": "אומת בפרק (מספור הלכה שונה)",
-    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5",
-    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5?lang=he",
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.6?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "רמב\"ם כלי המקדש ז,ה",
-    "found_at": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3"
+    "matched_ref": "רמב\"ם כלי המקדש ז,ו"
    }
   },
   {
    "file": "data/lashon_verified.json",
-   "path": "refs/רמב\"ם כלי המקדש ז,ה/quote6",
-   "ref": "רמב\"ם כלי המקדש ז,ה",
-   "quote": "שלוש לפתיחת שער התחתון",
+   "path": "refs/רמב\"ם כלי המקדש ז,ו/quote2",
+   "ref": "רמב\"ם כלי המקדש ז,ו",
+   "quote": "שלוש לפתיחת שער העליון",
    "result": {
-    "status": "אומת בפרק (מספור הלכה שונה)",
-    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5",
-    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5?lang=he",
+    "status": "אומת (כתיב)",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.6?lang=he",
     "version": "Torat Emet 363",
-    "matched_ref": "רמב\"ם כלי המקדש ז,ה",
-    "found_at": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.6"
+    "matched_ref": "רמב\"ם כלי המקדש ז,ו"
    }
   },
   {
@@ -29848,6 +29844,19 @@
    "path": "refs/רמב\"ם כלי המקדש ז,ג/quote2",
    "ref": "רמב\"ם כלי המקדש ז,ג",
    "quote": "ובכל יום תוקעין במקדש שלש תקיעות לפתיחת השערים תקיעה תרועה ותקיעה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ז,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש ז,ג/quote3",
+   "ref": "רמב\"ם כלי המקדש ז,ג",
+   "quote": "תקיעה תרועה ותקיעה",
    "result": {
     "status": "אומת",
     "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3",
