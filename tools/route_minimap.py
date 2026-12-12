@@ -94,7 +94,20 @@ def bake(blend):
 
 if '--blend' in a: bake(arg('--blend'))
 import numpy as np
-G = np.load(GRID, allow_pickle=False)
+# T-1243 (הממציא, תחנה 6): קובץ האפייה נאפה מן המודל (--blend, bpy) ואינו במאגר. כשהוא חסר או פגום הכלי קרס ב-Traceback
+# ולא כתב report.json לתיקיית ה---out – ומי שקרא את הדוח קיבל FileNotFoundError בלי הסבר. עכשיו: דוח עם R0=FAIL, הודעה ברורה, קוד 3.
+# זו אינה הקלה: בלי קובץ אפייה שום בדיקת מסלול אינה רצה, והדוח אומר זאת במפורש (FAIL, לא PASS ולא דילוג שקט).
+try:
+    G = np.load(GRID, allow_pickle=False); _need = [G[k] for k in ('Z', 'ZT', 'C', 'CUT', 'boxes', 'model')]
+except Exception as e:
+    msg = 'קובץ האפייה %s: %s' % ('חסר' if not os.path.isfile(GRID) else 'אינו קריא (%s)' % type(e).__name__, GRID)
+    how = 'לאפות: python3 -I tools/route_minimap.py --blend <model.blend> (bpy – סוכן א בלבד), או --grid <נתיב ל-grid.npz קיים>'
+    print('FAIL  R0   %s\n           %s\n           בדיקות המסלול R1–R12 לא רצו.' % (msg, how))
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(dict(tool='route_minimap', model=None, timing=TIMING, summary={'FAIL': 1}, not_run='R1–R12',
+                   checks=[dict(id='R0', name='קובץ האפייה של המפה (grid.npz)', status='FAIL', detail=msg + ' – ' + how, source='טכני')]),
+              open(os.path.join(OUT, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sys.exit(3)
 Z, ZT, CMAP, CUT = G['Z'], G['ZT'], G['C'], G['CUT']; BX = json.loads(str(G['boxes'])); MODEL = str(G['model'])
 NY, NX = Z.shape
 def cell(x, y): return int((y - Y0) / STEP), int((x - X0) / STEP)
