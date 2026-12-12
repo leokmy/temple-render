@@ -20,7 +20,9 @@
 # הגבולות נקבעו על תשעת פריימי v78 (ריצה 49018045449) ועל תמונות סינתטיות (tools/test_shot_occlusion_report.py). אין כאן טענה הלכתית.
 #
 # שימוש: python3 -I tools/shot_occlusion_report.py <תיקייה או קובצי jpg/png> [--qa <תיקייה או קובץ json>] [--subject x0,y0,x1,y1]
-#                                                 [--subjects subjects.json] [--out report.json]
+#                                                 [--subjects subjects.json] [--shots shots.json[,shots2.json]] [--out report.json]
+#   --shots (T-1258, תחנה 7): תיבות הנושא נלקחות מן השדה "subject_box" שבקובצי השוטים (ומקובץ ההשלמה data/subject_boxes.json),
+#     דרך tools/shot_subjects.py – בלי קובץ ביניים. --subjects (אם ניתן גם הוא) גובר על --shots לאותו פריים. שדה לא תקין – קוד 2.
 # קוד יציאה: 1 אם יש FAIL, אחרת 0. קלט חסר או לא קריא – FAIL (לא דילוג).
 import os, sys, json, glob
 import numpy as np
@@ -189,7 +191,7 @@ def usage_text():
 
 def main(argv):
     def arg(k, d=None): return argv[argv.index(k) + 1] if k in argv else d
-    opts = ('--qa', '--subject', '--subjects', '--out'); ins = []; i = 0
+    opts = ('--qa', '--subject', '--subjects', '--shots', '--out'); ins = []; i = 0
     if '--help' in argv or '-h' in argv: print(usage_text()); return 0      # T-1272: עזרה – קוד 0, בלי לנתח דבר
     while i < len(argv):
         if argv[i] in opts:
@@ -207,6 +209,18 @@ def main(argv):
     qa = load_qa(qa_src)
     subj_all = parse_box(arg('--subject')) if arg('--subject') else None
     subjects = {os.path.basename(k): parse_box(v) for k, v in json.load(open(arg('--subjects'), encoding='utf-8')).items() if not k.startswith('_')} if arg('--subjects') else {}
+    if arg('--shots'):                                   # T-1258: תיבות הנושא מקובצי השוטים
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import shot_subjects as _ss
+        try:
+            ex_ = _ss.load_extra(_ss.EXTRA) if os.path.isfile(_ss.EXTRA) else {}
+            from_shots, meta_ = _ss.build([p for p in arg('--shots').split(',') if p], ex_)
+        except _ss.SubjectError as e:
+            print('FAIL  --shots: %s' % e); return 2
+        for f in files:                                  # הפריים יכול להיות png או jpeg – ההתאמה לפי שם השוט
+            n_ = os.path.splitext(os.path.basename(f))[0] + '.jpg'
+            if n_ in from_shots: subjects.setdefault(os.path.basename(f), from_shots[n_])
+        print('--shots: %d שוטים, %d עם תיבת נושא; בלי: %s' % (meta_['shots'], meta_['declared'], ', '.join(meta_['missing']) or 'אין'))
     rows = [report_frame(f, qa, subjects.get(os.path.basename(f), subj_all)) for f in files]
     for r in rows:
         mark = '  ← עבר visual_qa – חסום' if r['passed_qa_but_blocked'] else ''
