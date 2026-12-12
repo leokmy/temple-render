@@ -18,7 +18,7 @@
 #  (2ב) kriat_hagever – "קריאת הגבר", קול גביני הכרוז (T-1020, לילה מו): tools/sfx_gever.py – קול אדם אחד רחוק, שלוש קריאות
 #      בלי מילים מובחנות, בלי תרנגול (יומא כ,ב כרב; פיה"מ לרמב"ם תמיד ג,ח), בדיקות K1–K9.
 #  (2ג) chatzotzrot / tekia – שתי חצוצרות של כסף (T-1040, לילה מז): tools/sfx_chatzotzrot.py, בדיקות C1–C9.
-#  (2ה) tziltzal – הקשה אחת בצלצל (T-1102, תחנה 2): tools/sfx_shir.py, בדיקות Z1–Z5.
+#  (2ה) tziltzal – הצלצל, צלצל אחד מן המקור; הקשה אחת – עיצוב (T-1102, תחנה 2; ניסוח T-1193): tools/sfx_shir.py, בדיקות Z1–Z5.
 #  (2ד) shir_halviim – שיר הלויים (T-1039, לילה מז): tools/sfx_shir.py – צלצל, 12 קולות, 9 כנורות, 2 נבלים, תקיעה בכל פרק, בדיקות H1–H13.
 #  (2ה) T-1034 (לילה מז): apply_sfx מודד את רמת הייחוס פעם אחת לפני כל קולות האירוע ומעביר ref_db לכל קול.
 #  (3) חסימה: שופר וחליל אינם נשמעים ביום חול.
@@ -354,7 +354,8 @@ SFX['shir_halviim'] = 'שיר הלויים: צלצל, 12 קולות, 9 כנור�
 SOURCES['chatzotzrot'] = SOURCES['tekia'] = sfx_chatzotzrot.SOURCE; NOTES['chatzotzrot'] = NOTES['tekia'] = sfx_chatzotzrot.NOTE
 SOURCES['shir_halviim'] = sfx_shir.SOURCE; NOTES['shir_halviim'] = sfx_shir.NOTE
 # T-1102 (תחנה 2): הצלצל כקול עצמאי – הקשה אחת (רמז S25_tziltzal); במיקס מונע-רמזים השיר מקבל tekiot=False, tziltzal=False ו-plan
-SFX['tziltzal'] = 'הקשה אחת בצלצל – "והקיש בן ארזא בצלצל" (תמיד ז,ג; ערכין ב,ה; רמב"ם כלי המקדש ג,ד "והצלצל אחד בלבד") – tools/sfx_shir.py'
+# T-1193 (תחנה 4): ניסוח בלבד – "הקשה אחת" אינה לשון המשנה; מן המקור – צלצל אחד, וההקשה האחת – עיצוב (כמו sfx_shir.TZ_NOTE)
+SFX['tziltzal'] = 'הצלצל – "והקיש בן ארזא בצלצל" (תמיד ז,ג); צלצל אחד – מן המקור (ערכין ב,ה; רמב"ם כלי המקדש ג,ד "והצלצל אחד בלבד"); הקשה אחת – עיצוב – tools/sfx_shir.py'
 SOURCES['tziltzal'] = sfx_shir.TZ_SOURCE; NOTES['tziltzal'] = sfx_shir.TZ_NOTE
 MIX = {'mochni': (mix_mochni, checks_mochni), 'magrefa': (mix_magrefa, checks_magrefa), 'kriat_hagever': (sfx_gever.mix, sfx_gever.checks),
        'chatzotzrot': (sfx_chatzotzrot.mix, sfx_chatzotzrot.checks),
