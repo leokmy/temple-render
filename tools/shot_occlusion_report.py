@@ -159,7 +159,9 @@ def report_frame(path, qa=None, subject=None):
     name = os.path.basename(path)
     try: rgb = load_rgb(path)
     except Exception as e:
-        return dict(file=name, status='FAIL', checks=[dict(id='O0', status='FAIL', detail='התמונה לא נקראה: %s' % e)], blob=None)
+        # T-1272: גם שורת "לא נקראה" נושאת את כל המפתחות שהסיכום קורא (קודם: KeyError על passed_qa_but_blocked)
+        return dict(file=name, status='FAIL', checks=[dict(id='O0', status='FAIL', detail='התמונה לא נקראה: %s' % e)], blob=None,
+                    depth_map=False, passed_qa_but_blocked=False)
     dp = os.path.splitext(path)[0] + '_depth.npy'; depth = None
     if os.path.isfile(dp):
         try: depth = np.load(dp)
@@ -176,13 +178,26 @@ def report_frame(path, qa=None, subject=None):
     return r
 
 
+def usage_text():
+    """הערת הפתיחה של הקובץ (מה נבדק, שימוש, קוד יציאה) – היא מסמך העזרה."""
+    out = []
+    for ln in open(os.path.abspath(__file__), encoding='utf-8').read().splitlines()[1:]:
+        if not ln.startswith('#'): break
+        out.append(ln[2:] if ln.startswith('# ') else ln[1:])
+    return '\n'.join(out) or 'שימוש: shot_occlusion_report.py <תיקייה או תמונות> [--qa ..] [--subject ..] [--subjects ..] [--out ..]'
+
+
 def main(argv):
     def arg(k, d=None): return argv[argv.index(k) + 1] if k in argv else d
     opts = ('--qa', '--subject', '--subjects', '--out'); ins = []; i = 0
+    if '--help' in argv or '-h' in argv: print(usage_text()); return 0      # T-1272: עזרה – קוד 0, בלי לנתח דבר
     while i < len(argv):
-        if argv[i] in opts: i += 2; continue
+        if argv[i] in opts:
+            if i + 1 >= len(argv): print('FAIL  לאפשרות %s חסר ערך' % argv[i]); return 2
+            i += 2; continue
+        if argv[i].startswith('--'): print('FAIL  אפשרות לא מוכרת: %s (ראה --help)' % argv[i]); return 2   # לא מתייחסים לאפשרות כאל שם קובץ
         ins.append(argv[i]); i += 1
-    if not ins: print(__doc__ or 'שימוש: shot_occlusion_report.py <תיקייה או תמונות>'); return 1
+    if not ins: print(usage_text()); return 1
     files = []
     for p in ins:
         if os.path.isdir(p): files += sorted(f for f in glob.glob(os.path.join(p, '*')) if f.lower().endswith(('.jpg', '.jpeg', '.png')))

@@ -103,5 +103,18 @@ c = cli(os.path.join(D, 'a_clean.jpg'), '--subjects', sj, '--out', rep); j = jso
 check('CLI --subjects: O2 נבדק (PASS) ולא INFO', c.returncode == 0 and j['summary']['no_subject_declared'] == 0)
 c = cli(os.path.join(TMP, 'empty_dir_x')); check('CLI: קלט שאינו קיים – קוד 1', c.returncode == 1)
 
+# T-1272: --help אינו קורס; אפשרות לא מוכרת אינה נקראת כשם קובץ; תמונה שאינה נקראת – FAIL מסודר ולא KeyError
+c = cli('--help'); check('CLI --help: קוד 0, מציג שימוש, בלי Traceback', c.returncode == 0 and 'שימוש' in c.stdout and 'Traceback' not in c.stderr, c.stderr[-200:])
+c = cli('-h'); check('CLI -h: קוד 0', c.returncode == 0 and 'O1' in c.stdout)
+c = cli(); check('CLI בלי קלט: שימוש וקוד 1', c.returncode == 1 and 'שימוש' in c.stdout)
+c = cli(D, '--bogus'); check('CLI: אפשרות לא מוכרת – קוד 2 ולא ניתוח', c.returncode == 2 and 'Traceback' not in c.stderr, c.stdout[-200:])
+c = cli(D, '--out'); check('CLI: אפשרות בלי ערך – קוד 2', c.returncode == 2 and 'Traceback' not in c.stderr)
+open(os.path.join(TMP, 'broken.jpg'), 'wb').write(b'not an image')
+c = cli(os.path.join(TMP, 'broken.jpg'), os.path.join(TMP, 'missing2.png'), '--out', rep); j = json.load(open(rep, encoding='utf-8'))
+check('CLI: תמונה שבורה וקובץ חסר – FAIL 2, קוד 1, בלי Traceback',
+      c.returncode == 1 and 'Traceback' not in c.stderr and j['summary']['FAIL'] == 2 and j['summary']['passed_qa_but_blocked'] == [], c.stderr[-200:])
+r = S.report_frame(os.path.join(TMP, 'broken.jpg'))
+check('שורת "לא נקראה" נושאת passed_qa_but_blocked=False', r['passed_qa_but_blocked'] is False and r['status'] == 'FAIL')
+
 print('%d/%d' % (sum(cases), len(cases)))
 sys.exit(0 if all(cases) else 1)
