@@ -1,0 +1,31 @@
+[
+ {
+  "file": "V77_azara_ashan_wide_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 161.5,
+  "clipped": 0.0,
+  "crushed": 0.23,
+  "std": 66.4,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.07,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": null,
+   "in_frame": 7,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 0/7 דולקים (7 בפריים, 0 גלויים; מלאים 0, עמומים 0; lamps_state=None) – מוסתרים: 1,2,3,4,5,6,7"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
