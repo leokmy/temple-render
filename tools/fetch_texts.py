@@ -170,10 +170,17 @@ only = set(sys.argv[1:])
 for b in BOOKS:
     if only and b not in only: continue
     for src in ALIAS.get(b, [b]):
-        d = {'ref': src, 'chapters': {}, 'versions': []}; ch = 1
+        d = {'ref': src, 'chapters': {}, 'versions': []}; ch = 1; miss = 0
+        # T-1097 (תחנה 4): במפרש (השגות הראב"ד, מהר"י קורקוס ורדב"ז) יש פרקים בלי שום דיבור – מדלגים עליהם (עד 5 רצופים)
+        # ולא עוצרים בפרק הריק הראשון; בספר רגיל – כמו קודם (עצירה בפרק הראשון שאינו קיים)
+        gaps = 5 if '_on_' in src else 0
         while ch < 200:
             j = get(f'{src}.{ch}')
-            if not j or not j.get('he'): break
+            if not j or not j.get('he'):
+                miss += 1; ch += 1
+                if miss > gaps: break
+                continue
+            miss = 0
             he = j['he'] if isinstance(j['he'], list) else [j['he']]
             d['chapters'][str(ch)] = [clean(x) for x in he]; ver(d, j); ch += 1; time.sleep(0.4)
         if d['chapters']: break
