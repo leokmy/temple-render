@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V78_shulchan_chalavim_b.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 91.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 15.5,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.03,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

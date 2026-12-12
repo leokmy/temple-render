@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V78_pishpash_a_boker.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 112.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 30.9,
+  "levels": 36,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,151 @@
+{
+ "shot": "V78_lechem_ne_e0",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    93.0,
+    215.3,
+    95.8,
+    220.0
+   ],
+   "bbox_full": [
+    93.0,
+    215.3,
+    95.8,
+    220.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    99.9,
+    215.8,
+    102.8,
+    220.5
+   ],
+   "bbox_full": [
+    99.9,
+    215.8,
+    102.8,
+    220.5
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    106.9,
+    216.3,
+    109.8,
+    221.1
+   ],
+   "bbox_full": [
+    106.9,
+    216.3,
+    109.8,
+    221.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    117.0,
+    216.4,
+    119.9,
+    221.2
+   ],
+   "bbox_full": [
+    117.0,
+    216.4,
+    119.9,
+    221.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    116.5,
+    217.0,
+    119.5,
+    221.8
+   ],
+   "bbox_full": [
+    116.5,
+    217.0,
+    119.5,
+    221.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    123.9,
+    217.5,
+    126.9,
+    222.4
+   ],
+   "bbox_full": [
+    123.9,
+    217.5,
+    126.9,
+    222.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    131.4,
+    218.0,
+    134.4,
+    223.0
+   ],
+   "bbox_full": [
+    131.4,
+    218.0,
+    134.4,
+    223.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
