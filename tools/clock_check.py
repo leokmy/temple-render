@@ -194,7 +194,7 @@ def load_shot_files(spec):
     lists, titles = {}, {}
     for f in files:
         d = json.load(open(f, encoding='utf-8'))
-        rel = os.path.relpath(f, ROOT)
+        rel = os.path.relpath(f, ROOT).replace(os.sep, '/')   # T-1159: מפתח אחיד גם ב-Windows
         if isinstance(d, list) and d and isinstance(d[0], list):   # *_titles.json: [t, shotA, shotB, text, src]
             titles[rel] = d
         elif isinstance(d, list):
@@ -245,13 +245,41 @@ def write_txt(res, missing, path, light):
     open(path, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     return '\n'.join(L)
 
+# T-1159 (הממציא, תחנה 4, 12.12.2026): בלי libraqm (Pillow ב-Windows) אסור להעביר ל-Pillow direction='rtl' – הוא זורק KeyError,
+# ו-farm_preflight נכשל בתחנה גם כשאין כשל תוכן. בלי raqm מסדרים את השורה בסדר חזותי בעצמנו (visual_rtl) ומציירים
+# בלי direction. עם raqm – הקוד הישן בדיוק. הבדיקות C1–C6 אינן נוגעות בציור ולא שונו.
+def has_raqm():
+    try:
+        from PIL import features
+        return bool(features.check('raqm'))
+    except Exception:
+        return False
+
+_MIRROR = {'(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<'}
+_LTR_RUN = re.compile(r'[A-Za-z0-9]+(?:[._:/%+\-][A-Za-z0-9]+)*')
+
+def visual_rtl(s):
+    """שורה עברית (עם מספרים/לטינית בתוכה) בסדר חזותי, לציור משמאל לימין בלי libraqm:
+    הופכים את סדר התווים, משקפים סוגריים, ומחזירים רצפי ספרות/לטינית לסדרם."""
+    if not re.search(r'[\u0590-\u05FF]', s): return s
+    v = ''.join(_MIRROR.get(c, c) for c in reversed(s))
+    return _LTR_RUN.sub(lambda m: m.group(0)[::-1], v)
+
+def rtl_text(raqm=None):
+    """(מחרוזת לציור, פרמטרים ל-Pillow) – עם raqm: direction='rtl'; בלי: סדר חזותי ובלי direction."""
+    raqm = has_raqm() if raqm is None else raqm
+    return (lambda s: (s, {'direction': 'rtl'})) if raqm else (lambda s: (visual_rtl(s), {}))
+
 PH_COL = {'night': (34, 44, 92), 'dawn': (232, 140, 60), 'day': (236, 200, 70), 'sunset': (190, 50, 60), None: (128, 128, 128)}
 
-def draw_png(res, stations, tl, path):
+def draw_png(res, stations, tl, path, raqm=None):
     from PIL import Image, ImageDraw, ImageFont
+    RT = rtl_text(raqm)
+    WF = os.path.join(os.environ.get('WINDIR', 'C:/Windows'), 'Fonts')   # גופני המערכת ב-Windows (T-1159) – לא נכנסים למאגר
     def F(sz, b=False):
-        for p in (['/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf'] if b else []) + ['/usr/share/fonts/truetype/freefont/FreeSerif.ttf',
-                  '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']:
+        for p in (['/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf', os.path.join(WF, 'davidbd.ttf'), os.path.join(WF, 'arialbd.ttf')] if b else []) + [
+                  '/usr/share/fonts/truetype/freefont/FreeSerif.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+                  os.path.join(WF, 'david.ttf'), os.path.join(WF, 'arial.ttf')]:
             if os.path.exists(p): return ImageFont.truetype(p, sz)
         return ImageFont.load_default()
     rows = [(f, rs) for f, rs in res.items() if any(r['stations'] for r in rs)]
@@ -261,7 +289,8 @@ def draw_png(res, stations, tl, path):
     X = lambda m: 40 + (W - LBL - 80) * (m - m0) / (m1 - m0)
     im = Image.new('RGB', (W, H), (247, 243, 234)); d = ImageDraw.Draw(im)
     def rtl(x, y, s, f, fill=(40, 30, 20), anchor_right=True):
-        w = d.textlength(s, font=f, direction='rtl'); d.text((x - w if anchor_right else x - w / 2, y), s, font=f, fill=fill, direction='rtl')
+        s, kw = RT(s)
+        w = d.textlength(s, font=f, **kw); d.text((x - w if anchor_right else x - w / 2, y), s, font=f, fill=fill, **kw)
     rtl(W - 30, 18, 'בודק השעון – אור המודל מול סדר העבודה של תמיד של שחר', F(34, True))
     rtl(W - 30, 62, 'לפני ברקאי: לילה, לאור המערכה (תמיד א,ד) · מברקאי: שחר/בוקר (תמיד ג,ב) · שקיעה – רק לבין הערביים (פסחים ה,א)', F(20))
     # רקע: לילה / אור
@@ -294,8 +323,8 @@ def draw_png(res, stations, tl, path):
     lx = 60
     for ph in ('night', 'dawn', 'day', 'sunset'):
         d.ellipse([lx, H - 40, lx + 16, H - 24], fill=PH_COL[ph], outline=(60, 50, 40))
-        t = 'אור ' + PHASE_HE[ph]; w = d.textlength(t, font=F(18), direction='rtl')
-        d.text((lx + 24, H - 48), t, font=F(18), fill=(40, 30, 20), direction='rtl'); lx += int(w) + 60
+        t, kw = RT('אור ' + PHASE_HE[ph]); w = d.textlength(t, font=F(18), **kw)
+        d.text((lx + 24, H - 48), t, font=F(18), fill=(40, 30, 20), **kw); lx += int(w) + 60
     lx += 20
     d.line([lx + 10, H - 46, lx + 26, H - 30], fill=(210, 0, 0), width=4); d.line([lx + 10, H - 30, lx + 26, H - 46], fill=(210, 0, 0), width=4)
     d.text((lx + 34, H - 48), 'FAIL', font=F(18), fill=(40, 30, 20))

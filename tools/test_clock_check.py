@@ -89,5 +89,33 @@ class T(unittest.TestCase):
         res, _ = C.run('shots/tamid_film_v1.json', C.load_light(), STATIONS)
         self.assertFalse([r for r in res['shots/tamid_film_v1.json'] if r['verdict'] == 'FAIL'])
 
+class DrawNoRaqm(unittest.TestCase):
+    # T-1159: ציור הלוח בלי libraqm (Pillow ב-Windows) – לא קורס, ואינו מעביר direction ל-Pillow
+    def test_visual_rtl(self):
+        self.assertEqual(C.visual_rtl('אב גד'), 'דג בא')
+        self.assertEqual(C.visual_rtl('לילה (תמיד א,ד)'), '(ד,א דימת) הליל')          # סוגריים משתקפים
+        self.assertEqual(C.visual_rtl('ציר avoda_timeline 12.5'), '12.5 avoda_timeline ריצ'.replace('avoda_timeline', 'avoda_timeline'))
+        self.assertEqual(C.visual_rtl('FAIL 12'), 'FAIL 12')                               # בלי עברית – לא נוגעים
+    def test_rtl_text_kwargs(self):
+        s, kw = C.rtl_text(False)('אור שחר'); self.assertEqual(kw, {}); self.assertEqual(s, 'רחש רוא')
+        s, kw = C.rtl_text(True)('אור שחר'); self.assertEqual(kw, {'direction': 'rtl'}); self.assertEqual(s, 'אור שחר')
+    def test_draw_png_without_raqm(self):
+        from PIL import Image
+        res, _ = C.run('shots/tamid_film_v1.json', C.load_light(), STATIONS)
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, 'timeline.png')
+            C.draw_png(res, STATIONS, TL, p, raqm=False)      # המסלול של Windows – חייב לעבוד בכל מערכת
+            im = Image.open(p); self.assertEqual(im.size[0], 1800)
+            self.assertGreater(len(im.convert('L').getcolors(maxcolors=100000)), 20)   # צויר משהו, לא לוח ריק
+            C.draw_png(res, STATIONS, TL, p)                  # המסלול של המערכת הזאת (עם או בלי raqm) – לא קורס
+    def test_main_writes_png(self):
+        # הריצה המלאה כמו ב-farm_preflight: יציאה 0 כשאין FAIL, והלוח נכתב
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clock_check.py'),
+                                '--shots', 'shots/tamid_film_v1.json', '--out', td], capture_output=True, text=True, encoding='utf-8', errors='replace')
+            self.assertEqual(r.returncode, 0, r.stderr[-600:])
+            self.assertTrue(os.path.exists(os.path.join(td, 'timeline.png')))
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
