@@ -1,0 +1,413 @@
+{
+ "tool": "shot_occlusion_report",
+ "task": "T-1256",
+ "note": "בדיקה נוספת, לא תחליף ל-visual_qa; אין טענה הלכתית",
+ "thresholds": {
+  "flat_std": 1.5,
+  "fail": [
+   0.3,
+   0.5
+  ],
+  "warn": [
+   0.1,
+   0.25
+  ],
+  "subject_cover": 0.5,
+  "one_surface": 0.85
+ },
+ "summary": {
+  "PASS": 5,
+  "WARN": 3,
+  "FAIL": 1,
+  "passed_qa_but_blocked": [
+   "V78_azara_ashan_wide_b.jpg"
+  ],
+  "no_subject_declared": 9
+ },
+ "frames": [
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "WARN",
+     "detail": "גוש אחיד: 11% מן הפריים, מכסה 63% מן הצלע השמאלית"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "35% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: נכשל: נר 1 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 2 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 3 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 4 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 5 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 6 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז); נר 7 אינו דולק בפריים (שבעת נרותיה מעכבין – רמב\"ם בית הבחירה ג,ז) (בהירות 124.3)"
+    }
+   ],
+   "blob": {
+    "area": 0.109,
+    "edge": "l",
+    "edge_cover": 0.63,
+    "brightness": 117.3,
+    "box": [
+     0.0,
+     0.36,
+     0.28,
+     1.0
+    ],
+    "dark": false
+   },
+   "flat_share": 0.29,
+   "file": "V78_azara_ashan_wide_a.jpg",
+   "depth_map": false,
+   "visual_qa_ok": false,
+   "status": "WARN",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "FAIL",
+     "detail": "גוש אחיד: 40% מן הפריים, מכסה 100% מן הצלע התחתונה"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "55% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 145.1)"
+    }
+   ],
+   "blob": {
+    "area": 0.401,
+    "edge": "b",
+    "edge_cover": 1.0,
+    "brightness": 113.0,
+    "box": [
+     0.0,
+     0.37,
+     1.0,
+     1.0
+    ],
+    "dark": false
+   },
+   "flat_share": 0.63,
+   "file": "V78_azara_ashan_wide_b.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "FAIL",
+   "passed_qa_but_blocked": true
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "PASS",
+     "detail": "גוש אחיד: 2% מן הפריים, מכסה 18% מן הצלע העליונה"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "84% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 166.3)"
+    }
+   ],
+   "blob": {
+    "area": 0.025,
+    "edge": "t",
+    "edge_cover": 0.18,
+    "brightness": 188.7,
+    "box": [
+     0.0,
+     0.0,
+     0.41,
+     0.23
+    ],
+    "dark": false
+   },
+   "flat_share": 0.16,
+   "file": "V78_azara_ashan_wide_c.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "PASS",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "PASS",
+     "detail": "אין גוש אחיד שנוגע בשולי הפריים"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "74% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 81.5)"
+    }
+   ],
+   "blob": null,
+   "flat_share": 0.05,
+   "file": "V78_lechem_ne.jpg",
+   "depth_map": true,
+   "visual_qa_ok": true,
+   "status": "PASS",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "PASS",
+     "detail": "אין גוש אחיד שנוגע בשולי הפריים"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "85% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 67.5)"
+    }
+   ],
+   "blob": null,
+   "flat_share": 0.09,
+   "file": "V78_lechem_ne_e0.jpg",
+   "depth_map": true,
+   "visual_qa_ok": true,
+   "status": "PASS",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "PASS",
+     "detail": "אין גוש אחיד שנוגע בשולי הפריים"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "79% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 105.6)"
+    }
+   ],
+   "blob": null,
+   "flat_share": 0.4,
+   "file": "V78_neger_a.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "PASS",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "PASS",
+     "detail": "אין גוש אחיד שנוגע בשולי הפריים"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "83% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 123.2)"
+    }
+   ],
+   "blob": null,
+   "flat_share": 0.4,
+   "file": "V78_neger_a_e1.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "PASS",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "WARN",
+     "detail": "גוש אחיד: 13% מן הפריים, מכסה 32% מן הצלע השמאלית"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "66% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 112.6)"
+    }
+   ],
+   "blob": {
+    "area": 0.13,
+    "edge": "l",
+    "edge_cover": 0.32,
+    "brightness": 148.2,
+    "box": [
+     0.0,
+     0.0,
+     0.43,
+     0.42
+    ],
+    "dark": false
+   },
+   "flat_share": 0.41,
+   "file": "V78_pishpash_a_boker.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "WARN",
+   "passed_qa_but_blocked": false
+  },
+  {
+   "checks": [
+    {
+     "id": "O1",
+     "status": "WARN",
+     "detail": "גוש אחיד: 11% מן הפריים, מכסה 26% מן הצלע הימנית"
+    },
+    {
+     "id": "O2",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא (--subject / --subjects) – לא נבדק"
+    },
+    {
+     "id": "O3",
+     "status": "INFO",
+     "detail": "לא הוצהר נושא – לא נבדק"
+    },
+    {
+     "id": "O4",
+     "status": "PASS",
+     "detail": "84% מן הפריים בגוון אחד"
+    },
+    {
+     "id": "O5",
+     "status": "INFO",
+     "detail": "visual_qa: עבר (בהירות 91.5)"
+    }
+   ],
+   "blob": {
+    "area": 0.109,
+    "edge": "r",
+    "edge_cover": 0.26,
+    "brightness": 101.8,
+    "box": [
+     0.28,
+     0.0,
+     1.0,
+     0.53
+    ],
+    "dark": false
+   },
+   "flat_share": 0.37,
+   "file": "V78_shulchan_chalavim_b.jpg",
+   "depth_map": false,
+   "visual_qa_ok": true,
+   "status": "WARN",
+   "passed_qa_but_blocked": false
+  }
+ ]
+}
