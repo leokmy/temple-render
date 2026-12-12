@@ -1,21 +1,22 @@
 # "מה מנגן עכשיו" – מקרא השיר לתחנת השיר בסיור (סוכן ב, לילה יז, 9.12.2026, T-383).
 # שימוש:  python3 -I tools/tour_shir_legend.py [--out <json>] [--html <index.html של הסיור>] [--clip <mp3 פלט>]
-# קורא את assets/audio/temp_track_v2_report.json (shir_layers – כניסות 12 הקולות, קצב 9 הכינורות, פריטות 2 הנבלים)
+# קורא את assets/audio/temp_track_v3_report.json (T-1259: v3 – הצלצל ב-173.67, לפי data/decision_t1103.md; shir_layers – כניסות 12 הקולות, קצב 9 הכינורות, פריטות 2 הנבלים)
 # ואת data/sound_map_cues.json (S25_tziltzal – הצלצל של בן ארזא; S26_shir; S26_tekiot_prakim), ומשחזר את לוח הזמנים
 # של tools/temp_track.py (shir_ensemble: 12 מדרגות לחן, שער פרקים 0.35 ש׳ לפני התקיעה ועד 0.9 אחריה, נבל בתחילת כל פרק).
 # פלט: גוש shirLegend – ארבע שורות, ולכל חבר בשורה רשימת חלונות [a,b] בשניות מתחילת הקטע (clip_t0).
-# --clip חותך את הקטע מ-assets/audio/temp_track_v2.m4a ל-mp3 (ffmpeg -nostdin) – לצירוף לארטיפקט בלבד, לא למאגר.
+# --clip חותך את הקטע מ-assets/audio/temp_track_v3.m4a ל-mp3 (ffmpeg -nostdin) – לצירוף לארטיפקט בלבד, לא למאגר.
 # מספרי ההרכב – ערכין ב,ג; ב,ה; ב,ו (אומתו, data/lashon_verified.json); הצלצל – תמיד ז,ג. הפסקול זמני – "עיצוב קול".
 import json, os, sys, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-J = lambda p: json.load(open(os.path.join(R, p)))
+J = lambda p: json.load(open(os.path.join(R, p), encoding='utf-8'))
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 
-CLIP_T0, CLIP_T1 = 171.0, 184.5          # מן הסודרין והצלצל (173.17; 173.67 – T-1203) ועד אחרי התקיעה השלישית (183.07–183.97)
+TRACK = 'v3'                               # T-1259 (הממציא, תחנה 6): פס הקול שנבנה מחדש ב-T-1203 אחרי הכרעת T-1103
+CLIP_T0, CLIP_T1 = 171.0, 184.5          # מלפני הסודרין (173.17) והצלצל (173.67) ועד אחרי סוף השיר (183.47); התקיעה השלישית 180.77–181.67
 MELODY_STEPS = 12                          # len(SHIR_MELODY) ב-temp_track.py
 KINOR_RING, NEVEL_RING = 0.6, 1.0          # כמה זמן נחשב כלי "מנגן" אחרי פריטה (תצוגה בלבד)
 
-rep = J('assets/audio/temp_track_v2_report.json')
+rep = J('assets/audio/temp_track_%s_report.json' % TRACK)
 cues = {c['id']: c for c in J('data/sound_map_cues.json')['cues']}
 LV = J('data/lashon_verified.json')['refs']
 sh = rep['shir_layers'][0]
@@ -25,6 +26,14 @@ step = d / MELODY_STEPS
 prakim = sorted(c['t0'] - s0 for c in cues.values() if 'prakim' in c['id'] and s0 <= c['t0'] < shir['t1'])
 rel = lambda t: round(t - CLIP_T0, 2)
 L = sh['layers']
+# T-1259: המקרא נבנה מן הרמזים, והקול – מפס הקול. אם השניים אינם באותו זמן (כמו ב-v2, שבו הצלצל נשמע ב-171.56 והרמז ב-173.67)
+# המקרא מדליק את הצלצל כשאינו נשמע. לכן: תחילת הצליל שנמדדה בפס הקול (בדיקת T1 שבדוח) חייבת להיות בזמן הרמז, עד 0.1 ש'.
+for cid in ('S25_tziltzal', 'S26_shir'):
+    rows = [c for c in rep.get('checks', []) if c.get('id') == cid and 'onset' in c]
+    assert rows, 'בדוח פס הקול %s אין מדידת תחילת צליל ל-%s' % (TRACK, cid)
+    assert all(abs(c['onset'] - cues[cid]['t0']) <= 0.1 and c.get('status') == 'PASS' for c in rows), \
+        'פס הקול %s אינו מסונכרן לרמזים: %s נשמע ב-%s והרמז ב-%s' % (TRACK, cid, rows[0]['onset'], cues[cid]['t0'])
+assert CLIP_T0 <= cues['S25_sudarin']['t0'] and cues['S25_sudarin']['t1'] <= tz['t0'] < tz['t1'] <= s0 <= shir['t1'] <= CLIP_T1, 'סדר: סודרין ← צלצל ← שיר, בתוך הקטע'
 
 def minus(a, b, gaps):
     out, cur = [], a
@@ -52,9 +61,9 @@ def q(k, short):
     assert short in nq(LV[k]['quote']), (k, short)          # הקטע המוצג – מתוך הלשון שאומתה בלבד
     return {'ref': k, 'quote': short, 'url': LV[k]['url']}
 block = {
-    'title': 'מה מנגן עכשיו', 'task': 'T-383', 'audio': 'shir_v2.mp3', 'audio_src': 'assets/audio/temp_track_v2.m4a',
+    'title': 'מה מנגן עכשיו', 'task': 'T-383', 'audio': 'shir_%s.mp3' % TRACK, 'audio_src': 'assets/audio/temp_track_%s.m4a' % TRACK,
     'clip_t0': CLIP_T0, 'clip_t1': CLIP_T1, 'film_shir': [s0, shir['t1']],
-    'note': 'פסקול זמני מסונתז (tools/temp_track.py, v2) – לא מוזיקה סופית ולא לחן היסטורי; ההרכב לפי המשנה, הלחן והזמנים – עיצוב קול. יום חול – בלי חליל.',
+    'note': 'פסקול זמני מסונתז (tools/temp_track.py, ' + TRACK + ') – לא מוזיקה סופית ולא לחן היסטורי; ההרכב לפי המשנה, הלחן והזמנים – עיצוב קול. יום חול – בלי חליל.',
     'entry': 'klei_hashir', 'entry_fallback': 'duchan',
     'rows': [
         {'key': 'voices', 'label': 'קולות לויים על הדוכן', 'n': 12, 'icon': '🗣', 'ref': 'ערכין ב,ו', 'src': q('ערכין ב,ו', 'אין פוחתין משנים עשר לוים עומדים על הדוכן'), 'members': voices,
@@ -70,7 +79,7 @@ block = {
     'sudarin': [rel(cues['S25_sudarin']['t0']), rel(cues['S25_sudarin']['t1'])],
 }
 out = arg('--out')
-if out: json.dump(block, open(out, 'w'), ensure_ascii=False, indent=1)
+if out: json.dump(block, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 html = arg('--html')
 if html:
     s = open(html, encoding='utf-8').read()
@@ -84,6 +93,6 @@ if html:
 clip = arg('--clip')
 if clip:
     subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-ss', str(CLIP_T0), '-to', str(CLIP_T1), '-i',
-                    os.path.join(R, 'assets/audio/temp_track_v2.m4a'), '-af', 'afade=t=in:d=0.3,afade=t=out:st=13.0:d=0.5',
+                    os.path.join(R, 'assets/audio/temp_track_%s.m4a' % TRACK), '-threads', '2', '-af', 'afade=t=in:d=0.3,afade=t=out:st=12.9:d=0.5',
                     '-c:a', 'libmp3lame', '-b:a', '128k', clip], check=True)
 print('shirLegend:', ', '.join(f"{r['label']} {len(r['members'])}" for r in block['rows']), '| פרקים', prakim)
