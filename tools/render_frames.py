@@ -44,6 +44,10 @@
 #   השוט ונשמר <name>_torch_path.json: torches[i].path בפורמט "t:x:y;..." (t שניות מ-f0, x,y שברי הפריים) ו-points [t,x,y,z,גלוי].
 #   live_shot ("torch": true בקליפ) ממפה אותו לחיתוך, גוזר d מן העומק (z → disparity כמו depth_from_file) ומעביר ל-still_to_motion
 #   (torches / --torch_path). מקור: רמב"ם בית הבחירה ח,יא "ושתי אבוקות של אור בידם"; תמיד א,ג.
+#   שדה רשות "pano": true (T-1273, סוכן א, תחנה 7) – פנורמה 360×180: מצלמת PANORAMA/EQUIRECTANGULAR של Cycles ביחס 2:1 (רוחב --w או
+#   "pano_w", גובה חצי ממנו – לשוט הזה בלבד). רק מצלמה חופשית (loc/target); המבט מאוזן (האופק ישר), מרכז התמונה לכיוון target.
+#   lens אינו בשימוש. חלונות הלהבות של menorah_probe מוטלים בהטלת equirect (tools/pano_proj.py; בדיקה: tools/test_pano_proj.py).
+#   אין film_lens/depth/masks/lights/torches לשוט פנורמה.
 # shard/shards: מחלק את הרשימה בין מחשבים (חוות רינדור). כל מחשב מרנדר את השוטים i שבהם i % shards == shard.
 import bpy, os, sys, json, time
 from mathutils import Vector
@@ -155,7 +159,18 @@ def menorah_probe(sh, dim):
     cam = sc.camera
     if cam is None or not FLAMES: return None
     dg = bpy.context.evaluated_depsgraph_get(); co = cam.matrix_world.translation
+    W, H = sc.render.resolution_x, sc.render.resolution_y      # T-1273: גודל הפריים של השוט הזה (פנורמה – 2:1)
+    pano = cam.data.type == 'PANO'
+    if pano:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pano_proj as PP
+        inv = cam.matrix_world.inverted()
     def bbox(cs):
+        if pano:                              # T-1273: הטלת equirect; להבה שחוצה את תפר התמונה (מאחור) – בלי חלון
+            uv = [PP.equirect_uv(inv @ c) for c in cs]
+            if any(q is None for q in uv) or max(q[0] for q in uv) - min(q[0] for q in uv) > 0.5: return None
+            xs = [q[0] * W for q in uv]; ys = [q[1] * H for q in uv]
+            return [round(min(xs), 1), round(min(ys), 1), round(max(xs), 1), round(max(ys), 1)]
         ps = [world_to_camera_view(sc, cam, c) for c in cs]
         if any(p.z <= 0.05 for p in ps): return None
         xs = [p.x * W for p in ps]; ys = [(1 - p.y) * H for p in ps]
@@ -302,6 +317,22 @@ for sh in mine:
     cd.clip_start = float(sh.get('clip_start', 0.1))
     if 'ortho_scale' in sh: cd.type = 'ORTHO'; cd.ortho_scale = float(sh['ortho_scale'])
     else: cd.type = 'PERSP'
+    PANO = bool(sh.get('pano'))               # T-1273: פנורמה equirectangular 2:1
+    if PANO:
+        if 'loc' not in sh or 'target' not in sh or 'marker' in sh or 'ortho_scale' in sh:
+            raise SystemExit('pano: נדרשים loc ו-target בלבד (בלי marker/ortho_scale): %s' % sh['name'])
+        if film_lens_of(sh) or sh.get('depth') or sh.get('masks') or sh.get('lights') or sh.get('torches'):
+            raise SystemExit('pano: film_lens/depth/masks/lights/torches אינם נתמכים בפנורמה: %s' % sh['name'])
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pano_proj as PP
+        cd.type = 'PANO'
+        if hasattr(cd, 'panorama_type'): cd.panorama_type = 'EQUIRECTANGULAR'
+        else: cd.cycles.panorama_type = 'EQUIRECTANGULAR'
+        kc.rotation_euler = Vector(PP.level_dir(sh['loc'], sh['target'])).to_track_quat('-Z', 'Y').to_euler()
+        sc.render.resolution_x, sc.render.resolution_y = PP.pano_size(W, sh.get('pano_w'))
+        print('pano %s %dx%d' % (sh['name'], sc.render.resolution_x, sc.render.resolution_y), flush=True)
+    else:
+        sc.render.resolution_x = W; sc.render.resolution_y = H
     swapped = []
     hidden = [o for o in bpy.data.objects if sh.get('hide') and o.name.startswith(tuple(sh['hide'])) and not o.hide_render]
     # T-968 (סוכן א, לילה מה): אוספים המסומנים hide_at_night (המון ישראל, הלוים על הדוכן, השחיטה) – מוסתרים בשוטי לילה
