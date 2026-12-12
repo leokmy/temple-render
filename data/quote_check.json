@@ -1,6 +1,6 @@
 {
  "tool": "verify_quote (T-198)",
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "texts": [
   "Arakhin",
   "Avodah_Zarah",
@@ -160,7 +160,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2131,
+  "אומת": 2153,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -168,7 +168,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 471,
+  "אומת": 482,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -184,7 +184,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 672,
+   "אומת": 694,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -24691,6 +24691,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/מידות ד,א/quote4",
+   "ref": "מידות ד,א",
+   "quote": "והפנימיות נפתחות לתוך הבית לכסות אחר הדלתות, שכל הבית טוח בזהב, חוץ מאחר הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תמיד ד,ב/quote",
    "ref": "תמיד ד,ב",
    "quote": "היה מפשיט ויורד עד שהוא מגיע לחזה",
@@ -25757,6 +25770,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ז/quote5",
+   "ref": "רמב\"ם תמידין ומוספין ו,ז",
+   "quote": "הקיש זה בצלצל ותקעו אלו בחצוצרות ודברו הלוים בשיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/רמב\"ם תמידין ומוספין ו,ט/quote",
    "ref": "רמב\"ם תמידין ומוספין ו,ט",
    "quote": "השיר שהיו הלוים אומרין. ביום הראשון היו אומרין \"לה' הארץ ומלואה\"",
@@ -26774,6 +26800,19 @@
    "path": "refs/רמב\"ם תמידין ומוספין ו,ו/quote3",
    "ref": "רמב\"ם תמידין ומוספין ו,ו",
    "quote": "היו שני כהנים עומדין על שלחן החלבים ושתי חצוצרות בידן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ו/quote4",
+   "ref": "רמב\"ם תמידין ומוספין ו,ו",
+   "quote": "ובאו ועמדו אצל זה הממנה על הצלצל. אחד מימינו ואחד משמאלו",
    "result": {
     "status": "אומת",
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6",
@@ -28459,6 +28498,34 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא תמיד ז,ג/quote4",
+   "ref": "ברטנורא תמיד ז,ג",
+   "quote": "הסגן עומד על הקרן. אצל הכהן גדול שבא לנסך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא תמיד ז,ג/quote5",
+   "ref": "ברטנורא תמיד ז,ג",
+   "quote": "להניף כשינסך הכהן. כדי שידעו הלויים וידברו בשיר, וידע בן ארזא ויקיש בצלצל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/ברטנורא שקלים ו,ד/quote",
    "ref": "ברטנורא שקלים ו,ד",
    "quote": "ועל של כסף כלי שרת. שמוציאין בכל בקר תשעים ושלשה כלי שרת",
@@ -28805,6 +28872,62 @@
    "path": "refs/תפארת ישראל תמיד ז,ג/quote",
    "ref": "תפארת ישראל תמיד ז,ג",
    "quote": "ולרמב\"ם בכל התחלת פרק תקעו. וכן כתבו התוס' ... ולר\"ב כאן בסוף כל פרק תקעו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד ז,ג/quote2",
+   "ref": "תפארת ישראל תמיד ז,ג",
+   "quote": "דגל היה בידו להניף בו כשינסך, לסימן ללויים שעומדים על הדוכן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד ז,ג/quote3",
+   "ref": "תפארת ישראל תמיד ז,ג",
+   "quote": "דמדעומד המניף בקרוב להמנסך יכול להניף בשעת ניסוך ממש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד ז,ג/quote4",
+   "ref": "תפארת ישראל תמיד ז,ג",
+   "quote": "אבל כשכהן אחר מנסך, יעמוד כהן הדיוט על הקרן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל תמיד ז,ג/quote5",
+   "ref": "תפארת ישראל תמיד ז,ג",
+   "quote": "והצלצל הן ב' קערות נחושת שמכין זה בזה",
    "result": {
     "status": "אומת",
     "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
@@ -29750,6 +29873,20 @@
    "path": "refs/פירוש המשניות לרמב\"ם תמיד ז,ג/quote",
    "ref": "פירוש המשניות לרמב\"ם תמיד ז,ג",
    "quote": "ואחד של שיש נותנין עליו האברים והוא שלחן החלבים הנזכר כאן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם תמיד ז,ג/quote2",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ז,ג",
+   "quote": "וסודרין - הם דגלים",
    "result": {
     "status": "אומת",
     "sefaria": "Rambam_on_Mishnah_Tamid.7.3",
@@ -31191,6 +31328,20 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) מידות ד,א/quote2",
+   "ref": "תפארת ישראל (יכין) מידות ד,א",
+   "quote": "שהדלתות של זהב היו, וההיכל כולו מצופה זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/זבחים יב,ה/quote",
    "ref": "זבחים יב,ה",
    "quote": "בזמן שהם נשרפין כמצותן, נשרפין בבית הדשן ומטמאין בגדים",
@@ -31999,6 +32150,152 @@
     "version": "Vilna Edition",
     "parshan": "תוספות",
     "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא מידות ד,א/quote",
+   "ref": "ברטנורא מידות ד,א",
+   "quote": "ושם לא היה הכתל טוח בזהב כמו שאר הבית, לפי שלא היה נראה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה בית הבחירה ד,ז/quote",
+   "ref": "כסף משנה בית הבחירה ד,ז",
+   "quote": "ומסיים בה שכל הבית טוח בזהב חוץ מאחורי הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.7",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם מידות ג,ח/quote",
+   "ref": "פירוש המשניות לרמב\"ם מידות ג,ח",
+   "quote": "להוציא הזהב בעצמו בתפארת ההיכל לפי שהיה כולו מצופה זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה א,י/quote",
+   "ref": "רמב\"ם בית הבחירה א,י",
+   "quote": "ומרצפין את כל העזרה באבנים יקרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.1.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.1.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה א,י"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם בית הבחירה א,יא/quote",
+   "ref": "רמב\"ם בית הבחירה א,יא",
+   "quote": "ומפארין אותו ומיפין כפי כחן אם יכולין לטוח אותו בזהב ולהגדיל במעשיו הרי זה מצוה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.1.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.1.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה א,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מלכים א ו,טו/quote",
+   "ref": "מלכים א ו,טו",
+   "quote": "ויצף את קרקע הבית בצלעות ברושים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Kings.6.15",
+    "url": "https://www.sefaria.org/I_Kings.6.15?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "מלכים א ו,טו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/מלכים א ו,ל/quote",
+   "ref": "מלכים א ו,ל",
+   "quote": "ואת קרקע הבית צפה זהב לפנימה ולחיצון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Kings.6.30",
+    "url": "https://www.sefaria.org/I_Kings.6.30?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "מלכים א ו,ל"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/משנה סוטה ב,ב/quote",
+   "ref": "משנה סוטה ב,ב",
+   "quote": "נכנס להיכל ופנה לימינו, ומקום היה שם אמה על אמה, וטבלא של שיש, וטבעת היתה קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.2.2",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.2.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "משנה סוטה ב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/משנה סוטה ב,ב/quote2",
+   "ref": "משנה סוטה ב,ב",
+   "quote": "וכשהוא מגביהה, נוטל עפר מתחתיה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.2.2",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.2.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "משנה סוטה ב,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/סוטה טו,ב/quote",
+   "ref": "סוטה טו,ב",
+   "quote": "יש שם — הבא, אין שם — תן שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.15b",
+    "url": "https://www.sefaria.org/Sotah.15b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה טו,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שקלים ד,ד/quote",
+   "ref": "שקלים ד,ד",
+   "quote": "מותר תרומה מה היו עושין בה, רקועי זהב צפוי לבית קדשי הקדשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.4.4",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.4.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ד,ד"
    }
   }
  ]
