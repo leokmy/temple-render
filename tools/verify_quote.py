@@ -36,13 +36,14 @@ def gem(w):
 
 
 # שם עברי ← (קובץ משנה/ספר, קובץ גמרא)
+# T-1249 (סוכן ג, תחנה 6): "קינים" בכתיב מלא – אותו קובץ כמו "קנים" (Mishnah_Kinnim)
 MISHNAH = {'בבא קמא': 'Mishnah_Bava_Kamma',   # T-797 (לילה לח): בבא קמא ז,ז – אין מגדלין תרנגולים בירושלים
            'מידות': 'Mishnah_Middot', 'תמיד': 'Mishnah_Tamid', 'יומא': 'Mishnah_Yoma', 'זבחים': 'Mishnah_Zevachim',
            'מנחות': 'Mishnah_Menachot', 'ערכין': 'Mishnah_Arakhin', 'סוכה': 'Mishnah_Sukkah', 'שקלים': 'Mishnah_Shekalim',
            'אבות': 'Pirkei_Avot', 'כלים': 'Mishnah_Kelim', 'מגילה': 'Mishnah_Megillah', 'ברכות': 'Mishnah_Berakhot',
            'פסחים': 'Mishnah_Pesachim', 'סוטה': 'Mishnah_Sotah', 'עדויות': 'Mishnah_Eduyot', 'ראש השנה': 'Mishnah_Rosh_Hashanah',
            'חגיגה': 'Mishnah_Chagigah', 'תענית': 'Mishnah_Taanit', 'מעילה': 'Mishnah_Meilah', 'פרה': 'Mishnah_Parah',
-           'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
+           'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'קינים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
 TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
           'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah',

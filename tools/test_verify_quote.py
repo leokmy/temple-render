@@ -93,6 +93,15 @@ def test_yerushalmi_and_midrash():
     assert v.parse_ref('סוכה ה,א', {})[0][0] == 'Mishnah_Sukkah'
 
 
+def test_kinnim_full_spelling():
+    # T-1249 (תחנה 6): "קינים" בכתיב מלא מזוהה כמו "קנים" – אותו קובץ, אותה בדיקה (לא הקלה: ציטוט שגוי עדיין נכשל)
+    T = dict(TEXTS, Mishnah_Kinnim={'chapters': {'1': ['חַטַּאת הָעוֹף נַעֲשֵׂית לְמַטָּה, וְחַטַּאת בְּהֵמָה לְמָעְלָה']}})
+    assert v.parse_ref('קינים א,א', T)[0][:3] == v.parse_ref('קנים א,א', T)[0][:3] == ('Mishnah_Kinnim', 'chapters', [('1', 1)])
+    assert v.verify('חטאת העוף נעשית למטה', 'משנה קינים א,א', T)['status'] == 'אומת'
+    assert v.verify('חטאת העוף נעשית למטה', 'קנים א,א', T)['status'] == 'אומת'
+    assert v.verify('עולת העוף נעשית למטה בקרן', 'קינים א,א', T)['status'] not in ('אומת', 'אומת (כתיב)')
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):
