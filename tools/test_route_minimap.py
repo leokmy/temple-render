@@ -8,13 +8,27 @@ TOOL = os.path.join(ROOT, 'tools', 'route_minimap.py')
 PATH0 = json.load(open(os.path.join(ROOT, 'data', 'avoda_path.json'), encoding='utf-8'))
 PLAN0 = json.load(open(os.path.join(ROOT, 'data', 'tamid_film_plan.json'), encoding='utf-8'))
 TMP = tempfile.mkdtemp(prefix='rm_test_')
+# T-1222 (הממציא, תחנה 5): קובץ האפייה grid.npz נאפה מן המודל (route_minimap.py --blend, דורש bpy – סוכן א בלבד) ואינו במאגר.
+# כשהוא חסר הבדיקה אינה קורסת ואינה "עוברת": היא מדווחת SKIP במפורש ויוצאת בקוד 77 (דילוג – לא 0). אפשר לתת מיקום אחר
+# במשתנה הסביבה ROUTE_MINIMAP_GRID. שום בדיקה לא הוקלה: כשהקובץ קיים הכול רץ כרגיל.
+SKIP_CODE = 77
+GRID = os.environ.get('ROUTE_MINIMAP_GRID') or os.path.join(ROOT, 'work', 'route_minimap', 'grid.npz')
+if not os.path.isfile(GRID):
+    print('SKIP  חסר קובץ אפייה: %s' % GRID)
+    print('      הבדיקות לא רצו (0 נבדקו) – זה אינו PASS. לאפות: python3 -I tools/route_minimap.py --blend <model.blend> (bpy – סוכן א),')
+    print('      או להצביע על קובץ קיים: ROUTE_MINIMAP_GRID=<נתיב ל-grid.npz>')
+    sys.exit(SKIP_CODE)
 
 def run(path=None, plan=None, extra=()):
     pp, pl = os.path.join(TMP, 'path.json'), os.path.join(TMP, 'plan.json')
     json.dump(path or PATH0, open(pp, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(plan or PLAN0, open(pl, 'w', encoding='utf-8'), ensure_ascii=False)
-    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', TOOL, '--check', '--path', pp, '--plan', pl, '--out', os.path.join(TMP, 'out')] + list(extra),
+    rp = os.path.join(TMP, 'out', 'report.json')
+    if os.path.exists(rp): os.remove(rp)   # שלא ייקרא דוח של ריצה קודמת
+    r = subprocess.run([sys.executable, '-X', 'utf8', '-I', TOOL, '--check', '--grid', GRID, '--path', pp, '--plan', pl, '--out', os.path.join(TMP, 'out')] + list(extra),
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if not os.path.isfile(rp):
+        print('FAIL  route_minimap לא כתב דוח (קוד %d):\n%s' % (r.returncode, (r.stdout + r.stderr)[-1200:])); sys.exit(1)
     rep = json.load(open(os.path.join(TMP, 'out', 'report.json'), encoding='utf-8'))
     return r.returncode, {c['id']: c['status'] for c in rep['checks']}
 
