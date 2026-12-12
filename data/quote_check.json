@@ -154,7 +154,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1989,
+  "אומת": 1994,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -163,7 +163,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 412,
+  "אומת": 417,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -173,7 +173,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1329,
+   "אומת": 1334,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
@@ -2691,6 +2691,20 @@
   {
    "file": "entries/beit_avtinas.json",
    "path": "chain/16/quote_short",
+   "ref": "תפארת ישראל (יכין), מידות א,א",
+   "quote": "עלייה היתה עיג שער המים בדרום העזרה, ושם מרקחין הקטורת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.1.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/beit_avtinas.json",
+   "path": "chain/17/quote_short",
    "ref": "תוספות יום טוב, מידות ה,ד",
    "quote": "וזו שבצפון של בית אבטינס היא",
    "result": {
@@ -4302,6 +4316,34 @@
   {
    "file": "entries/ben_gever.json",
    "path": "chain/17/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "הם תמיד במקדש וראוי למנות ממונה על כל מדרגה מהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/ben_gever.json",
+   "path": "chain/18/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "והוא אמרם כשרי כל דור ודור בא למנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/ben_gever.json",
+   "path": "chain/19/quote_short",
    "ref": "כלי המקדש ז,א",
    "quote": "חמשה עשר ממנין היו במקדש וכן ממנים לעולם על כל דבר מחמשה עשר דברים אלו ממנה אחד",
    "result": {
@@ -4314,7 +4356,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "כלי המקדש ז,ב",
    "quote": "כל אחד ואחד מממנים אלו תחת ידו אנשים הרבה כדי להכין המלאכה שהוא ממנה עליה",
    "result": {
@@ -4327,7 +4369,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "כלי המקדש ז,ג",
    "quote": "זה שעל נעילת שערים על פיו נועלין ועל פיו פותחין ואין התוקעין תוקעין בכל יום לפתיחת השערים אלא ברשותו",
    "result": {
@@ -4340,7 +4382,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "כלי המקדש ז,ג",
    "quote": "ובכל יום תוקעין במקדש שלש תקיעות לפתיחת השערים תקיעה תרועה ותקיעה",
    "result": {
@@ -4353,7 +4395,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "כלי המקדש ג,ב",
    "quote": "ויהיו מהן שוערין לפתח שערי המקדש ולהגיף דלתותיו",
    "result": {
@@ -4366,7 +4408,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "משנה למלך כלי המקדש ד,יז",
    "quote": "איש אחד היה ממונה על נעילת שערים ועל פיו היו נועלין ועל פיו היו פותחין",
    "result": {
@@ -4380,7 +4422,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "תפארת ישראל (יכין) שקלים ה,א",
    "quote": "לתקן, ולנעול שערי המקדש בערב, ולחזור ולפתחן בבוקר על פיו",
    "result": {
@@ -4394,7 +4436,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "תפארת ישראל (יכין) סוכה ה,ה",
    "quote": "שלש לפתיחת שערים של עזרה בבוקר",
    "result": {
@@ -17470,6 +17512,34 @@
     "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.5?lang=he",
     "version": "Warsaw, 1881",
     "parshan": "משנה למלך",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/33/quote_short",
+   "ref": "כסף משנה כלי המקדש ג,ג",
+   "quote": "וידוע דהלכה כרבי יוסי לגבי רבי מאיר והוא הדין לגבי רבי חנינא בן אנטיגנוס",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/34/quote_short",
+   "ref": "כסף משנה כלי המקדש ג,ג",
+   "quote": "שהאומרים השיר על הכלים ואין אומרים בפה אינם עולים ממנין שנים עשר לוים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
     "kind": "פרשן"
    }
   },
