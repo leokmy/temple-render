@@ -6,7 +6,7 @@
 - ✓ **T-1242** – entries/hishtachavaya.json chain/6: הבודק כבר תיקן את הניסוח בתחנה 5; הושלם מראה המקום כלי המקדש ז,ג עם לשונו ולשון המניין שב-ז,ה (refs_verified). status נשאר "נבדק". **מקור:** רמב"ם כלי המקדש ז,ג; ז,ה; סוכה ה,ה.
 - ✓ **T-1283 (ערך חדש)** – entries/maamadot.json "אנשי המעמד – ישראל העומדים על הקרבן", תת-ערך של tamid_shel_shachar: 28 שורות בשרשרת (27 ציטוטים + סגולה), שלוש מחלוקות (טעם העמדת הטמאים; מי הם הטמאים; איזה מעמד נדחה במוסף ובקרבן העצים), שמונה עניינים הלכתיים; סגולה – אגדה מן הבבלי (תענית כז,ב). טקסט בלבד, אין עצם במודל ואין מידה. status "טיוטה". נוסף ל-related של hishtachavaya, magrefa, tamid_shel_shachar. **מקור:** במדבר כח,ב; תענית ד,א–ד; כז,ב; תמיד ה,ו; פסחים פב,א; רמב"ם כלי המקדש ו; תמידין ומוספין ו,ה.
 - ✓ **T-1117** – entries/bundle.json נבנה מחדש (tools/build_entries_bundle.py): 112 ערכים, 146 אובייקטים ממופים.
-- **בדיקות:** validate_entries – 112 ערכים, 0 שגיאות; verify_quote – 2388 ציטוטים, 0 "לא נמצא" (כל 28 של maamadot וכל החדשים ב-payis, shnei_gizrei_etzim, hishtachavaya – "אומת"; 2 "דומה (שינויי נוסח)" ישנים, לא שלי); test_verify_quote 12 PASS; direction_check --no-model – FAIL 0 (WARN אחד ישן ב-lishkat_hatlaim); test_direction_check 61/61; lashon_audit – FAIL 0, פתוחים 3 (כמו קודם); test_lashon_audit 26/26.
+- **בדיקות:** validate_entries – 112 ערכים, 0 שגיאות; verify_quote – 2393 ציטוטים (אחרי המיזוג עם main), 0 "לא נמצא" (כל 28 של maamadot וכל החדשים ב-payis, shnei_gizrei_etzim, hishtachavaya – "אומת"; 2 "דומה (שינויי נוסח)" ישנים, לא שלי); test_verify_quote 12 PASS; direction_check --no-model – FAIL 0 (WARN אחד ישן ב-lishkat_hatlaim); test_direction_check 61/61; lashon_audit – FAIL 0, פתוחים 3 (כמו קודם); test_lashon_audit 26/26.
 
 ## לא בוצע / חסום
 - **הזוהר** – לא נדרש; מחבר "ממלכת הזוהר" לא הופעל.

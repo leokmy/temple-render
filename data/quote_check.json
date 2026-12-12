@@ -160,7 +160,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2092,
+  "אומת": 2131,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -168,7 +168,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 457,
+  "אומת": 471,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -177,7 +177,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1420,
+   "אומת": 1459,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
@@ -9056,6 +9056,32 @@
    }
   },
   {
+   "file": "entries/hishtachavaya.json",
+   "path": "chain/6/refs_verified/0/quote",
+   "ref": "רמב\"ם כלי המקדש ז,ג",
+   "quote": "וּבְכָל יוֹם תּוֹקְעִין בַּמִּקְדָּשׁ שָׁלֹשׁ תְּקִיעוֹת לִפְתִיחַת הַשְּׁעָרִים תְּקִיעָה תְּרוּעָה וּתְקִיעָה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ז,ג"
+   }
+  },
+  {
+   "file": "entries/hishtachavaya.json",
+   "path": "chain/6/refs_verified/1/quote",
+   "ref": "רמב\"ם כלי המקדש ז,ה",
+   "quote": "שָׁלֹשׁ לִפְתִיחַת שְׁעָרִים. וְתֵשַׁע לְתָמִיד שֶׁל שַׁחַר. וְתֵשַׁע לְתָמִיד שֶׁל בֵּין הָעַרְבַּיִם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ז,ה"
+   }
+  },
+  {
    "file": "entries/ish_har_habayit.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"א, לך לך, מאמר יא, פסקה י (פא:)",
@@ -12790,6 +12816,376 @@
    }
   },
   {
+   "file": "entries/maamadot.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "תענית כז,ב (אגדה)",
+   "quote": "אלמלא מעמדות לא נתקיימו שמים וארץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Taanit.27b",
+    "url": "https://www.sefaria.org/Taanit.27b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תענית כז,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר כח,ב",
+   "quote": "צו את בני ישראל ואמרת אלהם את קרבני לחמי לאשי ריח ניחחי תשמרו להקריב לי במועדו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.28.2",
+    "url": "https://www.sefaria.org/Numbers.28.2?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר כח,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/1/quote_short",
+   "ref": "תענית ד,ב",
+   "quote": "וכי היאך קרבנו של אדם קרב, והוא אינו עומד על גביו, התקינו נביאים הראשונים עשרים וארבע משמרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.2",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/2/quote_short",
+   "ref": "תענית ד,ב",
+   "quote": "על כל משמר ומשמר היה מעמד בירושלים של כהנים, של לוים, ושל ישראלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.2",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/3/quote_short",
+   "ref": "תענית ד,ב",
+   "quote": "וישראל שבאותו משמר מתכנסין לעריהן וקוראין במעשה בראשית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.2",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/4/quote_short",
+   "ref": "תענית ד,ג",
+   "quote": "ואנשי המעמד היו מתענין ארבעה ימים בשבוע, מיום שני ועד יום חמישי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.3",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ג"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/5/quote_short",
+   "ref": "תענית ד,ג",
+   "quote": "פרשה גדולה, קורין אותה בשנים, והקטנה ביחיד, בשחרית ובמוסף. ובמנחה נכנסין וקורין על פיהן, כקורין את שמע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.3",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ג"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/6/quote_short",
+   "ref": "תענית ד,א",
+   "quote": "בשלשה פרקים בשנה כהנים נושאין את כפיהן ארבע פעמים ביום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,א"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/7/quote_short",
+   "ref": "תענית ד,ד",
+   "quote": "כל יום שיש בו הלל, אין בו מעמד בשחרית. קרבן מוסף, אין בו בנעילה. קרבן עצים, אין בו במנחה, דברי רבי עקיבא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.4",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ד"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/8/quote_short",
+   "ref": "תענית ד,ד",
+   "quote": "חזר רבי עקיבא להיות שונה כבן עזאי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Taanit.4.4",
+    "url": "https://www.sefaria.org/Mishnah_Taanit.4.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תענית ד,ד"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/9/quote_short",
+   "ref": "תמיד ה,ו",
+   "quote": "וראש המעמד היה מעמיד את הטמאים בשער המזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.5.6",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.5.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ה,ו"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/10/quote_short",
+   "ref": "תענית כז,ב",
+   "quote": "אנשי משמר היו מתפללין על קרבן אחיהם שיתקבל ברצון. ואנשי מעמד מתכנסין לבית הכנסת, ויושבין ארבע תעניות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Taanit.27b",
+    "url": "https://www.sefaria.org/Taanit.27b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תענית כז,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/11/quote_short",
+   "ref": "תענית כז,ב",
+   "quote": "בשני — על יורדי הים. בשלישי — על הולכי מדברות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Taanit.27b",
+    "url": "https://www.sefaria.org/Taanit.27b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "תענית כז,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/12/quote_short",
+   "ref": "פסחים פב,א",
+   "quote": "ראש המעמד היה מעמיד את הטמאין על שער המזרח. מאי טעמא? אמר רב יוסף: כדי לביישן. רבא אמר: מפני החשד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.82a",
+    "url": "https://www.sefaria.org/Pesachim.82a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים פב,א"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/13/quote_short",
+   "ref": "ברטנורא תמיד ה,ו",
+   "quote": "של אותו בית אב שלא היו ראויים לעבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.5.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.5.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/14/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ה,ו",
+   "quote": "מעמיד המצורעים שכבר טהרו מצרעתם בשערי המזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.5.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.5.6?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/15/quote_short",
+   "ref": "כלי המקדש ו,א",
+   "quote": "שיבררו מישראל כשרים ויראי חטא ויהיו שלוחי כל ישראל לעמד על הקרבנות והם הנקראים אנשי מעמד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,א"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/16/quote_short",
+   "ref": "כלי המקדש ו,א",
+   "quote": "ועל כל מעמד ומעמד אחד מהן ממנה על כלם והוא נקרא ראש המעמד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,א"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/17/quote_short",
+   "ref": "כלי המקדש ו,ב",
+   "quote": "מי שהיה מהן בירושלים או קרוב לה נכנסין למקדש עם משמר כהנה ולויה של אותה שבת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,ב"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/18/quote_short",
+   "ref": "כלי המקדש ו,ד",
+   "quote": "מתפללין ארבע תפלות שחרית ומנחה ונעילה ועוד מוסיפין תפלה אחרת בין שחרית ומנחה והיא יתרה להן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,ד"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/19/quote_short",
+   "ref": "כלי המקדש ו,ה",
+   "quote": "וקבוצן לכל תפלה מארבע תפלות אלו ועמידתן שם לתפלה ולתחנה ולבקשה ולקרות בתורה נקרא מעמד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,ה"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/20/quote_short",
+   "ref": "כלי המקדש ו,ח",
+   "quote": "וכל יום שיש בו קרבן מוסף לא היה בו מעמד לא בתפלה שניה שלהם ולא במנחה. אלא בשחרית ובנעילה בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,ח"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/21/quote_short",
+   "ref": "כלי המקדש ו,יא",
+   "quote": "כדי שלא יכנסו למעמדם כשהם מנולין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ו,יא"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/22/quote_short",
+   "ref": "תמידין ומוספין ו,ה",
+   "quote": "וראש המעמד כשהיה שומע את קולה היה מעמיד את הטמאים על שער המזרח מפני החשד. שידעו הכל שעדין לא הביאו כפרתן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ה"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/23/quote_short",
+   "ref": "כסף משנה כלי המקדש ו,ז",
+   "quote": "וכתב בהשגות והיא יתירה להם א\"א איני יודע מהו שאמר והיא יתירה להם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.7",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.7?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/24/quote_short",
+   "ref": "כסף משנה תמידין ומוספין ו,ה",
+   "quote": "וכרבא דאמר הכי ופירש״י מפני החשד שלא יחשדום שמפני מלאכתן הם נחדלים מלעבוד עבודה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/25/quote_short",
+   "ref": "תוספות יום טוב תמיד ה,ו",
+   "quote": "נראה שר\"ל שלכך מעמידין אותן בשער המזרח. שידעו הכל שעדיין לא הביאו כפרתן. שמפני כן לא הוכשרו לכנוס",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.5.6",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.5.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/maamadot.json",
+   "path": "chain/26/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ה,ו",
+   "quote": "והם עומדין בשליחות כל ישראל אצל הקרבת קרבנות צבור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.5.6",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.5.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/maarachot.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר ח\"ג, צו, מאמר ו, פסקה א (כח:) – תרגום עברי",
@@ -15337,7 +15733,63 @@
   },
   {
    "file": "entries/payis.json",
+   "path": "chain/13/quote_short",
+   "ref": "ר' עובדיה מברטנורא יומא ב,ג",
+   "quote": "לְפִיכָךְ זָכָה הָרִאשׁוֹן שֶׁהִגִּיעַ לוֹ הַפַּיִס בַּזְּרִיקָה, וְהַסָּמוּךְ לוֹ בַּשְּׁחִיטָה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Yoma.2.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.2.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/payis.json",
    "path": "chain/14/quote_short",
+   "ref": "ריטב\"א יומא כה,א",
+   "quote": "מפני שמן הסתם הזורק הוא המקטיר כדי שתעשה עבודת הדם והבשר בכהן אחד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.25a",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.25a?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/15/quote_short",
+   "ref": "ריטב\"א יומא כה,א",
+   "quote": "וכל מי שיזכה לשחוט יזכה חברו של ימינו לזרוק וכן כולם על סדר ימין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.25a",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.25a?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/16/quote_short",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "אותן שהיו אחרוני׳ אחר הי״ג שזכו בתמיד וזה נר׳ נכון יותר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/17/quote_short",
    "ref": "תמידין ומוספין ד,א",
    "quote": "כָּל הָעֲבוֹדוֹת הָאֵלּוּ שֶׁעוֹשִׂין בְּכָל יוֹם בְּפַיִס הָיוּ עוֹשִׂין אוֹתָן",
    "result": {
@@ -15350,7 +15802,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "תמידין ומוספין ד,ג–ד",
    "quote": "לְפִי שֶׁאָסוּר לִמְנוֹת יִשְׂרָאֵל אֶלָּא עַל יְדֵי דָּבָר אַחֵר",
    "result": {
@@ -15363,7 +15815,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "תמידין ומוספין ד,ה",
    "quote": "הַפַּיִס הָרִאשׁוֹן מִי תּוֹרֵם אֶת הַמִּזְבֵּחַ",
    "result": {
@@ -15376,9 +15828,9 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "תמידין ומוספין ד,ו",
-   "quote": "הַפַּיִס הַשֵּׁנִי זוֹכִין בּוֹ שְׁלֹשָׁה עָשָׂר עַל סֵדֶר עֲמִידָתָן",
+   "quote": "וְזֶה שֶׁיָּצָא בְּפַיִס רִאשׁוֹן הוּא שׁוֹחֵט תָּמִיד שֶׁל שַׁחַר. וְהַשֵּׁנִי שֶׁעוֹמֵד בְּצִדּוֹ הוּא מְקַבֵּל אֶת דַּם הַתָּמִיד וְהוּא זוֹרְקוֹ",
    "result": {
     "status": "אומת",
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6",
@@ -15389,7 +15841,20 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/20/refs_verified/0/quote",
+   "ref": "רמב\"ם תמידין ומוספין ד,ו",
+   "quote": "הַפַּיִס הַשֵּׁנִי זוֹכִין בּוֹ שְׁלֹשָׁה עָשָׂר עַל סֵדֶר עֲמִידָתָן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ו"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/21/quote_short",
    "ref": "תמידין ומוספין ד,ז",
    "quote": "מִי שֶׁלֹּא הִקְטִיר קְטֹרֶת מִיָּמָיו יָבוֹא וְיָפִיס",
    "result": {
@@ -15402,7 +15867,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "תמידין ומוספין ד,ח",
    "quote": "הַפַּיִס הָרְבִיעִי מִתְקַבְּצִין כֻּלָּן וּמְפִיסִין לֵידַע מִי מַעֲלֶה אֵיבָרִים",
    "result": {
@@ -15415,7 +15880,7 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "כסף משנה ומשנה למלך על תמידין ומוספין ד,ו; ד,ח; תוספות יום טוב יומא ב,ה",
    "quote": "ואע\"ג דשני גזרים של שחר היו בכהן אחד ושל בין הערבים היו בשני כהנים כדתנן בפרק הנזכר",
    "result": {
@@ -15429,7 +15894,21 @@
   },
   {
    "file": "entries/payis.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/24/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ג,א",
+   "quote": "דמי שנפל עליו הגורל הוא השוחט, והסמוך לו זורק",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.3.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/payis.json",
+   "path": "chain/25/quote_short",
    "ref": "רמב\"ם מעשה הקרבנות ו,יא–יז",
    "quote": "נמצאת למד שהכבש או העז מוליכין אותו שמונה למזבח",
    "result": {
@@ -18292,6 +18771,48 @@
   {
    "file": "entries/shnei_gizrei_etzim.json",
    "path": "chain/20/quote_short",
+   "ref": "ריטב\"א יומא כב,א",
+   "quote": "שהזוכה בו יזכה בסדור מערכה ושני גזרי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.22a",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.22a?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/21/quote_short",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "חתיכות של עץ ארוכות ככל רחב המערכה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/22/quote_short",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "וכהן שזכה בו שחרית זוכה בו ערבית ואו׳ לכהן שבימינו זכה עמי לערב בגזיר השני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shnei_gizrei_etzim.json",
+   "path": "chain/23/quote_short",
    "ref": "פירוש המשניות לרמב\"ם יומא ב,ה",
    "quote": "ובאה הקבלה כי זה נאמר בתמיד של בין הערבים כי בשל שחר כבר נאמר בו בפירוש",
    "result": {
@@ -18305,7 +18826,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "פירוש המשניות לרמב\"ם תמיד ב,ג",
    "quote": "אף על פי שהאש היה יורד מן השמים מצוה להביא מן ההדיוט",
    "result": {
@@ -18319,7 +18840,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "פירוש המשניות לרמב\"ם תמיד ב,ג",
    "quote": "וכבר ביאר הגמרא ואמר מי שזכה בתרומת הדשן יזכה בסדור מערכה ובשני גזירי עצים",
    "result": {
@@ -18333,7 +18854,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "תמידין ומוספין ב,ב",
    "quote": "וכן מצוה להעלות שני גזרים של עץ עם תמיד של שחר יותר על עצי המערכה",
    "result": {
@@ -18346,7 +18867,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/27/quote_short",
    "ref": "תמידין ומוספין ב,ב",
    "quote": "וכן מוסיפין שני גזרים עם תמיד של בין הערבים",
    "result": {
@@ -18359,7 +18880,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/25/quote_short",
+   "path": "chain/28/quote_short",
    "ref": "תמידין ומוספין ב,ג",
    "quote": "שני גזרים של בין הערבים מעלין אותן שני כהנים. כל אחד ואחד בעץ יחידי בידו",
    "result": {
@@ -18372,7 +18893,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/26/quote_short",
+   "path": "chain/29/quote_short",
    "ref": "תמידין ומוספין ד,ה",
    "quote": "והוא מסדר את המערכה. והוא מעלה שני גזרי עצים למזבח",
    "result": {
@@ -18385,7 +18906,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/27/quote_short",
+   "path": "chain/30/quote_short",
    "ref": "תמידין ומוספין ו,א",
    "quote": "ואחר כך מעלה שני גזרי עצים ומניחן על מערכה גדולה להרבות האש",
    "result": {
@@ -18398,7 +18919,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/28/quote_short",
+   "path": "chain/31/quote_short",
    "ref": "ביאת מקדש ט,ה",
    "quote": "והמסדר שני גזרי עצים על המערכה הרי הוא כמקטיר איברים וחיב מיתה שהעצים קרבן הוא",
    "result": {
@@ -18411,7 +18932,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/29/quote_short",
+   "path": "chain/32/quote_short",
    "ref": "איסורי מזבח ז,ג",
    "quote": "והגזרין שעשה משה אמה ארכן ואמה רחבן ועבין כמחק גדיש של סאה וכמותן עושין לדורות",
    "result": {
@@ -18424,7 +18945,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/30/quote_short",
+   "path": "chain/33/quote_short",
    "ref": "כסף משנה תמידין ומוספין ד,ה",
    "quote": "אחר שסידר המערכה והדלקה נותן לרוחב המערכה שני עצים ארוכים ארכן לרוחב המערכה",
    "result": {
@@ -18438,7 +18959,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/31/quote_short",
+   "path": "chain/34/quote_short",
    "ref": "כסף משנה תמידין ומוספין ד,ח",
    "quote": "שמי שזכה בהם בבקר אומר בערב לחבירו זכה עמי בעץ שני",
    "result": {
@@ -18452,7 +18973,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/32/quote_short",
+   "path": "chain/35/quote_short",
    "ref": "לחם משנה תמידין ומוספין ב,ב",
    "quote": "דהאי קרא לא אתי לסדור מערכה הגדולה אלא לסדור שני גזרי עצים של המערכה הגדולה",
    "result": {
@@ -18466,7 +18987,7 @@
   },
   {
    "file": "entries/shnei_gizrei_etzim.json",
-   "path": "chain/33/quote_short",
+   "path": "chain/36/quote_short",
    "ref": "תפארת ישראל (יכין), יומא ב,ה",
    "quote": "אבל ב' גזירין שבבוקר הזוכה בתרומת הדשן מעלן",
    "result": {
