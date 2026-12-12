@@ -118,6 +118,34 @@ case('הפתוחות לא השתנו מן התוספת', op4, set(op))
 md4 = Q.render(a4)
 case('OPEN.md: סעיפי יתומות, כפולות והתנגשות', all(k in md4 for k in ('## יתומות', 'T-30', '## כפולות עם נמען שונה', '## פתוחות שהוגדרו ביותר מקובץ אחד')))
 case('אין משימה שהיא גם פתוחה וגם סגורה (סינתטי)', not (op4 & cl4))
+# --- "כנראה נסגרה" (T-1184, תחנה 4): ראיה עקיפה, בנפרד מ"פתוחה" ---
+case('סינתטי בסיסי: אין "כנראה נסגרה" (אין אזכורים מחוץ ל-queue ואין קבצים בשם)', a['likely_closed'], [])
+w('queue/new_tasks_12-12_station4_z.md', '''# תחנה 4
+## משימות חדשות
+- **T-40** [הממציא] לבנות את `tools/new_tool.py` עם בדיקה.
+- **T-41** [הממציא] לבנות את tools/missing_tool.py.
+- **T-42** [סוכן ג] דוח לשון.
+- **T-43** [סוכן ג] דבר שאין לו שום ראיה.
+- **T-44** [הממציא] לשפר את night_report.py.
+''')
+os.makedirs(os.path.join(TMP, 'tools')); os.makedirs(os.path.join(TMP, 'docs'))
+w('tools/new_tool.py', '# כלי חדש\n'); w('tools/night_report.py', '# T-9: דוח לילה\n')
+w('docs/report.md', 'דוח: T-42 בוצעה – דוח הלשון נכתב. T-12 הושלמה.\n')
+a5 = Q.audit(TMP); op5 = {t['n']: t for t in a5['open_tasks']}
+case('T-40: הקובץ שהמשימה ביקשה קיים – כנראה נסגרה', op5[40]['likely'], ['הקובץ קיים: tools/new_tool.py'])
+case('T-41: הקובץ לא קיים – פתוחה בלי ראיה', op5[41]['likely'], [])
+case('T-42: אזכור בדוח docs/ – כנראה נסגרה', op5[42]['likely'], ['נזכרת ב-docs/report.md'])
+case('T-43: בלי ראיה – פתוחה', op5[43]['likely'], [])
+case('T-44: שם קובץ בלי תיקייה נמצא במאגר', op5[44]['likely'], ['הקובץ קיים: tools/night_report.py'])
+case('T-9 (חסומה) ו-T-12 (חלקית) – אזכור אינו הופך אותן ל"כנראה נסגרה"', (op5[9]['likely'], op5[12]['likely']), ([], []))
+case('"כנראה נסגרה" אינה סוגרת: נשארות ברשימת הפתוחות, והמניין הוגדרו = נסגרו + פתוחות',
+     (a5['likely_closed'], {40, 42, 44} <= set(op5), a5['defined'] == a5['closed'] + a5['open'], a5['closed']), ([40, 42, 44], True, True, a4['closed']))
+md5 = Q.render(a5, recent=3)   # כל מה שעד T-41 – "ישנות"
+sec_open = md5.split('## פתוחות ישנות יותר')[1].split('## כנראה נסגרו')[0]; sec_lik = md5.split('## כנראה נסגרו')[1].split('\n## ')[0]
+case('OPEN.md: בישנות – T-40 בסעיף "כנראה נסגרו" ולא בין הפתוחות; T-41 בין הפתוחות ולא ב"כנראה נסגרו"',
+     ('T-40' in sec_lik, 'T-40' in sec_open, 'T-41' in sec_open, 'T-41' in sec_lik), (True, False, True, False))
+case('OPEN.md: בחדשות – הערת "כנראה נסגרה" ליד T-42', '*כנראה נסגרה: נזכרת ב-docs/report.md*' in md5)
+case('אזכור בתוך queue/ אינו ראיה (T-14 נזכרת בכותרת T-22)', op5[14]['likely'], [])
 shutil.rmtree(TMP, ignore_errors=True)
 
 # --- המאגר האמיתי ---
@@ -128,5 +156,9 @@ case('אמיתי: T-1072 ו-T-1101 (✓ בתחנה 1) סגורות', 1072 in rc 
 case('אמיתי: T-1074 הוחלפה ב-T-1107', any(t['n'] == 1074 and 'הוחלפה ב-T-1107' in t['evidence'] for t in r['closed_tasks']))
 case('אמיתי: render רץ ומכיל את הסיכום', 'פתוחות:' in Q.render(r))
 case('אמיתי: T-1101 יתומה (✓ בלי הגדרה בתור); מניין: הוגדרו = נסגרו + פתוחות', 1101 in r['orphans'] and r['defined'] == r['closed'] + r['open'])
+rl = set(r['likely_closed'])
+case('אמיתי: "כנראה נסגרו" – תת-קבוצה של הפתוחות, ואינה ריקה ואינה הכול', rl <= ro and 0 < len(rl) < len(ro))
+mdr = Q.render(r)
+case('אמיתי: OPEN.md מפריד "כנראה נסגרו" מן הפתוחות הישנות', '## כנראה נסגרו' in mdr and 'פתוחות בלי שום ראיה' in mdr)
 print('INFO אמיתי: הוגדרו %d, נסגרו %d, פתוחות %d' % (r['defined'], r['closed'], r['open']))
 print('%d/%d' % (OK, OK + FAIL)); sys.exit(1 if FAIL else 0)

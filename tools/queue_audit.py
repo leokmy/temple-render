@@ -11,6 +11,11 @@
 #   (6) "יתומה": מספר שיש לו ✓ בקובץ תור אבל שורת ההגדרה שלו אינה בקובצי התור שבמאגר (משימה שניתנה בהנחיה, או שהוגדרה
 #       בדרייב) – נספרת כסגורה ומדווחת בנפרד (orphans); אינה נכנסת למניין "הוגדרו".
 #   כפולות: מספר שהוגדר ביותר מקובץ תור אחד. אותו נמען – תזכורת; נמען אחר – חשד להתנגשות מספרים (collisions).
+# "כנראה נסגרה" (T-1184, הממציא, תחנה 4, 12.12.2026) – ראיה עקיפה למשימה שנשארה פתוחה; **אינה סוגרת** אותה ואינה משנה את
+#   המניין, רק מפרידה ברשימת הישנות בין "כנראה נסגרה – לוודא" ל"פתוחה":
+#   (7) מספר המשימה נזכר בקובץ טקסט במאגר שמחוץ ל-queue/ (כותרת כלי, נתון, דוח ב-docs/ או ב-work/) – מי שבנה רשם את המספר.
+#   (8) קובץ שהמשימה נקבה בשמו (`tools/x.py`, data/y.json ...) קיים במאגר.
+#   משימה שנרשמה "לא בוצע / חסום" או "חלקי" אינה מסומנת "כנראה נסגרה".
 # משימה בלי ראיה – פתוחה. משימה שנזכרה אחר כך בסעיף "לא בוצע / חסום / חלקי" – פתוחה, עם הערה.
 # לכל משימה פתוחה – הערכה מאיפה אפשר לבצע: [תחנה] / [סוכן א – Blender] / [לא מהתחנה] (פיגמה, GPT, Gemini, claude.ai, מיכאל).
 # ההערכה היא מילות מפתח בלבד; סימון מפורש "[תחנה]" בשורת המשימה גובר.
@@ -109,6 +114,48 @@ def commit_numbers(root):
     return found, n, sh
 
 
+TEXT_EXT = ('.py', '.json', '.md', '.sh', '.txt', '.js', '.html', '.yml', '.yaml', '.csv', '.srt')
+SKIP_DIRS = {'.git', 'queue', '.locks', 'node_modules', '__pycache__'}
+PATH_RE = re.compile(r'(?<![\w/.-])((?:tools|data|shots|entries|player|assets|docs|work|models)/[\w./-]*\w\.\w{1,5}|[\w-]+\.(?:py|sh|json|md|js|html|mp4|wav|glb|srt))(?![\w/-])')
+
+
+def mentions_outside_queue(root):
+    """{מספר: [נתיבים]} – אזכורי T-מספר בקובצי טקסט שמחוץ ל-queue/ (עד 2MB לקובץ). docs/ ראשון, אחריו tools/."""
+    found = {}
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(d for d in dns if d not in SKIP_DIRS)
+        for fn in sorted(fns):
+            if not fn.endswith(TEXT_EXT): continue
+            p = os.path.join(dp, fn)
+            try:
+                if os.path.getsize(p) > 2 * 1024 * 1024: continue
+                txt = open(p, encoding='utf-8', errors='replace').read()
+            except OSError: continue
+            rel = os.path.relpath(p, root).replace(os.sep, '/')
+            for n in {int(m.group(1)) for m in T_RE.finditer(txt)}: found.setdefault(n, []).append(rel)
+    rank = lambda r: (0 if r.startswith('docs/') else 1 if r.startswith('tools/') else 2, r)
+    return {n: sorted(v, key=rank) for n, v in found.items()}
+
+
+def named_files(title, root, index=None):
+    """קבצים שהמשימה נקבה בשמם וקיימים במאגר. שם בלי תיקייה – מחפשים ב-index (שם קובץ → נתיב)."""
+    out = []
+    for m in PATH_RE.finditer(title or ''):
+        f = m.group(1)
+        if '/' in f:
+            if os.path.isfile(os.path.join(root, f)): out.append(f)
+        elif index and f in index: out.append(index[f])
+    return sorted(set(out))
+
+
+def file_index(root):
+    idx = {}
+    for dp, dns, fns in os.walk(root):
+        dns[:] = sorted(d for d in dns if d not in SKIP_DIRS)
+        for fn in sorted(fns): idx.setdefault(fn, os.path.relpath(os.path.join(dp, fn), root).replace(os.sep, '/'))
+    return idx
+
+
 def _norm_to(to):
     """נמען לצורך השוואה: 'הממציא / סוכן א' ו'סוכן א' חולקים נמען – משווים קבוצות."""
     return frozenset(x.strip() for x in re.split(r'[/,]', to) if x.strip())
@@ -136,6 +183,15 @@ def audit(root=ROOT, queue_dir=None, use_git=True):
         if n in decisions: ev.append('data/decision_t%d.md' % n)
         t['evidence'] = ev; t['where'] = where(' '.join(['[%s]' % t['to'], t['flags'], t['title']]))
         (closed if ev else open_).append(t)
+    # T-1184: ראיה עקיפה לפתוחות – "כנראה נסגרה" (לא סוגרת, לא משנה את המניין)
+    ment = mentions_outside_queue(root); idx = file_index(root)
+    for t in open_:
+        lk = []
+        if not t['blocked'] and not t['partial']:
+            if t['n'] in ment: lk.append('נזכרת ב-' + ', '.join(ment[t['n']][:2]) + (' ועוד %d' % (len(ment[t['n']]) - 2) if len(ment[t['n']]) > 2 else ''))
+            nf = named_files(t['title'], root, idx)
+            if nf: lk.append('הקובץ קיים: ' + ', '.join(nf[:2]))
+        t['likely'] = lk
     dups = [t for t in tasks.values() if len({f for f, _ in t['defs']}) > 1]
     for t in dups:
         sets = [_norm_to(to) for _, to in t['defs'] if to]
@@ -144,6 +200,7 @@ def audit(root=ROOT, queue_dir=None, use_git=True):
                 orphans=sorted(t['n'] for t in orphans), duplicates=sorted(t['n'] for t in dups),
                 collisions=sorted(t['n'] for t in dups if t['collision']),
                 open_duplicates=sorted(t['n'] for t in dups if t in open_),
+                likely_closed=sorted(t['n'] for t in open_ if t['likely']),
                 commits_seen=n_commits, shallow=shallow, decisions=len(decisions), open_tasks=open_, closed_tasks=closed,
                 closed_by=dict(mark=sum(any(e.startswith('✓') for e in t['evidence']) for t in closed if not t.get('orphan')),
                                section_only=sum(not any(e.startswith('✓') for e in t['evidence']) and any(e.startswith('הושלם') for e in t['evidence']) for t in closed),
@@ -178,14 +235,21 @@ def render(a, recent=250, date=''):
             note = ''
             if t['partial']: note += ' — *בוצע חלקית*'
             if t['blocked']: note += ' — *נרשם כחסום/לא בוצע ב-%s*' % t['blocked'][-1].replace('new_tasks_', '').replace('.md', '')
+            if t.get('likely'): note += ' — *כנראה נסגרה: %s*' % '; '.join(t['likely'])
             L.append('- **%s** [%s] %s%s (`%s`)' % (t['id'], t['where'], title, note, t['file'].replace('new_tasks_', '').replace('.md', '')))
         L.append('')
+    lik = [t for t in old if t.get('likely')]; rest = [t for t in old if not t.get('likely')]
     L += ['## פתוחות ישנות יותר (עד T-%d): %d' % (cut, len(old)),
-          'בלי ראיה לסגירה בקובצי התור ובקומיטים שנסרקו. רובן כנראה נסגרו או הוחלפו – לבדוק לפני שלוקחים.', '']
+          'בלי ראיה לסגירה בקובצי התור ובקומיטים שנסרקו. מהן **%d "כנראה נסגרו"** (ראיה עקיפה – בסעיף הבא) ו-**%d פתוחות בלי שום ראיה** (כאן). לבדוק לפני שלוקחים.' % (len(lik), len(rest)), '']
     by = {}
-    for t in old: by.setdefault(t['to'] or 'לא צוין', []).append(t)
+    for t in rest: by.setdefault(t['to'] or 'לא צוין', []).append(t)
     for to in sorted(by, key=lambda k: (-len(by[k]), k)):
         L.append('- **%s** (%d): %s' % (to, len(by[to]), ', '.join(t['id'] for t in sorted(by[to], key=lambda t: t['n']))))
+    if lik:
+        L += ['', '## כנראה נסגרו – ישנות עם ראיה עקיפה (T-1184): %d' % len(lik),
+              'עדיין נספרות פתוחות. הראיה: מספר המשימה נזכר בקובץ שמחוץ ל-queue/, או שהקובץ שהמשימה נקבה בשמו קיים. לוודא ולסמן ✓ בקובץ תור.', '']
+        for t in sorted(lik, key=lambda t: t['n']):
+            L.append('- %s [%s] – %s' % (t['id'], t['to'] or 'לא צוין', '; '.join(t['likely'])))
     if a['collisions']:
         L += ['', '## כפולות עם נמען שונה (חשד להתנגשות מספרים): %d' % len(a['collisions']), ', '.join('T-%d' % n for n in a['collisions'])]
     if a['open_duplicates']:
@@ -207,5 +271,9 @@ if __name__ == '__main__':
     w = {}
     for t in a['open_tasks']:
         if t['n'] > max(x['n'] for x in a['open_tasks']) - A.recent: w[t['where']] = w.get(t['where'], 0) + 1
+    cut = max(x['n'] for x in a['open_tasks']) - A.recent
+    print('queue_audit: ישנות (עד T-%d): %d, מהן כנראה נסגרו %d ופתוחות בלי ראיה %d; כנראה נסגרו בסך הכול %d' % (
+        cut, sum(t['n'] <= cut for t in a['open_tasks']), sum(t['n'] <= cut and bool(t['likely']) for t in a['open_tasks']),
+        sum(t['n'] <= cut and not t['likely'] for t in a['open_tasks']), len(a['likely_closed'])))
     print('queue_audit: הוגדרו %d, נסגרו %d, פתוחות %d; יתומות %d, כפולות %d (פתוחות %d, נמען שונה %d); מ-%d האחרונים: %s; קומיטים שנסרקו %d%s' % (
         a['defined'], a['closed'], a['open'], len(a['orphans']), len(a['duplicates']), len(a['open_duplicates']), len(a['collisions']), A.recent, json.dumps(w, ensure_ascii=False), a['commits_seen'], ' (רדוד)' if a['shallow'] else ''))
