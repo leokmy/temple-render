@@ -167,13 +167,10 @@ for fn, pts in FIGALL.items():
     G('9', 'גובה הדמות 3.5: ' + fn, [fn], abs(h - mv('M075')) < 0.25, h, mv('M075'), msrc('M075'), sev='WARN')
 
 # ---------- חומרים (סעיף 12) ----------
-MATRULE = [(r'^(menorah__|menorah_lamps|shulchan__|mzahav__|lechem_kanim|lechem_snifin|bazichin|heichalDoor__m_e0a8|dvir__m_e0a8)', {'gold'}, 'כלי ההיכל בזהב – שמות כה; רמב"ם בית הבחירה א,יח'),
-           (r'^(mizbeach__|yesod__|kevesh__|kranot__)', {'altar_lime_plaster'}, msrc('M032')),
-           (r'^sikra__', {'sikra_red'}, msrc('M129')),
-           (r'^nikanor_door', {'corinthian_bronze'}, msrc('M012')),
-           (r'^(kiyor__|kiyor_dadim)', {'bronze'}, 'שמות ל,יח (כיור נחושת); ' + msrc('M092')),
-           (r'^parochet', {'parochet_weave'}, msrc('M124')),
-           (r'^heichal_gold_cladding', {'gold_cladding'}, msrc('M064'))]
+# הכללים עצמם ב-tools/shot_matrules.py (בלי bpy; נבדקים ב-tools/test_shot_audit.py) – T-1266
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shot_matrules
+MATRULE = shot_matrules.matrules(msrc)
 PREVIS = re.compile(r'(previs|^Material(\.\d+)?$|^m_c0392b|debug|placeholder)', re.I)
 BLOOD = re.compile(r'(blood|\bdam\b|_dam_|^dam)', re.I)
 MISSING_IMG = set()
@@ -416,10 +413,9 @@ def audit(sh):
         if PREVIS.search(mn): C('12', 'חומר זמני/previs בפריים: ' + mn, 'WARN', ','.join(sorted(users)[:3]), '', 'T-171 סעיף 12', sorted(users)[:4])
         if BLOOD.search(mn): C('9', 'חומר דם בפריים: ' + mn, 'BAD', ','.join(sorted(users)[:3]), 'אין דם', 'החלטת מיכאל', sorted(users)[:4])
     for on in [n for n in vis if n in D.objects and n not in FIG]:
-        for rx, allow, src in MATRULE:
-            if re.match(rx, on):
-                ms = {m.name for m in D.objects[on].data.materials if m} if D.objects[on].type == 'MESH' else set()
-                if ms and not ms <= allow: C('12', 'חומר אסור ב-' + on, 'BAD', ','.join(sorted(ms - allow)), ','.join(sorted(allow)), src, [on])
+        ms = {m.name for m in D.objects[on].data.materials if m} if D.objects[on].type == 'MESH' else set()
+        for badm, allow, src in shot_matrules.forbidden(on, ms, MATRULE):
+            C('12', 'חומר אסור ב-' + on, 'BAD', ','.join(badm), ','.join(allow), src, [on])
     # סעיף 13: חדירות בטווח
     # BAD רק אם מקום החדירה בתוך הפריים, לא מוסתר, וגודלה בפריים לפחות 2 פיקסלים (ברוחב RW); אחרת WARN/INFO
     from bpy_extras.object_utils import world_to_camera_view
