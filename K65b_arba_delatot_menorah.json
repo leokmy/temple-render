@@ -1,0 +1,154 @@
+{
+ "shot": "K65b_arba_delatot",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "found2",
+ "n_model": 7,
+ "dim": [
+  3,
+  4
+ ],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    489.5,
+    531.3,
+    489.9,
+    532.3
+   ],
+   "bbox_full": [
+    489.5,
+    531.3,
+    489.9,
+    532.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    492.6,
+    531.3,
+    493.0,
+    532.3
+   ],
+   "bbox_full": [
+    492.6,
+    531.3,
+    493.0,
+    532.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    495.8,
+    531.7,
+    496.0,
+    532.3
+   ],
+   "bbox_full": [
+    495.7,
+    531.3,
+    496.1,
+    532.3
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    497.9,
+    531.7,
+    498.2,
+    532.3
+   ],
+   "bbox_full": [
+    497.9,
+    531.3,
+    498.3,
+    532.3
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    499.8,
+    531.3,
+    500.2,
+    532.3
+   ],
+   "bbox_full": [
+    499.8,
+    531.3,
+    500.2,
+    532.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    502.9,
+    531.3,
+    503.3,
+    532.3
+   ],
+   "bbox_full": [
+    502.9,
+    531.3,
+    503.3,
+    532.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    505.9,
+    531.3,
+    506.3,
+    532.3
+   ],
+   "bbox_full": [
+    505.9,
+    531.3,
+    506.3,
+    532.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

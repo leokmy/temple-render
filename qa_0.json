@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V80_neger_a_e1.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 24.8,
+  "levels": 49,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

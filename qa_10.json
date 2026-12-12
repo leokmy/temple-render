@@ -1,0 +1,19 @@
+[
+ {
+  "file": "T221_17_kriat_shema_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.7,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 39.2,
+  "levels": 51,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

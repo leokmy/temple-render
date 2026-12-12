@@ -1,0 +1,151 @@
+{
+ "shot": "TF_23_birkat_kohanim_a",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "7of7",
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1142.2,
+    121.4,
+    1142.8,
+    122.5
+   ],
+   "bbox_full": [
+    1142.2,
+    121.4,
+    1142.8,
+    122.5
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1146.0,
+    121.3,
+    1146.6,
+    122.4
+   ],
+   "bbox_full": [
+    1146.0,
+    121.3,
+    1146.6,
+    122.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1149.8,
+    121.2,
+    1150.4,
+    122.3
+   ],
+   "bbox_full": [
+    1149.8,
+    121.2,
+    1150.4,
+    122.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1152.6,
+    121.1,
+    1153.2,
+    122.2
+   ],
+   "bbox_full": [
+    1152.6,
+    121.1,
+    1153.2,
+    122.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1154.8,
+    121.0,
+    1155.4,
+    122.1
+   ],
+   "bbox_full": [
+    1154.8,
+    121.0,
+    1155.4,
+    122.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1158.6,
+    120.9,
+    1159.2,
+    122.0
+   ],
+   "bbox_full": [
+    1158.6,
+    120.9,
+    1159.2,
+    122.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1162.5,
+    120.8,
+    1163.1,
+    121.9
+   ],
+   "bbox_full": [
+    1162.5,
+    120.8,
+    1163.1,
+    121.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
