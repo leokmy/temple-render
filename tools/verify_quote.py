@@ -348,7 +348,7 @@ MT_FAM = ['kesef', 'raavad', 'radbaz', 'lechem', 'mlamelech']
 FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}'], 'melekhet': ['Melekhet_Shlomo_on_{m}'],
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
-            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
+            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}', 'Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
             'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
             'ralbag': ['Ralbag_Beur_HaMilot_on_Torah,_{b}'],

@@ -63,9 +63,16 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Jerusalem_Talmud_Shekalim',
          # T-1134 (סוכן ג, תחנה 3): כסף משנה ורדב"ז על כלי המקדש (ג,ג – המנגנים והצוערים)
          'Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
-         'Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein']
+         'Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         # T-1097 (סוכן ג, תחנה 4): פיה"מ שקלים (ה,א – הממונים) והשגות הראב"ד על פרה אדומה
+         'Rambam_on_Mishnah_Shekalim', 'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer',
+         # T-1169 (סוכן ג, תחנה 4): הרדב"ז על ספר עבודה נמצא בספריא בתוך "פירוש מהר"י קורקוס ורדב"ז" (מהדורת פרידברג, נחלת הכלל) –
+         # הקובץ נקרא בשמו בספריא, כדי שדברי מהר"י קורקוס לא ייוחסו לרדב"ז
+         'Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         'Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_The_Chosen_Temple']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Mishneh_Torah,_Other_Sources_of_Impurity': ['Mishneh_Torah,_Other_Sources_of_Impurity', 'Mishneh_Torah,_Other_Sources_of_Defilement',
+ALIAS = {'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer': ["Hasagot_HaRa'avad_on_Mishneh_Torah,_Red_Heifer", 'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer'],   # T-1097 (תחנה 4)
+         'Mishneh_Torah,_Other_Sources_of_Impurity': ['Mishneh_Torah,_Other_Sources_of_Impurity', 'Mishneh_Torah,_Other_Sources_of_Defilement',
                                                      'Mishneh_Torah,_Other_Fathers_of_Impurity', 'Mishneh_Torah,_Shaar_Avot_HaTumot'],
          'Mishneh_Torah,_Red_Heifer': ['Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Parah_Adumah'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer': ['Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer', 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer'],
@@ -153,6 +160,8 @@ def get1(ref, version=None):
             time.sleep(3 * (k + 1))
 def clean(s):
     if isinstance(s, list): return [clean(x) for x in s]   # מפרשים: רשימה בתוך רשימה
+    # T-1169 (תחנה 4): הערות שוליים של המהדיר (מהדורת פרידברג) אינן לשון המפרש – מוסרות, כדי שלא יקטעו ציטוט ולא ייוחסו לו
+    if isinstance(s, str): s = re.sub(r'<sup[^>]*footnote-marker[^>]*>.*?</sup>\s*<i[^>]*class="footnote"[^>]*>.*?</i>', '', s, flags=re.S)
     return re.sub(r'<[^>]+>', '', s) if isinstance(s, str) else s
 def ver(d, j):
     v = [j.get('heVersionTitle'), j.get('heLicense')]
