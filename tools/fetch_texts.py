@@ -60,13 +60,19 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Other_Sources_of_Impurity', 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer',
          'Rambam_on_Mishnah_Zevachim', 'Rambam_on_Mishnah_Yoma', 'Rambam_on_Mishnah_Parah',
          # T-1126 (סוכן ג, תחנה 2): ירושלמי שקלים (ה,א – הממונים; בן גבר)
-         'Jerusalem_Talmud_Shekalim']
+         'Jerusalem_Talmud_Shekalim',
+         # T-1134 (סוכן ג, תחנה 3): כסף משנה ורדב"ז על כלי המקדש (ג,ג – המנגנים והצוערים)
+         'Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         'Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_Other_Sources_of_Impurity': ['Mishneh_Torah,_Other_Sources_of_Impurity', 'Mishneh_Torah,_Other_Sources_of_Defilement',
                                                      'Mishneh_Torah,_Other_Fathers_of_Impurity', 'Mishneh_Torah,_Shaar_Avot_HaTumot'],
          'Mishneh_Torah,_Red_Heifer': ['Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Parah_Adumah'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer': ['Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer', 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer'],
          'Tur,_Orach_Chayim': ['Tur,_Orach_Chayim', 'Tur,_Orach_Chaim'],
+         # T-1134 (סוכן ג, תחנה 3)
+         'Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein': ['Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein', 'Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+                                  'Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_Who_Serve_Therein'],
          # T-945 (סוכן ג, לילה מד)
          'Mishneh_Torah,_Things_Forbidden_on_the_Altar': ['Mishneh_Torah,_Things_Forbidden_on_the_Altar', 'Mishneh_Torah,_Forbidden_Things_on_the_Altar',
                                                          'Mishneh_Torah,_Things_Forbidden_on_the_Alter'],
