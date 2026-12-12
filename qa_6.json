@@ -1,0 +1,37 @@
+[
+ {
+  "file": "TF_11_shaar_heichal_a.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 141.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 67.1,
+  "levels": 61,
+  "black_corners": [],
+  "red_sat": 0.02,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "found2",
+   "in_frame": 7,
+   "visible": 2,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [
+    "נר 3 (עמום לפי found2) לא נמדד דולק בפריים – רחוק/קטן",
+    "נר 4 (עמום לפי found2) לא נמדד דולק בפריים – רחוק/קטן"
+   ],
+   "summary": "מנורה: 0/7 דולקים (7 בפריים, 2 גלויים; מלאים 0, עמומים 0; lamps_state=found2) – מוסתרים: "
+  },
+  "fail": [],
+  "warn": [
+   "נר 3 (עמום לפי found2) לא נמדד דולק בפריים – רחוק/קטן",
+   "נר 4 (עמום לפי found2) לא נמדד דולק בפריים – רחוק/קטן"
+  ],
+  "ok": true
+ }
+]

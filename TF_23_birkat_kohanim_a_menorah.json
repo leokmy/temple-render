@@ -1,0 +1,151 @@
+{
+ "shot": "TF_23_birkat_kohanim_a",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "7of7",
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1057.8,
+    281.6,
+    1058.3,
+    282.6
+   ],
+   "bbox_full": [
+    1057.8,
+    281.6,
+    1058.3,
+    282.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1061.2,
+    281.5,
+    1061.7,
+    282.5
+   ],
+   "bbox_full": [
+    1061.2,
+    281.5,
+    1061.7,
+    282.5
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1064.6,
+    281.3,
+    1065.1,
+    282.4
+   ],
+   "bbox_full": [
+    1064.6,
+    281.3,
+    1065.1,
+    282.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1067.3,
+    281.3,
+    1067.7,
+    282.3
+   ],
+   "bbox_full": [
+    1067.3,
+    281.3,
+    1067.7,
+    282.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1069.1,
+    281.2,
+    1069.6,
+    282.2
+   ],
+   "bbox_full": [
+    1069.1,
+    281.2,
+    1069.6,
+    282.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1072.6,
+    281.0,
+    1073.0,
+    282.1
+   ],
+   "bbox_full": [
+    1072.6,
+    281.0,
+    1073.0,
+    282.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1076.0,
+    280.9,
+    1076.5,
+    281.9
+   ],
+   "bbox_full": [
+    1076.0,
+    280.9,
+    1076.5,
+    281.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

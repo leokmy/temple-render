@@ -1,0 +1,151 @@
+{
+ "shot": "PANO_heichal",
+ "w": 2560,
+ "h": 1280,
+ "lamps_state": "7of7",
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1000.4,
+    635.9,
+    1001.6,
+    638.3
+   ],
+   "bbox_full": [
+    1000.4,
+    635.9,
+    1001.6,
+    638.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1006.6,
+    635.8,
+    1007.7,
+    638.2
+   ],
+   "bbox_full": [
+    1006.6,
+    635.8,
+    1007.7,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1012.9,
+    635.8,
+    1014.1,
+    638.2
+   ],
+   "bbox_full": [
+    1012.9,
+    635.8,
+    1014.1,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1018.8,
+    635.8,
+    1020.0,
+    638.2
+   ],
+   "bbox_full": [
+    1018.8,
+    635.8,
+    1020.0,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1021.6,
+    635.7,
+    1022.8,
+    638.2
+   ],
+   "bbox_full": [
+    1021.6,
+    635.7,
+    1022.8,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1028.3,
+    635.7,
+    1029.5,
+    638.2
+   ],
+   "bbox_full": [
+    1028.3,
+    635.7,
+    1029.5,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1035.2,
+    635.6,
+    1036.4,
+    638.2
+   ],
+   "bbox_full": [
+    1035.2,
+    635.6,
+    1036.4,
+    638.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

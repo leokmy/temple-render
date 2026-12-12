@@ -1,0 +1,151 @@
+{
+ "shot": "K68b_axis",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    605.8,
+    524.0,
+    605.9,
+    524.4
+   ],
+   "bbox_full": [
+    605.8,
+    524.0,
+    605.9,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    606.8,
+    524.0,
+    606.9,
+    524.4
+   ],
+   "bbox_full": [
+    606.8,
+    524.0,
+    606.9,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    607.9,
+    524.0,
+    608.0,
+    524.4
+   ],
+   "bbox_full": [
+    607.9,
+    524.0,
+    608.0,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    608.6,
+    524.1,
+    608.7,
+    524.4
+   ],
+   "bbox_full": [
+    608.6,
+    524.1,
+    608.7,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    609.3,
+    524.0,
+    609.4,
+    524.4
+   ],
+   "bbox_full": [
+    609.3,
+    524.0,
+    609.4,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    610.3,
+    524.0,
+    610.4,
+    524.4
+   ],
+   "bbox_full": [
+    610.3,
+    524.0,
+    610.4,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    611.3,
+    524.0,
+    611.5,
+    524.4
+   ],
+   "bbox_full": [
+    611.3,
+    524.0,
+    611.5,
+    524.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}

@@ -1,0 +1,31 @@
+[
+ {
+  "file": "PANO_heichal.jpg",
+  "size": [
+   2560,
+   1280
+  ],
+  "brightness": 92.0,
+  "clipped": 0.06,
+  "crushed": 0.0,
+  "std": 46.0,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "7of7",
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 0, עמומים 0; lamps_state=7of7)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

@@ -1,0 +1,151 @@
+{
+ "shot": "K_ulam",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    355.5,
+    511.7,
+    355.8,
+    512.4
+   ],
+   "bbox_full": [
+    355.5,
+    511.7,
+    355.8,
+    512.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    357.9,
+    511.6,
+    358.2,
+    512.3
+   ],
+   "bbox_full": [
+    357.9,
+    511.6,
+    358.2,
+    512.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    360.3,
+    511.5,
+    360.6,
+    512.2
+   ],
+   "bbox_full": [
+    360.3,
+    511.5,
+    360.6,
+    512.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    361.8,
+    511.4,
+    362.1,
+    512.1
+   ],
+   "bbox_full": [
+    361.8,
+    511.4,
+    362.1,
+    512.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    363.5,
+    511.4,
+    363.8,
+    512.1
+   ],
+   "bbox_full": [
+    363.5,
+    511.4,
+    363.8,
+    512.1
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    365.9,
+    511.3,
+    366.2,
+    512.0
+   ],
+   "bbox_full": [
+    365.9,
+    511.3,
+    366.2,
+    512.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    368.3,
+    511.2,
+    368.6,
+    511.9
+   ],
+   "bbox_full": [
+    368.3,
+    511.2,
+    368.6,
+    511.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
