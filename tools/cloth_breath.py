@@ -137,6 +137,63 @@ def fire_push(boxes, fm, reach=FIRE_REACH, area_ref=0.012, disp=None, depth_scal
     return out, c
 
 
+def nearest_src(box, srcs, W, disp=None, depth_scale=None, src_disp=None):
+    """T-1298: האש הקרובה לדמות מתוך מקורות ידניים srcs = [(x, y), ...] (פיקסלים). המרחק נמדד מכפות הרגליים (אמצע
+    תחתית התיבה); עם disp – תלת-ממדי כמו ב-T-764 (הפרש disparity · depth_scale · W). מחזיר (אינדקס, מרחק בפיקסלים).
+    זו הפונקציה האחת שקובעת "איזו אש" גם לאוויר החם וגם לצל (fire_shadow.setup_src) – כדי שלא יסתרו זה את זה."""
+    x0, y0, x1, y1 = box
+    fx, fy = 0.5 * (x0 + x1), float(y1)
+    gd = figure_disp(disp, box) if disp is not None else None
+    depth_scale = FIRE_DEPTH_SCALE if depth_scale is None else depth_scale
+    best = (None, float('inf'))
+    for i, (sx, sy) in enumerate(srcs):
+        d = math.hypot(fx - sx, fy - sy)
+        if gd is not None:
+            sd = src_disp[i] if src_disp is not None else point_disp(disp, sx, sy)
+            if sd is not None: d = math.sqrt(d * d + ((gd - sd) * depth_scale * W) ** 2)
+        if d < best[1]: best = (i, d)
+    return best
+
+
+def point_disp(disp, x, y, r=4):
+    """T-1298: disparity חציוני בחלון קטן סביב נקודה (מקור אש ידני). None אם מחוץ לתמונה."""
+    H, W = disp.shape[:2]
+    xi, yi = int(round(x)), int(round(y))
+    if not (0 <= xi < W and 0 <= yi < H): return None
+    win = disp[max(0, yi - r):yi + r + 1, max(0, xi - r):xi + r + 1]
+    return float(np.median(win)) if win.size else None
+
+
+def fire_push_src(boxes, srcs, shape, reach=FIRE_REACH, disp=None, depth_scale=None, info=None):
+    """T-1298 (= T-1220): אוויר חם ממקורות אש ידניים (--fire_src) – שתי אשים בשוט (המערכה והאבוקה, או שתי מערכות:
+    תמיד ב,ג–ה). לכל דמות – מקדם -1..1 כמו fire_push, אבל מן האש **הקרובה אליה בלבד** (nearest_src): הסימן = הרחק
+    מאותה אש, הגודל = exp(-מרחק / (reach·W)). מקור ידני נחשב אש מלאה (אין מקדם שטח). מחזיר (push, nearest) –
+    nearest: אינדקס המקור לכל דמות. info (רשות): fig_disp, src_disp, dist (שבר מן הרוחב), push_2d."""
+    H, W = shape[:2]
+    srcs = [(float(x), float(y)) for (x, y) in srcs]
+    if not srcs: return [0.0] * len(boxes), [None] * len(boxes)
+    depth_scale = FIRE_DEPTH_SCALE if depth_scale is None else depth_scale
+    sd = [point_disp(disp, x, y) for (x, y) in srcs] if disp is not None else None
+    R = reach * W; out = []; near = []
+    if info is not None: info.update(fig_disp=[], src_disp=None if sd is None else [None if v is None else round(v, 3) for v in sd],
+                                     dist=[], push_2d=[])
+    for box in boxes:
+        x0, y0, x1, y1 = box
+        i, _ = nearest_src(box, srcs, W, disp, depth_scale, sd)
+        cx = 0.5 * (x0 + x1); cy = y1 - 0.2 * (y1 - y0)                  # גובה השוליים – כמו fire_push
+        ddx = cx - srcs[i][0]; d2 = math.hypot(ddx, cy - srcs[i][1]) + 1e-3
+        d = d2; gd = None
+        if disp is not None:
+            gd = figure_disp(disp, box)
+            if gd is not None and sd[i] is not None:
+                d = math.sqrt(d2 * d2 + ((gd - sd[i]) * depth_scale * W) ** 2) + 1e-3
+        out.append(float(np.clip(ddx / d * math.exp(-d / R), -1, 1))); near.append(i)
+        if info is not None:
+            info['fig_disp'].append(None if gd is None else round(gd, 3)); info['dist'].append(round(d / W, 4))
+            info['push_2d'].append(round(float(np.clip(ddx / d2 * math.exp(-d2 / R), -1, 1)), 3))
+    return out, near
+
+
 class CamInertia:
     """T-745: קפיץ מרוסן שמונע בתאוצה האופקית של המצלמה (tx בשבר מן הרוחב). step() מחזיר lag -1..1."""
     def __init__(self, fps, w, hz=0.9, zeta=0.3, gain=2000.0):

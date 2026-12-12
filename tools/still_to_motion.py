@@ -1316,8 +1316,9 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 lamps_lit=None, lamps_ignite=(), lamps_glint=True, breath_boxes=None, breath_kmask=None, breath_amp=1.0,
                 cloth_fire=0.0, cloth_inertia=0.0, cloth_fire_depth=True, cloth_gait=0.0, lamp_heads=None,
                 shadow_amp=1.0, shadow_mode='mod', shadow_src='auto', shadow_boxes=None, shadow_kmask=None, shadow_flame=True,
-                flame_sync=True, reflect_amp=None):
-    """מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
+                flame_sync=True, reflect_amp=None, fire_src=None):
+    """T-1298: fire_src – מקורות אש ידניים [(x, y), ...] בפיקסלים; האוויר החם (cloth_fire) והצל (fire_shadow) – מן הקרובה לכל דמות.
+    מחזיר גנרטור של פריימים (uint8 BGR). fx: fire, fire_soft (מנורה – הבהוב עדין), embers, rays, smoke, pillar (עמוד עשן ישר), dust, shake, grain.
     static (T-462): מסכה 0..1 – אזור שזז עם המצלמה כגוף קשיח ובלי שום אפקט. flames: מספר הנרות הנדרש בכל פריים
     (בתוך flame_box, או תיבת המסכה הקפואה). report: מילון שמתמלא בתוצאות הבדיקות (flames_bad, red_bad, red_max_seen).
     lens: מילון אפשרויות ל-film_lens.apply (ערפל אווירי, מיקוד, הילה) – ראה tools/film_lens.py.
@@ -1435,9 +1436,15 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
             if 'fire' not in fx:
                 rep['cloth_fire_skipped'] = 'אין fire בשוט (היכל/נר) – בלי אוויר חם'
             else:
-                fm_cf = fm if float(fm.sum()) > 20 else fire_mask(img)
                 cf_info = {}         # T-764: מרחק תלת-ממדי – לפי מפת העומק (אלא אם cloth_fire_depth=False)
-                cf_push, cf_c = _cb.fire_push(breath_boxes, fm_cf, disp=disp if cloth_fire_depth else None, info=cf_info)
+                if fire_src:         # T-1298: מקורות ידניים – כל דמות נדחפת מן האש הקרובה אליה
+                    cf_push, cf_near = _cb.fire_push_src(breath_boxes, fire_src, (h, w), disp=disp if cloth_fire_depth else None, info=cf_info)
+                    cf_c = None
+                    rep.update(fire_src=[[round(float(v_), 1) for v_ in s_] for s_ in fire_src], cloth_fire_nearest=cf_near,
+                               cloth_fire_dist=cf_info.get('dist'))
+                else:
+                    fm_cf = fm if float(fm.sum()) > 20 else fire_mask(img)
+                    cf_push, cf_c = _cb.fire_push(breath_boxes, fm_cf, disp=disp if cloth_fire_depth else None, info=cf_info)
                 if cloth_fire_depth:
                     rep.update(cloth_fire_push_2d=cf_info.get('push_2d'), cloth_fire_fig_disp=cf_info.get('fig_disp'),
                                cloth_fire_fire_disp=cf_info.get('fire_disp'))
@@ -1499,9 +1506,14 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         elif not breath_boxes:
             rep['shadow_skipped'] = 'אין תיבות כהנים (--protect kohanim)'
         else:
-            fm_sh = fm if float(fm.sum()) > 20 else fire_mask(img)
-            sh_st = _fs.setup(breath_boxes, breath_kmask, fm_sh, (h, w), shadow_amp,
-                              extra=(shadow_boxes, shadow_kmask) if shadow_boxes else None)
+            if fire_src:             # T-1298: מקורות ידניים – כל דמות מטילה צל מן האש הקרובה אליה
+                sh_st = _fs.setup_src(breath_boxes, breath_kmask, fire_src, (h, w), shadow_amp,
+                                      extra=(shadow_boxes, shadow_kmask) if shadow_boxes else None,
+                                      disp=disp if cloth_fire_depth else None)
+            else:
+                fm_sh = fm if float(fm.sum()) > 20 else fire_mask(img)
+                sh_st = _fs.setup(breath_boxes, breath_kmask, fm_sh, (h, w), shadow_amp,
+                                  extra=(shadow_boxes, shadow_kmask) if shadow_boxes else None)
             if sh_st is None:
                 rep['shadow_skipped'] = 'לא נמצאו אש או דמויות'
             else:
@@ -1510,6 +1522,12 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
                 rep.update(shadow_dir=_fs.shadow_dir(sh_st), shadow_fire=[round(v_, 1) for v_ in sh_st['fire']],
                            shadow_anchor_px=round(_fs.anchor_px(sh_st, 0.0, seed), 2), shadow_on_figure=0.0,
                            shadow_live=0.0, shadow_mode=shadow_mode, shadow_amp=shadow_amp)
+                if sh_st.get('fires'):   # T-1298
+                    rep.update(fire_src=[[round(float(v_), 1) for v_ in s_] for s_ in sh_st['fires']],
+                               shadow_fire_nearest=[g_['src'] for g_ in sh_st['figs']],
+                               shadow_fire_boxes=[list(g_['box']) for g_ in sh_st['figs']],
+                               shadow_away_src_min=round(min(fire_src_away(g_['dir'], g_['feet'], sh_st['fires'][g_['src']])
+                                                             for g_ in sh_st['figs']), 3))
                 sh_sum = None; sh_sq = None; sh_n = 0; sh_mean_abs = []
     # T-852/T-853 (הממציא, לילה מ): להבה, אור והשתקפות – מהבהבים כאחד (tools/flame_sync.py)
     fsync, refl = None, []
@@ -1973,6 +1991,58 @@ def render_shot(img, disp, out_frames, move='dolly_in', fx=(), dur=6.0, fps=25, 
         yield out8
 
 
+def parse_fire_src(spec, w, h):
+    """T-1298: '--fire_src x,y[;x,y]' → [(x, y), ...] בפיקסלים. ערכים 0..1 – שבר מן הרוחב/הגובה (כמו --smoke_src);
+    ערך מעל 1 – פיקסלים. שגיאה (ValueError) על זוג חסר, על ערך שאינו מספר ועל נקודה מחוץ לתמונה."""
+    out = []
+    for part in (spec or '').split(';'):
+        part = part.strip()
+        if not part: continue
+        vals = part.split(',')
+        if len(vals) != 2: raise ValueError('--fire_src: צריך x,y – התקבל "%s"' % part)
+        try: x, y = float(vals[0]), float(vals[1])
+        except ValueError: raise ValueError('--fire_src: "%s" אינו זוג מספרים' % part)
+        if not (math.isfinite(x) and math.isfinite(y)) or x < 0 or y < 0: raise ValueError('--fire_src: "%s" – ערך שלילי או לא סופי' % part)
+        if x <= 1.0 and y <= 1.0: x, y = x * w, y * h
+        if x > w or y > h: raise ValueError('--fire_src: "%s" מחוץ לתמונה (%dx%d)' % (part, w, h))
+        out.append((x, y))
+    if not out: raise ValueError('--fire_src: לא ניתן אף מקור')
+    return out
+
+
+def fire_src_away(direction, feet, src):
+    """T-1298: קוסינוס בין כיוון הצל של דמות לבין הכיוון "הרחק מן האש" (מן המקור אל כפות הרגליים). 1 = בדיוק הרחק."""
+    dx, dy = feet[0] - src[0], feet[1] - src[1]
+    n = math.hypot(dx, dy) + 1e-9
+    return float((direction[0] * dx + direction[1] * dy) / n)
+
+
+def fire_src_check(rep, boxes=None):
+    """T-1298: בדיקות הדוח של --fire_src; מחזיר רשימת כשלים (ריקה = עבר).
+    1. כל דמות שנדחפת (|push| > 0.05) – נדחפת הרחק מן האש הקרובה אליה (הסימן לפי מקומה ביחס לאותה אש).
+    2. הצל של כל דמות פונה הרחק מן האש הקרובה אליה (קוסינוס ≥ 0.99).
+    3. האוויר החם והצל בחרו לאותה דמות אותה אש."""
+    fails = []
+    srcs = rep.get('fire_src')
+    if not srcs: return fails
+    near, push = rep.get('cloth_fire_nearest'), rep.get('cloth_fire_push')
+    if near and push and boxes:
+        for i, (b, n_, p_) in enumerate(zip(boxes, near, push)):
+            if n_ is None or abs(p_) <= 0.05: continue
+            side = 0.5 * (b[0] + b[2]) - srcs[n_][0]
+            if abs(side) > 1.0 and (p_ > 0) != (side > 0):
+                fails.append('דמות %d נדחפת אל האש הקרובה אליה (מקור %d) ולא הרחק ממנה (T-1298)' % (i, n_))
+    if rep.get('shadow_away_src_min') is not None and rep['shadow_away_src_min'] < 0.99:
+        fails.append('צל שאינו פונה הרחק מן האש הקרובה (קוסינוס %.3f; T-1298)' % rep['shadow_away_src_min'])
+    sn, sb = rep.get('shadow_fire_nearest'), rep.get('shadow_fire_boxes')
+    if near and sn and sb and boxes:
+        for i, b in enumerate(boxes):
+            for n2, b2 in zip(sn, sb):
+                if all(abs(float(u) - float(v)) <= 1.0 for u, v in zip(b, b2)) and near[i] is not None and n2 != near[i]:
+                    fails.append('דמות %d: האוויר החם מן המקור %d והצל מן המקור %d (T-1298)' % (i, near[i], n2))
+    return fails
+
+
 def render_before(img, dur=6.0, fps=25, move='dolly_in'):
     """"לפני": זום שטוח כמו ב-gpt_teaser.py (zoompan) – כל התמונה זזה כגוף אחד."""
     h, w = img.shape[:2]; N = int(round(dur * fps))
@@ -2065,7 +2135,15 @@ def main(argv=None):
     ap.add_argument('--torch_follow', action='store_true',
                     help='T-542 הלהבה המצוירת בתמונה (הקרובה לנקודת ההתחלה) נגזרת, מקומה ממולא, והיא נעה עם המסלול')
     ap.add_argument('--torch_hole_max', type=float, default=FOLLOW_HOLE_MAX, help='T-542 סף "החור" במקום המקורי של הלהבה')
+    ap.add_argument('--fire_src', default=None,
+                    help='T-1298 מקורות אש ידניים "x,y[;x,y]" (שבר 0..1 מן התמונה, או פיקסלים): האוויר החם (--cloth_fire) והצל '
+                         '(--fx fire_shadow) – מן האש הקרובה לכל דמות, במקום ממרכז מסכת האש')
     A = ap.parse_args(argv)
+    fire_src = None
+    if A.fire_src:
+        try: fire_src = parse_fire_src(A.fire_src, A.w, A.h)
+        except ValueError as e_: raise SystemExit('FAIL: %s' % e_)
+        print('מקורות אש ידניים (T-1298): %s' % [(round(x_), round(y_)) for x_, y_ in fire_src])
     _set_torch_look(A.torch_scale, A.torch_reflect, A.torch_handle)
     img = load_img(A.img, A.w, A.h)
     disp = refine_depth(img, get_depth(A.depth, img))
@@ -2126,7 +2204,7 @@ def main(argv=None):
                                 cloth_fire=A.cloth_fire, cloth_inertia=A.cloth_inertia, cloth_fire_depth=not A.cloth_fire_flat,
                                 shadow_amp=A.shadow_amp, shadow_mode=A.shadow_mode, shadow_src=A.shadow_src,
                                 shadow_boxes=sboxes, shadow_kmask=skm, shadow_flame=not A.shadow_noflame,
-                                flame_sync=not A.firelight_noflame, reflect_amp=A.reflect_amp,
+                                flame_sync=not A.firelight_noflame, reflect_amp=A.reflect_amp, fire_src=fire_src,
                                 lamp_heads=(A.lamp_heads if A.lamp_heads in (None, 'auto') else
                                             __import__('lamps7').parse_heads(A.lamp_heads, A.w, A.h)),
                                 cloth_gait=A.cloth_gait or next((parse_torch_spec(s_, A.dur).get('gait_hz', 0.0)
@@ -2135,6 +2213,12 @@ def main(argv=None):
     print('still_to_motion: %s → %s (%d פריימים, עומק %s, תנועה %s, אפקטים %s%s)' % (
         A.img, A.out, n, A.depth, A.move, ','.join(fx), (', עדשה ' + A.lens) if A.lens else ''))
     fails = []
+    if rep.get('fire_src'):          # T-1298
+        print('מקורות אש ידניים (T-1298): %s; האש הקרובה לכל דמות – אוויר חם %s, צל %s; הרחק מן האש (צל) %s' % (
+            rep['fire_src'], rep.get('cloth_fire_nearest'), rep.get('shadow_fire_nearest'), rep.get('shadow_away_src_min')))
+        fails += fire_src_check(rep, kboxes)
+    elif fire_src:
+        print('מקורות אש ידניים (T-1298): לא היו בשימוש (צריך --cloth_fire עם breath, או --fx fire_shadow, ו-fire בשוט)')
     if flames:
         print('נרות: נדרש %d, במקור %s, פריימים חריגים %d' % (flames, rep.get('flames_source'), len(rep['flames_bad'])))
         if rep['flames_bad']: fails.append('מספר הנרות אינו %d: %s' % (flames, rep['flames_bad'][:6]))

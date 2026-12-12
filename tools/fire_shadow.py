@@ -113,19 +113,43 @@ def setup(boxes, kmask, fm, shape, amp=1.0, extra=None):
     figs = all_figures(boxes, kmask, shape, extra)
     if fb is None or not figs: return None
     H, W = shape[:2]
-    for g in figs:
-        dx = g['feet'][0] - fb[0]; dy = g['feet'][1] - fb[1]
-        d = math.hypot(dx, dy) + 1e-6
-        g['dir'] = (dx / d, dy / d)                     # מן האש אל הרגליים – הצל ממשיך בכיוון הזה
-        g['dist'] = d / W
-        # אש קרובה – צל ארוך יותר ורך יותר; רחוקה – קצר וחלש (עד שאינו נראה)
-        g['len'] = LEN * float(np.clip(0.6 + 1.2 * (0.35 - min(g['dist'], 0.35)), 0.6, 1.0))
-        g['str'] = float(np.clip(1.2 - 2.0 * g['dist'], 0.0, 1.0))
-        g['mask_any'] = float(g['m'].max())
-    figm = np.zeros((H, W), np.float32)
+    for g in figs: _fig_geom(g, fb, W)
+    return dict(fire=fb, figs=figs, figm=_fig_union(figs, (H, W)), amp=amp, shape=(H, W), mean=None)
+
+
+def _fig_geom(g, fb, W):
+    """כיוון, אורך ועוצמת הצל של דמות אחת מאש קבועה fb = (x, y)."""
+    dx = g['feet'][0] - fb[0]; dy = g['feet'][1] - fb[1]
+    d = math.hypot(dx, dy) + 1e-6
+    g['dir'] = (dx / d, dy / d)                     # מן האש אל הרגליים – הצל ממשיך בכיוון הזה
+    g['dist'] = d / W
+    # אש קרובה – צל ארוך יותר ורך יותר; רחוקה – קצר וחלש (עד שאינו נראה)
+    g['len'] = LEN * float(np.clip(0.6 + 1.2 * (0.35 - min(g['dist'], 0.35)), 0.6, 1.0))
+    g['str'] = float(np.clip(1.2 - 2.0 * g['dist'], 0.0, 1.0))
+    g['mask_any'] = float(g['m'].max())
+
+
+def _fig_union(figs, shape):
+    figm = np.zeros(shape, np.float32)
     for g in figs: figm = np.maximum(figm, g['m'])
-    figm = cv2.dilate(figm, np.ones((5, 5), np.uint8))
-    return dict(fire=fb, figs=figs, figm=figm, amp=amp, shape=(H, W), mean=None)
+    return cv2.dilate(figm, np.ones((5, 5), np.uint8))
+
+
+def setup_src(boxes, kmask, srcs, shape, amp=1.0, extra=None, disp=None):
+    """T-1298 (= T-1220): כמו setup, אבל האש נתונה ביד – srcs = [(x, y), ...] פיקסלים (--fire_src), אחת או יותר
+    (שתי אשים בשוט: תמיד ב,ג–ה). כל דמות מטילה צל מן האש **הקרובה אליה** (cloth_breath.nearest_src – אותה בחירה
+    שקובעת את האוויר החם), ולכל אש הבהוב משלה (flick_at עם אינדקס המקור), כך ששני הצלים אינם רוקדים יחד.
+    st['fires'] – המקורות; g['src'] – אינדקס האש של הדמות. מקור יחיד – זהה ל-setup עם אותו בסיס אש."""
+    import cloth_breath as _cb
+    srcs = [(float(x), float(y)) for (x, y) in (srcs or [])]
+    figs = all_figures(boxes, kmask, shape, extra)
+    if not srcs or not figs: return None
+    H, W = shape[:2]
+    sd = [_cb.point_disp(disp, x, y) for (x, y) in srcs] if disp is not None else None
+    for g in figs:
+        g['src'] = _cb.nearest_src(g['box'], srcs, W, disp, None, sd)[0]
+        _fig_geom(g, srcs[g['src']], W)
+    return dict(fire=srcs[0], fires=srcs, figs=figs, figm=_fig_union(figs, (H, W)), amp=amp, shape=(H, W), mean=None)
 
 
 def _cast(g, hs, ws, dx, dy, L, strength):
@@ -163,9 +187,12 @@ def shadow_map(st, flick, sway, lights=None, per_fig=False):
     if lights is None:
         for g in st['figs']:
             if g['str'] <= 0.01: continue
-            L = g['len'] * (1 - LEN_FLICK * flick)                     # הלהבה מתגבהת → הצל מתקצר
-            dx, dy = _rot(g['dir'][0], g['dir'][1], SWAY_DEG * sway)
-            sh = _cast(g, hs, ws, dx, dy, L, g['str'] * (1 + DARK_FLICK * flick))
+            # T-1298: flick/sway כרשימה – ערך לכל מקור אש (g['src']); מספר – אש אחת (כמו תמיד)
+            fl_ = flick[g.get('src', 0)] if isinstance(flick, (list, tuple)) else flick
+            sw_ = sway[g.get('src', 0)] if isinstance(sway, (list, tuple)) else sway
+            L = g['len'] * (1 - LEN_FLICK * fl_)                       # הלהבה מתגבהת → הצל מתקצר
+            dx, dy = _rot(g['dir'][0], g['dir'][1], SWAY_DEG * sw_)
+            sh = _cast(g, hs, ws, dx, dy, L, g['str'] * (1 + DARK_FLICK * fl_))
             acc = np.maximum(acc, sh)
             if per_fig: parts.append((g, None, sh))
     else:
@@ -193,6 +220,9 @@ def map_at(st, ts, seed=1, per_fig=False):
     """הצל ברגע ts: מן האש הקבועה (T-784) או מן האבוקות הנעות (T-787, st['torch_fn'])."""
     if st.get('torch_fn') is not None:
         return shadow_map(st, 0.0, 0.0, lights=torch_lights(st, ts, seed), per_fig=per_fig)
+    if len(st.get('fires') or ()) > 1:                              # T-1298: הבהוב נפרד לכל אש
+        fs_ = [flick_at(ts, seed, i) for i in range(len(st['fires']))]
+        return shadow_map(st, [a for a, _ in fs_], [b for _, b in fs_], per_fig=per_fig)
     f, s = flick_at(ts, seed)
     return shadow_map(st, f, s, per_fig=per_fig)
 
