@@ -2,8 +2,8 @@
  "tool": "zohar_check (T-531, סוכן ג, לילה כו)",
  "method": "search (צירוף 3–5 מילים, ביטוי מדויק) → id/source_ref/url במחבר ממלכת הזוהר; אומת = הצירוף נמצא במאמר/בפסקה שבמראה המקום (או במקבילה שמסורת הזוהר מפנה אליה)",
  "date": "2026-12-09",
- "checked": 89,
- "unique": 84,
+ "checked": 90,
+ "unique": 85,
  "items": {
   "ולכך נעשו בו עשרה נסים המקבילים לעשר ספירות": {
    "status": "אומת",
@@ -860,6 +860,17 @@
    "note": "נבדק בחיפוש \"ששה מעינות\" (targum) 10.12.2026, לילה לז, סוכן ד",
    "files": [
     "entries/simchat_beit_hashoeva.json#segula/items/0/quote_short"
+   ]
+  },
+  "משום שהוא ממרק ומבשם את המר לתת לו טעם": {
+   "status": "אומת",
+   "id": "Vayechi-66#4",
+   "source_ref": "זוהר ח\"א, ויחי, מאמר סו, פסקה ד (רמא:) — תרגום",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=66&s=4",
+   "ref_in_entry": "זוהר ח\"א, ויחי, מאמר סו, פסקה ד (רמא:) – בתרגום העברי",
+   "note": "נבדק ב-search \"ברית מלח\" וב-get_maamar Vayechi-66 (targum) 13.12.2026, תחנה 7, סוכן ד",
+   "files": [
+    "entries/melichat_haevarim.json#segula/items/1/quote_short"
    ]
   }
  }

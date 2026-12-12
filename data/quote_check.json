@@ -160,16 +160,16 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2153,
+  "אומת": 2205,
   "אומת (כתיב)": 144,
-  "זוהר – אומת": 90,
+  "זוהר – אומת": 91,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 482,
-  "זוהר – אומת": 90,
+  "אומת": 499,
+  "זוהר – אומת": 91,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1
@@ -177,9 +177,9 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1459,
+   "אומת": 1511,
    "אומת (כתיב)": 81,
-   "זוהר – אומת": 90,
+   "זוהר – אומת": 91,
    "זוהר – ממלכת הזוהר": 25,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
@@ -14063,6 +14063,632 @@
    }
   },
   {
+   "file": "entries/melichat_haevarim.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "רש\"י ויקרא ב,יג (אגדה)",
+   "quote": "שהברית כרותה למלח מששת ימי בראשית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Leviticus.2.13",
+    "url": "https://www.sefaria.org/Rashi_on_Leviticus.2.13?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "segula/items/1/quote_short",
+   "ref": "זוהר ח\"א, ויחי, מאמר סו, פסקה ד (רמא:) – בתרגום העברי",
+   "quote": "משום שהוא ממרק ומבשם את המר לתת לו טעם",
+   "result": {
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"א, ויחי, מאמר סו, פסקה ד (רמא:) — תרגום",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayechi&e=66&s=4",
+     "id": "Vayechi-66#4",
+     "note": "נבדק ב-search \"ברית מלח\" וב-get_maamar Vayechi-66 (targum) 13.12.2026, תחנה 7, סוכן ד"
+    }
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא ב,יג",
+   "quote": "וכל קרבן מנחתך במלח תמלח ולא תשבית מלח ברית אלהיך מעל מנחתך על כל קרבנך תקריב מלח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.2.13",
+    "url": "https://www.sefaria.org/Leviticus.2.13?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ב,יג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/1/quote_short",
+   "ref": "במדבר יח,יט",
+   "quote": "ברית מלח עולם הוא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.18.19",
+    "url": "https://www.sefaria.org/Numbers.18.19?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר יח,יט"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/2/quote_short",
+   "ref": "יחזקאל מג,כד",
+   "quote": "והשליכו הכהנים עליהם מלח והעלו אותם עלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ezekiel.43.24",
+    "url": "https://www.sefaria.org/Ezekiel.43.24?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "יחזקאל מג,כד"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ד,ג",
+   "quote": "הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום. וירדו ובאו להם ללשכת הגזית, לקרות את שמע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,ג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/4/quote_short",
+   "ref": "שקלים ח,ח",
+   "quote": "אברי התמיד, נתנין מחצי כבש ולמטה במזרח, ושל מוספין נתנין מחצי כבש ולמטה במערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.8.8",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.8.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ח,ח"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/5/quote_short",
+   "ref": "מידות ה,ג",
+   "quote": "לשכת המלח, שם היו נותנים מלח לקרבן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.5.3",
+    "url": "https://www.sefaria.org/Mishnah_Middot.5.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ה,ג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/6/quote_short",
+   "ref": "שקלים ז,ז",
+   "quote": "על המלח ועל העצים שיהיו הכהנים נאותים בהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Shekalim.7.7",
+    "url": "https://www.sefaria.org/Mishnah_Shekalim.7.7?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "שקלים ז,ז"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/7/quote_short",
+   "ref": "מנחות ג,ב",
+   "quote": "לא יצק, לא בלל, לא פתת, לא מלח, לא הניף, לא הגיש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Menachot.3.2",
+    "url": "https://www.sefaria.org/Mishnah_Menachot.3.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מנחות ג,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/8/quote_short",
+   "ref": "זבחים ו,ה",
+   "quote": "וספגו במלח, וזרקו על גבי האשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.6.5",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.6.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ו,ה"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/9/quote_short",
+   "ref": "מנחות כ,א",
+   "quote": "כשם שאי אפשר לקרבנות בלא כהונה, כך אי אפשר לקרבנות בלא מלח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.20a",
+    "url": "https://www.sefaria.org/Menachot.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כ,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/10/quote_short",
+   "ref": "מנחות כ,א",
+   "quote": "ואברי עולה, ועולת העוף – מנין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.20a",
+    "url": "https://www.sefaria.org/Menachot.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כ,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/10/quote2",
+   "ref": "מנחות כ,א",
+   "quote": "על כל קרבנך תקריב מלח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.20a",
+    "url": "https://www.sefaria.org/Menachot.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כ,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/11/quote_short",
+   "ref": "מנחות כ,א",
+   "quote": "תלמוד לומר ״מעל מנחתך״, ולא מעל דמך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.20a",
+    "url": "https://www.sefaria.org/Menachot.20a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כ,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/12/quote_short",
+   "ref": "מנחות כא,א",
+   "quote": "אבל היין והדם והעצים והקטרת אין טעונין מלח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21a",
+    "url": "https://www.sefaria.org/Menachot.21a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/13/quote_short",
+   "ref": "מנחות כא,א",
+   "quote": "אי ״תמלח״ – יכול במי מלח? תלמוד לומר: ״במלח״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21a",
+    "url": "https://www.sefaria.org/Menachot.21a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/14/quote_short",
+   "ref": "מנחות כא,א",
+   "quote": "הבא מלח שאינה שובתת, ואיזו זו? מלח סדומית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21a",
+    "url": "https://www.sefaria.org/Menachot.21a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/15/quote_short",
+   "ref": "מנחות כא,א",
+   "quote": "״תקריב״ כל שהוא, ״תקריב״ מכל מקום, ״תקריב״ ואפילו בשבת, ״תקריב״ ואפילו בטומאה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21a",
+    "url": "https://www.sefaria.org/Menachot.21a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/16/quote_short",
+   "ref": "מנחות כא,א",
+   "quote": "מביא האבר ונותן עליו מלח, וחוזר והופכו ונותן עליו מלח, ומעלהו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21a",
+    "url": "https://www.sefaria.org/Menachot.21a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,א"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/17/quote_short",
+   "ref": "מנחות כא,ב",
+   "quote": "בשלשה מקומות המלח נתונה: בלשכת המלח, ועל גבי הכבש, ובראשו של מזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21b",
+    "url": "https://www.sefaria.org/Menachot.21b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/18/quote_short",
+   "ref": "מנחות כא,ב",
+   "quote": "על גבי הכבש – ששם מולחים את האברים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21b",
+    "url": "https://www.sefaria.org/Menachot.21b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/19/quote_short",
+   "ref": "מנחות כא,ב",
+   "quote": "מלח שעל גבי האבר – מועלין בו, שעל גבי הכבש ושבראשו של מזבח – אין מועלין בו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21b",
+    "url": "https://www.sefaria.org/Menachot.21b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/20/quote_short",
+   "ref": "מנחות כא,ב",
+   "quote": "מה להלן משל ציבור, אף כאן משל ציבור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Menachot.21b",
+    "url": "https://www.sefaria.org/Menachot.21b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "מנחות כא,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/21/quote_short",
+   "ref": "סוכה נד,ב",
+   "quote": "חלבי תמיד של שחר ניתנין מחצי כבש ולמטה במזרח, ושל מוספין ניתנין מחצי כבש ולמטה במערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sukkah.54b",
+    "url": "https://www.sefaria.org/Sukkah.54b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוכה נד,ב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/22/quote_short",
+   "ref": "עירובין קד,א",
+   "quote": "בוזקין מלח על גבי כבש בשביל שלא יחליקו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Eruvin.104a",
+    "url": "https://www.sefaria.org/Eruvin.104a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "Eruvin.104a"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/23/quote_short",
+   "ref": "רש\"י ויקרא ב,יג",
+   "quote": "שהברית כרותה למלח מששת ימי בראשית, שהבטחו המים התחתונים לקרב במזבח במלח ונסוך המים בחג",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Leviticus.2.13",
+    "url": "https://www.sefaria.org/Rashi_on_Leviticus.2.13?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/24/quote_short",
+   "ref": "רש\"י מנחות כא,א",
+   "quote": "שמצויה בקיץ ובחורף ומלח סדומית והים משליכה לאגפה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Menachot.21a",
+    "url": "https://www.sefaria.org/Rashi_on_Menachot.21a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/25/quote_short",
+   "ref": "רש\"י מנחות כא,ב",
+   "quote": "אלמא דאבר עם מלחו שניהם קרויין עולה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Menachot.21b",
+    "url": "https://www.sefaria.org/Rashi_on_Menachot.21b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/26/quote_short",
+   "ref": "תוספות מנחות כא,ב",
+   "quote": "משם היו נוטלין מלח למלוח עורות קדשים בלשכת הפרוה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Menachot.21b",
+    "url": "https://www.sefaria.org/Tosafot_on_Menachot.21b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/27/quote_short",
+   "ref": "פירוש הרא\"ש תמיד לא,ב",
+   "quote": "הרחיקם מן המזבח כדי שתהא העלתם למזבח חשובה בעיניהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_the_Rosh_on_Tamid.31b",
+    "url": "https://www.sefaria.org/Commentary_of_the_Rosh_on_Tamid.31b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "המפרש (פירוש הרא\"ש) על תמיד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/28/quote_short",
+   "ref": "פירוש הרא\"ש תמיד לא,ב",
+   "quote": "היו מסדרין המוסף במערב כלפי שכינה והתמיד במזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_the_Rosh_on_Tamid.31b",
+    "url": "https://www.sefaria.org/Commentary_of_the_Rosh_on_Tamid.31b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "המפרש (פירוש הרא\"ש) על תמיד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/29/quote_short",
+   "ref": "ברטנורא תמיד ד,ג",
+   "quote": "ודוקא בימות החל היו נותנים אברי תמיד במערב לצד השכינה, אבל בשבתות דשל מוספין שהן חובת היום היו במערב, היו של תמיד במזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.4.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/30/quote_short",
+   "ref": "ברטנורא מנחות ג,ב",
+   "quote": "כל המנחה כלה, אלא הקמץ. דאלו מליחת הקמץ מעכבת היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Menachot.3.2",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Menachot.3.2?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/31/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יא",
+   "quote": "מצות עשה למלח כל הקרבנות קדם שיעלו למזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יא"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/32/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יא",
+   "quote": "ואין לך דבר שקרב למזבח בלא מלח חוץ מיין הנסכים והדם והעצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יא"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/33/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יא",
+   "quote": "ומצוה למלח הבשר יפה יפה כמולח בשר לצלי שמהפך את האיבר ומולח. ואם מלח כל שהוא אפלו בגרגיר מלח אחד כשר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יא"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/34/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יב",
+   "quote": "ואף על פי שלוקה הקרבן כשר והרצה. חוץ מן המנחה שהמלח מעכב בקמיצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יב"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/35/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יג",
+   "quote": "המלח שמולחין בו כל הקרבנות משל צבור כמו העצים. ואין היחיד מביא מלח או עצים לקרבנו מביתו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/36/quote_short",
+   "ref": "רמב\"ם איסורי מזבח ה,יג",
+   "quote": "ובשלשה מקומות היו נותנין המלח. בלשכת המלח. ועל גבי הכבש. ובראשו של מזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.13",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.13?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם איסורי מזבח ה,יג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/37/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ג",
+   "quote": "ונותנין האיברים מחצי כבש ולמטה במערבו. ושל מוספין היו נותנין אותן מחצי כבש ולמטה במזרחו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/38/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ג",
+   "quote": "ומולחין שם את האיברים וזורקין מלח על גבי הכבש אפלו בשבת. כדי שלא יחליק ויפלו הכהנים שם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ג"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/39/quote_short",
+   "ref": "רמב\"ם מעשה הקרבנות ו,ד",
+   "quote": "מוליכין את כל הנתחים לכבש ומולחין אותם שם. ואחר כך מעלין כל האיברים לראש המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם מעשה הקרבנות ו,ד"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/40/quote_short",
+   "ref": "רמב\"ם בית הבחירה ה,יז",
+   "quote": "שבדרום לשכת המלח. לשכת הפרוה. לשכת המדיחין. לשכת המלח שם נותנין מלח לקרבן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.5.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.5.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם בית הבחירה ה,יז"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/41/quote_short",
+   "ref": "כסף משנה תמידין ומוספין ו,ג",
+   "quote": "בוזקין מלח על גבי הכבש בשביל שלא יחליקו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/42/quote_short",
+   "ref": "תוספות יום טוב תמיד ד,ג",
+   "quote": "יש חילוף גרסאות בזה בסוף מסכת שקלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.4.3",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.4.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/melichat_haevarim.json",
+   "path": "chain/43/quote_short",
+   "ref": "תפארת ישראל (יכין) שקלים ח,ח",
+   "quote": "להכי הניחום תחלה במערב, כדי להניח פנוי דרך הכהנים למערכה שעל המזבח שהיה במזרח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Shekalim.8.8",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Shekalim.8.8?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
    "file": "entries/menorah.json",
    "path": "segula/items/0/quote_short",
    "ref": "זוהר, נח, מאמר מא, פסקה ב (עד.)",
@@ -21894,6 +22520,19 @@
   {
    "file": "entries/zrikat_dam_hatamid.json",
    "path": "chain/18/quote_short",
+   "ref": "זבחים נד,א",
+   "quote": "רב אמר: בבנין, לוי אמר: בדמים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.54a",
+    "url": "https://www.sefaria.org/Zevachim.54a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נד,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/19/quote_short",
    "ref": "זבחים נא,א",
    "quote": "מה שיריים, שאין מכפרין – טעונין יסוד; תחלת עולה, שמכפרת – אינו דין שטעונה יסוד",
    "result": {
@@ -21906,7 +22545,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "זבחים נג,א",
    "quote": "״אל יסוד מזבח״ – זה יסוד דרומי",
    "result": {
@@ -21919,7 +22558,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "יומא יד,ב",
    "quote": "מערבית דרומית — נותן מערבה, ואחר כך נותן דרומה",
    "result": {
@@ -21932,7 +22571,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "יומא טו,ב",
    "quote": "כל פינות שאתה פונה — לא יהו אלא דרך ימין למזרח, ברישא בההוא פגע",
    "result": {
@@ -21945,7 +22584,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "יומא כה,ב",
    "quote": "זורק מקבל, דאי אמרת שוחט מקבל — זימנין דשחיט זר",
    "result": {
@@ -21958,7 +22597,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "יומא לג,א",
    "quote": "והטבת חמש נרות קודם לדם התמיד, ודם התמיד קודם להטבת שתי נרות",
    "result": {
@@ -21971,7 +22610,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "רש\"י ויקרא א,ה",
    "quote": "עומד למטה וזורק מן הכלי לכתל המזבח למטה מחוט הסקרא כנגד הזויות",
    "result": {
@@ -21985,7 +22624,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/25/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "רש\"י זבחים נג,ב",
    "quote": "זורק נגד הפינה מן הכלי והדם מתפשט לשתי רוחות הפינה והרי הוא כמין גאם אות יונית עשויה ככף פשוטה",
    "result": {
@@ -21999,7 +22638,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/26/quote_short",
+   "path": "chain/27/quote_short",
    "ref": "רש\"י זבחים נג,ב",
    "quote": "ונמצא מן הדם לד' רוחות של מזבח מתנה לכל רוח",
    "result": {
@@ -22013,7 +22652,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/27/quote_short",
+   "path": "chain/28/quote_short",
    "ref": "רש\"י זבחים נג,ב",
    "quote": "דאי בשתים שברוח אחת לא הוי דם אלא בג' רוחות של מזבח ולא קרינן ביה סביב",
    "result": {
@@ -22027,7 +22666,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/28/quote_short",
+   "path": "chain/29/quote_short",
    "ref": "ברטנורא תמיד ד,א",
    "quote": "ונותן שתי מתנות שהן ארבע, אחת שהיא כשתים בקרן מזרחית צפונית",
    "result": {
@@ -22041,7 +22680,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/29/quote_short",
+   "path": "chain/30/quote_short",
    "ref": "ברטנורא יומא ב,ג",
    "quote": "לפיכך זכה הראשון שהגיע לו הפיס בזריקה, והסמוך לו בשחיטה",
    "result": {
@@ -22055,7 +22694,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/30/quote_short",
+   "path": "chain/31/quote_short",
    "ref": "פירוש הרא\"ש תמיד ל,ב",
    "quote": "ומה שמתחיל בקרן מזרחית צפונית לפי שהוא מקום לשחיטה וגם מסיים בקרן מערבית דרומית לפי ששירי הדם ניתנין בסמוך לו על יסוד דרומי",
    "result": {
@@ -22069,7 +22708,77 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/31/quote_short",
+   "path": "chain/32/quote_short",
+   "ref": "תוספות זבחים נא,ב",
+   "quote": "דדרשינן מן הפסוק תרתי מילי תחילת דמים ומיתורא דמזבח דרשינן שירים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.51b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.51b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/33/quote_short",
+   "ref": "תוספות זבחים נא,ב",
+   "quote": "דקודם יש לי להעמיד פשטא דקרא דתחילת מתנות והייתור לשירים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.51b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.51b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/34/quote_short",
+   "ref": "תוספות זבחים נג,ב",
+   "quote": "תנן שירי הדם היה שופך על יסוד דרומי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/34/quote2",
+   "ref": "תוספות זבחים נג,ב",
+   "quote": "דכולה שמעתא מוכחת דמצוה במתן שיריים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/35/quote_short",
+   "ref": "תוספות זבחים נד,א",
+   "quote": "אף על גב דלמטה לא הוי רבוע למעלה במקום המערכה הוי רבוע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Zevachim.54a",
+    "url": "https://www.sefaria.org/Tosafot_on_Zevachim.54a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/36/quote_short",
    "ref": "פירוש המשניות לרמב\"ם זבחים ה,ד",
    "quote": "הוצרכנו שיהיו המתנות כוללים ארבע כותלי המזבח וזה יהא כשיזה שתי מתנות בשני קרנות שהן באלכסון",
    "result": {
@@ -22083,7 +22792,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/32/quote_short",
+   "path": "chain/37/quote_short",
    "ref": "פירוש המשניות לרמב\"ם תמיד ד,א",
    "quote": "וביאר כאן שאותן שתי קרנות הם מזרחית צפונית ומערבית דרומית",
    "result": {
@@ -22097,7 +22806,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/33/quote_short",
+   "path": "chain/38/quote_short",
    "ref": "מעשה הקרבנות ה,א",
    "quote": "ומקבלת הדם ואילך מצות כהנה וכל הזבחים קבול דמן בכלי שרת ביד כהן",
    "result": {
@@ -22110,7 +22819,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/34/quote_short",
+   "path": "chain/39/quote_short",
    "ref": "מעשה הקרבנות ה,ו",
    "quote": "וזורק ממנו במזרק שתי זריקות על שתי זויות המזבח באלכסון מחצי המזבח ולמטה על קרן מזרחית צפונית ועל קרן מערבית דרומית",
    "result": {
@@ -22123,7 +22832,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/35/quote_short",
+   "path": "chain/40/quote_short",
    "ref": "מעשה הקרבנות ה,ו",
    "quote": "שיהיה הדם מקיף על הזויות כמין ג\"ם. כדי שימצא הדם של שתי מתנות על ארבעה כתלי המזבח",
    "result": {
@@ -22136,7 +22845,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/36/quote_short",
+   "path": "chain/41/quote_short",
    "ref": "מעשה הקרבנות ה,ו",
    "quote": "ושירי הדם נשפכין על היסוד הדרומי",
    "result": {
@@ -22149,7 +22858,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/37/quote_short",
+   "path": "chain/42/quote_short",
    "ref": "תמידין ומוספין א,י",
    "quote": "והכל כמעשה העולה שכתבנו במעשה הקרבנות",
    "result": {
@@ -22162,7 +22871,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/38/quote_short",
+   "path": "chain/43/quote_short",
    "ref": "תמידין ומוספין ד,ו",
    "quote": "והשני שעומד בצדו הוא מקבל את דם התמיד והוא זורקו",
    "result": {
@@ -22175,7 +22884,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/39/quote_short",
+   "path": "chain/44/quote_short",
    "ref": "תמידין ומוספין ו,ב",
    "quote": "ואחר כך זורק הדם זה שקבלו",
    "result": {
@@ -22188,7 +22897,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/40/quote_short",
+   "path": "chain/45/quote_short",
    "ref": "תמידין ומוספין ו,ג",
    "quote": "ואחר שזורקין את הדם מטיב זה שבהיכל חמש נרות",
    "result": {
@@ -22201,7 +22910,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/41/quote_short",
+   "path": "chain/46/quote_short",
    "ref": "פסולי המוקדשין ב,א",
    "quote": "כל הדמים הנתנין על מזבח החיצון. אם נתן מתנה אחת בלבד כפר",
    "result": {
@@ -22214,7 +22923,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/42/quote_short",
+   "path": "chain/47/quote_short",
    "ref": "פסולי המוקדשין ב,ב",
    "quote": "וכל הנתנין בזריקה שנתנן בשפיכה יצא",
    "result": {
@@ -22227,7 +22936,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/43/quote_short",
+   "path": "chain/48/quote_short",
    "ref": "כסף משנה מעשה הקרבנות ה,ו",
    "quote": "דברייתא לא הוה שמיע לרב דאי הוה שמיע ליה לא הוה פליג",
    "result": {
@@ -22241,7 +22950,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/44/quote_short",
+   "path": "chain/49/quote_short",
    "ref": "כסף משנה מעשה הקרבנות ה,ו",
    "quote": "פירוש למטה מחוט הסיקרא שחוגר באמצע המזבח",
    "result": {
@@ -22255,7 +22964,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/45/quote_short",
+   "path": "chain/50/quote_short",
    "ref": "תוספות יום טוב תמיד ד,א",
    "quote": "דתרתי מילי ילפינן מינה לתחלת מתן דמים שצריכה יסוד",
    "result": {
@@ -22269,7 +22978,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/46/quote_short",
+   "path": "chain/51/quote_short",
    "ref": "תפארת ישראל (יכין) תמיד ד,א",
    "quote": "וזורק הדם מהכלי כמצליף, ומתכוון שיבוא קלוח הזריקה נגד זוית ההוא, למטה מחוט הסקרא",
    "result": {
@@ -22283,7 +22992,7 @@
   },
   {
    "file": "entries/zrikat_dam_hatamid.json",
-   "path": "chain/47/quote_short",
+   "path": "chain/52/quote_short",
    "ref": "תפארת ישראל (יכין) תמיד ג,א",
    "quote": "דמי שנפל עליו הגורל הוא השוחט, והסמוך לו זורק",
    "result": {
