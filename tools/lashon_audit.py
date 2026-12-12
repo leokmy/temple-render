@@ -12,8 +12,11 @@
 # FAIL: ערך בסטטוס "נבדק" שבשדה לשון המקור שלו (quote / quote_short / quote_from בשרשרת, במחלוקות ובהלכות)
 #   כתוב "לא אומת" (לא "מחדש") – כלומר ערך שנבדק מציג לשון שלא אומתה. (חוזה הסבב: ציטוט ממקור פתוח עם קישור.)
 #
-# פלט: work/lashon_audit/report.json, work/lashon_audit/report.md, ו-data/lashon_queue.json (תור עבודה לסוכן ג).
-# שימוש: python3 -I tools/lashon_audit.py [--root .] [--out work/lashon_audit] [--queue data/lashon_queue.json] [--no-queue]
+# פלט: work/lashon_audit/report.json, work/lashon_audit/report.md; ורק עם --write גם data/lashon_queue.json (תור עבודה לסוכן ג).
+# שימוש: python3 -I tools/lashon_audit.py [--root .] [--out work/lashon_audit] [--write [--queue data/lashon_queue.json]]
+# T-1124 (סוכן ג, תחנה 3): ברירת המחדל היא מצב בדיקה – הכלי אינו כותב לתוך המאגר (data/lashon_queue.json), כדי שהרצה
+#   כבדיקה לא תשאיר שינוי לא מוטמע שחוסם git pull --rebase. הבדיקה עצמה, הדוח וקוד היציאה זהים בשני המצבים;
+#   במצב בדיקה נדפסת שורת מידע אם התור שבמאגר אינו מעודכן. --no-queue נשאר לתאימות (אין לו השפעה: כך ממילא ברירת המחדל).
 # קוד יציאה 1 אם יש FAIL.
 import os, re, sys, json, glob, argparse, collections, datetime, urllib.parse
 
@@ -391,7 +394,8 @@ def main(argv=None):
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--out', default=None)
     ap.add_argument('--queue', default=None)
-    ap.add_argument('--no-queue', action='store_true')
+    ap.add_argument('--no-queue', action='store_true', help='תאימות לאחור – אינו כותב את התור (כך גם ברירת המחדל)')
+    ap.add_argument('--write', action='store_true', help='T-1124: לכתוב את תור העבודה (data/lashon_queue.json או --queue)')
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
     out = a.out or os.path.join(root, 'work', 'lashon_audit')
@@ -401,17 +405,26 @@ def main(argv=None):
     rep['generated'] = datetime.date.today().isoformat()
     json.dump(rep, open(os.path.join(out, 'report.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     write_md(rep, os.path.join(out, 'report.md'))
-    if not a.no_queue:
-        qp = a.queue or os.path.join(root, 'data', 'lashon_queue.json')
-        json.dump({'tool': 'lashon_audit (T-386)', 'generated': rep['generated'], 'for': 'סוכן ג – מקורות וקריינות',
-                   'note': 'תור עבודה: כל מראה מקום שמסומן "לא אומת" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). '
-                           'אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py.',
-                   'summary': rep['summary'], 'queue': rep['queue']},
-                  open(qp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    qp = a.queue or os.path.join(root, 'data', 'lashon_queue.json')
+    qdoc = {'tool': 'lashon_audit (T-386)', 'generated': rep['generated'], 'for': 'סוכן ג – מקורות וקריינות',
+            'note': 'תור עבודה: כל מראה מקום שמסומן "לא אומת" במאגר, לפי עדיפות (FAIL ← לא אומת ← לסנכרן). '
+                    'אחרי אימות – לרשום ב-data/lashon_verified.json ולהריץ שוב את tools/lashon_audit.py --write.',
+            'summary': rep['summary'], 'queue': rep['queue']}
+    stale = None
+    if a.write and not a.no_queue:   # T-1124: כתיבה לתוך המאגר רק בבקשה מפורשת
+        json.dump(qdoc, open(qp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    else:                            # מצב בדיקה: לא כותבים; רק מודיעים אם התור שבמאגר התיישן
+        try:
+            cur = json.load(open(qp, encoding='utf-8'))
+            stale = cur.get('queue') != qdoc['queue'] or cur.get('summary') != qdoc['summary']
+        except (OSError, ValueError):
+            stale = True
     s = rep['summary']
     print(f"lashon_audit: {s['status']} – {s['occurrences']} מופעים, {s['sources']} מקורות, לסנכרן {s['sync_warnings']} "
           f"({s['sync_refs']} מקורות), לאמת מחדש {s['reverify']}, FAIL {s['fail']}")
     print(f"  T-817: פתוחים {s['open']} · הערות גישה היסטוריות {s['access_notes']} · מחרוזות קוד {s['code_strings']}")
+    if stale:
+        print('  T-1124: מצב בדיקה – התור (' + os.path.basename(qp) + ') לא נכתב ואינו מעודכן; לעדכון: --write')
     for f in rep['fails']:
         print('FAIL', f['file'], f['path'], f['ref'])
     return 1 if rep['fails'] else 0

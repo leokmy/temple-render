@@ -56,9 +56,18 @@ w('entries/bundle.json', {'x': 'תמיד ז,ג – לא אומת'})             
 open(os.path.join(T, 'tools', 'x.py'), 'w', encoding='utf-8').write(
     '# שכבת השיר\n#   12 קולות (ערכין ב,ו: "אין פוחתין" – לא אומת)\nx = 1\n')
 out = os.path.join(T, 'out'); q = os.path.join(T, 'data', 'lashon_queue.json')
-rc = la.main(['--root', T, '--out', out, '--queue', q])
+# T-1124: מצב בדיקה (ברירת המחדל, וגם עם --queue בלי --write) אינו כותב את התור; הדוח והתוצאה זהים לריצת --write
+rc0 = la.main(['--root', T, '--out', out])
+rc0b = la.main(['--root', T, '--out', out, '--queue', q])
+check('T-1124: מצב בדיקה אינו כותב את התור', rc0 == 0 and rc0b == 0 and not os.path.exists(q))
+rep0 = json.load(open(os.path.join(out, 'report.json'), encoding='utf-8'))
+rc = la.main(['--root', T, '--out', out, '--queue', q, '--write'])
 rep = json.load(open(os.path.join(out, 'report.json'), encoding='utf-8'))
 s = rep['summary']
+check('T-1124: הדוח במצב בדיקה זהה לדוח של --write', rep0 == rep and os.path.exists(q))
+_qb = open(q, 'rb').read()
+la.main(['--root', T, '--out', out, '--queue', q]); la.main(['--root', T, '--out', out, '--queue', q, '--write', '--no-queue'])
+check('T-1124: ריצת בדיקה חוזרת אינה משנה תור קיים', open(q, 'rb').read() == _qb)
 check('ריצה נקייה: קוד 0 (הטיוטה אינה מעכבת)', rc == 0 and s['fail'] == 0, s)
 check('מספר המופעים (bundle מדולג; כולל הערת הגישה של T-817)', s['occurrences'] == 10, s)
 refs = {it['ref'] for it in rep['items']}
@@ -85,8 +94,8 @@ check('T-817: סכום הקטגוריות', s['open'] + s['access_notes'] + s['c
 # 3. FAIL: ערך "נבדק" עם לשון שלא אומתה
 w('entries/draft.json', {'id': 'draft', 'status': 'נבדק', 'chain': [
     {'ref': 'יומא כא,א', 'quote_short': 'ניסי דבראי', 'quote_from': 'פרשנים – לא אומת'}]})
-rc = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'lashon_audit.py'), '--root', T, '--out', out, '--no-queue'],
-                    capture_output=True, text=True)
+rc = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(ROOT, 'tools', 'lashon_audit.py'), '--root', T, '--out', out, '--no-queue'],
+                    capture_output=True, text=True, encoding='utf-8')
 rep = json.load(open(os.path.join(out, 'report.json'), encoding='utf-8'))
 check('FAIL וקוד 1', rc.returncode == 1 and rep['summary']['status'] == 'FAIL' and rep['fails'][0]['ref'] == 'יומא כא,א', rc.stdout)
 print(f'{ok}/{ok}')
