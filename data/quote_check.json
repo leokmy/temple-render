@@ -1,6 +1,6 @@
 {
  "tool": "verify_quote (T-198)",
- "generated": "2026-12-10",
+ "generated": "2026-12-12",
  "texts": [
   "Arakhin",
   "Avodah_Zarah",
@@ -47,6 +47,7 @@
   "Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure",
   "Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
   "Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple",
+  "Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
   "Lamentations",
   "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Leviticus",
@@ -153,7 +154,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1971,
+  "אומת": 1975,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -162,7 +163,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 400,
+  "אומת": 404,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -180,7 +181,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 652,
+   "אומת": 656,
    "אומת (כתיב)": 61,
    "דומה (שינויי נוסח)": 3,
    "אומת בפרק (מספור הלכה שונה)": 2
@@ -29875,6 +29876,62 @@
     "url": "https://www.sefaria.org/Jerusalem_Talmud_Shekalim.5.1?lang=he",
     "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
     "matched_ref": "ירושלמי שקלים ה,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה כלי המקדש ג,ג/quote",
+   "ref": "כסף משנה כלי המקדש ג,ג",
+   "quote": "וידוע דהלכה כרבי יוסי לגבי רבי מאיר והוא הדין לגבי רבי חנינא בן אנטיגנוס",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה כלי המקדש ג,ג/quote2",
+   "ref": "כסף משנה כלי המקדש ג,ג",
+   "quote": "שהאומרים השיר על הכלים ואין אומרים בפה אינם עולים ממנין שנים עשר לוים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם מידות ה,א/quote",
+   "ref": "פירוש המשניות לרמב\"ם מידות ה,א",
+   "quote": "ושלשכה זו שבדרום על שער המים היא לשכת בית אבטינס",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) מידות א,א/quote",
+   "ref": "תפארת ישראל (יכין) מידות א,א",
+   "quote": "בבית אבטינס עלייה היתה עיג שער המים בדרום העזרה, ושם מרקחין הקטורת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.1.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.1.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   }
  ]

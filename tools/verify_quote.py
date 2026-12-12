@@ -365,6 +365,7 @@ FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishn
               # T-735 (סוכן ג, לילה לה)
               'Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement': 'Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement',
               'Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure': 'Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure',
+              'Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein': 'Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',   # T-1134 (תחנה 3)
               'Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer': 'Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer',   # T-1029 (לילה מז)
               'Bartenura_on_Pirkei_Avot': 'Bartenura_on_Mishnah_Avot'}
 
