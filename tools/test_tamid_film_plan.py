@@ -70,9 +70,25 @@ case('כרטיס ארוך מ-25 מילים', lambda s, p: p['rows'][2]['card'].u
 case('שוט בלי מראה מקום', lambda s, p: p['rows'][2]['card'].update(refs=[]), ['P6'])
 case('לזריקה ניתן דימוי', lambda s, p: next(o for o in p['overlays'] if o['station_key'] == 'zrika').update(image='x.jpg'), ['P7'])
 # T-403: סוף הסרט ≥ הרמז האחרון במפת הקול + 1 ש'
-def cut_tail(s, p):
-    p['rows'][-1].update(end=p['rows'][-1]['end'] - 1.5, dur=p['rows'][-1]['dur'] - 1.5)
-case('הסרט נגמר לפני ההשתחוויה האחרונה', cut_tail, ['P4', 'P10'])
+# T-1129 (הממציא, תחנה 3): הקיצור הקבוע של 1.5 ש' היה קטן מן המרווח האמיתי – סוף הסרט 186.64, הסף 184.47 (סוף הרמז האחרון
+# 183.47 + שנייה), מרווח 2.17 ש' – ולכן P10 עבר בצדק והמקרה נכשל. הכלל (P10) לא שונה; רק נתוני המקרה: הקיצור מחושב עכשיו מן
+# המרווח האמיתי, ונבדק משני צדי הסף. הקיצור מתחלק בין שני השוטים האחרונים, כדי שאף שוט לא יתקצר מתחת ל-1.5 ש' (P3).
+def tail_margin():
+    _s, p = make(); p = copy.deepcopy(p); T.apply_hold(p, TL['film_seconds'] + p.get('extra_seconds', 0.0))
+    return max(r['end'] for r in p['rows']) - (T.last_cue_end() + T.TAIL_PAD)
+MARGIN = tail_margin()
+def cut_tail(x):
+    def f(s, p):
+        a, b = p['rows'][-2], p['rows'][-1]; h = round(x / 2, 2); g = round(x - h, 2)
+        a.update(end=round(a['end'] - h, 2), dur=round(a['dur'] - h, 2))
+        b.update(start=round(b['start'] - h, 2), end=round(b['end'] - x, 2), dur=round(b['dur'] - g, 2))
+    return f
+if T.last_cue_end() is None or MARGIN < 0 or MARGIN + 0.5 > 2 * (3.6 - 1.5):
+    fails.append('T-1129: אי אפשר לבנות את מקרה P10 (מרווח %r) – לבדוק את מפת הקול ואת SHIR_EXTRA' % MARGIN); n += 1
+else:
+    case('הסרט נגמר לפני ההשתחוויה האחרונה (חצי שנייה מתחת לסף)', cut_tail(MARGIN + 0.5), ['P4', 'P10'])
+    case('הסרט נגמר 0.1 ש\' מתחת לסף – P10 נכשל', cut_tail(MARGIN + 0.1), ['P4', 'P10'])
+    case('הסרט מתקצר אבל נשאר 0.1 ש\' מעל הסף – P10 עובר (רק P4)', cut_tail(MARGIN - 0.1), ['P4'])
 case('ערך שאינו קיים', lambda s, p: p['rows'][2]['card'].update(entry='no_such_entry'), ['P8'])
 
 # בדיקות מבנה
