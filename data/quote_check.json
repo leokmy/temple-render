@@ -154,7 +154,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 1975,
+  "אומת": 1985,
   "אומת (כתיב)": 142,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -163,7 +163,7 @@
   "אומת בפרק (מספור הלכה שונה)": 2
  },
  "parshanim": {
-  "אומת": 404,
+  "אומת": 410,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -173,7 +173,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1319,
+   "אומת": 1329,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
@@ -2410,6 +2410,34 @@
   {
    "file": "entries/batei_hadeshen.json",
    "path": "chain/34/quote_short",
+   "ref": "השגות הראב\"ד פרה אדומה ה,ה",
+   "quote": "יצאו וחזרו לעזרה. א\"א הסוגיא שלהם פרק טבול יום כך היא בעי ר\"א יצאו וחזרו מהו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.5",
+    "url": "https://www.sefaria.org/Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.5?lang=he",
+    "version": "ToratEmet",
+    "parshan": "ראב\"ד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/35/quote_short",
+   "ref": "השגות הראב\"ד פרה אדומה ה,ה",
+   "quote": "אבל באמת הסוגיא שלו והפירוש שכתב הוא נוח לי משלנו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.5",
+    "url": "https://www.sefaria.org/Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5.5?lang=he",
+    "version": "ToratEmet",
+    "parshan": "ראב\"ד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/batei_hadeshen.json",
+   "path": "chain/36/quote_short",
    "ref": "רמב\"ם פרה אדומה ה,ז",
    "quote": "שאין אלו מטמאין אלא למתעסק בהן בלבד",
    "result": {
@@ -2422,7 +2450,7 @@
   },
   {
    "file": "entries/batei_hadeshen.json",
-   "path": "chain/35/quote_short",
+   "path": "chain/37/quote_short",
    "ref": "משנה למלך מעשה הקרבנות ו,כא",
    "quote": "במקום שהיו נותנין תרומת הדשן",
    "result": {
@@ -2436,7 +2464,7 @@
   },
   {
    "file": "entries/batei_hadeshen.json",
-   "path": "chain/36/quote_short",
+   "path": "chain/38/quote_short",
    "ref": "כסף משנה פרה אדומה ה,ה",
    "quote": "שהאנשים יצאו וחזרו ובאו אנשים אחרים ועמדו חוץ לעזרה ומוציאים הפרים שבתוך העזרה במקלות",
    "result": {
@@ -4164,6 +4192,19 @@
   {
    "file": "entries/ben_gever.json",
    "path": "chain/9/quote_short",
+   "ref": "ירושלמי שקלים ה,א",
+   "quote": "חד אמר כשירי דור ודור בא למנות עליהן וחורנה אמר מי שהיה באותו הדור מנה מה שבדורו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Shekalim.5.1?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי שקלים ה,א"
+   }
+  },
+  {
+   "file": "entries/ben_gever.json",
+   "path": "chain/10/quote_short",
    "ref": "ערכין יא,ב",
    "quote": "שאתה מן המשוררים ולא מן המשוערים",
    "result": {
@@ -4176,7 +4217,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/10/quote_short",
+   "path": "chain/11/quote_short",
    "ref": "רש\"י ערכין יא,ב",
    "quote": "שהרי הלוים היו חלוקים זה למשוער וזה למשורר",
    "result": {
@@ -4190,7 +4231,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/11/quote_short",
+   "path": "chain/12/quote_short",
    "ref": "ברטנורא שקלים ה,א",
    "quote": "מיהו הנך גברי דחשיב, לא בזמן אחד היו, אלא החסידים והכשרים שבכל דור ודור הוא מונה",
    "result": {
@@ -4204,7 +4245,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/12/quote_short",
+   "path": "chain/13/quote_short",
    "ref": "ברטנורא שקלים ה,א",
    "quote": "על שם שהממנים הראשונים שנתמנו על כך, כך היה שמם, לפיכך נקראו הבאים אחריהם על שמם",
    "result": {
@@ -4218,7 +4259,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/14/quote_short",
    "ref": "ברטנורא סוכה ה,ה",
    "quote": "כשפותחים שערי העזרה היו תוקעים תקיעה תרועה תקיעה, וחשיב להו לשלש תקיעות",
    "result": {
@@ -4232,7 +4273,35 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "בן גבר היה מכריז בבא השמש לנעילת שערים והיו נועלין שערי המקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/ben_gever.json",
+   "path": "chain/16/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם שקלים ה,א",
+   "quote": "וזכר אחד מכל מדרגה וזכר החסיד יותר שהיה באותם הממונים אפילו שלא היו בזמן אחד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Shekalim.5.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim.5.1?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/ben_gever.json",
+   "path": "chain/17/quote_short",
    "ref": "כלי המקדש ז,א",
    "quote": "חמשה עשר ממנין היו במקדש וכן ממנים לעולם על כל דבר מחמשה עשר דברים אלו ממנה אחד",
    "result": {
@@ -4245,7 +4314,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "כלי המקדש ז,ב",
    "quote": "כל אחד ואחד מממנים אלו תחת ידו אנשים הרבה כדי להכין המלאכה שהוא ממנה עליה",
    "result": {
@@ -4258,7 +4327,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "כלי המקדש ז,ג",
    "quote": "זה שעל נעילת שערים על פיו נועלין ועל פיו פותחין ואין התוקעין תוקעין בכל יום לפתיחת השערים אלא ברשותו",
    "result": {
@@ -4271,7 +4340,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "כלי המקדש ז,ג",
    "quote": "ובכל יום תוקעין במקדש שלש תקיעות לפתיחת השערים תקיעה תרועה ותקיעה",
    "result": {
@@ -4284,7 +4353,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "כלי המקדש ג,ב",
    "quote": "ויהיו מהן שוערין לפתח שערי המקדש ולהגיף דלתותיו",
    "result": {
@@ -4297,7 +4366,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "משנה למלך כלי המקדש ד,יז",
    "quote": "איש אחד היה ממונה על נעילת שערים ועל פיו היו נועלין ועל פיו היו פותחין",
    "result": {
@@ -4311,7 +4380,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "תפארת ישראל (יכין) שקלים ה,א",
    "quote": "לתקן, ולנעול שערי המקדש בערב, ולחזור ולפתחן בבוקר על פיו",
    "result": {
@@ -4325,7 +4394,7 @@
   },
   {
    "file": "entries/ben_gever.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "תפארת ישראל (יכין) סוכה ה,ה",
    "quote": "שלש לפתיחת שערים של עזרה בבוקר",
    "result": {
@@ -14449,6 +14518,34 @@
   {
    "file": "entries/neger_vehapotchot.json",
    "path": "chain/18/quote_short",
+   "ref": "תפארת ישראל (יכין), תמיד ג,ו",
+   "quote": "ע\"י שמכניס אמת ידו עם המפתח בחור שבכותל בצד הפתח הקטן הזה, עד השחי דהיינו עד תחת הכתף, ושוחה ופותח המנעול שבפנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.3.6",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/neger_vehapotchot.json",
+   "path": "chain/19/quote_short",
+   "ref": "תפארת ישראל (יכין), תמיד ג,ו",
+   "quote": "ולוקח מפתח השני ופותח בו הדלת שבין התא להיכל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.3.6",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/neger_vehapotchot.json",
+   "path": "chain/20/quote_short",
    "ref": "תפארת ישראל (יכין), תמיד ג,ז",
    "quote": "שהיה ממונה על פתיחת ונעילת שערים שבמקדש",
    "result": {
@@ -16982,6 +17079,19 @@
   {
    "file": "entries/shir_halviim.json",
    "path": "chain/3/quote_short",
+   "ref": "ערכין ב,ג",
+   "quote": "ובשנים עשר יום בשנה החליל מכה לפני המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Arakhin.2.3",
+    "url": "https://www.sefaria.org/Mishnah_Arakhin.2.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "ערכין ב,ג"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/4/quote_short",
    "ref": "ערכין ב,ד",
    "quote": "ועבדי הכהנים היו, דברי רבי מאיר. רבי יוסי אומר, משפחות בית הפגרים ובית צפריא ומאמאום היו משיאין לכהנה",
    "result": {
@@ -16994,7 +17104,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/4/quote_short",
+   "path": "chain/5/quote_short",
    "ref": "ערכין ב,ד",
    "quote": "רבי חנניא בן אנטיגנוס אומר, לוים היו",
    "result": {
@@ -17007,7 +17117,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/5/quote_short",
+   "path": "chain/6/quote_short",
    "ref": "ערכין ב,ה",
    "quote": "אין פוחתין מתשעה כנורות, ומוסיפין עד לעולם. והצלצל לבד",
    "result": {
@@ -17020,7 +17130,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/6/quote_short",
+   "path": "chain/7/quote_short",
    "ref": "ערכין ב,ו",
    "quote": "אין פוחתין משנים עשר לוים עומדים על הדוכן, ומוסיפין עד לעולם",
    "result": {
@@ -17033,7 +17143,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/8/quote_short",
    "ref": "ערכין ב,ו",
    "quote": "ולא היו אומרים בנבל וכנור אלא בפה, כדי לתן תבל בנעימה",
    "result": {
@@ -17046,7 +17156,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "ערכין ב,ו",
    "quote": "אין עולין למנין, ואין עומדים על הדוכן, אלא בארץ היו עומדין, וראשיהן מבין רגלי הלוים, וצוערי הלוים היו נקראין",
    "result": {
@@ -17059,7 +17169,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/9/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "תמיד ז,ג",
    "quote": "והקיש בן ארזא בצלצל, ודברו הלוים בשיר. הגיעו לפרק, תקעו, והשתחוו העם",
    "result": {
@@ -17072,7 +17182,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/10/quote_short",
+   "path": "chain/11/quote_short",
    "ref": "ערכין יא,א",
    "quote": "מנין לעיקר שירה מן התורה? שנאמר: ״ושרת בשם ה׳ אלהיו״, איזהו שירות שבשם? הוי אומר: זה שירה",
    "result": {
@@ -17085,7 +17195,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/11/quote_short",
+   "path": "chain/12/quote_short",
    "ref": "ערכין יא,א",
    "quote": "מנין שאין אומרים שירה אלא על היין",
    "result": {
@@ -17098,7 +17208,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/12/quote_short",
+   "path": "chain/13/quote_short",
    "ref": "ערכין יא,א",
    "quote": "לעולם קסבר: עיקר שירה בפה, והכא במעלין מדוכן ליוחסין ולמעשרות קמיפלגי",
    "result": {
@@ -17111,7 +17221,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/13/quote_short",
+   "path": "chain/14/quote_short",
    "ref": "ערכין יא,א",
    "quote": "השיר מעכב את הקרבן, דברי רבי מאיר; וחכמים אומרים: אינו מעכב",
    "result": {
@@ -17124,7 +17234,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/14/quote_short",
+   "path": "chain/15/quote_short",
    "ref": "ערכין יג,ב",
    "quote": "כנגד תשעה כנורות … נבלים וצלצל אחד, שנאמר: ״הוא ובניו ואחיו שנים עשר״",
    "result": {
@@ -17137,7 +17247,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/15/quote_short",
+   "path": "chain/16/quote_short",
    "ref": "ערכין יג,ב",
    "quote": "כיון דהני קטין קלייהו, והני עב קלייהו, הני מקטטי והני לא מקטטי, קרי להו ״צערי״",
    "result": {
@@ -17150,7 +17260,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/16/quote_short",
+   "path": "chain/17/quote_short",
    "ref": "רש\"י ערכין יג,ב",
    "quote": "אז נכנסים לוים קטנים לשורר עמהן",
    "result": {
@@ -17164,7 +17274,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/17/quote_short",
+   "path": "chain/18/quote_short",
    "ref": "רש\"י ערכין יג,ב",
    "quote": "דלא מנו אותן לוים למנין שנים עשר לוים הצריכין לדוכן",
    "result": {
@@ -17178,7 +17288,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/18/quote_short",
+   "path": "chain/19/quote_short",
    "ref": "תוספות ערכין יג,ב",
    "quote": "שנים לנבלים וט' כינורות וצלצל הרי י\"ב ושתי חצוצרות כהנים תוקעים בהן ולא לוים",
    "result": {
@@ -17192,7 +17302,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/19/quote_short",
+   "path": "chain/20/quote_short",
    "ref": "תוספות ערכין יא,א",
    "quote": "שיר מעכב את הקרבן היינו ניסוך שאם אין שירה אין ניסוך",
    "result": {
@@ -17206,7 +17316,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/20/quote_short",
+   "path": "chain/21/quote_short",
    "ref": "פירוש המשניות ערכין ב,ד",
    "quote": "והכל מודים שהשיר אין אומרים אותן אלא לוים ואין מחלוקת אלא במנגנים על השיר",
    "result": {
@@ -17220,7 +17330,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/21/quote_short",
+   "path": "chain/22/quote_short",
    "ref": "פירוש המשניות ערכין ב,ו",
    "quote": "שהאומרים השיר על הכלים ואין אומרים בפה אינן עולין ממנין י\"ב לוים ואין עומדים עם לוים על הדוכן",
    "result": {
@@ -17234,7 +17344,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/22/quote_short",
+   "path": "chain/23/quote_short",
    "ref": "כלי המקדש ג,ב",
    "quote": "ויהיו מהן משוררין לשורר על הקרבן בכל יום",
    "result": {
@@ -17247,7 +17357,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/23/quote_short",
+   "path": "chain/24/quote_short",
    "ref": "כלי המקדש ג,ב",
    "quote": "ומתי אומר שירה על כל עולות הצבור החובה ועל שלמי עצרת בעת נסוך היין",
    "result": {
@@ -17260,7 +17370,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/24/quote_short",
+   "path": "chain/25/quote_short",
    "ref": "כלי המקדש ג,ג",
    "quote": "ואחרים היו עומדים שם מנגנין בכלי שיר. מהן לוים ומהן ישראלים מיחסין המשיאין לכהנה. שאין עולה על הדוכן אלא מיחס",
    "result": {
@@ -17273,7 +17383,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/25/quote_short",
+   "path": "chain/26/quote_short",
    "ref": "כלי המקדש ג,ג",
    "quote": "ואין אלו המשוררים על פי הכלים עולין למנין השנים עשר",
    "result": {
@@ -17286,7 +17396,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/26/quote_short",
+   "path": "chain/27/quote_short",
    "ref": "כלי המקדש ג,ד",
    "quote": "ואין פוחתין מתשעה כנורות ומוסיפין עד לעולם. והצלצל אחד בלבד",
    "result": {
@@ -17299,7 +17409,33 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/27/quote_short",
+   "path": "chain/28/quote_short",
+   "ref": "כלי המקדש ג,ד",
+   "quote": "ואין פוחתין משני חלילים ולא מוסיפין על שנים עשר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ד"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/29/quote_short",
+   "ref": "כלי המקדש ג,ו",
+   "quote": "בשנים עשר יום בשנה החליל מכה לפני המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "כלי המקדש ג,ו"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/30/quote_short",
    "ref": "כלי המקדש ג,ח",
    "quote": "אין הלוי נפסל בשנים ולא במומין אלא בקול שיתקלקל קולו מרב הזקנה יפסל לעבודתו במקדש",
    "result": {
@@ -17312,7 +17448,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/28/quote_short",
+   "path": "chain/31/quote_short",
    "ref": "כלי המקדש ג,י",
    "quote": "שלא יסיע המשורר לשוער ולא השוער למשורר",
    "result": {
@@ -17325,7 +17461,7 @@
   },
   {
    "file": "entries/shir_halviim.json",
-   "path": "chain/29/quote_short",
+   "path": "chain/32/quote_short",
    "ref": "משנה למלך כלי המקדש ג,ה",
    "quote": "דכיון דפסק דעיקר השירה בפה ומאי דמצרכינן כלי אינו אלא לבסומי קלא",
    "result": {
