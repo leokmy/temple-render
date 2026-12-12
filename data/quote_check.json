@@ -124,6 +124,7 @@
   "Rashi_on_Shabbat",
   "Rashi_on_Yoma",
   "Rashi_on_Zevachim",
+  "Ritva_on_Yoma",
   "Rosh_Hashanah",
   "Sanhedrin",
   "Shabbat",
@@ -158,7 +159,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2031,
+  "אומת": 2082,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 90,
   "זוהר – ממלכת הזוהר": 25,
@@ -166,7 +167,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 431,
+  "אומת": 447,
   "זוהר – אומת": 90,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -175,7 +176,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1369,
+   "אומת": 1420,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 90,
    "זוהר – ממלכת הזוהר": 25,
@@ -15112,6 +15113,19 @@
   {
    "file": "entries/parochet.json",
    "path": "chain/1/quote_short",
+   "ref": "שמות כו,לא",
+   "quote": "ועשית פרכת תכלת וארגמן ותולעת שני ושש משזר מעשה חשב יעשה אתה כרבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.26.31",
+    "url": "https://www.sefaria.org/Exodus.26.31?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כו,לא"
+   }
+  },
+  {
+   "file": "entries/parochet.json",
+   "path": "chain/2/quote_short",
    "ref": "ויקרא טז,ב",
    "quote": "וְאַל יָבֹא בְכָל עֵת אֶל הַקֹּדֶשׁ מִבֵּית לַפָּרֹכֶת",
    "result": {
@@ -15124,7 +15138,7 @@
   },
   {
    "file": "entries/parochet.json",
-   "path": "chain/6/quote_short",
+   "path": "chain/7/quote_short",
    "ref": "בית הבחירה ד,ב",
    "quote": "עשו שתי פרוכות",
    "result": {
@@ -17540,6 +17554,34 @@
     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
     "version": "Torat Emet 363",
     "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/35/quote_short",
+   "ref": "מהר\"י קורקוס כלי המקדש ג,ג",
+   "quote": "ופי' במשנה כל זה על האומרים שירה על הכלים שיופי נעימות כליהם היה מסתיר יופי קול שיר הלוים ומצערים אותם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "מהר\"י קורקוס",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shir_halviim.json",
+   "path": "chain/36/quote_short",
+   "ref": "מהר\"י קורקוס כלי המקדש ג,ג",
+   "quote": "אבל רש\"י ז\"ל פירשה על לוים קטנים שהזכירו ברישא דמתני'",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3",
+    "url": "https://www.sefaria.org/Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.3.3?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "מהר\"י קורקוס",
     "kind": "פרשן"
    }
   },
@@ -21091,6 +21133,644 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.3.1?lang=he",
     "version": "Torat Emet 370",
     "matched_ref": "רמב\"ם תפילה ונשיאת כפים ג,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/0/quote_short",
+   "ref": "ויקרא א,ה",
+   "quote": "והקריבו בני אהרן הכהנים את הדם וזרקו את הדם על המזבח סביב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.5",
+    "url": "https://www.sefaria.org/Leviticus.1.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ה"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/1/quote_short",
+   "ref": "ויקרא א,יא",
+   "quote": "וזרקו בני אהרן הכהנים את דמו על המזבח סביב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.11",
+    "url": "https://www.sefaria.org/Leviticus.1.11?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,יא"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/2/quote_short",
+   "ref": "ויקרא ד,ז",
+   "quote": "ישפך אל יסוד מזבח העלה אשר פתח אהל מועד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.4.7",
+    "url": "https://www.sefaria.org/Leviticus.4.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ד,ז"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/3/quote_short",
+   "ref": "זבחים ה,ד",
+   "quote": "העולה, קדשי קדשים, שחיטתה בצפון, וקבול דמה בכלי שרת בצפון, ודמה טעון שתי מתנות שהן ארבע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.5.4",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.5.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ה,ד"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/4/quote_short",
+   "ref": "תמיד ד,א",
+   "quote": "שחט השוחט, וקבל המקבל. בא לו לקרן מזרחית צפונית, ונותן מזרחה צפונה. מערבית דרומית, ונותן מערבה דרומה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/5/quote_short",
+   "ref": "תמיד ד,א",
+   "quote": "שירי הדם היה שופך על יסוד דרומית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/6/quote_short",
+   "ref": "יומא ב,ג",
+   "quote": "הפיס השני, מי שוחט, מי זורק",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.2.3",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.2.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ב,ג"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/7/quote_short",
+   "ref": "מידות ג,א",
+   "quote": "וחוט של סקרא חוגרו באמצע, להבדיל בין הדמים העליונים לדמים התחתונים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/8/quote_short",
+   "ref": "קנים א,א",
+   "quote": "עולת העוף נעשית למעלה, ועולת הבהמה למטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Kinnim.1.1",
+    "url": "https://www.sefaria.org/Mishnah_Kinnim.1.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "קנים א,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/9/quote_short",
+   "ref": "מידות ג,א",
+   "quote": "והיסוד היה מהלך על פני כל הצפון ועל פני כל המערב, ואוכל בדרום אמה אחת, ובמזרח אמה אחת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/10/quote_short",
+   "ref": "מידות ג,ב",
+   "quote": "שהדמים הנתנין על יסוד מערבי ועל יסוד דרומי, יורדין בהן ומתערבין באמה, ויוצאין לנחל קדרון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.3.2",
+    "url": "https://www.sefaria.org/Mishnah_Middot.3.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/11/quote_short",
+   "ref": "זבחים ד,א",
+   "quote": "כל הנתנין על מזבח החיצון, שאם נתנן מתנה אחת, כפר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Zevachim.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Zevachim.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "זבחים ד,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/12/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "יכול יזרקנו זריקה אחת? תלמוד לומר: ״סביב״. אי סביב, יכול יקיפנו כחוט? תלמוד לומר: ״וזרקו״. הא כיצד? כמין גמא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/13/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "אמר רב: נותן וחוזר ונותן. ושמואל אמר: מתנה אחת כמין גמא נותן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/14/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "מה להלן – פיסוק וארבע מתנות, אף כאן – פיסוק וארבע מתנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/15/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "עולה טעונה יסוד; וקרן מזרחית דרומית לא היה לה יסוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/16/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "לפי שלא היתה בחלקו של טורף",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/17/quote_short",
+   "ref": "זבחים נג,ב",
+   "quote": "והיה בנימין הצדיק מצטער עליה בכל יום לנוטלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53b",
+    "url": "https://www.sefaria.org/Zevachim.53b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/18/quote_short",
+   "ref": "זבחים נא,א",
+   "quote": "מה שיריים, שאין מכפרין – טעונין יסוד; תחלת עולה, שמכפרת – אינו דין שטעונה יסוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.51a",
+    "url": "https://www.sefaria.org/Zevachim.51a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נא,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/19/quote_short",
+   "ref": "זבחים נג,א",
+   "quote": "״אל יסוד מזבח״ – זה יסוד דרומי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Zevachim.53a",
+    "url": "https://www.sefaria.org/Zevachim.53a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "זבחים נג,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/20/quote_short",
+   "ref": "יומא יד,ב",
+   "quote": "מערבית דרומית — נותן מערבה, ואחר כך נותן דרומה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.14b",
+    "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא יד,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/21/quote_short",
+   "ref": "יומא טו,ב",
+   "quote": "כל פינות שאתה פונה — לא יהו אלא דרך ימין למזרח, ברישא בההוא פגע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.15b",
+    "url": "https://www.sefaria.org/Yoma.15b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא טו,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/22/quote_short",
+   "ref": "יומא כה,ב",
+   "quote": "זורק מקבל, דאי אמרת שוחט מקבל — זימנין דשחיט זר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.25b",
+    "url": "https://www.sefaria.org/Yoma.25b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כה,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/23/quote_short",
+   "ref": "יומא לג,א",
+   "quote": "והטבת חמש נרות קודם לדם התמיד, ודם התמיד קודם להטבת שתי נרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.33a",
+    "url": "https://www.sefaria.org/Yoma.33a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לג,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/24/quote_short",
+   "ref": "רש\"י ויקרא א,ה",
+   "quote": "עומד למטה וזורק מן הכלי לכתל המזבח למטה מחוט הסקרא כנגד הזויות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Leviticus.1.5",
+    "url": "https://www.sefaria.org/Rashi_on_Leviticus.1.5?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/25/quote_short",
+   "ref": "רש\"י זבחים נג,ב",
+   "quote": "זורק נגד הפינה מן הכלי והדם מתפשט לשתי רוחות הפינה והרי הוא כמין גאם אות יונית עשויה ככף פשוטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/26/quote_short",
+   "ref": "רש\"י זבחים נג,ב",
+   "quote": "ונמצא מן הדם לד' רוחות של מזבח מתנה לכל רוח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/27/quote_short",
+   "ref": "רש\"י זבחים נג,ב",
+   "quote": "דאי בשתים שברוח אחת לא הוי דם אלא בג' רוחות של מזבח ולא קרינן ביה סביב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/28/quote_short",
+   "ref": "ברטנורא תמיד ד,א",
+   "quote": "ונותן שתי מתנות שהן ארבע, אחת שהיא כשתים בקרן מזרחית צפונית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/29/quote_short",
+   "ref": "ברטנורא יומא ב,ג",
+   "quote": "לפיכך זכה הראשון שהגיע לו הפיס בזריקה, והסמוך לו בשחיטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Yoma.2.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma.2.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/30/quote_short",
+   "ref": "פירוש הרא\"ש תמיד ל,ב",
+   "quote": "ומה שמתחיל בקרן מזרחית צפונית לפי שהוא מקום לשחיטה וגם מסיים בקרן מערבית דרומית לפי ששירי הדם ניתנין בסמוך לו על יסוד דרומי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_the_Rosh_on_Tamid.30b",
+    "url": "https://www.sefaria.org/Commentary_of_the_Rosh_on_Tamid.30b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "המפרש (פירוש הרא\"ש) על תמיד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/31/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם זבחים ה,ד",
+   "quote": "הוצרכנו שיהיו המתנות כוללים ארבע כותלי המזבח וזה יהא כשיזה שתי מתנות בשני קרנות שהן באלכסון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Zevachim.5.4",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Zevachim.5.4?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/32/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ד,א",
+   "quote": "וביאר כאן שאותן שתי קרנות הם מזרחית צפונית ומערבית דרומית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/33/quote_short",
+   "ref": "מעשה הקרבנות ה,א",
+   "quote": "ומקבלת הדם ואילך מצות כהנה וכל הזבחים קבול דמן בכלי שרת ביד כהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות ה,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/34/quote_short",
+   "ref": "מעשה הקרבנות ה,ו",
+   "quote": "וזורק ממנו במזרק שתי זריקות על שתי זויות המזבח באלכסון מחצי המזבח ולמטה על קרן מזרחית צפונית ועל קרן מערבית דרומית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות ה,ו"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/35/quote_short",
+   "ref": "מעשה הקרבנות ה,ו",
+   "quote": "שיהיה הדם מקיף על הזויות כמין ג\"ם. כדי שימצא הדם של שתי מתנות על ארבעה כתלי המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות ה,ו"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/36/quote_short",
+   "ref": "מעשה הקרבנות ה,ו",
+   "quote": "ושירי הדם נשפכין על היסוד הדרומי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrificial_Procedure.5.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "מעשה הקרבנות ה,ו"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/37/quote_short",
+   "ref": "תמידין ומוספין א,י",
+   "quote": "והכל כמעשה העולה שכתבנו במעשה הקרבנות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין א,י"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/38/quote_short",
+   "ref": "תמידין ומוספין ד,ו",
+   "quote": "והשני שעומד בצדו הוא מקבל את דם התמיד והוא זורקו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ד,ו"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/39/quote_short",
+   "ref": "תמידין ומוספין ו,ב",
+   "quote": "ואחר כך זורק הדם זה שקבלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/40/quote_short",
+   "ref": "תמידין ומוספין ו,ג",
+   "quote": "ואחר שזורקין את הדם מטיב זה שבהיכל חמש נרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "תמידין ומוספין ו,ג"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/41/quote_short",
+   "ref": "פסולי המוקדשין ב,א",
+   "quote": "כל הדמים הנתנין על מזבח החיצון. אם נתן מתנה אחת בלבד כפר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrifices_Rendered_Unfit.2.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit.2.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "פסולי המוקדשין ב,א"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/42/quote_short",
+   "ref": "פסולי המוקדשין ב,ב",
+   "quote": "וכל הנתנין בזריקה שנתנן בשפיכה יצא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Sacrifices_Rendered_Unfit.2.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit.2.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "פסולי המוקדשין ב,ב"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/43/quote_short",
+   "ref": "כסף משנה מעשה הקרבנות ה,ו",
+   "quote": "דברייתא לא הוה שמיע לרב דאי הוה שמיע ליה לא הוה פליג",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.5.6",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/44/quote_short",
+   "ref": "כסף משנה מעשה הקרבנות ה,ו",
+   "quote": "פירוש למטה מחוט הסיקרא שחוגר באמצע המזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.5.6",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/45/quote_short",
+   "ref": "תוספות יום טוב תמיד ד,א",
+   "quote": "דתרתי מילי ילפינן מינה לתחלת מתן דמים שצריכה יסוד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/46/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ד,א",
+   "quote": "וזורק הדם מהכלי כמצליף, ומתכוון שיבוא קלוח הזריקה נגד זוית ההוא, למטה מחוט הסקרא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/zrikat_dam_hatamid.json",
+   "path": "chain/47/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ג,א",
+   "quote": "דמי שנפל עליו הגורל הוא השוחט, והסמוך לו זורק",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.3.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.3.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {

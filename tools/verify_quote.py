@@ -102,7 +102,7 @@ def norm_ref_text(s):
 
 COMMENT = re.compile(r'רש"י|רלב"ג|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום|'
-                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש|רא"ם|מזרחי')   # T-1010 (לילה מה): הרא"ם   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
+                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש|רא"ם|מזרחי|מהר"י קורקוס')   # T-1010 (לילה מה): הרא"ם   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
 
 
 # T-653 (סוכן ג, לילה לב): ספרי במדבר – "ספרי במדבר/בהעלותך פיסקא ס", "ספרי (פיסקא נט–ס)" ← Sifrei_Bamidbar.<פיסקא> (data/texts).
@@ -330,6 +330,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'משנה למלך', 'mlamelech'),
     (r'ראב"ד|השגות הראב"ד', 'raavad'),
     (r'רדב"ז', 'radbaz'),
+    (r'מהר"י קורקוס', 'kurkus'),   # T-1207 (סוכן ד, תחנה 5): מהר"י קורקוס על הרמב"ם – בקובץ המשותף עם הרדב"ז (Commentary_of_Mahari_Kurkus_and_Radbaz_on_...)
     (r'פירוש המשניות', 'pihamish'),
     (r'רש"י', 'rashi'),
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
@@ -344,18 +345,18 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
 ZOHAR = re.compile(r'זוהר|זהר|תיקוני|מהר"ל|רמ"ז|אור יקר|שולחן ערוך')
 PARSHAN_STRIP = re.compile(r'\(?(?:' + '|'.join(x for x, _ in PARSHANIM) + r'|ומלאכת שלמה|ו(?=תפארת)|ורש"י)\)?')
 MISHNAH_FAM = ['bartenura', 'tyt', 'melekhet', 'tiferet', 'pihamish']
-MT_FAM = ['kesef', 'raavad', 'radbaz', 'lechem', 'mlamelech']
+MT_FAM = ['kesef', 'raavad', 'radbaz', 'kurkus', 'lechem', 'mlamelech']
 FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}'], 'melekhet': ['Melekhet_Shlomo_on_{m}'],
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
-            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}', 'Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
+            'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}', 'Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'kurkus': ['Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
             'tosafot': ['Tosafot_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
             'ralbag': ['Ralbag_Beur_HaMilot_on_Torah,_{b}'],
             'mizrachi': ['Mizrachi:Mizrachi,_{b}'],   # T-1010 (לילה מה)
             'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
-               'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'rashi': 'רש"י',
+               'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'kurkus': 'מהר"י קורקוס', 'rashi': 'רש"י',
                'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות', 'mefaresh': 'המפרש (פירוש הרא"ש) על תמיד',
                'ralbag': 'רלב"ג', 'mizrachi': 'רא"ם (מזרחי)', 'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
