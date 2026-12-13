@@ -69,9 +69,25 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-1169 (סוכן ג, תחנה 4): הרדב"ז על ספר עבודה נמצא בספריא בתוך "פירוש מהר"י קורקוס ורדב"ז" (מהדורת פרידברג, נחלת הכלל) –
          # הקובץ נקרא בשמו בספריא, כדי שדברי מהר"י קורקוס לא ייוחסו לרדב"ז
          'Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
-         'Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_The_Chosen_Temple']
+         'Commentary_of_Mahari_Kurkus_and_Radbaz_on_Mishneh_Torah,_The_Chosen_Temple',
+         # T-1341 / T-1285 / T-1323 / T-1315 (סוכן ג, תחנה 8): ברכת כהנים במקדש (מפרשי סוטה ז,ו; כסף משנה תפילה יד), השגות הראב"ד
+         # לכלי המקדש (ו – המעמדות), תוי"ט שקלים (ח,ח), כסף משנה איסורי מזבח (ה – המלח), רמב"ם הלכות סוטה (ג,י – לוח השיש בהיכל),
+         # רש"י ורד"ק למלכים א (ו – רצפת בית ראשון). השם במאגר "Mishneh_Torah,_Sotah"; בספריא "Woman Suspected of Infidelity"
+         'Rambam_on_Mishnah_Sotah', 'Tosafot_Yom_Tov_on_Mishnah_Sotah', 'Bartenura_on_Mishnah_Sotah', 'Yachin_on_Mishnah_Sotah',
+         'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
+         'Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+         'Tosafot_Yom_Tov_on_Mishnah_Shekalim', 'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar',
+         'Mishneh_Torah,_Sotah', 'Rashi_on_I_Kings', 'Radak_on_I_Kings']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer': ["Hasagot_HaRa'avad_on_Mishneh_Torah,_Red_Heifer", 'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer'],   # T-1097 (תחנה 4)
+ALIAS = {'Mishneh_Torah,_Sotah': ['Mishneh_Torah,_Woman_Suspected_of_Infidelity', 'Mishneh_Torah,_Sotah'],   # T-1315 (תחנה 8)
+         'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
+                                                                           'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing'],
+         'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar': ['Kessef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar',
+                                                                        'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar'],
+         'Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein': [
+             'Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
+             "Hasagot_HaRa'avad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein"],
+         'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer': ["Hasagot_HaRa'avad_on_Mishneh_Torah,_Red_Heifer", 'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer'],   # T-1097 (תחנה 4)
          'Mishneh_Torah,_Other_Sources_of_Impurity': ['Mishneh_Torah,_Other_Sources_of_Impurity', 'Mishneh_Torah,_Other_Sources_of_Defilement',
                                                      'Mishneh_Torah,_Other_Fathers_of_Impurity', 'Mishneh_Torah,_Shaar_Avot_HaTumot'],
          'Mishneh_Torah,_Red_Heifer': ['Mishneh_Torah,_Red_Heifer', 'Mishneh_Torah,_Parah_Adumah'],
@@ -134,7 +150,10 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-1212(א) (סוכן ג, תחנה 5): חידושי הריטב"א ליומא (כב,א; כו,א) – לציטוט ממקורו בערכים payis ו-shnei_gizrei_etzim
           'Ritva_on_Yoma',
           # T-1248 (סוכן ג, תחנה 6): תוספות זבחים (נא,א; נג,ב) – "תן יסוד למזבחה של עולה", מחלוקת רב ושמואל (zrikat_dam_hatamid)
-          'Tosafot_on_Zevachim']
+          'Tosafot_on_Zevachim',
+          # T-1285 / T-1323 / T-1341 (סוכן ג, תחנה 8): רש"י פסחים (פב,א – הטמאים בשער המזרח), תענית (כו–כז – המעמדות),
+          # סוכה (נד,ב – האיברים על הכבש), סוטה (לח,א – נשיאת כפיים במקדש)
+          'Rashi_on_Pesachim', 'Rashi_on_Taanit', 'Rashi_on_Sukkah', 'Rashi_on_Sotah']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
@@ -293,7 +312,9 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           'Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer.5',
           'Tosefta_Sukkah.3', 'Tosefta_Sukkah.4', 'Tosefta_Sukkah_(Lieberman).3', 'Tosefta_Sukkah_(Lieberman).4',
           # T-1126 (סוכן ג, תחנה 2): ירושלמי ופיה"מ שקלים ה,א – בן גבר (הבודק, תחנה 1: "אינם ב-data/texts")
-          'Jerusalem_Talmud_Shekalim.5.1', 'Jerusalem_Talmud_Shekalim.5', 'Rambam_on_Mishnah_Shekalim.5.1', 'Bartenura_on_Mishnah_Shekalim.5.1']
+          'Jerusalem_Talmud_Shekalim.5.1', 'Jerusalem_Talmud_Shekalim.5', 'Rambam_on_Mishnah_Shekalim.5.1', 'Bartenura_on_Mishnah_Shekalim.5.1',
+          # T-1323 (סוכן ג, תחנה 8): ספרא ויקרא, דבורא דנדבה פרק יד (המלח) – ספר במבנה של שמות, לא לפי מספר פרק
+          'Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_14']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]
