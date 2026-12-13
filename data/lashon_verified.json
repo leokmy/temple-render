@@ -5306,7 +5306,9 @@
    "site": "ספריא (data/texts)",
    "task": "T-1492 (data/decision_parochet_petachim.md)",
    "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
-   "quote": "וכתב שצריך לומר שגם על ההיכל היה פרוכת. ע\"כ. וזה לא שמענו בשום מקום"
+   "quote": "וכתב שצריך לומר שגם על ההיכל היה פרוכת. ע\"כ. וזה לא שמענו בשום מקום",
+   "quote2": "שהיה הפרוכת כל היום מוגבה ועומד ע\"י קשרים ויתרות ליכנס ולצאת הכהנים הצריכים לעבודת מנורה ומזבח הפנימי",
+   "quote2_note": "תחנה 12, הבודק ההלכתי: דיבור \"שהוא יוצא\" – מצב הפרוכת בכל היום (נוסף ל-data/decision_parochet_petachim.md); נקרא בעין."
   },
   "כסף משנה כלי המקדש ה,יא": {
    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11?lang=he",
@@ -5367,6 +5369,15 @@
    "quote2": "אלא ממונה אחר היה ושמא היה ממונה על הפייסות דמיקרי ממונה סתם",
    "quote3": "לא היה מתמנה להיות כהן גדול עד שנעשה סגן",
    "note": "דיבור המתחיל \"אמר להם הממונה\"."
+  },
+  "תפארת ישראל (יכין) תמיד ז,א": {
+   "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md) – השלמת הבודק ההלכתי",
+   "verified_on": "2026-12-13 (תחנה 12, הבודק ההלכתי; data/texts)",
+   "quote": "וכל היום היה הפרוכת מוגבה ועומד פתוח",
+   "quote2": "משלשלין הפרוכת אחריו לכבודו ולצניעות",
+   "quote3": "הגביה לו את הפרוכת שלפני פתח ההיכל"
   }
  },
  "not_verified": {

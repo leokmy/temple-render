@@ -187,7 +187,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2530,
+  "אומת": 2534,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 95,
   "זוהר – ממלכת הזוהר": 25,
@@ -195,7 +195,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 617,
+  "אומת": 621,
   "זוהר – אומת": 95,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -211,7 +211,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 808,
+   "אומת": 812,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -37238,6 +37238,20 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב תמיד ז,א/quote2",
+   "ref": "תוספות יום טוב תמיד ז,א",
+   "quote": "שהיה הפרוכת כל היום מוגבה ועומד ע\"י קשרים ויתרות ליכנס ולצאת הכהנים הצריכים לעבודת מנורה ומזבח הפנימי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.1",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.7.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/כסף משנה כלי המקדש ה,יא/quote",
    "ref": "כסף משנה כלי המקדש ה,יא",
    "quote": "צריך לומר דהא דתנן הגביה לו את הפרוכת שלפי דבריו גם שם היה פרוכת",
@@ -37438,6 +37452,48 @@
     "url": "https://www.sefaria.org/Tosafot_on_Menachot.100a?lang=he",
     "version": "Vilna Edition",
     "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,א/quote",
+   "ref": "תפארת ישראל (יכין) תמיד ז,א",
+   "quote": "וכל היום היה הפרוכת מוגבה ועומד פתוח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,א/quote2",
+   "ref": "תפארת ישראל (יכין) תמיד ז,א",
+   "quote": "משלשלין הפרוכת אחריו לכבודו ולצניעות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,א/quote3",
+   "ref": "תפארת ישראל (יכין) תמיד ז,א",
+   "quote": "הגביה לו את הפרוכת שלפני פתח ההיכל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
     "kind": "פרשן"
    }
   }
