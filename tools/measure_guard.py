@@ -1227,4 +1227,58 @@ if bpy.context.scene.get('al_shulchan_chalavim_v76'):
         _ok&=not bpy.data.objects['kohen_chatzotzra_1'].hide_render and not bpy.data.objects['kohen_chatzotzra_2'].hide_render
     fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'T-1083 two kohanim with silver trumpets standing on the table of the fats (the marble table west of the ramp), first stage - hidden by default; the pair beside Ben Arza stays the default; no measure changed','| Tamid 7:3; Rambam PhM Tamid 7:3; Shekalim 6:4')
+# --- v83 (סוכן א, תחנה 9): החלטת מיכאל 13.12.2026 "כולם על כיסויי ראש כיפות וכדו'" – אין במודל דמות גלוית ראש ---
+# לכל אב-טיפוס של דמות (אוסף שיש לו מופע), לכל ראש (עצם שיער) – כיסוי באותו אוסף, צמוד לראש ומעליו: לכהן מגבעת (migbaat_, kohen_linen),
+# לכל השאר kisui_rosh_* שאינו לבן ואינו בבד הכהונה (שלא יתחלף במגבעת); וכן לכל ישן בבית המוקד (yashen_*_rosh). מגרסה v83 ואילך – חובה.
+def _mv_num():
+    try: return int(str(bpy.context.scene.get('model_version','v0')).lstrip('v'))
+    except Exception: return 0
+if _mv_num()>=83 or bpy.context.scene.get('kisui_rosh_v83'):
+    def _wb(o):   # עצמי אב-טיפוס אינם בסצנה – matrix_world אינו מחושב בטעינה; בלי הורה, matrix_basis הוא המקום
+        _m=o.matrix_basis if o.parent is None else o.matrix_world
+        _p=[_m@Vector(c) for c in o.bound_box]
+        return Vector((min(v.x for v in _p),min(v.y for v in _p),min(v.z for v in _p))),Vector((max(v.x for v in _p),max(v.y for v in _p),max(v.z for v in _p)))
+    def _covers(cv,hd):   # מרכז הכיסוי עד 0.25 אמה ממרכז הראש/השיער, והכיסוי רחב לפחות כמו השיער בשני צירים
+        (a,b),(c,d)=_wb(cv),_wb(hd); return ((a+b)/2-(c+d)/2).length<=0.25 and sum(1 for i in range(3) if (b[i]-a[i])>=(d[i]-c[i])-1e-3)>=2
+    def _rgb(o):
+        _m=o.material_slots[0].material if o.material_slots else None
+        _b=next((n for n in _m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if _m and _m.node_tree else None
+        return (_m.name if _m else None),(tuple(_b.inputs['Base Color'].default_value)[:3] if _b and not _b.inputs['Base Color'].is_linked else None),bool(_b)
+    _bad=[]; _nfig=0; _ncol=0
+    _figs=[o for o in bpy.data.objects if o.type=='EMPTY' and o.instance_collection and not any(c.name.startswith('archive') for c in o.users_collection)]
+    for _c in sorted({o.instance_collection for o in _figs},key=lambda c:c.name):
+        _objs=[o for o in _c.all_objects if o.type=='MESH']
+        _heads=[o for o in _objs if 'hair' in o.name]
+        if not any(o.name.startswith('body_') or o.name.endswith('_body') for o in _objs): continue   # אוסף שאינו דמות
+        _ncol+=1; _nfig+=sum(1 for o in _figs if o.instance_collection==_c)
+        if not _heads: _bad.append(_c.name+': אין עצם שיער לאיתור הראש'); continue
+        for _h in _heads:
+            if _c.name.startswith('kohen_'):
+                _cv=[o for o in _objs if o.name.startswith('migbaat_kohen') and not o.hide_render and _covers(o,_h)]
+                if not _cv or any(_rgb(o)[0]!='kohen_linen' for o in _cv): _bad.append(_c.name+': כהן בלי מגבעת על '+_h.name)
+            else:
+                _cv=[o for o in _objs if o.name.startswith('kisui_rosh_') and not o.hide_render and _covers(o,_h)]
+                if not _cv: _bad.append(_c.name+': בלי כיסוי ראש על '+_h.name); continue
+                for o in _cv:
+                    _n,_col,_pr=_rgb(o)
+                    if not _pr or _n in ('kohen_linen','levi_white_simple') or _col is None or min(_col)>0.6: _bad.append('%s: כיסוי %s בחומר %s – לבן/בד כהונה או לא Principled'%(_c.name,o.name,_n))
+                    if len(o.data.polygons)>400: _bad.append('%s: %d פוליגונים'%(o.name,len(o.data.polygons)))
+    _ys=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_rosh') and not o.hide_render and not any(c.name.startswith('archive') for c in o.users_collection)]
+    for _h in _ys:
+        _k=bpy.data.objects.get('kisui_rosh_'+_h.name[:-5])
+        if _k is None or _k.hide_render or not _covers(_k,_h) or _rgb(_k)[0] in ('kohen_linen',None): _bad.append(_h.name+': ישן בלי כיסוי ראש')
+    fails+=bool(_bad)
+    print(('FAIL' if _bad else 'PASS'),'v83 every figure has a head covering: %d figure collections (%d instances) + %d sleepers; kohanim - migbaat, all others - kisui_rosh_* (not white, not kohen linen)'%(_ncol,_nfig,len(_ys)),_bad[:6],'| Michael decision 13.12.2026 ("kulam al kisuyei rosh"); kohanim: Shemot 28,40; Rambam Klei haMikdash 8,1-2')
+    # T-1354: חמשת הכלים של ברכת כהנים – מוסתרים כברירת מחדל, כל אחד על המעלה שעליה עומד הכהן שלו (תחתית הכלי = גובה רגלי הכהן), עד אמה ממנו
+    if bpy.context.scene.get('birkat_kelim_v83'):
+        import json as _j
+        _K=_j.loads(bpy.context.scene['birkat_kelim_v83'])['objects']; _ok=len({v['kohen'] for v in _K.values()})==5
+        for _n,_v in _K.items():
+            _o=bpy.data.objects.get(_n); _kh=bpy.data.objects.get(_v['kohen'])
+            if _o is None or _kh is None: _ok=False; continue
+            _a,_b=_wb(_o); _cx,_cy=(_a.x+_b.x)/2,(_a.y+_b.y)/2
+            _ok&=bool(_o.hide_render) and bool(_o.hide_viewport) and abs(_a.z-_kh.location.z)<=0.2 and abs(_cx-_kh.location.x)<=0.3 and 0.4<=abs(_cy-_kh.location.y)<=1.0
+        _ok&='gechalim' not in ' '.join(_K)   # המחתה ריקה מגחלים (תמיד ו,ב)
+        fails+=not _ok
+        print(('PASS' if _ok else 'FAIL'),'T-1354 five vessels (kaf+cover, bazach, machta without coals, teni, kuz) on the ulam step at the feet of the five kohanim - hidden by default, shown only in the birkat kohanim shot; placement is a model decision (no source)','| Tamid 7:2; 6:2-3; Rambam Tefila 14:9; Temidin 6:5; data/decision_t1341.md')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
