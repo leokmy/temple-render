@@ -483,7 +483,9 @@
     "url": "https://www.sefaria.org/Mishnah_Middot.2.3?lang=he",
     "version": "Torat Emet 357",
     "on": "9.12.2026 (verify_quote, לילה כא)"
-   }
+   },
+   "quote3": "כל הפתחים שהיו שם, היו להן דלתות, חוץ משל אולם",
+   "quote3_note": "T-1492 (תחנה 12, סוכן ג): נקרא ב-data/texts (Mishnah_Middot.2.3)."
   },
   "כלים א,ח": {
    "quote": "החיל מקודש ממנו, שאין גוים וטמא מת נכנסים לשם",
@@ -2590,7 +2592,9 @@
    },
    "task": "T-594 (סוכן ג, לילה כט)",
    "verified_on": "2026-12-09 (לילה כט)",
-   "note": "המשך: \"נטלו את צפויו והיה קולו ערב כמות שהיה\" – כלומר צופה בזהב והציפוי הוסר."
+   "note": "המשך: \"נטלו את צפויו והיה קולו ערב כמות שהיה\" – כלומר צופה בזהב והציפוי הוסר.",
+   "quote3": "צלצול היה במקדש, של נחושת היה, והיה קולו ערב",
+   "quote3_note": "T-1462 (תחנה 12, סוכן ג): הצלצל של נחושת – ל-M107. בנוסח שב-data/texts הכתיב \"צלצול\"; המשך: נפגם, תיקנוהו אומנין מאלכסנדריא ולא היה קולו ערב, נטלו את תיקונו וחזר קולו."
   },
   "ערכין י,ב–יא,א": {
    "quote": "עשרה נקבים היו בה, כל אחד ואחד מוציא עשרה מיני זמר, נמצאת כולה מוציאה מאה מיני זמר",
@@ -3729,7 +3733,9 @@
    "url": "https://www.sefaria.org/Rashi_on_Arakhin.10b?lang=he",
    "site": "ספריא (data/texts)",
    "task": "T-797 – המשך \"לא אומת\"",
-   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)"
+   "verified_on": "2026-12-10 (לילה לח, סוכן ג; data/texts)",
+   "quote2": "צלצל - שני כלים מכין זה ע\"ג זה וקולם דק",
+   "quote2_note": "T-1462 (תחנה 12, סוכן ג)."
   },
   "תוספות ערכין י,ב": {
    "quote": "שני מיני מגריפות היו אחת לדשן ואחת של שיר",
@@ -5224,6 +5230,143 @@
    "quote": "אבל נשים לעולם מיכסו - שאינם שחורי הראש ועטופות כל שעה בלבנים",
    "quote2": "ולא נהיגי מנהג גדולים",
    "note": "הפירוש המיוחס לרש\"י על נדרים. מקור רקע בלבד."
+  },
+  "יומא נד,א": {
+   "url": "https://www.sefaria.org/Yoma.54a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "שלשה עשר פרוכות היו במקדש, שבעה כנגד שבעה שערים, שתים – אחת לפתחו של היכל, ואחת לפתחו של אולם",
+   "quote2": "ומאי פרוכת – פרוכת דבבי",
+   "quote3": "מגללין להם את הפרוכת",
+   "note": "רבי זירא אמר רב; ביומא \"במקדש\", בכתובות קו,א \"במקדש שני\"."
+  },
+  "רש\"י יומא נד,א": {
+   "url": "https://www.sefaria.org/Rashi_on_Yoma.54a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "דבבי - שכנגד הפתחים פתח אולם והיכל ובית קדשי הקדשים"
+  },
+  "כתובות קו,א": {
+   "url": "https://www.sefaria.org/Ketubot.106a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "שלש עשרה פרכות היו במקדש שני, שבע כנגד שבעה שערים, אחת לפתחו של היכל, ואחת לפתחו של אולם",
+   "quote2": "נשים האורגות בפרכות, נוטלות שכרן מתרומת הלשכה",
+   "quote3": "הואיל ופרכות תחת בנין עשויות"
+  },
+  "רש\"י כתובות קו,א": {
+   "url": "https://www.sefaria.org/Rashi_on_Ketubot.106a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "בדבבי - בפרכות שכנגד הפתחים דלצניעותא עבידי ואינן תחת בנין"
+  },
+  "רמב\"ם כלי המקדש ז,טז": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.16?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "ממנה על כל אורגי הפרכות והרוקמין בהן שיהיו מוכנות להיכל ולשערים",
+   "quote2": "וארבעה מינין היו בה שש ותכלת וארגמן ותולעת שני",
+   "quote3": "ושתי פרכות היו עושין בכל שנה להבדיל בין הקדש לקדש הקדשים"
+  },
+  "רמב\"ם כלי המקדש ז,יז": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.7.17?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "ושלש עשרה פרכות היו במקדש שני שבע על שבעה שערי העזרה ואחת על פתח האולם ואחת על פתח ההיכל"
+  },
+  "רמב\"ם כלי המקדש ה,יא": {
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "וכיון שישמע הסגן קול רגליו של כהן גדול שהוא יוצא מגביה לו את הפרכת"
+  },
+  "תמיד ז,א": {
+   "url": "https://www.sefaria.org/Mishnah_Tamid.7.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "הגביה לו את הפרכת"
+  },
+  "ברטנורא תמיד ז,א": {
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "שתלוי בפתחו של אולם. שלא היה לפתחו של אולם דלתות כשאר פתחים שבמקדש אלא פרכת בלבד"
+  },
+  "תוספות יום טוב תמיד ז,א": {
+   "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.7.1?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "וכתב שצריך לומר שגם על ההיכל היה פרוכת. ע\"כ. וזה לא שמענו בשום מקום"
+  },
+  "כסף משנה כלי המקדש ה,יא": {
+   "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "צריך לומר דהא דתנן הגביה לו את הפרוכת שלפי דבריו גם שם היה פרוכת"
+  },
+  "משנה למלך כלי המקדש ה,יא": {
+   "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (פרוכת פתח ההיכל; \"ממונה\" – הסגן או ממונה אחר)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "ואני תמיה על מרן למה אמרה כמסתפק והלא גמרא ערוכה היא",
+   "quote2": "ואולי סובר רבינו דסתם ממונה הוא הסגן",
+   "quote3": "אך אין זה הכרח דמצינו בכמה מקומות שאמרו ממונה ואינו הסגן",
+   "quote4": "והרב באר שבע כתב שזה הממונה אינו הסגן כי אם הממונה על הפרוכת",
+   "note": "quote – על פרוכת פתח ההיכל (נגד קושיית תוספות יום טוב); quote2–quote4 – על \"ממונה\" שבתמיד ז,א שהרמב\"ם כתב במקומו \"הסגן\"."
+  },
+  "שמות כו,לו": {
+   "url": "https://www.sefaria.org/Exodus.26.36?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "ועשית מסך לפתח האהל תכלת וארגמן ותולעת שני ושש משזר מעשה רקם",
+   "note": "מסך פתח המשכן – לא נאמר על בית שני."
+  },
+  "ברטנורא שקלים ח,ה": {
+   "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim.8.5?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1492 (data/decision_parochet_petachim.md)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "כמדת פתח האולם, שהיה גבהו ארבעים ורחבו עשרים"
+  },
+  "הוריות יג,א": {
+   "url": "https://www.sefaria.org/Horayot.13a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1471 (לערך segan)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "משוח מלחמה קודם לסגן",
+   "quote2": "סגן קודם לאמרכל",
+   "quote3": "מוטב שיטמא משוח מלחמה ואל יטמא סגן, שאם יארע בו פסול בכהן גדול, נכנס הסגן ומשמש תחתיו",
+   "quote4": "אמר רבינא, כי תניא ההיא להחיותו"
+  },
+  "רש\"י הוריות יג,א": {
+   "url": "https://www.sefaria.org/Rashi_on_Horayot.13a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1471 (לערך segan)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "להחיותו - הוא קודם לסגן משום דצבור צריכים לו למשוח מלחמה לצורך מלחמה טפי מסגן"
+  },
+  "תוספות מנחות ק,א": {
+   "url": "https://www.sefaria.org/Tosafot_on_Menachot.100a?lang=he",
+   "site": "ספריא (data/texts)",
+   "task": "T-1471 (לערך segan)",
+   "verified_on": "2026-12-13 (תחנה 12, סוכן ג; data/texts)",
+   "quote": "פירש בקונטרס דממונה הוא הסגן",
+   "quote2": "אלא ממונה אחר היה ושמא היה ממונה על הפייסות דמיקרי ממונה סתם",
+   "quote3": "לא היה מתמנה להיות כהן גדול עד שנעשה סגן",
+   "note": "דיבור המתחיל \"אמר להם הממונה\"."
   }
  },
  "not_verified": {
@@ -5302,5 +5445,6 @@
  "note_station7": "תחנה 7 (13.12.2026, סוכן ג): T-1304 – מקורות רצפת ההיכל (מידות ד,א; ברטנורא, יכין, כסף משנה, פיה\"מ מידות ג,ח; בית הבחירה א,י–יא; מלכים א ו,טו; ו,ל; משנה סוטה ב,ב; סוטה טו,ב; שקלים ד,ד) – ראה data/decision_t1304.md. T-1260 – לשונות נוספות לתנועת הסגן ובן ארזא (תמיד ז,ג ומפרשיה; רמב\"ם תמידין ומוספין ו,ו–ז) – ראה data/decision_t1103.md, סעיף המפרט.",
  "note_station8": "תחנה 8 (סוכן ג, 13.12.2026): T-1341 – ברכת כהנים על מעלות האולם (data/decision_t1341.md); T-1285/T-1323/T-1315 – ספרים חדשים ב-data/texts (מפרשי סוטה ז,ו; כסף משנה תפלה ואיסורי מזבח; השגות הראב\"ד כלי המקדש; תוי\"ט שקלים; רמב\"ם הלכות סוטה; רש\"י ורד\"ק מלכים א; רש\"י תענית). כל הציטוטים החדשים \"אומת\" ב-verify_quote.",
  "note_station9": "תחנה 9 (סוכן ג, 13.12.2026): data/decision_kisui_rosh.md – מקורות רקע לכיסוי הראש (קידושין לא,א; ח,א; כט,ב; שבת קנו,ב; רמב\"ם דעות ה,ו; שמות כח,מ; כט,ט; רמב\"ם כלי המקדש ח,ב; ח,יט; י,ד–ה; דברי הימים א טו,כז; ב ה,יב); T-1353 – רש\"י ורד\"ק למלכים א ו (בית ראשון בלבד). כל הציטוטים החדשים \"אומת\" ב-verify_quote. יוספוס (קדמוניות כ, ט, ו) – נקרא בתרגום אנגלי פתוח בלבד, בלי ציטוט.",
- "note_station10": "תחנה 10 (סוכן ג, 13.12.2026): T-1393 – נדרים (כל המסכת) ושולחן ערוך או\"ח סימנים ב, צא הובאו ל-data/texts; נוספו נדרים ל,ב; שו\"ע או\"ח ב,ו; צא,ג (פרק \"ישראלים\" ב-data/decision_kisui_rosh.md). T-1280 – רש\"י זבחים נג,ב; נד,א ופיה\"מ מידות ג,ב (היסוד במזרח – הלשונות; הציורים אינם במאגר). T-1398 – רש\"י שמות כח,מ; תוספות יומא יב,ב; כסף משנה כלי המקדש ח,א–ב. כל הציטוטים \"אומת\" ב-verify_quote."
+ "note_station10": "תחנה 10 (סוכן ג, 13.12.2026): T-1393 – נדרים (כל המסכת) ושולחן ערוך או\"ח סימנים ב, צא הובאו ל-data/texts; נוספו נדרים ל,ב; שו\"ע או\"ח ב,ו; צא,ג (פרק \"ישראלים\" ב-data/decision_kisui_rosh.md). T-1280 – רש\"י זבחים נג,ב; נד,א ופיה\"מ מידות ג,ב (היסוד במזרח – הלשונות; הציורים אינם במאגר). T-1398 – רש\"י שמות כח,מ; תוספות יומא יב,ב; כסף משנה כלי המקדש ח,א–ב. כל הציטוטים \"אומת\" ב-verify_quote.",
+ "note_station12": "תחנה 12 (סוכן ג, 13.12.2026): T-1492 – כתובות (כל המסכת) ורש\"י הובאו ל-data/texts; לשונות פרוכות הפתחים (data/decision_parochet_petachim.md). T-1471 – הוריות ורש\"י הובאו; הוריות יג,א ותוספות מנחות ק,א. T-1462 – ערכין י,ב: \"צלצול… של נחושת\". כולן נבדקו ב-verify_quote."
 }
