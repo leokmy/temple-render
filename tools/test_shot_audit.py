@@ -33,6 +33,16 @@ case('המותרים לדלת – בדיוק שני השמות', sm.HEICHAL_DOOR
 for on in ('menorah__m_1', 'menorah_lamps', 'shulchan__m_2', 'mzahav__m_3', 'lechem_kanim', 'lechem_snifin', 'bazichin', 'dvir__m_e0a8'):
     case('כלי ההיכל – gold מותר: ' + on, bad(on, {'gold'}) == [])
     case('כלי ההיכל – gold_delet_pnim_v78 נפסל: ' + on, len(bad(on, {'gold_delet_pnim_v78'})) == 1)
+# T-1459 (v85): הדלתות החיצונות – gold או gold_delet_chitzon_v85 בלבד, בשם המפורש
+OUT = 'heichal_door_out_N'
+case('דלת חיצונה ב-gold – מותר', bad(OUT, {'gold'}) == [] and bad('heichal_door_out_S', {'gold'}) == [])
+case('דלת חיצונה ב-gold_delet_chitzon_v85 – מותר', bad(OUT, {'gold_delet_chitzon_v85'}) == [])
+for m in ('gold_delet_pnim_v78', 'gold_delet_chitzon_v86', 'gold_cladding', 'gold_ulam_chazit_v79', 'bronze', 'wood_cedar', 'bayit_marble_white'):
+    r = bad(OUT, {m})
+    case('דלת חיצונה בחומר שאינו מן המותרים נפסלת: ' + m, len(r) == 1 and r[0][0] == [m])
+case('המותרים לדלת החיצונה – בדיוק שני השמות', sm.HEICHAL_DOOR_OUT_ALLOW == {'gold', 'gold_delet_chitzon_v85'})
+case('החומר של הדלת החיצונה אינו מותר על הזוג הפנימי ועל כלי ההיכל', len(bad(DOOR, {'gold_delet_chitzon_v85'})) == 1 and len(bad('menorah__m_1', {'gold_delet_chitzon_v85'})) == 1)
+case('מקור שורת הדלת החיצונה: מידות ד,א; "מראה בלבד"', 'מידות ד,א' in bad(OUT, {'bronze'})[0][2] and 'מראה בלבד' in bad(OUT, {'bronze'})[0][2])
 case('הדלת נבדקת בשורה אחת בלבד', sum(1 for rx, a, s in RULES if __import__('re').match(rx, DOOR)) == 1)
 case('אובייקט בלי חומרים – אין ממצא', bad(DOOR, set()) == [])
 case('מזבח – סיד בלבד', bad('mizbeach__m_1', {'altar_lime_plaster'}) == [] and len(bad('mizbeach__m_1', {'gold'})) == 1)

@@ -1291,4 +1291,32 @@ if _mv_num()>=84:
         if _p is None or _p.inputs['Base Color'].is_linked or max(_p.inputs['Base Color'].default_value[:3])>0.45: _bad.append(_m.name)
     fails+=bool(_bad)
     print(('FAIL' if _bad else 'PASS'),'v84 head coverings of non-kohanim are not pale (base colour <= 0.45 in every channel)',_bad,'| T-1454, T-1456; Michael decision 13.12.2026 (look only)')
+# v85 (T-1459, T-1494, סוכן א, תחנה 12): תפרי הלוחות בדלתות החיצונות של ההיכל ובציפוי חזית האולם הם מראה בלבד – הזהב נשאר זהב:
+# הדלתות החיצונות בחומר gold_delet_chitzon_v85 שצבע הבסיס, המתכתיות והחספוס שלו כשל gold (בלי קישור לצבע הבסיס; התפר ב-bump בלבד),
+# וציפוי חזית האולם מתכתי מלא ובגוון הבסיס של v81 (0.64/0.32/0.022), שההבדל בין הלוחות מכהה אותו ב-10% לכל היותר. מידות ד,א; רמב"ם בית הבחירה ד,ז.
+if _mv_num()>=85:
+    _pb=lambda m: next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+    _g=bpy.data.materials.get('gold'); _d=bpy.data.materials.get('gold_delet_chitzon_v85'); _ok=_g is not None and _d is not None
+    if _ok:
+        _pg=_pb(_g); _pd=_pb(_d)
+        _ok&=not _pd.inputs['Base Color'].is_linked and all(abs(a-b)<1e-4 for a,b in zip(_pd.inputs['Base Color'].default_value,_pg.inputs['Base Color'].default_value))
+        _ok&=abs(_pd.inputs['Metallic'].default_value-_pg.inputs['Metallic'].default_value)<1e-4 and not _pd.inputs['Metallic'].is_linked
+        _ok&=_pd.inputs['Roughness'].is_linked and _pg.inputs['Roughness'].is_linked and _pd.inputs['Roughness'].links[0].from_node.name==_pg.inputs['Roughness'].links[0].from_node.name
+        _ok&=_pd.inputs['Normal'].is_linked and _pd.inputs['Normal'].links[0].from_node.type=='BUMP'
+        _ok&=not any(n.type in ('TEX_IMAGE',) and n.name!='Image Texture' for n in _d.node_tree.nodes)
+        for _nm in ('heichal_door_out_N','heichal_door_out_S'):
+            _o=bpy.data.objects.get(_nm)
+            _ok&=_o is not None and [s.material.name for s in _o.material_slots if s.material]==['gold_delet_chitzon_v85'] and _o.data.uv_layers.get('luchot_v85') is not None and len(_o.data.polygons)==6
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v85 outer heichal doors: gold_delet_chitzon_v85 = gold (same base colour, metallic, roughness source) + plate seams by bump only, 6 polys each, UV luchot_v85','| T-1459 (look only, no source); Middot 4:1; Rambam Beit HaBechira 4:7')
+    _u=bpy.data.materials.get('gold_ulam_chazit_v79'); _ok=_u is not None
+    if _ok:
+        _pu=_pb(_u); _b=_u.node_tree.nodes.get('v85_zahav_basis'); _br=_u.node_tree.nodes.get('v79_luchot')
+        _ok&=_b is not None and _br is not None and abs(_pu.inputs['Metallic'].default_value-1.0)<1e-4 and not _pu.inputs['Metallic'].is_linked
+        if _ok:
+            _ok&=all(abs(a-b)<1e-3 for a,b in zip(_b.outputs[0].default_value[:3],(0.64,0.32,0.022)))
+            _ok&=min(min(_br.inputs['Color1'].default_value[:3]),min(_br.inputs['Color2'].default_value[:3]))>=0.90-1e-4 and abs(_br.offset)<1e-6
+            _ok&=[s.material.name for s in bpy.data.objects['ulam__m_e0a82a_0.90_0.24_'].material_slots if s.material]==['gold_ulam_chazit_v79']
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v85 ulam facade cladding stays gold: metallic 1.0, base 0.64/0.32/0.022, per-plate darkening <= 10%, straight plate grid (no course offset)','| T-1494 (look only, no source); Middot 4:1; project rule: the gold cladding of the ulam facade stays')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
