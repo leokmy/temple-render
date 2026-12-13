@@ -1299,7 +1299,19 @@ if _mv_num()>=85:
     _g=bpy.data.materials.get('gold'); _d=bpy.data.materials.get('gold_delet_chitzon_v85'); _ok=_g is not None and _d is not None
     if _ok:
         _pg=_pb(_g); _pd=_pb(_d)
-        _ok&=not _pd.inputs['Base Color'].is_linked and all(abs(a-b)<1e-4 for a,b in zip(_pd.inputs['Base Color'].default_value,_pg.inputs['Base Color'].default_value))
+        if _mv_num()>=86:
+            # v86 (T-1530, המנהל, תחנה 12 – "לחזק bump או קו כהה דק בתפר"): צבע הבסיס = צבע gold (צומת v86_zahav_basis, שווה ל-gold) כפול ערך הלוח:
+            # הלוחות עצמם נשארים זהב (הכהיה עד 5% בלבד), ורק התפר הדק (עד 0.1 אמה) כהה – ולא מתחת ל-0.40. בלי מרקם תמונה, בלי מסמרות ועיטור.
+            _bl=_pd.inputs['Base Color'].links; _mxn=_bl[0].from_node if _bl else None
+            _zb=_d.node_tree.nodes.get('v86_zahav_basis'); _brd=_d.node_tree.nodes.get('v85_luchot')
+            _ok&=_mxn is not None and _mxn.type=='MIX' and _mxn.blend_type=='MULTIPLY' and _zb is not None and _brd is not None
+            if _ok:
+                _ok&=all(abs(a-b)<1e-4 for a,b in zip(_zb.outputs[0].default_value,_pg.inputs['Base Color'].default_value))
+                _ok&=sorted(l.from_node.name for l in _d.node_tree.links if l.to_node==_mxn)==['v85_luchot','v86_zahav_basis']
+                _ok&=min(min(_brd.inputs['Color1'].default_value[:3]),min(_brd.inputs['Color2'].default_value[:3]))>=0.95-1e-4
+                _ok&=min(_brd.inputs['Mortar'].default_value[:3])>=0.40-1e-4 and _brd.inputs['Mortar Size'].default_value/_brd.inputs['Scale'].default_value<=0.1+1e-6 and abs(_brd.offset)<1e-6
+        else:
+            _ok&=not _pd.inputs['Base Color'].is_linked and all(abs(a-b)<1e-4 for a,b in zip(_pd.inputs['Base Color'].default_value,_pg.inputs['Base Color'].default_value))
         _ok&=abs(_pd.inputs['Metallic'].default_value-_pg.inputs['Metallic'].default_value)<1e-4 and not _pd.inputs['Metallic'].is_linked
         _ok&=_pd.inputs['Roughness'].is_linked and _pg.inputs['Roughness'].is_linked and _pd.inputs['Roughness'].links[0].from_node.name==_pg.inputs['Roughness'].links[0].from_node.name
         _ok&=_pd.inputs['Normal'].is_linked and _pd.inputs['Normal'].links[0].from_node.type=='BUMP'
@@ -1308,7 +1320,7 @@ if _mv_num()>=85:
             _o=bpy.data.objects.get(_nm)
             _ok&=_o is not None and [s.material.name for s in _o.material_slots if s.material]==['gold_delet_chitzon_v85'] and _o.data.uv_layers.get('luchot_v85') is not None and len(_o.data.polygons)==6
     fails+=not _ok
-    print(('PASS' if _ok else 'FAIL'),'v85 outer heichal doors: gold_delet_chitzon_v85 = gold (same base colour, metallic, roughness source) + plate seams by bump only, 6 polys each, UV luchot_v85','| T-1459 (look only, no source); Middot 4:1; Rambam Beit HaBechira 4:7')
+    print(('PASS' if _ok else 'FAIL'),'v85 outer heichal doors: gold_delet_chitzon_v85 = gold (same base colour, metallic, roughness source) + plate seams (v85: bump only; v86: + thin dark seam line, plates darkened <= 5%), 6 polys each, UV luchot_v85','| T-1459 (look only, no source); Middot 4:1; Rambam Beit HaBechira 4:7')
     _u=bpy.data.materials.get('gold_ulam_chazit_v79'); _ok=_u is not None
     if _ok:
         _pu=_pb(_u); _b=_u.node_tree.nodes.get('v85_zahav_basis'); _br=_u.node_tree.nodes.get('v79_luchot')
@@ -1319,4 +1331,18 @@ if _mv_num()>=85:
             _ok&=[s.material.name for s in bpy.data.objects['ulam__m_e0a82a_0.90_0.24_'].material_slots if s.material]==['gold_ulam_chazit_v79']
     fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'v85 ulam facade cladding stays gold: metallic 1.0, base 0.64/0.32/0.022, per-plate darkening <= 10%, straight plate grid (no course offset)','| T-1494 (look only, no source); Middot 4:1; project rule: the gold cladding of the ulam facade stays')
+# v86 (T-1525, T-1531, סוכן א, תחנה 13): מסגרת הפתח מן התא להיכל, שכולה בתוך ההיכל, בזהב (מידות ד,א "שכל הבית טוח בזהב חוץ מאחר הדלתות");
+# הבדל הגוון בין לוחות חזית האולם – עד 5% (מראה בלבד).
+if _mv_num()>=86:
+    _o=bpy.data.objects.get('heichal_ta_petach_v66')
+    _ok=_o is not None and [s.material.name for s in _o.material_slots if s.material]==['gold'] and len(_o.data.polygons)==18
+    if _ok:
+        _bb=[_o.matrix_world@Vector(c) for c in _o.bound_box]
+        _ok&=abs(min(b.y for b in _bb)-54.7)<0.01 and abs(max(b.y for b in _bb)-55.07)<0.01 and abs(min(b.x for b in _bb)+137.3)<0.01 and abs(max(b.x for b in _bb)+134.7)<0.01
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v86 frame of the opening from the cell into the heichal (heichal_ta_petach_v66) is gold, unchanged size/place, 18 polys','| T-1525 (checker ruling T-1497); Middot 4:1 (Bartenura, Yachin); Middot 4:3')
+    _br=bpy.data.materials['gold_ulam_chazit_v79'].node_tree.nodes.get('v79_luchot')
+    _ok=_br is not None and min(min(_br.inputs['Color1'].default_value[:3]),min(_br.inputs['Color2'].default_value[:3]))>=0.95-1e-4
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v86 ulam facade per-plate darkening <= 5%','| T-1531 (look only, no source); Middot 4:1')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
