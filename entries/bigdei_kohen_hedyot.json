@@ -171,6 +171,10 @@
    "title": "הלבשת הכהנים – לשכת פנחס המלביש",
    "text": "פנחס המלביש היה ממונה על הבגדים; לשכתו בצד שער ניקנור.",
    "ref": "שקלים ה,א; מידות ב,ו"
+  },
+  {
+   "title": "לבוש הראש במקדש – מצנפת, מגבעת וכיסוי ראש",
+   "entry_id": "kisui_rosh"
   }
  ],
  "related": [
@@ -181,7 +185,8 @@
   "bigdei_kohen_gadol",
   "avnet",
   "lishkat_hagazit",
-  "kohanim_yechefim"
+  "kohanim_yechefim",
+  "kisui_rosh"
  ],
  "sources_checked": [
   {

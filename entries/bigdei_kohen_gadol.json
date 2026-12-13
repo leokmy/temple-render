@@ -277,6 +277,10 @@
   {
    "title": "האבנט",
    "entry_id": "avnet"
+  },
+  {
+   "title": "לבוש הראש במקדש – מצנפת, מגבעת וכיסוי ראש",
+   "entry_id": "kisui_rosh"
   }
  ],
  "related": [
@@ -287,7 +291,8 @@
   "parochet",
   "birkat_kohanim",
   "tamid_shel_shachar",
-  "avodat_yom_hakippurim"
+  "avodat_yom_hakippurim",
+  "kisui_rosh"
  ],
  "sources_checked": [
   {
