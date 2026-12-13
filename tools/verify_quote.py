@@ -20,6 +20,8 @@
 #          (ג) ב-lashon_verified – לכל ref שכל ציטוטיו אומתו: sefaria_check = {status, url, version}.
 # שימוש: python3 -I tools/verify_quote.py [--root .] [--apply] [--texts data/texts]
 import os, re, sys, json, glob, argparse, difflib, collections, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mishnah_map as _mm   # T-1352 (תחנה 9): מפת משנה ← דיבורים ליכין/בועז
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = '9.12.2026'
@@ -50,9 +52,10 @@ TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מ
           'סנהדרין': 'Sanhedrin',   # T-623 (לילה ל)
           'כריתות': 'Keritot',      # T-795
           'יבמות': 'Yevamot',
+          'קידושין': 'Kiddushin',   # סוכן ג, תחנה 9 (decision_kisui_rosh): קידושין לא,א
           'ביצה': 'Beitzah'}        # T-916 (סוכן ג, לילה מג): ביצה מ,א – השקאת הבהמה סמוך לשחיטה       # T-797 (לילה לח): תוספות יבמות ז,ב – שער נקנור (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
 # T-795: מסכתות שאין להן קובץ משנה ב-data/texts – "ו,א"/"ו,ב" שלהן הוא תמיד דף ועמוד בבבלי
-DAF_ONLY = {'כריתות', 'יבמות', 'ביצה'}
+DAF_ONLY = {'כריתות', 'יבמות', 'ביצה', 'קידושין'}
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
@@ -83,7 +86,9 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           # T-1029 (סוכן ג, לילה מז): הלכות פרה אדומה (ה,ד–ה – טומאת שורפי הפרים ונושאיהם) ושאר אבות הטומאות
           'פרה אדומה': 'Mishneh_Torah,_Red_Heifer', 'שאר אבות הטומאות': 'Mishneh_Torah,_Other_Sources_of_Impurity',
           # T-1315 (סוכן ג, תחנה 8): הלכות סוטה (ג,י – לוח השיש בהיכל). רק בצירוף "רמב"ם"/"הלכות" – "סוטה לח,א" לבדו הוא הבבלי
-          'רמב"ם סוטה': 'Mishneh_Torah,_Sotah', 'הלכות סוטה': 'Mishneh_Torah,_Sotah'}
+          'רמב"ם סוטה': 'Mishneh_Torah,_Sotah', 'הלכות סוטה': 'Mishneh_Torah,_Sotah',
+          # סוכן ג, תחנה 9 (decision_kisui_rosh): הלכות דעות (ה,ו). רק בצירוף "רמב"ם"/"הלכות"
+          'רמב"ם דעות': 'Mishneh_Torah,_Human_Dispositions', 'הלכות דעות': 'Mishneh_Torah,_Human_Dispositions'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
        'ביצה': 5, 'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
@@ -449,12 +454,28 @@ def parshan_text(sref, texts):
             v = texts[f]['chapters'].get(locs[0])
             if v is None:
                 return None, None
-            # T-654 (לילה לב): יכין/בועז המלאים נשמרו לפי דיבור (לא לפי משנה) – בודקים מול כל הפרק
+            # T-654 (לילה לב): יכין/בועז המלאים נשמרו לפי דיבור (לא לפי משנה) – בודקים מול כל הפרק;
+            # T-1352 (תחנה 9): כשיש בקובץ mishnah_map לפרק – רק דיבורי אותה משנה (הידוק). בלי מפה לפרק – כמו קודם
+            if len(locs) == 2 and f.startswith(('Yachin_on_', 'Boaz_on_')):
+                seg = _mm.segments_of(texts[f], locs[0], locs[1])
+                if seg is not None:
+                    return flat(seg), (texts[f].get('versions') or [[None]])[0][0]
             if len(locs) == 2 and not f.startswith(('Yachin_on_', 'Boaz_on_')):
                 i = int(locs[1])
                 v = v[i - 1] if isinstance(v, list) and 0 < i <= len(v) else None
             return (flat(v) if v else None), (texts[f].get('versions') or [[None]])[0][0]
     return None, None
+
+
+def parshan_other_units(sref, texts):
+    """T-1352: [(פרק.משנה, טקסט)] של שאר משניות הפרק אצל יכין/בועז – רק כשיש mishnah_map לפרק; אחרת []."""
+    parts = sref.split('.')
+    if len(parts) < 3 or not sref.startswith(('Yachin_on_', 'Boaz_on_')):
+        return []
+    f = FILE_ALIAS.get('.'.join(parts[:-2]), '.'.join(parts[:-2]))
+    if f not in texts or _mm.segments_of(texts[f], parts[-2], parts[-1]) is None:
+        return []
+    return [(loc, flat(seg)) for loc, seg in _mm.other_units(texts[f], parts[-2], parts[-1])]
 
 
 def verify_parshan(quote, ref, texts, quote_from=''):
@@ -478,13 +499,18 @@ def verify_parshan(quote, ref, texts, quote_from=''):
         if txt is None:
             needed.append(sref)
             continue
-        res = [check_piece(p, txt, []) for p in pieces]
+        # T-1352 (תחנה 9): יכין/בועז עם מפת משניות – לשון שנמצאת רק בדיבורי משנה אחרת באותו פרק: "נמצא במקום אחר"
+        units = parshan_other_units(sref, texts)
+        res = [check_piece(p, txt, units) for p in pieces]
         st = max((r[0] for r in res), key=RANK.index) if res else 'ריק'
+        found_at = next((r[1] for r in res if r[1]), None)
         if not stated and st in ('אומת', 'אומת (כתיב)', 'דומה (שינויי נוסח)'):
             st = 'נמצא אצל פרשן אחר'
         # T-913 (לילה מג): Rashi_on_Tamid במאגר = Commentary_of_the_Rosh_on_Tamid בספריא (קישור אמיתי)
         sref_url = sref.replace('Rashi_on_Tamid.', 'Commentary_of_the_Rosh_on_Tamid.').replace('Mizrachi:', '')
         cand = {'status': st, 'sefaria': sref_url, 'url': SEFARIA_URL.format(sref_url), 'version': version, 'parshan': HEB_PARSHAN.get(k, k)}
+        if found_at and st == 'נמצא במקום אחר':
+            cand['found_at'] = sref.rsplit('.', 2)[0] + ' (משנה ' + found_at + ')'
         if best is None or RANK.index(cand['status']) < RANK.index(best['status']):
             best = cand
     if best is None or (best['status'] in ('לא נמצא', 'ריק') and needed):

@@ -77,7 +77,9 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
          'Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein',
          'Tosafot_Yom_Tov_on_Mishnah_Shekalim', 'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar',
-         'Mishneh_Torah,_Sotah', 'Rashi_on_I_Kings', 'Radak_on_I_Kings']
+         'Mishneh_Torah,_Sotah', 'Rashi_on_I_Kings', 'Radak_on_I_Kings',
+         # סוכן ג, תחנה 9 (data/decision_kisui_rosh.md): רמב"ם הלכות דעות (ה,ו – כיסוי הראש של תלמיד חכם)
+         'Mishneh_Torah,_Human_Dispositions']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_Sotah': ['Mishneh_Torah,_Woman_Suspected_of_Infidelity', 'Mishneh_Torah,_Sotah'],   # T-1315 (תחנה 8)
          'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
@@ -153,7 +155,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           'Tosafot_on_Zevachim',
           # T-1285 / T-1323 / T-1341 (סוכן ג, תחנה 8): רש"י פסחים (פב,א – הטמאים בשער המזרח), תענית (כו–כז – המעמדות),
           # סוכה (נד,ב – האיברים על הכבש), סוטה (לח,א – נשיאת כפיים במקדש)
-          'Rashi_on_Pesachim', 'Rashi_on_Taanit', 'Rashi_on_Sukkah', 'Rashi_on_Sotah']
+          'Rashi_on_Pesachim', 'Rashi_on_Taanit', 'Rashi_on_Sukkah', 'Rashi_on_Sotah',
+          # סוכן ג, תחנה 9 (data/decision_kisui_rosh.md): קידושין לא,א – רב הונא בריה דרב יהושע וכיסוי הראש
+          'Kiddushin']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
@@ -419,3 +423,48 @@ if only and 'single' in only:
             out[k] = {'he': clean(j['he']) if lic != 'Copyright' else None, 'version': j.get('heVersionTitle'), 'license': lic, 'resolved_via': [base]}
     json.dump(diag, open(f'{OUT}/single_diag.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(out, open(f'{OUT}/single_refs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('single', len(out))
+
+# T-1352 / T-1287 (סוכן ג, תחנה 9): מפרשי משנה "שטוחים" (יכין, בועז) ממוספרים בספריא לפי דיבור בתוך הפרק, לא לפי משנה.
+# מצב "mishnah_map": לכל משנה במסכת – api/links של המשנה, ומתוכם מספרי הדיבורים של המפרש השייכים לה. נשמר בקובץ המפרש:
+#   "mishnah_map": {"<פרק>": {"<משנה>": [מספרי דיבורים...]}}  – רק פרקים שכל משניותיהם נענו (פרק שנכשל בו קישור – אינו נכתב,
+#   ואז verify_quote בודק אותו כמו קודם, מול כל הפרק). הטקסט עצמו אינו מורד מחדש.
+# שימוש: python3 tools/fetch_texts.py mishnah_map [Yachin_on_Mishnah_Tamid ...]
+def links_of(base):
+    u = 'https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0'
+    for k in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r:
+                L = json.load(r)
+            return L if isinstance(L, list) else None
+        except Exception as e:
+            if k == 2: print('נכשל', base, e, file=sys.stderr); return None
+            time.sleep(2 * (k + 1))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mishnah_map import mishnah_map_from_links
+if only and 'mishnah_map' in only:
+    names = [x for x in only if x.startswith(('Yachin_on_', 'Boaz_on_'))] or \
+            sorted(f[:-5] for f in os.listdir(OUT) if f.startswith(('Yachin_on_', 'Boaz_on_')) and f.endswith('.json'))
+    cache = {}
+    for name in names:
+        p = f'{OUT}/{name}.json'
+        if not os.path.exists(p): print('אין קובץ', name, file=sys.stderr); continue
+        d = json.load(open(p, encoding='utf-8'))
+        base = name.split('_on_', 1)[1]                      # Mishnah_Tamid
+        bp = f'{OUT}/{base}.json'
+        if not os.path.exists(bp): print('אין קובץ משנה', base, file=sys.stderr); continue
+        mish = json.load(open(bp, encoding='utf-8'))['chapters']
+        title = name.replace('_', ' ')
+        mm = {}
+        for ch, lst in mish.items():
+            by_m, ok = {}, True
+            for m in range(1, len(lst) + 1):
+                ref = f'{base}.{ch}.{m}'
+                if ref not in cache:
+                    cache[ref] = links_of(ref); time.sleep(0.25)
+                if cache[ref] is None: ok = False; break
+                by_m[m] = cache[ref]
+            if ok: mm[ch] = mishnah_map_from_links(by_m, title, ch)
+        d['mishnah_map'] = mm
+        d['mishnah_map_note'] = 'T-1352: מספרי הדיבורים (1…) של כל משנה לפי api/links של ספריא; פרק שחסר כאן – לא נענה, ונבדק מול כל הפרק'
+        json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        print('mishnah_map', name, {ch: sum(len(v) for v in m.values()) for ch, m in mm.items()})

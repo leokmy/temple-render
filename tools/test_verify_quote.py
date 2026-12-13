@@ -102,6 +102,38 @@ def test_kinnim_full_spelling():
     assert v.verify('עולת העוף נעשית למטה בקרן', 'קינים א,א', T)['status'] not in ('אומת', 'אומת (כתיב)')
 
 
+def test_yachin_mishnah_map():
+    # T-1352 / T-1287 (תחנה 9): יכין ממוספר לפי דיבור בפרק. עם mishnah_map – הציטוט נבדק רק בדיבורי המשנה שלו;
+    # לשון של משנה אחרת באותו פרק – "נמצא במקום אחר" (הידוק). בלי מפה לפרק – כמו קודם, מול כל הפרק.
+    import mishnah_map as M
+    T0 = 'Yachin on Mishnah Tamid'
+    assert M.segs_from_ref(T0 + ' 3:13:1', T0) == (3, [13]) and M.segs_from_ref(T0 + ' 3:13-15', T0) == (3, [13, 14, 15])
+    assert M.segs_from_ref(T0 + ' 3:13:1-2', T0) == (3, [13]) and M.segs_from_ref('Boaz on Mishnah Tamid 3:1', T0) is None
+    links = {1: [{'index_title': T0, 'ref': T0 + ' 3:1:1'}, {'index_title': 'Bartenura on Mishnah Tamid', 'ref': 'Bartenura on Mishnah Tamid 3:1:1'}],
+             2: [{'index_title': T0, 'ref': T0 + ' 3:2:1'}, {'index_title': T0, 'ref': T0 + ' 3:3:1'}]}
+    mm = M.mishnah_map_from_links(links, T0, '3')
+    assert mm == {'1': [1], '2': [2, 3]}
+    Y = {'chapters': {'3': [['הוא הממונה על הפייסות'], ['מקום גבוה היה שם'], ['האיר פני כל המזרח']], '4': [['לא היו כופתין']]},
+         'versions': [['V', 'PD']], 'mishnah_map': {'3': mm}}
+    T = dict(TEXTS, Yachin_on_Mishnah_Tamid=Y)
+    assert v.verify('הוא הממונה על הפייסות', 'תפארת ישראל, תמיד ג,א', T)['status'] == 'אומת'
+    assert v.verify('האיר פני כל המזרח', 'תפארת ישראל, תמיד ג,ב', T)['status'] == 'אומת'
+    r = v.verify('האיר פני כל המזרח', 'תפארת ישראל, תמיד ג,א', T)
+    assert r['status'] == 'נמצא במקום אחר' and '3.2' in r['found_at']
+    assert v.verify('לשון שאינה שם כלל', 'תפארת ישראל, תמיד ג,א', T)['status'] not in ('אומת', 'אומת (כתיב)', 'נמצא במקום אחר')
+    # דיבור שאין לו קישור בספריא – מצורף למשנה של הדיבור המקושר שלפניו
+    Y2 = {'chapters': {'3': [['א'], ['ב'], ['ג'], ['ד']]}, 'mishnah_map': {'3': {'1': [1], '2': [3]}}}
+    assert M.segments_of(Y2, 3, 1) == [['א'], ['ב']] and M.segments_of(Y2, 3, 2) == [['ג'], ['ד']] and M.segments_of(Y2, 4, 1) is None
+    # פרק ד – בלי מפה: מול כל הפרק, כמו קודם
+    assert v.verify('לא היו כופתין', 'תפארת ישראל, תמיד ד,ג', T)['status'] == 'אומת'
+
+
+def test_kiddushin_and_deot():
+    # תחנה 9 (decision_kisui_rosh): "קידושין לא,א" – דף; "רמב"ם דעות ה,ו" – הלכות דעות
+    assert v.parse_ref('קידושין לא,א', {})[0][:3] == ('Kiddushin', 'dafs', [('31a', None)])
+    assert v.parse_ref('רמב"ם דעות ה,ו', {})[0][:3] == ('Mishneh_Torah,_Human_Dispositions', 'chapters', [('5', 6)])
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):
