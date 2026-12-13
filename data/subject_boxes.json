@@ -12,5 +12,13 @@
   "K68b_axis": {"box": [0.28, 0.07, 0.74, 0.52], "what": "חזית האולם, פתחו ועמוד העשן"},
   "V80_azara_rachav_se": {"box": [0.30, 0.10, 0.56, 0.72], "what": "חזית האולם ופתחו"},
   "T221_17_kriat_shema_a": {"box": [0.56, 0.0, 0.82, 0.82], "what": "פתח לשכת הגזית (בפריים נראים כותל ודלת בלבד)"}
+ },
+ "_expect_note": "T-1444 (הממציא, תחנה 11, 13.12.2026): צבע מצופה לנושא, ל-tools/subject_exposure_check.py (בדיקה E4 – זהב שנקרא שמנת). הערך היחיד המוכר: gold. ההצהרה אומרת רק שבמודל הנושא שבתיבה מצופה זהב (דלתות ההיכל, כותל הזהב שבהיכל, מזבח הזהב) – אינה טענה הלכתית ואינה מקור לציפוי. shot_subjects.py ו-shot_occlusion_report.py אינם קוראים את המפתח הזה.",
+ "expect": {
+  "K65b_arba_delatot": "gold",
+  "K65c_arba_delatot_niftachot": "gold",
+  "K65d_delatot_chatach_milemala": "gold",
+  "V82_heichal_kotel_zahav": "gold",
+  "TF_22_ketoret_a": "gold"
  }
 }
