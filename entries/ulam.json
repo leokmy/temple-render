@@ -199,7 +199,8 @@
   "maalot_haulam",
   "parochet",
   "shulchanot_haulam",
-  "malteraot"
+  "malteraot",
+  "petach_haulam"
  ],
  "sources_checked": [
   {
@@ -245,7 +246,8 @@
  ],
  "notes": [
   "M047 (רוחב 100) – בהערת measures.json: הלכת הרמב\"ם לאמת.",
-  "T-522 (לילה כה): מחלוקת מעלות האולם עודכנה לפי data/decision_t500.md; פירוט בערך maalot_haulam. דעת רבי יהודה אומתה מול data/texts."
+  "T-522 (לילה כה): מחלוקת מעלות האולם עודכנה לפי data/decision_t500.md; פירוט בערך maalot_haulam. דעת רבי יהודה אומתה מול data/texts.",
+  "13.12.2026 תחנה 12 – סוכן ד (T-1505): נוסף קישור לתת-הערך החדש petach_haulam (פתח האולם והפרוכת שעליו) – קישור והערה בלבד."
  ],
  "status": "טיוטה",
  "updated": "2026-12-09"
