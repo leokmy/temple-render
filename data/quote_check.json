@@ -8,6 +8,7 @@
   "Bartenura_on_Mishnah_Menachot",
   "Bartenura_on_Mishnah_Middot",
   "Bartenura_on_Mishnah_Shekalim",
+  "Bartenura_on_Mishnah_Sotah",
   "Bartenura_on_Mishnah_Sukkah",
   "Bartenura_on_Mishnah_Tamid",
   "Bartenura_on_Mishnah_Yoma",
@@ -30,6 +31,7 @@
   "Ezra",
   "Genesis",
   "Hasagot_HaRaavad_on_Mishneh_Torah,_Red_Heifer",
+  "Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
   "II_Chronicles",
   "II_Kings",
   "II_Samuel",
@@ -46,10 +48,12 @@
   "Joel",
   "Keritot",
   "Kesef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+  "Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
   "Kesef_Mishneh_on_Mishneh_Torah,_Red_Heifer",
   "Kesef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure",
   "Kesef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
   "Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple",
+  "Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
   "Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
   "Lamentations",
   "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
@@ -95,6 +99,7 @@
   "Mishneh_Torah,_Sacrificial_Procedure",
   "Mishneh_Torah,_Service_on_the_Day_of_Atonement",
   "Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+  "Mishneh_Torah,_Sotah",
   "Mishneh_Torah,_The_Chosen_Temple",
   "Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
   "Mishneh_Torah,_Things_Forbidden_on_the_Altar",
@@ -105,10 +110,12 @@
   "Pirkei_Avot",
   "Proverbs",
   "Psalms",
+  "Radak_on_I_Kings",
   "Rambam_on_Mishnah_Arakhin",
   "Rambam_on_Mishnah_Middot",
   "Rambam_on_Mishnah_Parah",
   "Rambam_on_Mishnah_Shekalim",
+  "Rambam_on_Mishnah_Sotah",
   "Rambam_on_Mishnah_Sukkah",
   "Rambam_on_Mishnah_Tamid",
   "Rambam_on_Mishnah_Yoma",
@@ -118,10 +125,15 @@
   "Rashi_on_Chullin",
   "Rashi_on_Exodus",
   "Rashi_on_Ezekiel",
+  "Rashi_on_I_Kings",
   "Rashi_on_Leviticus",
   "Rashi_on_Menachot",
   "Rashi_on_Numbers",
+  "Rashi_on_Pesachim",
   "Rashi_on_Shabbat",
+  "Rashi_on_Sotah",
+  "Rashi_on_Sukkah",
+  "Rashi_on_Taanit",
   "Rashi_on_Yoma",
   "Rashi_on_Zevachim",
   "Ritva_on_Yoma",
@@ -134,6 +146,8 @@
   "Taanit",
   "Tamid",
   "Tosafot_Yom_Tov_on_Mishnah_Middot",
+  "Tosafot_Yom_Tov_on_Mishnah_Shekalim",
+  "Tosafot_Yom_Tov_on_Mishnah_Sotah",
   "Tosafot_Yom_Tov_on_Mishnah_Sukkah",
   "Tosafot_Yom_Tov_on_Mishnah_Tamid",
   "Tosafot_Yom_Tov_on_Mishnah_Yoma",
@@ -147,6 +161,7 @@
   "Tur,_Orach_Chayim",
   "Yachin_on_Mishnah_Middot",
   "Yachin_on_Mishnah_Shekalim",
+  "Yachin_on_Mishnah_Sotah",
   "Yachin_on_Mishnah_Sukkah",
   "Yachin_on_Mishnah_Tamid",
   "Yachin_on_Mishnah_Yoma",
@@ -160,7 +175,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2265,
+  "אומת": 2307,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 91,
   "זוהר – ממלכת הזוהר": 25,
@@ -168,7 +183,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 514,
+  "אומת": 539,
   "זוהר – אומת": 91,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -184,7 +199,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 694,
+   "אומת": 736,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -25621,6 +25636,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ו,ג/quote3",
+   "ref": "תמיד ו,ג",
+   "quote": "היה נוטל את הבזך מתוך הכף ונותנו לאוהבו או לקרובו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.6.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ו,ג"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תמיד ה,א/quote",
    "ref": "תמיד ה,א",
    "quote": "אמר להם הממנה, ברכו ברכה אחת, והן ברכו",
@@ -27144,6 +27172,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ד/quote4",
+   "ref": "רמב\"ם תמידין ומוספין ו,ד",
+   "quote": "ויוצא זה שהקטיר עם מדשן המנורה. ועומד על מעלות האולם הוא ואחיו הכהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/רמב\"ם תמידין ומוספין ו,ה/quote",
    "ref": "רמב\"ם תמידין ומוספין ו,ה",
    "quote": "נטל אחד המגרפה",
@@ -27212,6 +27253,19 @@
    "path": "refs/רמב\"ם תמידין ומוספין ו,ה/quote6",
    "ref": "רמב\"ם תמידין ומוספין ו,ה",
    "quote": "ותוקעין תשע תקיעות על פרקי השיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תמידין ומוספין ו,ה/quote7",
+   "ref": "רמב\"ם תמידין ומוספין ו,ה",
+   "quote": "מתחילין אלו שעל מעלות האולם ומברכין ברכת כהנים ברכה אחת בשם המפרש כמו שבארנו במקומה",
    "result": {
     "status": "אומת",
     "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
@@ -27391,6 +27445,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ו,ב/quote3",
+   "ref": "תמיד ו,ב",
+   "quote": "צבר את הגחלים על גבי המזבח ורדדן בשולי המחתה, והשתחוה ויצא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.6.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.6.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ו,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/תמיד ב,א/quote",
    "ref": "תמיד ב,א",
    "quote": "ראוהו אחיו שירד, והם רצו ובאו",
@@ -27459,6 +27526,58 @@
    "path": "refs/תמיד ז,ב/quote3",
    "ref": "תמיד ז,ב",
    "quote": "אלא שבמדינה אומרים אותה שלש ברכות, ובמקדש ברכה אחת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ז,ב/quote4",
+   "ref": "תמיד ז,ב",
+   "quote": "עמדו הראשונים לדרום אחיהם הכהנים, וחמשה כלים בידם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ז,ב/quote5",
+   "ref": "תמיד ז,ב",
+   "quote": "וברכו את העם ברכה אחת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ז,ב/quote6",
+   "ref": "תמיד ז,ב",
+   "quote": "במדינה הכהנים נושאים את כפיהם, ידיהם כנגד כתפותיהם, ובמקדש על גבי ראשיהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תמיד ז,ב/quote7",
+   "ref": "תמיד ז,ב",
+   "quote": "חוץ מכהן גדול שאינו מגביה את ידיו למעלה מן הציץ",
    "result": {
     "status": "אומת",
     "sefaria": "Mishnah_Tamid.7.2",
@@ -33179,6 +33298,45 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,ט/quote3",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,ט",
+   "quote": "ומגביהין ידיהם למעלה על גבי ראשיהן ואצבעותיהן פשוטות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,ט/quote4",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,ט",
+   "quote": "חוץ מכהן גדול שאין מגביה ידיו למעלה מן הציץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,ט/quote5",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,ט",
+   "quote": "ואחד מקרא אותן מלה מלה כדרך שעושין בגבולין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.9?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/זבחים קה,א/quote",
    "ref": "זבחים קה,א",
    "quote": "בעי רבי אלעזר: פרים ושעירים הנשרפים שיצאו וחזרו, מהו",
@@ -33800,6 +33958,434 @@
     "url": "https://www.sefaria.org/Mishnah_Shekalim.4.4?lang=he",
     "version": "Torat Emet 357",
     "matched_ref": "שקלים ד,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא תמיד ז,ב/quote",
+   "ref": "ברטנורא תמיד ז,ב",
+   "quote": "אלו החמשה כהנים שבידם חמשה כלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא תמיד ז,ב/quote2",
+   "ref": "ברטנורא תמיד ז,ב",
+   "quote": "ושכינה למעלה מקשרי אצבעותיהם, מגביהים ידיהם למעלה מראשיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם תמיד ז,ב/quote",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ז,ב",
+   "quote": "והראשונים הם חמשה כהנים שזכר אותם ואחר שגמרו עבודתם תחלה ועמדו על מעלות קודם שיגיעו שאר אחיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,ב/quote",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ב",
+   "quote": "שעכשו בידן היו הכלים הריקנין וכדמסיק, וזה להראות שכבר עשו עבודתן בשלימות כמו שנצטוו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,ב/quote2",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ב",
+   "quote": "וכשגמרו ועמדו שם כולם, ברכו לעם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,ב/quote3",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ב",
+   "quote": "דלאותן שזכו לעבודת ההיכל חלקו להם כבוד לעמוד לימין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,ב/quote4",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ב",
+   "quote": "מיהו התוך שבכפיהם צריך שיהיה כלפי מטה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תפארת ישראל (יכין) תמיד ז,ב/quote5",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ב",
+   "quote": "מפני כבוד שם המפורש שמזכירין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב תמיד ז,ב/quote",
+   "ref": "תוספות יום טוב תמיד ז,ב",
+   "quote": "ועמדו על מעלות האולם קודם שיגיעו שאר אחיהם העוסקים בהעלאת איברי התמיד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.7.2?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה תמידין ומוספין ו,ה/quote",
+   "ref": "כסף משנה תמידין ומוספין ו,ה",
+   "quote": "ובאו גם הם ועמדו על מעלות האולם ומברכים ברכת כהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,ז/quote",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,ז",
+   "quote": "לא יביטו בעם ולא יסיחו דעתן אלא יהיו עיניהם כנגד הארץ כעומד בתפלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.7?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,יא/quote",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,יא",
+   "quote": "כה תברכו בעמידה. כה תברכו בנשיאת כפים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,יא/quote2",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,יא",
+   "quote": "כה תברכו פנים כנגד פנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,יא"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,יד/quote",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,יד",
+   "quote": "באין ועומדין על מעלות האולם ומברכין כדרך שאמרנו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.14",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.14?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,יד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה תפלה ונשיאת כפים יד,יד/quote",
+   "ref": "כסף משנה תפלה ונשיאת כפים יד,יד",
+   "quote": "שאחר הקרבת תמיד של שחר היו עומדין על מעלות האולם ומברכין ברכת כהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.14",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.14?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/ברטנורא סוטה ז,ו/quote",
+   "ref": "ברטנורא סוטה ז,ו",
+   "quote": "מפני שצריך נשיאת כפים, דכתיב וישא אהרן את ידיו אל העם ויברכם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sotah.7.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב סוטה ז,ו/quote",
+   "ref": "תוספות יום טוב סוטה ז,ו",
+   "quote": "ומיהו נשיאת כפים הגבהה בעלמא במשמע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Sotah.7.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם הלכות סוטה ג,י/quote",
+   "ref": "רמב\"ם הלכות סוטה ג,י",
+   "quote": "ומקום היה שם אמה על אמה לימין הנכנס ובו טבלא של שיש וטבעת קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Woman_Suspected_of_Infidelity.3.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Woman_Suspected_of_Infidelity.3.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם הלכות סוטה ג,י"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם הלכות סוטה ג,י/quote2",
+   "ref": "רמב\"ם הלכות סוטה ג,י",
+   "quote": "מגביה הטבלא ולוקח עפר מקרקע המשכן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Woman_Suspected_of_Infidelity.3.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Woman_Suspected_of_Infidelity.3.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם הלכות סוטה ג,י"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/השגות הראב\"ד כלי המקדש ו,ד/quote",
+   "ref": "השגות הראב\"ד כלי המקדש ו,ד",
+   "quote": "איני יודע מהו שאמר והיא יתרה להן שאיני מוצאה אלא ביום שיש בו מוסף והיא יתירה לכל ישראל ואינה בכל יום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.4",
+    "url": "https://www.sefaria.org/Hasagot_HaRaavad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.6.4?lang=he",
+    "version": "ToratEmet",
+    "parshan": "ראב\"ד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב שקלים ח,ח/quote",
+   "ref": "תוספות יום טוב שקלים ח,ח",
+   "quote": "דרש\"י גורס כגירסת הספר והכי מפרש דלהכי מסדרין איברי תמיד במזרח לסימן שהן של תמיד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Shekalim.8.8",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Shekalim.8.8?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יום טוב שקלים ח,ח/quote2",
+   "ref": "תוספות יום טוב שקלים ח,ח",
+   "quote": "וכגירסתם זאת כתבה הרמב\"ם בפרק ששי מהלכות תמידין ומוספים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Shekalim.8.8",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Shekalim.8.8?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה איסורי מזבח ה,יא/quote",
+   "ref": "כסף משנה איסורי מזבח ה,יא",
+   "quote": "כיצד הוא עושה מביא האבר ונותן עליו מלח וחוזר והופכו ונותן עליו מלח ומעלהו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י סוטה לח,א/quote",
+   "ref": "רש\"י סוטה לח,א",
+   "quote": "למעלה מראשיהם מפני שמברכין את העם בשם המפורש ושכינה למעלה מקשרי אצבעותיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sotah.38a",
+    "url": "https://www.sefaria.org/Rashi_on_Sotah.38a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י סוטה לח,א/quote2",
+   "ref": "רש\"י סוטה לח,א",
+   "quote": "בנשיאות כפים - שיגביהו את ידיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sotah.38a",
+    "url": "https://www.sefaria.org/Rashi_on_Sotah.38a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י תענית כו,א/quote",
+   "ref": "רש\"י תענית כו,א",
+   "quote": "שהתמיד בא מן השקלים של כל ישראל ואי אפשר שיהו כל ישראל עומדין על גבי קרבנם ומינו מעמדות להיות במקומם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Taanit.26a",
+    "url": "https://www.sefaria.org/Rashi_on_Taanit.26a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י תענית כו,א/quote2",
+   "ref": "רש\"י תענית כו,א",
+   "quote": "ומכל המעמדות היו קבועין בירושלים לעמוד על קרבן אחיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Taanit.26a",
+    "url": "https://www.sefaria.org/Rashi_on_Taanit.26a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י פסחים פב,א/quote",
+   "ref": "רש\"י פסחים פב,א",
+   "quote": "הממונה על כך מעמיד את הטמאים של בית אב בכל בקר בשער המזרחי כניסת כל אדם להר הבית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Pesachim.82a",
+    "url": "https://www.sefaria.org/Rashi_on_Pesachim.82a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י פסחים פב,א/quote2",
+   "ref": "רש\"י פסחים פב,א",
+   "quote": "שלא יחשדום שמפני מלאכתן הן נחדלין מלבוא לעבוד עבודה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Pesachim.82a",
+    "url": "https://www.sefaria.org/Rashi_on_Pesachim.82a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י סוכה נד,ב/quote",
+   "ref": "רש\"י סוכה נד,ב",
+   "quote": "מסדרין אותו בתחתיתו של כבש מחציו ולמטה במזרחו של כבש עד שיבא המעלה ומקטירן מן הכבש ולמזבח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sukkah.54b",
+    "url": "https://www.sefaria.org/Rashi_on_Sukkah.54b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י סוכה נד,ב/quote2",
+   "ref": "רש\"י סוכה נד,ב",
+   "quote": "וזה היה סימן שהן של תמיד שפעמים היו מתעכבין אברי תמיד עד המוסף",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sukkah.54b",
+    "url": "https://www.sefaria.org/Rashi_on_Sukkah.54b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
    }
   }
  ]
