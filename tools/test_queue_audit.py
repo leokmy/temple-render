@@ -151,7 +151,48 @@ case('OPEN.md: בישנות – T-40 בסעיף "כנראה נסגרו" ולא �
      ('T-40' in sec_lik, 'T-40' in sec_open, 'T-41' in sec_open, 'T-41' in sec_lik), (True, False, True, False))
 case('OPEN.md: בחדשות – הערת "כנראה נסגרה" ליד T-42', '*כנראה נסגרה: נזכרת ב-docs/report.md*' in md5)
 case('אזכור בתוך queue/ אינו ראיה (T-14 נזכרת בכותרת T-22)', op5[14]['likely'], [])
+# --- T-1300 (תחנה 8): מסמכי בקשה/ביקורת אינם ראיה; קיום קובץ הוא ראיה רק אם נולד אחרי הגדרת המשימה (מאגר git סינתטי) ---
+os.makedirs(os.path.join(TMP, 'data'), exist_ok=True)
+w('data/gemini_request_13-12_x.md', 'בקשה: T-43 – תמונה.\n'); w('data/checker_station9.md', 'נמצא: T-43 עדיין פתוחה; T-41 חסרה.\n')
+a6 = Q.audit(TMP); op6 = {t['n']: t for t in a6['open_tasks']}
+case('T-1300: אזכור רק ב-data/gemini_request_* / data/checker_station* – אינו ראיה', (op6[43]['likely'], op6[41]['likely']), ([], []))
+case('T-1300: אזכור בדוח רגיל (docs/report.md) נשאר ראיה', op6[42]['likely'], ['נזכרת ב-docs/report.md'])
+case('T-1300 born_after_task: בלי נתוני git – ההתנהגות הישנה (קיום = ראיה, מסומן "בלי מידע")', Q.born_after_task(['tools/a.py'], 'q.md', {}), (['tools/a.py'], ['tools/a.py']))
+case('T-1300 born_after_task: קובץ שנולד לפני קובץ התור – אינו ראיה; אחריו או באותו קומיט – ראיה',
+     Q.born_after_task(['tools/old.py', 'tools/new.py', 'tools/same.py'], 'q.md', {'queue/q.md': 5, 'tools/old.py': 2, 'tools/new.py': 7, 'tools/same.py': 5}),
+     (['tools/new.py', 'tools/same.py'], []))
+case('T-1300 born_after_task: מאגר רדוד – שניהם בקומיט הגבול (0): הסדר אינו ידוע, נוסח ישן; קובץ מן הגבול ומשימה מאוחרת – אינו ראיה',
+     (Q.born_after_task(['tools/a.py'], 'q.md', {'queue/q.md': 0, 'tools/a.py': 0}, shallow=True), Q.born_after_task(['tools/a.py'], 'q.md', {'queue/q.md': 3, 'tools/a.py': 0}, shallow=True)),
+     ((['tools/a.py'], ['tools/a.py']), ([], [])))
 shutil.rmtree(TMP, ignore_errors=True)
+G = tempfile.mkdtemp(prefix='t_qa_git_')
+def wg(rel, text):
+    q = os.path.join(G, rel); os.makedirs(os.path.dirname(q), exist_ok=True); open(q, 'w', encoding='utf-8', newline='\n').write(text)
+def git(*a):
+    return subprocess.run(['git', '-C', G, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'core.autocrlf=false'] + list(a),
+                          capture_output=True, text=True, encoding='utf-8', errors='replace')
+if git('init', '-q').returncode == 0:
+    wg('data/measures.json', '{}\n'); wg('tools/old_tool.py', '# כלי ותיק\n'); git('add', '-A'); git('commit', '-q', '-m', 'בסיס')
+    wg('queue/new_tasks_13-12_station8_x.md', '''# תחנה 8
+## משימות חדשות
+- **T-50** [הממציא] לתקן מידה בקובץ data/measures.json.
+- **T-51** [הממציא] לבנות את `tools/fresh_tool.py`.
+- **T-52** [הממציא] לשפר את tools/old_tool.py ולהוסיף את tools/absent.py.
+- **T-53** [הממציא] לבנות את tools/uncommitted.py.
+'''); git('add', '-A'); git('commit', '-q', '-m', 'הגדרות')
+    wg('tools/fresh_tool.py', '# חדש\n'); git('add', '-A'); rc_ = git('commit', '-q', '-m', 'כלי חדש').returncode
+    wg('tools/uncommitted.py', '# עוד לא נכנס\n')
+    g = Q.audit(G); og = {t['n']: t for t in g['open_tasks']}
+    case('T-1300 git: שלושה קומיטים נבנו ונקראו לידות הקבצים', (rc_, g['file_births'] >= 4), (0, True))
+    case('T-1300 git: T-50 – data/measures.json היה קיים לפני המשימה – אינו ראיה', og[50]['likely'], [])
+    case('T-1300 git: T-51 – הקובץ נוצר אחרי המשימה – כנראה נסגרה', og[51]['likely'], ['הקובץ נוצר אחרי המשימה: tools/fresh_tool.py'])
+    case('T-1300 git: T-52 – כלי ותיק וקובץ חסר – אינם ראיה', og[52]['likely'], [])
+    case('T-1300 git: T-53 – קובץ קיים שעוד לא ב-git – ראיה בנוסח הישן', og[53]['likely'], ['הקובץ קיים: tools/uncommitted.py'])
+    case('T-1300 git: נספרו שני אזכורי קובץ שכבר היה קיים; כולן נשארות פתוחות', (g['named_pre_existing'], g['likely_closed'], g['open']), (2, [51, 53], 4))
+    case('T-1300 git: בלי git (use_git=False) – ההתנהגות הישנה גם ל-T-50', {t['n']: t for t in Q.audit(G, use_git=False)['open_tasks']}[50]['likely'], ['הקובץ קיים: data/measures.json'])
+else:
+    print('SKIP T-1300 git: git init נכשל – לא נבדק')
+shutil.rmtree(G, ignore_errors=True)
 
 # --- המאגר האמיתי ---
 r = Q.audit()
@@ -165,5 +206,10 @@ rl = set(r['likely_closed'])
 case('אמיתי: "כנראה נסגרו" – תת-קבוצה של הפתוחות, ואינה ריקה ואינה הכול', rl <= ro and 0 < len(rl) < len(ro))
 mdr = Q.render(r)
 case('אמיתי: OPEN.md מפריד "כנראה נסגרו" מן הפתוחות הישנות', '## כנראה נסגרו' in mdr and 'פתוחות בלי שום ראיה' in mdr)
+# T-1300: המשימות שנמצאו בתחנה 6 – חמש פתוחות בלי ראיה, T-1104 סגורה
+case('אמיתי T-1300: T-1035, T-1043, T-1046, T-1075, T-1108 פתוחות ואינן "כנראה נסגרו"', ({1035, 1043, 1046, 1075, 1108} <= ro, {1035, 1043, 1046, 1075, 1108} & rl), (True, set()))
+case('אמיתי T-1300: T-1104 סגורה (✓ בתחנה 6)', (1104 in rc, 1104 in ro), (True, False))
+case('אמיתי T-1300: אין "כנראה נסגרה" שהראיה היחידה שלה מסמך בקשה/ביקורת',
+     [t['n'] for t in r['open_tasks'] if any('gemini_request_' in e or 'checker_station' in e for e in t.get('likely', []) if e.startswith('נזכרת'))], [])
 print('INFO אמיתי: הוגדרו %d, נסגרו %d, פתוחות %d' % (r['defined'], r['closed'], r['open']))
 print('%d/%d' % (OK, OK + FAIL)); sys.exit(1 if FAIL else 0)

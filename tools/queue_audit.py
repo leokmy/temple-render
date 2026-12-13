@@ -15,6 +15,12 @@
 #   המניין, רק מפרידה ברשימת הישנות בין "כנראה נסגרה – לוודא" ל"פתוחה":
 #   (7) מספר המשימה נזכר בקובץ טקסט במאגר שמחוץ ל-queue/ (כותרת כלי, נתון, דוח ב-docs/ או ב-work/) – מי שבנה רשם את המספר.
 #   (8) קובץ שהמשימה נקבה בשמו (`tools/x.py`, data/y.json ...) קיים במאגר.
+#       T-1300 (הממציא, תחנה 8, 13.12.2026): קיום קובץ הוא ראיה רק אם הקובץ **נולד אחרי שהמשימה הוגדרה** (לפי סדר הקומיטים
+#       ב-git: הקומיט שהוסיף את הקובץ מאוחר מן הקומיט שהוסיף את קובץ התור של המשימה). קובץ שכבר היה במאגר כשהמשימה נכתבה
+#       (`data/measures.json`, כלי קיים שהמשימה מבקשת לתקן) אינו ראיה – המשימה רק נקבה בשמו. בלי git (או קובץ שאינו ב-git) –
+#       ההתנהגות הישנה (קיום = ראיה), והדוח מציין זאת.
+#   (7א) T-1300: אזכור במסמכי בקשה וביקורת (data/gemini_request_*, data/gpt_request_*, data/checker_station*) אינו ראיה –
+#       שם המשימה נזכרת כי היא מבוקשת או כי הבודק מצא אותה פתוחה, לא כי בוצעה.
 #   משימה שנרשמה "לא בוצע / חסום" או "חלקי" אינה מסומנת "כנראה נסגרה".
 # משימה בלי ראיה – פתוחה. משימה שנזכרה אחר כך בסעיף "לא בוצע / חסום / חלקי" – פתוחה, עם הערה.
 # לכל משימה פתוחה – הערכה מאיפה אפשר לבצע: [תחנה] / [סוכן א – Blender] / [לא מהתחנה] (פיגמה, GPT, Gemini, claude.ai, מיכאל).
@@ -120,6 +126,7 @@ SKIP_DIRS = {'.git', 'queue', '.locks', 'node_modules', '__pycache__'}
 # שנשמרו מחוץ ל-queue/, למשל work/out/t1102/OPEN.md – שם המשימה מופיעה דווקא כי היא *פתוחה*), והכלי הזה ובדיקותיו (מספרים כדוגמאות).
 # נמצא בתחנה 6: T-1035, T-1043, T-1046, T-1075, T-1108 סומנו "כנראה נסגרה" רק בגלל תמונת מצב כזאת, ולא בוצעו.
 NOT_EVIDENCE = {'OPEN.md', 'open.json', 'queue_audit.json', 'queue_audit.py', 'test_queue_audit.py'}
+NOT_EVIDENCE_RE = re.compile(r'^(?:gemini_request_|gpt_request_|checker_station)')     # T-1300: בקשות וביקורות – לא ביצוע
 PATH_RE = re.compile(r'(?<![\w/.-])((?:tools|data|shots|entries|player|assets|docs|work|models)/[\w./-]*\w\.\w{1,5}|[\w-]+\.(?:py|sh|json|md|js|html|mp4|wav|glb|srt))(?![\w/-])')
 
 
@@ -129,7 +136,7 @@ def mentions_outside_queue(root):
     for dp, dns, fns in os.walk(root):
         dns[:] = sorted(d for d in dns if d not in SKIP_DIRS)
         for fn in sorted(fns):
-            if not fn.endswith(TEXT_EXT) or fn in NOT_EVIDENCE: continue
+            if not fn.endswith(TEXT_EXT) or fn in NOT_EVIDENCE or NOT_EVIDENCE_RE.match(fn): continue
             p = os.path.join(dp, fn)
             try:
                 if os.path.getsize(p) > 2 * 1024 * 1024: continue
@@ -150,6 +157,34 @@ def named_files(title, root, index=None):
             if os.path.isfile(os.path.join(root, f)): out.append(f)
         elif index and f in index: out.append(index[f])
     return sorted(set(out))
+
+
+def file_births(root):
+    """T-1300: {נתיב: מספר סידורי של הקומיט שהוסיף אותו לראשונה} (0 – הקומיט הישן ביותר שנראה). ריק – אין git."""
+    try:
+        out = subprocess.run(['git', '-C', root, '-c', 'core.quotepath=false', 'log', '--reverse', '--diff-filter=A', '--name-only', '--format=%x01%h'],
+                             capture_output=True, timeout=120).stdout.decode('utf-8', 'replace')
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    born = {}; k = -1
+    for ln in out.splitlines():
+        if ln.startswith('\x01'): k += 1; continue
+        f = ln.strip()
+        if f and k >= 0: born.setdefault(f, k)
+    return born
+
+
+def born_after_task(files, task_file, born, shallow=False):
+    """T-1300: מן הקבצים שהמשימה נקבה בשמם – רק אלה שנולדו אחרי קובץ התור שהגדיר אותה (או באותו קומיט).
+    מחזיר (ראיות, בלי_מידע): קובץ או קובץ תור שאינם ב-born (אין git / לא נכנסו עדיין) – ההתנהגות הישנה, ומסומן בלי_מידע.
+    shallow – מאגר רדוד: הקומיט הישן ביותר שנראה (0) מכיל את כל מה שקדם לו, ולכן כששניהם נולדו בו הסדר אינו ידוע (בלי_מידע)."""
+    tb = born.get('queue/' + task_file) if born else None
+    ev, unknown = [], []
+    for f in files:
+        fb = born.get(f) if born else None
+        if tb is None or fb is None or (shallow and tb == 0 and fb == 0): ev.append(f); unknown.append(f)
+        elif fb >= tb: ev.append(f)
+    return ev, unknown
 
 
 def file_index(root):
@@ -189,12 +224,15 @@ def audit(root=ROOT, queue_dir=None, use_git=True):
         (closed if ev else open_).append(t)
     # T-1184: ראיה עקיפה לפתוחות – "כנראה נסגרה" (לא סוגרת, לא משנה את המניין)
     ment = mentions_outside_queue(root); idx = file_index(root)
+    born = file_births(root) if use_git else {}; pre_existing = 0
     for t in open_:
         lk = []
         if not t['blocked'] and not t['partial']:
             if t['n'] in ment: lk.append('נזכרת ב-' + ', '.join(ment[t['n']][:2]) + (' ועוד %d' % (len(ment[t['n']]) - 2) if len(ment[t['n']]) > 2 else ''))
-            nf = named_files(t['title'], root, idx)
-            if nf: lk.append('הקובץ קיים: ' + ', '.join(nf[:2]))
+            named = named_files(t['title'], root, idx)
+            nf, unk = born_after_task(named, t['file'], born, shallow)          # T-1300: רק קובץ שנולד אחרי הגדרת המשימה
+            pre_existing += len(named) - len(nf)
+            if nf: lk.append(('הקובץ קיים: ' if set(nf[:2]) & set(unk) else 'הקובץ נוצר אחרי המשימה: ') + ', '.join(nf[:2]))
         t['likely'] = lk
     dups = [t for t in tasks.values() if len({f for f, _ in t['defs']}) > 1]
     for t in dups:
@@ -205,6 +243,7 @@ def audit(root=ROOT, queue_dir=None, use_git=True):
                 collisions=sorted(t['n'] for t in dups if t['collision']),
                 open_duplicates=sorted(t['n'] for t in dups if t in open_),
                 likely_closed=sorted(t['n'] for t in open_ if t['likely']),
+                file_births=len(born), named_pre_existing=pre_existing,
                 commits_seen=n_commits, shallow=shallow, decisions=len(decisions), open_tasks=open_, closed_tasks=closed,
                 closed_by=dict(mark=sum(any(e.startswith('✓') for e in t['evidence']) for t in closed if not t.get('orphan')),
                                section_only=sum(not any(e.startswith('✓') for e in t['evidence']) and any(e.startswith('הושלם') for e in t['evidence']) for t in closed),
@@ -251,7 +290,9 @@ def render(a, recent=250, date=''):
         L.append('- **%s** (%d): %s' % (to, len(by[to]), ', '.join(t['id'] for t in sorted(by[to], key=lambda t: t['n']))))
     if lik:
         L += ['', '## כנראה נסגרו – ישנות עם ראיה עקיפה (T-1184): %d' % len(lik),
-              'עדיין נספרות פתוחות. הראיה: מספר המשימה נזכר בקובץ שמחוץ ל-queue/, או שהקובץ שהמשימה נקבה בשמו קיים. לוודא ולסמן ✓ בקובץ תור.', '']
+              'עדיין נספרות פתוחות. הראיה: מספר המשימה נזכר בקובץ שמחוץ ל-queue/ (לא במסמכי בקשה/ביקורת), או שקובץ שהמשימה נקבה בשמו נוצר אחרי שהמשימה הוגדרה '
+              '(T-1300; קובץ שכבר היה קיים אינו ראיה – %d אזכורים כאלה לא נספרו).%s לוודא ולסמן ✓ בקובץ תור.' % (a.get('named_pre_existing', 0),
+              ' "הקובץ קיים" (בלי "נוצר אחרי") – סדר הלידה אינו ידוע (מאגר רדוד או קובץ שאינו ב-git): ראיה חלשה.' if a.get('shallow') or not a.get('file_births') else ''), '']
         for t in sorted(lik, key=lambda t: t['n']):
             L.append('- %s [%s] – %s' % (t['id'], t['to'] or 'לא צוין', '; '.join(t['likely'])))
     if a['collisions']:
