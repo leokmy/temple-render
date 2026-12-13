@@ -127,7 +127,8 @@ SKIP_DIRS = {'.git', 'queue', '.locks', 'node_modules', '__pycache__'}
 # נמצא בתחנה 6: T-1035, T-1043, T-1046, T-1075, T-1108 סומנו "כנראה נסגרה" רק בגלל תמונת מצב כזאת, ולא בוצעו.
 NOT_EVIDENCE = {'OPEN.md', 'open.json', 'queue_audit.json', 'queue_audit.py', 'test_queue_audit.py'}
 NOT_EVIDENCE_RE = re.compile(r'^(?:gemini_request_|gpt_request_|checker_station)')     # T-1300: בקשות וביקורות – לא ביצוע
-PATH_RE = re.compile(r'(?<![\w/.-])((?:tools|data|shots|entries|player|assets|docs|work|models)/[\w./-]*\w\.\w{1,5}|[\w-]+\.(?:py|sh|json|md|js|html|mp4|wav|glb|srt))(?![\w/-])')
+# T-1371: לפני השם מותרת תחילית עברית עם מקף ("ב-data/x.json", "ל-tools/y.py", "שב-z.md") – המקף שאחרי אות עברית אינו חלק מהשם.
+PATH_RE = re.compile(r'(?:(?<![\w/.-])|(?<=[\u05d0-\u05ea][-\u05be]))((?:tools|data|shots|entries|player|assets|docs|work|models)/[\w./-]*\w\.\w{1,5}|(?![\u05d0-\u05ea]{1,4}[-\u05be][A-Za-z0-9_])[\w-]+\.(?:py|sh|json|md|js|html|mp4|wav|glb|srt))(?![\w/-])')
 
 
 def mentions_outside_queue(root):

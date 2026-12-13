@@ -211,5 +211,14 @@ case('אמיתי T-1300: T-1035, T-1043, T-1046, T-1075, T-1108 פתוחות ו�
 case('אמיתי T-1300: T-1104 סגורה (✓ בתחנה 6)', (1104 in rc, 1104 in ro), (True, False))
 case('אמיתי T-1300: אין "כנראה נסגרה" שהראיה היחידה שלה מסמך בקשה/ביקורת',
      [t['n'] for t in r['open_tasks'] if any('gemini_request_' in e or 'checker_station' in e for e in t.get('likely', []) if e.startswith('נזכרת'))], [])
+# T-1371: שם קובץ שלפניו תחילית עברית עם מקף
+_pm = lambda t: [m.group(1) for m in Q.PATH_RE.finditer(t)]
+case('T-1371: "ב-data/measures.json"', _pm('לתקן ב-data/measures.json את הרשומה'), ['data/measures.json'])
+case('T-1371: "ל-tools/x.py" ו"שב-OPEN.md"', _pm('להעביר ל-tools/x.py את מה שב-OPEN.md'), ['tools/x.py', 'OPEN.md'])
+case('T-1371: מקף עברי (מקף עליון)', _pm('ב\u05bedata/a.json'), ['data/a.json'])
+case('T-1371: בלי תחילית – כמו קודם', _pm('`tools/a_b.py` ו-data/c.json, וגם x.md.'), ['tools/a_b.py', 'data/c.json', 'x.md'])
+case('T-1371: מקף בתוך שם לטיני אינו חותך אותו', _pm('my-data/x.json וגם pre-tools/y.py'), [])
+case('T-1371: שם קובץ עברי עם מקפים נשאר שלם', _pm('ראה הנחיות-משותפות-לסוכנים.md'), ['הנחיות-משותפות-לסוכנים.md'])
+case('T-1371: שם עם מקף נשאר שלם', _pm('ב-new_tasks_13-12_a.md'), ['new_tasks_13-12_a.md'])
 print('INFO אמיתי: הוגדרו %d, נסגרו %d, פתוחות %d' % (r['defined'], r['closed'], r['open']))
 print('%d/%d' % (OK, OK + FAIL)); sys.exit(1 if FAIL else 0)
