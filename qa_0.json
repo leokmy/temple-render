@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V83_duchan_kisui_rosh.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 83.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 41.3,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
