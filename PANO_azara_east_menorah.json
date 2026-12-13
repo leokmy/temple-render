@@ -1,0 +1,151 @@
+{
+ "shot": "PANO_azara_east",
+ "w": 4096,
+ "h": 2048,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1999.8,
+    988.0,
+    2000.0,
+    988.4
+   ],
+   "bbox_full": [
+    1999.8,
+    988.0,
+    2000.0,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    2001.3,
+    988.0,
+    2001.5,
+    988.4
+   ],
+   "bbox_full": [
+    2001.3,
+    988.0,
+    2001.5,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    2002.8,
+    988.0,
+    2002.9,
+    988.4
+   ],
+   "bbox_full": [
+    2002.8,
+    988.0,
+    2002.9,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    2003.8,
+    988.0,
+    2003.9,
+    988.4
+   ],
+   "bbox_full": [
+    2003.8,
+    988.0,
+    2003.9,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    2004.7,
+    987.9,
+    2004.9,
+    988.4
+   ],
+   "bbox_full": [
+    2004.7,
+    987.9,
+    2004.9,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    2006.2,
+    987.9,
+    2006.3,
+    988.4
+   ],
+   "bbox_full": [
+    2006.2,
+    987.9,
+    2006.3,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    2007.7,
+    987.9,
+    2007.8,
+    988.4
+   ],
+   "bbox_full": [
+    2007.7,
+    987.9,
+    2007.8,
+    988.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
