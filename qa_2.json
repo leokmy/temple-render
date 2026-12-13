@@ -1,0 +1,19 @@
+[
+ {
+  "file": "K65e_delatot_mibifnim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 45.5,
+  "clipped": 0.02,
+  "crushed": 0.14,
+  "std": 37.6,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
