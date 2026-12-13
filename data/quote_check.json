@@ -160,7 +160,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2205,
+  "אומת": 2265,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 91,
   "זוהר – ממלכת הזוהר": 25,
@@ -168,7 +168,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 499,
+  "אומת": 514,
   "זוהר – אומת": 91,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -177,7 +177,7 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1511,
+   "אומת": 1571,
    "אומת (כתיב)": 81,
    "זוהר – אומת": 91,
    "זוהר – ממלכת הזוהר": 25,
@@ -5148,6 +5148,32 @@
   {
    "file": "entries/birkat_kohanim.json",
    "path": "chain/6/quote_short",
+   "ref": "סוטה לח,א",
+   "quote": "״כה תברכו״ — פנים כנגד פנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/6/quote2",
+   "ref": "סוטה לח,א",
+   "quote": "במדינה כהנים נושאים את ידיהן כנגד כתפיהן, ובמקדש על גבי ראשיהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/birkat_kohanim.json",
+   "path": "chain/7/quote_short",
    "ref": "סוטה מ,ב",
    "quote": "מנין שאין עונין ״אמן״ במקדש — שנאמר: ״קומו ברכו את ה׳ אלהיכם מן העולם עד העולם״",
    "result": {
@@ -5160,7 +5186,7 @@
   },
   {
    "file": "entries/birkat_kohanim.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/8/quote_short",
    "ref": "תענית טז,ב",
    "quote": "והן עונין אחריו: ״ברוך שם כבוד מלכותו לעולם ועד״",
    "result": {
@@ -5173,7 +5199,7 @@
   },
   {
    "file": "entries/birkat_kohanim.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "תמידין ומוספין ו,ה",
    "quote": "ואחר שמעלין את האיברים. מתחילין אלו שעל מעלות האולם ומברכין ברכת כהנים ברכה אחת בשם המפרש",
    "result": {
@@ -5186,7 +5212,7 @@
   },
   {
    "file": "entries/birkat_kohanim.json",
-   "path": "chain/9/quote_short",
+   "path": "chain/10/quote_short",
    "ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט–י; יד,יד",
    "quote": "ומגביהין ידיהם למעלה על גבי ראשיהן ואצבעותיהן פשוטות. חוץ מכהן גדול שאין מגביה ידיו למעלה מן הציץ",
    "result": {
@@ -5200,7 +5226,7 @@
   },
   {
    "file": "entries/birkat_kohanim.json",
-   "path": "chain/10/quote_short",
+   "path": "chain/11/quote_short",
    "ref": "רמב\"ם תפילה ונשיאת כפיים יד,ט",
    "quote": "וכשישלימו כל העם עונים ברוך יי׳ אלהים אלהי ישראל מן העולם ועד העולם",
    "result": {
@@ -8845,6 +8871,19 @@
   {
    "file": "entries/heichal.json",
    "path": "chain/2/quote_short",
+   "ref": "מלכים א ו,ל",
+   "quote": "ואת קרקע הבית צפה זהב לפנימה ולחיצון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Kings.6.30",
+    "url": "https://www.sefaria.org/I_Kings.6.30?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "מלכים א ו,ל"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/3/quote_short",
    "ref": "מידות ד,א",
    "quote": "פתחו של היכל - גבהו עשרים אמה ורחבו עשר אמות",
    "result": {
@@ -8857,7 +8896,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/3/quote_short",
+   "path": "chain/4/quote_short",
    "ref": "מידות ד,א",
    "quote": "וארבע דלתות היו לו, שתים בפנים ושתים בחוץ",
    "result": {
@@ -8870,7 +8909,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/4/quote_short",
+   "path": "chain/5/quote_short",
    "ref": "מידות ד,ב",
    "quote": "ושני פשפשין היו לו לשער הגדול: אחד בצפון, ואחד בדרום",
    "result": {
@@ -8883,7 +8922,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/5/quote_short",
+   "path": "chain/6/quote_short",
    "ref": "מידות ד,ג",
    "quote": "ושלושים ושמונה תאים היו שם: חמישה עשר בצפון, חמישה עשר בדרום, ושמונה במערב",
    "result": {
@@ -8896,7 +8935,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/6/quote_short",
+   "path": "chain/7/quote_short",
    "ref": "מידות ד,ו",
    "quote": "וההיכל - מאה על מאה, על רום מאה",
    "result": {
@@ -8909,7 +8948,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/7/quote_short",
+   "path": "chain/8/quote_short",
    "ref": "מידות ד,ז",
    "quote": "כתל ההיכל שש, ותוכו - ארבעים אמה",
    "result": {
@@ -8922,7 +8961,7 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/8/quote_short",
+   "path": "chain/9/quote_short",
    "ref": "כלים א,ט",
    "quote": "ההיכל מקודש ממנו, שאין נכנס לשם שלא רחוץ ידים ורגלים",
    "result": {
@@ -8936,6 +8975,32 @@
   {
    "file": "entries/heichal.json",
    "path": "chain/10/quote_short",
+   "ref": "מידות ד,א",
+   "quote": "שכל הבית טוח בזהב, חוץ מאחר הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Middot.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "מידות ד,א"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/11/quote_short",
+   "ref": "סוטה ב,ב",
+   "quote": "נכנס להיכל ופנה לימינו, ומקום היה שם אמה על אמה, וטבלא של שיש, וטבעת היתה קבועה בה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.2.2",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.2.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוטה ב,ב"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/13/quote_short",
    "ref": "מנחות צח,ב; יומא לג,ב",
    "quote": "שלחן בצפון משוך מן הכותל שתי אמות ומחצה, ומנורה בדרום משוכה מן הכותל שתי אמות ומחצה",
    "result": {
@@ -8948,7 +9013,35 @@
   },
   {
    "file": "entries/heichal.json",
-   "path": "chain/12/quote_short",
+   "path": "chain/15/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם מידות ג,ח",
+   "quote": "לפי שהיה כולו מצופה זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.3.8?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/16/quote_short",
+   "ref": "ברטנורא מידות ד,א",
+   "quote": "ושם לא היה הכתל טוח בזהב כמו שאר הבית, לפי שלא היה נראה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/17/quote_short",
    "ref": "בית הבחירה ד,ז",
    "quote": "החיצונות נפתחות לתוך הפתח לכסות עביו של כתל והפנימיות נפתחות לתוך הבית לכסות אחורי הדלתות",
    "result": {
@@ -8957,6 +9050,60 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "בית הבחירה ד,ז"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/19/quote_short",
+   "ref": "בית הבחירה א,י",
+   "quote": "ומרצפין את כל העזרה באבנים יקרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.1.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.1.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה א,י"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/20/quote_short",
+   "ref": "בית הבחירה א,יא",
+   "quote": "אם יכולין לטוח אותו בזהב ולהגדיל במעשיו הרי זה מצוה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_The_Chosen_Temple.1.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple.1.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "בית הבחירה א,יא"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/22/quote_short",
+   "ref": "כסף משנה בית הבחירה ד,ז",
+   "quote": "ומסיים בה שכל הבית טוח בזהב חוץ מאחורי הדלתות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.7",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple.4.7?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/heichal.json",
+   "path": "chain/23/quote_short",
+   "ref": "תפארת ישראל (יכין) מידות ד,א",
+   "quote": "וההיכל כולו מצופה זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Middot.4.1",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {
@@ -21283,6 +21430,654 @@
     "status": "אומת",
     "sefaria": "Yachin_on_Mishnah_Middot.4.5",
     "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.4.5?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר כח,ד",
+   "quote": "את הכבש אחד תעשה בבקר ואת הכבש השני תעשה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.28.4",
+    "url": "https://www.sefaria.org/Numbers.28.4?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר כח,ד"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/1/quote_short",
+   "ref": "במדבר כח,ח",
+   "quote": "ואת הכבש השני תעשה בין הערבים כמנחת הבקר וכנסכו תעשה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.28.8",
+    "url": "https://www.sefaria.org/Numbers.28.8?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר כח,ח"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/2/quote_short",
+   "ref": "שמות ל,ח",
+   "quote": "ובהעלת אהרן את הנרת בין הערבים יקטירנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.30.8",
+    "url": "https://www.sefaria.org/Exodus.30.8?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות ל,ח"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/3/quote_short",
+   "ref": "ויקרא א,ז",
+   "quote": "ונתנו בני אהרן הכהן אש על המזבח וערכו עצים על האש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.1.7",
+    "url": "https://www.sefaria.org/Leviticus.1.7?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא א,ז"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/4/quote_short",
+   "ref": "ויקרא ו,ה",
+   "quote": "וערך עליה העלה והקטיר עליה חלבי השלמים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Leviticus.6.5",
+    "url": "https://www.sefaria.org/Leviticus.6.5?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "ויקרא ו,ה"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/5/quote_short",
+   "ref": "פסחים ה,א",
+   "quote": "תמיד נשחט בשמנה ומחצה וקרב בתשע ומחצה. בערבי פסחים נשחט בשבע ומחצה וקרב בשמנה ומחצה, בין בחל בין בשבת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Pesachim.5.1",
+    "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "פסחים ה,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמיד ד,א",
+   "quote": "של בין הערבים היה נשחט על קרן מזרחית צפונית, על טבעת שניה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ד,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/7/quote_short",
+   "ref": "יומא ב,ה",
+   "quote": "בין הערבים, באחד עשר, הוא עצמו בתשעה, ושנים בידם שני גזירי עצים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.2.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ב,ה"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/8/quote_short",
+   "ref": "יומא ג,ה",
+   "quote": "קטרת של שחר היתה קרבה בין דם לאברים. של בין הערבים, בין אברים לנסכים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.5",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.5?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ה"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/9/quote_short",
+   "ref": "יומא ז,ד",
+   "quote": "ונכנס להקטיר קטרת של בין הערבים ולהטיב את הנרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.7.4",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.7.4?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ז,ד"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/10/quote_short",
+   "ref": "תמיד ו,א",
+   "quote": "ומניח את המערבי דולק, שממנו היה מדליק את המנורה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.6.1",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ו,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/11/quote_short",
+   "ref": "פסחים נח,א",
+   "quote": "חלקהו לבין שני ערבים: שתי שעות ומחצה לכאן, שתי שעות ומחצה לכאן, ושעה אחת לעשייתו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58a",
+    "url": "https://www.sefaria.org/Pesachim.58a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/12/quote_short",
+   "ref": "פסחים נח,א",
+   "quote": "מצותו דתמיד משינטו צללי ערב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58a",
+    "url": "https://www.sefaria.org/Pesachim.58a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/13/quote_short",
+   "ref": "פסחים נח,א",
+   "quote": "מאחרינן ליה תרתי שעי, ועבדינן ליה בשמונה ומחצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58a",
+    "url": "https://www.sefaria.org/Pesachim.58a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/14/quote_short",
+   "ref": "פסחים נח,ב",
+   "quote": "ומנין שאין דבר קרב אחר תמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58b",
+    "url": "https://www.sefaria.org/Pesachim.58b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/14/quote2",
+   "ref": "פסחים נח,ב",
+   "quote": "עליה השלם כל הקרבנות כולן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.58b",
+    "url": "https://www.sefaria.org/Pesachim.58b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נח,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/15/quote_short",
+   "ref": "פסחים נט,א",
+   "quote": "תמיד קודם לקטרת, קטרת קודמת לנרות, ונרות קודמות לפסח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.59a",
+    "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נט,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/16/quote_short",
+   "ref": "פסחים נט,א",
+   "quote": "בעידן דמדלקת נרות תהא מקטרא קטרת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.59a",
+    "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נט,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/17/quote_short",
+   "ref": "פסחים נט,א",
+   "quote": "ואין לך דבר שמתעכב אחר תמיד של בין הערבים אלא קטרת, ונרות, ופסח, ומחוסר כפורים בערב הפסח",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Pesachim.59a",
+    "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "פסחים נט,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/18/quote_short",
+   "ref": "יומא כו,א",
+   "quote": "אין מפייסין על תמיד של בין הערבים, אלא כהן שזכה בו בשחרית זוכה בו ערבית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26a",
+    "url": "https://www.sefaria.org/Yoma.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/19/quote_short",
+   "ref": "יומא כו,א",
+   "quote": "הכא בשבת עסקינן, הואיל ומשמרות מתחדשות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26a",
+    "url": "https://www.sefaria.org/Yoma.26a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/20/quote_short",
+   "ref": "יומא כו,ב",
+   "quote": "מניין לתמיד של בין הערבים שטעון שני גזירי עצים בשני כהנים, שנאמר: ״וערכו עצים״",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26b",
+    "url": "https://www.sefaria.org/Yoma.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/21/quote_short",
+   "ref": "יומא כו,ב",
+   "quote": "אין מנסכין מים בחג אלא בתמיד של שחר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.26b",
+    "url": "https://www.sefaria.org/Yoma.26b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא כו,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/22/quote_short",
+   "ref": "יומא לד,א",
+   "quote": "מה מנחת הבקר — קטורת קודמת לנסכים, אף כאן — קטורת קודמת לנסכים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.34a",
+    "url": "https://www.sefaria.org/Yoma.34a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לד,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/23/quote_short",
+   "ref": "יומא סב,ב",
+   "quote": "ומה אני מקיים ״שנים ליום״ — כנגד היום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.62b",
+    "url": "https://www.sefaria.org/Yoma.62b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא סב,ב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/24/quote_short",
+   "ref": "רש\"י יומא כו,ב",
+   "quote": "אבל בשחרית לא בעי סידור שני גזירין אלא בכהן אחד דכתיב ובער עליה הכהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.26b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/25/quote_short",
+   "ref": "תוספות יומא כו,א",
+   "quote": "היה צריך להפיס ערבית בשביל סידור שני גזירין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.26a",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.26a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/26/quote_short",
+   "ref": "ריטב\"א יומא כו,ב",
+   "quote": "ואו׳ לכהן שבימינו זכה עמי לערב בגזיר השני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Ritva_on_Yoma.26b",
+    "url": "https://www.sefaria.org/Ritva_on_Yoma.26b?lang=he",
+    "version": "Chiddushei HaRitva, Berlin, 1860.",
+    "parshan": "ריטב\"א",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/27/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם יומא ב,ה",
+   "quote": "ובאה הקבלה כי זה נאמר בתמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Yoma.2.5",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Yoma.2.5?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/28/quote_short",
+   "ref": "ברטנורא תמיד ד,א",
+   "quote": "שחמה במערב ומאירה כנגד המזרח, היה נשחט על קרן צפונית מזרחית",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.4.1",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.4.1?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/29/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין א,ג",
+   "quote": "תמיד של בין הערבים שוחטין אותו משיאריך הצל ויראה לכל שהאריך. והוא משש ומחצה ומעלה עד סוף היום",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,ג"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/30/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין א,ג",
+   "quote": "ולא היו שוחטין אותו בכל יום אלא בשמונה שעות ומחצה וקרב בתשע ומחצה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,ג"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/31/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין א,י",
+   "quote": "כמעשה תמיד של שחר כך מעשה תמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.10?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,י"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/32/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין א,יא",
+   "quote": "ושל בין הערבים על קרן צפונית מזרחית ממנה על טבעת שניה כדי שיהיה כנגד השמש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,יא"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/33/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין א,יב",
+   "quote": "ולא הקריבו תמיד של שחר יקריבו תמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.12",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.12?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין א,יב"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/34/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ב,ג",
+   "quote": "שני גזרים של בין הערבים מעלין אותן שני כהנים. כל אחד ואחד בעץ יחידי בידו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ב,ג"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/35/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ג,א",
+   "quote": "ואין מחנכין מזבח הזהב אלא בקטרת של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ג,א"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/36/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ג,יא",
+   "quote": "ואין מחנכין את המנורה אלא בהדלקת שבעה נרותיה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ג,יא"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/37/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ג,יח",
+   "quote": "מחצה בבקר עם תמיד של שחר ומחצה בין הערבים עם תמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.18",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.18?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ג,יח"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/38/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ד,ח",
+   "quote": "תמיד של בין הערבים אין מפיסין לו פיס אחר. אלא כל כהן שזכה בעבודה מן העבודות שחרית יזכה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ח"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/39/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ד,ח",
+   "quote": "חוץ מן הקטרת שהן מפיסין לה פיס אחר בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ח"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/40/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ד,ט",
+   "quote": "והמשמר האחר שנכנס בשבת מפיסין פיסות אחרות לתמיד של בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.9",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.9?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ד,ט"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/41/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,יא",
+   "quote": "וכסדר שעושין בכל יום בבקר כך עושין בין הערבים. חוץ מהרמת הדשן ממזבח החיצון וסדור המערכות והפיסות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,יא"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/42/quote_short",
+   "ref": "כסף משנה תמידין ומוספין ד,ח",
+   "quote": "כבר כתב הריטב\"א שמי שזכה בהם בבקר אומר בערב לחבירו זכה עמי בעץ שני",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.4.8?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/43/quote_short",
+   "ref": "משנה למלך תמידין ומוספין ו,יא",
+   "quote": "ובתמיד של ערב איברים קודמין לקטורת ודוקא לנסכים קודמת הקטורת וא\"כ לא ידעתי למה לא ביאר רבינו חילוק זה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11",
+    "url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
+    "version": "Warsaw, 1881",
+    "parshan": "משנה למלך",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/44/quote_short",
+   "ref": "לחם משנה תמידין ומוספין ו,יא",
+   "quote": "הקטורת של בין הערבים היתה קרבה בין איברים למנחת נסכים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11",
+    "url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
+    "version": "Friedberg Edition",
+    "parshan": "לחם משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/45/quote_short",
+   "ref": "תוספות יום טוב יומא ג,ה",
+   "quote": "ומדלא כתיב כאברי הבקר אלא כמנחת הבקר. הלכך למנחה קדים ולא לאברים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Yoma.3.5",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.3.5?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/46/quote_short",
+   "ref": "תפארת ישראל (יכין) יומא ב,ג",
+   "quote": "הפיסו לה מיד לשחרית לבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Yoma.2.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Yoma.2.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/tamid_shel_bein_haarbayim.json",
+   "path": "chain/46/quote2",
+   "ref": "תפארת ישראל (יכין) יומא ב,ג",
+   "quote": "הפיסו לה בין הערבים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Yoma.2.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Yoma.2.3?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תפארת ישראל",
     "kind": "פרשן"
