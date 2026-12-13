@@ -106,6 +106,7 @@
   "Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
   "Mishneh_Torah,_Things_Forbidden_on_the_Altar",
   "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+  "Nedarim",
   "Nehemiah",
   "Numbers",
   "Pesachim",
@@ -177,7 +178,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2403,
+  "אומת": 2416,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 94,
   "זוהר – ממלכת הזוהר": 25,
@@ -185,7 +186,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 562,
+  "אומת": 571,
   "זוהר – אומת": 94,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -201,7 +202,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 753,
+   "אומת": 766,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -35706,6 +35707,184 @@
     "url": "https://www.sefaria.org/Radak_on_I_Kings.6.29?lang=he",
     "version": "Radak on Nach",
     "parshan": "רד\"ק",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/נדרים ל,ב/quote",
+   "ref": "נדרים ל,ב",
+   "quote": "ומותר בנשים ובקטנים, שאין נקראין שחורי הראש אלא אנשים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Nedarim.30b",
+    "url": "https://www.sefaria.org/Nedarim.30b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "נדרים ל,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/נדרים ל,ב/quote2",
+   "ref": "נדרים ל,ב",
+   "quote": "אנשים זימנין דמיכסו רישייהו וזימנין דמגלו רישייהו. אבל נשים לעולם מיכסו, וקטנים לעולם מיגלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Nedarim.30b",
+    "url": "https://www.sefaria.org/Nedarim.30b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "נדרים ל,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שולחן ערוך אורח חיים ב,ו/quote",
+   "ref": "שולחן ערוך אורח חיים ב,ו",
+   "quote": "אסור לילך בקומה זקופה ולא ילך ד' אמות בגילוי הראש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shulchan_Arukh,_Orach_Chayim.2.6",
+    "url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.2.6?lang=he",
+    "version": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
+    "matched_ref": "Shulchan_Arukh,_Orach_Chayim.2.6"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שולחן ערוך אורח חיים צא,ג/quote",
+   "ref": "שולחן ערוך אורח חיים צא,ג",
+   "quote": "יש אומרים שאסור להוציא הזכרה מפיו בראש מגולה וי\"א שיש למחות שלא ליכנס בב\"ה בגלוי הראש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shulchan_Arukh,_Orach_Chayim.91.3",
+    "url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.91.3?lang=he",
+    "version": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
+    "matched_ref": "Shulchan_Arukh,_Orach_Chayim.91.3"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י זבחים נג,ב/quote",
+   "ref": "רש\"י זבחים נג,ב",
+   "quote": "שכשמגיע לקרן מזרחית צפונית היתה כלה בסמוך לקרן אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י זבחים נג,ב/quote2",
+   "ref": "רש\"י זבחים נג,ב",
+   "quote": "שהיתה אותה אמה ברחוק מן הקרן אמה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.53b",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.53b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י זבחים נד,א/quote",
+   "ref": "רש\"י זבחים נד,א",
+   "quote": "ובמקצוע צפונית מזרחית משוך לצד מזרח אמה ולא יותר כמו שציירתי למעלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Zevachim.54a",
+    "url": "https://www.sefaria.org/Rashi_on_Zevachim.54a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/פירוש המשניות לרמב\"ם, מידות ג,ב/quote",
+   "ref": "פירוש המשניות לרמב\"ם, מידות ג,ב",
+   "quote": "חזרו וחתכו אותו מב' צדדין עד שיהא סיבוב היסוד למזבח בצורה זו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Middot.3.2",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot.3.2?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י שמות כח,מ/quote",
+   "ref": "רש\"י שמות כח,מ",
+   "quote": "ארבעה בגדים הללו ולא יותר, כתנת ואבנט ומגבעות – היא מצנפת – ומכנסים כתובים למטה בפרשה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Exodus.28.40",
+    "url": "https://www.sefaria.org/Rashi_on_Exodus.28.40?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/תוספות יומא יב,ב/quote",
+   "ref": "תוספות יומא יב,ב",
+   "quote": "ששל כהן גדול היתה קצרה שהיה צריך להניח תפילין וציץ אבל של כהן הדיוט היתה רחבה שלא היה מניח ציץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.12b",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.12b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה כלי המקדש ח,א/quote",
+   "ref": "כסף משנה כלי המקדש ח,א",
+   "quote": "לא נחלקו אלא באבנטו של כהן הדיוט",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה כלי המקדש ח,ב/quote",
+   "ref": "כסף משנה כלי המקדש ח,ב",
+   "quote": "ומצנפת של כ\"ג אינה קרויה מגבעת בשום מקום אבל בכהן הדיוט אמר הכתוב מגבעת ואף היא מצנפת היא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/כסף משנה כלי המקדש ח,ב/quote2",
+   "ref": "כסף משנה כלי המקדש ח,ב",
+   "quote": "ודבריו מסכימים לדברי רבינו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
     "kind": "פרשן"
    }
   }

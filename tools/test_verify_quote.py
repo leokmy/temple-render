@@ -134,6 +134,19 @@ def test_kiddushin_and_deot():
     assert v.parse_ref('רמב"ם דעות ה,ו', {})[0][:3] == ('Mishneh_Torah,_Human_Dispositions', 'chapters', [('5', 6)])
 
 
+def test_nedarim_and_shulchan_arukh():
+    # T-1393 (תחנה 10): "נדרים ל,ב" – דף; "שולחן ערוך אורח חיים ב,ו" – single_refs, סימן שלם, נבדק מול הסעיף לבדו
+    assert v.parse_ref('נדרים ל,ב', {})[0][:3] == ('Nedarim', 'dafs', [('30b', None)])
+    assert v.single_target('שולחן ערוך אורח חיים ב,ו', {}) == 'Shulchan_Arukh,_Orach_Chayim.2.6'
+    assert v.single_target('שו"ע או"ח סימן צא', {}) == 'Shulchan_Arukh,_Orach_Chayim.91'
+    assert v.single_target('טור אורח חיים ב', {}) == 'Tur,_Orach_Chayim.2'
+    T = {'single_refs': {'Shulchan_Arukh,_Orach_Chayim.2': {'he': ['סעיף ראשון', 'ב', 'ג', 'ד', 'ה', 'אסור לילך בקומה זקופה'], 'version': 'X'}}}
+    assert v.verify('אסור לילך בקומה זקופה', 'שולחן ערוך אורח חיים ב,ו', T)['status'] == 'אומת'
+    assert v.verify('סעיף ראשון', 'שולחן ערוך אורח חיים ב,ו', T)['status'] not in ('אומת', 'אומת (כתיב)')
+    assert v.verify('סעיף ראשון', 'שולחן ערוך אורח חיים ב', T)['status'] == 'אומת'
+    assert v.verify('אסור לילך', 'שולחן ערוך אורח חיים צא,ג', T)['status'] == 'אין טקסט'
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

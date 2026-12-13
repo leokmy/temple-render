@@ -157,7 +157,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # סוכה (נד,ב – האיברים על הכבש), סוטה (לח,א – נשיאת כפיים במקדש)
           'Rashi_on_Pesachim', 'Rashi_on_Taanit', 'Rashi_on_Sukkah', 'Rashi_on_Sotah',
           # סוכן ג, תחנה 9 (data/decision_kisui_rosh.md): קידושין לא,א – רב הונא בריה דרב יהושע וכיסוי הראש
-          'Kiddushin']
+          'Kiddushin',
+          # T-1393 (סוכן ג, תחנה 10): נדרים ל,ב – "אנשים זימנין דמיכסו רישייהו וזימנין דמגלו רישייהו" (decision_kisui_rosh, פרק ישראלים)
+          'Nedarim']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
@@ -318,7 +320,9 @@ SINGLE = ['Tur,_Orach_Chayim.48', 'Rashi_on_Exodus.28.4', 'Eruvin.46b', 'Rashi_o
           # T-1126 (סוכן ג, תחנה 2): ירושלמי ופיה"מ שקלים ה,א – בן גבר (הבודק, תחנה 1: "אינם ב-data/texts")
           'Jerusalem_Talmud_Shekalim.5.1', 'Jerusalem_Talmud_Shekalim.5', 'Rambam_on_Mishnah_Shekalim.5.1', 'Bartenura_on_Mishnah_Shekalim.5.1',
           # T-1323 (סוכן ג, תחנה 8): ספרא ויקרא, דבורא דנדבה פרק יד (המלח) – ספר במבנה של שמות, לא לפי מספר פרק
-          'Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_14']
+          'Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_14',
+          # T-1393 (סוכן ג, תחנה 10): שולחן ערוך אורח חיים ב (סעיף ו – גילוי הראש) ו-צא (סעיף ג – כיסוי הראש בתפילה); הספר כולו 697 סימנים – רק מראי מקום בודדים
+          'Shulchan_Arukh,_Orach_Chayim.2', 'Shulchan_Arukh,_Orach_Chayim.91']
 # T-523 (סוכן ג, לילה כה): גם כל מראי המקום של פרשנים ש-verify_quote --write_needed מצא שחסרים (data/texts/single_needed.json)
 if os.path.exists(f'{OUT}/single_needed.json'):
     SINGLE += [r for r in json.load(open(f'{OUT}/single_needed.json', encoding='utf-8')) if r not in SINGLE]

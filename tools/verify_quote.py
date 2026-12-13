@@ -53,9 +53,10 @@ TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מ
           'כריתות': 'Keritot',      # T-795
           'יבמות': 'Yevamot',
           'קידושין': 'Kiddushin',   # סוכן ג, תחנה 9 (decision_kisui_rosh): קידושין לא,א
+          'נדרים': 'Nedarim',       # T-1393 (סוכן ג, תחנה 10): נדרים ל,ב – כיסוי הראש (אנשים/נשים/קטנים)
           'ביצה': 'Beitzah'}        # T-916 (סוכן ג, לילה מג): ביצה מ,א – השקאת הבהמה סמוך לשחיטה       # T-797 (לילה לח): תוספות יבמות ז,ב – שער נקנור (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
 # T-795: מסכתות שאין להן קובץ משנה ב-data/texts – "ו,א"/"ו,ב" שלהן הוא תמיד דף ועמוד בבבלי
-DAF_ONLY = {'כריתות', 'יבמות', 'ביצה', 'קידושין'}
+DAF_ONLY = {'כריתות', 'יבמות', 'ביצה', 'קידושין', 'נדרים'}
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
@@ -533,6 +534,9 @@ def verify_parshan(quote, ref, texts, quote_from=''):
 SINGLE_BOOKS = {'עירובין': 'Eruvin', 'בבא בתרא': 'Bava_Batra', 'תמורה': 'Temurah'}   # T-1013 (סוכן ג, לילה מו): תמורה לד,א
 # T-817 (סוכן ג, לילה מב): בית יוסף או"ח <סימן> ← Beit_Yosef,_Orach_Chayim.<n> (single_refs; הספר המלא נעצר בסימן לג)
 RX_BY = re.compile(r'בית\s+יוסף\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
+# T-1393 (סוכן ג, תחנה 10): שולחן ערוך אורח חיים <סימן>[,<סעיף>] ← Shulchan_Arukh,_Orach_Chayim.<סימן>[.<סעיף>] (single_refs – סימן שלם;
+# כשנכתב סעיף, הציטוט נבדק מול הסעיף לבדו). הספר כולו (697 סימנים) אינו ב-data/texts – רק הסימנים שהובאו.
+RX_SA = re.compile(r'(?:שולחן\s+ערוך|שו"ע|שו״ע)\s+(?:או"ח|או״ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')(?:\s*,\s*(?:סעיף\s+)?(?P<h>' + NUM + r'))?')
 RX_TUR = re.compile(r'טור\s+(?:או"ח|אורח\s+חיים)\s*,?\s*(?:סימן\s+|סי\'\s*)?(?P<s>' + NUM + r')')
 # T-1013 (סוכן ג, לילה מו): תוספתא יומא (בספריא Tosefta_Yoma – וילנא, Public Domain; וגם "כיפורים") <פרק>[,<הלכה>] ← Tosefta_Yoma.<פרק>
 # T-1095 (סוכן ג, תחנה 2): גם תוספתא סוכה (Tosefta_Sukkah – וילנא, Public Domain) – אותו מנגנון, רק שם הספר נוסף
@@ -545,6 +549,9 @@ def single_target(ref, texts):
     m = RX_BY.search(r)
     if m and gem(m.group('s')):
         return f"Beit_Yosef,_Orach_Chayim.{gem(m.group('s'))}"
+    m = RX_SA.search(r)
+    if m and gem(m.group('s')):
+        return f"Shulchan_Arukh,_Orach_Chayim.{gem(m.group('s'))}" + (f".{gem(m.group('h'))}" if m.group('h') and gem(m.group('h')) else '')
     m = RX_TUR.search(r)
     if m and gem(m.group('s')):
         return f"Tur,_Orach_Chayim.{gem(m.group('s'))}"
@@ -559,6 +566,13 @@ def single_target(ref, texts):
 
 def verify_single(quote, sref, texts):
     e = texts.get('single_refs', {}).get(sref)
+    # T-1393 (סוכן ג, תחנה 10): "Shulchan_Arukh,_Orach_Chayim.<סימן>.<סעיף>" – הסימן שלם ב-single_refs; בודקים מול הסעיף לבדו
+    ms = re.match(r'^(Shulchan_Arukh,_Orach_Chayim\.\d+)\.(\d+)$', sref or '')
+    if ms and not e:
+        e0 = texts.get('single_refs', {}).get(ms.group(1))
+        he = (e0 or {}).get('he')
+        if isinstance(he, list) and 0 < int(ms.group(2)) <= len(he):
+            e = {'he': [he[int(ms.group(2)) - 1]], 'version': e0.get('version')}
     if not e or not e.get('he'):
         # T-838 (סוכן ג, לילה לט): ספר מלא מן החווה (Tur,_Orach_Chayim.json לפי סימן; Eruvin.json לפי דף) – קודם ל"אין טקסט"
         book, _, loc = sref.rpartition('.')
