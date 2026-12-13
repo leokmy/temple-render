@@ -165,7 +165,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # T-1393 (סוכן ג, תחנה 10): נדרים ל,ב – "אנשים זימנין דמיכסו רישייהו וזימנין דמגלו רישייהו" (decision_kisui_rosh, פרק ישראלים)
           'Nedarim',
           # T-1429 / T-1433 (סוכן ג, תחנה 11): ר"ן ורש"י (המיוחס) על נדרים (ל,ב – כיסוי הראש), תוספות סוטה (לח,א – השם המפורש במקדש)
-          'Ran_on_Nedarim', 'Rashi_on_Nedarim', 'Tosafot_on_Sotah']
+          'Ran_on_Nedarim', 'Rashi_on_Nedarim', 'Tosafot_on_Sotah',
+          # T-1492 / T-1471 (סוכן ג, תחנה 12): כתובות (קו,א – שלוש עשרה פרוכות, אורגות הפרוכות) ורש"י שם; הוריות (יג,א – סדר הקדימה: סגן, משוח מלחמה)
+          'Ketubot', 'Rashi_on_Ketubot', 'Horayot', 'Rashi_on_Horayot']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
