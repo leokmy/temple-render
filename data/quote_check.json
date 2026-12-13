@@ -77,9 +77,11 @@
   "Mishnah_Meilah",
   "Mishnah_Menachot",
   "Mishnah_Middot",
+  "Mishnah_Nedarim",
   "Mishnah_Parah",
   "Mishnah_Pesachim",
   "Mishnah_Rosh_Hashanah",
+  "Mishnah_Sanhedrin",
   "Mishnah_Shabbat",
   "Mishnah_Shekalim",
   "Mishnah_Sotah",
@@ -181,7 +183,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2448,
+  "אומת": 2451,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 95,
   "זוהר – ממלכת הזוהר": 25,
@@ -205,7 +207,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 766,
+   "אומת": 769,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -28063,6 +28065,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/יומא לט,ב/quote6",
+   "ref": "יומא לט,ב",
+   "quote": "וְנִמְנְעוּ אֶחָיו הַכֹּהֲנִים מִלְּבָרֵךְ בַּשֵּׁם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.39b",
+    "url": "https://www.sefaria.org/Yoma.39b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לט,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/יומא לט,ב/quote5",
    "ref": "יומא לט,ב",
    "quote": "וכבר אמר \"השם\", ונשמע קולו ביריחו. אמר רבה בר בר חנה: מירושלים ליריחו עשרה פרסאות",
@@ -35678,6 +35693,32 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.7?lang=he",
     "version": "Torat Emet 370",
     "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,ז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,י/quote",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,י",
+   "quote": "ומשמת שמעון הצדיק פסקו הכהנים מלברך בשם המפרש אפלו במקדש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,י"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם תפלה ונשיאת כפים יד,י/quote2",
+   "ref": "רמב\"ם תפלה ונשיאת כפים יד,י",
+   "quote": "שאין מזכירין את השם ככתבו אלא במקדש בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפלה ונשיאת כפים יד,י"
    }
   },
   {
