@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V82_birkat_megabam.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 37.4,
+  "levels": 62,
+  "black_corners": [],
+  "red_sat": 0.01,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

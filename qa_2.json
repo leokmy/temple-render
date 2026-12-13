@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V82_neger_darom.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 118.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 27.2,
+  "levels": 49,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
