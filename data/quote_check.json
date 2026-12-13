@@ -55,6 +55,7 @@
   "Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple",
   "Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
   "Kesef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+  "Kiddushin",
   "Lamentations",
   "Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Leviticus",
@@ -93,6 +94,7 @@
   "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
   "Mishneh_Torah,_Disqualified_Offerings",
   "Mishneh_Torah,_Entering_the_Sanctuary",
+  "Mishneh_Torah,_Human_Dispositions",
   "Mishneh_Torah,_Other_Sources_of_Impurity",
   "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
   "Mishneh_Torah,_Red_Heifer",
@@ -175,7 +177,7 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2358,
+  "אומת": 2375,
   "אומת (כתיב)": 144,
   "זוהר – אומת": 93,
   "זוהר – ממלכת הזוהר": 25,
@@ -183,7 +185,7 @@
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 548,
+  "אומת": 552,
   "זוהר – אומת": 93,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
@@ -199,7 +201,7 @@
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
   "data/lashon_verified.json": {
-   "אומת": 736,
+   "אומת": 753,
    "אומת (כתיב)": 63,
    "דומה (שינויי נוסח)": 2
   }
@@ -14667,8 +14669,8 @@
    "quote": "מכאן מוכח בבירור שהאולם היה מקורה",
    "result": {
     "status": "אומת",
-    "sefaria": "Yachin_on_Mishnah_Middot.3.7",
-    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.3.7?lang=he",
+    "sefaria": "Yachin_on_Mishnah_Middot.3.8",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot.3.8?lang=he",
     "version": "Mishnah, ed. Romm, Vilna 1913",
     "parshan": "תפארת ישראל",
     "kind": "פרשן"
@@ -26523,6 +26525,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/דברי הימים ב ה,יב/quote2",
+   "ref": "דברי הימים ב ה,יב",
+   "quote": "והלוים המשררים לכלם לאסף להימן לידתון ולבניהם ולאחיהם מלבשים בוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "II_Chronicles.5.12",
+    "url": "https://www.sefaria.org/II_Chronicles.5.12?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים ב ה,יב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/סוכה ה,ד/quote",
    "ref": "סוכה ה,ד",
    "quote": "אֲבוֹתֵינוּ שֶׁהָיוּ בַמָּקוֹם הַזֶּה אֲחוֹרֵיהֶם אֶל הֵיכַל ה' וּפְנֵיהֶם קֵדְמָה",
@@ -31471,6 +31486,19 @@
   },
   {
    "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש ח,ב/quote2",
+   "ref": "רמב\"ם כלי המקדש ח,ב",
+   "quote": "אלא שכהן גדול צונף בה כמי שלופף על השבר. ובניו צונפין בה ככובע ולפיכך נקראת מגבעת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.2?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ח,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
    "path": "refs/זבחים כד,א/quote",
    "ref": "זבחים כד,א",
    "quote": "אף רצפה – לא יהא דבר חוצץ בינו לבין הרצפה",
@@ -35089,6 +35117,205 @@
     "url": "https://www.sefaria.org/Rashi_on_Sukkah.54b?lang=he",
     "version": "Vilna Edition",
     "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/קידושין לא,א/quote",
+   "ref": "קידושין לא,א",
+   "quote": "רב הונא בריה דרב יהושע לא מסגי ארבע אמות בגילוי הראש. אמר: שכינה למעלה מראשי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kiddushin.31a",
+    "url": "https://www.sefaria.org/Kiddushin.31a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "קידושין לא,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/קידושין ח,א/quote",
+   "ref": "קידושין ח,א",
+   "quote": "דגברא רבה הוא ומבעי ליה סודרא ארישיה, אבל כולי עלמא – לא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kiddushin.8a",
+    "url": "https://www.sefaria.org/Kiddushin.8a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "קידושין ח,א"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/קידושין כט,ב/quote",
+   "ref": "קידושין כט,ב",
+   "quote": "מאי טעמא לא פריסת סודרא? אמר ליה: דלא נסיבנא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kiddushin.29b",
+    "url": "https://www.sefaria.org/Kiddushin.29b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "קידושין כט,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שבת קנו,ב/quote",
+   "ref": "שבת קנו,ב",
+   "quote": "כסי רישיך, כי היכי דתיהוי עלך אימתא דשמיא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Shabbat.156b",
+    "url": "https://www.sefaria.org/Shabbat.156b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "שבת קנו,ב"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם דעות ה,ו/quote",
+   "ref": "רמב\"ם דעות ה,ו",
+   "quote": "צניעות גדולה נוהגים תלמידי חכמים בעצמן. לא יתבזו ולא יתגלו ראשן ולא גופן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Human_Dispositions.5.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.5.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם דעות ה,ו"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שמות כח,מ/quote",
+   "ref": "שמות כח,מ",
+   "quote": "ולבני אהרן תעשה כתנת ועשית להם אבנטים ומגבעות תעשה להם לכבוד ולתפארת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.28.40",
+    "url": "https://www.sefaria.org/Exodus.28.40?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כח,מ"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/שמות כט,ט/quote",
+   "ref": "שמות כט,ט",
+   "quote": "וחבשת להם מגבעת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.29.9",
+    "url": "https://www.sefaria.org/Exodus.29.9?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כט,ט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש ח,יט/quote",
+   "ref": "רמב\"ם כלי המקדש ח,יט",
+   "quote": "המצנפת של כהן גדול או הדיוט ארכו שש עשרה אמות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.19?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ח,יט"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש י,ד/quote",
+   "ref": "רמב\"ם כלי המקדש י,ד",
+   "quote": "או כהן הדיוט ששמש בפחות מארבעה בגדים אלו הוא הנקרא מחסר בגדים ועבודתו פסולה וחיב מיתה בידי שמים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.4",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.4?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש י,ד"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רמב\"ם כלי המקדש י,ה/quote",
+   "ref": "רמב\"ם כלי המקדש י,ה",
+   "quote": "כך היתר בגדים כגון שלבש שתי כתנות או שני אבנטים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.10.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש י,ה"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/דברי הימים א טו,כז/quote",
+   "ref": "דברי הימים א טו,כז",
+   "quote": "ודויד מכרבל במעיל בוץ וכל הלוים הנשאים את הארון והמשררים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "I_Chronicles.15.27",
+    "url": "https://www.sefaria.org/I_Chronicles.15.27?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "דברי הימים א טו,כז"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י מלכים א ו,טו/quote",
+   "ref": "רש\"י מלכים א ו,טו",
+   "quote": "את קרקע הבית. הרצפה כלה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_I_Kings.6.15",
+    "url": "https://www.sefaria.org/Rashi_on_I_Kings.6.15?lang=he",
+    "version": "The Metsudah Tanach series, Lakewood, N.J ",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י מלכים א ו,טו/quote2",
+   "ref": "רש\"י מלכים א ו,טו",
+   "quote": "ואי אפשר לטוח זהב על גבי האבנים, כי אם בעצים ובמסמרות",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_I_Kings.6.15",
+    "url": "https://www.sefaria.org/Rashi_on_I_Kings.6.15?lang=he",
+    "version": "The Metsudah Tanach series, Lakewood, N.J ",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רש\"י מלכים א ו,ל/quote",
+   "ref": "רש\"י מלכים א ו,ל",
+   "quote": "ואת קרקע הבית. כל הרצפה. לפנימה ולחיצון. לבית הכפרת ולהיכל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_I_Kings.6.30",
+    "url": "https://www.sefaria.org/Rashi_on_I_Kings.6.30?lang=he",
+    "version": "The Metsudah Tanach series, Lakewood, N.J ",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "data/lashon_verified.json",
+   "path": "refs/רד\"ק מלכים א ו,כט/quote",
+   "ref": "רד\"ק מלכים א ו,כט",
+   "quote": "וכן פי' לפנימה ולחיצון שצפה קרקע הדביר וקרקע ההיכל זהב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Radak_on_I_Kings.6.29",
+    "url": "https://www.sefaria.org/Radak_on_I_Kings.6.29?lang=he",
+    "version": "Radak on Nach",
+    "parshan": "רד\"ק",
     "kind": "פרשן"
    }
   }
