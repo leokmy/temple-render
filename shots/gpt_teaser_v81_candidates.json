@@ -1,0 +1,108 @@
+{
+ "task": "T-1325 (המשך, תחנה 8) – ממשיך את shots/gpt_teaser_v80_candidates.json",
+ "title": "מועמדי v81 לשוטי מודל בטיזר GPT חי ובסרט – נתונים בלבד",
+ "by": "סוכן ה – במאי התמונות (תחנה 8, 13.12.2026)",
+ "status": "נתונים בלבד – דבר לא נבנה ולא נבדק בהרצה. shots/gpt_teaser_v31_live.json ו-shots/gpt_teaser_v80_candidates.json לא שונו. הבודק ההלכתי לא בדק את הכותרות (אינן ציטוטים).",
+ "frames_run": "49035882930",
+ "how": "כמו ב-shots/gpt_teaser_v80_candidates.json: tools/gpt_teaser_live.py קורא '<imgs>/<img>.png'; הפריימים jpg ב-1280x720 – להמיר ל-png מחוץ למאגר, ועדיף לרנדר מחדש ב-1920x1080. בנייה מלאה חסומה – חסרות תמונות המקור (T-1254). הכרעות העין המלאות: data/gpt_keyframes_review.md, 'סבב תחנה 8'.",
+ "shots": [
+  {
+   "img": "V81_azara_rachav_se",
+   "model": "v81",
+   "frames_run": "49035882930",
+   "title": "העזרה מדרום-מזרח – הכבש, המזבח ועמוד העשן",
+   "src": "מידות ג,א; ג,ג; אבות ה,ה · מודל v81",
+   "move": "dolly_in",
+   "amp": 0.08,
+   "dur": 5.5,
+   "replaces": "V80_azara_rachav_se",
+   "place": "במקום V80_azara_rachav_se – אותה מצלמה",
+   "eye": "מועמד ראשון. זהב החזית רווי; עמוד עשן אחד ובהיר בלי פס צל – אפשר עכשיו fx pillar.",
+   "note": "visual_qa בחווה: עבר (132). shot_occlusion_report: PASS."
+  },
+  {
+   "img": "K65c_arba_delatot_niftachot",
+   "model": "v81",
+   "frames_run": "49035882930",
+   "title": "השער הגדול נפתח",
+   "src": "תמיד ג,ז; מידות ד,א · מודל v81",
+   "move": "hold",
+   "amp": 0.0,
+   "dur": 2.5,
+   "replaces": null,
+   "place": "מיד לפני K65b_arba_delatot – מעבר cross-dissolve קצר בין שני המצבים נותן את תנועת הפתיחה",
+   "eye": "מועמד ראשון. מצלמה זהה ל-K65b, ולכן שני הפריימים מתחברים בלי קפיצה. סדר הפתיחה – ממתין לבודק (מידות ד,ב).",
+   "note": "visual_qa בחווה: עבר (183; 0.42% שרוף). shot_occlusion_report: PASS."
+  },
+  {
+   "img": "K65b_arba_delatot",
+   "model": "v81",
+   "frames_run": "49035882930",
+   "title": "פתח ההיכל – ארבע דלתות",
+   "src": "מידות ד,א; רמב\"ם בית הבחירה ד,ז · מודל v81",
+   "move": "tilt_up",
+   "amp": 0.05,
+   "dur": 4.5,
+   "replaces": "K65b_arba_delatot (v80)",
+   "place": "אחרי K65c_arba_delatot_niftachot",
+   "eye": "עורקי שיש האולם עדינים יותר מב-v80; גפן הזהב עוד חתוכה בראש הפריים.",
+   "note": "visual_qa בחווה: עבר (172; 0.42% שרוף). shot_occlusion_report: PASS."
+  },
+  {
+   "img": "K_ulam",
+   "model": "v81",
+   "frames_run": "49035882930",
+   "title": "חזית האולם ופתחו",
+   "src": "מידות ג,ז; ג,ח · מודל v81",
+   "move": "dolly_in",
+   "amp": 0.06,
+   "dur": 4.5,
+   "replaces": "K_ulam (v80)",
+   "place": "כמו ב-v80",
+   "eye": "ראוי. הצד השמאלי של החזית עוד חיוור.",
+   "note": "visual_qa בחווה: עבר (164). shot_occlusion_report: PASS."
+  },
+  {
+   "img": "K68b_axis",
+   "model": "v81",
+   "frames_run": "49035882930",
+   "title": "עמוד העשן – מעזרת ישראל",
+   "src": "אבות ה,ה; תמיד ז,ג · מודל v81",
+   "move": "hold",
+   "amp": 0.0,
+   "dur": 4.0,
+   "replaces": "K68b_axis (v80)",
+   "place": "כמו ב-v80; רק ברוחב מלא, בלי תקריב על הראשים",
+   "eye": "בהסתייגות – ראשים בובתיים. עמוד העשן תוקן (אחד, בהיר).",
+   "note": "visual_qa בחווה: עבר (121). shot_occlusion_report: PASS."
+  }
+ ],
+ "vr_only": [
+  {
+   "img": "PANO_heichal",
+   "why": "פנורמה equirectangular 2:1 (2560x1280) – לסביבת VR ולא לטיזר; דורשת בירור סימטריה (T-1363) ורינדור ב-4096x2048 לפחות. מקור ל-Gemini: R33"
+  }
+ ],
+ "not_usable": [
+  {
+   "img": "PANO_azara_east",
+   "why": "המצלמה בתוך שורת העומדים על הדוכן וחותכת בראש של דמות; 1280x640 (T-1362). R34 כתוב ומעוכב"
+  },
+  {
+   "img": "TF_23_birkat_kohanim_a",
+   "why": "מעוכב אצל הבודק עד שהכהנים יסובבו אל העם (T-1340); shot_occlusion_report: אזהרה"
+  },
+  {
+   "img": "TF_11_shaar_heichal_a",
+   "why": "כהן חתוך ברבע הימני (shot_occlusion_report: אזהרה, 81% מן הצלע הימנית); דמות באולם מול M077 (T-1275). כמקור ל-Gemini בלבד (R27)"
+  },
+  {
+   "img": "V50_duchan_leviim",
+   "why": "תקריב על ראשים בובתיים; כלי השיר אינם נראים. כמקור ל-Gemini בלבד (R31)"
+  },
+  {
+   "img": "V80_neger_a_e1",
+   "why": "תמונת חומרים בלי מעשה; cutaway קצר בלבד. כמקור ל-Gemini בלבד (R23)"
+  }
+ ]
+}
