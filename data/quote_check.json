@@ -177,16 +177,16 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2375,
+  "אומת": 2403,
   "אומת (כתיב)": 144,
-  "זוהר – אומת": 93,
+  "זוהר – אומת": 94,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 552,
-  "זוהר – אומת": 93,
+  "אומת": 562,
+  "זוהר – אומת": 94,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1
@@ -194,9 +194,9 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1622,
+   "אומת": 1650,
    "אומת (כתיב)": 81,
-   "זוהר – אומת": 93,
+   "זוהר – אומת": 94,
    "זוהר – ממלכת הזוהר": 25,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
@@ -4798,6 +4798,62 @@
      "url": "https://xn--8dbacdxfna0hp.com/זוהר-רבא.html?b=Exodus&c=28&v=40",
      "id": "Exodus-28-40#40"
     }
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_hedyot.json",
+   "path": "chain/7/quote_short",
+   "ref": "רש\"י שמות כח,מ",
+   "quote": "ארבעה בגדים הללו ולא יותר, כתנת ואבנט ומגבעות – היא מצנפת – ומכנסים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Exodus.28.40",
+    "url": "https://www.sefaria.org/Rashi_on_Exodus.28.40?lang=he",
+    "version": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_hedyot.json",
+   "path": "chain/8/quote_short",
+   "ref": "תוספות בבלי יומא ו,א",
+   "quote": "אבל הדיוט דכל שאר בגדיו דבוץ נימא נמי אבנטו דבוץ",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.6a",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.6a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_hedyot.json",
+   "path": "chain/9/quote_short",
+   "ref": "תוספות יומא יב,ב",
+   "quote": "כיון דאידי ואידי ממין אחד אע\"ג דזו רחבה וזו קצרה לא קא חשיב",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.12b",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.12b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/bigdei_kohen_hedyot.json",
+   "path": "chain/11/quote_short",
+   "ref": "כסף משנה כלי המקדש ח,א",
+   "quote": "שרבי אומר של כלאים ורבי אלעזר בר\"ש אומר של בוץ וידוע שהלכה כרבי מחבירו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.8.1?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
    }
   },
   {
@@ -18797,6 +18853,340 @@
     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.15?lang=he",
     "version": "Torat Emet 363",
     "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, שמיני, מאמר ד, פסקה טז (לח.)",
+   "quote": "כְּנֶסֶת יִשְׂרָאֵל מִתְבָּרְכָא עַל יְדֵי דְּכַהֲנָא, וְיִשְׂרָאֵל מִתְבָּרְכָאן עַל יְדֵי דְּכַהֲנָא. וְכַהֲנָא מִתְבָּרְכָא עַל יְדֵי דְּכַהֲנָא עִלָּאָה",
+   "result": {
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, שמיני, מאמר ד, פסקה טז (לח.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shmini&e=4&s=16",
+     "id": "Shmini-4#16",
+     "note": "search \"ושמו את שמי\" (לשון הזוהר), 13.12.2026 תחנה 10 (סוכן ד, T-1431)"
+    }
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר ו,כז",
+   "quote": "ושמו את שמי על בני ישראל ואני אברכם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.6.27",
+    "url": "https://www.sefaria.org/Numbers.6.27?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר ו,כז"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/1/quote_short",
+   "ref": "שמות כ,כא",
+   "quote": "בכל המקום אשר אזכיר את שמי אבוא אליך וברכתיך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Exodus.20.21",
+    "url": "https://www.sefaria.org/Exodus.20.21?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "שמות כ,כא"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/2/quote_short",
+   "ref": "סוטה ז,ו",
+   "quote": "במקדש אומר את השם ככתבו, ובמדינה בכנויו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Mishnah_Sotah.7.6?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "סוטה ז,ו"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/3/quote_short",
+   "ref": "תמיד ז,ב",
+   "quote": "במקדש היו אומרים את השם ככתבו, ובמדינה בכנויו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.2",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ב"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/4/quote_short",
+   "ref": "יומא ו,ב",
+   "quote": "כשהיו שומעים שם המפרש שהוא יוצא מפי כהן גדול, היו כורעים ומשתחוים ונופלים על פניהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.6.2",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.6.2?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ו,ב"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/5/quote_short",
+   "ref": "תמיד ג,ח",
+   "quote": "ויש אומרים, אף קול של כהן גדול בשעה שהוא מזכיר את השם ביום הכפורים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.3.8",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.3.8?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ג,ח"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/6/quote_short",
+   "ref": "ספרי במדבר פיסקא לט",
+   "quote": "מכאן אמרו שם המפורש אסור לומר בגבולים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sifrei_Bamidbar.39",
+    "url": "https://www.sefaria.org/Sifrei_Bamidbar.39?lang=he",
+    "version": "Wikisource",
+    "matched_ref": "ספרי במדבר פיסקא לט"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/7/quote_short",
+   "ref": "סוטה לח,א",
+   "quote": "״ושמו את שמי״ — שמי המיוחד לי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/8/quote_short",
+   "ref": "סוטה לח,א",
+   "quote": "נאמר כאן ״ושמו את שמי״, ונאמר להלן ״לשום את שמו שם״. מה להלן — בית הבחירה, אף כאן בבית הבחירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/9/quote_short",
+   "ref": "סוטה לח,א",
+   "quote": "והיכן אבוא אליך וברכתיך — בבית הבחירה, שם אזכיר את שמי — בבית הבחירה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.38a",
+    "url": "https://www.sefaria.org/Sotah.38a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה לח,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/10/quote_short",
+   "ref": "יומא לט,ב",
+   "quote": "ונמנעו אחיו הכהנים מלברך בשם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.39b",
+    "url": "https://www.sefaria.org/Yoma.39b?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לט,ב"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/11/quote_short",
+   "ref": "קידושין עא,א",
+   "quote": "והטיתי אזני אצל כהן גדול ושמעתי שהבליע שם בנעימת אחיו הכהנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kiddushin.71a",
+    "url": "https://www.sefaria.org/Kiddushin.71a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "קידושין עא,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/12/quote_short",
+   "ref": "קידושין עא,א",
+   "quote": "שם בן ארבע אותיות חכמים מוסרין אותו לתלמידיהן פעם אחת בשבוע",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kiddushin.71a",
+    "url": "https://www.sefaria.org/Kiddushin.71a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "קידושין עא,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/13/quote_short",
+   "ref": "חגיגה טז,א",
+   "quote": "שהיו עומדין על דוכנן ומברכין את ישראל בשם המפורש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Chagigah.16a",
+    "url": "https://www.sefaria.org/Chagigah.16a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "חגיגה טז,א"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/14/quote_short",
+   "ref": "רש\"י סוטה לח,א",
+   "quote": "מפני שמברכין את העם בשם המפורש ושכינה למעלה מקשרי אצבעותיהם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sotah.38a",
+    "url": "https://www.sefaria.org/Rashi_on_Sotah.38a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/15/quote_short",
+   "ref": "רש\"י יומא לט,ב",
+   "quote": "מלברך ברכת כהנים את העם בשם המפורש שלא היו כדאי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.39b",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.39b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/16/quote_short",
+   "ref": "פירוש המשניות סוטה ז,ו",
+   "quote": "שאינו מותר בשום פנים שיקרא בשם המפורש ולא ידבר בו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Sotah.7.6?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/17/quote_short",
+   "ref": "ברטנורא סוטה ז,ו",
+   "quote": "שאין מזכירין השם ככתבו אלא במקדש בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sotah.7.6?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/18/quote_short",
+   "ref": "רמב\"ם תפילה ונשיאת כפיים יד,י",
+   "quote": "שאין מזכירין את השם ככתבו אלא במקדש בלבד",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,י"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/19/quote_short",
+   "ref": "רמב\"ם תפילה ונשיאת כפיים יד,י",
+   "quote": "ומשמת שמעון הצדיק פסקו הכהנים מלברך בשם המפרש אפלו במקדש כדי שלא ילמד אותו אדם שאינו חשוב ושאינו הגון",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,י"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/20/quote_short",
+   "ref": "רמב\"ם תפילה ונשיאת כפיים יד,יא",
+   "quote": "כה תברכו בשם המפרש. והוא שיהיה במקדש כמו שאמרנו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.11?lang=he",
+    "version": "Torat Emet 370",
+    "matched_ref": "רמב\"ם תפילה ונשיאת כפיים יד,יא"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/21/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ה",
+   "quote": "ומברכין ברכת כהנים ברכה אחת בשם המפרש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ה"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/22/quote_short",
+   "ref": "כסף משנה תפילה ונשיאת כפיים יד,י",
+   "quote": "פרק ואלו נאמרים (סוטה ל\"ז ל\"ח) במקדש אומר השם ככתבו ובמדינה בכנויו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10",
+    "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing.14.10?lang=he",
+    "version": "Torat Emet 363",
+    "parshan": "כסף משנה",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/shem_hameforash.json",
+   "path": "chain/23/quote_short",
+   "ref": "תפארת ישראל (יכין) סוטה ז,ו",
+   "quote": "ובכל פעם ששמעו הצבור השם ענו בשכמל\"ו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Sotah.7.6",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Sotah.7.6?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
     "kind": "פרשן"
    }
   },

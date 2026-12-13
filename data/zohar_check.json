@@ -894,6 +894,17 @@
    "files": [
     "entries/tamid_shel_bein_haarbayim.json#segula/items/3/quote_short"
    ]
+  },
+  "כנסת ישראל מתברכא על ידי דכהנא וישראל מתברכאן על ידי דכהנא וכהנא מתברכא על ידי דכהנא עלאה": {
+   "status": "אומת",
+   "id": "Shmini-4#16",
+   "source_ref": "זוהר ח\"ג, שמיני, מאמר ד, פסקה טז (לח.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Shmini&e=4&s=16",
+   "ref_in_entry": "זוהר ח\"ג, שמיני, מאמר ד, פסקה טז (לח.)",
+   "note": "search \"ושמו את שמי\" (לשון הזוהר), 13.12.2026 תחנה 10 (סוכן ד, T-1431)",
+   "files": [
+    "entries/shem_hameforash.json#segula/items/0/quote_short"
+   ]
   }
  }
 }
