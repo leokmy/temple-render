@@ -1,5 +1,9 @@
 # בקשה ל-Gemini – סבב תחנה 3 (12.12.2026): K68b מתוקן, K65b, K69
 
+> **כלל מחייב – כיסוי ראש (החלטת מיכאל, 13.12.2026; עודכן בסבב תחנה 9):** "כולם על כיסויי ראש כיפות וכדו'". אין להפיק ואין להעביר תמונה שיש בה דמות גלוית ראש. כהנים – מצנפת פשתן לבנה; לויים וישראלים – כיסוי ראש פשוט של בד המכסה את כל הקרקפת. בקובץ הזה הנוסחים הם מטקסט בלבד ואין בהם פסקת "Rules that must hold" – **מי שמפיק מהם מדביק את השורה הבאה בסוף הנוסח**:
+>
+> `Head coverings: EVERY figure has a head covering - priests wear the white linen mitznefet (turban); Levites and Israelites wear a simple plain cloth head covering / cap that covers the whole scalp; no bare heads and no visible hair on top of any head. If a figure in the render is bare-headed, paint a simple plain cloth cap on his head - this is the only change to a figure that is allowed.`
+
 הוכן על ידי סוכן ה (במאי התמונות). מחליף את המסמך מ-10.12 (דרייב 01, 1HbH-pbiFupMKgm5RyD-mPFwtvFeiHd3dnZSEAc3_g6A), שהבודק ההלכתי עיכב בו משפט אחד (T-1155). הנוסחים מוכנים להדבקה ב-Gemini (מודל תמונה). את התוצאות שומרים בדרייב בלבד (תיקייה 04) – **לא במאגר**. כל מידה מ-data/measures.json (המזהה בסוגריים).
 
 ## מה תוקן לעומת 10.12 (T-1155)
