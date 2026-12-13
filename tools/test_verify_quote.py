@@ -147,6 +147,45 @@ def test_nedarim_and_shulchan_arukh():
     assert v.verify('אסור לילך', 'שולחן ערוך אורח חיים צא,ג', T)['status'] == 'אין טקסט'
 
 
+def test_nedarim_mishnah_and_daf():
+    # T-1429 (תחנה 11): "נדרים" אינו עוד DAF_ONLY – "נדרים ג,ח" משנה, "נדרים ל,ב" דף, "בבלי נדרים ג,א" דף
+    assert 'נדרים' not in v.DAF_ONLY
+    assert v.parse_ref('נדרים ג,ח', {})[0][:3] == ('Mishnah_Nedarim', 'chapters', [('3', 8)])
+    assert v.parse_ref('משנה נדרים ג,ח', {})[0][:3] == ('Mishnah_Nedarim', 'chapters', [('3', 8)])
+    assert v.parse_ref('נדרים ל,ב', {})[0][:3] == ('Nedarim', 'dafs', [('30b', None)])
+    assert v.parse_ref('בבלי נדרים ג,א', {})[0][:3] == ('Nedarim', 'dafs', [('3a', None)])
+    # T-1433: משנה סנהדרין י,א – משנה; סנהדרין כו,א – דף; "רמב"ם סנהדרין יד,יב" – הלכות סנהדרין (כמו קודם)
+    assert v.parse_ref('משנה סנהדרין י,א', {})[0][:3] == ('Mishnah_Sanhedrin', 'chapters', [('10', 1)])
+    assert v.parse_ref('סנהדרין כו,א', {})[0][:3] == ('Sanhedrin', 'dafs', [('26a', None)])
+    assert v.parse_ref('רמב"ם סנהדרין יד,יב', {})[0][0].startswith('Mishneh_Torah,_The_Sanhedrin')
+    T = {'Mishnah_Nedarim': {'chapters': {'3': ['', '', '', '', '', '', '', 'הנודר משחורי הראש אסור בקרחין ובעלי שיבות']}, 'versions': [['X', 'CC0']]},
+         'Nedarim': {'dafs': {'30b': ['אנשים זימנין דמיכסו רישייהו']}, 'versions': [['W', 'CC-BY-NC']]}}
+    assert v.verify('הנודר משחורי הראש', 'נדרים ג,ח', T)['status'] == 'אומת'
+    assert v.verify('אנשים זימנין דמיכסו רישייהו', 'נדרים ל,ב', T)['status'] == 'אומת'
+    assert v.verify('אנשים זימנין דמיכסו רישייהו', 'נדרים ג,ח', T)['status'] != 'אומת'
+
+
+def test_tosafot_ritva_ran_are_bavli():
+    # T-1433 (תחנה 11): "תוספות <מסכת> <דף>,<עמוד>" – דף, גם כשמספר הדף קטן ממספר פרקי המסכת; וכן ריטב"א ור"ן
+    assert v.bavli_only('תוספות יומא ו,א; יב,ב') == 'תוספות בבלי יומא ו,א; בבלי יומא יב,ב'
+    assert v.bavli_only('תוספות יום טוב יומא ו,א') == 'תוספות יום טוב יומא ו,א'      # מפרש משנה – אינו משתנה
+    assert v.bavli_only('רש"י שמות כח,מ; תוספות יומא ו,א') == 'רש"י שמות כח,מ; תוספות בבלי יומא ו,א'
+    assert v.bavli_only('תוספות יומא ו,ג') == 'תוספות יומא ו,ג'                    # "ג" אינו עמוד – אינו משתנה
+    T = {'Tosafot_on_Yoma': {'dafs': {'6a': [['אמר לך רבי יוחנן אבנט של כהן הדיוט']], '12b': [['אלא לאו שמע מינה']]}, 'versions': [['V', 'Public Domain']]},
+         'Mishnah_Yoma': {'chapters': {str(i): ['x'] * 8 for i in range(1, 9)}, 'versions': [['X', 'CC0']]},
+         'Bartenura_on_Mishnah_Yoma': {'chapters': {'6': [['אמר לך רבי יוחנן אבנט של כהן הדיוט']]}, 'versions': [['V', 'Public Domain']]},
+         'Ran_on_Nedarim': {'dafs': {'30b': [['דקטנים לעולם מיגלו']]}, 'versions': [['V', 'Public Domain']]},
+         'Nedarim': {'dafs': {'30b': ['x']}, 'versions': [['W', 'CC-BY-NC']]}}
+    r = v.verify('אבנט של כהן הדיוט', 'תוספות יומא ו,א', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Tosafot_on_Yoma.6a', r
+    r = v.verify('אלא לאו שמע מינה', 'תוספות יומא ו,א; יב,ב', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Tosafot_on_Yoma.12b', r
+    assert v.verify('אבנט של כהן הדיוט', 'תוספות בבלי יומא ו,א', T)['status'] == 'אומת'   # הכתיב הישן ממשיך לעבוד
+    r = v.verify('דקטנים לעולם מיגלו', 'ר"ן נדרים ל,ב', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Ran_on_Nedarim.30b', r
+    assert v.verify('דקטנים לעולם מיגלו', 'רש"י נדרים ל,ב', T)['status'] not in ('אומת', 'אומת (כתיב)')   # ר"ן רק כשנזכר במפורש
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

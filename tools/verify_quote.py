@@ -45,7 +45,9 @@ MISHNAH = {'בבא קמא': 'Mishnah_Bava_Kamma',   # T-797 (לילה לח): ב�
            'אבות': 'Pirkei_Avot', 'כלים': 'Mishnah_Kelim', 'מגילה': 'Mishnah_Megillah', 'ברכות': 'Mishnah_Berakhot',
            'פסחים': 'Mishnah_Pesachim', 'סוטה': 'Mishnah_Sotah', 'עדויות': 'Mishnah_Eduyot', 'ראש השנה': 'Mishnah_Rosh_Hashanah',
            'חגיגה': 'Mishnah_Chagigah', 'תענית': 'Mishnah_Taanit', 'מעילה': 'Mishnah_Meilah', 'פרה': 'Mishnah_Parah',
-           'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'קינים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah'}
+           'חולין': 'Mishnah_Chullin', 'שבת': 'Mishnah_Shabbat', 'בכורות': 'Mishnah_Bekhorot', 'קנים': 'Mishnah_Kinnim', 'קינים': 'Mishnah_Kinnim', 'עבודה זרה': 'Mishnah_Avodah_Zarah',
+           # T-1429 / T-1433 (סוכן ג, תחנה 11): משנה נדרים (ג,ח) ומשנה סנהדרין (י,א) – "נדרים ג,ח" משנה, "נדרים ל,ב" דף (ל > 11 פרקים)
+           'נדרים': 'Mishnah_Nedarim', 'סנהדרין': 'Mishnah_Sanhedrin'}
 TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מנחות': 'Menachot', 'ערכין': 'Arakhin', 'סוכה': 'Sukkah',
           'מגילה': 'Megillah', 'ברכות': 'Berakhot', 'ראש השנה': 'Rosh_Hashanah', 'פסחים': 'Pesachim', 'סוטה': 'Sotah',
           'תענית': 'Taanit', 'חגיגה': 'Chagigah', 'שבת': 'Shabbat', 'חולין': 'Chullin', 'מעילה': 'Meilah', 'עבודה זרה': 'Avodah_Zarah',
@@ -56,7 +58,8 @@ TALMUD = {'יומא': 'Yoma', 'תמיד': 'Tamid', 'זבחים': 'Zevachim', 'מ
           'נדרים': 'Nedarim',       # T-1393 (סוכן ג, תחנה 10): נדרים ל,ב – כיסוי הראש (אנשים/נשים/קטנים)
           'ביצה': 'Beitzah'}        # T-916 (סוכן ג, לילה מג): ביצה מ,א – השקאת הבהמה סמוך לשחיטה       # T-797 (לילה לח): תוספות יבמות ז,ב – שער נקנור (סוכן ג, לילה לח): ברייתא פיטום הקטורת – כריתות ו,א–ב
 # T-795: מסכתות שאין להן קובץ משנה ב-data/texts – "ו,א"/"ו,ב" שלהן הוא תמיד דף ועמוד בבבלי
-DAF_ONLY = {'כריתות', 'יבמות', 'ביצה', 'קידושין', 'נדרים'}
+# T-1429 (תחנה 11): "נדרים" יצא מכאן – יש לו עכשיו קובץ משנה (Mishnah_Nedarim), והוא נקרא כשאר המסכתות (פרק ≤ 11 – משנה; מעליו – דף)
+DAF_ONLY = {'כריתות', 'יבמות', 'ביצה', 'קידושין'}
 BIBLE = {'בראשית': 'Genesis', 'שמות': 'Exodus', 'ויקרא': 'Leviticus', 'במדבר': 'Numbers', 'דברים': 'Deuteronomy',
          'תהלים': 'Psalms', 'תהילים': 'Psalms', 'דברי הימים ב': 'II_Chronicles', 'דברי הימים א': 'I_Chronicles',
          'מלכים א': 'I_Kings', 'מלכים ב': 'II_Kings', 'יחזקאל': 'Ezekiel', 'ישעיהו': 'Isaiah', 'ישעיה': 'Isaiah',
@@ -91,7 +94,7 @@ RAMBAM = {'בית הבחירה': 'Mishneh_Torah,_The_Chosen_Temple',
           # סוכן ג, תחנה 9 (decision_kisui_rosh): הלכות דעות (ה,ו). רק בצירוף "רמב"ם"/"הלכות"
           'רמב"ם דעות': 'Mishneh_Torah,_Human_Dispositions', 'הלכות דעות': 'Mishneh_Torah,_Human_Dispositions'}
 NCH = {'סנהדרין': 11, 'יומא': 8, 'תמיד': 7, 'זבחים': 14, 'מנחות': 13, 'ערכין': 9, 'סוכה': 5, 'מגילה': 4, 'ברכות': 9, 'פסחים': 10, 'סוטה': 9,
-       'ביצה': 5, 'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6}
+       'ביצה': 5, 'ראש השנה': 4, 'תענית': 4, 'חגיגה': 3, 'שבת': 24, 'חולין': 12, 'מעילה': 6, 'עבודה זרה': 5, 'כריתות': 6, 'נדרים': 11}
 SEFARIA_URL = 'https://www.sefaria.org/{}?lang=he'
 
 NUM = r'[א-ת]{1,4}["\'׳״]?'
@@ -111,7 +114,7 @@ def norm_ref_text(s):
 
 COMMENT = re.compile(r'רש"י|רלב"ג|ברטנורא|מברטנורא|מלאכת שלמה|תוספות יום טוב|תוי"ט|תפארת ישראל|כסף משנה|ראב"ד|מאירי|רדב"ז|משנה למלך|'
                      r'מהר"ל|זוהר|תוספות|פירוש המשניות|לחם משנה|מרכבת המשנה|ר\' עובדיה|אבן עזרא|רמב"ן|מצודות|מלבי"ם|תרגום|'
-                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש|רא"ם|מזרחי|מהר"י קורקוס|ריטב"א')   # T-1212 (תחנה 5): ריטב"א   # T-1010 (לילה מה): הרא"ם   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
+                     r'מצודת דוד|מצודת ציון|רד"ק|המפרש|פירוש הרא"ש|רא"ם|מזרחי|מהר"י קורקוס|ריטב"א|(?<![א-ת])ר"ן(?![א-ת])')   # T-1212 (תחנה 5): ריטב"א   # T-1010 (לילה מה): הרא"ם   # T-913 (לילה מג): "המפרש" על תמיד   # T-817 (סוכן ג, לילה מב): מפרשי נביאים
 
 
 # T-653 (סוכן ג, לילה לב): ספרי במדבר – "ספרי במדבר/בהעלותך פיסקא ס", "ספרי (פיסקא נט–ס)" ← Sifrei_Bamidbar.<פיסקא> (data/texts).
@@ -346,6 +349,7 @@ PARSHANIM = [  # (תבנית בשם, מפתח)
     (r'תוספות(?!\s*(?:יום טוב|יו"ט))', 'tosafot'),   # T-686 (סוכן ג, לילה לג): תוספות על הבבלי – Tosafot_on_<מסכת> (לפי דף)
     (r'מצודת דוד', 'metzudat'), (r'מצודת ציון', 'metzion'), (r'רד"ק', 'radak'), (r'מלבי"ם', 'malbim'),   # T-817 (סוכן ג, לילה מב)
     (r'רמב"ן', 'ramban'),
+    (r'(?<![א-ת])ר"ן(?![א-ת])', 'ran'),   # T-1429 (סוכן ג, תחנה 11): הר"ן על הבבלי (נדרים) – Ran_on_<מסכת> (לפי דף), רק כשנזכר במפורש
     (r'ריטב"א', 'ritva'),   # T-1212(א) (סוכן ג, תחנה 5): חידושי הריטב"א על הבבלי – Ritva_on_<מסכת> (לפי דף), רק כשנזכר במפורש
     (r'רא"ם|מזרחי', 'mizrachi'),   # T-983/T-1010 (סוכן ג, לילה מה): הרא"ם על רש"י – single_refs "Mizrachi:Mizrachi,_Exodus.25.29"
     (r'רלב"ג', 'ralbag'),   # T-945/T-977 (סוכן ג, לילה מד): רלב"ג ביאור המילות על התורה – single_refs (Ralbag_Beur_HaMilot_on_Torah,_Exodus.25.30)   # T-657 (סוכן ג, לילה לב): Ramban_on_Exodus וכו' – data/texts
@@ -361,14 +365,14 @@ FAM_NAME = {'bartenura': ['Bartenura_on_{m}'], 'tyt': ['Tosafot_Yom_Tov_on_{m}']
             'tiferet': ['Yachin_on_{m}', 'Boaz_on_{m}'], 'pihamish': ['Rambam_on_{m}'],
             'kesef': ['Kessef_Mishneh_on_{t}'], 'raavad': ['Raavad_on_{t}', 'Hasagot_HaRaavad_on_{t}'],
             'lechem': ['Lechem_Mishneh_on_{t}'], 'mlamelech': ['Mishneh_LaMelech_on_{t}'], 'radbaz': ['Radbaz_on_{t}', 'Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'kurkus': ['Commentary_of_Mahari_Kurkus_and_Radbaz_on_{t}'], 'rashi': ['Rashi_on_{b}'], 'ramban': ['Ramban_on_{b}'],
-            'tosafot': ['Tosafot_on_{b}'], 'ritva': ['Ritva_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
+            'tosafot': ['Tosafot_on_{b}'], 'ritva': ['Ritva_on_{b}'], 'ran': ['Ran_on_{b}'], 'mefaresh': ['Commentary_of_the_Rosh_on_{b}', 'Rashi_on_{b}'],   # T-944 (לילה מד): שם הקובץ כשם הספר בספריא; הישן – גיבוי
             # T-817 (סוכן ג, לילה מב): מפרשי נביאים – single_refs (Metzudat_David_on_Ezekiel.40.42 וכו')
             'ralbag': ['Ralbag_Beur_HaMilot_on_Torah,_{b}'],
             'mizrachi': ['Mizrachi:Mizrachi,_{b}'],   # T-1010 (לילה מה)
             'metzudat': ['Metzudat_David_on_{b}'], 'metzion': ['Metzudat_Zion_on_{b}'], 'radak': ['Radak_on_{b}'], 'malbim': ['Malbim_on_{b}']}
 HEB_PARSHAN = {'bartenura': 'ברטנורא', 'tyt': 'תוספות יום טוב', 'melekhet': 'מלאכת שלמה', 'tiferet': 'תפארת ישראל',
                'pihamish': 'פירוש המשניות לרמב"ם', 'kesef': 'כסף משנה', 'raavad': 'ראב"ד', 'radbaz': 'רדב"ז', 'kurkus': 'מהר"י קורקוס', 'rashi': 'רש"י',
-               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות', 'ritva': 'ריטב"א', 'mefaresh': 'המפרש (פירוש הרא"ש) על תמיד',
+               'lechem': 'לחם משנה', 'mlamelech': 'משנה למלך', 'ramban': 'רמב"ן', 'tosafot': 'תוספות', 'ritva': 'ריטב"א', 'ran': 'ר"ן', 'mefaresh': 'המפרש (פירוש הרא"ש) על תמיד',
                'ralbag': 'רלב"ג', 'mizrachi': 'רא"ם (מזרחי)', 'metzudat': 'מצודת דוד', 'metzion': 'מצודת ציון', 'radak': 'רד"ק', 'malbim': 'מלבי"ם'}
 # שם הקובץ ב-data/texts כשהוא שונה משם הספר בספריא
 FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple',
@@ -385,6 +389,19 @@ FILE_ALIAS = {'Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple': 'Kesef_Mishn
               'Bartenura_on_Pirkei_Avot': 'Bartenura_on_Mishnah_Avot'}
 
 
+# T-1433 (סוכן ג, תחנה 11): תוספות, ריטב"א ור"ן הם מפרשי הבבלי בלבד – "תוספות יומא ו,א" הוא דף ו עמוד א, לא משנה יומא ו,א
+# (עד עכשיו נקרא כמשנה כשמספר הדף ≤ מספר פרקי המסכת, ונדרש לכתוב "תוספות בבלי יומא ו,א"). גם בהמשך "; יב,ב" של אותו מפרש.
+# תוספות יום טוב אינו בכלל (מפרש משנה). רש"י אינו בכלל – "רש"י" נכתב גם על מקרא, והמצב הקיים נשאר.
+_AMUD = NUM + r'\s*,\s*[אב](?![א-ת"\'])(?:\s*[–-]\s*ב(?![א-ת"\']))?'
+RX_BAVLI_ONLY = re.compile(r'(?P<p>תוספות(?!\s*(?:יום טוב|יו"ט))|ריטב"א|(?<![א-ת])ר"ן)\s+(?:על\s+)?(?:מסכת\s+)?(?P<book>' + _alts(set(TALMUD)) + r')\s+'
+                           r'(?P<rest>' + _AMUD + r'(?:\s*;\s*' + _AMUD + r')*)')
+
+
+def bavli_only(r):
+    """'תוספות יומא ו,א; יב,ב' ← 'תוספות בבלי יומא ו,א; בבלי יומא יב,ב' (כך parse_ref קורא דף ועמוד)."""
+    return RX_BAVLI_ONLY.sub(lambda m: m.group('p') + ' ' + '; '.join('בבלי %s %s' % (m.group('book'), x.strip()) for x in m.group('rest').split(';')), r)
+
+
 def parshan_keys(ref, quote=''):
     r = norm_ref_text(ref or '') + ' ' + ' '.join(re.findall(r'\(([^)]*)\)', norm_ref_text(quote or '')))
     keys = [k for rx, k in PARSHANIM if re.search(rx, r)]
@@ -397,7 +414,7 @@ def parshan_refs(ref, quote, texts):
     if not keys:
         return None, []
     # "במדבר כט,לא (ורש"י כט,יח)" – הפסוק שבסוגריים הוא של רש"י; מוסיפים אותו כיעד
-    r = norm_ref_text(ref)
+    r = bavli_only(norm_ref_text(ref))   # T-1433 (תחנה 11)
     extra = re.findall(r'\(ו?רש"י\s+(' + NUM + r'\s*,\s*' + NUM + r')\)', r)
     base = parse_ref(r, texts, allow_comment=True)
     if extra and base and base[0][0] in BIBLE.values():
@@ -411,7 +428,7 @@ def parshan_refs(ref, quote, texts):
     out = []
     for file, kind, locs, label in base or []:
         if file in BIBLE.values() or kind == 'dafs':
-            fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else []) + (['mefaresh'] if 'mefaresh' in keys and kind == 'dafs' else []) + (['ritva'] if 'ritva' in keys and kind == 'dafs' else [])
+            fam = ['rashi'] + (['ramban'] if 'ramban' in keys and kind != 'dafs' else []) + (['tosafot'] if kind == 'dafs' else []) + (['mefaresh'] if 'mefaresh' in keys and kind == 'dafs' else []) + (['ritva'] if 'ritva' in keys and kind == 'dafs' else []) + (['ran'] if 'ran' in keys and kind == 'dafs' else [])
             if file in BIBLE.values():   # T-817 (לילה מב): מפרשי נביאים – רק כשנזכרו במפורש
                 fam += [k for k in ('metzudat', 'metzion', 'radak', 'malbim', 'ralbag', 'mizrachi') if k in keys]
         elif file.startswith('Mishnah_') or file == 'Pirkei_Avot':

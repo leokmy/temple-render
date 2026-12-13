@@ -79,7 +79,11 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          'Tosafot_Yom_Tov_on_Mishnah_Shekalim', 'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar',
          'Mishneh_Torah,_Sotah', 'Rashi_on_I_Kings', 'Radak_on_I_Kings',
          # סוכן ג, תחנה 9 (data/decision_kisui_rosh.md): רמב"ם הלכות דעות (ה,ו – כיסוי הראש של תלמיד חכם)
-         'Mishneh_Torah,_Human_Dispositions']
+         'Mishneh_Torah,_Human_Dispositions',
+         # T-1429 / T-1433 (סוכן ג, תחנה 11): משנה נדרים (ג,ח – "נדרים ג,ח" כמשנה), משנה סנהדרין (י,א – ההוגה את השם באותיותיו).
+         # לחם משנה על כלי המקדש – אינו בספריא (13.12.2026: "Could not find title"; בקישורי כלי המקדש ח אין Lechem Mishneh –
+         # יש כסף משנה, משנה למלך, מהר"י קורקוס ורדב"ז, השגות הראב"ד, קרית ספר, הר המוריה, מעשה רוקח) – ולכן אינו ברשימה
+         'Mishnah_Nedarim', 'Mishnah_Sanhedrin']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
 ALIAS = {'Mishneh_Torah,_Sotah': ['Mishneh_Torah,_Woman_Suspected_of_Infidelity', 'Mishneh_Torah,_Sotah'],   # T-1315 (תחנה 8)
          'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
@@ -159,7 +163,9 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
           # סוכן ג, תחנה 9 (data/decision_kisui_rosh.md): קידושין לא,א – רב הונא בריה דרב יהושע וכיסוי הראש
           'Kiddushin',
           # T-1393 (סוכן ג, תחנה 10): נדרים ל,ב – "אנשים זימנין דמיכסו רישייהו וזימנין דמגלו רישייהו" (decision_kisui_rosh, פרק ישראלים)
-          'Nedarim']
+          'Nedarim',
+          # T-1429 / T-1433 (סוכן ג, תחנה 11): ר"ן ורש"י (המיוחס) על נדרים (ל,ב – כיסוי הראש), תוספות סוטה (לח,א – השם המפורש במקדש)
+          'Ran_on_Nedarim', 'Rashi_on_Nedarim', 'Tosafot_on_Sotah']
 # T-913 (סוכן ג, לילה מג): Rashi_on_Tamid לא הורד מעולם – השם בספריא שונה. מנסים שמות חלופיים, ואם כולם ריקים –
 # מחפשים בקישורים של תמיד כח,ב/כו,א את הפירוש שעל הבבלי (index_title) ומתעדים ב-data/texts/links_diag_tamid.json.
 # T-944 (סוכן ג, לילה מד): הקובץ נקרא מעתה בשמו בספריא – Commentary_of_the_Rosh_on_Tamid ("המפרש" על תמיד, דפוס וילנא),
