@@ -905,6 +905,17 @@
    "files": [
     "entries/shem_hameforash.json#segula/items/0/quote_short"
    ]
+  },
+  "הא ידיע באן אתר אתקשר כהנא רבא ובאן אתר אתקשר כהנא אחרא וההוא דאקרי סגן ידיעא": {
+   "status": "אומת",
+   "id": "Vayikra-43#7",
+   "source_ref": "זוהר ח\"ג, ויקרא, מאמר מג, פסקה ז (יח.)",
+   "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=43&s=7",
+   "ref_in_entry": "זוהר ח\"ג, ויקרא, מאמר מג, פסקה ז (יח.)",
+   "note": "search \"סגן כהנא רבא\" ואחריו get_maamar Vayikra-43 (לשון הזוהר, פסקה ז), 13.12.2026 תחנה 11 (סוכן ד, T-1468)",
+   "files": [
+    "entries/segan.json#segula/items/0/quote_short"
+   ]
   }
  }
 }
