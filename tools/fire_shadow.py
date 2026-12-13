@@ -237,16 +237,21 @@ def mean_map(st, dur, seed=1):
     return st['mean']
 
 
+def figure_guard(figm):
+    """T-1335: כמה מן הצל מותר בכל פיקסל (1 – רצפה, 0 – דמות). כל פיקסל שהוא "דמות" לפי הבדיקה (figm > 0.5) מוגן לגמרי."""
+    return 1 - np.clip(2.0 * figm, 0, 1)
+
+
 def delta(st, ts, dur, seed=1, mode='mod'):
     """שדה הכפל לבהירות (H,W): 1 − שינוי. mod – S(t) − S̄ (ממוצע אפס); cast – גם הצל הממוצע עצמו."""
     S_t = map_at(st, ts, seed)
     Sm = mean_map(st, dur, seed)
     d = (MOD_GAIN if st.get('torch_fn') is None else st.get('mod_gain', TORCH_MOD_GAIN)) * (S_t - Sm) * DARK
     if mode == 'cast': d = d + Sm * DARK
-    if st.get('torch_fn') is None:
-        d = d * st['amp'] * (1 - st['figm'])                       # לא על הדמות עצמה
-    else:                                                          # T-787: מסכה רכה – מחצי ומעלה הדמות מוגנת לגמרי
-        d = d * st['amp'] * (1 - np.clip(2.0 * st['figm'], 0, 1))
+    # לא על הדמות עצמה. T-787: מסכה רכה – מחצי ומעלה הדמות מוגנת לגמרי. T-1335 (תחנה 8): כך גם באש הקבועה (T-784) –
+    #   קודם ההגנה שם הייתה ליניארית (1 − figm), ועם מסכת כהנים רכה (kohanim_mask: שוליים מטושטשים, 0.5–1) דלף עד חצי
+    #   מן הצל אל שולי הבגד (0.02 מול הסף 0.001 של "הצל מחשיך את הכהן עצמו", שנמדד על figm > 0.5). הסף לא השתנה.
+    d = d * st['amp'] * figure_guard(st['figm'])
     d = CLAMP * np.tanh(d / CLAMP)
     return (1 - d).astype(np.float32), d
 

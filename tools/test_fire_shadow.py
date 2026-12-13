@@ -57,6 +57,24 @@ check('הדמות עצמה אינה מוחשכת (%.5f)' % on_fig, on_fig <= 1e-
 check('השינוי מוגבל (%.3f ≤ %.2f)' % (mx, FS.CLAMP), mx <= FS.CLAMP + 1e-6)
 live = float(np.std(np.array(series), axis=0).max())
 check('הצל חי – סטיית תקן בזמן %.4f > 0.01' % live, live > 0.01)
+# T-1335 (תחנה 8): מסכת כהנים רכה (kohanim_mask – שוליים מטושטשים) – גם אז הצל אינו מחשיך את הדמות; בשני גדלי פריים
+for (Hs, Ws, sc) in ((540, 960, 1.0), (270, 480, 0.5)):
+    im_ = np.full((Hs, Ws, 3), 60, np.uint8)
+    bx_ = [tuple(int(v * sc) for v in b) for b in boxes]
+    for b in bx_: cv2.rectangle(im_, (b[0] + 4, b[1] + 4), (b[2] - 4, b[3] - 4), (235, 235, 235), -1)
+    fm_ = np.zeros((Hs, Ws), np.float32); cv2.ellipse(fm_, (int(470 * sc), int(430 * sc)), (int(70 * sc), int(40 * sc)), 0, 0, 360, 1.0, -1)
+    km_ = S.kohanim_mask(im_, bx_)
+    st_ = FS.setup(bx_, km_, fm_, (Hs, Ws))
+    soft_ = int(((st_['figm'] > 0.5) & (st_['figm'] < 0.999)).sum())
+    on_ = 0.0; fl_ = 0.0
+    for mode_ in ('mod', 'cast'):
+        for k in range(40):
+            _, dd_ = FS.delta(st_, k * 0.1, dur, mode=mode_)
+            on_ = max(on_, float(np.abs(dd_[st_['figm'] > 0.5]).max())); fl_ = max(fl_, float(np.abs(dd_[st_['figm'] < 0.01]).max()))
+    check('T-1335 מסכה רכה %dx%d (%d פיקסלי שוליים רכים): הדמות אינה מוחשכת (%.5f ≤ 0.001), והצל על הרצפה נשאר (%.3f > 0.02)'
+          % (Ws, Hs, soft_, on_, fl_), soft_ > 50 and on_ <= 1e-3 and fl_ > 0.02)
+g_ = FS.figure_guard(np.array([0.0, 0.25, 0.5, 0.7, 1.0], np.float32))
+check('T-1335 figure_guard: רצפה 1, חצי ומעלה 0, רציף בין לבין %s' % np.round(g_, 2).tolist(), np.allclose(g_, [1, 0.5, 0, 0, 0]))
 mc, dc = FS.delta(st, 1.0, dur, mode='cast')
 check('cast: יש צל ממוצע (הכהיה %.3f > 0.05) – גם בלי צל בתמונה' % float(dc.max()), float(dc.max()) > 0.05)
 check('אין אדום: הכהיה בלבד (מקדם ≤ 1 במצב cast)', float(mc.max()) <= 1.0 + 1e-6)
