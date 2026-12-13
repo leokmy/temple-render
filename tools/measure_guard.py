@@ -1281,4 +1281,14 @@ if _mv_num()>=83 or bpy.context.scene.get('kisui_rosh_v83'):
         _ok&='gechalim' not in ' '.join(_K)   # המחתה ריקה מגחלים (תמיד ו,ב)
         fails+=not _ok
         print(('PASS' if _ok else 'FAIL'),'T-1354 five vessels (kaf+cover, bazach, machta without coals, teni, kuz) on the ulam step at the feet of the five kohanim - hidden by default, shown only in the birkat kohanim shot; placement is a model decision (no source)','| Tamid 7:2; 6:2-3; Rambam Tefila 14:9; Temidin 6:5; data/decision_t1341.md')
+# v84 (T-1454/T-1456, סוכן א, תחנה 11): כיסוי ראש של מי שאינו כהן אינו בהיר – שום ערוץ של צבע הבסיס אינו מעל 0.45 (ב-v83 הגוון
+# 0.56/0.48/0.34 של kisui_rosh_yisrael_A נקרא באור השמש לבן-שמנת, כמגבעת). מראה בלבד; החלטת מיכאל 13.12.2026 (data/decision_kisui_rosh.md).
+if _mv_num()>=84:
+    _bad=[]
+    for _m in bpy.data.materials:
+        if not _m.name.startswith('kisui_rosh_') or not _m.users or not _m.node_tree: continue
+        _p=next((n for n in _m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+        if _p is None or _p.inputs['Base Color'].is_linked or max(_p.inputs['Base Color'].default_value[:3])>0.45: _bad.append(_m.name)
+    fails+=bool(_bad)
+    print(('FAIL' if _bad else 'PASS'),'v84 head coverings of non-kohanim are not pale (base colour <= 0.45 in every channel)',_bad,'| T-1454, T-1456; Michael decision 13.12.2026 (look only)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
