@@ -178,16 +178,16 @@
   "variants"
  ],
  "summary": {
-  "אומת": 2416,
+  "אומת": 2448,
   "אומת (כתיב)": 144,
-  "זוהר – אומת": 94,
+  "זוהר – אומת": 95,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1,
   "דומה (שינויי נוסח)": 2
  },
  "parshanim": {
-  "אומת": 571,
-  "זוהר – אומת": 94,
+  "אומת": 580,
+  "זוהר – אומת": 95,
   "אומת (כתיב)": 9,
   "זוהר – ממלכת הזוהר": 25,
   "זוהר – אומת (מראה מקום תוקן)": 1
@@ -195,9 +195,9 @@
  "single_needed": 0,
  "by_source": {
   "entries": {
-   "אומת": 1650,
+   "אומת": 1682,
    "אומת (כתיב)": 81,
-   "זוהר – אומת": 94,
+   "זוהר – אומת": 95,
    "זוהר – ממלכת הזוהר": 25,
    "זוהר – אומת (מראה מקום תוקן)": 1
   },
@@ -17855,6 +17855,447 @@
     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.3.16?lang=he",
     "version": "Torat Emet 363",
     "matched_ref": "תמידין ומוספין ג,טז"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "segula/items/0/quote_short",
+   "ref": "זוהר ח\"ג, ויקרא, מאמר מג, פסקה ז (יח.)",
+   "quote": "הָא יְדִיעַ בְּאָן אֲתַר אִתְקְשַׁר כַּהֲנָא רַבָּא. וּבְאָן אֲתַר אִתְקְשַׁר כַּהֲנָא אָחֳרָא, וְהַהוּא דְּאִקְרֵי סְגָן יְדִיעָא",
+   "result": {
+    "status": "זוהר – אומת",
+    "zohar_check": {
+     "status": "אומת",
+     "source_ref": "זוהר ח\"ג, ויקרא, מאמר מג, פסקה ז (יח.)",
+     "url": "https://xn--8dbacdxfna0hp.com/דף-הזוהר.html?p=Vayikra&e=43&s=7",
+     "id": "Vayikra-43#7",
+     "note": "search \"סגן כהנא רבא\" ואחריו get_maamar Vayikra-43 (לשון הזוהר, פסקה ז), 13.12.2026 תחנה 11 (סוכן ד, T-1468)"
+    }
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/0/quote_short",
+   "ref": "במדבר ג,לב",
+   "quote": "ונשיא נשיאי הלוי אלעזר בן אהרן הכהן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Numbers.3.32",
+    "url": "https://www.sefaria.org/Numbers.3.32?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "במדבר ג,לב"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/1/quote_short",
+   "ref": "מלכים ב כה,יח",
+   "quote": "את שריה כהן הראש ואת צפניהו כהן משנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "II_Kings.25.18",
+    "url": "https://www.sefaria.org/II_Kings.25.18?lang=he",
+    "version": "Miqra according to the Masorah",
+    "matched_ref": "מלכים ב כה,יח"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/2/quote_short",
+   "ref": "יומא ג,ט",
+   "quote": "הסגן מימינו וראש בית אב משמאלו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.3.9",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.3.9?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ג,ט"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/3/quote_short",
+   "ref": "יומא ד,א",
+   "quote": "הסגן אומר לו, אישי כהן גדול, הגבה ימינך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.4.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.4.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ד,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/4/quote_short",
+   "ref": "יומא ז,א",
+   "quote": "וראש הכנסת נותנו לסגן, והסגן נותנו לכהן גדול",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Yoma.7.1",
+    "url": "https://www.sefaria.org/Mishnah_Yoma.7.1?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "יומא ז,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/5/quote_short",
+   "ref": "תמיד ז,ג",
+   "quote": "היה עולה בכבש והסגן בימינו. הגיע למחצית הכבש, אחז הסגן בימינו והעלהו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/6/quote_short",
+   "ref": "תמיד ז,ג",
+   "quote": "נתנו לו יין לנסך, הסגן עומד על הקרן והסודרים בידו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/7/quote_short",
+   "ref": "תמיד ז,ג",
+   "quote": "שחה לנסך, והניף הסגן בסודרין, והקיש בן ארזא בצלצל, ודברו הלוים בשיר",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat Emet 357",
+    "matched_ref": "תמיד ז,ג"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/8/quote_short",
+   "ref": "ירושלמי יומא ג,ח",
+   "quote": "חמשה דברים היה הסגן משמש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Yoma.3.8",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.3.8?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי יומא ג,ח"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/9/quote_short",
+   "ref": "ירושלמי יומא ג,ח",
+   "quote": "לא היה כהן גדול מתמנה להיות כהן גדול עד שהוא נעשה סגן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Jerusalem_Talmud_Yoma.3.8",
+    "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.3.8?lang=he",
+    "version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+    "matched_ref": "ירושלמי יומא ג,ח"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/10/quote_short",
+   "ref": "יומא לז,א",
+   "quote": "המהלך לימין רבו הרי זה בור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.37a",
+    "url": "https://www.sefaria.org/Yoma.37a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לז,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/11/quote_short",
+   "ref": "יומא לט,א",
+   "quote": "למה סגן מימינו — שאם אירע בו פסול בכהן גדול, נכנס סגן ומשמש תחתיו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.39a",
+    "url": "https://www.sefaria.org/Yoma.39a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לט,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/12/quote_short",
+   "ref": "יומא לט,א",
+   "quote": "הסגן וכהן גדול מכניסין ידן בקלפי",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yoma.39a",
+    "url": "https://www.sefaria.org/Yoma.39a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "יומא לט,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/13/quote_short",
+   "ref": "סנהדרין יט,א",
+   "quote": "שמע מינה: היינו סגן היינו ממונה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sanhedrin.19a",
+    "url": "https://www.sefaria.org/Sanhedrin.19a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סנהדרין יט,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/14/quote_short",
+   "ref": "סוטה מב,א",
+   "quote": "למה סגן ממונה — שאם אירע בו פסול בכהן גדול, נכנס ומשמש תחתיו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Sotah.42a",
+    "url": "https://www.sefaria.org/Sotah.42a?lang=he",
+    "version": "William Davidson Edition - Vocalized Aramaic",
+    "matched_ref": "סוטה מב,א"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/15/quote_short",
+   "ref": "רש\"י יומא לט,א",
+   "quote": "אבל כל זמן שלא יארע בו פסול אין הסגן עובד שום עבודה בעולם",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Yoma.39a",
+    "url": "https://www.sefaria.org/Rashi_on_Yoma.39a?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/16/quote_short",
+   "ref": "רש\"י סוטה מ,ב",
+   "quote": "המוכן תחת כ\"ג שאם יארע בו פסול ישמש תחתיו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rashi_on_Sotah.40b",
+    "url": "https://www.sefaria.org/Rashi_on_Sotah.40b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "רש\"י",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/17/quote_short",
+   "ref": "תוספות בבלי יומא טו,ב",
+   "quote": "ולא קא חשיב להא בהדייהו אלמא ממונה לאו סגן הוא",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_on_Yoma.15b",
+    "url": "https://www.sefaria.org/Tosafot_on_Yoma.15b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "תוספות",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/18/quote_short",
+   "ref": "פירוש המשניות לרמב\"ם תמיד ז,ג",
+   "quote": "וסודרין - הם דגלים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Rambam_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Vilna edition",
+    "parshan": "פירוש המשניות לרמב\"ם",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/19/quote_short",
+   "ref": "ברטנורא תמיד ז,ג",
+   "quote": "להניף כשינסך הכהן. כדי שידעו הלויים וידברו בשיר, וידע בן ארזא ויקיש בצלצל",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Bartenura_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Torat-Emet",
+    "parshan": "ברטנורא",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/20/quote_short",
+   "ref": "פירוש הרא\"ש תמיד לג,ב",
+   "quote": "וכשראו הכהנים שהסגן עומד על הקרן והסודר בידו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Commentary_of_the_Rosh_on_Tamid.33b",
+    "url": "https://www.sefaria.org/Commentary_of_the_Rosh_on_Tamid.33b?lang=he",
+    "version": "Vilna Edition",
+    "parshan": "המפרש (פירוש הרא\"ש) על תמיד",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/21/quote_short",
+   "ref": "רמב\"ם כלי המקדש ד,טז",
+   "quote": "ממנין כהן אחד יהיה לכהן גדול כמו המשנה למלך והוא הנקרא סגן. והוא הנקרא ממנה",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.16",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.16?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ד,טז"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/22/quote_short",
+   "ref": "רמב\"ם כלי המקדש ד,טז",
+   "quote": "ויהיה עומד לימין כהן גדול תמיד וזה כבוד הוא לו. וכל הכהנים מתחת יד הסגן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.16",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.16?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ד,טז"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/23/quote_short",
+   "ref": "רמב\"ם כלי המקדש ד,יז",
+   "quote": "ועוד ממנין קתיקולין להיות לסגן כמו הסגן לכהן גדול. ואין פוחתין משנים",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.17",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.17?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ד,יז"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/24/quote_short",
+   "ref": "רמב\"ם כלי המקדש ד,יט",
+   "quote": "ומשוח מלחמה קודם לסגן. וסגן קודם לקתיקול",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.19",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.4.19?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ד,יט"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/25/quote_short",
+   "ref": "רמב\"ם כלי המקדש ה,יא",
+   "quote": "וכיון שישמע הסגן קול רגליו של כהן גדול שהוא יוצא מגביה לו את הפרכת",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein.5.11?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם כלי המקדש ה,יא"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/26/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ו",
+   "quote": "והסגן עומד על קרן המזבח והסודרין בידו",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.6?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ו"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/27/quote_short",
+   "ref": "רמב\"ם תמידין ומוספין ו,ז",
+   "quote": "שחה המנסך לנסך. מניף הסגן בסודרין",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.7?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם תמידין ומוספין ו,ז"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/28/quote_short",
+   "ref": "רמב\"ם עבודת יום הכיפורים ג,ג",
+   "quote": "אם של שם עלה בימינו הסגן אומר אישי כהן גדול הגבה ימינך",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.3",
+    "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.3.3?lang=he",
+    "version": "Torat Emet 363",
+    "matched_ref": "רמב\"ם עבודת יום הכיפורים ג,ג"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/29/quote_short",
+   "ref": "תוספות יום טוב יומא ג,א",
+   "quote": "והתוספת בפי\"א דמנחות דף ק' דחו זה הפירוש",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Tosafot_Yom_Tov_on_Mishnah_Yoma.3.1",
+    "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma.3.1?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תוספות יום טוב",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/30/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ג",
+   "quote": "לא בימינו ממש, דהרי ההולך לימין רבו הר\"ז בור",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
+   }
+  },
+  {
+   "file": "entries/segan.json",
+   "path": "chain/31/quote_short",
+   "ref": "תפארת ישראל (יכין) תמיד ז,ג",
+   "quote": "אבל כשכהן אחר מנסך, יעמוד כהן הדיוט על הקרן",
+   "result": {
+    "status": "אומת",
+    "sefaria": "Yachin_on_Mishnah_Tamid.7.3",
+    "url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid.7.3?lang=he",
+    "version": "Mishnah, ed. Romm, Vilna 1913",
+    "parshan": "תפארת ישראל",
+    "kind": "פרשן"
    }
   },
   {
