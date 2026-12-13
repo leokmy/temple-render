@@ -1,17 +1,19 @@
 # "מה מנגן עכשיו" – מקרא השיר לתחנת השיר בסיור (סוכן ב, לילה יז, 9.12.2026, T-383).
 # שימוש:  python3 -I tools/tour_shir_legend.py [--out <json>] [--html <index.html של הסיור>] [--clip <mp3 פלט>]
-# קורא את assets/audio/temp_track_v3_report.json (T-1259: v3 – הצלצל ב-173.67, לפי data/decision_t1103.md; shir_layers – כניסות 12 הקולות, קצב 9 הכינורות, פריטות 2 הנבלים)
+# קורא את assets/audio/temp_track_v4_report.json (T-1330: v4 – כמו v3, וההשתחוויה שאחרי כל תקיעת פרק בסטראו; T-1259: מאז v3 הצלצל ב-173.67, לפי data/decision_t1103.md; shir_layers – כניסות 12 הקולות, קצב 9 הכינורות, פריטות 2 הנבלים)
 # ואת data/sound_map_cues.json (S25_tziltzal – הצלצל של בן ארזא; S26_shir; S26_tekiot_prakim), ומשחזר את לוח הזמנים
 # של tools/temp_track.py (shir_ensemble: 12 מדרגות לחן, שער פרקים 0.35 ש׳ לפני התקיעה ועד 0.9 אחריה, נבל בתחילת כל פרק).
 # פלט: גוש shirLegend – ארבע שורות, ולכל חבר בשורה רשימת חלונות [a,b] בשניות מתחילת הקטע (clip_t0).
-# --clip חותך את הקטע מ-assets/audio/temp_track_v3.m4a ל-mp3 (ffmpeg -nostdin) – לצירוף לארטיפקט בלבד, לא למאגר.
+# --clip חותך את הקטע מ-assets/audio/temp_track_v4.m4a ל-mp3 (ffmpeg -nostdin) – לצירוף לארטיפקט בלבד, לא למאגר.
 # מספרי ההרכב – ערכין ב,ג; ב,ה; ב,ו (אומתו, data/lashon_verified.json); הצלצל – תמיד ז,ג. הפסקול זמני – "עיצוב קול".
 import json, os, sys, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(R, p), encoding='utf-8'))
 arg = lambda k: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
 
-TRACK = 'v3'                               # T-1259 (הממציא, תחנה 6): פס הקול שנבנה מחדש ב-T-1203 אחרי הכרעת T-1103
+TRACK = 'v4'                               # T-1330 (הממציא, תחנה 8): v4 – ההשתחוויה בסטראו (T-1299), nisuch_shir_sync N13/N13b = PASS.
+#   קודם: v3 (T-1259, תחנה 6 – פס הקול שנבנה מחדש ב-T-1203 אחרי הכרעת T-1103).
+HISHT_CORR = (-0.3, 0.6)                   # כמו temp_track.HISHT_CORR_MIN/MAX ו-nisuch_shir_sync N13b
 CLIP_T0, CLIP_T1 = 171.0, 184.5          # מלפני הסודרין (173.17) והצלצל (173.67) ועד אחרי סוף השיר (183.47); התקיעה השלישית 180.77–181.67
 MELODY_STEPS = 12                          # len(SHIR_MELODY) ב-temp_track.py
 KINOR_RING, NEVEL_RING = 0.6, 1.0          # כמה זמן נחשב כלי "מנגן" אחרי פריטה (תצוגה בלבד)
@@ -33,6 +35,17 @@ for cid in ('S25_tziltzal', 'S26_shir'):
     assert rows, 'בדוח פס הקול %s אין מדידת תחילת צליל ל-%s' % (TRACK, cid)
     assert all(abs(c['onset'] - cues[cid]['t0']) <= 0.1 and c.get('status') == 'PASS' for c in rows), \
         'פס הקול %s אינו מסונכרן לרמזים: %s נשמע ב-%s והרמז ב-%s' % (TRACK, cid, rows[0]['onset'], cues[cid]['t0'])
+# T-1330 (תחנה 8): "הגיעו לפרק, תקעו, והשתחוו העם" (תמיד ז,ג; רמב"ם תמידין ומוספין ו,ז) – בקטע שהסיור משמיע, אחרי כל תקיעת פרק
+# נשמעת השתחוויה של המון (סטראו; T-1299). פס קול שבו ההשתחוויה חסרה, במונו, או בלי מדידת מתאם (v3 ומטה) – הכלי עוצר.
+_tek = sorted((c for c in cues.values() if 'prakim' in c['id'] and c.get('instrument') == 'חצוצרה'), key=lambda c: c['t0'])
+_hs = {h.get('after'): h for h in rep.get('hishtachavayot', [])}
+for c in _tek:
+    h = _hs.get(c['id'])
+    assert h and h.get('onset') is not None and 0 <= h['onset'] - c['t1'] <= 0.3 and not h.get('in_silence'), \
+        'פס הקול %s: אין השתחוויה בזמנה אחרי %s' % (TRACK, c['id'])
+    cc = h.get('channel_corr')
+    assert cc is not None and HISHT_CORR[0] <= cc <= HISHT_CORR[1], \
+        'פס הקול %s: ההשתחוויה שאחרי %s אינה בסטראו של המון (מתאם %s)' % (TRACK, c['id'], cc)
 assert CLIP_T0 <= cues['S25_sudarin']['t0'] and cues['S25_sudarin']['t1'] <= tz['t0'] < tz['t1'] <= s0 <= shir['t1'] <= CLIP_T1, 'סדר: סודרין ← צלצל ← שיר, בתוך הקטע'
 
 def minus(a, b, gaps):
