@@ -50,6 +50,19 @@ def _pose(co, rigs):
     return p
 
 
+# T-1385 (סוכן א, תחנה 10): הרכנת ראש קלה – "ועיניהם כנגד הארץ כעומד בתפלה" (רמב"ם תפלה ונשיאת כפים יד,ז).
+# כל קודקוד שמעל הצוואר (z > NECK_Z, |x| < HEAD_X – הראש, המגבעת, השיער והזקן) מסתובב סביב ציר רוחבי בצוואר, קדימה (אל ‎-y,
+# כיוון הפנים), ב-HEAD_TILT מעלות; מעבר רך לאורך 0.15 אמה מעל הצוואר. הגובה אינו משתנה למעשה (cos 12° – פחות מ-0.02 אמה).
+NECK_Z, HEAD_X, HEAD_TILT = 2.95, 0.40, 12.0
+NECK = Vector((0.0, 0.02, NECK_Z))
+
+
+def _tilt(co):
+    a = math.radians(HEAD_TILT) * min(1.0, max(0.0, (co.z - NECK_Z) / 0.15))
+    y, z = co.y - NECK.y, co.z - NECK.z
+    return Vector((co.x, NECK.y + y * math.cos(a) - z * math.sin(a), NECK.z + y * math.sin(a) + z * math.cos(a)))
+
+
 def posed_collection(col):
     name = 'kohen_birkat_tmp_' + col.name
     have = bpy.data.collections.get(name)
@@ -63,13 +76,15 @@ def posed_collection(col):
             c.data = o.data.copy()
         c.name = o.name.split('.')[0] + '_birkat'
         out.objects.link(c)
-        if o.type != 'MESH' or not o.name.startswith(ARM_MESHES):
+        if o.type != 'MESH':
             continue
-        mw = o.matrix_world; inv = mw.inverted()
+        mw = o.matrix_world; inv = mw.inverted(); arm = o.name.startswith(ARM_MESHES)
         for v in c.data.vertices:
             w_co = mw @ v.co
-            if _is_arm(w_co):
+            if arm and _is_arm(w_co):
                 v.co = inv @ _pose(w_co, rigs)
+            elif w_co.z > NECK_Z and abs(w_co.x) < HEAD_X:      # T-1385: הרכנת הראש (וכל מה שעליו – מגבעת, שיער, זקן)
+                v.co = inv @ _tilt(w_co)
         c.data.update()
     return out
 

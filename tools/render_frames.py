@@ -34,6 +34,7 @@
 #   שדה רשות "figures" (לילה כג, ברכת כהנים בטריילר v31): דמויות לרינדור השוט הזה בלבד – מופעים זמניים של אוסף קיים במודל
 #   [{"coll": "kohen_omed", "loc": [x, y] או [x, y, z], "rot": 90}, ...] (z חסר – בקרן אל הרצפה; rot במעלות, 90 = פניו מזרחה).
 #   "pose": "birkat" (T-491, לילה כה) – עותק זמני של הדמות בנשיאת כפים, הידיים מעל הראש (tools/birkat_pose.py).
+#   שדה רשות "place" (T-1419, תחנה 10): [{"prefix": קידומת, "delta": [dx,dy,dz]}] – הזזה זמנית של עצמים קיימים לשוט הזה בלבד (כלי הברכה).
 #   המודל אינו משתנה ואינו נשמר; המופעים נמחקים אחרי השוט. רק אוספי דמויות שכבר עברו בדיקה (בגדי כהונה, יחפים, 3.5 אמות).
 #   שדה רשות "masks": ["kohanim"] (T-484, לילה כד; גם "people") – באותה הטלת קרניים של העומק (בלי רינדור נוסף) נשמרת מסכה מן המודל
 #   <name>_kohanim.png (לבן = הקרן הראשונה פוגעת בעצם מאוסף kohen_*; ברזולוציה "mask_w"/"mask_h", ברירת מחדל 640×360, מוגדלת
@@ -404,6 +405,16 @@ for sh in mine:
         e.location = (x, y, z); e.rotation_euler = (0, 0, math.radians(float(fg.get('rot', 90))))
         sc.collection.objects.link(e); temp_figs.append(e)
     if temp_figs: print('figures %s: %d' % (sh['name'], len(temp_figs)), flush=True)
+    # T-1419 (סוכן א, תחנה 10): "place" – הזזה זמנית לשוט הזה בלבד של עצמים קיימים (כלי הברכה שלרגלי הכהנים, כשהדמויות הזמניות
+    # עומדות במקום אחר מן הדמויות שבמודל): [{"prefix": קידומת שם, "delta": [dx, dy, dz]}]. המודל אינו משתנה; המקום חוזר אחרי הרינדור.
+    placed = []
+    for _pl in sh.get('place', []):
+        from mathutils import Matrix as _Mx
+        _po = [o for o in bpy.data.objects if o.name.startswith(_pl['prefix'])]
+        if not _po: raise SystemExit('place: אין עצם בקידומת %r' % _pl['prefix'])
+        for o in _po:
+            placed.append((o, o.matrix_basis.copy())); o.matrix_basis = _Mx.Translation(Vector(_pl['delta'])) @ o.matrix_basis
+    if placed: print('place %s: %d' % (sh['name'], len(placed)), flush=True)
     # T-1042 (סוכן א, לילה מז): "xform" – סיבוב זמני סביב ציר אנכי לשוט הזה בלבד (דלתות נפתחות): רשימה של
     # {"object": שם, "pivot": [x, y] (עולם), "deg": זווית (חיובי = נגד כיוון השעון מלמעלה), "region": [[x0,y0,z0],[x1,y1,z1]] (רשות –
     # רק קודקודים בתוך התיבה, לעצם שמחזיק כמה כנפות)}. עותק זמני של הרשת; המקורית חוזרת אחרי הרינדור (כמו "cut").
@@ -507,6 +518,7 @@ for sh in mine:
         wnt = sc.world.node_tree; bgn = next(n for n in wnt.nodes if n.type == 'BACKGROUND')
         nm, ident = ws_node['src'].split('|'); src = next(o for o in wnt.nodes[nm].outputs if o.identifier == ident)
         wnt.nodes.remove(ws_node); wnt.links.new(src, bgn.inputs['Color'])
+    for o, _mb in placed: o.matrix_basis = _mb
     for e in temp_figs: bpy.data.objects.remove(e, do_unlink=True)
     print('R %s %.1fs' % (sh['name'], time.time() - t), flush=True)
 print('DONE', flush=True)
