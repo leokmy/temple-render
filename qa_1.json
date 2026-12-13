@@ -1,0 +1,21 @@
+[
+ {
+  "file": "K65d_delatot_chatach_milemala.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 110.7,
+  "clipped": 0.0,
+  "crushed": 3.98,
+  "std": 49.4,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 4.0%"
+  ],
+  "ok": true
+ }
+]
