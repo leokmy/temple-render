@@ -186,6 +186,30 @@ def test_tosafot_ritva_ran_are_bavli():
     assert v.verify('דקטנים לעולם מיגלו', 'רש"י נדרים ל,ב', T)['status'] not in ('אומת', 'אומת (כתיב)')   # ר"ן רק כשנזכר במפורש
 
 
+def test_rashi_on_tractate_is_bavli():
+    # T-1467 (תחנה 12): "רש"י <מסכת> <דף קטן>,<עמוד>" – דף ברש"י, לא משנה; רש"י על מקרא ורש"י על משנה מפורשת – כמו קודם
+    assert v.bavli_only('רש"י יומא ו,א') == 'רש"י בבלי יומא ו,א'
+    assert v.bavli_only('רש"י מנחות יא,ב; יב,א') == 'רש"י בבלי מנחות יא,ב; בבלי מנחות יב,א'
+    assert v.bavli_only('רש"י שמות כח,מ') == 'רש"י שמות כח,מ'                      # מקרא – אינו משתנה
+    assert v.bavli_only('רש"י על משנה יומא ג,א') == 'רש"י על משנה יומא ג,א'          # "משנה" מפורש – אינו משתנה
+    assert v.bavli_only('רש"י יומא ו,ג') == 'רש"י יומא ו,ג'                        # "ג" אינו עמוד
+    assert v.bavli_only('רש"י תמיד ג,א') == 'רש"י תמיד ג,א'                        # בבלי תמיד מתחיל בדף כה,ב
+    assert v.bavli_only('רש"י תמיד כח,ב') == 'רש"י בבלי תמיד כח,ב'
+    assert v.bavli_only('במדבר כט,לא (ורש"י כט,יח)') == 'במדבר כט,לא (ורש"י כט,יח)'
+    T = {'Rashi_on_Yoma': {'dafs': {'6a': [['מפרישין כהן גדול מביתו שבעת ימים קודם']], '54a': [['דבבי שכנגד הפתחים פתח אולם והיכל']]}, 'versions': [['V', 'Public Domain']]},
+         'Yoma': {'dafs': {'6a': ['x'], '54a': ['x']}, 'versions': [['W', 'CC-BY-NC']]},
+         'Mishnah_Yoma': {'chapters': {str(i): ['x'] * 8 for i in range(1, 9)}, 'versions': [['X', 'CC0']]},
+         'Bartenura_on_Mishnah_Yoma': {'chapters': {'6': [['מפרישין כהן גדול מביתו שבעת ימים קודם']]}, 'versions': [['V', 'Public Domain']]}}
+    r = v.verify('מפרישין כהן גדול מביתו', 'רש"י יומא ו,א', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Rashi_on_Yoma.6a', r
+    # לא הוקל: לשון שאינה ברש"י בדף הזה אינה מאומתת, גם אם היא בברטנורא למשנה ו,א
+    T2 = dict(T, Rashi_on_Yoma={'dafs': {'6a': [['דבר אחר לגמרי שאינו הציטוט']]}, 'versions': [['V', 'Public Domain']]})
+    assert v.verify('מפרישין כהן גדול מביתו', 'רש"י יומא ו,א', T2)['status'] != 'אומת'
+    # דף גדול ממספר הפרקים – כמו קודם
+    r = v.verify('שכנגד הפתחים פתח אולם והיכל', 'רש"י יומא נד,א', T)
+    assert r['status'] == 'אומת' and r['sefaria'] == 'Rashi_on_Yoma.54a', r
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):
