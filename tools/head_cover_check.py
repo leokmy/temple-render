@@ -9,6 +9,14 @@
 #     ד' אמות בגילוי הראש"); מקורו בקידושין לא,א ("רב הונא בריה דרב יהושע") – אומת מול data/texts (הבודק ההלכתי, תחנה 9, T-1408).
 #   ההחלטה עצמה (שכל דמות, גם ישראל ולוי, תהיה מכוסת ראש) היא של מיכאל; הכלי אינו טוען דבר על צורת הכיסוי או על צבעו.
 #
+# T-1409 (הממציא, תחנה 10, 13.12.2026) – זיהוי הדמויות הוחלף (המדידה: data/head_cover_check_station10.md):
+#   - כתם ראש נמצא גם כ"כתם כהה מסביבתו" (black-hat), כך שנמצאים ראשים מעל בגד לבן שבצל ובשורה צפופה;
+#   - מתחת לכתם נדרש בגד בהיר וחסר צבע **בצורת כתפיים** – תחום משני צדיו, 1.3–4.6 רוחבי ראש (שדה figure: 'כתפיים' / 'שורה');
+#     כתם שמתחתיו משטח לבן שאינו תחום (אבן, רצפה, גוף בתקריב) נשאר ברשימה כ-'חלש' ופסקו לעולם אינו "חשד";
+#   - כתם רווי צבע (זהב, עץ) או כהה ואחיד לגמרי (צל) אינו "חשד"; ראש מאושר שמעליו קיר בהיר **חלק** – "חשד" (קודם: "לא ברור");
+#   - כיסוי בהיר שנבדל מן הרקע שבצדדיו נחשב כיסוי גם כשהרקע בהיר. כיסוי שאינו בהיר (כיפה חומה/כהה) – עדיין "חשד" (T-1441).
+#   הסעיפים 1–4 שלהלן מתארים את T-1404; מה שהשתנה – כאן.
+#
 # מה הכלי עושה:
 #   1. מוצא "ראשים": כתם קטן בגוון עור או כהה (פנים, שיער, עורף) שמתחתיו כתפיים בבגד לבן/בהיר. כלומר רק דמויות בלבוש לבן
 #      (כהנים, ורוב דמויות המודל). דמות בבגד צבעוני אינה נמצאת כלל – לה צריך תיבת ראש ידנית (--boxes).
@@ -54,6 +62,24 @@ CROWN = 0.45            # החלק העליון של תיבת הראש שבו מ
 COVER_MIN = 0.3         # שיעור לבן (מעבר לרקע) בחלק העליון → "מכוסה"
 HEAD_MIN = 0.15         # בתיבה ידנית: שיעור עור/כהה (מעבר לרקע) → "יש ראש"
 BG_WHITE_MAX = 0.6      # רקע שיותר מזה ממנו לבן → "לא ברור"
+# T-1409 (תחנה 10): זיהוי דמויות
+BH_SCALES = (0.014, 0.022, 0.035, 0.055, 0.09, 0.14)   # קני המידה של חיפוש "כתם כהה מסביבתו" (גובה ראש כשבר מגובה הפריים)
+BH_MIN = 22             # כמה הכתם כהה מסביבתו (L של Lab, 0–255)
+ROUND_TOP = 0.85        # רוחב 15% השורות העליונות של הכתם, חלקי רוחבו המרבי – מעל זה הקצה העליון ישר ולא ראש
+RECT_FILL = 0.93        # כתם שממלא יותר מזה מתיבתו – מלבן (פתח, חלון), לא ראש
+GARMENT_TOL = (22, 9)   # סטייה מותרת מצבע הבגד: בהירות, וכל אחד מערוצי הצבע
+SHOULDER_W = (1.3, 4.6) # רוחב הבגד בשורות הכתפיים, ברוחבי ראש
+UNBOUNDED_MAX = 0.5     # שיעור שורות הכתפיים שבהן הבגד אינו תחום – מעל זה אין "כתפיים"
+ROW_UNBOUNDED_MAX = 0.75   # כנ"ל, לראש שעומד בשורת ראשים מאושרים
+CONTRAST_MIN = 25       # הבדל מזערי בין צבע הראש לצבע הבגד (סכום הפרשי Lab)
+LIGHTER_MIN = 15        # הבגד בהיר מן הראש לפחות בזה (L)
+CLOTH_CHROMA_MAX = 22   # הבגד חסר צבע: |a|+|b| של Lab – אבן צהבהבה, זהב ועץ נדחים
+COVER_DIST = 12.0       # כיסוי בהיר שנבדל מן הרקע שבשני צדדיו (סכום הפרשי Lab) – גם כשהרקע בהיר
+HEAD_CHROMA_MAX = 42    # כתם "ראש" שרוויית צבעו (|a|+|b|) מעל זה – זהב או עץ, לא שיער ולא עור
+HEAD_SD_MIN = 8.0       # כתם כהה (L < HEAD_FLAT_L) שסטיית הבהירות שבו קטנה מזה – צל אחיד, לא ראש
+HEAD_FLAT_L = 90
+FLAT_GRAD = 5.0         # רקע "חלק" מעל הראש: אחוזון 95 של שיפוע הבהירות קטן מזה
+FLAT_DIFF = 8.0         # ...והבהירות שמעל הראש שווה לזו שבצדדיו עד כדי זה
 
 COVERED, SUSPECT, UNCLEAR = 'מכוסה', 'חשד', 'לא ברור'
 
@@ -68,21 +94,118 @@ def masks(bgr):
     return white, skin, dark
 
 
-def find_heads(white, skin, dark):
-    """מועמדים לראש: כתם קטן בגוון עור או כהה (פנים / שיער / עורף) שמתחתיו כתפיים בבגד לבן.
-    מחזיר תיבות ראש (x0, y0, x1, y1) – הכתם, מורחב כלפי מעלה ב-HEAD_UP מגובהו (מקום הכיסוי)."""
+def _iou_min(a, b):
+    """שטח החיתוך חלקי שטח התיבה הקטנה – לאיחוד מועמדים כפולים."""
+    i = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+    return i / float(min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])) + 1e-9)
+
+
+def head_blobs(bgr, white, skin, dark):
+    """T-1409: כתמי ראש (x0, y0, x1, y1) משני מקורות – (א) כמו ב-T-1404: כתם עור/כהה שאינו לבן; (ב) כתם **כהה מסביבתו**
+    (black-hat על הבהירות, בכמה קני מידה) בגוון עור/כהה – כך נמצא ראש גם כשהבגד שמתחתיו בצל, וכשצללים שבין הדמויות מחברים
+    את הראשים לכתם אחד. מלבן מלא (פתח, חלון – קצוות ישרים) נדחה ב-RECT_FILL."""
     H, W = white.shape
+    L = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)[..., 0]
     k = max(1, int(round(H / 540)))
-    hm = cv2.morphologyEx(((skin | dark) & ~white).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2 * k + 1, 2 * k + 1), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(hm, 8)
     out = []
-    for i in range(1, n):
-        x, y, w, h, area = (int(t) for t in st[i])
-        if not (MIN_HEAD * H <= h <= MAX_HEAD * H) or w < 3: continue
-        if not (HEAD_ASPECT[0] <= w / h <= HEAD_ASPECT[1]) or area / (w * h) < HEAD_FILL: continue
-        sh = frac(white, (int(x - 0.6 * w), y + h, int(x + 1.6 * w), int(y + h + max(2, h))))      # הכתפיים
-        if sh is None or sh < SHOULDERS_MIN: continue
-        out.append((int(round(x - 0.1 * w)), int(round(y - HEAD_UP * h)), int(round(x + 1.1 * w)), y + h))
+
+    def take(m, hmin, hmax, strict_rect):
+        n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+        for i in range(1, n):
+            x, y, w, h, area = (int(t) for t in st[i])
+            if not (hmin <= h <= hmax) or w < 3: continue
+            if not (HEAD_ASPECT[0] <= w / h <= HEAD_ASPECT[1]) or area / (w * h) < HEAD_FILL: continue
+            if strict_rect and h >= 12 * k and area / (w * h) > RECT_FILL: continue
+            if strict_rect and h >= 10:       # ראש מעוגל למעלה; צל, פתח ואבן – קצה עליון ישר
+                rows = (lab[y:y + h, x:x + w] == i).sum(axis=1)
+                if rows[:max(1, int(round(0.15 * h)))].mean() > ROUND_TOP * rows.max(): continue
+            b = (x, y, x + w, y + h)
+            if any(_iou_min(b, c) > 0.3 for c in out): continue
+            out.append(b)
+
+    take(cv2.morphologyEx(((skin | dark) & ~white).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2 * k + 1, 2 * k + 1), np.uint8)),
+         MIN_HEAD * H, MAX_HEAD * H, False)
+    hc = skin | dark
+    for s in BH_SCALES:
+        d = max(5, int(round(s * H)))
+        q = int(2.2 * d) | 1
+        bh = cv2.morphologyEx(L, cv2.MORPH_BLACKHAT, np.ones((q, q), np.uint8))
+        o = max(3, (d // 2) | 1)
+        m = cv2.morphologyEx(((bh > BH_MIN) & hc).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (o, o)))
+        take(m, max(MIN_HEAD * H, 0.6 * d), min(MAX_HEAD * H, 1.8 * d), True)
+    return out
+
+
+def shoulders(lab, box):
+    """T-1409: האם מתחת לכתם יש "בגד בצורת כתפיים" – כתם בצבע אחיד (כצבע הטלאי שמתחת לראש), שרוחבו בשורות הכתפיים
+    SHOULDER_W[0]–SHOULDER_W[1] מרוחב הראש והוא **תחום משני צדיו**. קיר אבן, רצפה או גוף בתקריב ממשיכים הלאה ואינם תחומים.
+    מחזיר dict: width (ברוחבי ראש), unbounded (שיעור השורות שבהן הבגד מגיע לקצה חלון החיפוש), contrast (ראש מול בגד), או None."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    H, W = lab.shape[:2]
+    py0, py1 = y1 + max(1, int(0.25 * h)), y1 + max(3, int(0.9 * h))
+    if py1 >= H or w < 3: return None
+    q = max(0, w // 4)
+    g = np.median(lab[py0:py1, x0 + q:x1 - q + 1].reshape(-1, 3).astype(float), axis=0)
+    hd = np.median(lab[y0:y1, x0 + q:x1 - q + 1].reshape(-1, 3).astype(float), axis=0)
+    wx0, wx1 = max(0, x0 - 3 * w), min(W, x1 + 3 * w)
+    cx = (x0 + x1) // 2 - wx0
+    ws, unb = [], 0
+    for yy in range(y1 + max(1, int(0.5 * h)), min(H, y1 + max(3, int(1.3 * h)))):
+        row = lab[yy, wx0:wx1].astype(float)
+        sim = (np.abs(row[:, 0] - g[0]) < GARMENT_TOL[0]) & (np.abs(row[:, 1] - g[1]) < GARMENT_TOL[1]) & (np.abs(row[:, 2] - g[2]) < GARMENT_TOL[1])
+        if not sim[cx]: ws.append(0); continue
+        gaps = np.flatnonzero(~sim)
+        lft = gaps[gaps < cx]; rgt = gaps[gaps > cx]
+        l = int(lft[-1]) + 1 if len(lft) else 0
+        r = int(rgt[0]) - 1 if len(rgt) else len(sim) - 1
+        if l == 0 or r == len(sim) - 1: unb += 1
+        ws.append(r - l + 1)
+    if not ws: return None
+    return {'width': float(np.median(ws)) / w, 'unbounded': unb / float(len(ws)), 'contrast': float(np.abs(g - hd).sum()),
+            'lighter': float(g[0] - hd[0]), 'chroma': float(abs(g[1] - 128) + abs(g[2] - 128))}
+
+
+def find_heads(white, skin, dark, bgr=None):
+    """מועמדים לראש: כתם ראש (head_blobs) שמתחתיו בגד בצורת כתפיים (shoulders). מחזיר רשימת (תיבה, חוזק):
+    'כתפיים' – נמצאו כתפיים תחומות; 'שורה' – הבגד אינו תחום לגמרי אבל יש לפחות שני ראשים מאושרים באותו גובה ובאותו גודל
+    (שורת אנשים כתף אל כתף); 'חלש' – רק התנאי הישן של T-1404 (לבן מתחת לכתם) בלי צורת כתפיים: הפסק שלו לעולם אינו "חשד".
+    תיבת הראש – הכתם, מורחב כלפי מעלה ב-HEAD_UP מגובהו (מקום הכיסוי). bgr=None – ההתנהגות הישנה (לבן מתחת לכתם בלבד)."""
+    H, W = white.shape
+    ext = lambda b: (int(round(b[0] - 0.1 * (b[2] - b[0]))), int(round(b[1] - HEAD_UP * (b[3] - b[1]))), int(round(b[2] + 0.1 * (b[2] - b[0]))), b[3])
+    old_sh = lambda b: frac(white, (int(b[0] - 0.6 * (b[2] - b[0])), b[3], int(b[2] + 0.6 * (b[2] - b[0])), int(b[3] + max(2, b[3] - b[1]))))
+    if bgr is None:
+        k = max(1, int(round(H / 540)))
+        hm = cv2.morphologyEx(((skin | dark) & ~white).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2 * k + 1, 2 * k + 1), np.uint8))
+        n, lab_, st, _ = cv2.connectedComponentsWithStats(hm, 8)
+        out = []
+        for i in range(1, n):
+            x, y, w, h, area = (int(t) for t in st[i])
+            if not (MIN_HEAD * H <= h <= MAX_HEAD * H) or w < 3: continue
+            if not (HEAD_ASPECT[0] <= w / h <= HEAD_ASPECT[1]) or area / (w * h) < HEAD_FILL: continue
+            sh = old_sh((x, y, x + w, y + h))
+            if sh is None or sh < SHOULDERS_MIN: continue
+            out.append((ext((x, y, x + w, y + h)), 'חלש'))
+        return sorted(out)
+    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
+    cand = [(b, shoulders(lab, b)) for b in head_blobs(bgr, white, skin, dark)]
+    strong, rest = [], []
+    cloth = lambda s: s['lighter'] >= LIGHTER_MIN and s['chroma'] <= CLOTH_CHROMA_MAX     # בד בהיר מן הראש ובלי צבע (לבן, גם בצל)
+    for b, s in cand:
+        if s and cloth(s) and s['contrast'] >= CONTRAST_MIN and SHOULDER_W[0] <= s['width'] <= SHOULDER_W[1] and s['unbounded'] < UNBOUNDED_MAX:
+            strong.append(b)
+        else: rest.append((b, s))
+    out = [(ext(b), 'כתפיים') for b in strong]
+    for b, s in rest:
+        h = b[3] - b[1]
+        row = [c for c in strong if abs(c[1] - b[1]) <= 1.2 * h and 0.65 <= (c[3] - c[1]) / float(h) <= 1.55 and abs(c[0] - b[0]) <= 12 * (b[2] - b[0])]
+        if s and cloth(s) and s['contrast'] >= CONTRAST_MIN and s['width'] >= SHOULDER_W[0] and s['unbounded'] < ROW_UNBOUNDED_MAX and len(row) >= 2:
+            out.append((ext(b), 'שורה'))
+        else:
+            sh = old_sh(b)
+            if sh is not None and sh >= SHOULDERS_MIN and (s is None or s['unbounded'] >= UNBOUNDED_MAX or s['width'] > SHOULDER_W[1]) \
+                    and (s is None or s['contrast'] >= CONTRAST_MIN):
+                out.append((ext(b), 'חלש'))
     return sorted(out)
 
 
@@ -94,8 +217,29 @@ def frac(mask, box):
     return float(mask[y0:y1, x0:x1].mean())
 
 
-def judge_head(white, skin, dark, box, known_head=False):
-    """פסק לתיבת ראש אחת: dict עם verdict ועם השיעורים שעליהם הוא נשען."""
+def flat_above(L, box):
+    """T-1409: האם מעל הראש רקע חלק ורציף (אין שם שום עצם – גם לא כיסוי לבן על קיר לבן, שיש לו קו מתאר וצל).
+    מחזיר (שיפוע – אחוזון 95, הפרש הבהירות בין מה שמעל הראש לבין צדדיו)."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    H, W = L.shape
+    ya, yb = max(0, y0), max(0, y0) + max(2, int(round(0.9 * CROWN * h)))
+    xa, xb = max(0, x0 - w // 2), min(W, x1 + w // 2)
+    reg = L[ya:yb, xa:xb].astype(np.float32)
+    if reg.shape[0] < 2 or reg.shape[1] < 4: return None
+    gx, gy = np.abs(np.diff(reg, axis=1)), np.abs(np.diff(reg, axis=0))
+    grad = max(float(np.percentile(gx, 95)), float(np.percentile(gy, 95)))
+    yc = ya + (yb - ya) // 2          # החצי התחתון – צמוד לראש, שם היה הכיסוי אילו היה
+    mid = L[yc:yb, max(0, x0 + w // 5):min(W, x1 - w // 5)].astype(np.float32)
+    side = np.concatenate([L[yc:yb, xa:max(xa + 1, x0)].ravel(), L[yc:yb, min(xb - 1, x1):xb].ravel()]).astype(np.float32)
+    if not mid.size or not side.size: return None
+    return grad, abs(float(mid.mean()) - float(side.mean()))
+
+
+def judge_head(white, skin, dark, box, known_head=False, strength=None, L=None, lab=None):
+    """פסק לתיבת ראש אחת: dict עם verdict ועם השיעורים שעליהם הוא נשען.
+    strength (T-1409): 'כתפיים'/'שורה' – דמות מאושרת: על רקע לבן **חלק** מעל הראש הפסק "חשד" (אין שם כיסוי);
+    'חלש' – לא נראו כתפיים: "חשד" מוחלף ב"לא ברור"."""
     x0, y0, x1, y1 = box
     w, h = x1 - x0, y1 - y0
     H, W = white.shape
@@ -114,7 +258,26 @@ def judge_head(white, skin, dark, box, known_head=False):
     cover = max(0.0, cw - bw)
     head = max(0.0, frac(skin, box) - bs) + max(0.0, frac(dark, box) - bd)
     r.update(cover_white=round(cover, 3), head_skin_or_dark=round(head, 3), bg_white=round(bw, 3), bg_skin=round(bs, 3))
-    if bw > BG_WHITE_MAX:
+    rel = None
+    if lab is not None and strength in ('כתפיים', 'שורה'):
+        med = lambda b: (np.median(lab[max(0, b[1]):b[3], max(0, b[0]):b[2]].reshape(-1, 3).astype(float), axis=0)
+                         if b[3] > max(0, b[1]) and b[2] > max(0, b[0]) and b[0] < W else None)
+        q = w // 5
+        c = med((x0 + q, crown[1], x1 - q, crown[3]))
+        hd = med((x0 + q, y0 + int(0.6 * h), x1 - q, y1))
+        sd = [m for m in (med((x0 - w, crown[1], x0 - max(1, w // 4), crown[3])), med((x1 + max(1, w // 4), crown[1], x1 + w, crown[3]))) if m is not None]
+        if c is not None and hd is not None and sd:
+            rel = min(float(np.abs(c - m).sum()) for m in sd)
+            bright = c[0] - hd[0] >= LIGHTER_MIN and abs(c[1] - 128) + abs(c[2] - 128) <= CLOTH_CHROMA_MAX
+            r['cover_vs_bg'] = round(rel, 1)
+            if not (bright and rel >= COVER_DIST): rel = None
+    fl = flat_above(L, box) if (L is not None and strength in ('כתפיים', 'שורה')) else None
+    if fl: r.update(above_grad=round(fl[0], 1), above_diff=round(fl[1], 1))
+    if rel is not None and cover < COVER_MIN:
+        r.update(verdict=COVERED, why='ראש, ומעליו כיסוי בהיר שנבדל מן הרקע שבצדדיו')
+    elif bw > BG_WHITE_MAX and fl and fl[0] < FLAT_GRAD and fl[1] < FLAT_DIFF:
+        r.update(verdict=SUSPECT, why='ראש מעל כתפיים, ומעליו רקע בהיר חלק – אין שם כיסוי; להביט בעין')
+    elif bw > BG_WHITE_MAX:
         r.update(verdict=UNCLEAR, why='הרקע שמאחורי הראש לבן – אי אפשר להבחין בכיסוי בהיר')
     elif not known_head and head < HEAD_MIN:
         r.update(verdict=UNCLEAR, why='לא נמצא ראש (עור/שיער) בתיבה')
@@ -122,6 +285,20 @@ def judge_head(white, skin, dark, box, known_head=False):
         r.update(verdict=COVERED, why='ראש, וכיסוי בהיר בחלקו העליון')
     else:
         r.update(verdict=SUSPECT, why='נמצא ראש (עור/שיער) בלי כיסוי בהיר מעליו – להביט בעין')
+    if strength == 'חלש' and r['verdict'] == SUSPECT:
+        r.update(verdict=UNCLEAR, why='כתם כהה מעל לבן, בלי צורת כתפיים תחומה – כנראה אינו ראש (צל, יד, אבן)')
+    if lab is not None and strength in ('כתפיים', 'שורה') and r['verdict'] == SUSPECT:
+        # הכתם עצמו (בלי ההרחבה כלפי מעלה): זהב/עץ רווי, או כתם כהה אחיד לגמרי (צל) – אינם ראש
+        yb, q = y0 + int(round(h * HEAD_UP / (1 + HEAD_UP))), w // 4
+        reg = lab[max(0, yb):y1, x0 + q:x1 - q].reshape(-1, 3).astype(float)
+        if len(reg):
+            m = np.median(reg, axis=0); chroma = abs(m[1] - 128) + abs(m[2] - 128); sd = float(reg[:, 0].std())
+            r.update(blob_L=round(float(m[0])), blob_chroma=round(float(chroma)), blob_sd=round(sd, 1))
+            if chroma > HEAD_CHROMA_MAX:
+                r.update(verdict=UNCLEAR, why='הכתם רווי צבע (זהב, עץ) – כנראה אינו ראש')
+            elif sd < HEAD_SD_MIN and m[0] < HEAD_FLAT_L:
+                r.update(verdict=UNCLEAR, why='כתם כהה אחיד (צל) – כנראה אינו ראש')
+    if strength: r['figure'] = strength
     return r
 
 
@@ -135,8 +312,9 @@ def check_image(bgr, manual=None):
             box = (int(round(b[0] * W)), int(round(b[1] * H)), int(round(b[2] * W)), int(round(b[3] * H)))
             r = judge_head(white, skin, dark, box); r['source'] = 'boxes'; heads.append(r)
     else:
-        for box in find_heads(white, skin, dark):
-            r = judge_head(white, skin, dark, box, known_head=True); r['source'] = 'auto'; heads.append(r)
+        lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB); L = lab[..., 0]
+        for box, strength in find_heads(white, skin, dark, bgr):
+            r = judge_head(white, skin, dark, box, known_head=True, strength=strength, L=L, lab=lab); r['source'] = 'auto'; heads.append(r)
     return heads
 
 

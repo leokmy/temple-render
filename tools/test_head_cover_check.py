@@ -78,4 +78,34 @@ try:
     case('אותו שם בשתי תיקיות – שני מפתחות בדוח', len(json.load(open(js, encoding='utf-8'))['images']), 3)
 finally:
     shutil.rmtree(T, ignore_errors=True)
+
+# ---- T-1409 (תחנה 10): זיהוי דמויות – כתפיים תחומות, דחיית אבן/צל/זהב, ראש גלוי על קיר לבן חלק ----
+WALL, SHADE_ROBE, GOLD = (240, 240, 240), (100, 100, 100), (40, 150, 215)
+
+
+def scene2(bg, robe, head=HAIR, robe_w=22, cap=None, size=(360, 640), cx=300):
+    """דמות אחת: בגד מלבני ברוחב 2*robe_w, ראש אליפטי (מעוגל למעלה), ורשות – כיסוי אליפטי מעליו."""
+    img = np.zeros((size[0], size[1], 3), np.uint8); img[:] = bg
+    cv2.rectangle(img, (cx - robe_w, 150), (cx + robe_w, 320), robe, -1)
+    cv2.ellipse(img, (cx, 136), (10, 14), 0, 0, 360, head, -1)
+    if cap is not None: cv2.ellipse(img, (cx, 124), (11, 8), 0, 180, 360, cap, -1)
+    return img
+
+
+R = lambda img: [(r['verdict'], r.get('figure')) for r in HC.check_image(img)]
+case('T-1409: בגד בצל (אפור, לא "לבן") – הדמות נמצאת, ראש גלוי → חשד', R(scene2(STONE, SHADE_ROBE)), [(HC.SUSPECT, 'כתפיים')])
+case('T-1409: ראש גלוי לפני קיר לבן חלק, בגד תחום → חשד (לא "לא ברור")', R(scene2(WALL, (205, 208, 210))), [(HC.SUSPECT, 'כתפיים')])
+case('T-1409: כיסוי לבן על קיר לבן – אינו "חשד"', HC.SUSPECT in [v for v, _ in R(scene2(WALL, (205, 208, 210), cap=(222, 222, 222)))], False)
+case('T-1409: כתם כהה מעל משטח לבן רחב (אבן, לא כתפיים) – אינו "חשד"', R(scene2(STONE, ROBE, robe_w=200)), [(HC.UNCLEAR, 'חלש')])
+case('T-1409: כתם זהב רווי מעל לבן תחום – אינו "חשד"', HC.SUSPECT in [v for v, _ in R(scene2(STONE, ROBE, head=GOLD))], False)
+case('T-1409: כתם כהה אחיד בלי בגד מתחתיו (צל על אבן) – לא נמצא ראש', R(scene2(STONE, STONE)), [])
+row = scene2(STONE, ROBE, cx=100)
+for c in (200, 300, 400): cv2.rectangle(row, (c - 22, 150), (c + 22, 320), ROBE, -1); cv2.ellipse(row, (c, 136), (10, 14), 0, 0, 360, HAIR, -1)
+case('T-1409: שורת ארבעה ראשים גלויים – כולם חשד', [v for v, _ in R(row)], [HC.SUSPECT] * 4)
+lab2 = cv2.cvtColor(scene2(STONE, ROBE), cv2.COLOR_BGR2LAB)
+sh = HC.shoulders(lab2, (290, 122, 311, 151))
+case('shoulders: בגד תחום, רוחב כ-2 ראשים', (sh['unbounded'], 1.8 <= sh['width'] <= 2.4, sh['lighter'] > 100), (0.0, True, True))
+sh = HC.shoulders(cv2.cvtColor(scene2(STONE, ROBE, robe_w=200), cv2.COLOR_BGR2LAB), (290, 122, 311, 151))
+case('shoulders: משטח רחב – אינו תחום', sh['unbounded'], 1.0)
+case('find_heads בלי bgr – ההתנהגות הישנה (תאימות)', [s_ for _, s_ in HC.find_heads(*HC.masks(scene([(200, 'bare')])))], ['חלש'])
 print('%d/%d' % (OK, OK + FAIL)); sys.exit(1 if FAIL else 0)
