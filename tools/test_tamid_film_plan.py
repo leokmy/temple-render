@@ -115,6 +115,18 @@ if not heich or any(s.get('exposure') != -2.0 or 'scene_time' in s for s in heic
 n += 1
 if T.main(['--check', os.path.join(ROOT, 'shots', 't266_tamid_animatic_v38.json')]) != 0: fails.append('--check על t266 נכשל')
 
+# T-1463 (סוכן ג, תחנה 14): כרטיס ברכת הכהנים – מראי המקום אינם מקוצצים לשלושה (רמב"ם תפלה ונשיאת כפים יד,י ויומא לט,ב נשארים);
+# שאר התחנות – עדיין עד שלושה
+n += 1
+_bk = next(s for s in PATH['stations'] if s['key'] == 'birkat_kohanim')['src']
+_got = T.short_srcs(_bk, key='birkat_kohanim')
+if len(_bk) < 5 or len(_got) != len(_bk) or not any('יד,י' in x for x in _got) or not any('יומא לט,ב' in x for x in _got):
+    fails.append('T-1463: מראי המקום של ברכת הכהנים קוצצו (%d מתוך %d)' % (len(_got), len(_bk)))
+if len(T.short_srcs(_bk)) != 3 or len(T.short_srcs(_bk, key='shir')) != 3: fails.append('T-1463: תחנה רגילה צריכה עד שלושה מראי מקום')
+n += 1
+_tl = next(s for s in TL['stations'] if s['key'] == 'birkat_kohanim')['src']
+if _tl != _bk: fails.append('T-1463: avoda_timeline.json אינו מחזיק את מראי המקום של avoda_path לתחנת ברכת הכהנים')
+
 for f in fails: print('FAIL', f)
 print('OK %d/%d' % (n - len(fails), n) if not fails else '%d כשלים מתוך %d' % (len(fails), n))
 sys.exit(1 if fails else 0)

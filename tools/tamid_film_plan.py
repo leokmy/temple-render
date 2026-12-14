@@ -148,7 +148,15 @@ def scene_time_for(minute, predawn):
     return 'morning'
 
 
-def short_srcs(src, k=3):
+# T-1463 (סוכן ג, תחנה 14): תחנות שמראי המקום שלהן אינם מקוצצים לשלושה – בברכת הכהנים שני האחרונים (רמב"ם תפלה ונשיאת כפים יד,י;
+# יומא לט,ב – T-1451) הם מראי המקום לדעה שפסקו מלברך בשם המפורש משמת שמעון הצדיק, ואסור שייעלמו מן הכרטיס בחילול הבא.
+REFS_FULL = {'birkat_kohanim'}
+CARD_REFS_NOTE = {'birkat_kohanim': 'T-1451 (תחנה 11, סוכן ג; הבודק ההלכתי, תחנה 10): נוספו מראי המקום לדעת הרמב"ם שפסקו מלברך בשם המפורש משמת שמעון הצדיק '
+                                     '(תפלה ונשיאת כפים יד,י; יומא לט,ב). card.line והקריינות לא שונו – ממתין להכרעת מיכאל.'}
+
+
+def short_srcs(src, k=3, key=None):
+    if key in REFS_FULL: k = None
     out = []
     for s in src:
         s = re.sub(r'\s*\((?:מספר ההלכה|לשון)[^)]*\)', '', s).strip()
@@ -484,7 +492,7 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
             st['film_start'] = round(st['film_start'] + carve, 2); carve = 0.0
         if not st['show']:
             txt = TEXT_CARDS.get(st['key'], st['title'])
-            ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src']), image=None,
+            ov = dict(station_n=st['n'], station_key=st['key'], title=st['title'], text=txt, refs=short_srcs(st['src'], key=st['key']), image=None,
                       lashon=TEXT_CARD_LASHON.get(st['key']) or lashon_of(st['src']))
             overlays.append(ov); pending.append(ov); continue
         stime = scene_time_for(st['start_min'], predawn)
@@ -525,10 +533,11 @@ def build(TL, PATH, BASE, REUSE, geo, predawn, prefix='TF'):
             row = dict(shot=s0['name'], station_n=st['n'], station_key=st['key'], title=st['title'], phase=st['phase'],
                        start=round(t0, 2), end=round(t1, 2), dur=round(t1 - t0, 2), minute=[st['start_min'], st['end_min']],
                        scene_time=s0.get('scene_time', 'interior'), lens=s0.get('lens'), origin=how,
-                       card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src']),
+                       card=dict(title='%d. %s' % (st['n'], st['title']), refs=short_srcs(st['src'], key=st['key']),
                                  line=clip_words(CARVE[st['key']]['line'] if st['key'] in CARVE else said), entry=entry, entry_title=etitle,
                                  lashon=lashon_of(st['src'], 'תיאור במילים שלנו')),
                        narration_draft=said, figure=p.get('figure'))
+            if st['key'] in CARD_REFS_NOTE: row['card']['refs_note'] = CARD_REFS_NOTE[st['key']]
             if pnote: row['production_note'] = pnote
             if verified is not None: row['verified'] = verified
             if pending and s0['name'].endswith('_a'):

@@ -83,9 +83,17 @@ BOOKS = ['Mishnah_Middot', 'Mishnah_Tamid', 'Mishnah_Yoma', 'Mishnah_Zevachim', 
          # T-1429 / T-1433 (סוכן ג, תחנה 11): משנה נדרים (ג,ח – "נדרים ג,ח" כמשנה), משנה סנהדרין (י,א – ההוגה את השם באותיותיו).
          # לחם משנה על כלי המקדש – אינו בספריא (13.12.2026: "Could not find title"; בקישורי כלי המקדש ח אין Lechem Mishneh –
          # יש כסף משנה, משנה למלך, מהר"י קורקוס ורדב"ז, השגות הראב"ד, קרית ספר, הר המוריה, מעשה רוקח) – ולכן אינו ברשימה
-         'Mishnah_Nedarim', 'Mishnah_Sanhedrin']
+         'Mishnah_Nedarim', 'Mishnah_Sanhedrin',
+         # סוכן ג, תחנה 14: השגות הראב"ד על בית הבחירה (ד,ה – "שלא היה שם כותל לאולם כלל"; חזית האולם) – ToratEmet, נחלת הכלל;
+         # מלאכת שלמה על מידות ותמיד (ד,ב – "שער הגדול נקרא פתחו של היכל"; ג,ז; תמיד ג,ז; ז,ב) – משניות דפוס ראם וילנא 1913, נחלת הכלל.
+         # בספריא השם "Melekhet Shelomoh"; הקובץ במאגר בשם Melekhet_Shlomo_on_* (כך verify_quote מחפש אותו)
+         'Hasagot_HaRaavad_on_Mishneh_Torah,_The_Chosen_Temple', 'Melekhet_Shlomo_on_Mishnah_Middot', 'Melekhet_Shlomo_on_Mishnah_Tamid']
 # T-481: שם הקובץ במאגר ← שמות אפשריים בספריא (השם "Entering the Sanctuary" אינו קיים בספריא, ולכן יצא קובץ ריק)
-ALIAS = {'Mishneh_Torah,_Sotah': ['Mishneh_Torah,_Woman_Suspected_of_Infidelity', 'Mishneh_Torah,_Sotah'],   # T-1315 (תחנה 8)
+ALIAS = {'Hasagot_HaRaavad_on_Mishneh_Torah,_The_Chosen_Temple': ['Hasagot_HaRaavad_on_Mishneh_Torah,_The_Chosen_Temple',
+                                                                   "Hasagot_HaRa'avad_on_Mishneh_Torah,_The_Chosen_Temple"],   # תחנה 14
+         'Melekhet_Shlomo_on_Mishnah_Middot': ['Melekhet_Shelomoh_on_Mishnah_Middot', 'Melekhet_Shlomo_on_Mishnah_Middot'],
+         'Melekhet_Shlomo_on_Mishnah_Tamid': ['Melekhet_Shelomoh_on_Mishnah_Tamid', 'Melekhet_Shlomo_on_Mishnah_Tamid'],
+         'Mishneh_Torah,_Sotah': ['Mishneh_Torah,_Woman_Suspected_of_Infidelity', 'Mishneh_Torah,_Sotah'],   # T-1315 (תחנה 8)
          'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing': ['Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing',
                                                                            'Kesef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing'],
          'Kesef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar': ['Kessef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar',
@@ -175,6 +183,8 @@ TALMUD = ['Yoma', 'Tamid', 'Zevachim', 'Menachot', 'Arakhin', 'Sukkah', 'Megilla
 TALIAS = {'Commentary_of_the_Rosh_on_Tamid': ['Commentary_of_the_Rosh_on_Tamid', 'Rashi_on_Tamid']}
 TLINK = {'Commentary_of_the_Rosh_on_Tamid': (['Tamid.28b', 'Tamid.26a', 'Tamid.29a'], ['Rashi', 'רש"י', 'Commentary', 'פירוש', 'מפרש', 'Rosh'])}
 START = {'Tamid': 25, 'Meilah': 15, 'Commentary_of_the_Rosh_on_Tamid': 25}   # בבלי תמיד מתחיל בדף כה,ב (סבב לילה כא: בלי זה הקובץ ריק)
+# תחנה 14 (סוכן ג): שם לקוח כללי – שם הפרויקט אינו נשלח לשירות חיצוני
+UA = 'Mozilla/5.0 (texts-fetch)'
 OUT = 'data/texts'; os.makedirs(OUT, exist_ok=True)
 # לילה כא (סוכן ג): ברירת המחדל של ספריא למשנה היא "Kehati Mishna" – Copyright; המאגר ציבורי, ולכן רק נוסח פתוח:
 OPEN_HE = ['Torat Emet 357', 'Mishnah, ed. Romm, Vilna 1913', 'Torat Emet 363', 'Miqra according to the Masorah']
@@ -190,7 +200,7 @@ def get1(ref, version=None):
     u = 'https://www.sefaria.org/api/texts/' + urllib.parse.quote(ref) + ('/he/' + urllib.parse.quote(version.replace(' ', '_')) if version else '') + '?lang=he&context=0&pad=0&commentary=0'
     for k in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60) as r:
                 return json.load(r)
         except Exception as e:
             if k == 3: print('נכשל', ref, e, file=sys.stderr); return None
@@ -227,7 +237,7 @@ for b in BOOKS:
 def links_titles(base):
     try:
         with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
-                                                           headers={'User-Agent': 'temple-render'}), timeout=60) as r: L = json.load(r)
+                                                           headers={'User-Agent': UA}), timeout=60) as r: L = json.load(r)
     except Exception as e:
         return {'error': str(e)}
     if not isinstance(L, list): return {'error': str(L)[:200]}
@@ -276,7 +286,7 @@ if not only or 'variants' in only:
     for ref, key in VARIANTS.items():
         u = 'https://www.sefaria.org/api/v3/texts/' + urllib.parse.quote(ref) + '?version=hebrew%7Call'
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r: j = json.load(r)
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60) as r: j = json.load(r)
         except Exception as e:
             print('נכשל', ref, e, file=sys.stderr); continue
         vs = []
@@ -360,7 +370,7 @@ if only and 'single' in only:
         base = f'{m.group(2)}.{m.group(3)}.{m.group(4)}'
         try:
             with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
-                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+                                                               headers={'User-Agent': UA}), timeout=60) as r: links = json.load(r)
         except Exception as e:
             diag[ref] = {'error': str(e)}; continue
         if not isinstance(links, list): diag[ref] = {'error': str(links)[:200]}; continue
@@ -389,7 +399,7 @@ if only and 'single' in only:
     for base in ['Exodus.25.23', 'Exodus.25.29', 'Exodus.25.30', 'Leviticus.24.6']:
         try:
             with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
-                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+                                                               headers={'User-Agent': UA}), timeout=60) as r: links = json.load(r)
         except Exception as e:
             diag['ralbag:' + base] = {'error': str(e)}; continue
         if not isinstance(links, list): diag['ralbag:' + base] = {'error': str(links)[:200]}; continue
@@ -416,7 +426,7 @@ if only and 'single' in only:
     for base in ['Exodus.25.29', 'Exodus.25.30', 'Rashi_on_Exodus.25.29', 'Rashi_on_Exodus.25.30', 'Rashi_on_Exodus.25.29.1', 'Rashi_on_Exodus.25.30.1']:
         try:
             with urllib.request.urlopen(urllib.request.Request('https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0',
-                                                               headers={'User-Agent': 'temple-render'}), timeout=60) as r: links = json.load(r)
+                                                               headers={'User-Agent': UA}), timeout=60) as r: links = json.load(r)
         except Exception as e:
             diag['mizrachi:' + base] = {'error': str(e)}; continue
         if not isinstance(links, list): diag['mizrachi:' + base] = {'error': str(links)[:200]}; continue
@@ -445,7 +455,7 @@ def links_of(base):
     u = 'https://www.sefaria.org/api/links/' + urllib.parse.quote(base) + '?with_text=0'
     for k in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'temple-render'}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=60) as r:
                 L = json.load(r)
             return L if isinstance(L, list) else None
         except Exception as e:

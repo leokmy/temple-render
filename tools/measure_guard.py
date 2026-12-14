@@ -1345,4 +1345,16 @@ if _mv_num()>=86:
     _ok=_br is not None and min(min(_br.inputs['Color1'].default_value[:3]),min(_br.inputs['Color2'].default_value[:3]))>=0.95-1e-4
     fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'v86 ulam facade per-plate darkening <= 5%','| T-1531 (look only, no source); Middot 4:1')
+# v87 (T-1552, סוכן א, תחנה 14): במסגרת הפתח מן התא להיכל המזוזות נגמרות בתחתית המשקוף – אין פאות חופפות בתוך העצם (ריבועים שחורים בקצות המשקוף ב-v86);
+# המידות החיצוניות (גובה 22.01..26.3) לא שונו. מקור לפתח: מידות ד,ג.
+if _mv_num()>=87:
+    _o=bpy.data.objects.get('heichal_ta_petach_v66')
+    _ok=_o is not None and len(_o.data.polygons)==18
+    if _ok:
+        _me=_o.data; _mw=_o.matrix_world
+        _jz=[(_mw@_me.vertices[i].co).z for p in list(_me.polygons)[:12] for i in p.vertices]
+        _lz=[(_mw@_me.vertices[i].co).z for p in list(_me.polygons)[12:] for i in p.vertices]
+        _ok&=abs(max(_jz)-min(_lz))<1e-3 and abs(min(_jz)-22.01)<0.01 and abs(max(_lz)-26.3)<0.01 and abs(min(_lz)-25.95)<0.01
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v87 frame of the opening from the cell into the heichal: jambs end at the lintel underside (no coplanar overlap inside the object), outer height 22.01..26.3 unchanged, 18 polys','| T-1552 (render fix, no measure changed); Middot 4:3')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)

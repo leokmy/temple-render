@@ -1,0 +1,12 @@
+{
+ "_note": "רשימת העצמים החתוכים בשפת הפריים שנבדקו בעין – ל-tools/shot_claim_check.py (--known; T-1520, הממציא, תחנה 14). verdict: ok – אינו תקלה (INFO); defect – תקלה שלא תוקנה (נשאר WARN). box בשברי הפריים [x0,y0,x1,y1]. אין כאן טענה הלכתית.",
+ "known": [
+  {
+   "shot": "K65c_arba_delatot_niftachot",
+   "box": [0.64, 0.0, 0.74, 0.07],
+   "what": "קצה גפן הזהב שמעל פתח ההיכל, נחתך בשפה העליונה (עצמי המודל gefen__m_e0a82a…, gefen_v73_geza – זוהו בהטלת קרניים, shot_figures)",
+   "verdict": "ok",
+   "seen_by": "הממציא, תחנה 14 (פריים v86, work/out/station14); נראה כך גם בתחנה 12 (data/shot_claim_check_station12.md)"
+  }
+ ]
+}
