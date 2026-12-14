@@ -1,0 +1,19 @@
+[
+ {
+  "file": "K65f_delatot_chatach_mimaarav.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.2,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 43.1,
+  "levels": 48,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

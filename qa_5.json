@@ -1,0 +1,33 @@
+[
+ {
+  "file": "K66a_petach_ta_baheichal.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 31.0,
+  "clipped": 0.0,
+  "crushed": 0.29,
+  "std": 18.9,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "found2",
+   "in_frame": 0,
+   "visible": 0,
+   "lit": 0,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: אינה בפריים (n_model=7)"
+  },
+  "fail": [
+   "חשוך מדי (31)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]

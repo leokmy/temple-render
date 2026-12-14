@@ -1,0 +1,84 @@
+{
+ "shot": "K66a_petach_ta_baheichal",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": "found2",
+ "n_model": 7,
+ "dim": [
+  3,
+  4
+ ],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": true,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 4,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": true,
+   "in_frame": false,
+   "visible": false,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 5,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": null,
+   "bbox_full": null,
+   "dim": false,
+   "in_frame": false,
+   "visible": false,
+   "hidden": true,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
