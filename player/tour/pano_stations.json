@@ -488,7 +488,7 @@
   {
    "id": "TP04",
    "station": "ezrat_israel",
-   "shot": "TP04_ezrat_israel",
+   "shot": "TP04e_ezrat_yisrael",
    "title": "עזרת ישראל",
    "loc": [
     -38.5,
@@ -509,13 +509,8 @@
     "ה,א"
    ],
    "status": "passed",
-   "file": "pano_TP04_ezrat_israel_v87.jpg",
-   "model": "v87",
-   "pending_shot": {
-    "shot": "TP04e_ezrat_yisrael",
-    "model": "v91",
-    "reason": "בדיקת רצפה"
-   },
+   "file": "pano_TP04e_ezrat_yisrael_v91.jpg",
+   "model": "v91",
    "neighbours": [
     {
      "id": "TP14",
@@ -847,7 +842,7 @@
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07_bein_haulam_lamizbeach",
+   "shot": "TP07d_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -868,13 +863,8 @@
     "ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP07_bein_haulam_v87.jpg",
-   "model": "v87",
-   "pending_shot": {
-    "shot": "TP07d_bein_haulam_lamizbeach",
-    "model": "v90",
-    "reason": "בדיקת זהב"
-   },
+   "file": "pano_TP07d_bein_haulam_lamizbeach_v90.jpg",
+   "model": "v90",
    "neighbours": [
     {
      "id": "TP09",
@@ -1110,11 +1100,6 @@
    "status": "passed",
    "file": "pano_TP10b_heichal_bifnim_v87.jpg",
    "model": "v87",
-   "pending_shot": {
-    "shot": "TP10c_heichal_bifnim",
-    "model": "v90",
-    "reason": "בדיקת זהב"
-   },
    "neighbours": [
     {
      "id": "TP09",
@@ -1142,6 +1127,13 @@
      "pitch_deg": -5.0,
      "u": 0.102,
      "v": 0.5278
+    }
+   ],
+   "rejected": [
+    {
+     "shot": "TP10c_heichal_bifnim",
+     "model": "v90",
+     "reason": "קירות הזהב כתומים ומונוטוניים עם כתמי ברק מטושטשים; נשאר TP10b"
     }
    ]
   }
