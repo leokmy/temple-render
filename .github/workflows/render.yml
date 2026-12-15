@@ -23,6 +23,9 @@ jobs:
       shots: ${{ steps.p.outputs.shots }}
       matrix: ${{ steps.p.outputs.matrix }}
       shards: ${{ steps.p.outputs.shards }}
+      w: ${{ steps.p.outputs.w }}
+      h: ${{ steps.p.outputs.h }}
+      s: ${{ steps.p.outputs.s }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -36,6 +39,10 @@ jobs:
           fi
           N=$(python3 -c "import json,sys;print(len(json.load(open('$SHOTS'))))")
           K=$(python3 -c "print(max(1,min(12,int('$WANT'),$N)))")
+          # תחנת Windows 15.12: בדחיפה לתור אפשר לקבוע רוחב/גובה/דגימות בשדה "_render" של השוט הראשון ({"w":..,"h":..,"s":..})
+          WHS=$(python3 -c "import json;r=(json.load(open('$SHOTS'))[0].get('_render') or {});print(r.get('w','${{ inputs.width || '960' }}'),r.get('h','${{ inputs.height || '540' }}'),r.get('s','${{ inputs.samples || '8' }}'))")
+          read RW RH RS <<< "$WHS"
+          echo "w=$RW" >> $GITHUB_OUTPUT; echo "h=$RH" >> $GITHUB_OUTPUT; echo "s=$RS" >> $GITHUB_OUTPUT
           echo "shots=$SHOTS" >> $GITHUB_OUTPUT
           echo "shards=$K" >> $GITHUB_OUTPUT
           echo "matrix=$(python3 -c "import json;print(json.dumps(list(range($K))))")" >> $GITHUB_OUTPUT
@@ -60,7 +67,7 @@ jobs:
         run: |
           python3 -I tools/render_frames.py --blend work/model.blend --tex work/tex \
             --shots "${{ needs.plan.outputs.shots }}" --out work/out \
-            --w "${{ inputs.width || '960' }}" --h "${{ inputs.height || '540' }}" --s "${{ inputs.samples || '8' }}" \
+            --w "${{ needs.plan.outputs.w }}" --h "${{ needs.plan.outputs.h }}" --s "${{ needs.plan.outputs.s }}" \
             --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.shards }} 2>&1 | grep -E '^(R |WARN|DONE|shard)'
       - name: בדיקת איכות
         run: python3 tools/visual_qa.py work/out --json work/out/qa_${{ matrix.shard }}.json || echo "::warning::visual_qa מצא פריימים פגומים"

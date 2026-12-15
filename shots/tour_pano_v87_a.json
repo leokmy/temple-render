@@ -1,0 +1,427 @@
+[
+ {
+  "name": "TP01_har_habayit_mimizrach",
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   200.0,
+   45.0,
+   3.2
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "har_habayit",
+  "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12): פנורמה מהר הבית, ממערב לשער שושן, על ציר הבית. עין 3.2 אמות מעל הר הבית (z 0). מקור: מידות ב,א; א,ג",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP02_ezrat_nashim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   50.0,
+   45.0,
+   9.2
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   20.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "ezrat_nashim",
+  "note": "מרכז עזרת הנשים, מבט מערבה אל חמש עשרה המעלות ושער ניקנור. רצפת העזרה z 6. מקור: מידות ב,ה",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP03_maalot_nikanor",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -4.0,
+   45.0,
+   9.2
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   20.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "shaar_nikanor",
+  "note": "למרגלות חמש עשרה המעלות, מבט אל שער ניקנור. מקור: מידות ב,ה; ב,ג (דלתות נחושת – יומא לח,א)",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP04_ezrat_israel",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -38.5,
+   45.0,
+   16.7
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   22.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "ezrat_israel",
+  "note": "עזרת ישראל (רצפה z 13.5), בין שער ניקנור לדוכן; מבט מערבה אל הדוכן, המזבח והאולם. מקור: מידות ב,ו; ה,א",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP05_rosh_hakevesh",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -71.0,
+   19.0,
+   28.0
+  ],
+  "target": [
+   -71.0,
+   45.0,
+   24.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "rosh_hamizbeach",
+  "note": "בראש הכבש, סמוך לראש המזבח (גובה המזבח וכבש z 24.8), מבט צפונה אל המערכות והתפוח. מקור: מידות ג,ג; תמיד ב,ד–ה",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP06_kevesh_darom",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -71.0,
+   -17.0,
+   19.2
+  ],
+  "target": [
+   -71.0,
+   45.0,
+   24.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "kevesh",
+  "note": "מדרום לרגלי הכבש, על הציר שלו, מבט צפונה: הכבש עולה אל ראש המזבח. מקור: מידות ג,ג; ג,א",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP07_bein_haulam_lamizbeach",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -92.0,
+   45.0,
+   19.2
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "bein_haulam",
+  "note": "בין האולם ולמזבח (22 אמות – מידות ה,א), על הציר; מבט מערבה אל מעלות האולם וחזיתו, מאחור המזבח. מקור: מידות ה,א; ג,ו",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP08_beit_hamitbachayim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -70.0,
+   96.0,
+   19.2
+  ],
+  "target": [
+   -70.0,
+   60.0,
+   16.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "beit_hamitbachayim",
+  "note": "בית המטבחיים בצפון המזבח, בין השולחנות לננסים; מבט דרומה אל הטבעות והמזבח. בלי דם. מקור: מידות ג,ה; ה,ב",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP09_ulam_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -114.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -140.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 0.8,
+   "out": 0.3
+  },
+  "scene_time": "morning",
+  "interior": true,
+  "exposure": -2.0,
+  "lamps_state": "found2",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v87",
+  "station": "ulam",
+  "note": "בתוך האולם, מבט מערבה אל פתח ההיכל, הגפן של זהב ושולחנות האולם. כהנים הוסתרו כבשוטי K65/K66. מקור: מידות ג,ז–ח; ד,ז",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP10_heichal_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -142.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -170.0,
+   45.0,
+   25.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 0.8,
+   "out": 0.3
+  },
+  "scene_time": "morning",
+  "interior": true,
+  "exposure": -2.0,
+  "lamps_state": "found2",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v87",
+  "station": "heichal",
+  "note": "בתוך ההיכל, סמוך לפתח, מבט מערבה: המנורה בדרום, השולחן בצפון, מזבח הזהב באמצע, והפרוכת. מקור: מידות ד,א; ד,ז; רמב\"ם בית הבחירה ג,יב",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP11_mabat_al",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   140.0,
+   45.0,
+   90.0
+  ],
+  "target": [
+   -100.0,
+   45.0,
+   40.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v87",
+  "station": "overview",
+  "note": "מבט על: מעל הר הבית במזרח, לכיוון הבית – פנורמת פתיחה של הסיור. מקור: מידות ב,א",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ }
+]
