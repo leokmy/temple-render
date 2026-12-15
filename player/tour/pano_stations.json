@@ -1,0 +1,883 @@
+{
+ "_doc": "ראה PANO_STATIONS.md",
+ "version": 1,
+ "generated": "2026-12-15",
+ "pano": {
+  "w": 2048,
+  "h": 1024,
+  "projection": "equirectangular"
+ },
+ "stations": [
+  {
+   "id": "TP11",
+   "station": "overview",
+   "shot": "TP11_mabat_al",
+   "title": "מבט על – פתיחת הסיור",
+   "loc": [
+    140.0,
+    45.0,
+    90.0
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    40.0
+   ],
+   "eye_height": 90.0,
+   "yaw_deg": 270.0,
+   "note": "מבט על: מעל הר הבית במזרח, לכיוון הבית – פנורמת פתיחה של הסיור. מקור: מידות ב,א",
+   "sources": [
+    "מידות ב,א"
+   ],
+   "status": "failed_rerender_pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP11c_mabat_al",
+    "model": "v92",
+    "reason": "רינדור חוזר"
+   },
+   "neighbours": [
+    {
+     "id": "TP01",
+     "distance": 105.5,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -55.3,
+     "u": 0.0,
+     "v": 0.8075
+    },
+    {
+     "id": "TP02",
+     "distance": 120.9,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": -41.9,
+     "u": 0.5,
+     "v": 0.7329
+    },
+    {
+     "id": "TP03",
+     "distance": 165.1,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": -29.3,
+     "u": 0.5,
+     "v": 0.6628
+    }
+   ]
+  },
+  {
+   "id": "TP01",
+   "station": "har_habayit",
+   "shot": "TP01_har_habayit_mimizrach",
+   "title": "הר הבית מן המזרח",
+   "loc": [
+    200.0,
+    45.0,
+    3.2
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    30.0
+   ],
+   "eye_height": 3.2,
+   "yaw_deg": 270.0,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12): פנורמה מהר הבית, ממערב לשער שושן, על ציר הבית. עין 3.2 אמות מעל הר הבית (z 0). מקור: מידות ב,א; א,ג",
+   "sources": [
+    "מידות ב,א",
+    "א,ג"
+   ],
+   "status": "passed",
+   "file": "pano_TP01_har_habayit_v87.jpg",
+   "model": "v87",
+   "neighbours": [
+    {
+     "id": "TP11",
+     "distance": 105.5,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 55.3,
+     "u": 0.5,
+     "v": 0.1925
+    },
+    {
+     "id": "TP02",
+     "distance": 150.1,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 2.3,
+     "u": 0.5,
+     "v": 0.4873
+    },
+    {
+     "id": "TP03",
+     "distance": 204.1,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 1.7,
+     "u": 0.5,
+     "v": 0.4906
+    }
+   ]
+  },
+  {
+   "id": "TP02",
+   "station": "ezrat_nashim",
+   "shot": "TP02_ezrat_nashim",
+   "title": "עזרת הנשים",
+   "loc": [
+    50.0,
+    45.0,
+    9.2
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    20.0
+   ],
+   "eye_height": 9.2,
+   "yaw_deg": 270.0,
+   "note": "מרכז עזרת הנשים, מבט מערבה אל חמש עשרה המעלות ושער ניקנור. רצפת העזרה z 6. מקור: מידות ב,ה",
+   "sources": [
+    "מידות ב,ה"
+   ],
+   "status": "passed",
+   "file": "pano_TP02_ezrat_nashim_v87.jpg",
+   "model": "v87",
+   "neighbours": [
+    {
+     "id": "TP03",
+     "distance": 54.0,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 0.0,
+     "u": 0.5,
+     "v": 0.5
+    },
+    {
+     "id": "TP14",
+     "distance": 80.8,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 5.3,
+     "u": 0.5,
+     "v": 0.4704
+    },
+    {
+     "id": "TP04",
+     "distance": 88.8,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 4.8,
+     "u": 0.5,
+     "v": 0.4731
+    }
+   ]
+  },
+  {
+   "id": "TP14",
+   "station": "shaar_nikanor",
+   "shot": "TP14_shaar_nikanor_bifnim",
+   "title": "בתוך שער ניקנור",
+   "loc": [
+    -30.5,
+    45.0,
+    16.7
+   ],
+   "target": [
+    0.0,
+    45.0,
+    9.0
+   ],
+   "eye_height": 16.7,
+   "yaw_deg": 90.0,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 15:05): תחנה חדשה. בתוך פתח שער ניקנור (מפתן z 13.5, עין 3.2 אמות), בין שתי דלתות הנחושת הפתוחות; מבט מזרחה במורד חמש עשרה המעלות אל עזרת הנשים, ומאחור (מערבה) עזרת ישראל והמזבח. מקור: מידות ב,ג ('חוץ משל נקנור שנעשו בהן נסים... ויש אומרים מפני שנחשתן מצהיב'); ב,ה; ב,ו; יומא לח,א",
+   "sources": [
+    "מידות ב,ג ('חוץ משל נקנור שנעשו בהן נסים... ויש אומרים מפני שנחשתן מצהיב')",
+    "ב,ה",
+    "ב,ו",
+    "יומא לח,א"
+   ],
+   "status": "failed_rerender_pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP14b_shaar_nikanor_bifnim",
+    "model": "v92",
+    "reason": "רינדור חוזר"
+   },
+   "neighbours": [
+    {
+     "id": "TP04",
+     "distance": 8.0,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": 0.0,
+     "u": 0.0,
+     "v": 0.5
+    },
+    {
+     "id": "TP12",
+     "distance": 24.5,
+     "yaw_deg": 218.8,
+     "yaw_rel_deg": 128.8,
+     "pitch_deg": 5.9,
+     "u": 0.8576,
+     "v": 0.4675
+    },
+    {
+     "id": "TP03",
+     "distance": 27.5,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": -15.8,
+     "u": 0.5,
+     "v": 0.5878
+    }
+   ]
+  },
+  {
+   "id": "TP03",
+   "station": "shaar_nikanor",
+   "shot": "TP03_maalot_nikanor",
+   "title": "למרגלות חמש עשרה המעלות",
+   "loc": [
+    -4.0,
+    45.0,
+    9.2
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    20.0
+   ],
+   "eye_height": 9.2,
+   "yaw_deg": 270.0,
+   "note": "למרגלות חמש עשרה המעלות, מבט אל שער ניקנור. מקור: מידות ב,ה; ב,ג (דלתות נחושת – יומא לח,א)",
+   "sources": [
+    "מידות ב,ה",
+    "ב,ג (דלתות נחושת – יומא לח,א)"
+   ],
+   "status": "passed",
+   "file": "pano_TP03_shaar_nikanor_v87.jpg",
+   "model": "v87",
+   "neighbours": [
+    {
+     "id": "TP14",
+     "distance": 27.5,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 15.8,
+     "u": 0.5,
+     "v": 0.4122
+    },
+    {
+     "id": "TP04",
+     "distance": 35.3,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 12.3,
+     "u": 0.5,
+     "v": 0.4319
+    },
+    {
+     "id": "TP12",
+     "distance": 46.9,
+     "yaw_deg": 245.5,
+     "yaw_rel_deg": -24.5,
+     "pitch_deg": 12.3,
+     "u": 0.432,
+     "v": 0.4317
+    }
+   ]
+  },
+  {
+   "id": "TP04",
+   "station": "ezrat_israel",
+   "shot": "TP04_ezrat_israel",
+   "title": "עזרת ישראל",
+   "loc": [
+    -38.5,
+    45.0,
+    16.7
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    22.0
+   ],
+   "eye_height": 16.7,
+   "yaw_deg": 270.0,
+   "note": "עזרת ישראל (רצפה z 13.5), בין שער ניקנור לדוכן; מבט מערבה אל הדוכן, המזבח והאולם. מקור: מידות ב,ו; ה,א",
+   "sources": [
+    "מידות ב,ו",
+    "ה,א"
+   ],
+   "status": "passed",
+   "file": "pano_TP04_ezrat_israel_v87.jpg",
+   "model": "v87",
+   "pending_shot": {
+    "shot": "TP04e_ezrat_yisrael",
+    "model": "v91",
+    "reason": "בדיקת רצפה"
+   },
+   "neighbours": [
+    {
+     "id": "TP14",
+     "distance": 8.0,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": 0.0,
+     "u": 0.0,
+     "v": 0.5
+    },
+    {
+     "id": "TP12",
+     "distance": 20.5,
+     "yaw_deg": 200.9,
+     "yaw_rel_deg": -69.1,
+     "pitch_deg": 7.0,
+     "u": 0.308,
+     "v": 0.4611
+    },
+    {
+     "id": "TP03",
+     "distance": 35.3,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -12.3,
+     "u": 0.0,
+     "v": 0.5681
+    }
+   ]
+  },
+  {
+   "id": "TP12",
+   "station": "duchan",
+   "shot": "TP12_duchan_halevi",
+   "title": "הדוכן – מקום הלויים",
+   "loc": [
+    -45.75,
+    26.0,
+    19.2
+   ],
+   "target": [
+    -71.0,
+    30.0,
+    22.0
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 279.0,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 15:05): תחנה חדשה. על המעלה העליונה של הדוכן (רצפה z 16, עין 3.2 אמות), בין עזרת ישראל לעזרת כהנים, במקום שעמדו הלויים בשיר; מבט מערבה אל המזבח והכבש, מאחור שער ניקנור. הדוכן אינו בתוך 11 אמות עזרת ישראל. מקור: מידות ב,ו ('ומעלה היתה שם... והדוכן נתון עליה, ובו שלש מעלות של חצי חצי אמה'); ערכין ב,ו; רמב\"ם בית הבחירה ו,ג",
+   "sources": [
+    "מידות ב,ו ('ומעלה היתה שם... והדוכן נתון עליה, ובו שלש מעלות של חצי חצי אמה')",
+    "ערכין ב,ו",
+    "רמב\"ם בית הבחירה ו,ג"
+   ],
+   "status": "passed",
+   "file": "pano_TP12_duchan_halevi_v89.jpg",
+   "model": "v89",
+   "neighbours": [
+    {
+     "id": "TP04",
+     "distance": 20.5,
+     "yaw_deg": 20.9,
+     "yaw_rel_deg": 101.9,
+     "pitch_deg": -7.0,
+     "u": 0.783,
+     "v": 0.5389
+    },
+    {
+     "id": "TP14",
+     "distance": 24.5,
+     "yaw_deg": 38.8,
+     "yaw_rel_deg": 119.7,
+     "pitch_deg": -5.9,
+     "u": 0.8326,
+     "v": 0.5325
+    },
+    {
+     "id": "TP05",
+     "distance": 27.6,
+     "yaw_deg": 254.5,
+     "yaw_rel_deg": -24.5,
+     "pitch_deg": 18.6,
+     "u": 0.432,
+     "v": 0.3969
+    }
+   ]
+  },
+  {
+   "id": "TP06",
+   "station": "kevesh",
+   "shot": "TP06_kevesh_darom",
+   "title": "רגלי הכבש מדרום",
+   "loc": [
+    -71.0,
+    -17.0,
+    19.2
+   ],
+   "target": [
+    -71.0,
+    45.0,
+    24.0
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 0.0,
+   "note": "מדרום לרגלי הכבש, על הציר שלו, מבט צפונה: הכבש עולה אל ראש המזבח. מקור: מידות ג,ג; ג,א",
+   "sources": [
+    "מידות ג,ג",
+    "ג,א"
+   ],
+   "status": "failed_rerender_pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP06c_kevesh_darom",
+    "model": "v88",
+    "reason": "רינדור חוזר"
+   },
+   "neighbours": [
+    {
+     "id": "TP13",
+     "distance": 31.9,
+     "yaw_deg": 311.2,
+     "yaw_rel_deg": -48.8,
+     "pitch_deg": 0.0,
+     "u": 0.3644,
+     "v": 0.5
+    },
+    {
+     "id": "TP05",
+     "distance": 37.1,
+     "yaw_deg": 0.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 13.7,
+     "u": 0.5,
+     "v": 0.4237
+    },
+    {
+     "id": "TP12",
+     "distance": 49.9,
+     "yaw_deg": 30.4,
+     "yaw_rel_deg": 30.4,
+     "pitch_deg": 0.0,
+     "u": 0.5845,
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "TP05",
+   "station": "rosh_hamizbeach",
+   "shot": "TP05_rosh_hakevesh",
+   "title": "ראש הכבש",
+   "loc": [
+    -71.0,
+    19.0,
+    28.0
+   ],
+   "target": [
+    -71.0,
+    45.0,
+    24.0
+   ],
+   "eye_height": 28.0,
+   "yaw_deg": 0.0,
+   "note": "בראש הכבש, סמוך לראש המזבח (גובה המזבח וכבש z 24.8), מבט צפונה אל המערכות והתפוח. מקור: מידות ג,ג; תמיד ב,ד–ה",
+   "sources": [
+    "מידות ג,ג",
+    "תמיד ב,ד–ה"
+   ],
+   "status": "failed_rerender_pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP05c_rosh_hakevesh",
+    "model": "v88",
+    "reason": "רינדור חוזר"
+   },
+   "neighbours": [
+    {
+     "id": "TP12",
+     "distance": 27.6,
+     "yaw_deg": 74.5,
+     "yaw_rel_deg": 74.5,
+     "pitch_deg": -18.6,
+     "u": 0.707,
+     "v": 0.6031
+    },
+    {
+     "id": "TP13",
+     "distance": 29.6,
+     "yaw_deg": 238.0,
+     "yaw_rel_deg": -122.0,
+     "pitch_deg": -17.3,
+     "u": 0.1611,
+     "v": 0.596
+    },
+    {
+     "id": "TP07",
+     "distance": 34.6,
+     "yaw_deg": 321.1,
+     "yaw_rel_deg": -38.9,
+     "pitch_deg": -14.8,
+     "u": 0.3919,
+     "v": 0.582
+    }
+   ]
+  },
+  {
+   "id": "TP13",
+   "station": "kiyor",
+   "shot": "TP13_mekom_hakiyor",
+   "title": "מקום הכיור",
+   "loc": [
+    -95.0,
+    4.0,
+    19.2
+   ],
+   "target": [
+    -100.0,
+    11.0,
+    18.5
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 324.5,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 15:05): תחנה חדשה. מדרום-מזרח לכיור, בין האולם ולמזבח ומשוך כלפי הדרום (רצפה z 16, עין 3.2 אמות); מבט אל הכיור, שנים עשר הדדים והמוכני, מאחוריו מעלות האולם; ממזרח הכבש. מקור: מידות ג,ו ('והכיור... בין האולם ולמזבח, ומשוך כלפי הדרום' – M101); יומא לז,א (דדים ומוכני, בן קטין); תמיד א,ד; ג,ח",
+   "sources": [
+    "מידות ג,ו ('והכיור... בין האולם ולמזבח, ומשוך כלפי הדרום' – M101)",
+    "יומא לז,א (דדים ומוכני, בן קטין)",
+    "תמיד א,ד",
+    "ג,ח"
+   ],
+   "status": "failed_rerender_pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP13b_mekom_hakiyor",
+    "model": "v92",
+    "reason": "רינדור חוזר"
+   },
+   "neighbours": [
+    {
+     "id": "TP05",
+     "distance": 29.6,
+     "yaw_deg": 58.0,
+     "yaw_rel_deg": 93.5,
+     "pitch_deg": 17.3,
+     "u": 0.7598,
+     "v": 0.404
+    },
+    {
+     "id": "TP06",
+     "distance": 31.9,
+     "yaw_deg": 131.2,
+     "yaw_rel_deg": 166.7,
+     "pitch_deg": 0.0,
+     "u": 0.9631,
+     "v": 0.5
+    },
+    {
+     "id": "TP07",
+     "distance": 41.1,
+     "yaw_deg": 4.2,
+     "yaw_rel_deg": 39.7,
+     "pitch_deg": 0.0,
+     "u": 0.6103,
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "TP08",
+   "station": "beit_hamitbachayim",
+   "shot": "TP08_beit_hamitbachayim",
+   "title": "בית המטבחיים",
+   "loc": [
+    -70.0,
+    96.0,
+    19.2
+   ],
+   "target": [
+    -70.0,
+    60.0,
+    16.0
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 180.0,
+   "note": "בית המטבחיים בצפון המזבח, בין השולחנות לננסים; מבט דרומה אל הטבעות והמזבח. בלי דם. מקור: מידות ג,ה; ה,ב",
+   "sources": [
+    "מידות ג,ה",
+    "ה,ב"
+   ],
+   "status": "passed",
+   "file": "pano_TP08_beit_hamitbachayim_v87.jpg",
+   "model": "v87",
+   "neighbours": [
+    {
+     "id": "TP15",
+     "distance": 30.0,
+     "yaw_deg": 271.9,
+     "yaw_rel_deg": 91.9,
+     "pitch_deg": 0.0,
+     "u": 0.7553,
+     "v": 0.5
+    },
+    {
+     "id": "TP07",
+     "distance": 55.5,
+     "yaw_deg": 203.3,
+     "yaw_rel_deg": 23.3,
+     "pitch_deg": 0.0,
+     "u": 0.5648,
+     "v": 0.5
+    },
+    {
+     "id": "TP04",
+     "distance": 60.0,
+     "yaw_deg": 148.3,
+     "yaw_rel_deg": -31.7,
+     "pitch_deg": -2.4,
+     "u": 0.4119,
+     "v": 0.5133
+    }
+   ]
+  },
+  {
+   "id": "TP07",
+   "station": "bein_haulam",
+   "shot": "TP07_bein_haulam_lamizbeach",
+   "title": "בין האולם ולמזבח",
+   "loc": [
+    -92.0,
+    45.0,
+    19.2
+   ],
+   "target": [
+    -130.0,
+    45.0,
+    30.0
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 270.0,
+   "note": "בין האולם ולמזבח (22 אמות – מידות ה,א), על הציר; מבט מערבה אל מעלות האולם וחזיתו, מאחור המזבח. מקור: מידות ה,א; ג,ו",
+   "sources": [
+    "מידות ה,א",
+    "ג,ו"
+   ],
+   "status": "passed",
+   "file": "pano_TP07_bein_haulam_v87.jpg",
+   "model": "v87",
+   "pending_shot": {
+    "shot": "TP07d_bein_haulam_lamizbeach",
+    "model": "v90",
+    "reason": "בדיקת זהב"
+   },
+   "neighbours": [
+    {
+     "id": "TP09",
+     "distance": 22.8,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 15.3,
+     "u": 0.5,
+     "v": 0.4152
+    },
+    {
+     "id": "TP05",
+     "distance": 34.6,
+     "yaw_deg": 141.1,
+     "yaw_rel_deg": -128.9,
+     "pitch_deg": 14.8,
+     "u": 0.1419,
+     "v": 0.418
+    },
+    {
+     "id": "TP13",
+     "distance": 41.1,
+     "yaw_deg": 184.2,
+     "yaw_rel_deg": -85.8,
+     "pitch_deg": 0.0,
+     "u": 0.2616,
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "id": "TP15",
+   "station": "lishkat_hagazit",
+   "shot": "TP15_lishkat_hagazit",
+   "title": "לשכת הגזית",
+   "loc": [
+    -100.0,
+    97.0,
+    19.2
+   ],
+   "target": [
+    -95.0,
+    107.0,
+    20.0
+   ],
+   "eye_height": 19.2,
+   "yaw_deg": 26.6,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 15:05): תחנה חדשה. בצפון עזרת כהנים, ממערב לבית המטבחיים ומצפון-מזרח לאולם (רצפה z 16, עין 3.2 אמות); מבט צפונה אל לשכת הגזית ופתחה לקודש, משמאל לשכת הגולה. מקור: מידות ה,ד ('לשכת הגזית, שם היתה סנהדרי גדולה של ישראל יושבת ודנה את הכהונה'); ה,ג; יומא כה,א ('חציה בקודש וחציה בחול'); רמב\"ם בית הבחירה ה,יז",
+   "sources": [
+    "מידות ה,ד ('לשכת הגזית, שם היתה סנהדרי גדולה של ישראל יושבת ודנה את הכהונה')",
+    "ה,ג",
+    "יומא כה,א ('חציה בקודש וחציה בחול')",
+    "רמב\"ם בית הבחירה ה,יז"
+   ],
+   "status": "passed",
+   "file": "pano_TP15_lishkat_hagazit_v89.jpg",
+   "model": "v89",
+   "neighbours": [
+    {
+     "id": "TP08",
+     "distance": 30.0,
+     "yaw_deg": 91.9,
+     "yaw_rel_deg": 65.3,
+     "pitch_deg": 0.0,
+     "u": 0.6815,
+     "v": 0.5
+    },
+    {
+     "id": "TP07",
+     "distance": 52.6,
+     "yaw_deg": 171.3,
+     "yaw_rel_deg": 144.7,
+     "pitch_deg": 0.0,
+     "u": 0.9019,
+     "v": 0.5
+    },
+    {
+     "id": "TP09",
+     "distance": 54.2,
+     "yaw_deg": 195.1,
+     "yaw_rel_deg": 168.5,
+     "pitch_deg": 6.4,
+     "u": 0.9681,
+     "v": 0.4647
+    }
+   ]
+  },
+  {
+   "id": "TP09",
+   "station": "ulam",
+   "shot": "TP09_ulam_bifnim",
+   "title": "בתוך האולם",
+   "loc": [
+    -114.0,
+    45.0,
+    25.2
+   ],
+   "target": [
+    -140.0,
+    45.0,
+    30.0
+   ],
+   "eye_height": 25.2,
+   "yaw_deg": 270.0,
+   "note": "בתוך האולם, מבט מערבה אל פתח ההיכל, הגפן של זהב ושולחנות האולם. כהנים הוסתרו כבשוטי K65/K66. מקור: מידות ג,ז–ח; ד,ז",
+   "sources": [
+    "מידות ג,ז–ח",
+    "ד,ז"
+   ],
+   "status": "passed",
+   "file": "pano_TP09b_ulam_bifnim_v87.jpg",
+   "model": "v87",
+   "neighbours": [
+    {
+     "id": "TP07",
+     "distance": 22.8,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -15.3,
+     "u": 0.0,
+     "v": 0.5848
+    },
+    {
+     "id": "TP10",
+     "distance": 28.0,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 0.0,
+     "u": 0.5,
+     "v": 0.5
+    },
+    {
+     "id": "TP13",
+     "distance": 45.6,
+     "yaw_deg": 155.1,
+     "yaw_rel_deg": -114.9,
+     "pitch_deg": -7.6,
+     "u": 0.1809,
+     "v": 0.542
+    }
+   ]
+  },
+  {
+   "id": "TP10",
+   "station": "heichal",
+   "shot": "TP10_heichal_bifnim",
+   "title": "בתוך ההיכל",
+   "loc": [
+    -142.0,
+    45.0,
+    25.2
+   ],
+   "target": [
+    -170.0,
+    45.0,
+    25.0
+   ],
+   "eye_height": 25.2,
+   "yaw_deg": 270.0,
+   "note": "בתוך ההיכל, סמוך לפתח, מבט מערבה: המנורה בדרום, השולחן בצפון, מזבח הזהב באמצע, והפרוכת. מקור: מידות ד,א; ד,ז; רמב\"ם בית הבחירה ג,יב",
+   "sources": [
+    "מידות ד,א",
+    "ד,ז",
+    "רמב\"ם בית הבחירה ג,יב"
+   ],
+   "status": "passed",
+   "file": "pano_TP10b_heichal_bifnim_v87.jpg",
+   "model": "v87",
+   "pending_shot": {
+    "shot": "TP10c_heichal_bifnim",
+    "model": "v90",
+    "reason": "בדיקת זהב"
+   },
+   "neighbours": [
+    {
+     "id": "TP09",
+     "distance": 28.0,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": 0.0,
+     "u": 0.0,
+     "v": 0.5
+    },
+    {
+     "id": "TP07",
+     "distance": 50.4,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -6.8,
+     "u": 0.0,
+     "v": 0.538
+    },
+    {
+     "id": "TP13",
+     "distance": 62.7,
+     "yaw_deg": 131.1,
+     "yaw_rel_deg": -138.9,
+     "pitch_deg": -5.5,
+     "u": 0.1142,
+     "v": 0.5305
+    }
+   ]
+  }
+ ]
+}
