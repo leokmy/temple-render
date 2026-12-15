@@ -1,0 +1,91 @@
+[
+ {
+  "name": "TP07d_bein_haulam_lamizbeach",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -92.0,
+   45.0,
+   19.2
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "scene_time": "morning",
+  "model_min": "v90",
+  "station": "bein_haulam",
+  "note": "בין האולם ולמזבח (22 אמות – מידות ה,א), על הציר; מבט מערבה אל מעלות האולם וחזיתו, מאחור המזבח. מקור: מידות ה,א; ג,ו | סבב 15.12 18:55: על v90 – זהב PBR (צבע קרוב ל-F0 של זהב, Metallic 1, חספוס מתון); בדיקת הזהב בעין",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  }
+ },
+ {
+  "name": "TP10c_heichal_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -150.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -170.0,
+   45.0,
+   25.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 0.8,
+   "out": 0.3
+  },
+  "scene_time": "morning",
+  "interior": true,
+  "exposure": -1.0,
+  "lamps_state": "found2",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v90",
+  "station": "heichal",
+  "note": "בתוך ההיכל, סמוך לפתח, מבט מערבה: המנורה בדרום, השולחן בצפון, מזבח הזהב באמצע, והפרוכת. מקור: מידות ד,א; ד,ז; רמב\"ם בית הבחירה ג,יב | סבב 15.12 13:20: המצלמה 8 אמות פנימה (x ‎-150, לפני שליש ההיכל) והחשיפה ‎-1 – ב-v87_a המנורה הייתה זעירה והפריים כהה (55). | סבב 15.12 18:55: על v90 – זהב PBR (צבע קרוב ל-F0 של זהב, Metallic 1, חספוס מתון); בדיקת הזהב בעין",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ }
+]
