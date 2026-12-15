@@ -77,6 +77,8 @@ for o in D.objects:
         continue
     if o.name.startswith(SKIP_NAMES):
         continue
+    if o.name not in bpy.context.view_layer.objects:  # סבב 15.12 15:05: אוסף מוחרג מן ה-View Layer (goref_pesachter_v72) – select_set קורס
+        continue
     keep.append(o)
 
 for o in D.objects:
