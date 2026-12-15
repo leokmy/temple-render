@@ -79,10 +79,11 @@ if os.path.exists(mpath):
         P(f'MD אומר TP01…TP{m.group(1)} אך ב-JSON עד TP{mx}')
     passed = {s['id'] for s in st if s['status'] == 'passed'}
     # פיסקה על pending_shot נוסף: תחנה שכבר passed עם הווריאנט החדש
+    # (סבב 15.12 20:35) תחנה passed עם pending_shot מותרת לפי הפורמט: קובץ מאושר + שדרוג שבדרך. רק pending_shot בלי shot ובלי reason הוא בעיה.
     for s in st:
         ps = s.get('pending_shot')
-        if s['status'] == 'passed' and ps:
-            P(f'{s["id"]}: passed אך נשאר pending_shot ({ps.get("shot")})')
+        if ps and not (ps.get('shot') or ps.get('reason')):
+            P(f'{s["id"]}: pending_shot ריק')
     for mm in re.finditer(r'ב-TP04, TP07, TP10 יש `pending_shot` נוסף[^\n]*', md):
         bad = [i for i in ('TP04', 'TP07', 'TP10') if byid.get(i) and not byid[i].get('pending_shot')]
         if bad:

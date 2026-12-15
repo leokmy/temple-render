@@ -96,14 +96,9 @@
     "מידות א,ג ('שער המזרחי עליו שושן הבירה צורה')",
     "פרה ג,ו"
    ],
-   "status": "pending",
+   "status": "failed",
    "file": null,
    "model": null,
-   "pending_shot": {
-    "shot": "TP20_har_hazeitim",
-    "model": "v94",
-    "reason": "תחנה חדשה"
-   },
    "neighbours": [
     {
      "id": "TP01",
@@ -132,7 +127,19 @@
      "u": 0.489,
      "v": 0.5368
     }
-   ]
+   ],
+   "rejected": [
+    {
+     "shot": "TP20_har_hazeitim",
+     "model": "v94",
+     "reason": "העצים בהר הזיתים נראים ככדורים לבנים ענקיים, והבית זעיר במרחק – לתקן את חומר העצים/גודלם ולהזיז מצלמה"
+    }
+   ],
+   "pending_shot": {
+    "shot": null,
+    "model": "v97",
+    "reason": "לתקן את עצי הר הזיתים (כדורים לבנים) במודל ולהזיז את המצלמה; שוט חדש בסבב הבא"
+   }
   },
   {
    "id": "TP01",
@@ -227,9 +234,9 @@
    "file": null,
    "model": null,
    "pending_shot": {
-    "shot": "TP17b_shaarei_chulda",
-    "model": "v94",
-    "reason": "רינדור חוזר (TP17 נכשל: צל הסטיו, מצלמה הוזזה צפונה)"
+    "shot": "TP17c_shaarei_chulda",
+    "model": "v96",
+    "reason": "רינדור חוזר על v96 (queue/tour_pano_v96_m_heichal)"
    },
    "neighbours": [
     {
@@ -258,6 +265,13 @@
      "pitch_deg": 4.3,
      "u": 0.511,
      "v": 0.476
+    }
+   ],
+   "rejected": [
+    {
+     "shot": "TP17b_shaarei_chulda",
+     "model": "v94",
+     "reason": "פס שחור בפינת כותל העזרה (פאת קצה כפולה, תוקנה ב-v95)"
     }
    ]
   },
@@ -326,7 +340,12 @@
      "u": 0.9479,
      "v": 0.5
     }
-   ]
+   ],
+   "pending_shot": {
+    "shot": "TP16b_soreg_vehachel",
+    "model": "v96",
+    "reason": "הסורג בעץ (v96) ובדיקת פאות הקצה (v95)"
+   }
   },
   {
    "id": "TP02",
@@ -519,13 +538,13 @@
     "ב,ו",
     "יומא לח,א"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
+   "status": "passed",
+   "file": "pano_TP14d_shaar_nikanor_mibifnim_v94.jpg",
+   "model": "v94",
    "pending_shot": {
-    "shot": "TP14d_shaar_nikanor_mibifnim",
-    "model": "v94",
-    "reason": "רינדור חוזר (TP14b/TP14c נכשלו: תקרת המעבר שחורה)"
+    "shot": "TP14e_shaar_nikanor_mibifnim",
+    "model": "v95",
+    "reason": "רינדור על v95 (פאות כפולות נמחקו); הכתלים חומים מעט ב-v94"
    },
    "neighbours": [
     {
@@ -967,9 +986,9 @@
    "file": null,
    "model": null,
    "pending_shot": {
-    "shot": "TP13c_mekom_hakiyor",
-    "model": "v94",
-    "reason": "רינדור חוזר (TP13b נכשל: חור שחור ברגל האולם, נחושת מנומרת; מצלמה בסמן S07)"
+    "shot": "TP13d_mekom_hakiyor",
+    "model": "v95",
+    "reason": "רינדור חוזר על v95 (queue/local/tour_pano_v95_l_shchor)"
    },
    "neighbours": [
     {
@@ -1026,6 +1045,13 @@
      "u": 0.0269,
      "v": 0.5727
     }
+   ],
+   "rejected": [
+    {
+     "shot": "TP13c_mekom_hakiyor",
+     "model": "v94",
+     "reason": "המלבן השחור ברגל האולם נשאר (תוקן ב-v95)"
+    }
    ]
   },
   {
@@ -1051,14 +1077,9 @@
     "מידות ה,ג ('לשכת הפרוה... ועל גגה היה בית טבילה לכהן גדול ביום הכפורים')",
     "יומא ג,ג ('וכולן בקדש על בית הפרוה')"
    ],
-   "status": "pending",
+   "status": "failed",
    "file": null,
    "model": null,
-   "pending_shot": {
-    "shot": "TP21_gag_beit_haparva",
-    "model": "v94",
-    "reason": "תחנה חדשה"
-   },
    "neighbours": [
     {
      "id": "TP13",
@@ -1087,7 +1108,19 @@
      "u": 0.6277,
      "v": 0.5779
     }
-   ]
+   ],
+   "rejected": [
+    {
+     "shot": "TP21_gag_beit_haparva",
+     "model": "v94",
+     "reason": "המצלמה צמודה לקיר; המבט על המזבח חסום – להזיז"
+    }
+   ],
+   "pending_shot": {
+    "shot": null,
+    "model": "v97",
+    "reason": "להזיז את המצלמה מן הקיר אל שפת הגג, מבט אל המזבח; שוט חדש בסבב הבא"
+   }
   },
   {
    "id": "TP08",
@@ -1499,7 +1532,12 @@
      "model": "v90",
      "reason": "קירות הזהב כתומים ומונוטוניים עם כתמי ברק מטושטשים; נשאר TP10b"
     }
-   ]
+   ],
+   "pending_shot": {
+    "shot": "TP10d_heichal_bifnim",
+    "model": "v96",
+    "reason": "על v96 (זהב מוברש בתפרים), 8 אמות פנימה, חשיפה 0"
+   }
   }
  ]
 }
