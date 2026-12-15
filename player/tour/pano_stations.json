@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11_mabat_al",
+   "shot": "TP11c_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -30,14 +30,9 @@
    "sources": [
     "מידות ב,א"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP11c_mabat_al",
-    "model": "v92",
-    "reason": "רינדור חוזר"
-   },
+   "status": "passed",
+   "file": "pano_TP11c_mabat_al_v92.jpg",
+   "model": "v92",
    "neighbours": [
     {
      "id": "TP01",
@@ -63,8 +58,79 @@
      "yaw_deg": 230.5,
      "yaw_rel_deg": -39.5,
      "pitch_deg": -33.6,
-     "u": 0.3903,
+     "u": 0.3902,
      "v": 0.6864
+    },
+    {
+     "id": "TP20",
+     "distance": 911.3,
+     "yaw_deg": 89.1,
+     "yaw_rel_deg": 179.1,
+     "pitch_deg": 2.9,
+     "u": 0.9974,
+     "v": 0.4838
+    }
+   ]
+  },
+  {
+   "id": "TP20",
+   "station": "har_hazeitim",
+   "shot": "TP20_har_hazeitim",
+   "title": "הר הזיתים – מבט אל שער שושן והבית",
+   "loc": [
+    1050.0,
+    60.0,
+    136.5
+   ],
+   "target": [
+    -100.0,
+    45.0,
+    30.0
+   ],
+   "eye_z": 136.5,
+   "eye_height": 3.2,
+   "yaw_deg": 269.3,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 20:35): תחנה חדשה. על ראש הר הזיתים (הר המשחה) ממזרח להר הבית, כ-800 אמות מן החומה המזרחית (קרקע המודל z 133.3, עין 3.2 אמות; קו ראייה פנוי אל שער שושן ופתח ההיכל נבדק בקרן); מבט מערבה מעל הקדרון אל שער שושן, חומת המזרח הנמוכה, עזרת הנשים, שער ניקנור והאולם בזהב. מקור: מידות ב,ד ('כל הכתלים שהיו שם היו גבוהים, חוץ מכותל המזרחי, שהכהן השורף את הפרה עומד בראש הר המשחה ומכוון ורואה בפתחו של היכל'); מידות א,ג ('שער המזרחי עליו שושן הבירה צורה'); פרה ג,ו",
+   "sources": [
+    "מידות ב,ד ('כל הכתלים שהיו שם היו גבוהים, חוץ מכותל המזרחי, שהכהן השורף את הפרה עומד בראש הר המשחה ומכוון ורואה בפתחו של היכל')",
+    "מידות א,ג ('שער המזרחי עליו שושן הבירה צורה')",
+    "פרה ג,ו"
+   ],
+   "status": "pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP20_har_hazeitim",
+    "model": "v94",
+    "reason": "תחנה חדשה"
+   },
+   "neighbours": [
+    {
+     "id": "TP01",
+     "distance": 860.5,
+     "yaw_deg": 269.0,
+     "yaw_rel_deg": -0.3,
+     "pitch_deg": -8.9,
+     "u": 0.4991,
+     "v": 0.5495
+    },
+    {
+     "id": "TP11",
+     "distance": 911.3,
+     "yaw_deg": 269.1,
+     "yaw_rel_deg": -0.2,
+     "pitch_deg": -2.9,
+     "u": 0.4993,
+     "v": 0.5162
+    },
+    {
+     "id": "TP18",
+     "distance": 1000.0,
+     "yaw_deg": 265.3,
+     "yaw_rel_deg": -4.0,
+     "pitch_deg": -6.6,
+     "u": 0.489,
+     "v": 0.5368
     }
    ]
   },
@@ -119,8 +185,17 @@
      "yaw_deg": 244.8,
      "yaw_rel_deg": -25.2,
      "pitch_deg": 6.6,
-     "u": 0.43,
+     "u": 0.4299,
      "v": 0.4631
+    },
+    {
+     "id": "TP20",
+     "distance": 860.5,
+     "yaw_deg": 89.0,
+     "yaw_rel_deg": 179.0,
+     "pitch_deg": 8.9,
+     "u": 0.9972,
+     "v": 0.4505
     }
    ]
   },
@@ -148,13 +223,13 @@
     "ב,ב ('כל הנכנסין להר הבית נכנסין דרך ימין')",
     "רמב\"ם בית הבחירה ה,ט"
    ],
-   "status": "pending",
+   "status": "failed_rerender_pending",
    "file": null,
    "model": null,
    "pending_shot": {
-    "shot": "TP17_shaarei_chulda",
-    "model": "v92",
-    "reason": "תחנה חדשה"
+    "shot": "TP17b_shaarei_chulda",
+    "model": "v94",
+    "reason": "רינדור חוזר (TP17 נכשל: צל הסטיו, מצלמה הוזזה צפונה)"
    },
    "neighbours": [
     {
@@ -163,7 +238,7 @@
      "yaw_deg": 341.2,
      "yaw_rel_deg": 1.9,
      "pitch_deg": 0.0,
-     "u": 0.5053,
+     "u": 0.5054,
      "v": 0.5
     },
     {
@@ -172,7 +247,7 @@
      "yaw_deg": 19.4,
      "yaw_rel_deg": 40.1,
      "pitch_deg": 4.9,
-     "u": 0.6114,
+     "u": 0.6113,
      "v": 0.4729
     },
     {
@@ -181,7 +256,7 @@
      "yaw_deg": 343.3,
      "yaw_rel_deg": 4.0,
      "pitch_deg": 4.3,
-     "u": 0.5111,
+     "u": 0.511,
      "v": 0.476
     }
    ]
@@ -211,14 +286,9 @@
     "סוכה ד,ט ('הגיעו לשער המים')",
     "רמב\"ם בית הבחירה ה,ג"
    ],
-   "status": "pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP16_soreg_vehachel",
-    "model": "v92",
-    "reason": "תחנה חדשה"
-   },
+   "status": "passed",
+   "file": "pano_TP16_soreg_vehachel_v93.jpg",
+   "model": "v93",
    "neighbours": [
     {
      "id": "TP06",
@@ -244,15 +314,24 @@
      "yaw_deg": 355.5,
      "yaw_rel_deg": -4.5,
      "pitch_deg": 17.8,
-     "u": 0.4875,
+     "u": 0.4876,
      "v": 0.4011
+    },
+    {
+     "id": "TP17",
+     "distance": 171.1,
+     "yaw_deg": 161.2,
+     "yaw_rel_deg": 161.2,
+     "pitch_deg": 0.0,
+     "u": 0.9479,
+     "v": 0.5
     }
    ]
   },
   {
    "id": "TP02",
    "station": "ezrat_nashim",
-   "shot": "TP02_ezrat_nashim",
+   "shot": "TP02c_ezrat_nashim",
    "title": "עזרת הנשים",
    "loc": [
     50.0,
@@ -272,8 +351,8 @@
     "מידות ב,ה"
    ],
    "status": "passed",
-   "file": "pano_TP02_ezrat_nashim_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP02c_ezrat_nashim_v92.jpg",
+   "model": "v92",
    "neighbours": [
     {
      "id": "TP03",
@@ -301,6 +380,24 @@
      "pitch_deg": 5.3,
      "u": 0.5,
      "v": 0.4704
+    },
+    {
+     "id": "TP11",
+     "distance": 120.9,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": 41.9,
+     "u": 0.0,
+     "v": 0.2671
+    },
+    {
+     "id": "TP01",
+     "distance": 150.1,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -2.3,
+     "u": 0.0,
+     "v": 0.5127
     }
    ]
   },
@@ -328,14 +425,9 @@
     "סוכה נא,ב",
     "רמב\"ם בית הבחירה ה,ט"
    ],
-   "status": "pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP18_gizuztra",
-    "model": "v92",
-    "reason": "תחנה חדשה"
-   },
+   "status": "passed",
+   "file": "pano_TP18_gizuztra_v93.jpg",
+   "model": "v93",
    "neighbours": [
     {
      "id": "TP02",
@@ -343,7 +435,7 @@
      "yaw_deg": 351.4,
      "yaw_rel_deg": 45.1,
      "pitch_deg": -10.2,
-     "u": 0.6253,
+     "u": 0.6252,
      "v": 0.5566
     },
     {
@@ -352,7 +444,7 @@
      "yaw_deg": 315.9,
      "yaw_rel_deg": 9.6,
      "pitch_deg": -7.4,
-     "u": 0.5267,
+     "u": 0.5266,
      "v": 0.5413
     },
     {
@@ -361,8 +453,44 @@
      "yaw_deg": 306.1,
      "yaw_rel_deg": -0.2,
      "pitch_deg": -2.3,
-     "u": 0.4994,
+     "u": 0.4995,
      "v": 0.5128
+    },
+    {
+     "id": "TP11",
+     "distance": 124.5,
+     "yaw_deg": 50.5,
+     "yaw_rel_deg": 104.2,
+     "pitch_deg": 33.6,
+     "u": 0.7894,
+     "v": 0.3136
+    },
+    {
+     "id": "TP01",
+     "distance": 155.8,
+     "yaw_deg": 64.8,
+     "yaw_rel_deg": 118.5,
+     "pitch_deg": -6.6,
+     "u": 0.8291,
+     "v": 0.5369
+    },
+    {
+     "id": "TP17",
+     "distance": 211.7,
+     "yaw_deg": 199.4,
+     "yaw_rel_deg": -106.9,
+     "pitch_deg": -4.9,
+     "u": 0.203,
+     "v": 0.5271
+    },
+    {
+     "id": "TP20",
+     "distance": 1000.0,
+     "yaw_deg": 85.3,
+     "yaw_rel_deg": 139.0,
+     "pitch_deg": 6.6,
+     "u": 0.8862,
+     "v": 0.4632
     }
    ]
   },
@@ -395,9 +523,9 @@
    "file": null,
    "model": null,
    "pending_shot": {
-    "shot": "TP14b_shaar_nikanor_bifnim",
-    "model": "v92",
-    "reason": "רינדור חוזר"
+    "shot": "TP14d_shaar_nikanor_mibifnim",
+    "model": "v94",
+    "reason": "רינדור חוזר (TP14b/TP14c נכשלו: תקרת המעבר שחורה)"
    },
    "neighbours": [
     {
@@ -426,6 +554,24 @@
      "pitch_deg": -15.8,
      "u": 0.5,
      "v": 0.5878
+    },
+    {
+     "id": "TP02",
+     "distance": 80.8,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": -5.3,
+     "u": 0.5,
+     "v": 0.5296
+    },
+    {
+     "id": "TP18",
+     "distance": 112.1,
+     "yaw_deg": 126.1,
+     "yaw_rel_deg": 36.1,
+     "pitch_deg": 2.3,
+     "u": 0.6003,
+     "v": 0.4872
     }
    ]
   },
@@ -482,6 +628,24 @@
      "pitch_deg": 12.3,
      "u": 0.432,
      "v": 0.4317
+    },
+    {
+     "id": "TP02",
+     "distance": 54.0,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": 0.0,
+     "u": 0.0,
+     "v": 0.5
+    },
+    {
+     "id": "TP18",
+     "distance": 92.7,
+     "yaw_deg": 135.9,
+     "yaw_rel_deg": -134.1,
+     "pitch_deg": 7.4,
+     "u": 0.1274,
+     "v": 0.4587
     }
    ]
   },
@@ -538,6 +702,15 @@
      "pitch_deg": -12.3,
      "u": 0.0,
      "v": 0.5681
+    },
+    {
+     "id": "TP08",
+     "distance": 60.0,
+     "yaw_deg": 328.3,
+     "yaw_rel_deg": 58.3,
+     "pitch_deg": 2.4,
+     "u": 0.6619,
+     "v": 0.4867
     }
    ]
   },
@@ -582,7 +755,7 @@
      "id": "TP14",
      "distance": 24.5,
      "yaw_deg": 38.8,
-     "yaw_rel_deg": 119.7,
+     "yaw_rel_deg": 119.8,
      "pitch_deg": -5.9,
      "u": 0.8326,
      "v": 0.5325
@@ -595,6 +768,15 @@
      "pitch_deg": 18.6,
      "u": 0.432,
      "v": 0.3969
+    },
+    {
+     "id": "TP03",
+     "distance": 46.9,
+     "yaw_deg": 65.5,
+     "yaw_rel_deg": 146.5,
+     "pitch_deg": -12.3,
+     "u": 0.907,
+     "v": 0.5683
     }
    ]
   },
@@ -656,6 +838,24 @@
      "pitch_deg": -21.1,
      "u": 0.9769,
      "v": 0.6173
+    },
+    {
+     "id": "TP21",
+     "distance": 68.1,
+     "yaw_deg": 267.0,
+     "yaw_rel_deg": -93.0,
+     "pitch_deg": 14.0,
+     "u": 0.2416,
+     "v": 0.4221
+    },
+    {
+     "id": "TP17",
+     "distance": 212.6,
+     "yaw_deg": 163.3,
+     "yaw_rel_deg": 163.3,
+     "pitch_deg": -4.3,
+     "u": 0.9535,
+     "v": 0.524
     }
    ]
   },
@@ -717,6 +917,24 @@
      "pitch_deg": -14.8,
      "u": 0.3919,
      "v": 0.582
+    },
+    {
+     "id": "TP06",
+     "distance": 37.1,
+     "yaw_deg": 180.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -13.7,
+     "u": 0.0,
+     "v": 0.5763
+    },
+    {
+     "id": "TP16",
+     "distance": 81.1,
+     "yaw_deg": 175.5,
+     "yaw_rel_deg": 175.5,
+     "pitch_deg": -17.8,
+     "u": 0.9876,
+     "v": 0.5989
     }
    ]
   },
@@ -749,9 +967,9 @@
    "file": null,
    "model": null,
    "pending_shot": {
-    "shot": "TP13b_mekom_hakiyor",
-    "model": "v92",
-    "reason": "רינדור חוזר"
+    "shot": "TP13c_mekom_hakiyor",
+    "model": "v94",
+    "reason": "רינדור חוזר (TP13b נכשל: חור שחור ברגל האולם, נחושת מנומרת; מצלמה בסמן S07)"
    },
    "neighbours": [
     {
@@ -760,7 +978,7 @@
      "yaw_deg": 58.0,
      "yaw_rel_deg": 93.5,
      "pitch_deg": 17.3,
-     "u": 0.7598,
+     "u": 0.7597,
      "v": 0.404
     },
     {
@@ -769,7 +987,7 @@
      "yaw_deg": 131.2,
      "yaw_rel_deg": 166.7,
      "pitch_deg": 0.0,
-     "u": 0.9631,
+     "u": 0.963,
      "v": 0.5
     },
     {
@@ -778,8 +996,96 @@
      "yaw_deg": 4.2,
      "yaw_rel_deg": 39.7,
      "pitch_deg": 0.0,
-     "u": 0.6103,
+     "u": 0.6102,
      "v": 0.5
+    },
+    {
+     "id": "TP09",
+     "distance": 45.6,
+     "yaw_deg": 335.1,
+     "yaw_rel_deg": 10.6,
+     "pitch_deg": 7.6,
+     "u": 0.5295,
+     "v": 0.458
+    },
+    {
+     "id": "TP21",
+     "distance": 51.3,
+     "yaw_deg": 239.7,
+     "yaw_rel_deg": -84.8,
+     "pitch_deg": 18.7,
+     "u": 0.2646,
+     "v": 0.3959
+    },
+    {
+     "id": "TP16",
+     "distance": 70.7,
+     "yaw_deg": 154.2,
+     "yaw_rel_deg": -170.3,
+     "pitch_deg": -13.1,
+     "u": 0.0269,
+     "v": 0.5727
+    }
+   ]
+  },
+  {
+   "id": "TP21",
+   "station": "beit_haparva",
+   "shot": "TP21_gag_beit_haparva",
+   "title": "על גג לשכת הפרוה",
+   "loc": [
+    -137.0,
+    -20.5,
+    35.7
+   ],
+   "target": [
+    -80.0,
+    45.0,
+    25.0
+   ],
+   "eye_z": 35.7,
+   "eye_height": 3.2,
+   "yaw_deg": 41.0,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 20:35): תחנה חדשה. על גג לשכת הפרוה שבדרום העזרה (גג z 32.5, עין 3.2 אמות; שתי אמות מצפון לפנים חומת העזרה, y -22.5), שעליו בית הטבילה של הכהן הגדול ביום הכיפורים; מבט מלמעלה צפונה-מזרחה על העזרה: המזבח והכבש מדרומו, הכיור, מעלות האולם ופניו. מקור: מידות ה,ג ('לשכת הפרוה... ועל גגה היה בית טבילה לכהן גדול ביום הכפורים'); יומא ג,ג ('וכולן בקדש על בית הפרוה')",
+   "sources": [
+    "מידות ה,ג ('לשכת הפרוה... ועל גגה היה בית טבילה לכהן גדול ביום הכפורים')",
+    "יומא ג,ג ('וכולן בקדש על בית הפרוה')"
+   ],
+   "status": "pending",
+   "file": null,
+   "model": null,
+   "pending_shot": {
+    "shot": "TP21_gag_beit_haparva",
+    "model": "v94",
+    "reason": "תחנה חדשה"
+   },
+   "neighbours": [
+    {
+     "id": "TP13",
+     "distance": 51.3,
+     "yaw_deg": 59.7,
+     "yaw_rel_deg": 18.7,
+     "pitch_deg": -18.7,
+     "u": 0.5521,
+     "v": 0.6041
+    },
+    {
+     "id": "TP10",
+     "distance": 67.6,
+     "yaw_deg": 348.8,
+     "yaw_rel_deg": -52.2,
+     "pitch_deg": -8.9,
+     "u": 0.3549,
+     "v": 0.5496
+    },
+    {
+     "id": "TP06",
+     "distance": 68.1,
+     "yaw_deg": 87.0,
+     "yaw_rel_deg": 46.0,
+     "pitch_deg": -14.0,
+     "u": 0.6277,
+     "v": 0.5779
     }
    ]
   },
@@ -836,6 +1142,15 @@
      "pitch_deg": -2.4,
      "u": 0.4119,
      "v": 0.5133
+    },
+    {
+     "id": "TP19",
+     "distance": 79.7,
+     "yaw_deg": 341.3,
+     "yaw_rel_deg": 161.3,
+     "pitch_deg": -11.6,
+     "u": 0.9481,
+     "v": 0.5643
     }
    ]
   },
@@ -892,6 +1207,42 @@
      "pitch_deg": 0.0,
      "u": 0.2616,
      "v": 0.5
+    },
+    {
+     "id": "TP15",
+     "distance": 52.6,
+     "yaw_deg": 351.3,
+     "yaw_rel_deg": 81.3,
+     "pitch_deg": 0.0,
+     "u": 0.7257,
+     "v": 0.5
+    },
+    {
+     "id": "TP08",
+     "distance": 55.5,
+     "yaw_deg": 23.3,
+     "yaw_rel_deg": 113.3,
+     "pitch_deg": 0.0,
+     "u": 0.8148,
+     "v": 0.5
+    },
+    {
+     "id": "TP10",
+     "distance": 58.3,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 5.9,
+     "u": 0.5,
+     "v": 0.4672
+    },
+    {
+     "id": "TP19",
+     "distance": 126.1,
+     "yaw_deg": 358.6,
+     "yaw_rel_deg": 88.6,
+     "pitch_deg": -7.3,
+     "u": 0.7462,
+     "v": 0.5405
     }
    ]
   },
@@ -930,7 +1281,7 @@
      "yaw_deg": 91.9,
      "yaw_rel_deg": 65.3,
      "pitch_deg": 0.0,
-     "u": 0.6815,
+     "u": 0.6814,
      "v": 0.5
     },
     {
@@ -939,7 +1290,7 @@
      "yaw_deg": 171.3,
      "yaw_rel_deg": 144.7,
      "pitch_deg": 0.0,
-     "u": 0.9019,
+     "u": 0.9018,
      "v": 0.5
     },
     {
@@ -948,8 +1299,17 @@
      "yaw_deg": 195.1,
      "yaw_rel_deg": 168.5,
      "pitch_deg": 6.4,
-     "u": 0.9681,
+     "u": 0.968,
      "v": 0.4647
+    },
+    {
+     "id": "TP19",
+     "distance": 74.9,
+     "yaw_deg": 3.9,
+     "yaw_rel_deg": -22.7,
+     "pitch_deg": -12.3,
+     "u": 0.437,
+     "v": 0.5685
     }
    ]
   },
@@ -979,14 +1339,9 @@
     "יומא כה,א ('חציה בקודש וחציה בחול')",
     "רמב\"ם בית הבחירה ה,יז"
    ],
-   "status": "pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP19_tzafon_har_habayit",
-    "model": "v92",
-    "reason": "תחנה חדשה"
-   },
+   "status": "passed",
+   "file": "pano_TP19_tzafon_har_habayit_v93.jpg",
+   "model": "v93",
    "neighbours": [
     {
      "id": "TP15",
@@ -1003,7 +1358,7 @@
      "yaw_deg": 161.3,
      "yaw_rel_deg": -23.9,
      "pitch_deg": 11.6,
-     "u": 0.4336,
+     "u": 0.4337,
      "v": 0.4357
     },
     {
@@ -1070,6 +1425,15 @@
      "pitch_deg": -7.6,
      "u": 0.1809,
      "v": 0.542
+    },
+    {
+     "id": "TP15",
+     "distance": 54.2,
+     "yaw_deg": 15.1,
+     "yaw_rel_deg": 105.1,
+     "pitch_deg": -6.4,
+     "u": 0.7919,
+     "v": 0.5353
     }
    ]
   },
@@ -1120,13 +1484,13 @@
      "v": 0.5328
     },
     {
-     "id": "TP13",
-     "distance": 68.9,
-     "yaw_deg": 126.7,
-     "yaw_rel_deg": -143.3,
-     "pitch_deg": -5.0,
-     "u": 0.102,
-     "v": 0.5278
+     "id": "TP21",
+     "distance": 67.6,
+     "yaw_deg": 168.8,
+     "yaw_rel_deg": -101.2,
+     "pitch_deg": 8.9,
+     "u": 0.2188,
+     "v": 0.4504
     }
    ],
    "rejected": [
