@@ -1,0 +1,154 @@
+{
+ "shot": "TP10d_heichal_bifnim",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": "found2",
+ "n_model": 7,
+ "dim": [
+  3,
+  4
+ ],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    626.1,
+    514.6,
+    627.4,
+    517.4
+   ],
+   "bbox_full": [
+    626.1,
+    514.6,
+    627.4,
+    517.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    629.4,
+    514.7,
+    630.7,
+    517.6
+   ],
+   "bbox_full": [
+    629.4,
+    514.7,
+    630.7,
+    517.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    633.2,
+    516.1,
+    633.9,
+    517.7
+   ],
+   "bbox_full": [
+    632.9,
+    514.8,
+    634.3,
+    517.8
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    638.8,
+    516.2,
+    639.5,
+    517.8
+   ],
+   "bbox_full": [
+    638.4,
+    514.8,
+    639.8,
+    517.8
+   ],
+   "dim": true,
+   "in_frame": true,
+   "visible": true,
+   "hidden": false,
+   "scale": 0.55
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    637.9,
+    514.9,
+    639.3,
+    518.0
+   ],
+   "bbox_full": [
+    637.9,
+    514.9,
+    639.3,
+    518.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    641.9,
+    515.0,
+    643.3,
+    518.2
+   ],
+   "bbox_full": [
+    641.9,
+    515.0,
+    643.3,
+    518.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": true,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    646.1,
+    515.1,
+    647.6,
+    518.3
+   ],
+   "bbox_full": [
+    646.1,
+    515.1,
+    647.6,
+    518.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": true,
+   "hidden": true,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
