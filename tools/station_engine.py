@@ -97,7 +97,11 @@ def local_queue():
 
 def main():
     last_pull = 0
+    sys.path.insert(0, os.path.join(REPO, 'tools'))
+    from shabbat_guard import is_shabbat
     while not os.path.exists(os.path.join(WORK, 'engine.stop')):
+        if is_shabbat():  # שישה ימים בשבוע – בשבת לא עובדים
+            save(running=None, shabbat=now()); time.sleep(300); continue
         try:
             if time.time() - last_pull > 600:
                 pull(); farm_frames(); last_pull = time.time()
