@@ -642,7 +642,10 @@ if bpy.data.objects.get('chel_choma__m_ffffff_0.00_0.90_tex'):
     print(('PASS' if ok else 'FAIL'),'chel wall open opposite every inner gate (%d openings)'%len(_op),_bad,'| Middot 1,4-5; 1,7; 2,6 (gates of the azara, beit hamoked, ezrat nashim)')
 # --- v50 (T-393): seven separate flames, one over each ner (lamps_state in render; Yoma 33a; Tamid 3,9; 6,1) ---
 _f7=sorted([o for o in bpy.data.objects if o.name.startswith('menorah_flames_n') and o.type=='MESH' and not o.hide_render],key=lambda o:o.name)
-if _f7 or bpy.context.scene.get('model_version','v0')>='v50':
+def _mvn():   # ענן 15.12.2026: השוואה מספרית – 'v100'>='v50' כמחרוזת שקר, וחמש בדיקות דילגו בשקט ב-v100
+    try: return int(str(bpy.context.scene.get('model_version','v0')).lstrip('v'))
+    except Exception: return 0
+if _f7 or _mvn()>=50:
     _lt={o.get('ner'):o for o in bpy.data.objects if o.name.startswith('L_ner_') and o.type=='LIGHT'}
     _bad=[o.name for o in _f7 if o.get('ner') not in _lt or abs(_lt[o.get('ner')].location.y-o.location.y)>0.05]
     ok=len(_f7)==7 and not _bad and not bpy.data.objects.get('menorah_flames'); fails+=not ok
@@ -658,7 +661,7 @@ if bpy.data.objects.get('moked_door_chel') and bpy.data.objects.get('chel_choma_
     ok=abs(b1[2]-6.0)<0.05 and abs(_z-6.0)<0.05 and _nm and _nm.startswith('chel__m_ffffff_0.00_0.70'); fails+=not ok
     print(('PASS' if ok else 'FAIL'),'beit hamoked chol door: sill at 6 and the ground just outside is the chel floor (6), not a step',round(b1[2],2),round(_z,2),_nm,'| Middot 1,7; Rambam BH 5,3; 6,1 (T-390)')
 # --- v50 (T-392): no floor face coincident with the azara wall face (coplanar faces rendered black beside the gatehouses) ---
-if bpy.context.scene.get('model_version','v0')>='v50':
+if _mvn()>=50:
     _co=0
     for _nm in ('azara__m_ffffff_0.00_0.70_tex','ezratKohanim__m_ffffff_0.00_0.70_tex'):
         _o=bpy.data.objects[_nm]; _M=_o.matrix_world
@@ -682,7 +685,7 @@ try:
 except Exception as _e:
     print('INFO coplanar_check skipped:',_e)
 # --- v54 (T-560/T-561, night 28): beit hamoked sleepers - perchei kehuna on the floor, elders on the stone rovdin, not in bigdei kodesh ---
-if bpy.context.scene.get('model_version','v0')>='v54':
+if _mvn()>=54:
     _ys=[o for o in bpy.data.objects if o.name.startswith('yashen_') and o.name.endswith('_kesat') and not o.hide_render]
     _pr=[o for o in _ys if o.get('kind')=='perach']; _zk=[o for o in _ys if o.get('kind')=='zaken']
     _len=[max(bb(o.name)[1][0]-bb(o.name)[0][0],bb(o.name)[1][1]-bb(o.name)[0][1]) for o in _ys]
