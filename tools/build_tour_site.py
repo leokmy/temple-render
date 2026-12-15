@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""build_tour_site.py – בונה את דף הסיור 360 לפרסום (ארטיפקט "סיור בבית המקדש – פנורמות").
+
+הדף עצמו: player/tour/site/index.html. הנתונים: player/tour/pano_stations.json.
+התמונות לא במאגר הראשי. הן נלקחות מענפי frames/<run> (פלט החווה) או מתיקיות מקומיות שניתנות ב---local.
+שימוש: python3 tools/build_tour_site.py <תיקיית פלט> [--local DIR ...]
+הפלט: <פלט>/index.html, <פלט>/stations.json, <פלט>/p/TPnn.jpg – ואז מפרסמים את התיקייה (publish_files, slug בתוך station_state).
+"""
+import json, os, re, subprocess, sys, glob, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def git(*a, binary=False):
+    r = subprocess.run(['git', '-C', ROOT] + list(a), capture_output=True)
+    return r.stdout if binary else r.stdout.decode('utf-8', 'replace')
+
+
+def frames_index():
+    """שם קובץ -> (ענף, נתיב) בענף frames הכי חדש שמכיל אותו."""
+    git('fetch', '-q', '--filter=blob:none', 'origin', '+refs/heads/frames/*:refs/remotes/origin/frames/*')
+    refs = git('for-each-ref', '--sort=-committerdate', '--format=%(refname)', 'refs/remotes/origin/frames').split()
+    idx = {}
+    for ref in refs:
+        for path in git('ls-tree', '-r', '--name-only', ref).split('\n'):
+            if path.endswith('.jpg'):
+                idx.setdefault(os.path.basename(path)[:-4], (ref, path))
+    return idx
+
+
+def main():
+    out = sys.argv[1]
+    local = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--local']
+    os.makedirs(os.path.join(out, 'p'), exist_ok=True)
+    d = json.load(open(os.path.join(ROOT, 'player/tour/pano_stations.json'), encoding='utf-8'))
+    idx = frames_index()
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+    st, miss = [], []
+    for s in d['stations']:
+        e = {k: s.get(k) for k in ('id', 'title', 'note', 'sources', 'status', 'model', 'loc', 'yaw_deg', 'eye_height')}
+        e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
+        if s['status'] == 'passed' and s.get('file'):
+            names = [re.sub(r'^pano_|_v\d+[a-z]?\.jpg$', '', s['file']), s['shot']]
+            dst = os.path.join(out, 'p', s['id'] + '.jpg')
+            src = None
+            for nm in names:
+                for L in local:
+                    hits = sorted(glob.glob(os.path.join(L, '**', nm + '.jpg'), recursive=True), key=os.path.getmtime)
+                    if hits: src = hits[-1]; break
+                if src: break
+            if src: shutil.copy(src, dst)
+            else:
+                for nm in names:
+                    if nm in idx:
+                        ref, path = idx[nm]
+                        open(dst, 'wb').write(git('show', '%s:%s' % (ref, path), binary=True)); src = ref; break
+            if src:
+                if Image:
+                    im = Image.open(dst).convert('RGB')
+                    if im.width > 2048: im = im.resize((2048, 1024), Image.LANCZOS)
+                    im.save(dst, quality=84, optimize=True)
+                e['img'] = 'p/%s.jpg' % s['id']
+            else:
+                miss.append(s['id'])
+        st.append(e)
+    json.dump({'generated': d.get('generated'), 'stations': st}, open(os.path.join(out, 'stations.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    shutil.copy(os.path.join(ROOT, 'player/tour/site/index.html'), os.path.join(out, 'index.html'))
+    print('stations %d, images %d, missing %s' % (len(st), sum(1 for e in st if e.get('img')), miss or '-'))
+
+
+if __name__ == '__main__':
+    main()
