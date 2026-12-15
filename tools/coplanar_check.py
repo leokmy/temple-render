@@ -3,6 +3,8 @@
 # שתי פאות באותו מישור (ציר-מקביל: אותו ציר נורמל ואותה קואורדינטה ±1 ס"מ) שהמלבנים שלהן חופפים בשטח > MIN_AREA –
 # Cycles מרנדר אותן כ-z-fighting (כתם שחור/מהבהב), כמו רצפת העזרה מול פני חומתה בצד בתי השערים (T-392; מידות ב,ג; רמב"ם בית הבחירה ו,א).
 # נספרות רק פאות שפונות לאותו כיוון (פאות גב אל גב – קיר דו-צדדי – נספרות בנפרד, INFO).
+# ענן 15.12.2026 23:55: איחוד הדלי השכן בלי תלות בסדר (קודם – לפי הפאה הראשונה ברשימה, כך שהזזת פאה אחת שינתה אילו זוגות נבדקים,
+#   ופאות הדלי השכן נספרו פעמיים). הבסיס נכתב מחדש מ-v100 באלגוריתם החדש: אותם זוגות בדיוק, פחות 10 שכבר תוקנו מאז v60, וכל מונה <= הישן.
 # בסיס: data/coplanar_baseline.json – מספר הזוגות הידועים לכל זוג אובייקטים. FAIL רק על זוג חדש או על גידול (מודל חדש לא מוסיף כתמים).
 # שימוש: python3 -I tools/coplanar_check.py [work/model.blend] [--write-baseline] [--top 20]
 # measure_guard.py מריץ אותו (אם הקובץ קיים) כבדיקה אחת. לא משנה את המודל ואינו נוגע במידות.
@@ -33,14 +35,15 @@ def scan(bpy):
     same = collections.Counter(); back = collections.Counter(); ex = {}
     keys = sorted(planes)
     for k in keys:
-        L = list(planes[k])
-        for d in (-1, 1):                       # שכנים בגבול העיגול
-            L += [x for x in planes.get((k[0], k[1] + d), []) if abs(x[6] - planes[k][0][6]) <= TOL] if d == 1 else []
+        own = planes[k]; ids = set(map(id, own))
+        L = list(own) + list(planes.get((k[0], k[1] + 1), []))   # שכנים בגבול העיגול – בלי תלות בסדר
         L.sort(key=lambda x: x[2])
         for i, a in enumerate(L):
             for b in L[i + 1:]:
                 if b[2] >= a[3] - TOL: break
                 if a is b: continue
+                if id(a) not in ids and id(b) not in ids: continue   # שניהם מן הדלי השכן – נבדקים בדלי שלהם
+                if abs(a[6] - b[6]) > TOL: continue
                 du = min(a[3], b[3]) - max(a[2], b[2]); dv = min(a[5], b[5]) - max(a[4], b[4])
                 if du <= TOL or dv <= TOL or du * dv < MIN_AREA: continue
                 if a[0] == b[0]: continue          # בתוך אותו אובייקט – לרוב פאות סמוכות של רשת מעוגלת; לא נבדק
