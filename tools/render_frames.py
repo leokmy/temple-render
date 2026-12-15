@@ -78,6 +78,8 @@ sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.see
 sc.render.resolution_x = W; sc.render.resolution_y = H; sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 93
 sc.render.threads_mode = 'AUTO'
+if os.environ.get('TEMPLE_THREADS'):  # המנוע המקומי מגביל ליבות, כדי שהמטען יספיק
+    sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ['TEMPLE_THREADS'])
 try: sc.render.use_persistent_data = True   # T-069: אותה סצנה בין פריימים – בלי בנייה מחדש
 except Exception: pass
 
@@ -316,6 +318,9 @@ for sh in mine:
     ev, why = expo(sh); sc.view_settings.exposure = ev
     print('exposure %s %.2f (%s)' % (sh['name'], ev, why), flush=True)
     cd.clip_start = float(sh.get('clip_start', 0.1))
+    # v89 (סוכן המודל, סבב 15.12): מצלמה חדשה ב-bpy נוצרת עם clip_end 1000 – כל מה שמעבר ל-1000 אמה (העיר, ground_terrain,
+    # טבעת ההרים ground_ofek_harim_v89) נחתך, ומתחת לאופק נראו שמי העולם שמתחת לאופק כ"ים" (TP11). ברירת מחדל 60000; שדה רשות "clip_end".
+    cd.clip_end = float(sh.get('clip_end', 60000.0))
     if 'ortho_scale' in sh: cd.type = 'ORTHO'; cd.ortho_scale = float(sh['ortho_scale'])
     else: cd.type = 'PERSP'
     PANO = bool(sh.get('pano'))               # T-1273: פנורמה equirectangular 2:1

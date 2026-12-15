@@ -69,11 +69,27 @@ def model_ok():
     return False
 
 
+def power_ok():
+    """רינדור מקומי רק בחשמל ובסוללה מעל 30% (15.12: המחשב נרדם ב-15:49 כשהסוללה התרוקנה תחת רינדור)."""
+    if os.name != 'nt': return True
+    import ctypes
+    class S(ctypes.Structure):
+        _fields_ = [('ac', ctypes.c_ubyte), ('flag', ctypes.c_ubyte), ('pct', ctypes.c_ubyte), ('r', ctypes.c_ubyte),
+                    ('life', ctypes.c_ulong), ('full', ctypes.c_ulong)]
+    s = S()
+    if not ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(s)): return True
+    if s.flag & 128 or s.pct == 255: return True  # אין סוללה
+    ok = s.ac == 1 and s.pct >= 30
+    save(power={'ac': s.ac, 'pct': s.pct, 'ok': ok})
+    return ok
+
+
 def local_queue():
     for f in sorted(glob.glob(os.path.join(REPO, 'queue', 'local', '*.json'))):
         name = os.path.splitext(os.path.basename(f))[0]
         out = os.path.join(WORK, 'out', 'local', name)
         if os.path.exists(os.path.join(out, 'DONE')): continue
+        if not power_ok(): return
         if not model_ok(): return
         try:
             shots = json.load(open(f, encoding='utf-8'))
@@ -86,7 +102,8 @@ def local_queue():
             rc = subprocess.run([PY, '-X', 'utf8', '-I', os.path.join(REPO, 'tools', 'render_frames.py'),
                                  '--blend', os.path.join(WORK, 'model.blend'), '--tex', os.path.join(WORK, 'tex'),
                                  '--shots', f, '--out', out, '--w', str(r0.get('w', 1280)), '--h', str(r0.get('h', 720)),
-                                 '--s', str(r0.get('s', 32))], stdout=lg, stderr=subprocess.STDOUT).returncode
+                                 '--s', str(r0.get('s', 32))], stdout=lg, stderr=subprocess.STDOUT,
+                                env=dict(os.environ, TEMPLE_THREADS='8')).returncode
         qa = subprocess.run([PY, '-X', 'utf8', '-I', os.path.join(REPO, 'tools', 'visual_qa.py'), out,
                              '--json', os.path.join(out, 'qa.json')], capture_output=True).returncode
         open(os.path.join(out, 'DONE'), 'w', encoding='utf-8').write(json.dumps(
