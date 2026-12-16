@@ -50,7 +50,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא · בלי מגע: סיבוב איטי</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -63,7 +63,9 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=n=>String(n||'').replace(/^[^:]{0,80}\(תחנת Windows[^)]*\):\s*/,'').replace(/^תחנה חדשה\.\s*/,'');
-let S=[],cur=-1,lon=180,lat=0,fov=75;
+let S=[],cur=-1,lon=180,lat=0,fov=75,idle=performance.now();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches; // סיבוב איטי אחרי 8 שניות בלי מגע (לא למי שביקש בלי תנועה)
+const poke=()=>{idle=performance.now()};
 const view=$('view'),R=new THREE.WebGLRenderer({antialias:true});view.prepend(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(fov,1,1,1100);
 const g=new THREE.SphereGeometry(500,64,40);g.scale(-1,1,1);
@@ -90,6 +92,7 @@ function mapCone(){if(!cone||cur<0)return;const s=S[cur];if(!s.loc||s.yaw_deg==n
 function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);R.setPixelRatio(Math.min(devicePixelRatio,2));cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(view);
 function frame(){
+  if(!still&&!dn&&!pz&&performance.now()-idle>8000&&mat.map)lon+=0.04;
   lat=Math.max(-85,Math.min(85,lat));const ph=(90-lat)*Math.PI/180,th=lon*Math.PI/180;
   cam.fov=fov;cam.updateProjectionMatrix();
   cam.lookAt(500*Math.sin(ph)*Math.cos(th),500*Math.cos(ph),500*Math.sin(ph)*Math.sin(th));
@@ -108,6 +111,7 @@ function show(i){
   document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   hs.forEach(o=>o.el.remove());hs=[];
   lon=180;lat=s.eye_height===null?-20:0;
+  poke();
   if(!s.img){mat.map=null;mat.color.set(0x111111);mat.needsUpdate=true;$('wait').textContent='התחנה הזו עדיין בעבודה';return}
   $('wait').textContent='טוען…';
   const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent=''};
@@ -119,6 +123,7 @@ function show(i){
 }
 let dn=null,pz=null;const pts=new Map();
 const pd=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,poke,{passive:true}));
 view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs,#fs'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
   if(pts.size===2){dn=null;pz={d:pd(),fov}}else if(pts.size===1){dn={x:e.clientX,y:e.clientY,lon,lat};view.classList.add('drag')}});
 view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
