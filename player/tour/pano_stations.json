@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11c_mabat_al",
+   "shot": "TP11d_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -31,8 +31,8 @@
     "מידות ב,א"
    ],
    "status": "passed",
-   "file": "pano_TP11c_mabat_al_v92.jpg",
-   "model": "v92",
+   "file": "pano_TP11d_mabat_al_v107.jpg",
+   "model": "v107",
    "neighbours": [
     {
      "id": "TP01",
@@ -1192,7 +1192,7 @@
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07e_bein_haulam_lamizbeach",
+   "shot": "TP07f_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -1213,8 +1213,8 @@
     "ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP07e_bein_haulam_lamizbeach_v106.jpg",
-   "model": "v106",
+   "file": "pano_TP07f_bein_haulam_lamizbeach_v107.jpg",
+   "model": "v107",
    "neighbours": [
     {
      "id": "TP09",
@@ -1419,7 +1419,7 @@
   {
    "id": "TP09",
    "station": "ulam",
-   "shot": "TP09b_ulam_bifnim",
+   "shot": "TP09c_ulam_bifnim",
    "title": "בתוך האולם",
    "loc": [
     -114.0,
@@ -1440,8 +1440,8 @@
     "ד,ז"
    ],
    "status": "passed",
-   "file": "pano_TP09b_ulam_bifnim_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP09c_ulam_bifnim_v107.jpg",
+   "model": "v107",
    "neighbours": [
     {
      "id": "TP07",
