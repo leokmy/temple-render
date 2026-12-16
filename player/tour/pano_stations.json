@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11f_mabat_al",
+   "shot": "TP11h_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -31,8 +31,8 @@
     "מידות ב,א"
    ],
    "status": "passed",
-   "file": "pano_TP11f_mabat_al_v110.jpg",
-   "model": "v110",
+   "file": "pano_TP11h_mabat_al_v115.jpg",
+   "model": "v115",
    "neighbours": [
     {
      "id": "TP01",
