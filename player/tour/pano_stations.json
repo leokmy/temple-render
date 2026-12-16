@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11d_mabat_al",
+   "shot": "TP11e_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -31,8 +31,8 @@
     "מידות ב,א"
    ],
    "status": "passed",
-   "file": "pano_TP11d_mabat_al_v107.jpg",
-   "model": "v107",
+   "file": "pano_TP11e_mabat_al_v109.jpg",
+   "model": "v109",
    "neighbours": [
     {
      "id": "TP01",
@@ -1419,7 +1419,7 @@
   {
    "id": "TP09",
    "station": "ulam",
-   "shot": "TP09c_ulam_bifnim",
+   "shot": "TP09d_ulam_bifnim",
    "title": "בתוך האולם",
    "loc": [
     -114.0,
@@ -1440,8 +1440,8 @@
     "ד,ז"
    ],
    "status": "passed",
-   "file": "pano_TP09c_ulam_bifnim_v107.jpg",
-   "model": "v107",
+   "file": "pano_TP09d_ulam_ritzpa_v108.jpg",
+   "model": "v108",
    "neighbours": [
     {
      "id": "TP07",
