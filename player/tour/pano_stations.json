@@ -573,7 +573,7 @@
   {
    "id": "TP03",
    "station": "shaar_nikanor",
-   "shot": "TP03_maalot_nikanor",
+   "shot": "TP03b_maalot_nikanor",
    "title": "למרגלות חמש עשרה המעלות",
    "loc": [
     -4.0,
@@ -594,8 +594,8 @@
     "ב,ג (דלתות נחושת – יומא לח,א)"
    ],
    "status": "passed",
-   "file": "pano_TP03_shaar_nikanor_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP03b_maalot_nikanor_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP04",
@@ -641,6 +641,13 @@
      "pitch_deg": 7.4,
      "u": 0.1274,
      "v": 0.4587
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP03_maalot_nikanor",
+     "model": "v87",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (כרכובים באבן, שיש במישקים, רצפת האולם, סיד המזבח)"
     }
    ]
   },
@@ -712,7 +719,7 @@
   {
    "id": "TP12",
    "station": "duchan",
-   "shot": "TP12_duchan_halevi",
+   "shot": "TP12b_duchan_halevi",
    "title": "הדוכן – מקום הלויים",
    "loc": [
     -45.75,
@@ -734,8 +741,8 @@
     "רמב\"ם בית הבחירה ו,ג"
    ],
    "status": "passed",
-   "file": "pano_TP12_duchan_halevi_v89.jpg",
-   "model": "v89",
+   "file": "pano_TP12b_duchan_halevi_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP14",
@@ -790,6 +797,13 @@
      "pitch_deg": 1.0,
      "u": 0.0416,
      "v": 0.4945
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP12_duchan_halevi",
+     "model": "v89",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (כרכובים באבן, שיש במישקים, רצפת האולם, סיד המזבח)"
     }
    ]
   },
@@ -1122,7 +1136,7 @@
   {
    "id": "TP08",
    "station": "beit_hamitbachayim",
-   "shot": "TP08_beit_hamitbachayim",
+   "shot": "TP08b_beit_hamitbachayim",
    "title": "בית המטבחיים",
    "loc": [
     -70.0,
@@ -1143,8 +1157,8 @@
     "ה,ב"
    ],
    "status": "passed",
-   "file": "pano_TP08_beit_hamitbachayim_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP08b_beit_hamitbachayim_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP15",
@@ -1181,6 +1195,13 @@
      "pitch_deg": -11.6,
      "u": 0.9481,
      "v": 0.5643
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP08_beit_hamitbachayim",
+     "model": "v87",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (כרכובים באבן, שיש במישקים, רצפת האולם, סיד המזבח)"
     }
    ]
   },
@@ -1288,7 +1309,7 @@
   {
    "id": "TP15",
    "station": "lishkat_hagazit",
-   "shot": "TP15_lishkat_hagazit",
+   "shot": "TP15b_lishkat_hagazit",
    "title": "לשכת הגזית",
    "loc": [
     -100.0,
@@ -1311,8 +1332,8 @@
     "רמב\"ם בית הבחירה ה,יז"
    ],
    "status": "passed",
-   "file": "pano_TP15_lishkat_hagazit_v89.jpg",
-   "model": "v89",
+   "file": "pano_TP15b_lishkat_hagazit_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP08",
@@ -1349,6 +1370,13 @@
      "pitch_deg": -12.3,
      "u": 0.437,
      "v": 0.5685
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP15_lishkat_hagazit",
+     "model": "v89",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (כרכובים באבן, שיש במישקים, רצפת האולם, סיד המזבח)"
     }
    ]
   },
