@@ -397,12 +397,12 @@
     },
     {
      "id": "TP04",
-     "distance": 88.8,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 4.8,
-     "u": 0.5,
-     "v": 0.4731
+     "distance": 96.1,
+     "yaw_deg": 285.1,
+     "yaw_rel_deg": 15.1,
+     "pitch_deg": 4.5,
+     "u": 0.542,
+     "v": 0.4751
     },
     {
      "id": "TP11",
@@ -634,12 +634,12 @@
    "neighbours": [
     {
      "id": "TP04",
-     "distance": 35.3,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 12.3,
-     "u": 0.5,
-     "v": 0.4319
+     "distance": 46.5,
+     "yaw_deg": 303.0,
+     "yaw_rel_deg": 33.0,
+     "pitch_deg": 9.3,
+     "u": 0.5917,
+     "v": 0.4484
     },
     {
      "id": "TP14",
@@ -689,68 +689,73 @@
   {
    "id": "TP04",
    "station": "ezrat_israel",
-   "shot": "TP04f_ezrat_yisrael",
+   "shot": "TP04h_ezrat_yisrael_tzafon",
    "title": "עזרת ישראל",
    "loc": [
-    -38.5,
-    45.0,
+    -42.5,
+    70.0,
     16.7
    ],
    "target": [
     -100.0,
-    45.0,
-    22.0
+    40.0,
+    24.0
    ],
    "eye_z": 16.7,
    "eye_height": 3.2,
-   "yaw_deg": 270.0,
-   "note": "עזרת ישראל (רצפה z 13.5), בין שער ניקנור לדוכן; מבט מערבה אל הדוכן, המזבח והאולם. מקור: מידות ב,ו; ה,א",
+   "yaw_deg": 242.4,
+   "note": "עזרת ישראל (רצפה z 13.5), בחלקה הצפוני, 4 אמות ממערב לשער ניקנור ו-25 אמות מצפון לציר; מבט דרום-מערבה אל מעלות הדוכן, המזבח והאולם. כאן עמדו ישראל בשעת העבודה. מקור: מידות ב,ו ('עזרת ישראל היתה אורך מאה ושלשים וחמש על רחב אחת עשרה'); ה,א",
    "sources": [
     "מידות ב,ו",
     "ה,א"
    ],
    "status": "passed",
-   "file": "pano_TP04f_ezrat_yisrael_v120.jpg",
-   "model": "v120",
+   "file": "pano_TP04h_ezrat_yisrael_tzafon_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP12",
-     "distance": 20.5,
-     "yaw_deg": 200.9,
-     "yaw_rel_deg": -69.1,
-     "pitch_deg": 7.0,
-     "u": 0.308,
-     "v": 0.4611
+     "distance": 44.2,
+     "yaw_deg": 184.2,
+     "yaw_rel_deg": -58.2,
+     "pitch_deg": 3.2,
+     "u": 0.3384,
+     "v": 0.482
     },
     {
      "id": "TP03",
-     "distance": 35.3,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": -12.3,
-     "u": 0.0,
-     "v": 0.5681
+     "distance": 46.5,
+     "yaw_deg": 123.0,
+     "yaw_rel_deg": -119.4,
+     "pitch_deg": -9.3,
+     "u": 0.1683,
+     "v": 0.5516
     },
     {
      "id": "TP05",
-     "distance": 43.1,
-     "yaw_deg": 231.3,
-     "yaw_rel_deg": -38.7,
-     "pitch_deg": 15.2,
-     "u": 0.3926,
-     "v": 0.4156
+     "distance": 59.5,
+     "yaw_deg": 209.2,
+     "yaw_rel_deg": -33.2,
+     "pitch_deg": 10.9,
+     "u": 0.4078,
+     "v": 0.4392
     },
     {
      "id": "TP02",
-     "distance": 88.8,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": -4.8,
-     "u": 0.0,
-     "v": 0.5269
+     "distance": 96.1,
+     "yaw_deg": 105.1,
+     "yaw_rel_deg": -137.3,
+     "pitch_deg": -4.5,
+     "u": 0.1187,
+     "v": 0.5249
     }
    ],
    "superseded": [
+    {
+     "shot": "TP04f_ezrat_yisrael",
+     "model": "v120",
+     "reason": "ענן 16.12 18:35: TP04f/TP04g עמדו בתוך פתח שער ניקנור (x ‎-38.5), חצי אמה מ-TP14 – אותה תחנה. TP04h בצפון עזרת ישראל (‎-42.5, 70), עבר בעין על v121"
+    },
     {
      "shot": "TP04e_ezrat_yisrael",
      "model": "v91",
@@ -797,12 +802,12 @@
     },
     {
      "id": "TP04",
-     "distance": 20.5,
-     "yaw_deg": 20.9,
-     "yaw_rel_deg": 101.9,
-     "pitch_deg": -7.0,
-     "u": 0.783,
-     "v": 0.5389
+     "distance": 44.2,
+     "yaw_deg": 4.2,
+     "yaw_rel_deg": 85.2,
+     "pitch_deg": -3.2,
+     "u": 0.7367,
+     "v": 0.518
     },
     {
      "id": "TP05",
@@ -1009,12 +1014,12 @@
     },
     {
      "id": "TP04",
-     "distance": 43.1,
-     "yaw_deg": 51.3,
-     "yaw_rel_deg": 51.3,
-     "pitch_deg": -15.2,
-     "u": 0.6426,
-     "v": 0.5844
+     "distance": 59.5,
+     "yaw_deg": 29.2,
+     "yaw_rel_deg": 29.2,
+     "pitch_deg": -10.9,
+     "u": 0.5811,
+     "v": 0.5608
     },
     {
      "id": "TP09",
