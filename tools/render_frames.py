@@ -45,6 +45,8 @@
 #   השוט ונשמר <name>_torch_path.json: torches[i].path בפורמט "t:x:y;..." (t שניות מ-f0, x,y שברי הפריים) ו-points [t,x,y,z,גלוי].
 #   live_shot ("torch": true בקליפ) ממפה אותו לחיתוך, גוזר d מן העומק (z → disparity כמו depth_from_file) ומעביר ל-still_to_motion
 #   (torches / --torch_path). מקור: רמב"ם בית הבחירה ח,יא "ושתי אבוקות של אור בידם"; תמיד א,ג.
+#   שדה רשות "sun": {"az": מעלות מן המזרח נגד כיוון השעון (דרום ‎-90), "el": גובה} (ענן 16.12) – כיוון השמש לשוט הזה בלבד
+#   (אור השמש וצומת השמיים יחד; העקומות המונפשות מושתקות ומוחזרות אחרי הרינדור).
 #   שדה רשות "pano": true (T-1273, סוכן א, תחנה 7) – פנורמה 360×180: מצלמת PANORAMA/EQUIRECTANGULAR של Cycles ביחס 2:1 (רוחב --w או
 #   "pano_w", גובה חצי ממנו – לשוט הזה בלבד). רק מצלמה חופשית (loc/target); המבט מאוזן (האופק ישר), מרכז התמונה לכיוון target.
 #   lens אינו בשימוש. חלונות הלהבות של menorah_probe מוטלים בהטלת equirect (tools/pano_proj.py; בדיקה: tools/test_pano_proj.py).
@@ -299,6 +301,35 @@ cd = bpy.data.cameras.new('rf_cam'); kc = bpy.data.objects.new('rf_cam', cd); sc
 shots = json.load(open(SHOTS, encoding='utf-8'))
 mine = [sh for i, sh in enumerate(shots) if i % SHARDS == SHARD and (not ONLY or sh['name'] in ONLY.split(','))]
 print('shard %d/%d: %d shots' % (SHARD, SHARDS, len(mine)), flush=True)
+def _fcurves(idblock):
+    ad = getattr(idblock, 'animation_data', None)
+    if not ad or not ad.action: return []
+    a = ad.action
+    if hasattr(a, 'layers') and a.layers:
+        return [fc for l in a.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+    return list(getattr(a, 'fcurves', []))
+
+
+def sun_override(spec):
+    """ענן 16.12: כיוון שמש לשוט אחד. מחזיר את העקומות שהושתקו (להחזרה אחרי הרינדור)."""
+    if not spec: return []
+    import math
+    sun = bpy.data.objects.get('sun')
+    if sun is None: raise SystemExit('sun: אין עצם sun במודל')
+    az, el = math.radians(float(spec['az'])), math.radians(float(spec['el']))
+    muted = [fc for fc in _fcurves(sun) if fc.data_path == 'rotation_euler']
+    sky = None
+    if sc.world and sc.world.node_tree:
+        sky = next((n for n in sc.world.node_tree.nodes if n.type == 'TEX_SKY'), None)
+        muted += [fc for fc in _fcurves(sc.world.node_tree) if fc.data_path in ('nodes["%s"].sun_rotation' % (sky.name if sky else ''),
+                                                                            'nodes["%s"].sun_elevation' % (sky.name if sky else ''))]
+    for fc in muted: fc.mute = True
+    z = az + math.pi / 2                      # כמו המודל: בפריים 10801 z=1.312 ↔ az ‎-15°; שמיים: sun_rotation = π − z
+    sun.rotation_euler = (math.pi / 2 - el, 0.0, z)
+    if sky is not None: sky.sun_rotation = (math.pi - z) % (2 * math.pi); sky.sun_elevation = el
+    return muted
+
+
 for sh in mine:
     out = os.path.join(OUT, sh['name'] + '.jpg')
     if os.path.exists(out): continue
@@ -313,6 +344,11 @@ for sh in mine:
         kc.location = sh['loc']
         kc.rotation_euler = (Vector(sh['target']) - Vector(sh['loc'])).to_track_quat('-Z', 'Y').to_euler()
         cd.lens = float(sh['lens']) if isinstance(sh.get('lens'), (int, float)) else float(sh.get('focal', 35)); sc.camera = kc
+    # ענן (סבב 16.12 22:35): "sun": {"az": מעלות, "el": מעלות} – כיוון השמש לשוט הזה בלבד (אור השמש וצומת השמיים יחד).
+    # az נמדד מן המזרח (+x) נגד כיוון השעון: צפון 90, דרום ‎-90. הצורך: ב-'noon' השמש במזרח בגובה 25° (בערך 08:30), ורחבת
+    # הר הבית שממזרח לחיל כולה בצל הסטיו המזרחי. העקומות המונפשות מושתקות לשוט ומוחזרות אחריו; המודל אינו משתנה.
+    sun_muted = sun_override(sh.get('sun'))
+    if sun_muted: print('sun %s az %s el %s' % (sh['name'], sh['sun'].get('az'), sh['sun'].get('el')), flush=True)
     dim = set_lamps(sh.get('lamps_state'))
     if sh.get('lamps_state'): print('lamps %s %s: dim %s' % (sh['name'], sh['lamps_state'], dim), flush=True)
     ev, why = expo(sh); sc.view_settings.exposure = ev
@@ -517,6 +553,9 @@ for sh in mine:
     if film_lens_of(sh) and 'loc' in sh:     # T-475: עדשה ואוויר עם עומק אמיתי
         lens_post(sh, out, D)
     for o, d in reversed(swapped): m = o.data; o.data = d; bpy.data.meshes.remove(m)
+    if sun_muted:
+        for fc in sun_muted: fc.mute = False
+        sc.frame_set(sc.frame_current)
     for o in hidden: o.hide_render = False
     for o in shown: o.hide_render = True
     if ws_node is not None:                   # T-933: החזרת העולם
