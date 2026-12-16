@@ -1573,7 +1573,7 @@
   {
    "id": "TP09",
    "station": "ulam",
-   "shot": "TP09d_ulam_bifnim",
+   "shot": "TP09e_ulam_bifnim",
    "title": "בתוך האולם",
    "loc": [
     -114.0,
@@ -1594,8 +1594,8 @@
     "ד,ז"
    ],
    "status": "passed",
-   "file": "pano_TP09d_ulam_ritzpa_v108.jpg",
-   "model": "v108",
+   "file": "pano_TP09e_ulam_bifnim_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP07",
@@ -1633,12 +1633,20 @@
      "u": 0.7919,
      "v": 0.5353
     }
+   ],
+   "superseded": [
+    {
+     "shot": "TP09d_ulam_bifnim",
+     "file": "pano_TP09d_ulam_ritzpa_v108.jpg",
+     "model": "v108",
+     "reason": "ענן 16.12 20:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49874012920), עבר בעין"
+    }
    ]
   },
   {
    "id": "TP10",
    "station": "heichal",
-   "shot": "TP10f_heichal_bifnim",
+   "shot": "TP10g_heichal_bifnim",
    "title": "בתוך ההיכל",
    "loc": [
     -151.0,
@@ -1660,8 +1668,8 @@
     "רמב\"ם בית הבחירה ג,יב"
    ],
    "status": "passed",
-   "file": "pano_TP10f_heichal_bifnim_v100.jpg",
-   "model": "v100",
+   "file": "pano_TP10g_heichal_bifnim_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP09",
@@ -1687,6 +1695,14 @@
      "shot": "TP10c_heichal_bifnim",
      "model": "v90",
      "reason": "קירות הזהב כתומים ומונוטוניים עם כתמי ברק מטושטשים; נשאר TP10b"
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP10f_heichal_bifnim",
+     "file": "pano_TP10f_heichal_bifnim_v100.jpg",
+     "model": "v100",
+     "reason": "ענן 16.12 20:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49874012920), עבר בעין"
     }
    ]
   }

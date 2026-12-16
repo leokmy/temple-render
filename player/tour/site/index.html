@@ -20,6 +20,9 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 .hs{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;background:rgba(201,150,40,.85);color:#fff;border-radius:22px;padding:6px 12px;font:600 14px Assistant,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 10px #0008;min-height:36px}
 .hs:hover,.hs:focus-visible{background:#b07a10;outline:2px solid #fff}
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
+#fs{position:absolute;top:10px;inset-inline-end:12px;background:#000a;color:#fff;border:1px solid #fff8;border-radius:12px;padding:6px 12px;font:600 14px Assistant,sans-serif;cursor:pointer;min-height:36px;z-index:2}
+#fs:hover,#fs:focus-visible{background:#000d;outline:2px solid #fff}
+#view:fullscreen{height:100vh}
 #hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
@@ -45,7 +48,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-235 -195 400 380" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -114,7 +117,7 @@ function show(i){
 }
 let dn=null,pz=null;const pts=new Map();
 const pd=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
-view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
+view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs,#fs'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
   if(pts.size===2){dn=null;pz={d:pd(),fov}}else if(pts.size===1){dn={x:e.clientX,y:e.clientY,lon,lat};view.classList.add('drag')}});
 view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pz&&pts.size===2){fov=Math.max(35,Math.min(95,pz.fov*pz.d/Math.max(1,pd())));return}
@@ -123,7 +126,11 @@ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pz=null;dn=null;view.classLis
 view.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(95,fov+e.deltaY*0.05))},{passive:false});
 $('prev').addEventListener('click',()=>show((cur-1+S.length)%S.length));
 $('next').addEventListener('click',()=>show((cur+1)%S.length));
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click()});
+const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
+if(!view.requestFullscreen)fsb.hidden=true;
+fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullscreen():view.requestFullscreen()).catch(()=>{})});
+document.addEventListener('fullscreenchange',()=>{fsb.textContent=fsOn()?'✕ יציאה ממסך מלא':'⛶ מסך מלא';size()});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click()});
 fetch('stations.json').then(r=>r.json()).then(d=>{
   S=d.stations;const ok=S.filter(s=>s.img).length;
   $('strip').innerHTML=S.map((s,k)=>'<button class="st" role="listitem" data-k="'+k+'">'+(s.img?'<img loading="lazy" alt="" src="'+esc(s.img)+'">':'<div class="ph">בעבודה</div>')+'<span>'+esc(s.id+' · '+s.title)+'</span></button>').join('');
