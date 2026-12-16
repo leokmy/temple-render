@@ -204,7 +204,7 @@
   {
    "id": "TP17",
    "station": "chulda",
-   "shot": "TP17c_shaarei_chulda",
+   "shot": "TP17d_shaarei_chulda",
    "title": "שערי חולדה – דרום הר הבית",
    "loc": [
     -10.0,
@@ -226,8 +226,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP17c_shaarei_chulda_v96.jpg",
-   "model": "v96",
+   "file": "pano_TP17d_shaarei_chulda_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP16",
@@ -262,6 +262,13 @@
      "shot": "TP17b_shaarei_chulda",
      "model": "v94",
      "reason": "פס שחור בפינת כותל העזרה (פאת קצה כפולה, תוקנה ב-v95)"
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP17c_shaarei_chulda",
+     "model": "v96",
+     "reason": "ענן 16.12 18:35: רינדור מחדש על v121 באותו מקום – אחרי הכרכובים באבן, השיש במישקים, שערי הזהב, סיד המזבח והעצים"
     }
    ]
   },
@@ -527,7 +534,7 @@
   {
    "id": "TP14",
    "station": "shaar_nikanor",
-   "shot": "TP14e_shaar_nikanor_mibifnim",
+   "shot": "TP14f_shaar_nikanor_mibifnim",
    "title": "בתוך שער ניקנור",
    "loc": [
     -39.0,
@@ -550,8 +557,8 @@
     "יומא לח,א"
    ],
    "status": "passed",
-   "file": "pano_TP14e_shaar_nikanor_mibifnim_v95.jpg",
-   "model": "v95",
+   "file": "pano_TP14f_shaar_nikanor_mibifnim_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP12",
@@ -588,6 +595,13 @@
      "pitch_deg": 2.4,
      "u": 0.1631,
      "v": 0.4867
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP14e_shaar_nikanor_mibifnim",
+     "model": "v95",
+     "reason": "ענן 16.12 18:35: רינדור מחדש על v121 באותו מקום – אחרי הכרכובים באבן, השיש במישקים, שערי הזהב, סיד המזבח והעצים"
     }
    ]
   },

@@ -36,6 +36,10 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 .st img,.st .ph{display:block;width:100%;height:96px;object-fit:cover;background:#2a241a}
 .st .ph{display:grid;place-items:center;color:#a8987a;font-size:13px}
 .st span{display:block;padding:6px 8px;font-size:14px;line-height:1.3}
+#map{direction:ltr;display:block;width:100%;height:auto;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+#map .dot{fill:var(--mut);cursor:pointer}#map .dot.on{fill:var(--gold);stroke:var(--ink);stroke-width:2}#map .dot.off{fill:none;stroke:var(--mut);stroke-width:1.5}
+#map .lab{font:600 11px Assistant,sans-serif;fill:var(--mut);pointer-events:none}#map .bayit{fill:none;stroke:var(--line);stroke-width:2}
+#map .cone{fill:var(--gold);opacity:.28;pointer-events:none}#map .compass{font:600 12px Assistant,sans-serif;fill:var(--mut)}
 .legend{grid-column:1/-1;color:var(--mut);font-size:14px}
 </style>
 </head>
@@ -44,7 +48,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 <div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="hint">גרירה: הסתכלות · גלגלת: קירוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
-<aside><h3>מקורות</h3><ul id="src"></ul></aside>
+<aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-235 -195 400 380" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
 </main>
@@ -62,6 +66,22 @@ const mat=new THREE.MeshBasicMaterial({color:0x111111}),sph=new THREE.Mesh(g,mat
 const loader=new THREE.TextureLoader(),cache={};
 const dir=(u,v)=>{const p=u*2*Math.PI,t=v*Math.PI;return new THREE.Vector3(Math.cos(p)*Math.sin(t),Math.cos(t),Math.sin(p)*Math.sin(t)).multiplyScalar(400)};
 let hs=[];
+const MX=[-228,158],MY=[-188,182],NS='http://www.w3.org/2000/svg';
+const mxy=s=>[Math.max(MX[0],Math.min(MX[1],s.loc[0])),-Math.max(MY[0],Math.min(MY[1],s.loc[1]))];
+let cone=null;
+function mapBuild(){const m=$('map');if(!m)return;
+  m.innerHTML='<rect class="bayit" x="-209" y="-80" width="100" height="70"/><text class="lab" x="-159" y="-16" text-anchor="middle">הבית</text><text class="compass" x="150" y="-178" text-anchor="middle">צ ↑</text>';
+  cone=document.createElementNS(NS,'path');cone.setAttribute('class','cone');m.appendChild(cone);
+  S.forEach((s,k)=>{if(!s.loc)return;const[x,y]=mxy(s);const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',5);c.setAttribute('class','dot'+(s.img?'':' off'));c.dataset.k=k;
+    const t=document.createElementNS(NS,'title');t.textContent=s.id+' · '+s.title+(s.loc[0]>MX[1]?' (מחוץ למפה, מזרחה)':'');c.appendChild(t);
+    c.addEventListener('click',()=>show(k));m.appendChild(c);
+    const l=document.createElementNS(NS,'text');l.setAttribute('class','lab');const far=s.loc[0]>MX[1];if(far)l.setAttribute('text-anchor','end');l.setAttribute('x',far?x-8:x+8);l.setAttribute('y',y+4);l.textContent=s.id.replace('TP','')+(far?' הר הזיתים →':'');m.appendChild(l)})}
+function mapCone(){if(!cone||cur<0)return;const s=S[cur];if(!s.loc||s.yaw_deg==null){cone.setAttribute('d','');return}
+  const[x,y]=mxy(s),b=(s.yaw_deg+lon-180)*Math.PI/180,h=fov/2*Math.PI/180,r=46;
+  const P=a=>(x+r*Math.sin(a)).toFixed(1)+' '+(y-r*Math.cos(a)).toFixed(1);
+  cone.setAttribute('d','M'+x+' '+y+'L'+P(b-h)+'A'+r+' '+r+' 0 0 1 '+P(b+h)+'Z')}
+
 function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);R.setPixelRatio(Math.min(devicePixelRatio,2));cam.aspect=w/h;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(view);
 function frame(){
@@ -71,7 +91,7 @@ function frame(){
   R.render(scene,cam);
   const w=view.clientWidth,h=view.clientHeight;
   for(const o of hs){const p=o.p.clone().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.1&&Math.abs(p.y)<1.1;o.el.style.display=vis?'':'none';if(vis){o.el.style.left=((p.x+1)/2*w)+'px';o.el.style.top=((1-p.y)/2*h)+'px'}}
-  requestAnimationFrame(frame)}
+  mapCone();requestAnimationFrame(frame)}
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
   $('t').textContent=s.id+' · '+s.title;
@@ -79,6 +99,7 @@ function show(i){
   $('n').textContent=clean(s.note);
   $('src').innerHTML=(s.sources||[]).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>—</li>';
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
   document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   hs.forEach(o=>o.el.remove());hs=[];
   lon=180;lat=s.eye_height===null?-20:0;
@@ -103,6 +124,7 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   S=d.stations;const ok=S.filter(s=>s.img).length;
   $('strip').innerHTML=S.map((s,k)=>'<button class="st" role="listitem" data-k="'+k+'">'+(s.img?'<img loading="lazy" alt="" src="'+esc(s.img)+'">':'<div class="ph">בעבודה</div>')+'<span>'+esc(s.id+' · '+s.title)+'</span></button>').join('');
   document.querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k)));
+  mapBuild();
   $('leg').textContent=ok+' מתוך '+S.length+' תחנות מוכנות · עודכן '+(d.generated||'')+' · כל תחנה עוברת בדיקה בעין מול המקורות לפני שהיא נכנסת.';
   const h=location.hash.slice(1),k=S.findIndex(s=>s.id===h);show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
 }).catch(()=>{$('wait').textContent='שגיאה בטעינת התחנות'});
