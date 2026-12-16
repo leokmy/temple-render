@@ -36,12 +36,12 @@
    "neighbours": [
     {
      "id": "TP01",
-     "distance": 105.5,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": -55.3,
-     "u": 0.0,
-     "v": 0.8075
+     "distance": 177.1,
+     "yaw_deg": 155.1,
+     "yaw_rel_deg": -114.9,
+     "pitch_deg": -29.4,
+     "u": 0.1808,
+     "v": 0.6631
     },
     {
      "id": "TP02",
@@ -102,12 +102,12 @@
    "neighbours": [
     {
      "id": "TP01",
-     "distance": 860.5,
-     "yaw_deg": 269.0,
-     "yaw_rel_deg": -0.3,
-     "pitch_deg": -8.9,
-     "u": 0.4991,
-     "v": 0.5495
+     "distance": 869.4,
+     "yaw_deg": 259.6,
+     "yaw_rel_deg": -9.7,
+     "pitch_deg": -8.8,
+     "u": 0.4731,
+     "v": 0.549
     },
     {
      "id": "TP11",
@@ -144,65 +144,65 @@
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01_har_habayit_mimizrach",
-   "title": "הר הבית מן המזרח",
+   "shot": "TP01c_har_habayit_dromit_mizrachit",
+   "title": "הר הבית מדרום-מזרח",
    "loc": [
-    200.0,
-    45.0,
+    205.0,
+    -95.0,
     3.2
    ],
    "target": [
-    -100.0,
+    -130.0,
     45.0,
-    30.0
+    40.0
    ],
    "eye_z": 3.2,
    "eye_height": 3.2,
-   "yaw_deg": 270.0,
-   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12): פנורמה מהר הבית, ממערב לשער שושן, על ציר הבית. עין 3.2 אמות מעל הר הבית (z 0). מקור: מידות ב,א; א,ג",
+   "yaw_deg": 292.7,
+   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12): פנורמה מהר הבית, ממערב לשער שושן, על ציר הבית. עין 3.2 אמות מעל הר הבית (z 0). מקור: מידות ב,א; א,ג | ענן 16.12 09:10: הועבר מ-(200,45) ל-(205,‎-95) – משם כותל עזרת הנשים הסתיר את הבית (TP01b נכשל); מכאן חזית האולם בזהב נראית מעל עזרת הנשים.",
    "sources": [
     "מידות ב,א",
     "א,ג"
    ],
    "status": "passed",
-   "file": "pano_TP01_har_habayit_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP01c_har_habayit_v113.jpg",
+   "model": "v113",
    "neighbours": [
     {
      "id": "TP11",
-     "distance": 105.5,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 55.3,
-     "u": 0.5,
-     "v": 0.1925
+     "distance": 177.1,
+     "yaw_deg": 335.1,
+     "yaw_rel_deg": 42.4,
+     "pitch_deg": 29.4,
+     "u": 0.6178,
+     "v": 0.3369
     },
     {
      "id": "TP02",
-     "distance": 150.1,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 2.3,
-     "u": 0.5,
-     "v": 0.4873
+     "distance": 209.0,
+     "yaw_deg": 312.1,
+     "yaw_rel_deg": 19.4,
+     "pitch_deg": 1.6,
+     "u": 0.5539,
+     "v": 0.4909
     },
     {
      "id": "TP18",
-     "distance": 155.8,
-     "yaw_deg": 244.8,
-     "yaw_rel_deg": -25.2,
-     "pitch_deg": 6.6,
-     "u": 0.4299,
-     "v": 0.4631
+     "distance": 163.8,
+     "yaw_deg": 297.0,
+     "yaw_rel_deg": 4.3,
+     "pitch_deg": 6.3,
+     "u": 0.512,
+     "v": 0.4649
     },
     {
      "id": "TP20",
-     "distance": 860.5,
-     "yaw_deg": 89.0,
-     "yaw_rel_deg": 179.0,
-     "pitch_deg": 8.9,
-     "u": 0.9972,
-     "v": 0.4505
+     "distance": 869.4,
+     "yaw_deg": 79.6,
+     "yaw_rel_deg": 146.9,
+     "pitch_deg": 8.8,
+     "u": 0.9081,
+     "v": 0.451
     }
    ]
   },
@@ -406,12 +406,12 @@
     },
     {
      "id": "TP01",
-     "distance": 150.1,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": -2.3,
-     "u": 0.0,
-     "v": 0.5127
+     "distance": 209.0,
+     "yaw_deg": 132.1,
+     "yaw_rel_deg": -137.9,
+     "pitch_deg": -1.6,
+     "u": 0.1169,
+     "v": 0.5091
     }
    ]
   },
@@ -481,12 +481,12 @@
     },
     {
      "id": "TP01",
-     "distance": 155.8,
-     "yaw_deg": 64.8,
-     "yaw_rel_deg": 118.5,
-     "pitch_deg": -6.6,
-     "u": 0.8291,
-     "v": 0.5369
+     "distance": 163.8,
+     "yaw_deg": 117.0,
+     "yaw_rel_deg": 170.7,
+     "pitch_deg": -6.3,
+     "u": 0.9743,
+     "v": 0.5351
     },
     {
      "id": "TP17",
