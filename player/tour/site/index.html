@@ -45,7 +45,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="hint">גרירה: הסתכלות · גלגלת: קירוב</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-235 -195 400 380" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -112,10 +112,14 @@ function show(i){
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   try{location.hash=s.id}catch(e){}
 }
-let dn=null;
-view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;dn={x:e.clientX,y:e.clientY,lon,lat};view.classList.add('drag');view.setPointerCapture(e.pointerId)});
-view.addEventListener('pointermove',e=>{if(!dn)return;const k=fov/view.clientHeight;lon=dn.lon-(e.clientX-dn.x)*k;lat=dn.lat+(e.clientY-dn.y)*k});
-const up=()=>{dn=null;view.classList.remove('drag')};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+let dn=null,pz=null;const pts=new Map();
+const pd=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
+  if(pts.size===2){dn=null;pz={d:pd(),fov}}else if(pts.size===1){dn={x:e.clientX,y:e.clientY,lon,lat};view.classList.add('drag')}});
+view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pz&&pts.size===2){fov=Math.max(35,Math.min(95,pz.fov*pz.d/Math.max(1,pd())));return}
+  if(!dn)return;const k=fov/view.clientHeight;lon=dn.lon-(e.clientX-dn.x)*k;lat=dn.lat+(e.clientY-dn.y)*k});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pz=null;dn=null;view.classList.remove('drag')};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 view.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(95,fov+e.deltaY*0.05))},{passive:false});
 $('prev').addEventListener('click',()=>show((cur-1+S.length)%S.length));
 $('next').addEventListener('click',()=>show((cur+1)%S.length));

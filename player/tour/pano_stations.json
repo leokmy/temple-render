@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11i_mabat_al",
+   "shot": "TP11j_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -31,8 +31,8 @@
     "מידות ב,א"
    ],
    "status": "passed",
-   "file": "pano_TP11i_mabat_al_v116.jpg",
-   "model": "v116",
+   "file": "pano_TP11j_mabat_al_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP01",
@@ -69,6 +69,14 @@
      "pitch_deg": 2.8,
      "u": 0.9807,
      "v": 0.4845
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP11i_mabat_al",
+     "file": "pano_TP11i_mabat_al_v116.jpg",
+     "model": "v116",
+     "reason": "ענן 16.12 19:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49861770911), עבר בעין"
     }
    ]
   },
@@ -139,7 +147,7 @@
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01d_har_habayit_darom",
+   "shot": "TP01e_har_habayit_darom",
    "title": "הר הבית מדרום",
    "loc": [
     60.0,
@@ -160,8 +168,8 @@
     "א,ג"
    ],
    "status": "passed",
-   "file": "pano_TP01d_har_habayit_v116.jpg",
-   "model": "v116",
+   "file": "pano_TP01e_har_habayit_darom_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP11",
@@ -198,6 +206,14 @@
      "pitch_deg": 7.5,
      "u": 0.833,
      "v": 0.4583
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP01d_har_habayit_darom",
+     "file": "pano_TP01d_har_habayit_v116.jpg",
+     "model": "v116",
+     "reason": "ענן 16.12 19:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49861770911), עבר בעין"
     }
    ]
   },
@@ -844,6 +860,15 @@
      "pitch_deg": 1.0,
      "u": 0.0416,
      "v": 0.4945
+    },
+    {
+     "id": "TP21",
+     "distance": 47.9,
+     "yaw_deg": 180.3,
+     "yaw_rel_deg": -98.7,
+     "pitch_deg": 20.1,
+     "u": 0.2259,
+     "v": 0.3881
     }
    ],
    "superseded": [
@@ -906,12 +931,12 @@
     },
     {
      "id": "TP21",
-     "distance": 50.5,
-     "yaw_deg": 259.7,
-     "yaw_rel_deg": -121.9,
-     "pitch_deg": 19.1,
-     "u": 0.1615,
-     "v": 0.3941
+     "distance": 47.5,
+     "yaw_deg": 99.0,
+     "yaw_rel_deg": 77.4,
+     "pitch_deg": 20.3,
+     "u": 0.7151,
+     "v": 0.3871
     },
     {
      "id": "TP16",
@@ -1038,6 +1063,15 @@
      "pitch_deg": -17.8,
      "u": 0.9876,
      "v": 0.5989
+    },
+    {
+     "id": "TP21",
+     "distance": 46.1,
+     "yaw_deg": 146.7,
+     "yaw_rel_deg": 146.7,
+     "pitch_deg": 9.6,
+     "u": 0.9074,
+     "v": 0.4466
     }
    ],
    "superseded": [
@@ -1106,12 +1140,12 @@
     },
     {
      "id": "TP21",
-     "distance": 51.9,
-     "yaw_deg": 252.9,
-     "yaw_rel_deg": -76.6,
-     "pitch_deg": 18.5,
-     "u": 0.2871,
-     "v": 0.397
+     "distance": 48.8,
+     "yaw_deg": 106.5,
+     "yaw_rel_deg": 137.0,
+     "pitch_deg": 19.8,
+     "u": 0.8804,
+     "v": 0.3901
     },
     {
      "id": "TP16",
@@ -1141,56 +1175,65 @@
   {
    "id": "TP21",
    "station": "beit_haparva",
-   "shot": "TP21_gag_beit_haparva",
-   "title": "על גג לשכת הפרוה",
+   "shot": "TP21e_gag_lishkat_hamadichin",
+   "title": "על גג לשכת המדיחין",
    "loc": [
-    -137.0,
-    -20.5,
+    -46.0,
+    -19.0,
     35.7
    ],
    "target": [
-    -80.0,
-    45.0,
-    25.0
+    -85.0,
+    40.0,
+    24.0
    ],
    "eye_z": 35.7,
    "eye_height": 3.2,
-   "yaw_deg": 41.0,
-   "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 20:35): תחנה חדשה. על גג לשכת הפרוה שבדרום העזרה (גג z 32.5, עין 3.2 אמות; שתי אמות מצפון לפנים חומת העזרה, y -22.5), שעליו בית הטבילה של הכהן הגדול ביום הכיפורים; מבט מלמעלה צפונה-מזרחה על העזרה: המזבח והכבש מדרומו, הכיור, מעלות האולם ופניו. מקור: מידות ה,ג ('לשכת הפרוה... ועל גגה היה בית טבילה לכהן גדול ביום הכפורים'); יומא ג,ג ('וכולן בקדש על בית הפרוה')",
+   "yaw_deg": 326.5,
+   "note": "על גג לשכת המדיחין שבדרום העזרה (גג z 32.5, עין 3.2 אמות), בפינה הדרומית-מזרחית, שממנה המסיבה עולה לגג בית הפרוה; מבט צפונה-מערבה מלמעלה על עזרת הכהנים: הכבש והמזבח, הכיור, מעלות האולם וחזית הזהב. כרמב\"ם, שלוש הלשכות האלה בדרום. | ענן 16.12 19:35: הוחלף מגג לשכת הפרוה (TP21d – מקום סגור) אל גג לשכת המדיחין; TP21e עבר בעין (ריצה 49861770911).",
    "sources": [
-    "מידות ה,ג ('לשכת הפרוה... ועל גגה היה בית טבילה לכהן גדול ביום הכפורים')",
-    "יומא ג,ג ('וכולן בקדש על בית הפרוה')"
+    "מידות ה,ג (\"לשכת המדיחין, ששם היו מדיחין קרבי הקדשים. ומשם מסבה עולה לגג בית הפרוה\")",
+    "רמב\"ם בית הבחירה ה,יז (\"שבדרום לשכת המלח. לשכת הפרוה. לשכת המדיחין\")"
    ],
-   "status": "failed",
-   "file": null,
-   "model": null,
+   "status": "passed",
+   "file": "pano_TP21e_gag_lishkat_hamadichin_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
+     "id": "TP12",
+     "distance": 47.9,
+     "yaw_deg": 0.3,
+     "yaw_rel_deg": 33.8,
+     "pitch_deg": -20.1,
+     "u": 0.5939,
+     "v": 0.6119
+    },
+    {
+     "id": "TP05",
+     "distance": 46.1,
+     "yaw_deg": 326.7,
+     "yaw_rel_deg": 0.2,
+     "pitch_deg": -9.6,
+     "u": 0.5004,
+     "v": 0.5534
+    },
+    {
      "id": "TP06",
-     "distance": 50.5,
-     "yaw_deg": 79.7,
-     "yaw_rel_deg": 38.7,
-     "pitch_deg": -19.1,
-     "u": 0.6076,
-     "v": 0.6059
+     "distance": 47.5,
+     "yaw_deg": 279.0,
+     "yaw_rel_deg": -47.5,
+     "pitch_deg": -20.3,
+     "u": 0.3682,
+     "v": 0.6129
     },
     {
      "id": "TP13",
-     "distance": 51.9,
-     "yaw_deg": 72.9,
-     "yaw_rel_deg": 31.9,
-     "pitch_deg": -18.5,
-     "u": 0.5885,
-     "v": 0.603
-    },
-    {
-     "id": "TP10",
-     "distance": 67.8,
-     "yaw_deg": 347.9,
-     "yaw_rel_deg": -53.1,
-     "pitch_deg": -8.9,
-     "u": 0.3526,
-     "v": 0.5495
+     "distance": 48.8,
+     "yaw_deg": 286.5,
+     "yaw_rel_deg": -40.0,
+     "pitch_deg": -19.8,
+     "u": 0.3888,
+     "v": 0.6099
     }
    ],
    "rejected": [
@@ -1198,13 +1241,13 @@
      "shot": "TP21_gag_beit_haparva",
      "model": "v94",
      "reason": "המצלמה צמודה לקיר; המבט על המזבח חסום – להזיז"
+    },
+    {
+     "shot": "TP21d_gag_beit_haparva",
+     "model": "v105",
+     "reason": "נבדק בענן 16.12 03:35 ולא נשלח: כתף האולם 14.5 אמות מצפון וכותל העזרה 3 אמות מדרום – מקום סגור"
     }
-   ],
-   "pending_shot": {
-    "shot": null,
-    "model": "v97",
-    "reason": "להזיז את המצלמה מן הקיר אל שפת הגג, מבט אל המזבח; שוט חדש בסבב הבא"
-   }
+   ]
   },
   {
    "id": "TP08",
@@ -1281,7 +1324,7 @@
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07f_bein_haulam_lamizbeach",
+   "shot": "TP07g_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -1302,8 +1345,8 @@
     "ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP07f_bein_haulam_lamizbeach_v107.jpg",
-   "model": "v107",
+   "file": "pano_TP07g_bein_haulam_lamizbeach_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP09",
@@ -1376,6 +1419,14 @@
      "pitch_deg": -7.3,
      "u": 0.7462,
      "v": 0.5405
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP07f_bein_haulam_lamizbeach",
+     "file": "pano_TP07f_bein_haulam_lamizbeach_v107.jpg",
+     "model": "v107",
+     "reason": "ענן 16.12 19:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49861770911), עבר בעין"
     }
    ]
   },
@@ -1629,15 +1680,6 @@
      "pitch_deg": -5.8,
      "u": 0.0,
      "v": 0.5323
-    },
-    {
-     "id": "TP21",
-     "distance": 67.8,
-     "yaw_deg": 167.9,
-     "yaw_rel_deg": -102.1,
-     "pitch_deg": 8.9,
-     "u": 0.2165,
-     "v": 0.4505
     }
    ],
    "rejected": [
