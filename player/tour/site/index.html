@@ -27,7 +27,7 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 #cap:empty{display:none}
 #dirx{position:absolute;top:44px;inset-inline-start:12px;background:#000a;color:#f3d58a;padding:3px 10px;border-radius:10px;font:600 13px Assistant,sans-serif;pointer-events:none;z-index:2}
 #dirx[hidden]{display:none}
-#hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px}
+#hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px;max-width:calc(100% - 150px)}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
 #info h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:6px}
@@ -52,7 +52,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא · בלי מגע: סיבוב איטי</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · F: מסך מלא</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -72,7 +72,7 @@ const view=$('view'),R=new THREE.WebGLRenderer({antialias:true});view.prepend(R.
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(fov,1,1,1100);
 const g=new THREE.SphereGeometry(500,64,40);g.scale(-1,1,1);
 const mat=new THREE.MeshBasicMaterial({color:0x111111}),sph=new THREE.Mesh(g,mat);scene.add(sph);
-const loader=new THREE.TextureLoader(),cache={};
+const loader=new THREE.TextureLoader(),cache={},pending={};
 const dir=(u,v)=>{const p=u*2*Math.PI,t=v*Math.PI;return new THREE.Vector3(Math.cos(p)*Math.sin(t),Math.cos(t),Math.sin(p)*Math.sin(t)).multiplyScalar(400)};
 let hs=[];
 const MX=[-244,262],MY=[-244,244],NS='http://www.w3.org/2000/svg';
@@ -126,7 +126,12 @@ function show(i){
     const el=document.createElement('button');el.className='hs';el.textContent=S[k].title.split('–')[0].trim();el.title=S[k].title;
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   try{location.hash=s.id}catch(e){}
+  setTimeout(()=>preload(i),1500);
 }
+// טעינה מוקדמת ברקע: התחנה הבאה, הקודמת והשכנות – כדי שהמעבר יהיה מיידי
+function preload(i){if(cur!==i)return;const ids=new Set([(i+1)%S.length,(i-1+S.length)%S.length]);
+  for(const n of S[i].neighbours||[]){const k=S.findIndex(x=>x.id===n.id);if(k>=0)ids.add(k)}
+  for(const k of ids){const im=S[k].img;if(im&&!cache[im]&&!pending[im]){pending[im]=1;loader.load(im,t=>{t.encoding=THREE.sRGBEncoding;cache[im]=t},undefined,()=>{delete pending[im]})}}}
 let dn=null,pz=null;const pts=new Map();
 const pd=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 ['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,poke,{passive:true}));
@@ -143,7 +148,9 @@ const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
 if(!view.requestFullscreen)fsb.hidden=true;
 fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullscreen():view.requestFullscreen()).catch(()=>{})});
 document.addEventListener('fullscreenchange',()=>{fsb.textContent=fsOn()?'✕ יציאה ממסך מלא':'⛶ מסך מלא';size()});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click()});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click();
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();lat=Math.max(-85,Math.min(85,lat+(e.key==='ArrowUp'?5:-5)))}
+  if(e.key==='+'||e.key==='=')fov=Math.max(35,fov-5);if(e.key==='-'||e.key==='_')fov=Math.min(95,fov+5)});
 fetch('stations.json').then(r=>r.json()).then(d=>{
   S=d.stations;const ok=S.filter(s=>s.img).length;
   $('strip').innerHTML=S.map((s,k)=>'<button class="st" role="listitem" data-k="'+k+'">'+(s.img?'<img loading="lazy" alt="" src="'+esc(s.img)+'">':'<div class="ph">בעבודה</div>')+'<span>'+esc(s.id+' · '+s.title)+'</span></button>').join('');
