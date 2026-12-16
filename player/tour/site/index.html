@@ -23,6 +23,8 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 #fs{position:absolute;top:10px;inset-inline-end:12px;background:#000a;color:#fff;border:1px solid #fff8;border-radius:12px;padding:6px 12px;font:600 14px Assistant,sans-serif;cursor:pointer;min-height:36px;z-index:2}
 #fs:hover,#fs:focus-visible{background:#000d;outline:2px solid #fff}
 #view:fullscreen{height:100vh}
+#cap{position:absolute;top:10px;inset-inline-start:12px;max-width:calc(100% - 170px);background:#000a;color:#fff;padding:5px 12px;border-radius:12px;font:600 15px Assistant,sans-serif;pointer-events:none;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cap:empty{display:none}
 #hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
@@ -48,7 +50,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או צביטה: קירוב · F: מסך מלא</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-235 -195 400 380" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -97,7 +99,7 @@ function frame(){
   mapCone();requestAnimationFrame(frame)}
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
-  $('t').textContent=s.id+' · '+s.title;
+  $('t').textContent=s.id+' · '+s.title;$('cap').textContent=s.title+' · '+(i+1)+'/'+S.length;
   $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+' · תחנה '+(i+1)+' מתוך '+S.length;
   $('n').textContent=clean(s.note);
   $('src').innerHTML=(s.sources||[]).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>—</li>';

@@ -147,7 +147,7 @@
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01e_har_habayit_darom",
+   "shot": "TP01f_har_habayit_darom",
    "title": "הר הבית מדרום",
    "loc": [
     60.0,
@@ -168,8 +168,8 @@
     "א,ג"
    ],
    "status": "passed",
-   "file": "pano_TP01e_har_habayit_darom_v121.jpg",
-   "model": "v121",
+   "file": "pano_TP01f_har_habayit_darom_v122.jpg",
+   "model": "v122",
    "neighbours": [
     {
      "id": "TP11",
@@ -214,13 +214,18 @@
      "file": "pano_TP01d_har_habayit_v116.jpg",
      "model": "v116",
      "reason": "ענן 16.12 19:35: רינדור חוזר על v121 באותו מקום וכיוון (ריצה 49861770911), עבר בעין"
+    },
+    {
+     "shot": "TP01e_har_habayit_darom",
+     "model": "v121",
+     "reason": "ענן 16.12 21:35: רינדור מחדש על v122 באותו מקום – גוון לכל לוח ושחיקה ברחבת הר הבית (ממצא 11 ברחבה)"
     }
    ]
   },
   {
    "id": "TP17",
    "station": "chulda",
-   "shot": "TP17d_shaarei_chulda",
+   "shot": "TP17e_shaarei_chulda",
    "title": "שערי חולדה – דרום הר הבית",
    "loc": [
     -10.0,
@@ -242,8 +247,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP17d_shaarei_chulda_v121.jpg",
-   "model": "v121",
+   "file": "pano_TP17e_shaarei_chulda_v122.jpg",
+   "model": "v122",
    "neighbours": [
     {
      "id": "TP16",
@@ -285,6 +290,11 @@
      "shot": "TP17c_shaarei_chulda",
      "model": "v96",
      "reason": "ענן 16.12 18:35: רינדור מחדש על v121 באותו מקום – אחרי הכרכובים באבן, השיש במישקים, שערי הזהב, סיד המזבח והעצים"
+    },
+    {
+     "shot": "TP17d_shaarei_chulda",
+     "model": "v121",
+     "reason": "ענן 16.12 21:35: רינדור מחדש על v122 באותו מקום – גוון לכל לוח ושחיקה ברחבת הר הבית (ממצא 11 ברחבה)"
     }
    ]
   },
