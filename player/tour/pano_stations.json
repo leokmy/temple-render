@@ -268,7 +268,7 @@
   {
    "id": "TP16",
    "station": "soreg",
-   "shot": "TP16_soreg_vehachel",
+   "shot": "TP16b_soreg_vehachel",
    "title": "הסורג והחיל מול שער המים",
    "loc": [
     -65.0,
@@ -291,8 +291,8 @@
     "רמב\"ם בית הבחירה ה,ג"
    ],
    "status": "passed",
-   "file": "pano_TP16_soreg_vehachel_v93.jpg",
-   "model": "v93",
+   "file": "pano_TP16b_soreg_vehachel_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP06",
@@ -335,12 +335,19 @@
     "shot": "TP16b_soreg_vehachel",
     "model": "v96",
     "reason": "הסורג בעץ (v96) ובדיקת פאות הקצה (v95)"
-   }
+   },
+   "superseded": [
+    {
+     "shot": "TP16_soreg_vehachel",
+     "model": "v93",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (תיקוני המראה v99–v120)"
+    }
+   ]
   },
   {
    "id": "TP02",
    "station": "ezrat_nashim",
-   "shot": "TP02c_ezrat_nashim",
+   "shot": "TP02d_ezrat_nashim",
    "title": "עזרת הנשים",
    "loc": [
     50.0,
@@ -360,8 +367,8 @@
     "מידות ב,ה"
    ],
    "status": "passed",
-   "file": "pano_TP02c_ezrat_nashim_v92.jpg",
-   "model": "v92",
+   "file": "pano_TP02d_ezrat_nashim_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP03",
@@ -408,12 +415,19 @@
      "u": 0.2404,
      "v": 0.5115
     }
+   ],
+   "superseded": [
+    {
+     "shot": "TP02c_ezrat_nashim",
+     "model": "v92",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (תיקוני המראה v99–v120)"
+    }
    ]
   },
   {
    "id": "TP18",
    "station": "gizuztra",
-   "shot": "TP18_gizuztra",
+   "shot": "TP18b_gizuztra",
    "title": "הגזוזטרא בעזרת הנשים",
    "loc": [
     60.0,
@@ -435,8 +449,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP18_gizuztra_v93.jpg",
-   "model": "v93",
+   "file": "pano_TP18b_gizuztra_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP02",
@@ -500,6 +514,13 @@
      "pitch_deg": 6.6,
      "u": 0.8705,
      "v": 0.4632
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP18_gizuztra",
+     "model": "v93",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (תיקוני המראה v99–v120)"
     }
    ]
   },
@@ -654,7 +675,7 @@
   {
    "id": "TP04",
    "station": "ezrat_israel",
-   "shot": "TP04e_ezrat_yisrael",
+   "shot": "TP04f_ezrat_yisrael",
    "title": "עזרת ישראל",
    "loc": [
     -38.5,
@@ -675,8 +696,8 @@
     "ה,א"
    ],
    "status": "passed",
-   "file": "pano_TP04e_ezrat_yisrael_v91.jpg",
-   "model": "v91",
+   "file": "pano_TP04f_ezrat_yisrael_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP12",
@@ -713,6 +734,13 @@
      "pitch_deg": -4.8,
      "u": 0.0,
      "v": 0.5269
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP04e_ezrat_yisrael",
+     "model": "v91",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (תיקוני המראה v99–v120)"
     }
    ]
   },
@@ -1383,7 +1411,7 @@
   {
    "id": "TP19",
    "station": "tzafon",
-   "shot": "TP19_tzafon_har_habayit",
+   "shot": "TP19b_tzafon_har_habayit",
    "title": "צפון הר הבית – לשכת הגזית ושערי הצפון",
    "loc": [
     -95.0,
@@ -1407,8 +1435,8 @@
     "רמב\"ם בית הבחירה ה,יז"
    ],
    "status": "passed",
-   "file": "pano_TP19_tzafon_har_habayit_v93.jpg",
-   "model": "v93",
+   "file": "pano_TP19b_tzafon_har_habayit_v120.jpg",
+   "model": "v120",
    "neighbours": [
     {
      "id": "TP15",
@@ -1436,6 +1464,13 @@
      "pitch_deg": 7.3,
      "u": 0.4817,
      "v": 0.4595
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP19_tzafon_har_habayit",
+     "model": "v93",
+     "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (תיקוני המראה v99–v120)"
     }
    ]
   },
