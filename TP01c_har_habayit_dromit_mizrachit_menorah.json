@@ -1,0 +1,151 @@
+{
+ "shot": "TP01c_har_habayit_dromit_mizrachit",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1007.7,
+    493.6,
+    1007.7,
+    493.7
+   ],
+   "bbox_full": [
+    1007.7,
+    493.6,
+    1007.7,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1007.8,
+    493.6,
+    1007.9,
+    493.7
+   ],
+   "bbox_full": [
+    1007.8,
+    493.6,
+    1007.9,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1008.0,
+    493.7,
+    1008.1,
+    493.7
+   ],
+   "bbox_full": [
+    1008.0,
+    493.7,
+    1008.1,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1008.2,
+    493.7,
+    1008.2,
+    493.7
+   ],
+   "bbox_full": [
+    1008.2,
+    493.7,
+    1008.2,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1008.3,
+    493.7,
+    1008.3,
+    493.7
+   ],
+   "bbox_full": [
+    1008.3,
+    493.7,
+    1008.3,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1008.5,
+    493.7,
+    1008.5,
+    493.7
+   ],
+   "bbox_full": [
+    1008.5,
+    493.7,
+    1008.5,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1008.7,
+    493.7,
+    1008.7,
+    493.7
+   ],
+   "bbox_full": [
+    1008.7,
+    493.7,
+    1008.7,
+    493.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
