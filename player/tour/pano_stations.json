@@ -747,7 +747,7 @@
   {
    "id": "TP12",
    "station": "duchan",
-   "shot": "TP12b_duchan_halevi",
+   "shot": "TP12c_duchan_halevi",
    "title": "הדוכן – מקום הלויים",
    "loc": [
     -45.75,
@@ -769,8 +769,8 @@
     "רמב\"ם בית הבחירה ו,ג"
    ],
    "status": "passed",
-   "file": "pano_TP12b_duchan_halevi_v120.jpg",
-   "model": "v120",
+   "file": "pano_TP12c_duchan_halevi_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP14",
@@ -832,13 +832,18 @@
      "shot": "TP12_duchan_halevi",
      "model": "v89",
      "reason": "ענן 16.12 16:35: רינדור מחדש על v120 באותו מקום (כרכובים באבן, שיש במישקים, רצפת האולם, סיד המזבח)"
+    },
+    {
+     "shot": "TP12b_duchan_halevi",
+     "model": "v120",
+     "reason": "ענן 16.12 17:35: רינדור מחדש על v121 באותו מקום – סיד המזבח והכבש בלי רשת המישקים (ממצא 28)"
     }
    ]
   },
   {
    "id": "TP06",
    "station": "kevesh",
-   "shot": "TP06i_kevesh_darom",
+   "shot": "TP06j_kevesh_darom",
    "title": "רגלי הכבש מדרום",
    "loc": [
     -90.0,
@@ -859,8 +864,8 @@
     "ג,א"
    ],
    "status": "passed",
-   "file": "pano_TP06i_kevesh_darom_v105.jpg",
-   "model": "v105",
+   "file": "pano_TP06j_kevesh_darom_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP13",
@@ -907,12 +912,19 @@
      "u": 0.8611,
      "v": 0.5302
     }
+   ],
+   "superseded": [
+    {
+     "shot": "TP06i_kevesh_darom",
+     "model": "v105",
+     "reason": "ענן 16.12 17:35: רינדור מחדש על v121 באותו מקום – סיד המזבח והכבש בלי רשת המישקים (ממצא 28)"
+    }
    ]
   },
   {
    "id": "TP05",
    "station": "rosh_hamizbeach",
-   "shot": "TP05d_rosh_hakevesh",
+   "shot": "TP05e_rosh_hakevesh",
    "title": "ראש הכבש",
    "loc": [
     -71.0,
@@ -933,8 +945,8 @@
     "תמיד ב,ד–ה"
    ],
    "status": "passed",
-   "file": "pano_TP05d_rosh_hakevesh_v96.jpg",
-   "model": "v96",
+   "file": "pano_TP05e_rosh_hakevesh_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP12",
@@ -1008,12 +1020,19 @@
      "u": 0.9876,
      "v": 0.5989
     }
+   ],
+   "superseded": [
+    {
+     "shot": "TP05d_rosh_hakevesh",
+     "model": "v96",
+     "reason": "ענן 16.12 17:35: רינדור מחדש על v121 באותו מקום – סיד המזבח והכבש בלי רשת המישקים (ממצא 28)"
+    }
    ]
   },
   {
    "id": "TP13",
    "station": "kiyor",
-   "shot": "TP13d_mekom_hakiyor",
+   "shot": "TP13e_mekom_hakiyor",
    "title": "מקום הכיור",
    "loc": [
     -90.0,
@@ -1036,8 +1055,8 @@
     "ג,ח"
    ],
    "status": "passed",
-   "file": "pano_TP13d_mekom_hakiyor_v95.jpg",
-   "model": "v95",
+   "file": "pano_TP13e_mekom_hakiyor_v121.jpg",
+   "model": "v121",
    "neighbours": [
     {
      "id": "TP06",
@@ -1090,6 +1109,13 @@
      "shot": "TP13c_mekom_hakiyor",
      "model": "v94",
      "reason": "המלבן השחור ברגל האולם נשאר (תוקן ב-v95)"
+    }
+   ],
+   "superseded": [
+    {
+     "shot": "TP13d_mekom_hakiyor",
+     "model": "v95",
+     "reason": "ענן 16.12 17:35: רינדור מחדש על v121 באותו מקום – סיד המזבח והכבש בלי רשת המישקים (ממצא 28)"
     }
    ]
   },
