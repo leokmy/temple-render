@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -209,11 +209,11 @@
   {
    "id": "TP17",
    "station": "chulda",
-   "shot": "TP17_shaarei_chulda",
+   "shot": "TP17c_shaarei_chulda",
    "title": "שערי חולדה – דרום הר הבית",
    "loc": [
     -10.0,
-    -220.0,
+    -160.0,
     3.2
    ],
    "target": [
@@ -223,48 +223,43 @@
    ],
    "eye_z": 3.2,
    "eye_height": 3.2,
-   "yaw_deg": 339.3,
+   "yaw_deg": 334.0,
    "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 19:34): תחנה חדשה. בדרום הר הבית, כ-24 אמות מצפון לחומה הדרומית ולשני שערי חולדה ושמונה אמות מצפון לשורת העמודים של הסטיו (רצפה z 0, עין 3.2 אמות); מבט צפונה-מערבה על פני הר הבית אל החיל, חומת העזרה ובית המקדש – הדרך שבה נכנסו רוב העם. מאחור (דרומה) הסטיו ושערי חולדה. מקור: מידות א,ג ('שני שערי חולדה מן הדרום, שמשמשין כניסה ויציאה'); ב,ב ('כל הנכנסין להר הבית נכנסין דרך ימין'); רמב\"ם בית הבחירה ה,ט",
    "sources": [
     "מידות א,ג ('שני שערי חולדה מן הדרום, שמשמשין כניסה ויציאה')",
     "ב,ב ('כל הנכנסין להר הבית נכנסין דרך ימין')",
     "רמב\"ם בית הבחירה ה,ט"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP17c_shaarei_chulda",
-    "model": "v96",
-    "reason": "רינדור חוזר על v96 (queue/tour_pano_v96_m_heichal)"
-   },
+   "status": "passed",
+   "file": "pano_TP17c_shaarei_chulda_v96.jpg",
+   "model": "v96",
    "neighbours": [
     {
      "id": "TP16",
-     "distance": 171.1,
-     "yaw_deg": 341.2,
-     "yaw_rel_deg": 1.9,
+     "distance": 115.9,
+     "yaw_deg": 331.7,
+     "yaw_rel_deg": -2.3,
      "pitch_deg": 0.0,
-     "u": 0.5054,
+     "u": 0.4935,
      "v": 0.5
     },
     {
      "id": "TP18",
-     "distance": 211.7,
-     "yaw_deg": 19.4,
-     "yaw_rel_deg": 40.1,
-     "pitch_deg": 4.9,
-     "u": 0.6113,
-     "v": 0.4729
+     "distance": 156.7,
+     "yaw_deg": 26.7,
+     "yaw_rel_deg": 52.7,
+     "pitch_deg": 6.6,
+     "u": 0.6465,
+     "v": 0.4633
     },
     {
      "id": "TP06",
-     "distance": 212.6,
-     "yaw_deg": 343.3,
-     "yaw_rel_deg": 4.0,
-     "pitch_deg": 4.3,
-     "u": 0.511,
-     "v": 0.476
+     "distance": 169.0,
+     "yaw_deg": 331.6,
+     "yaw_rel_deg": -2.4,
+     "pitch_deg": 5.4,
+     "u": 0.4934,
+     "v": 0.4698
     }
    ],
    "rejected": [
@@ -306,21 +301,21 @@
    "neighbours": [
     {
      "id": "TP06",
-     "distance": 44.4,
-     "yaw_deg": 351.7,
-     "yaw_rel_deg": -8.3,
-     "pitch_deg": 21.1,
-     "u": 0.4769,
-     "v": 0.3827
+     "distance": 54.7,
+     "yaw_deg": 331.5,
+     "yaw_rel_deg": -28.5,
+     "pitch_deg": 17.0,
+     "u": 0.4208,
+     "v": 0.4056
     },
     {
      "id": "TP13",
-     "distance": 70.7,
-     "yaw_deg": 334.2,
-     "yaw_rel_deg": -25.8,
-     "pitch_deg": 13.1,
-     "u": 0.4283,
-     "v": 0.4273
+     "distance": 59.9,
+     "yaw_deg": 334.3,
+     "yaw_rel_deg": -25.7,
+     "pitch_deg": 15.5,
+     "u": 0.4287,
+     "v": 0.4139
     },
     {
      "id": "TP05",
@@ -333,11 +328,11 @@
     },
     {
      "id": "TP17",
-     "distance": 171.1,
-     "yaw_deg": 161.2,
-     "yaw_rel_deg": 161.2,
+     "distance": 115.9,
+     "yaw_deg": 151.7,
+     "yaw_rel_deg": 151.7,
      "pitch_deg": 0.0,
-     "u": 0.9479,
+     "u": 0.9213,
      "v": 0.5
     }
    ],
@@ -392,13 +387,13 @@
      "v": 0.4434
     },
     {
-     "id": "TP14",
-     "distance": 80.8,
+     "id": "TP04",
+     "distance": 88.8,
      "yaw_deg": 270.0,
      "yaw_rel_deg": 0.0,
-     "pitch_deg": 5.3,
+     "pitch_deg": 4.8,
      "u": 0.5,
-     "v": 0.4704
+     "v": 0.4731
     },
     {
      "id": "TP11",
@@ -467,13 +462,13 @@
      "v": 0.5413
     },
     {
-     "id": "TP14",
-     "distance": 112.1,
-     "yaw_deg": 306.1,
-     "yaw_rel_deg": -0.2,
-     "pitch_deg": -2.3,
-     "u": 0.4995,
-     "v": 0.5128
+     "id": "TP12",
+     "distance": 115.7,
+     "yaw_deg": 294.0,
+     "yaw_rel_deg": -12.3,
+     "pitch_deg": -1.0,
+     "u": 0.4657,
+     "v": 0.5055
     },
     {
      "id": "TP11",
@@ -495,12 +490,12 @@
     },
     {
      "id": "TP17",
-     "distance": 211.7,
-     "yaw_deg": 199.4,
-     "yaw_rel_deg": -106.9,
-     "pitch_deg": -4.9,
-     "u": 0.203,
-     "v": 0.5271
+     "distance": 156.7,
+     "yaw_deg": 206.7,
+     "yaw_rel_deg": -99.6,
+     "pitch_deg": -6.6,
+     "u": 0.2234,
+     "v": 0.5367
     },
     {
      "id": "TP20",
@@ -516,10 +511,10 @@
   {
    "id": "TP14",
    "station": "shaar_nikanor",
-   "shot": "TP14_shaar_nikanor_bifnim",
+   "shot": "TP14e_shaar_nikanor_mibifnim",
    "title": "בתוך שער ניקנור",
    "loc": [
-    -30.5,
+    -39.0,
     45.0,
     16.7
    ],
@@ -539,58 +534,44 @@
     "יומא לח,א"
    ],
    "status": "passed",
-   "file": "pano_TP14d_shaar_nikanor_mibifnim_v94.jpg",
-   "model": "v94",
-   "pending_shot": {
-    "shot": "TP14e_shaar_nikanor_mibifnim",
-    "model": "v95",
-    "reason": "רינדור על v95 (פאות כפולות נמחקו); הכתלים חומים מעט ב-v94"
-   },
+   "file": "pano_TP14e_shaar_nikanor_mibifnim_v95.jpg",
+   "model": "v95",
    "neighbours": [
     {
-     "id": "TP04",
-     "distance": 8.0,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": 0.0,
-     "u": 0.0,
-     "v": 0.5
-    },
-    {
      "id": "TP12",
-     "distance": 24.5,
-     "yaw_deg": 218.8,
-     "yaw_rel_deg": 128.8,
-     "pitch_deg": 5.9,
-     "u": 0.8576,
-     "v": 0.4675
+     "distance": 20.3,
+     "yaw_deg": 199.6,
+     "yaw_rel_deg": 109.6,
+     "pitch_deg": 7.1,
+     "u": 0.8043,
+     "v": 0.4607
     },
     {
      "id": "TP03",
-     "distance": 27.5,
+     "distance": 35.8,
      "yaw_deg": 90.0,
      "yaw_rel_deg": 0.0,
-     "pitch_deg": -15.8,
+     "pitch_deg": -12.1,
      "u": 0.5,
-     "v": 0.5878
+     "v": 0.5672
     },
     {
-     "id": "TP02",
-     "distance": 80.8,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": -5.3,
-     "u": 0.5,
-     "v": 0.5296
+     "id": "TP05",
+     "distance": 42.8,
+     "yaw_deg": 230.9,
+     "yaw_rel_deg": 140.9,
+     "pitch_deg": 15.3,
+     "u": 0.8914,
+     "v": 0.4149
     },
     {
-     "id": "TP18",
-     "distance": 112.1,
-     "yaw_deg": 126.1,
-     "yaw_rel_deg": 36.1,
-     "pitch_deg": 2.3,
-     "u": 0.6003,
-     "v": 0.4872
+     "id": "TP08",
+     "distance": 59.7,
+     "yaw_deg": 328.7,
+     "yaw_rel_deg": -121.3,
+     "pitch_deg": 2.4,
+     "u": 0.1631,
+     "v": 0.4867
     }
    ]
   },
@@ -622,15 +603,6 @@
    "model": "v87",
    "neighbours": [
     {
-     "id": "TP14",
-     "distance": 27.5,
-     "yaw_deg": 270.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 15.8,
-     "u": 0.5,
-     "v": 0.4122
-    },
-    {
      "id": "TP04",
      "distance": 35.3,
      "yaw_deg": 270.0,
@@ -638,6 +610,15 @@
      "pitch_deg": 12.3,
      "u": 0.5,
      "v": 0.4319
+    },
+    {
+     "id": "TP14",
+     "distance": 35.8,
+     "yaw_deg": 270.0,
+     "yaw_rel_deg": 0.0,
+     "pitch_deg": 12.1,
+     "u": 0.5,
+     "v": 0.4328
     },
     {
      "id": "TP12",
@@ -696,15 +677,6 @@
    "model": "v91",
    "neighbours": [
     {
-     "id": "TP14",
-     "distance": 8.0,
-     "yaw_deg": 90.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": 0.0,
-     "u": 0.0,
-     "v": 0.5
-    },
-    {
      "id": "TP12",
      "distance": 20.5,
      "yaw_deg": 200.9,
@@ -723,13 +695,22 @@
      "v": 0.5681
     },
     {
-     "id": "TP08",
-     "distance": 60.0,
-     "yaw_deg": 328.3,
-     "yaw_rel_deg": 58.3,
-     "pitch_deg": 2.4,
-     "u": 0.6619,
-     "v": 0.4867
+     "id": "TP05",
+     "distance": 43.1,
+     "yaw_deg": 231.3,
+     "yaw_rel_deg": -38.7,
+     "pitch_deg": 15.2,
+     "u": 0.3926,
+     "v": 0.4156
+    },
+    {
+     "id": "TP02",
+     "distance": 88.8,
+     "yaw_deg": 90.0,
+     "yaw_rel_deg": -180.0,
+     "pitch_deg": -4.8,
+     "u": 0.0,
+     "v": 0.5269
     }
    ]
   },
@@ -762,6 +743,15 @@
    "model": "v89",
    "neighbours": [
     {
+     "id": "TP14",
+     "distance": 20.3,
+     "yaw_deg": 19.6,
+     "yaw_rel_deg": 100.6,
+     "pitch_deg": -7.1,
+     "u": 0.7793,
+     "v": 0.5393
+    },
+    {
      "id": "TP04",
      "distance": 20.5,
      "yaw_deg": 20.9,
@@ -769,15 +759,6 @@
      "pitch_deg": -7.0,
      "u": 0.783,
      "v": 0.5389
-    },
-    {
-     "id": "TP14",
-     "distance": 24.5,
-     "yaw_deg": 38.8,
-     "yaw_rel_deg": 119.8,
-     "pitch_deg": -5.9,
-     "u": 0.8326,
-     "v": 0.5325
     },
     {
      "id": "TP05",
@@ -796,92 +777,105 @@
      "pitch_deg": -12.3,
      "u": 0.907,
      "v": 0.5683
+    },
+    {
+     "id": "TP07",
+     "distance": 50.0,
+     "yaw_deg": 292.3,
+     "yaw_rel_deg": 13.3,
+     "pitch_deg": 0.0,
+     "u": 0.537,
+     "v": 0.5
+    },
+    {
+     "id": "TP18",
+     "distance": 115.7,
+     "yaw_deg": 114.0,
+     "yaw_rel_deg": -165.0,
+     "pitch_deg": 1.0,
+     "u": 0.0416,
+     "v": 0.4945
     }
    ]
   },
   {
    "id": "TP06",
    "station": "kevesh",
-   "shot": "TP06_kevesh_darom",
+   "shot": "TP06i_kevesh_darom",
    "title": "רגלי הכבש מדרום",
    "loc": [
-    -71.0,
-    -17.0,
+    -90.0,
+    -12.0,
     19.2
    ],
    "target": [
     -71.0,
-    45.0,
-    24.0
+    36.0,
+    20.0
    ],
    "eye_z": 19.2,
    "eye_height": 3.2,
-   "yaw_deg": 0.0,
+   "yaw_deg": 21.6,
    "note": "מדרום לרגלי הכבש, על הציר שלו, מבט צפונה: הכבש עולה אל ראש המזבח. מקור: מידות ג,ג; ג,א",
    "sources": [
     "מידות ג,ג",
     "ג,א"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP06c_kevesh_darom",
-    "model": "v88",
-    "reason": "רינדור חוזר"
-   },
+   "status": "passed",
+   "file": "pano_TP06i_kevesh_darom_v105.jpg",
+   "model": "v105",
    "neighbours": [
     {
      "id": "TP13",
-     "distance": 31.9,
-     "yaw_deg": 311.2,
-     "yaw_rel_deg": -48.8,
+     "distance": 6.0,
+     "yaw_deg": 0.0,
+     "yaw_rel_deg": -21.6,
      "pitch_deg": 0.0,
-     "u": 0.3644,
+     "u": 0.44,
      "v": 0.5
     },
     {
      "id": "TP05",
-     "distance": 37.1,
-     "yaw_deg": 0.0,
-     "yaw_rel_deg": 0.0,
-     "pitch_deg": 13.7,
-     "u": 0.5,
-     "v": 0.4237
-    },
-    {
-     "id": "TP16",
-     "distance": 44.4,
-     "yaw_deg": 171.7,
-     "yaw_rel_deg": 171.7,
-     "pitch_deg": -21.1,
-     "u": 0.9769,
-     "v": 0.6173
+     "distance": 37.4,
+     "yaw_deg": 31.5,
+     "yaw_rel_deg": 9.9,
+     "pitch_deg": 13.6,
+     "u": 0.5275,
+     "v": 0.4244
     },
     {
      "id": "TP21",
-     "distance": 68.1,
-     "yaw_deg": 267.0,
-     "yaw_rel_deg": -93.0,
-     "pitch_deg": 14.0,
-     "u": 0.2416,
-     "v": 0.4221
+     "distance": 50.5,
+     "yaw_deg": 259.7,
+     "yaw_rel_deg": -121.9,
+     "pitch_deg": 19.1,
+     "u": 0.1615,
+     "v": 0.3941
+    },
+    {
+     "id": "TP16",
+     "distance": 54.7,
+     "yaw_deg": 151.5,
+     "yaw_rel_deg": 129.9,
+     "pitch_deg": -17.0,
+     "u": 0.8608,
+     "v": 0.5944
     },
     {
      "id": "TP17",
-     "distance": 212.6,
-     "yaw_deg": 163.3,
-     "yaw_rel_deg": 163.3,
-     "pitch_deg": -4.3,
-     "u": 0.9535,
-     "v": 0.524
+     "distance": 169.0,
+     "yaw_deg": 151.6,
+     "yaw_rel_deg": 130.0,
+     "pitch_deg": -5.4,
+     "u": 0.8611,
+     "v": 0.5302
     }
    ]
   },
   {
    "id": "TP05",
    "station": "rosh_hamizbeach",
-   "shot": "TP05_rosh_hakevesh",
+   "shot": "TP05d_rosh_hakevesh",
    "title": "ראש הכבש",
    "loc": [
     -71.0,
@@ -901,14 +895,9 @@
     "מידות ג,ג",
     "תמיד ב,ד–ה"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP05c_rosh_hakevesh",
-    "model": "v88",
-    "reason": "רינדור חוזר"
-   },
+   "status": "passed",
+   "file": "pano_TP05d_rosh_hakevesh_v96.jpg",
+   "model": "v96",
    "neighbours": [
     {
      "id": "TP12",
@@ -921,12 +910,12 @@
     },
     {
      "id": "TP13",
-     "distance": 29.6,
-     "yaw_deg": 238.0,
-     "yaw_rel_deg": -122.0,
-     "pitch_deg": -17.3,
-     "u": 0.1611,
-     "v": 0.596
+     "distance": 32.6,
+     "yaw_deg": 217.2,
+     "yaw_rel_deg": -142.8,
+     "pitch_deg": -15.7,
+     "u": 0.1034,
+     "v": 0.587
     },
     {
      "id": "TP07",
@@ -939,12 +928,39 @@
     },
     {
      "id": "TP06",
-     "distance": 37.1,
-     "yaw_deg": 180.0,
-     "yaw_rel_deg": -180.0,
-     "pitch_deg": -13.7,
-     "u": 0.0,
-     "v": 0.5763
+     "distance": 37.4,
+     "yaw_deg": 211.5,
+     "yaw_rel_deg": -148.5,
+     "pitch_deg": -13.6,
+     "u": 0.0875,
+     "v": 0.5756
+    },
+    {
+     "id": "TP14",
+     "distance": 42.8,
+     "yaw_deg": 50.9,
+     "yaw_rel_deg": 50.9,
+     "pitch_deg": -15.3,
+     "u": 0.6414,
+     "v": 0.5851
+    },
+    {
+     "id": "TP04",
+     "distance": 43.1,
+     "yaw_deg": 51.3,
+     "yaw_rel_deg": 51.3,
+     "pitch_deg": -15.2,
+     "u": 0.6426,
+     "v": 0.5844
+    },
+    {
+     "id": "TP09",
+     "distance": 50.3,
+     "yaw_deg": 301.2,
+     "yaw_rel_deg": -58.8,
+     "pitch_deg": -3.2,
+     "u": 0.3366,
+     "v": 0.5177
     },
     {
      "id": "TP16",
@@ -960,11 +976,11 @@
   {
    "id": "TP13",
    "station": "kiyor",
-   "shot": "TP13_mekom_hakiyor",
+   "shot": "TP13d_mekom_hakiyor",
    "title": "מקום הכיור",
    "loc": [
-    -95.0,
-    4.0,
+    -90.0,
+    -6.0,
     19.2
    ],
    "target": [
@@ -974,7 +990,7 @@
    ],
    "eye_z": 19.2,
    "eye_height": 3.2,
-   "yaw_deg": 324.5,
+   "yaw_deg": 329.5,
    "note": "סיור פוטוריאליסטי (תחנת Windows, 15.12, סבב 15:05): תחנה חדשה. מדרום-מזרח לכיור, בין האולם ולמזבח ומשוך כלפי הדרום (רצפה z 16, עין 3.2 אמות); מבט אל הכיור, שנים עשר הדדים והמוכני, מאחוריו מעלות האולם; ממזרח הכבש. מקור: מידות ג,ו ('והכיור... בין האולם ולמזבח, ומשוך כלפי הדרום' – M101); יומא לז,א (דדים ומוכני, בן קטין); תמיד א,ד; ג,ח",
    "sources": [
     "מידות ג,ו ('והכיור... בין האולם ולמזבח, ומשוך כלפי הדרום' – M101)",
@@ -982,68 +998,54 @@
     "תמיד א,ד",
     "ג,ח"
    ],
-   "status": "failed_rerender_pending",
-   "file": null,
-   "model": null,
-   "pending_shot": {
-    "shot": "TP13d_mekom_hakiyor",
-    "model": "v95",
-    "reason": "רינדור חוזר על v95 (queue/local/tour_pano_v95_l_shchor)"
-   },
+   "status": "passed",
+   "file": "pano_TP13d_mekom_hakiyor_v95.jpg",
+   "model": "v95",
    "neighbours": [
     {
-     "id": "TP05",
-     "distance": 29.6,
-     "yaw_deg": 58.0,
-     "yaw_rel_deg": 93.5,
-     "pitch_deg": 17.3,
-     "u": 0.7597,
-     "v": 0.404
+     "id": "TP06",
+     "distance": 6.0,
+     "yaw_deg": 180.0,
+     "yaw_rel_deg": -149.5,
+     "pitch_deg": 0.0,
+     "u": 0.0847,
+     "v": 0.5
     },
     {
-     "id": "TP06",
-     "distance": 31.9,
-     "yaw_deg": 131.2,
-     "yaw_rel_deg": 166.7,
-     "pitch_deg": 0.0,
-     "u": 0.963,
-     "v": 0.5
+     "id": "TP05",
+     "distance": 32.6,
+     "yaw_deg": 37.2,
+     "yaw_rel_deg": 67.7,
+     "pitch_deg": 15.7,
+     "u": 0.6882,
+     "v": 0.413
     },
     {
      "id": "TP07",
-     "distance": 41.1,
-     "yaw_deg": 4.2,
-     "yaw_rel_deg": 39.7,
+     "distance": 51.0,
+     "yaw_deg": 357.8,
+     "yaw_rel_deg": 28.3,
      "pitch_deg": 0.0,
-     "u": 0.6102,
+     "u": 0.5785,
      "v": 0.5
     },
     {
-     "id": "TP09",
-     "distance": 45.6,
-     "yaw_deg": 335.1,
-     "yaw_rel_deg": 10.6,
-     "pitch_deg": 7.6,
-     "u": 0.5295,
-     "v": 0.458
-    },
-    {
      "id": "TP21",
-     "distance": 51.3,
-     "yaw_deg": 239.7,
-     "yaw_rel_deg": -84.8,
-     "pitch_deg": 18.7,
-     "u": 0.2646,
-     "v": 0.3959
+     "distance": 51.9,
+     "yaw_deg": 252.9,
+     "yaw_rel_deg": -76.6,
+     "pitch_deg": 18.5,
+     "u": 0.2871,
+     "v": 0.397
     },
     {
      "id": "TP16",
-     "distance": 70.7,
-     "yaw_deg": 154.2,
-     "yaw_rel_deg": -170.3,
-     "pitch_deg": -13.1,
-     "u": 0.0269,
-     "v": 0.5727
+     "distance": 59.9,
+     "yaw_deg": 154.3,
+     "yaw_rel_deg": -175.2,
+     "pitch_deg": -15.5,
+     "u": 0.0134,
+     "v": 0.5861
     }
    ],
    "rejected": [
@@ -1082,31 +1084,31 @@
    "model": null,
    "neighbours": [
     {
+     "id": "TP06",
+     "distance": 50.5,
+     "yaw_deg": 79.7,
+     "yaw_rel_deg": 38.7,
+     "pitch_deg": -19.1,
+     "u": 0.6076,
+     "v": 0.6059
+    },
+    {
      "id": "TP13",
-     "distance": 51.3,
-     "yaw_deg": 59.7,
-     "yaw_rel_deg": 18.7,
-     "pitch_deg": -18.7,
-     "u": 0.5521,
-     "v": 0.6041
+     "distance": 51.9,
+     "yaw_deg": 72.9,
+     "yaw_rel_deg": 31.9,
+     "pitch_deg": -18.5,
+     "u": 0.5885,
+     "v": 0.603
     },
     {
      "id": "TP10",
-     "distance": 67.6,
-     "yaw_deg": 348.8,
-     "yaw_rel_deg": -52.2,
+     "distance": 67.8,
+     "yaw_deg": 347.9,
+     "yaw_rel_deg": -53.1,
      "pitch_deg": -8.9,
-     "u": 0.3549,
-     "v": 0.5496
-    },
-    {
-     "id": "TP06",
-     "distance": 68.1,
-     "yaw_deg": 87.0,
-     "yaw_rel_deg": 46.0,
-     "pitch_deg": -14.0,
-     "u": 0.6277,
-     "v": 0.5779
+     "u": 0.3526,
+     "v": 0.5495
     }
    ],
    "rejected": [
@@ -1168,12 +1170,12 @@
      "v": 0.5
     },
     {
-     "id": "TP04",
-     "distance": 60.0,
-     "yaw_deg": 148.3,
-     "yaw_rel_deg": -31.7,
+     "id": "TP14",
+     "distance": 59.7,
+     "yaw_deg": 148.7,
+     "yaw_rel_deg": -31.3,
      "pitch_deg": -2.4,
-     "u": 0.4119,
+     "u": 0.4131,
      "v": 0.5133
     },
     {
@@ -1190,7 +1192,7 @@
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07d_bein_haulam_lamizbeach",
+   "shot": "TP07e_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -1211,8 +1213,8 @@
     "ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP07d_bein_haulam_lamizbeach_v90.jpg",
-   "model": "v90",
+   "file": "pano_TP07e_bein_haulam_lamizbeach_v106.jpg",
+   "model": "v106",
    "neighbours": [
     {
      "id": "TP09",
@@ -1233,12 +1235,21 @@
      "v": 0.418
     },
     {
-     "id": "TP13",
-     "distance": 41.1,
-     "yaw_deg": 184.2,
-     "yaw_rel_deg": -85.8,
+     "id": "TP12",
+     "distance": 50.0,
+     "yaw_deg": 112.3,
+     "yaw_rel_deg": -157.7,
      "pitch_deg": 0.0,
-     "u": 0.2616,
+     "u": 0.062,
+     "v": 0.5
+    },
+    {
+     "id": "TP13",
+     "distance": 51.0,
+     "yaw_deg": 177.8,
+     "yaw_rel_deg": -92.2,
+     "pitch_deg": 0.0,
+     "u": 0.2438,
      "v": 0.5
     },
     {
@@ -1261,12 +1272,12 @@
     },
     {
      "id": "TP10",
-     "distance": 58.3,
+     "distance": 59.3,
      "yaw_deg": 270.0,
      "yaw_rel_deg": 0.0,
-     "pitch_deg": 5.9,
+     "pitch_deg": 5.8,
      "u": 0.5,
-     "v": 0.4672
+     "v": 0.4677
     },
     {
      "id": "TP19",
@@ -1443,7 +1454,7 @@
     },
     {
      "id": "TP10",
-     "distance": 36.0,
+     "distance": 37.0,
      "yaw_deg": 270.0,
      "yaw_rel_deg": 0.0,
      "pitch_deg": 0.0,
@@ -1451,13 +1462,13 @@
      "v": 0.5
     },
     {
-     "id": "TP13",
-     "distance": 45.6,
-     "yaw_deg": 155.1,
-     "yaw_rel_deg": -114.9,
-     "pitch_deg": -7.6,
-     "u": 0.1809,
-     "v": 0.542
+     "id": "TP05",
+     "distance": 50.3,
+     "yaw_deg": 121.2,
+     "yaw_rel_deg": -148.8,
+     "pitch_deg": 3.2,
+     "u": 0.0866,
+     "v": 0.4823
     },
     {
      "id": "TP15",
@@ -1473,10 +1484,10 @@
   {
    "id": "TP10",
    "station": "heichal",
-   "shot": "TP10b_heichal_bifnim",
+   "shot": "TP10f_heichal_bifnim",
    "title": "בתוך ההיכל",
    "loc": [
-    -150.0,
+    -151.0,
     45.0,
     25.2
    ],
@@ -1495,12 +1506,12 @@
     "רמב\"ם בית הבחירה ג,יב"
    ],
    "status": "passed",
-   "file": "pano_TP10b_heichal_bifnim_v87.jpg",
-   "model": "v87",
+   "file": "pano_TP10f_heichal_bifnim_v100.jpg",
+   "model": "v100",
    "neighbours": [
     {
      "id": "TP09",
-     "distance": 36.0,
+     "distance": 37.0,
      "yaw_deg": 90.0,
      "yaw_rel_deg": -180.0,
      "pitch_deg": 0.0,
@@ -1509,21 +1520,21 @@
     },
     {
      "id": "TP07",
-     "distance": 58.3,
+     "distance": 59.3,
      "yaw_deg": 90.0,
      "yaw_rel_deg": -180.0,
-     "pitch_deg": -5.9,
+     "pitch_deg": -5.8,
      "u": 0.0,
-     "v": 0.5328
+     "v": 0.5323
     },
     {
      "id": "TP21",
-     "distance": 67.6,
-     "yaw_deg": 168.8,
-     "yaw_rel_deg": -101.2,
+     "distance": 67.8,
+     "yaw_deg": 167.9,
+     "yaw_rel_deg": -102.1,
      "pitch_deg": 8.9,
-     "u": 0.2188,
-     "v": 0.4504
+     "u": 0.2165,
+     "v": 0.4505
     }
    ],
    "rejected": [
@@ -1532,12 +1543,7 @@
      "model": "v90",
      "reason": "קירות הזהב כתומים ומונוטוניים עם כתמי ברק מטושטשים; נשאר TP10b"
     }
-   ],
-   "pending_shot": {
-    "shot": "TP10d_heichal_bifnim",
-    "model": "v96",
-    "reason": "על v96 (זהב מוברש בתפרים), 8 אמות פנימה, חשיפה 0"
-   }
+   ]
   }
  ]
 }
