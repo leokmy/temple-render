@@ -106,7 +106,11 @@ function frame(){
   cam.lookAt(500*Math.sin(ph)*Math.cos(th),500*Math.cos(ph),500*Math.sin(ph)*Math.sin(th));
   R.render(scene,cam);
   const w=view.clientWidth,h=view.clientHeight;
-  for(const o of hs){const p=o.p.clone().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.1&&Math.abs(p.y)<1.1;o.el.style.display=vis?'':'none';if(vis){o.el.style.left=((p.x+1)/2*w)+'px';o.el.style.top=((1-p.y)/2*h)+'px'}}
+  const vs=[];for(const o of hs){const p=o.p.clone().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.1&&Math.abs(p.y)<1.1;o.el.style.display=vis?'':'none';if(vis){if(!o.w){o.w=o.el.offsetWidth;o.h=o.el.offsetHeight}vs.push({o,x:(p.x+1)/2*w,y:(1-p.y)/2*h})}}
+  // פיזור תוויות: תווית שחופפת לתווית אחרת יורדת מתחתיה (בלי לזוז לרוחב)
+  vs.sort((a,b)=>a.y-b.y);const pl=[];
+  for(const q of vs){for(let t=0;t<8;t++){const c=pl.find(r=>Math.abs(r.x-q.x)<(r.o.w+q.o.w)/2+6&&Math.abs(r.y-q.y)<(r.o.h+q.o.h)/2+4);if(!c)break;q.y=c.y+(c.o.h+q.o.h)/2+4}
+    pl.push(q);q.o.el.style.left=q.x+'px';q.o.el.style.top=q.y+'px'}
   mapCone();dirShow();requestAnimationFrame(frame)}
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
