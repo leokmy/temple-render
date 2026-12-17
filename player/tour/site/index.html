@@ -55,7 +55,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 #map{direction:ltr;display:block;width:100%;height:auto;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 #map .dot{fill:var(--mut);cursor:pointer}#map .dot.on{fill:var(--gold);stroke:var(--ink);stroke-width:2}#map .dot.off{fill:none;stroke:var(--mut);stroke-width:1.5}
 #map .lab{font:600 14px Assistant,sans-serif;fill:var(--mut);pointer-events:none}#map .bayit{fill:none;stroke:var(--line);stroke-width:2}#map .har{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}#map .azara{fill:none;stroke:var(--line);stroke-width:1}#map .gate{stroke:var(--gold);stroke-width:5}
-#map .lishka{fill:var(--line);fill-opacity:.35;stroke:var(--line);stroke-width:1}#map .cone{fill:var(--gold);opacity:.28;pointer-events:none}#map .compass{font:600 15px Assistant,sans-serif;fill:var(--mut)}
+#map .lishka{fill:var(--line);fill-opacity:.35;stroke:var(--line);stroke-width:1}#map .lishka.go{cursor:pointer}#map .lishka.go:hover{fill-opacity:.65}#map .cone{fill:var(--gold);opacity:.28;pointer-events:none}#map .compass{font:600 15px Assistant,sans-serif;fill:var(--mut)}
 .legend{grid-column:1/-1;color:var(--mut);font-size:14px}
 .wlog{margin-top:10px;font-size:.85em;opacity:.8}.wlog summary{cursor:pointer}.wlog ul{margin:6px 0 0;padding-inline-start:18px}.wlog li{margin:3px 0}
 </style>
@@ -96,7 +96,12 @@ function mapBuild(){const m=$('map');if(!m)return;
     c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',6.5);c.setAttribute('class','dot'+(s.img?'':' off'));c.dataset.k=k;
     const t=document.createElementNS(NS,'title');t.textContent=s.id+' · '+s.title+(s.loc[0]>MX[1]?' (מחוץ להר הבית, מזרחה)':'');c.appendChild(t);
     c.addEventListener('click',()=>show(k));m.appendChild(c);
-    const l=document.createElementNS(NS,'text');l.setAttribute('class','lab');const far=s.loc[0]>MX[1];if(far)l.setAttribute('text-anchor','end');l.setAttribute('x',far?x-8:x+8);l.setAttribute('y',y+4);l.textContent=s.id.replace('TP','')+(far?' הר הזיתים →':'');m.appendChild(l)})}
+    const l=document.createElementNS(NS,'text');l.setAttribute('class','lab');const far=s.loc[0]>MX[1];if(far)l.setAttribute('text-anchor','end');l.setAttribute('x',far?x-8:x+8);l.setAttribute('y',y+4);l.textContent=s.id.replace('TP','')+(far?' הר הזיתים →':'');m.appendChild(l)})
+  // לשכה במפה שיש בתוכה תחנה – לחיצה עליה נכנסת לתחנה (בטלפון הריבוע גדול מן הנקודה ונוח ללחיצה)
+  m.querySelectorAll('rect.lishka').forEach(r=>{const x0=+r.getAttribute('x'),y0=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height');
+    const k=S.findIndex(s=>{if(!s.loc||!s.img)return false;const[x,y]=mxy(s);return x>=x0&&x<=x0+w&&y>=y0&&y<=y0+h});if(k<0)return;
+    r.classList.add('go');const t=r.querySelector('title');if(t)t.textContent+=' – לחצו כדי להיכנס ('+S[k].id+')';
+    r.addEventListener('click',()=>{autoStop();show(k)})})}
 function mapCone(){if(!cone||cur<0)return;const s=S[cur];if(!s.loc||s.yaw_deg==null){cone.setAttribute('d','');return}
   const[x,y]=mxy(s),b=(s.yaw_deg+lon-180)*Math.PI/180,h=fov/2*Math.PI/180,r=60;
   const P=a=>(x+r*Math.sin(a)).toFixed(1)+' '+(y-r*Math.cos(a)).toFixed(1);
