@@ -170,7 +170,7 @@
   {
    "id": "TP22",
    "station": "shaar_hamizrach",
-   "shot": "TP22b_shaar_hamizrach",
+   "shot": "TP22c_shaar_hamizrach",
    "title": "השער המזרחי – שער שושן",
    "loc": [
     205.0,
@@ -191,8 +191,8 @@
     "מידות ב,ד"
    ],
    "status": "passed",
-   "file": "pano_TP22b_shaar_hamizrach_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP22c_shaar_hamizrach_v126.jpg",
+   "model": "v126",
    "neighbours": [
     {
      "id": "TP20",
@@ -237,6 +237,12 @@
      "file": "pano_TP22_shaar_hamizrach_v122.jpg",
      "model": "v122",
      "reason": "ענן 17.12 01:35: רינדור על v124 באותו מקום, כיוון ושמש – גוון הלוחות ברחבה מיושר למישקים (ממצא 33; ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP22b_shaar_hamizrach",
+     "file": "pano_TP22b_shaar_hamizrach_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 05:35: רינדור על v126 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי limestone_warm (ממצא 31; ריצה 49970389698), עבר בעין"
     }
    ]
   },
@@ -430,7 +436,7 @@
   {
    "id": "TP16",
    "station": "soreg",
-   "shot": "TP16d_soreg_vehachel",
+   "shot": "TP16e_soreg_vehachel",
    "title": "הסורג והחיל מול שער המים",
    "loc": [
     -65.0,
@@ -453,8 +459,8 @@
     "רמב\"ם בית הבחירה ה,ג"
    ],
    "status": "passed",
-   "file": "pano_TP16d_soreg_vehachel_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP16e_soreg_vehachel_v126.jpg",
+   "model": "v126",
    "neighbours": [
     {
      "id": "TP06",
@@ -524,6 +530,12 @@
      "file": "pano_TP16c_soreg_vehachel_v122.jpg",
      "model": "v122",
      "reason": "ענן 17.12 01:35: רינדור על v124 באותו מקום, כיוון ושמש – גוון הלוחות ברחבה מיושר למישקים (ממצא 33; ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP16d_soreg_vehachel",
+     "file": "pano_TP16d_soreg_vehachel_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 05:35: רינדור על v126 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי limestone_warm (ממצא 31; ריצה 49970389698), עבר בעין"
     }
    ]
   },
