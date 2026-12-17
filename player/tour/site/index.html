@@ -40,6 +40,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px
 .nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 button{font:600 16px Assistant,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold)}
+.nb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;align-items:center}.nb:empty{display:none}.nb span{font-size:14px;opacity:.8}.nb button{min-height:36px;font-size:14px;padding:0 12px}
 .jump{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut)}.jump select{font:600 15px Assistant,sans-serif;min-height:44px;max-width:min(320px,70vw);padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.jump select:focus-visible{outline:3px solid var(--gold)}
 aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;padding-inline-start:20px}aside li{margin-bottom:6px}#src a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}#src a:hover{color:var(--gold)}
@@ -61,7 +62,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
 <div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
 <main>
-<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><p id="n"></p></section>
+<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
@@ -148,6 +149,10 @@ function show(i){
   $('wait').textContent='טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
   const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent='';R.domElement.style.opacity='1'};
   if(cache[s.img])done(cache[s.img]);else loader.load(s.img,t=>{t.encoding=THREE.sRGBEncoding;cache[s.img]=t;done(t)},undefined,()=>{if(cur!==i)return;R.domElement.style.opacity='1';$('wait').textContent='התמונה לא נטענה – נסו שוב'});
+  // שורת 'אפשר ללכת מכאן אל': התחנות השכנות כרשימת כפתורים (בטלפון קשה לפעמים למצוא את התווית בתוך הפנורמה)
+  {const box=$('nb');box.textContent='';const L=(s.neighbours||[]).map(n=>S.findIndex(x=>x.id===n.id)).filter(k=>k>=0);
+   if(L.length){const sp=document.createElement('span');sp.textContent='אפשר ללכת מכאן אל:';box.appendChild(sp);
+    for(const k of L){const bt=document.createElement('button');bt.type='button';bt.textContent=S[k].title.split('–')[0].trim()+(S[k].img?'':' (בעבודה)');bt.title=S[k].title;bt.addEventListener('click',()=>{autoStop();show(k)});box.appendChild(bt)}}}
   for(const n of s.neighbours||[]){const k=S.findIndex(x=>x.id===n.id);if(k<0||n.u==null)continue;
     const el=document.createElement('button');el.className='hs';el.textContent=S[k].title.split('–')[0].trim();el.title=S[k].title;
     {const a=s.loc,b=S[k].loc;if(a&&b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);const r=d<20?Math.round(d):d<200?Math.round(d/5)*5:Math.round(d/10)*10;const q=document.createElement('small');q.textContent=' · '+r+' אמה';el.appendChild(q);el.title+=' – כ-'+r+' אמה מכאן'}} // מרחק אופקי לתחנה השכנה, באמות הדגם
