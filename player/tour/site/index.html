@@ -126,7 +126,9 @@ function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|�
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
   $('t').textContent=s.id+' · '+s.title;$('cap').textContent=s.title+' · '+(i+1)+'/'+S.length;
-  $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+' · תחנה '+(i+1)+' מתוך '+S.length;
+  // גובה המבט: עין אדם (כ-3 אמות מעל הקרקע) או מבט מן האוויר (גובה מוחלט בדגם) – כדי לדעת אם "עומדים" במקום או רואים אותו מלמעלה
+  const eh=s.eye_height!=null?'בגובה עין אדם (כ-'+(+s.eye_height).toFixed(1).replace(/\.0$/,'')+' אמות מעל הקרקע)':s.loc&&s.loc[2]!=null?'מבט מן האוויר (גובה '+Math.round(s.loc[2])+' אמה בדגם)':'';
+  $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(eh?' · '+eh:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
   $('n').textContent=clean(s.note);
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcUrl(x,bk);bk=r.bk;return '<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(x)+'</a>':esc(x))+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
