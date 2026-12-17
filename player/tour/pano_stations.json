@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "2026-12-17 07:55",
+ "generated": "2026-12-17 08:55",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -865,7 +865,7 @@
   {
    "id": "TP03",
    "station": "shaar_nikanor",
-   "shot": "TP03c_maalot_nikanor",
+   "shot": "TP03d_maalot_nikanor",
    "title": "למרגלות חמש עשרה המעלות",
    "loc": [
     -4.0,
@@ -886,8 +886,8 @@
     "ב,ג (דלתות נחושת – יומא לח,א)"
    ],
    "status": "passed",
-   "file": "pano_TP03c_maalot_nikanor_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP03d_maalot_nikanor_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP04",
@@ -946,13 +946,19 @@
      "file": "pano_TP03b_maalot_nikanor_v120.jpg",
      "model": "v120",
      "reason": "ענן 17.12 01:35: רינדור מחדש באותו מקום וכיוון בשמש של 10:00 (sun az ‎-35 el 47, ממצא 30) על v124 (ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP03c_maalot_nikanor",
+     "file": "pano_TP03c_maalot_nikanor_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP04",
    "station": "ezrat_israel",
-   "shot": "TP04i_ezrat_yisrael_tzafon",
+   "shot": "TP04j_ezrat_yisrael_tzafon",
    "title": "עזרת ישראל",
    "loc": [
     -42.5,
@@ -973,8 +979,8 @@
     "ה,א"
    ],
    "status": "passed",
-   "file": "pano_TP04i_ezrat_yisrael_tzafon_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP04j_ezrat_yisrael_tzafon_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP12",
@@ -1029,13 +1035,19 @@
      "file": "pano_TP04h_ezrat_yisrael_tzafon_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP04i_ezrat_yisrael_tzafon",
+     "file": "pano_TP04i_ezrat_yisrael_tzafon_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP12",
    "station": "duchan",
-   "shot": "TP12d_duchan_halevi",
+   "shot": "TP12e_duchan_halevi",
    "title": "הדוכן – מקום הלויים",
    "loc": [
     -45.75,
@@ -1057,8 +1069,8 @@
     "רמב\"ם בית הבחירה ו,ג"
    ],
    "status": "passed",
-   "file": "pano_TP12d_duchan_halevi_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP12e_duchan_halevi_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP14",
@@ -1140,13 +1152,19 @@
      "file": "pano_TP12c_duchan_halevi_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP12d_duchan_halevi",
+     "file": "pano_TP12d_duchan_halevi_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP06",
    "station": "kevesh",
-   "shot": "TP06k_kevesh_darom",
+   "shot": "TP06l_kevesh_darom",
    "title": "רגלי הכבש מדרום",
    "loc": [
     -90.0,
@@ -1167,8 +1185,8 @@
     "ג,א"
    ],
    "status": "passed",
-   "file": "pano_TP06k_kevesh_darom_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP06l_kevesh_darom_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP13",
@@ -1227,13 +1245,19 @@
      "file": "pano_TP06j_kevesh_darom_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP06k_kevesh_darom",
+     "file": "pano_TP06k_kevesh_darom_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP05",
    "station": "rosh_hamizbeach",
-   "shot": "TP05f_rosh_hakevesh",
+   "shot": "TP05g_rosh_hakevesh",
    "title": "ראש הכבש",
    "loc": [
     -71.0,
@@ -1254,8 +1278,8 @@
     "תמיד ב,ד–ה"
    ],
    "status": "passed",
-   "file": "pano_TP05f_rosh_hakevesh_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP05g_rosh_hakevesh_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP12",
@@ -1350,13 +1374,19 @@
      "file": "pano_TP05e_rosh_hakevesh_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP05f_rosh_hakevesh",
+     "file": "pano_TP05f_rosh_hakevesh_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP13",
    "station": "kiyor",
-   "shot": "TP13f_mekom_hakiyor",
+   "shot": "TP13g_mekom_hakiyor",
    "title": "מקום הכיור",
    "loc": [
     -90.0,
@@ -1379,8 +1409,8 @@
     "ג,ח"
    ],
    "status": "passed",
-   "file": "pano_TP13f_mekom_hakiyor_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP13g_mekom_hakiyor_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP06",
@@ -1446,13 +1476,19 @@
      "file": "pano_TP13e_mekom_hakiyor_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP13f_mekom_hakiyor",
+     "file": "pano_TP13f_mekom_hakiyor_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP21",
    "station": "beit_haparva",
-   "shot": "TP21f_gag_lishkat_hamadichin",
+   "shot": "TP21g_gag_lishkat_hamadichin",
    "title": "על גג לשכת המדיחין",
    "loc": [
     -46.0,
@@ -1473,8 +1509,8 @@
     "רמב\"ם בית הבחירה ה,יז (\"שבדרום לשכת המלח. לשכת הפרוה. לשכת המדיחין\")"
    ],
    "status": "passed",
-   "file": "pano_TP21f_gag_lishkat_hamadichin_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP21g_gag_lishkat_hamadichin_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP12",
@@ -1531,13 +1567,19 @@
      "file": "pano_TP21e_gag_lishkat_hamadichin_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP21f_gag_lishkat_hamadichin",
+     "file": "pano_TP21f_gag_lishkat_hamadichin_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP08",
    "station": "beit_hamitbachayim",
-   "shot": "TP08c_beit_hamitbachayim",
+   "shot": "TP08d_beit_hamitbachayim",
    "title": "בית המטבחיים",
    "loc": [
     -70.0,
@@ -1558,8 +1600,8 @@
     "ה,ב"
    ],
    "status": "passed",
-   "file": "pano_TP08c_beit_hamitbachayim_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP08d_beit_hamitbachayim_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP15",
@@ -1609,13 +1651,19 @@
      "file": "pano_TP08b_beit_hamitbachayim_v120.jpg",
      "model": "v120",
      "reason": "ענן 17.12 01:35: רינדור מחדש באותו מקום וכיוון בשמש של 10:00 (sun az ‎-35 el 47, ממצא 30) על v124 (ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP08c_beit_hamitbachayim",
+     "file": "pano_TP08c_beit_hamitbachayim_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07h_bein_haulam_lamizbeach",
+   "shot": "TP07i_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -1636,8 +1684,8 @@
     "ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP07h_bein_haulam_lamizbeach_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP07i_bein_haulam_lamizbeach_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP09",
@@ -1724,13 +1772,19 @@
      "file": "pano_TP07g_bein_haulam_lamizbeach_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP07h_bein_haulam_lamizbeach",
+     "file": "pano_TP07h_bein_haulam_lamizbeach_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
   {
    "id": "TP15",
    "station": "lishkat_hagazit",
-   "shot": "TP15c_lishkat_hagazit",
+   "shot": "TP15d_lishkat_hagazit",
    "title": "לשכת הגזית",
    "loc": [
     -100.0,
@@ -1753,8 +1807,8 @@
     "רמב\"ם בית הבחירה ה,יז"
    ],
    "status": "passed",
-   "file": "pano_TP15c_lishkat_hagazit_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP15d_lishkat_hagazit_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP08",
@@ -1804,6 +1858,12 @@
      "file": "pano_TP15b_lishkat_hagazit_v120.jpg",
      "model": "v120",
      "reason": "ענן 17.12 01:35: רינדור מחדש באותו מקום וכיוון בשמש של 10:00 (sun az ‎-35 el 47, ממצא 30) על v124 (ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP15c_lishkat_hagazit",
+     "file": "pano_TP15c_lishkat_hagazit_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 08:35: רינדור על v128 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי העזרה, השערים והלשכות (v126–v127, ממצא 31) (ריצה 49993646290), עבר בעין"
     }
    ]
   },
