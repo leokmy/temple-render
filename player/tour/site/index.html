@@ -125,10 +125,11 @@ function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|�
   return{u:'https://www.sefaria.org/'+b[0]+'.'+a+'.'+c+'?lang=he',bk}}
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
-  $('t').textContent=s.id+' · '+s.title;$('cap').textContent=s.title+' · '+(i+1)+'/'+S.length;
+  $('t').textContent=s.id+' · '+s.title;$('cap').textContent=s.title+(s.time&&/לילה|ערב/.test(s.time)?' · '+s.time.split(',')[0]:'')+' · '+(i+1)+'/'+S.length;
   // גובה המבט: עין אדם (כ-3 אמות מעל הקרקע) או מבט מן האוויר (גובה מוחלט בדגם) – כדי לדעת אם "עומדים" במקום או רואים אותו מלמעלה
   const eh=s.eye_height!=null?'בגובה עין אדם (כ-'+(+s.eye_height).toFixed(1).replace(/\.0$/,'')+' אמות מעל הקרקע)':s.loc&&s.loc[2]!=null?'מבט מן האוויר (גובה '+Math.round(s.loc[2])+' אמה בדגם)':'';
-  $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(eh?' · '+eh:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
+  // שעת היום של הפנורמה (השמש והתאורה בדגם): כדי להבין צללים, אור נרות ומדורה
+  $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(s.time?' · '+s.time:'')+(eh?' · '+eh:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
   $('n').textContent=clean(s.note);
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcUrl(x,bk);bk=r.bk;return '<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(x)+'</a>':esc(x))+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
@@ -136,7 +137,7 @@ function show(i){
   if(!autoT&&shown)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי ובפתיחת הדף – בלי לגלול את הדף (אחרת הפנורמה יוצאת מן המסך)
   shown=true;
   hs.forEach(o=>o.el.remove());hs=[];
-  lon=180;lat=s.eye_height===null?-20:0;
+  lon=180;lat=s.pitch0!=null?+s.pitch0:s.eye_height===null?-20:0; // pitch0: זווית פתיחה לתחנה שהעיקר בה נמוך (המדורה ב-TP23)
   poke();
   if(!s.img){mat.map=null;mat.color.set(0x111111);mat.needsUpdate=true;$('wait').textContent='התחנה הזו עדיין בעבודה';return}
   $('wait').textContent='טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
@@ -182,7 +183,7 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')autoStop()});
   view.addEventListener('pointerdown',hide);view.addEventListener('wheel',hide,{passive:true});
   addEventListener('keydown',e=>{if(e.key==='?'||e.key==='/'||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
 // חזרה למבט הראשי: הכיוון והקירוב שהתחנה נפתחת בהם
-$('rst').addEventListener('click',e=>{e.stopPropagation();if(cur<0)return;lon=180;lat=S[cur].eye_height===null?-20:0;fov=75;poke()});
+$('rst').addEventListener('click',e=>{e.stopPropagation();if(cur<0)return;lon=180;lat=S[cur].pitch0!=null?+S[cur].pitch0:S[cur].eye_height===null?-20:0;fov=75;poke()});
 const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
 if(!view.requestFullscreen)fsb.hidden=true;
 fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullscreen():view.requestFullscreen()).catch(()=>{})});
