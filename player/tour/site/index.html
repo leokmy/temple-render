@@ -28,7 +28,7 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 #cap:empty{display:none}
 #dirx{position:absolute;top:44px;inset-inline-start:12px;background:#000a;color:#f3d58a;padding:3px 10px;border-radius:10px;font:600 13px Assistant,sans-serif;pointer-events:none;z-index:2}
 #dirx[hidden]{display:none}
-#hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px;max-width:calc(100% - 150px)}
+#hint{position:absolute;bottom:10px;inset-inline-start:12px;background:#000a;color:#eee;padding:4px 10px;border-radius:12px;font-size:13px;max-width:calc(100% - 150px)}#hint{transition:opacity .6s ease}#hint.gone{opacity:0;pointer-events:none}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
 #info h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:6px}
@@ -53,7 +53,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -66,7 +66,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=n=>String(n||'').replace(/^[^:]{0,80}\(תחנת Windows[^)]*\):\s*/,'').replace(/^תחנה חדשה\.\s*/,'');
-let S=[],cur=-1,lon=180,lat=0,fov=75,idle=performance.now();
+let shown=false,S=[],cur=-1,lon=180,lat=0,fov=75,idle=performance.now();
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches; // סיבוב איטי אחרי 8 שניות בלי מגע (לא למי שביקש בלי תנועה)
 const poke=()=>{idle=performance.now()};
 const view=$('view'),R=new THREE.WebGLRenderer({antialias:true});view.prepend(R.domElement);
@@ -129,7 +129,8 @@ function show(i){
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcUrl(x,bk);bk=r.bk;return '<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(x)+'</a>':esc(x))+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
-  if(!autoT)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי – בלי לגלול את הדף
+  if(!autoT&&shown)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי ובפתיחת הדף – בלי לגלול את הדף (אחרת הפנורמה יוצאת מן המסך)
+  shown=true;
   hs.forEach(o=>o.el.remove());hs=[];
   lon=180;lat=s.eye_height===null?-20:0;
   poke();
@@ -166,6 +167,11 @@ const autoNext=()=>{for(let j=1;j<=S.length;j++){const k=(cur+j)%S.length;if(S[k
 autoB.addEventListener('click',()=>{if(autoT){autoStop();return}autoNext();autoT=setInterval(autoNext,15000);autoB.textContent='❚❚ עצירת הסיור';autoB.setAttribute('aria-pressed','true')});
 view.addEventListener('pointerdown',autoStop);view.addEventListener('wheel',autoStop,{passive:true});
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')autoStop()});
+// שורת העזרה מסתירה את תחתית הפנורמה: נעלמת אחרי הגרירה או הקירוב הראשונים (או אחרי 20 שניות), ומקש ? מחזיר אותה
+{const hint=$('hint');let hT=setTimeout(()=>hint.classList.add('gone'),20000);
+  const hide=()=>{clearTimeout(hT);hT=setTimeout(()=>hint.classList.add('gone'),1500)};
+  view.addEventListener('pointerdown',hide);view.addEventListener('wheel',hide,{passive:true});
+  addEventListener('keydown',e=>{if(e.key==='?'||e.key==='/'||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
 // חזרה למבט הראשי: הכיוון והקירוב שהתחנה נפתחת בהם
 $('rst').addEventListener('click',e=>{e.stopPropagation();if(cur<0)return;lon=180;lat=S[cur].eye_height===null?-20:0;fov=75;poke()});
 const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;

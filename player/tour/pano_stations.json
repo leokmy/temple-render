@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "2026-12-17 03:55",
+ "generated": "2026-12-17 07:55",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -454,7 +454,7 @@
   {
    "id": "TP16",
    "station": "soreg",
-   "shot": "TP16e_soreg_vehachel",
+   "shot": "TP16f_soreg_vehachel",
    "title": "הסורג והחיל מול שער המים",
    "loc": [
     -65.0,
@@ -477,8 +477,8 @@
     "רמב\"ם בית הבחירה ה,ג"
    ],
    "status": "passed",
-   "file": "pano_TP16e_soreg_vehachel_v126.jpg",
-   "model": "v126",
+   "file": "pano_TP16f_soreg_vehachel_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP06",
@@ -554,13 +554,19 @@
      "file": "pano_TP16d_soreg_vehachel_v124.jpg",
      "model": "v124",
      "reason": "ענן 17.12 05:35: רינדור על v126 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי limestone_warm (ממצא 31; ריצה 49970389698), עבר בעין"
+    },
+    {
+     "shot": "TP16e_soreg_vehachel",
+     "file": "pano_TP16e_soreg_vehachel_v126.jpg",
+     "model": "v126",
+     "reason": "ענן 17.12 07:35: רינדור על v128 באותו מקום, כיוון ושמש – הסורג בחזית – סריגה אלכסונית של דפי עץ, עמודונים ומסגרת (ממצא 34) (ריצה 49985908753), עבר בעין"
     }
    ]
   },
   {
    "id": "TP02",
    "station": "ezrat_nashim",
-   "shot": "TP02e_ezrat_nashim",
+   "shot": "TP02f_ezrat_nashim",
    "title": "עזרת הנשים",
    "loc": [
     50.0,
@@ -580,8 +586,8 @@
     "מידות ב,ה"
    ],
    "status": "passed",
-   "file": "pano_TP02e_ezrat_nashim_v122.jpg",
-   "model": "v122",
+   "file": "pano_TP02f_ezrat_nashim_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP03",
@@ -649,13 +655,19 @@
      "file": "pano_TP02d_ezrat_nashim_v120.jpg",
      "model": "v120",
      "reason": "ענן 17.12 00:35: רינדור מחדש באותו מקום וכיוון בשמש של 10:00 (sun az ‎-35 el 47, ממצא 30; ריצה 49922709961), עבר בעין"
+    },
+    {
+     "shot": "TP02e_ezrat_nashim",
+     "file": "pano_TP02e_ezrat_nashim_v122.jpg",
+     "model": "v122",
+     "reason": "ענן 17.12 07:35: רינדור על v128 באותו מקום, כיוון ושמש – רענון על v128: גוון לכל אבן בבית השער ובלשכות (v127) (ריצה 49985908753), עבר בעין"
     }
    ]
   },
   {
    "id": "TP18",
    "station": "gizuztra",
-   "shot": "TP18c_gizuztra",
+   "shot": "TP18d_gizuztra",
    "title": "הגזוזטרא בעזרת הנשים",
    "loc": [
     60.0,
@@ -677,8 +689,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP18c_gizuztra_v122.jpg",
-   "model": "v122",
+   "file": "pano_TP18d_gizuztra_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP02",
@@ -755,13 +767,19 @@
      "file": "pano_TP18b_gizuztra_v120.jpg",
      "model": "v120",
      "reason": "ענן 17.12 00:35: רינדור מחדש באותו מקום וכיוון בשמש של 10:00 (sun az ‎-35 el 47, ממצא 30; ריצה 49922709961), עבר בעין"
+    },
+    {
+     "shot": "TP18c_gizuztra",
+     "file": "pano_TP18c_gizuztra_v122.jpg",
+     "model": "v122",
+     "reason": "ענן 17.12 07:35: רינדור על v128 באותו מקום, כיוון ושמש – רענון על v128: גוון לכל אבן בלשכות ובשערים (v127) (ריצה 49985908753), עבר בעין"
     }
    ]
   },
   {
    "id": "TP14",
    "station": "shaar_nikanor",
-   "shot": "TP14g_shaar_nikanor_mibifnim",
+   "shot": "TP14h_shaar_nikanor_mibifnim",
    "title": "בתוך שער ניקנור",
    "loc": [
     -39.0,
@@ -784,8 +802,8 @@
     "יומא לח,א"
    ],
    "status": "passed",
-   "file": "pano_TP14g_shaar_nikanor_mibifnim_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP14h_shaar_nikanor_mibifnim_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP12",
@@ -835,6 +853,12 @@
      "file": "pano_TP14f_shaar_nikanor_mibifnim_v121.jpg",
      "model": "v121",
      "reason": "ענן 17.12 02:35: אותו מקום וכיוון בשמש של 10:00 (az ‎-35, el 47) במקום morning המודלי"
+    },
+    {
+     "shot": "TP14g_shaar_nikanor_mibifnim",
+     "file": "pano_TP14g_shaar_nikanor_mibifnim_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 07:35: רינדור על v128 באותו מקום, כיוון ושמש – רענון על v128: גוון לכל אבן בעזרת הנשים ובבית השער (v127) (ריצה 49985908753), עבר בעין"
     }
    ]
   },
@@ -1786,7 +1810,7 @@
   {
    "id": "TP19",
    "station": "tzafon",
-   "shot": "TP19e_tzafon_har_habayit",
+   "shot": "TP19f_tzafon_har_habayit",
    "title": "צפון הר הבית – לשכת הגזית ושערי הצפון",
    "loc": [
     -95.0,
@@ -1810,8 +1834,8 @@
     "רמב\"ם בית הבחירה ה,יז"
    ],
    "status": "passed",
-   "file": "pano_TP19e_tzafon_har_habayit_v127.jpg",
-   "model": "v127",
+   "file": "pano_TP19f_tzafon_har_habayit_v128.jpg",
+   "model": "v128",
    "neighbours": [
     {
      "id": "TP15",
@@ -1864,6 +1888,12 @@
      "file": "pano_TP19d_tzafon_har_habayit_v124.jpg",
      "model": "v124",
      "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
+    },
+    {
+     "shot": "TP19e_tzafon_har_habayit",
+     "file": "pano_TP19e_tzafon_har_habayit_v127.jpg",
+     "model": "v127",
+     "reason": "ענן 17.12 07:35: רינדור על v128 באותו מקום, כיוון ושמש – ממצא 34: הפס החום בבסיס כותלי החיל (הסורג האטום) – עכשיו סריגה (ריצה 49985908753), עבר בעין"
     }
    ]
   },
