@@ -170,7 +170,7 @@
   {
    "id": "TP22",
    "station": "shaar_hamizrach",
-   "shot": "TP22c_shaar_hamizrach",
+   "shot": "TP22d_shaar_hamizrach",
    "title": "השער המזרחי – שער שושן",
    "loc": [
     205.0,
@@ -191,8 +191,8 @@
     "מידות ב,ד"
    ],
    "status": "passed",
-   "file": "pano_TP22c_shaar_hamizrach_v126.jpg",
-   "model": "v126",
+   "file": "pano_TP22d_shaar_hamizrach_v127.jpg",
+   "model": "v127",
    "neighbours": [
     {
      "id": "TP20",
@@ -243,13 +243,19 @@
      "file": "pano_TP22b_shaar_hamizrach_v124.jpg",
      "model": "v124",
      "reason": "ענן 17.12 05:35: רינדור על v126 באותו מקום, כיוון ושמש – גוון לכל אבן בכותלי limestone_warm (ממצא 31; ריצה 49970389698), עבר בעין"
+    },
+    {
+     "shot": "TP22c_shaar_hamizrach",
+     "file": "pano_TP22c_shaar_hamizrach_v126.jpg",
+     "model": "v126",
+     "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
     }
    ]
   },
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01i_har_habayit_darom",
+   "shot": "TP01j_har_habayit_darom",
    "title": "הר הבית מדרום",
    "loc": [
     60.0,
@@ -270,8 +276,8 @@
     "א,ג"
    ],
    "status": "passed",
-   "file": "pano_TP01i_har_habayit_darom_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP01j_har_habayit_darom_v127.jpg",
+   "model": "v127",
    "neighbours": [
     {
      "id": "TP11",
@@ -342,13 +348,19 @@
      "file": "pano_TP01g_har_habayit_darom_v122.jpg",
      "model": "v122",
      "reason": "ענן 17.12 00:35: רינדור על v124 באותו מקום, כיוון ושמש – גוון הלוחות ברחבה מיושר למישקים (ממצא 33; ריצה 49925004707), עבר בעין"
+    },
+    {
+     "shot": "TP01i_har_habayit_darom",
+     "file": "pano_TP01i_har_habayit_darom_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
     }
    ]
   },
   {
    "id": "TP17",
    "station": "chulda",
-   "shot": "TP17g_shaarei_chulda",
+   "shot": "TP17h_shaarei_chulda",
    "title": "שערי חולדה – דרום הר הבית",
    "loc": [
     -10.0,
@@ -370,8 +382,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP17g_shaarei_chulda_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP17h_shaarei_chulda_v127.jpg",
+   "model": "v127",
    "neighbours": [
     {
      "id": "TP16",
@@ -430,6 +442,12 @@
      "file": "pano_TP17f_shaarei_chulda_v122.jpg",
      "model": "v122",
      "reason": "ענן 17.12 01:35: רינדור על v124 באותו מקום, כיוון ושמש – גוון הלוחות ברחבה מיושר למישקים (ממצא 33; ריצה 49933273104), עבר בעין"
+    },
+    {
+     "shot": "TP17g_shaarei_chulda",
+     "file": "pano_TP17g_shaarei_chulda_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
     }
    ]
   },
@@ -1768,7 +1786,7 @@
   {
    "id": "TP19",
    "station": "tzafon",
-   "shot": "TP19d_tzafon_har_habayit",
+   "shot": "TP19e_tzafon_har_habayit",
    "title": "צפון הר הבית – לשכת הגזית ושערי הצפון",
    "loc": [
     -95.0,
@@ -1792,8 +1810,8 @@
     "רמב\"ם בית הבחירה ה,יז"
    ],
    "status": "passed",
-   "file": "pano_TP19d_tzafon_har_habayit_v124.jpg",
-   "model": "v124",
+   "file": "pano_TP19e_tzafon_har_habayit_v127.jpg",
+   "model": "v127",
    "neighbours": [
     {
      "id": "TP15",
@@ -1840,6 +1858,12 @@
      "file": "pano_TP19c_tzafon_har_habayit_v122.jpg",
      "model": "v122",
      "reason": "ענן 17.12 00:35: רינדור על v124 באותו מקום, כיוון ושמש – גוון הלוחות ברחבה מיושר למישקים (ממצא 33; ריצה 49925004707), עבר בעין"
+    },
+    {
+     "shot": "TP19d_tzafon_har_habayit",
+     "file": "pano_TP19d_tzafon_har_habayit_v124.jpg",
+     "model": "v124",
+     "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
     }
    ]
   },

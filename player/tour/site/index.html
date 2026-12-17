@@ -37,7 +37,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px
 button{font:600 16px Assistant,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold)}
 aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;padding-inline-start:20px}aside li{margin-bottom:6px}
+aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;padding-inline-start:20px}aside li{margin-bottom:6px}#src a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}#src a:hover{color:var(--gold)}
 #strip{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .st{flex:none;width:190px;scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:start;padding:0;min-height:0;display:block}
 .st[aria-current=true]{border-color:var(--gold)}
@@ -112,12 +112,21 @@ function frame(){
   for(const q of vs){for(let t=0;t<8;t++){const c=pl.find(r=>Math.abs(r.x-q.x)<(r.o.w+q.o.w)/2+6&&Math.abs(r.y-q.y)<(r.o.h+q.o.h)/2+4);if(!c)break;q.y=c.y+(c.o.h+q.o.h)/2+4}
     pl.push(q);q.o.el.style.left=q.x+'px';q.o.el.style.top=q.y+'px'}
   mapCone();dirShow();requestAnimationFrame(frame)}
+// קישור לכל מקור בספריא: משנה (פרק,משנה), בבלי (דף,עמוד) ורמב"ם הלכות בית הבחירה (פרק,הלכה). "א,ג" בלי שם – הספר של המקור הקודם.
+const GV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100};
+const gem=t=>[...t].reduce((a,c)=>a+(GV[c]||0),0);
+const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8]};
+function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|מידות|תמיד|פרה|ערכין|סוכה|יומא)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
+  if(!m)return{u:'',bk:prev};const bk=m[1]?m[1].trim():prev,b=BK[bk];if(!b)return{u:'',bk};
+  const a=gem(m[2]),c=gem(m[3]);let path;
+  if(b[2]&&a>b[1]&&(m[3]==='א'||m[3]==='ב'))return{u:'https://www.sefaria.org/'+b[2]+'.'+a+(m[3]==='א'?'a':'b')+'?lang=he',bk:prev}; // בבלי – לא קובע ספר למקור שאחריו
+  return{u:'https://www.sefaria.org/'+b[0]+'.'+a+'.'+c+'?lang=he',bk}}
 function show(i){
   if(i<0||i>=S.length)return;cur=i;const s=S[i];
   $('t').textContent=s.id+' · '+s.title;$('cap').textContent=s.title+' · '+(i+1)+'/'+S.length;
   $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+' · תחנה '+(i+1)+' מתוך '+S.length;
   $('n').textContent=clean(s.note);
-  $('src').innerHTML=(s.sources||[]).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>—</li>';
+  {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcUrl(x,bk);bk=r.bk;return '<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(x)+'</a>':esc(x))+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
   if(!autoT)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי – בלי לגלול את הדף
