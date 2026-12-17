@@ -69,6 +69,7 @@ let S=[],cur=-1,lon=180,lat=0,fov=75,idle=performance.now();
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches; // סיבוב איטי אחרי 8 שניות בלי מגע (לא למי שביקש בלי תנועה)
 const poke=()=>{idle=performance.now()};
 const view=$('view'),R=new THREE.WebGLRenderer({antialias:true});view.prepend(R.domElement);
+R.domElement.style.transition=still?'':'opacity .35s ease'; // מעבר רך בין תחנות (לא למי שביקש בלי תנועה)
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(fov,1,1,1100);
 const g=new THREE.SphereGeometry(500,64,40);g.scale(-1,1,1);
 const mat=new THREE.MeshBasicMaterial({color:0x111111}),sph=new THREE.Mesh(g,mat);scene.add(sph);
@@ -119,9 +120,9 @@ function show(i){
   lon=180;lat=s.eye_height===null?-20:0;
   poke();
   if(!s.img){mat.map=null;mat.color.set(0x111111);mat.needsUpdate=true;$('wait').textContent='התחנה הזו עדיין בעבודה';return}
-  $('wait').textContent='טוען…';
-  const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent=''};
-  if(cache[s.img])done(cache[s.img]);else loader.load(s.img,t=>{t.encoding=THREE.sRGBEncoding;cache[s.img]=t;done(t)});
+  $('wait').textContent='טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
+  const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent='';R.domElement.style.opacity='1'};
+  if(cache[s.img])done(cache[s.img]);else loader.load(s.img,t=>{t.encoding=THREE.sRGBEncoding;cache[s.img]=t;done(t)},undefined,()=>{if(cur!==i)return;R.domElement.style.opacity='1';$('wait').textContent='התמונה לא נטענה – נסו שוב'});
   for(const n of s.neighbours||[]){const k=S.findIndex(x=>x.id===n.id);if(k<0||n.u==null)continue;
     const el=document.createElement('button');el.className='hs';el.textContent=S[k].title.split('–')[0].trim();el.title=S[k].title;
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
