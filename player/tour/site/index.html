@@ -54,7 +54,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
 <div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><div id="hint">גרירה: הסתכלות · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · F: מסך מלא</div></div>
 <main>
-<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button></div><p id="n"></p></section>
+<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
@@ -115,7 +115,7 @@ function show(i){
   $('src').innerHTML=(s.sources||[]).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>—</li>';
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
-  document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+  if(!autoT)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי – בלי לגלול את הדף
   hs.forEach(o=>o.el.remove());hs=[];
   lon=180;lat=s.eye_height===null?-20:0;
   poke();
@@ -145,6 +145,13 @@ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pz=null;dn=null;view.classLis
 view.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(95,fov+e.deltaY*0.05))},{passive:false});
 $('prev').addEventListener('click',()=>show((cur-1+S.length)%S.length));
 $('next').addEventListener('click',()=>show((cur+1)%S.length));
+// סיור אוטומטי: תחנה מוכנה הבאה כל 15 שניות; נעצר בגרירה, בגלגלת או במקש
+let autoT=null;const autoB=$('auto');
+const autoStop=()=>{if(!autoT)return;clearInterval(autoT);autoT=null;autoB.textContent='▶ סיור אוטומטי';autoB.setAttribute('aria-pressed','false')};
+const autoNext=()=>{for(let j=1;j<=S.length;j++){const k=(cur+j)%S.length;if(S[k].img){show(k);idle=-1e9;return}}};
+autoB.addEventListener('click',()=>{if(autoT){autoStop();return}autoNext();autoT=setInterval(autoNext,15000);autoB.textContent='❚❚ עצירת הסיור';autoB.setAttribute('aria-pressed','true')});
+view.addEventListener('pointerdown',autoStop);view.addEventListener('wheel',autoStop,{passive:true});
+addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')autoStop()});
 const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
 if(!view.requestFullscreen)fsb.hidden=true;
 fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullscreen():view.requestFullscreen()).catch(()=>{})});
