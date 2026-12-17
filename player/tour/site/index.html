@@ -23,6 +23,7 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
 #fs,#rst{position:absolute;top:10px;inset-inline-end:12px;background:#000a;color:#fff;border:1px solid #fff8;border-radius:12px;padding:6px 12px;font:600 14px Assistant,sans-serif;cursor:pointer;min-height:36px;z-index:2}
 #rst{top:54px}
+#zm{position:absolute;top:98px;inset-inline-end:12px;display:flex;gap:6px;z-index:2}#zm button{background:#000a;color:#fff;border:1px solid #fff8;border-radius:12px;min-width:40px;min-height:36px;font:700 18px Assistant,sans-serif;cursor:pointer}#zm button:hover,#zm button:focus-visible{background:#000d;outline:2px solid #fff}
 #aprog{position:absolute;bottom:0;inset-inline-start:0;height:4px;width:0;background:var(--gold,#d4a73a);z-index:2;pointer-events:none;opacity:.85}
 #aprog.on{animation:aprog 15s linear forwards}@keyframes aprog{from{width:0}to{width:100%}}
 @media (prefers-reduced-motion: reduce){#aprog.on{animation:none;width:100%;opacity:.5}}
@@ -61,7 +62,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="zm" role="group" aria-label="קירוב והרחקה"><button type="button" id="zin" title="קירוב (מקש +)" aria-label="קירוב">＋</button><button type="button" id="zout" title="הרחקה (מקש −)" aria-label="הרחקה">−</button></div><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת, צביטה או ＋/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><div id="n" class="note"></div></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -180,14 +181,14 @@ function preload(i){if(cur!==i)return;const ids=new Set([(i+1)%S.length,(i-1+S.l
 let dn=null,pz=null;const pts=new Map();
 const pd=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
 ['pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,poke,{passive:true}));
-view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs,#fs,#rst'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
+view.addEventListener('pointerdown',e=>{if(e.target.closest('.hs,#fs,#rst,#zm'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});view.setPointerCapture(e.pointerId);
   if(pts.size===2){dn=null;pz={d:pd(),fov}}else if(pts.size===1){dn={x:e.clientX,y:e.clientY,lon,lat};view.classList.add('drag')}});
 view.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pz&&pts.size===2){fov=Math.max(35,Math.min(95,pz.fov*pz.d/Math.max(1,pd())));return}
   if(!dn)return;const k=fov/view.clientHeight;lon=dn.lon-(e.clientX-dn.x)*k;lat=dn.lat+(e.clientY-dn.y)*k});
 const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pz=null;dn=null;view.classList.remove('drag')};view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 // לחיצה כפולה: מתמקדת בנקודה שנלחצה ומקרבת אליה; לחיצה כפולה נוספת מרחיקה חזרה
-view.addEventListener('dblclick',e=>{if(e.target.closest('.hs,#fs,#rst'))return;const r=view.getBoundingClientRect();
+view.addEventListener('dblclick',e=>{if(e.target.closest('.hs,#fs,#rst,#zm'))return;const r=view.getBoundingClientRect();
   const v=new THREE.Vector3((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1,0.5).unproject(cam).normalize();
   lat=90-Math.acos(Math.max(-1,Math.min(1,v.y)))*180/Math.PI;lon=Math.atan2(v.z,v.x)*180/Math.PI;fov=fov>55?45:75;poke();autoStop()});
 view.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(35,Math.min(95,fov+e.deltaY*0.05))},{passive:false});
@@ -207,6 +208,9 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')autoStop()});
   view.addEventListener('pointerdown',hide);view.addEventListener('wheel',hide,{passive:true});
   addEventListener('keydown',e=>{if(e.key==='?'||e.key==='/'||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
 // חזרה למבט הראשי: הכיוון והקירוב שהתחנה נפתחת בהם
+// קירוב והרחקה בכפתורים (בטלפון בלי גלגלת, ולמי שצביטה קשה לו) (המקשים + ו-− כבר קיימים למטה)
+const zoom=d=>{fov=Math.max(35,Math.min(95,fov+d));poke()};
+$('zin').addEventListener('click',e=>{e.stopPropagation();zoom(-10)});$('zout').addEventListener('click',e=>{e.stopPropagation();zoom(10)});
 $('rst').addEventListener('click',e=>{e.stopPropagation();if(cur<0)return;lon=180;lat=S[cur].pitch0!=null?+S[cur].pitch0:S[cur].eye_height===null?-20:0;fov=75;poke()});
 const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
 if(!view.requestFullscreen)fsb.hidden=true;
