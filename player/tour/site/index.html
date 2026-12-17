@@ -23,6 +23,9 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
 #fs,#rst{position:absolute;top:10px;inset-inline-end:12px;background:#000a;color:#fff;border:1px solid #fff8;border-radius:12px;padding:6px 12px;font:600 14px Assistant,sans-serif;cursor:pointer;min-height:36px;z-index:2}
 #rst{top:54px}
+#aprog{position:absolute;bottom:0;inset-inline-start:0;height:4px;width:0;background:var(--gold,#d4a73a);z-index:2;pointer-events:none;opacity:.85}
+#aprog.on{animation:aprog 15s linear forwards}@keyframes aprog{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion: reduce){#aprog.on{animation:none;width:100%;opacity:.5}}
 #fs:hover,#fs:focus-visible,#rst:hover,#rst:focus-visible{background:#000d;outline:2px solid #fff}
 #view:fullscreen{height:100vh}
 #cap{position:absolute;top:10px;inset-inline-start:12px;max-width:calc(100% - 170px);background:#000a;color:#fff;padding:5px 12px;border-radius:12px;font:600 15px Assistant,sans-serif;pointer-events:none;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,7 +59,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><p id="n"></p></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
@@ -174,9 +177,10 @@ $('prev').addEventListener('click',()=>show((cur-1+S.length)%S.length));
 $('next').addEventListener('click',()=>show((cur+1)%S.length));
 // סיור אוטומטי: תחנה מוכנה הבאה כל 15 שניות; נעצר בגרירה, בגלגלת או במקש
 let autoT=null;const autoB=$('auto');
-const autoStop=()=>{if(!autoT)return;clearInterval(autoT);autoT=null;autoB.textContent='▶ סיור אוטומטי';autoB.setAttribute('aria-pressed','false')};
+const aprog=()=>{const e=$('aprog');e.classList.remove('on');if(autoT){void e.offsetWidth;e.classList.add('on')}}; // פס התקדמות: כמה זמן נשאר עד המעבר הבא
+const autoStop=()=>{if(!autoT)return;clearInterval(autoT);autoT=null;$('aprog').classList.remove('on');autoB.textContent='▶ סיור אוטומטי';autoB.setAttribute('aria-pressed','false')};
 const autoNext=()=>{for(let j=1;j<=S.length;j++){const k=(cur+j)%S.length;if(S[k].img){show(k);idle=-1e9;return}}};
-autoB.addEventListener('click',()=>{if(autoT){autoStop();return}autoNext();autoT=setInterval(autoNext,15000);autoB.textContent='❚❚ עצירת הסיור';autoB.setAttribute('aria-pressed','true')});
+autoB.addEventListener('click',()=>{if(autoT){autoStop();return}autoNext();autoT=setInterval(()=>{autoNext();aprog()},15000);aprog();autoB.textContent='❚❚ עצירת הסיור';autoB.setAttribute('aria-pressed','true')});
 view.addEventListener('pointerdown',autoStop);view.addEventListener('wheel',autoStop,{passive:true});
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')autoStop()});
 // שורת העזרה מסתירה את תחתית הפנורמה: נעלמת אחרי הגרירה או הקירוב הראשונים (או אחרי 20 שניות), ומקש ? מחזיר אותה
