@@ -116,8 +116,8 @@ function frame(){
 // קישור לכל מקור בספריא: משנה (פרק,משנה), בבלי (דף,עמוד) ורמב"ם הלכות בית הבחירה (פרק,הלכה). "א,ג" בלי שם – הספר של המקור הקודם.
 const GV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100};
 const gem=t=>[...t].reduce((a,c)=>a+(GV[c]||0),0);
-const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8]};
-function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|מידות|תמיד|פרה|ערכין|סוכה|יומא)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
+const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'מנחות':['Mishnah_Menachot',13,'Menachot'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8]};
+function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|מידות|תמיד|פרה|ערכין|סוכה|יומא|מנחות)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
   if(!m)return{u:'',bk:prev};const bk=m[1]?m[1].trim():prev,b=BK[bk];if(!b)return{u:'',bk};
   const a=gem(m[2]),c=gem(m[3]);let path;
   if(b[2]&&a>b[1]&&(m[3]==='א'||m[3]==='ב'))return{u:'https://www.sefaria.org/'+b[2]+'.'+a+(m[3]==='א'?'a':'b')+'?lang=he',bk:prev}; // בבלי – לא קובע ספר למקור שאחריו
@@ -194,6 +194,8 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   mapBuild();
   $('leg').textContent=ok+' מתוך '+S.length+' תחנות מוכנות · עודכן '+(d.generated||'')+' · כל תחנה עוברת בדיקה בעין מול המקורות לפני שהיא נכנסת.';
   const h=location.hash.slice(1),k=S.findIndex(s=>s.id===h);show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
+  // כפתורי "אחורה" ו"קדימה" בדפדפן: חוזרים בין התחנות שבוקרו (כל תחנה כותבת את שמה בכתובת)
+  addEventListener('hashchange',()=>{const j=S.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur){autoStop();show(j)}});
 }).catch(()=>{$('wait').textContent='שגיאה בטעינת התחנות'});
 }
 </script>
