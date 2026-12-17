@@ -56,13 +56,14 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 #map .lab{font:600 14px Assistant,sans-serif;fill:var(--mut);pointer-events:none}#map .bayit{fill:none;stroke:var(--line);stroke-width:2}#map .har{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}#map .azara{fill:none;stroke:var(--line);stroke-width:1}#map .gate{stroke:var(--gold);stroke-width:5}
 #map .cone{fill:var(--gold);opacity:.28;pointer-events:none}#map .compass{font:600 15px Assistant,sans-serif;fill:var(--mut)}
 .legend{grid-column:1/-1;color:var(--mut);font-size:14px}
+.wlog{margin-top:10px;font-size:.85em;opacity:.8}.wlog summary{cursor:pointer}.wlog ul{margin:6px 0 0;padding-inline-start:18px}.wlog li{margin:3px 0}
 </style>
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
 <div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת או +/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · ?: הצגת העזרה שוב</div></div>
 <main>
-<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><p id="n"></p></section>
+<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><div id="n" class="note"></div></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
@@ -135,7 +136,9 @@ function show(i){
   const eh=s.eye_height!=null?'בגובה עין אדם (כ-'+(+s.eye_height).toFixed(1).replace(/\.0$/,'')+' אמות מעל הקרקע)':s.loc&&s.loc[2]!=null?'מבט מן האוויר (גובה '+Math.round(s.loc[2])+' אמה בדגם)':'';
   // שעת היום של הפנורמה (השמש והתאורה בדגם): כדי להבין צללים, אור נרות ומדורה
   $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(s.time?' · '+s.time:'')+(eh?' · '+eh:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
-  $('n').textContent=clean(s.note);
+  // התיאור לצופה – החלק הראשון של ההערה; קטעי יומן העבודה (" | ענן …", ריצות, גרסאות) נאספים לפרק מקופל, כדי שהתיאור יהיה נקי
+  {const parts=clean(s.note).split(/\s+\|\s+/).filter(Boolean),desc=parts.shift()||'';
+   $('n').innerHTML=esc(desc)+(parts.length?'<details class="wlog"><summary>יומן העבודה על התחנה ('+parts.length+')</summary><ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')}
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcUrl(x,bk);bk=r.bk;return '<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(x)+'</a>':esc(x))+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   if($('jump'))$('jump').value=String(i);
