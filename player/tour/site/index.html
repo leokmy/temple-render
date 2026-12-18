@@ -40,6 +40,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px
 #info h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:6px}
 .meta{color:var(--mut);font-size:14px;margin-bottom:12px}
 .nav{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tsz{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin:-4px 0 8px}.tsz button{min-height:36px;min-width:44px;padding:0 10px;font-size:15px}
+#n,#src{font-size:calc(1em*var(--tz,1))}
 button{font:600 16px Assistant,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold)}
 .nb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;align-items:center}.nb:empty{display:none}.nb span{font-size:14px;opacity:.8}.nb button{min-height:36px;font-size:14px;padding:0 12px}.nb button small{opacity:.75;font-size:12px}
@@ -66,7 +68,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
 <div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="zm" role="group" aria-label="קירוב והרחקה"><button type="button" id="zin" title="קירוב (מקש +)" aria-label="קירוב">＋</button><button type="button" id="zout" title="הרחקה (מקש −)" aria-label="הרחקה">−</button></div><button id="snap" type="button" title="שמירת המבט הנוכחי כתמונה (מקש S)">📷 שמירת המבט</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת, צביטה או ＋/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · S: שמירת המבט כתמונה · ?: הצגת העזרה שוב</div></div>
 <main>
-<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="unseen" type="button" title="מעבר לתחנה המוכנה הבאה שעוד לא ביקרתם בה">➜ תחנה שלא ביקרתם</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><div id="n" class="note"></div></section>
+<section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="tsz" role="group" aria-label="גודל הטקסט של ההסבר והמקורות">גודל הטקסט: <button id="tzd" type="button" title="הקטנת הטקסט">א−</button><button id="tzu" type="button" title="הגדלת הטקסט">א+</button></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="unseen" type="button" title="מעבר לתחנה המוכנה הבאה שעוד לא ביקרתם בה">➜ תחנה שלא ביקרתם</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><div id="n" class="note"></div></section>
 <aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
@@ -183,6 +185,9 @@ function show(i){
   setTimeout(()=>preload(i),1500);
 }
 // תחנות שביקרתם: סימן ✓ ברצועה ומונה ליד המקרא – נשמר רק בדפדפן שלכם (אם האחסון חסום, פשוט אין סימן)
+const TZ_K='tour_tz_v1';let tz=1;try{tz=parseFloat(localStorage.getItem(TZ_K))||1}catch(e){}
+function tzSet(v){tz=Math.min(1.6,Math.max(0.85,Math.round(v*100)/100));document.documentElement.style.setProperty('--tz',tz);document.getElementById('tzd').disabled=tz<=0.85;document.getElementById('tzu').disabled=tz>=1.6;try{localStorage.setItem(TZ_K,String(tz))}catch(e){}}
+document.getElementById('tzd').addEventListener('click',()=>tzSet(tz-0.15));document.getElementById('tzu').addEventListener('click',()=>tzSet(tz+0.15));tzSet(tz);
 const SEEN_K='tour_seen_v1';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_K)||'[]'))}catch(e){}
 function seenDraw(){{const u=$('unseen');if(u&&S.length){const left=S.filter(s=>s.img&&!seen.has(s.id)).length;u.disabled=!left;u.textContent=left?'➜ תחנה שלא ביקרתם ('+left+')':'✓ ביקרתם בכל התחנות'}}document.querySelectorAll('.st').forEach(b=>{const s=S[+b.dataset.k];const m=b.querySelector('.seen');if(m)m.hidden=!(s&&seen.has(s.id))});
   const e=$('seenN');if(e){const ok=S.filter(s=>s.img),n=ok.filter(s=>seen.has(s.id)).length;e.textContent=n?' · ביקרתם ב-'+n+' מתוך '+ok.length+' התחנות המוכנות':''}}
