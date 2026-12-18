@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "18.12.2026 12:35 (ענן)",
+ "generated": "18.12.2026 13:05 (ענן)",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -2364,7 +2364,7 @@
   {
    "id": "TP24",
    "station": "lishkat_haetzim",
-   "shot": "TP24j_lishkat_haetzim",
+   "shot": "TP24k_lishkat_haetzim",
    "title": "לשכת העצים בעזרת הנשים",
    "loc": [
     78,
@@ -2388,8 +2388,8 @@
    "eye_height": 3.2,
    "yaw_deg": 46.3,
    "status": "passed",
-   "file": "pano_TP24j_lishkat_haetzim_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP24k_lishkat_haetzim_v148.jpg",
+   "model": "v148",
    "neighbours": [
     {
      "id": "TP27",
@@ -2483,13 +2483,19 @@
      "file": "pano_TP24i_lishkat_haetzim_v144.jpg",
      "model": "v144",
      "reason": "ענן 18.12 08:35: רענון על v145 באותו מקום, כיוון ושמש – שוליים מסותתים בכותל עזרת הנשים (ממצא 48; ריצה 50242755047), עבר בעין"
+    },
+    {
+     "shot": "TP24j_lishkat_haetzim",
+     "file": "pano_TP24j_lishkat_haetzim_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 13:05: רענון על v148 באותו מקום, כיוון ושמש – כל אבן בכותלי הלשכות מלוח אחד בתמונת השיש, בלי קווים חוצים (ממצא 50; ריצה 50279833169), עבר בעין"
     }
    ]
   },
   {
    "id": "TP25",
    "station": "lishkat_beit_shemanya",
-   "shot": "TP25e_lishkat_beit_shemanya",
+   "shot": "TP25f_lishkat_beit_shemanya",
    "title": "לשכת בית שמניה בעזרת הנשים",
    "loc": [
     -8,
@@ -2512,8 +2518,8 @@
    "eye_height": 3.2,
    "yaw_deg": 228.8,
    "status": "passed",
-   "file": "pano_TP25e_lishkat_beit_shemanya_v147.jpg",
-   "model": "v147",
+   "file": "pano_TP25f_lishkat_beit_shemanya_v148.jpg",
+   "model": "v148",
    "neighbours": [
     {
      "id": "TP24",
@@ -2577,13 +2583,19 @@
      "file": "pano_TP25d_lishkat_beit_shemanya_v146.jpg",
      "model": "v146",
      "reason": "ענן 18.12 12:35: רענון על v147 באותו מקום, כיוון ושמש – כל אבן בכותלי העזרה ועזרת הנשים מלוח אחד בתמונת השיש, בלי קווים באמצע האבנים (ממצא 49 ב; ריצה 50269819256), עבר בעין"
+    },
+    {
+     "shot": "TP25e_lishkat_beit_shemanya",
+     "file": "pano_TP25e_lishkat_beit_shemanya_v147.jpg",
+     "model": "v147",
+     "reason": "ענן 18.12 13:05: רענון על v148 באותו מקום, כיוון ושמש – כל אבן בכותלי הלשכות מלוח אחד בתמונת השיש, בלי קווים חוצים (ממצא 50; ריצה 50279833169), עבר בעין"
     }
    ]
   },
   {
    "id": "TP26",
    "station": "lishkat_hanezirim",
-   "shot": "TP26f_lishkat_hanezirim",
+   "shot": "TP26g_lishkat_hanezirim",
    "title": "לשכת הנזירים בעזרת הנשים",
    "loc": [
     90,
@@ -2605,8 +2617,8 @@
    "eye_height": 3.2,
    "yaw_deg": 200.6,
    "status": "passed",
-   "file": "pano_TP26f_lishkat_hanezirim_v147.jpg",
-   "model": "v147",
+   "file": "pano_TP26g_lishkat_hanezirim_v148.jpg",
+   "model": "v148",
    "neighbours": [
     {
      "id": "TP02",
@@ -2675,13 +2687,19 @@
      "file": "pano_TP26e_lishkat_hanezirim_v146.jpg",
      "model": "v146",
      "reason": "ענן 18.12 12:35: רענון על v147 באותו מקום, כיוון ושמש – כל אבן בכותלי העזרה ועזרת הנשים מלוח אחד בתמונת השיש, בלי קווים באמצע האבנים (ממצא 49 ב; ריצה 50269819256), עבר בעין"
+    },
+    {
+     "shot": "TP26f_lishkat_hanezirim",
+     "file": "pano_TP26f_lishkat_hanezirim_v147.jpg",
+     "model": "v147",
+     "reason": "ענן 18.12 13:05: רענון על v148 באותו מקום, כיוון ושמש – כל אבן בכותלי הלשכות מלוח אחד בתמונת השיש, בלי קווים חוצים (ממצא 50; ריצה 50279833169), עבר בעין"
     }
    ]
   },
   {
    "id": "TP27",
    "station": "lishkat_haetzim_2",
-   "shot": "TP27c_lishkat_haetzim_mizrach",
+   "shot": "TP27d_lishkat_haetzim_mizrach",
    "title": "לשכת העצים – מן הפינה הצפונית-מזרחית",
    "loc": [
     100,
@@ -2706,8 +2724,8 @@
    "yaw_deg": 225.0,
    "pitch0": -3,
    "status": "passed",
-   "file": "pano_TP27c_lishkat_haetzim_mizrach_v144.jpg",
-   "model": "v144",
+   "file": "pano_TP27d_lishkat_haetzim_mizrach_v148.jpg",
+   "model": "v148",
    "neighbours": [
     {
      "id": "TP24",
@@ -2731,6 +2749,12 @@
      "file": "pano_TP27b_lishkat_haetzim_mizrach_v143.jpg",
      "model": "v143",
      "reason": "ענן 18.12 07:35: הוחלפה ב-TP27c (v144 – גזית עם שוליים מסותתים בכותלי הלשכות, ממצא 47)"
+    },
+    {
+     "shot": "TP27c_lishkat_haetzim_mizrach",
+     "file": "pano_TP27c_lishkat_haetzim_mizrach_v144.jpg",
+     "model": "v144",
+     "reason": "ענן 18.12 13:05: רענון על v148 באותו מקום, כיוון ושמש – כל אבן בכותלי הלשכות מלוח אחד בתמונת השיש, בלי קווים חוצים (ממצא 50; ריצה 50279833169), עבר בעין"
     }
    ]
   }
