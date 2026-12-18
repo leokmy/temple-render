@@ -276,7 +276,7 @@
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01k_har_habayit_darom",
+   "shot": "TP01l_har_habayit_darom",
    "title": "הר הבית מדרום",
    "loc": [
     60.0,
@@ -298,8 +298,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP01k_har_habayit_darom_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP01l_har_habayit_darom_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP11",
@@ -382,6 +382,12 @@
      "file": "pano_TP01j_har_habayit_darom_v127.jpg",
      "model": "v127",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP01k_har_habayit_darom",
+     "file": "pano_TP01k_har_habayit_darom_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -484,7 +490,7 @@
   {
    "id": "TP16",
    "station": "soreg",
-   "shot": "TP16g_soreg_vehachel",
+   "shot": "TP16h_soreg_vehachel",
    "title": "הסורג והחיל מול שער המים",
    "loc": [
     -65.0,
@@ -508,8 +514,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP16g_soreg_vehachel_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP16h_soreg_vehachel_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP06",
@@ -597,6 +603,12 @@
      "file": "pano_TP16f_soreg_vehachel_v128.jpg",
      "model": "v128",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP16g_soreg_vehachel",
+     "file": "pano_TP16g_soreg_vehachel_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -1891,7 +1903,7 @@
   {
    "id": "TP15",
    "station": "lishkat_hagazit",
-   "shot": "TP15e_lishkat_hagazit",
+   "shot": "TP15f_lishkat_hagazit",
    "title": "לשכת הגזית",
    "loc": [
     -100.0,
@@ -1915,8 +1927,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP15e_lishkat_hagazit_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP15f_lishkat_hagazit_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP08",
@@ -1987,6 +1999,12 @@
      "file": "pano_TP15d_lishkat_hagazit_v128.jpg",
      "model": "v128",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP15e_lishkat_hagazit",
+     "file": "pano_TP15e_lishkat_hagazit_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -1994,7 +2012,7 @@
   {
    "id": "TP19",
    "station": "tzafon",
-   "shot": "TP19g_tzafon_har_habayit",
+   "shot": "TP19h_tzafon_har_habayit",
    "title": "צפון הר הבית – לשכת הגזית ושערי הצפון",
    "loc": [
     -95.0,
@@ -2019,8 +2037,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP19g_tzafon_har_habayit_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP19h_tzafon_har_habayit_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP15",
@@ -2094,6 +2112,12 @@
      "file": "pano_TP19f_tzafon_har_habayit_v128.jpg",
      "model": "v128",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP19g_tzafon_har_habayit",
+     "file": "pano_TP19g_tzafon_har_habayit_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -2435,7 +2459,7 @@
   {
    "id": "TP25",
    "station": "lishkat_beit_shemanya",
-   "shot": "TP25c_lishkat_beit_shemanya",
+   "shot": "TP25d_lishkat_beit_shemanya",
    "title": "לשכת בית שמניה בעזרת הנשים",
    "loc": [
     -8,
@@ -2458,8 +2482,8 @@
    "eye_height": 3.2,
    "yaw_deg": 228.8,
    "status": "passed",
-   "file": "pano_TP25c_lishkat_beit_shemanya_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP25d_lishkat_beit_shemanya_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP24",
@@ -2511,13 +2535,19 @@
      "file": "pano_TP25b_lishkat_beit_shemanya_v133.jpg",
      "model": "v133",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP25c_lishkat_beit_shemanya",
+     "file": "pano_TP25c_lishkat_beit_shemanya_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ]
   },
   {
    "id": "TP26",
    "station": "lishkat_hanezirim",
-   "shot": "TP26d_lishkat_hanezirim",
+   "shot": "TP26e_lishkat_hanezirim",
    "title": "לשכת הנזירים בעזרת הנשים",
    "loc": [
     90,
@@ -2539,8 +2569,8 @@
    "eye_height": 3.2,
    "yaw_deg": 200.6,
    "status": "passed",
-   "file": "pano_TP26d_lishkat_hanezirim_v145.jpg",
-   "model": "v145",
+   "file": "pano_TP26e_lishkat_hanezirim_v146.jpg",
+   "model": "v146",
    "neighbours": [
     {
      "id": "TP02",
@@ -2597,6 +2627,12 @@
      "file": "pano_TP26c_lishkat_hanezirim_v138.jpg",
      "model": "v138",
      "reason": "ענן 18.12 09:35: רענון על v145 באותו מקום, כיוון ושמש – כותלי העזרה ועזרת הנשים באבני גזית עם שוליים מסותתים (ממצא 48; ריצה 50250440045), עבר בעין"
+    },
+    {
+     "shot": "TP26d_lishkat_hanezirim",
+     "file": "pano_TP26d_lishkat_hanezirim_v145.jpg",
+     "model": "v145",
+     "reason": "ענן 18.12 10:35: רענון על v146 באותו מקום, כיוון ושמש – מישק אחד בכותלי העזרה ועזרת הנשים (ממצא 49; ריצה 50259403466), עבר בעין"
     }
    ]
   },
