@@ -58,6 +58,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 #map{direction:ltr;display:block;width:100%;height:auto;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 #map .dot{fill:var(--mut);cursor:pointer}#map .dot.on{fill:var(--gold);stroke:var(--ink);stroke-width:2}#map .dot.off{fill:none;stroke:var(--mut);stroke-width:1.5}
 #map .lab{font:600 14px Assistant,sans-serif;fill:var(--mut);pointer-events:none}#map .bayit{fill:none;stroke:var(--line);stroke-width:2}#map .har{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}#map .azara{fill:none;stroke:var(--line);stroke-width:1}#map .gate{stroke:var(--gold);stroke-width:5}
+#map.z .dot{r:2.4}#map.z .dot.on{stroke-width:1}#map.z .lab{font-size:5.5px}#map.z .compass{font-size:6px}#map.z *{vector-effect:non-scaling-stroke}#mapz{margin-top:6px;font:inherit;font-size:.9em;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}#mapz[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
 #map .lishka{fill:var(--line);fill-opacity:.35;stroke:var(--line);stroke-width:1}#map .lishka.go{cursor:pointer}#map .lishka.go:hover{fill-opacity:.65}#map .cone{fill:var(--gold);opacity:.28;pointer-events:none}#map .compass{font:600 15px Assistant,sans-serif;fill:var(--mut)}
 .legend{grid-column:1/-1;color:var(--mut);font-size:14px}
 .st .seen{position:absolute;top:6px;inset-inline-end:6px;background:#000b;color:#f3d58a;font:700 12px Assistant,sans-serif;padding:1px 7px;border-radius:9px}.st .seen[hidden]{display:none}
@@ -66,10 +67,10 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 </head>
 <body>
 <header><h1>סיור בבית המקדש</h1><p>פנורמות 360 מן הדגם, בשלב העבודה (רזולוציה נמוכה). גוררים כדי להסתכל, לוחצים על נקודה זהובה כדי לעבור.</p></header>
-<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="zm" role="group" aria-label="קירוב והרחקה"><button type="button" id="zin" title="קירוב (מקש +)" aria-label="קירוב">＋</button><button type="button" id="zout" title="הרחקה (מקש −)" aria-label="הרחקה">−</button></div><button id="snap" type="button" title="שמירת המבט הנוכחי כתמונה (מקש S)">📷 שמירת המבט</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת, צביטה או ＋/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · S: שמירת המבט כתמונה · ?: הצגת העזרה שוב</div></div>
+<div id="view" aria-label="פנורמה"><div id="wait">טוען…</div><div id="cap" aria-live="polite"></div><div id="aprog" aria-hidden="true" title="הזמן עד התחנה הבאה בסיור האוטומטי"></div><div id="dirx" title="לאן מסתכלים (לפי מצפן)"></div><button id="fs" type="button" title="מסך מלא (מקש F)">⛶ מסך מלא</button><button id="rst" type="button" title="חזרה למבט הראשי של התחנה (מקש 0)">↺ מבט ראשי</button><div id="zm" role="group" aria-label="קירוב והרחקה"><button type="button" id="zin" title="קירוב (מקש +)" aria-label="קירוב">＋</button><button type="button" id="zout" title="הרחקה (מקש −)" aria-label="הרחקה">−</button></div><button id="snap" type="button" title="שמירת המבט הנוכחי כתמונה (מקש S)">📷 שמירת המבט</button><div id="hint">גרירה: הסתכלות · לחיצה כפולה: התמקדות בנקודה · גלגלת, צביטה או ＋/−: קירוב · ↑↓: מעלה ומטה · ←→: תחנה · 0: מבט ראשי · F: מסך מלא · S: שמירת המבט כתמונה · M: הגדלת המפה · ?: הצגת העזרה שוב</div></div>
 <main>
 <section id="info"><h2 id="t"></h2><div class="meta" id="m"></div><div class="tsz" role="group" aria-label="גודל הטקסט של ההסבר והמקורות">גודל הטקסט: <button id="tzd" type="button" title="הקטנת הטקסט">א−</button><button id="tzu" type="button" title="הגדלת הטקסט">א+</button></div><div class="nb" id="nb" aria-label="תחנות שכנות"></div><div class="nav"><button id="prev">התחנה הקודמת</button><button id="next">התחנה הבאה</button><button id="unseen" type="button" title="מעבר לתחנה המוכנה הבאה שעוד לא ביקרתם בה">➜ תחנה שלא ביקרתם</button><button id="auto" type="button" aria-pressed="false" title="מעבר לתחנה הבאה כל 15 שניות; נעצר בכל גרירה או לחיצה">▶ סיור אוטומטי</button><label class="jump">קפיצה לתחנה: <select id="jump" aria-label="קפיצה ישירה לתחנה לפי שמה"></select></label></div><div id="n" class="note"></div><details class="wlog gloss" id="gloss"><summary>מילון מונחים ומידות</summary><ul><li><b>אמה</b> – יחידת המידה בכל הסיור. כל המרחקים בדף באמות; שיעור האמה בימינו במחלוקת, בערך 48 עד 58 ס״מ.</li><li><b>הסורג</b> – מחיצה נמוכה סביב המקדש, "גבוה עשרה טפחים". <span class="gsrc">(מידות ב,ג)</span></li><li><b>החיל</b> – רצועה לפנים מן הסורג, "עשר אמות", ובה שתים עשרה מעלות: "רום המעלה חצי אמה, ושלחה חצי אמה". <span class="gsrc">(מידות ב,ג)</span></li><li><b>עזרת הנשים</b> – "ארך מאה ושלשים וחמש על רחב מאה ושלשים וחמש", ובארבע מקצועותיה ארבע לשכות "של ארבעים ארבעים אמה. ולא היו מקורות" – בלי תקרה. <span class="gsrc">(מידות ב,ה)</span></li><li><b>לשכת העצים</b> – במקצוע הצפוני-מזרחי של עזרת הנשים, "ששם הכהנים בעלי מומין מתליעין העצים. וכל עץ שנמצא בו תולעת, פסול מעל גבי המזבח". בסיור: ערימות גזרים לאורך הכתלים, בחתך טבעות שנתיות ובקיעי ייבוש. <span class="gsrc">(מידות ב,ה)</span></li><li><b>העזרה</b> – "ארך מאה ושמונים ושבע על רחב מאה ושלשים וחמש"; בה המזבח, האולם וההיכל. <span class="gsrc">(מידות ה,א)</span></li><li><b>המזבח</b> – "שלשים ושתים על שלשים ושתים" ביסודו, ובראשו "עשרים וארבע על עשרים וארבע, מקום המערכה" – שם בוערת האש. <span class="gsrc">(מידות ג,א)</span></li><li><b>האולם וההיכל</b> – מן המזרח למערב: "והאולם אחד עשר", ואחריו ההיכל ש"תוכו ארבעים אמה", "אמה טרקסין, ועשרים אמה בית קדש הקדשים". <span class="gsrc">(מידות ד,ז)</span></li></ul></details></section>
-<aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg></aside>
+<aside><h3>מקורות</h3><ul id="src"></ul><h3 style="margin-top:14px">מפת התחנות (מבט מלמעלה, צפון למעלה)</h3><svg id="map" viewBox="-256 -256 540 512" role="img" aria-label="מפת התחנות בהר הבית; הנקודה הזהובה היא התחנה הנוכחית והאלומה מראה לאן מסתכלים"></svg><button id="mapz" type="button" aria-pressed="false" title="הגדלת המפה סביב התחנה הנוכחית (מקש M)">⌕ הגדלה סביב התחנה</button></aside>
 <div id="strip" role="list"></div>
 <p class="legend" id="leg"></p>
 </main>
@@ -93,7 +94,7 @@ let hs=[];
 const MX=[-244,262],MY=[-244,244],NS='http://www.w3.org/2000/svg';
 const mxy=s=>[Math.max(MX[0],Math.min(MX[1],s.loc[0])),-Math.max(MY[0],Math.min(MY[1],s.loc[1]))];
 let cone=null;
-function mapBuild(){const m=$('map');if(!m)return;
+function mapBuild(){const m=$('map');if(!m)return;{const b=$('mapz');if(b)b.onclick=()=>{mapZ=!mapZ;mapView()}}
   m.innerHTML='<rect class="har" x="-244" y="-244" width="488" height="488"><title>הר הבית – חמש מאות על חמש מאות אמה (מידות ב,א)</title></rect><text class="lab" x="-238" y="-230">הר הבית 500×500</text><rect class="azara" x="-226" y="-118" width="199" height="146"/><rect class="azara" x="-27" y="-118" width="139" height="146"/><text class="lab" x="42" y="-122" text-anchor="middle">עזרת הנשים</text><rect class="lishka" x="-28" y="-112.5" width="40" height="40"><title>לשכת המצורעים – „צפונית מערבית, היא היתה לשכת מצרעים“ (מידות ב,ה)</title></rect><rect class="lishka" x="67" y="-112.5" width="40" height="40"><title>לשכת העצים – „ששם הכהנים בעלי מומין מתליעין העצים“ (מידות ב,ה)</title></rect><rect class="lishka" x="-28" y="-17.5" width="40" height="40"><title>לשכת בית שמניה – „שם היו נותנין יין ושמן“ (אבא שאול, מידות ב,ה)</title></rect><rect class="lishka" x="67" y="-17.5" width="40" height="40"><title>לשכת הנזירים – „ששם הנזירים מבשלין את שלמיהן“ (מידות ב,ה)</title></rect><path class="gate" d="M244 -52V-38"><title>השער המזרחי – שער שושן (מידות א,ג)</title></path><text class="lab" x="238" y="-58" text-anchor="end">שער שושן</text><rect class="bayit" x="-209" y="-80" width="100" height="70"/><text class="lab" x="-159" y="-16" text-anchor="middle">הבית</text><text class="compass" x="268" y="-238" text-anchor="middle">צ ↑</text>';
   cone=document.createElementNS(NS,'path');cone.setAttribute('class','cone');m.appendChild(cone);
   S.forEach((s,k)=>{if(!s.loc)return;const[x,y]=mxy(s);const c=document.createElementNS(NS,'circle');
@@ -106,8 +107,12 @@ function mapBuild(){const m=$('map');if(!m)return;
     const k=S.findIndex(s=>{if(!s.loc||!s.img)return false;const[x,y]=mxy(s);return x>=x0&&x<=x0+w&&y>=y0&&y<=y0+h});if(k<0)return;
     r.classList.add('go');const t=r.querySelector('title');if(t)t.textContent+=' – לחצו כדי להיכנס ('+S[k].id+')';
     r.addEventListener('click',()=>{autoStop();show(k)})})}
+// הגדלת המפה: מתמקדת בתחנה הנוכחית (שימושי בלשכות ובעזרה, שבהן התחנות צפופות)
+let mapZ=false;function mapView(){const m=$('map');if(!m)return;m.classList.toggle('z',mapZ);const b=$('mapz');if(b){b.setAttribute('aria-pressed',mapZ);b.textContent=mapZ?'⌕ כל הר הבית':'⌕ הגדלה סביב התחנה'}
+  if(!mapZ||cur<0||!S[cur].loc){m.setAttribute('viewBox','-256 -256 540 512');return}
+  const[x,y]=mxy(S[cur]);m.setAttribute('viewBox',(x-75).toFixed(1)+' '+(y-71).toFixed(1)+' 150 142')}
 function mapCone(){if(!cone||cur<0)return;const s=S[cur];if(!s.loc||s.yaw_deg==null){cone.setAttribute('d','');return}
-  const[x,y]=mxy(s),b=(s.yaw_deg+lon-180)*Math.PI/180,h=fov/2*Math.PI/180,r=60;
+  const[x,y]=mxy(s),b=(s.yaw_deg+lon-180)*Math.PI/180,h=fov/2*Math.PI/180,r=mapZ?22:60;
   const P=a=>(x+r*Math.sin(a)).toFixed(1)+' '+(y-r*Math.cos(a)).toFixed(1);
   cone.setAttribute('d','M'+x+' '+y+'L'+P(b-h)+'A'+r+' '+r+' 0 0 1 '+P(b+h)+'Z')}
 
@@ -162,7 +167,7 @@ function show(i){
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcLinks(x,bk);bk=r.bk;return '<li>'+r.h+'</li>'}).join('')||'<li>—</li>'}
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
   if($('jump'))$('jump').value=String(i);
-  document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));
+  document.querySelectorAll('#map .dot').forEach(c=>c.classList.toggle('on',+c.dataset.k===i));mapView();
   if(!autoT&&shown)document.querySelectorAll('.st')[i]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}); // בסיור אוטומטי ובפתיחת הדף – בלי לגלול את הדף (אחרת הפנורמה יוצאת מן המסך)
   shown=true;
   hs.forEach(o=>o.el.remove());hs=[];
@@ -242,7 +247,7 @@ const fsb=$('fs'),fsOn=()=>document.fullscreenElement===view;
 if(!view.requestFullscreen)fsb.hidden=true;
 fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullscreen():view.requestFullscreen()).catch(()=>{})});
 document.addEventListener('fullscreenchange',()=>{fsb.textContent=fsOn()?'✕ יציאה ממסך מלא':'⛶ מסך מלא';size()});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click();if(e.key==='s'||e.key==='S'||e.key==='ד')$('snap').click();
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='m'||e.key==='M'||e.key==='צ'){mapZ=!mapZ;mapView()}if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click();if(e.key==='s'||e.key==='S'||e.key==='ד')$('snap').click();
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();lat=Math.max(-85,Math.min(85,lat+(e.key==='ArrowUp'?5:-5)))}
   if(e.key==='0'||e.key==='Home')$('rst').click();if(e.key==='+'||e.key==='=')fov=Math.max(35,fov-5);if(e.key==='-'||e.key==='_')fov=Math.min(95,fov+5)});
 fetch('stations.json').then(r=>r.json()).then(d=>{
