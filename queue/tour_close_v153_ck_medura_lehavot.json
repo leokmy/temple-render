@@ -1,0 +1,42 @@
+[
+ {
+  "scene_time": "night",
+  "interior": true,
+  "exposure": 0.0,
+  "model_min": "v153",
+  "station": "lishkat_hamedura",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "_render": {
+   "w": 1280,
+   "h": 720,
+   "s": 64
+  },
+  "name": "CK1b_medura_karov",
+  "loc": [
+   -176.25,
+   123.4,
+   17.75
+  ],
+  "target": [
+   -179.6,
+   123.8,
+   17.1
+  ],
+  "lens": 45,
+  "note": "ענן (סבב 19.12 23:35): CK1 על v153 – הלשונות החדשות מקרוב, חשיפה 0.0 (ב-1.5 הכתלים נשרפו). בלי שינוי מידה. המצלמה הוזזה מ-x -177.1 אל -176.25 (מחוץ לתיבת האובך moked_medura_haze – shot_audit BAD \"בתוך גוף מוצק\" בסבב 22:34), עדשה 45 במקום 35. shot_audit: WARN בלבד – מרווח 0.35 אמה מכותל moked_lishka_tevila."
+ }
+]
