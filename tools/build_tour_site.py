@@ -4,7 +4,7 @@
 הדף עצמו: player/tour/site/index.html. הנתונים: player/tour/pano_stations.json.
 התמונות לא במאגר הראשי. הן נלקחות מענפי frames/<run> (פלט החווה) או מתיקיות מקומיות שניתנות ב---local.
 שימוש: python3 tools/build_tour_site.py <תיקיית פלט> [--local DIR ...]
-הפלט: <פלט>/index.html, <פלט>/stations.json, <פלט>/p/TPnn.jpg – ואז מפרסמים את התיקייה (publish_files, slug בתוך station_state).
+הפלט: <פלט>/index.html, <פלט>/stations.json, <פלט>/lab.js, <פלט>/measures.json, <פלט>/p/TPnn.jpg – ואז מפרסמים את התיקייה (publish_files, slug בתוך station_state).
 """
 import json, os, re, subprocess, sys, glob, shutil
 
@@ -68,6 +68,12 @@ def main():
         st.append(e)
     json.dump({'generated': d.get('generated'), 'stations': st}, open(os.path.join(out, 'stations.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     shutil.copy(os.path.join(ROOT, 'player/tour/site/index.html'), os.path.join(out, 'index.html'))
+    # מעבדת המידות (19.12.2026): אותו lab.js של הסיור התלת-ממדי, ומאגר המידות שהמפרט מצטט
+    shutil.copy(os.path.join(ROOT, 'player/tour/lab.js'), os.path.join(out, 'lab.js'))
+    # רק השדות שהמעבדה מציגה (בלי guard_check הפנימי); רשומה בשורה
+    K = ('id', 'component', 'axis_or_kind', 'value_amot', 'source', 'rambam', 'note', 'name')
+    ms = [{k: m[k] for k in K if k in m} for m in json.load(open(os.path.join(ROOT, 'data/measures.json'), encoding='utf-8'))]
+    open(os.path.join(out, 'measures.json'), 'w', encoding='utf-8').write('[\n' + ',\n'.join(json.dumps(m, ensure_ascii=False) for m in ms) + '\n]')
     print('stations %d, images %d, missing %s' % (len(st), sum(1 for e in st if e.get('img')), miss or '-'))
 
 

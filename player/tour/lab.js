@@ -65,6 +65,9 @@ function specFor(entry,mesh){if(mesh){for(const k in SPECS)if(SPECS[k].mesh.some
 
 /* ---------- מדידה במודל הטעון ---------- */
 function T(){return window.__tour||{};}
+// דף בלי מודל (דף הפנורמות, 19.12.2026): המפרט, השאלות והמחשבון עובדים; המדידה במודל – רק בסיור התלת-ממדי
+const TOUR3D='https://claude.ai/artifact/X4ZbGL5cWBMdy3h1pJhyiz';
+function noModel(){return window.__tour?'המודל עוד לא נטען':'בדף הזה אין מודל תלת-ממדי – המדידה במודל נמצאת בסיור התלת-ממדי';}
 function meshes(pref){const S=T().S;if(!S)return [];const out=[];S.traverse(o=>{if(o.isMesh&&o.name&&pref.some(p=>o.name.startsWith(p)))out.push(o);});return out;}
 function listNames(q){const S=T().S;if(!S)return null;const seen=new Map();S.traverse(o=>{if(o.isMesh&&o.name&&(!q||o.name.toLowerCase().includes(q.toLowerCase()))){const b=bbox([o]);if(!seen.has(o.name))seen.set(o.name,b);}});
   return [...seen].slice(0,40).map(([n,b])=>({name:n,bbox:b}));}
@@ -79,7 +82,7 @@ function levels(list){const TH=T().THREE;if(!TH)return null;const L=new Map();co
       const y=Math.round((a.y+b.y+c.y)/3*100)/100;let e=L.get(y);if(!e){e={y,minx:1e9,maxx:-1e9,minz:1e9,maxz:-1e9,area:0};L.set(y,e);}
       for(const v of [a,b,c]){e.minx=Math.min(e.minx,v.x);e.maxx=Math.max(e.maxx,v.x);e.minz=Math.min(e.minz,v.z);e.maxz=Math.max(e.maxz,v.z);}e.area+=len/2;}}
   const r=v=>Math.round(v*1000)/1000;return [...L.values()].filter(e=>e.area>0.05).sort((p,q)=>p.y-q.y).map(e=>({y:r(e.y),x:[r(e.minx),r(e.maxx)],z:[r(e.minz),r(e.maxz)],area:r(e.area)}));}
-function analyzeStairs(spec){const ms=meshes(spec.mesh);if(!ms.length)return {ok:false,why:T().S?'לא נמצא במודל רכיב ששמו מתחיל ב-'+spec.mesh.join(' / '):'המודל עוד לא נטען'};
+function analyzeStairs(spec){const ms=meshes(spec.mesh);if(!ms.length)return {ok:false,why:T().S?'לא נמצא במודל רכיב ששמו מתחיל ב-'+spec.mesh.join(' / '):noModel()};
   const lv=levels(ms),bb=bbox(ms);if(!lv||lv.length<2)return {ok:false,why:'לא נמצאו מפלסים',bbox:bb};
   const rises=[];for(let i=1;i<lv.length;i++)rises.push(Math.round((lv[i].y-lv[i-1].y)*1000)/1000);
   let treads=[],axis=null,width=null,radii=null;
@@ -258,7 +261,7 @@ function semicircleBlock(s,v){const n=s.count,r0=s.r0;const tb=el('table');tb.ap
   bodyEl.append(el('h4',{text:'אורך כל מעלה לכל אורך ההיקף (חצי עיגול)'}),el('p',{class:'src',text:'רדיוס המעלה העליונה '+fr(r0)+' (הנחת מודל, M143); כל מעלה למטה ממנה – עוד שלח של '+fr(v.treads[0])+'. אורך כל המעלות יחד: '+num(tot,1)+' אמות.'}),tb);}
 
 function modelBlock(s,steps){const box=el('div',{class:'box'},el('b',{text:'בדיקה מול המודל הטעון: '}));
-  if(s.kind==='ramp'){const bb=bbox(meshes(s.mesh));if(!bb){box.append(T().S?'הכבש לא נמצא במודל':'המודל עוד לא נטען');return box;}
+  if(s.kind==='ramp'){const bb=bbox(meshes(s.mesh));if(!bb){box.append(T().S?'הכבש לא נמצא במודל':noModel());return box;}
     box.append(el('table',null,el('tr',null,el('td',{text:'אורך (צפון-דרום)'}),el('td',{class:'n',text:fr(bb.size.z)}),el('td',null,chk(bb.size.z,s.total,0.6))),
       el('tr',null,el('td',{text:'רוחב (מזרח-מערב)'}),el('td',{class:'n',text:fr(bb.size.x)}),el('td',null,chk(bb.size.x,s.width,0.6))),
       el('tr',null,el('td',{text:'גובה עליון (מעל עזרת כהנים 16)'}),el('td',{class:'n',text:num(bb.height[1]-16,2)}),el('td',null,chk(bb.height[1]-16,s.height,0.2)))));return box;}
@@ -298,7 +301,7 @@ function renderCalc(){bodyEl.append(el('h3',{text:'ממיר שיעורים'}));c
 
 /* ---------- בדיקת המודל ---------- */
 function renderCheck(){bodyEl.append(el('h3',{text:'המודל מול המקור'}),el('p',{class:'src',text:'מודד במודל הטעון את כל המעלות והכבש, ומשווה לכל מידה ומקורה. כל ✗ הוא ממצא לתחנה.'}));
-  if(!T().S){bodyEl.append(el('p',{text:'המודל עוד לא נטען, או שהדף לא חשף אותו. נסו שוב בעוד רגע.'}));return;}
+  if(!T().S){bodyEl.append(window.__tour?el('p',{text:'המודל עוד לא נטען, או שהדף לא חשף אותו. נסו שוב בעוד רגע.'}):el('p',null,'בדף הזה אין מודל תלת-ממדי. את בדיקת המודל מול המקור עושים ',el('a',{href:TOUR3D,target:'_blank',rel:'noopener'},'בסיור התלת-ממדי'),'.'));return;}
   const t=el('table');t.append(el('tr',null,el('th',{text:'רכיב'}),el('th',{text:'במודל'}),el('th',{text:'במקור'}),el('th',{text:''})));const finds=[];
   for(const k in SPECS){const s=SPECS[k];if(s.kind==='ramp'){const bb=bbox(meshes(s.mesh));if(!bb){t.append(el('tr',null,el('td',{text:s.title}),el('td',{text:'לא נמצא'}),el('td'),el('td',{class:'warn',text:'?'})));continue;}
       const h=bb.height[1]-16,ok=Math.abs(h-s.height)<0.2&&Math.abs(bb.size.z-s.total)<0.6;if(!ok)finds.push(s.title+': גובה '+num(h,2)+' (נדרש '+fr(s.height)+'), אורך '+num(bb.size.z,2)+' (נדרש 32)');
