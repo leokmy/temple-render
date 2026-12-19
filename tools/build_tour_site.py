@@ -43,7 +43,9 @@ def main():
         e = {k: s.get(k) for k in ('id', 'title', 'note', 'sources', 'status', 'model', 'loc', 'yaw_deg', 'eye_height', 'time', 'pitch0')}
         e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
         if s['status'] == 'passed' and s.get('file'):
-            names = [re.sub(r'^pano_|_v\d+[a-z]?\.jpg$', '', s['file']), s['shot']]
+            # ענן 20.12.2026: השוט קודם – שם שנגזר מ-file (למשל TP23_lishkat_hamedura) עלול להתאים לפריים ישן
+            # בענף frames אחר, ואז הדף מציג את התחנה הישנה במקום הרענון שעבר בעין.
+            names = [s['shot'], re.sub(r'^pano_|_v\d+[a-z]?\.jpg$', '', s['file'])]
             dst = os.path.join(out, 'p', s['id'] + '.jpg')
             src = None
             for nm in names:
