@@ -1,0 +1,151 @@
+{
+ "shot": "TP28_lishkat_hametzoraim",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    729.2,
+    481.5,
+    729.3,
+    481.6
+   ],
+   "bbox_full": [
+    729.2,
+    481.5,
+    729.3,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    729.7,
+    481.5,
+    729.7,
+    481.6
+   ],
+   "bbox_full": [
+    729.7,
+    481.5,
+    729.7,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    730.1,
+    481.4,
+    730.2,
+    481.6
+   ],
+   "bbox_full": [
+    730.1,
+    481.4,
+    730.2,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    730.5,
+    481.4,
+    730.5,
+    481.6
+   ],
+   "bbox_full": [
+    730.5,
+    481.4,
+    730.5,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    730.7,
+    481.4,
+    730.8,
+    481.6
+   ],
+   "bbox_full": [
+    730.7,
+    481.4,
+    730.8,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    731.2,
+    481.4,
+    731.2,
+    481.6
+   ],
+   "bbox_full": [
+    731.2,
+    481.4,
+    731.2,
+    481.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    731.6,
+    481.4,
+    731.7,
+    481.5
+   ],
+   "bbox_full": [
+    731.6,
+    481.4,
+    731.7,
+    481.5
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
