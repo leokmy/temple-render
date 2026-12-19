@@ -1,0 +1,77 @@
+[
+ {
+  "scene_time": "night",
+  "interior": true,
+  "exposure": 1.5,
+  "model_min": "v151",
+  "station": "lishkat_hamedura",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "_render": {
+   "w": 1280,
+   "h": 720,
+   "s": 64
+  },
+  "name": "CK1_medura_karov",
+  "loc": [
+   -177.1,
+   123.0,
+   17.7
+  ],
+  "target": [
+   -179.6,
+   123.8,
+   17.1
+  ],
+  "lens": 35,
+  "note": "ענן (תת-משימת הבדיקה בעין, 19.12 22:10): ממצא 38 – פריים מקרוב (כ-2.6 אמות) של לשונות המדורה (moked_medura_tongue_v65), נפח האש (v62) ומצע הגחלים, על v151, באותה חשיפה של TP23 (1.5). מטרה: לראות מה בדיוק נראה כ'רסיסי זכוכית' – לפני כל שינוי במודל. בלי שינוי במודל."
+ },
+ {
+  "scene_time": "night",
+  "interior": true,
+  "exposure": 1.5,
+  "model_min": "v151",
+  "station": "lishkat_hamedura",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "name": "CK2_ner_harosh_karov",
+  "loc": [
+   -177.75,
+   124.05,
+   17.35
+  ],
+  "target": [
+   -178.6,
+   124.5,
+   17.1
+  ],
+  "lens": 50,
+  "note": "ענן (תת-משימת הבדיקה בעין, 19.12 22:10): ממצא 38 – נר החרס בראש המעלות (mesiba_v61_ner_rosh, להבה mesiba_v61_ner_rosh_lehava 0.04x0.06x0.09 אמה) מקרוב (כאמה), לבדוק אם הלהבה קיימת ונראית, או שהנר נקרא כדיסקה לבנה. בלי שינוי במודל."
+ }
+]
