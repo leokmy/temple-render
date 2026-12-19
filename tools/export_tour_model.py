@@ -20,6 +20,8 @@ D = bpy.data
 SKIP_COLS = ('archive', 'kohen_', 'levi_', '_backup', 'heichal_vessels', 'yisrael_', 'am_yisrael')  # v51: העם – בגוש amYisrael (tools/tour_am.py)
 SKIP_NAMES = ('city__m_ffffff', 'ground_', 'part__', 'fire__', 'smoke_', 'tapuach_', 'parochet', 'archived_', 'archv',
               'moked_medura_haze')  # v54: נפח אובך – הסיור בונה את המדורה בעצמו (addMoked, סיור גרסה 40)
+# ענן 19.12.2026: כל רשתות העיר (city__m_*, city_zayit_*) – כ-64MB, ו-model.json עבר את מגבלת 32MB של הארטיפקט. העיר הרחוקה ממילא מחוץ לסיור (ראה למעלה).
+SKIP_NAMES = SKIP_NAMES + ('city_',)
 # info key by name prefix (longest first). Keys match info.json of the tour.
 INFO = [
     ('moked_lishka_tlaim', 'moked_tlaim'), ('moked_lishka_lechem', 'moked_lechem'), ('moked_lishka_avanim', 'moked_avanim'),
