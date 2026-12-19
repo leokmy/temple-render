@@ -37,7 +37,7 @@ L.new(nz.outputs['Fac'], cr.inputs['Fac']); L.new(cr.outputs['Color'], b.inputs[
 bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25; bp.inputs['Distance'].default_value = 0.002
 L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
 ner.material_slots[0].material = m
-# שמן זית בפני הנר: הפאה העליונה מקבלת חומר שמן כהה ומבריק (חומר שני בעצם)
+# שמן בפני הנר (הנחת מודל – המשנה אינה אומרת מה השמן בנרות המסיבה): הפאה העליונה מקבלת חומר שמן כהה ומבריק (חומר שני בעצם)
 om = bpy.data.materials.new('ner_shemen_v152'); om.use_nodes = True
 ob = [n for n in om.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
 ob.inputs['Base Color'].default_value = (0.05, 0.035, 0.012, 1); ob.inputs['Roughness'].default_value = 0.12
