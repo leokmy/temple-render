@@ -1,0 +1,19 @@
+[
+ {
+  "file": "CK1_medura_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 188.1,
+  "clipped": 0.14,
+  "crushed": 0.0,
+  "std": 31.8,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

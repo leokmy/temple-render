@@ -1,0 +1,21 @@
+[
+ {
+  "file": "CK2_ner_harosh_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 201.7,
+  "clipped": 1.09,
+  "crushed": 0.0,
+  "std": 30.9,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.1%"
+  ],
+  "ok": true
+ }
+]
