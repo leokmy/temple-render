@@ -41,7 +41,8 @@ FV=$(cat "$REPO/models/VERSION" 2>/dev/null | tr -d '[:space:]')
 RV=$(cd "$REPO" && git fetch -q origin main 2>/dev/null && git show origin/main:models/VERSION 2>/dev/null | tr -d '[:space:]')
 echo "גרסת המודל: פרוס $MV, models/VERSION $FV, origin/main ${RV:-?}"
 if [ -n "$MV" ] && [ "$MV" != "$FV" ]; then echo "T-903: המודל הפרוס ($MV) אינו models/VERSION ($FV)"; exit 1; fi
-if [ -n "$RV" ] && [ "$RV" != "$FV" ]; then echo "T-903: הצ'קאאוט ישן – models/VERSION $FV, ב-origin/main $RV. הרץ git pull ואז setup.sh שוב"; exit 1; fi
+# ב-PR (GITHUB_HEAD_REF לא ריק) ענף שבונה גרסת מודל חדשה מקדים בהכרח את origin/main – שם הבדיקה הזו לא חלה.
+if [ -z "${GITHUB_HEAD_REF:-}" ] && [ -n "$RV" ] && [ "$RV" != "$FV" ]; then echo "T-903: הצ'קאאוט ישן – models/VERSION $FV, ב-origin/main $RV. הרץ git pull ואז setup.sh שוב"; exit 1; fi
 
 # 4. תאימות לסקריפטים הישנים (r0xx.py, trailer*.py) שמצפים ל-/home/claude/proto
 if [ -w /home/claude ] 2>/dev/null || [ "$(id -u)" = 0 ]; then

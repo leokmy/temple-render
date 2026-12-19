@@ -1360,4 +1360,15 @@ if _mv_num()>=87:
         _ok&=abs(max(_jz)-min(_lz))<1e-3 and abs(min(_jz)-22.01)<0.01 and abs(max(_lz)-26.3)<0.01 and abs(min(_lz)-25.95)<0.01
     fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'v87 frame of the opening from the cell into the heichal: jambs end at the lintel underside (no coplanar overlap inside the object), outer height 22.01..26.3 unchanged, 18 polys','| T-1552 (render fix, no measure changed); Middot 4:3')
+# v152 (ממצא 38, תת-משימת המודל, 19.12.2026): לשונות המדורה בבית המוקד – 47 לשונות דקות ומתעקלות (fire__moked_medura_lehavot_v152)
+# במקום 19 הלשונות העבות של v65 (מוסתרות ברינדור, נשארות בקובץ). מראה בלבד: בתוך ערש הגחלים, גובה <= 0.9 כמו v53/v62/v65.
+if _mv_num()>=152:
+    _t2=bpy.data.objects.get('fire__moked_medura_lehavot_v152'); _t1=bpy.data.objects.get('fire__moked_medura_lehavot_v65')
+    _ok=_t2 is not None and _t1 is not None and _t1.hide_render and not _t2.hide_render
+    if _ok:
+        t1,t2=bb('fire__moked_medura_lehavot_v152'); b1,b2=bb('fire__moked_medura_bed'); f1,f2=bb('fire__moked_medura_vol_v62')
+        _ok&=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_t2.data.polygons)>=30*18*8
+        _ok&=_t2.data.materials[0].name=='moked_medura_tongue_v152' and any(n.type=='BSDF_TRANSPARENT' for n in _t2.data.materials[0].node_tree.nodes)
+    fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'v152 medura flame tongues: thin curling tongues within the coal bed, height <= 0.9, v65 tongues hidden and kept','| Mishnah Shabbat 1,11; Middot 1,7 (finding 38, look only)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
