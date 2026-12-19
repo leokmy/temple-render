@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/scripts/check.sh)", "Edit(/scripts/check_baseline.json)", "Edit(/scripts/protect_check.py)", "Edit(/scripts/fast_tests.txt)",
+      "Edit(/.claude/settings.json)", "Edit(/.claude/hooks/**)", "Edit(/.github/workflows/check.yml)",
+      "Edit(scripts/check.sh)", "Edit(scripts/check_baseline.json)", "Edit(scripts/protect_check.py)", "Edit(scripts/fast_tests.txt)",
+      "Edit(.claude/settings.json)", "Edit(.claude/hooks/**)", "Edit(.github/workflows/check.yml)",
+      "Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push * --force*)", "Bash(git push * -f *)",
+      "Bash(git * --hard*)", "Bash(git checkout -- *)", "Bash(git clean *)", "Bash(git restore *)", "Bash(git stash drop *)",
+      "Bash(git branch -D *)", "Bash(git push * --delete *)", "Bash(git push * :*)",
+      "Bash(rm -rf *)", "Bash(rm -r *)", "Bash(rm -fr *)",
+      "Read(/.env)", "Read(/.env.*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"", "timeout": 600 } ] }
+    ]
+  }
+}

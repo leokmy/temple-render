@@ -1,0 +1,26 @@
+# בדיקה בכל דחיפה (19.12.2026, החלטת מיכאל). אותה הגדרה של "גמור" כמו ב-Stop hook של הסבבים: scripts/check.sh.
+# נכשל? הסבב הבא מתחיל מן התיקון (CLAUDE.md). לא מחכים לאדם.
+name: check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['queue/**', 'shots/**', 'work/**']
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: נעילת המידות
+        run: python3 -I scripts/protect_check.py HEAD~1
+      - name: הכנת המודל ו-measure_guard (setup.sh)
+        run: WORK=$PWD/work bash setup.sh
+      - name: check.sh --full
+        run: WORK=$PWD/work bash scripts/check.sh --full

@@ -1,0 +1,5 @@
+{
+  "_note": "כשלים ותיקים מיום התקנת check.sh (19.12.2026, קומיט c5973bf). מותר רק להוריד מספרים ולמחוק שמות, אחרי תיקון. הקובץ נעול לעריכה בסבבים.",
+  "validate_entries_errors": 23,
+  "known_failing_tests": ["test_queue_audit.py", "test_film_board.py"]
+}
