@@ -175,7 +175,7 @@ function show(i){
    const last=parts.length?parts[parts.length-1].replace(/\s*\([^)]*(?:ריצה|ריצות|visual_qa|shot_audit)[^)]*\)/g,'').replace(/^(?:ענן|תחנה|סבב)\s+(\d{1,2}\.\d{1,2})(?:\s+\d{1,2}:\d{2})?:\s*/,'$1 – ')
      // ענן 20.12.2026 23:35: בלי "רענון על v177 בחשיפה 0 –" – לצופה רק מה שרואים בתמונה (הגרסה כבר כתובה בשורת הדגם)
      .replace(/רענון על v\d+[a-z]?(?:\s+בחשיפה\s+[\d.]+)?\s*[–-]\s*/,''):'';
-   $('n').innerHTML=esc(desc)+(last?'<p class="lastup"><b>עדכון אחרון:</b> '+esc(last)+'</p>':'')+(parts.length?'<details class="wlog"><summary>יומן העבודה על התחנה ('+parts.length+')</summary><ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')}
+   $('n').innerHTML=esc(desc)+(last?'<p class="lastup"><b>עדכון אחרון:</b> '+esc(last)+'</p>':'')+(parts.length?'<details class="wlog"><summary>יומן העבודה על התחנה ('+parts.length+', החדש למעלה)</summary><ul>'+parts.slice().reverse().map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>' /* ענן 21.12.2026 01:35: החדש למעלה – ביומן של TP23 יש 25 קטעים, והאחרון היה בתחתית */:'')}
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcLinks(x,bk);bk=r.bk;return '<li>'+r.h+'</li>'}).join('')||'<li>—</li>'}
   labShow(s);
   document.querySelectorAll('.st').forEach((b,k)=>b.setAttribute('aria-current',k===i));
