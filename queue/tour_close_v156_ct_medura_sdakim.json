@@ -1,0 +1,42 @@
+[
+ {
+  "scene_time": "night",
+  "interior": true,
+  "exposure": 0.0,
+  "model_min": "v156",
+  "station": "lishkat_hamedura",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "_render": {
+   "w": 1280,
+   "h": 720,
+   "s": 64
+  },
+  "name": "CK1e_medura_karov",
+  "loc": [
+   -176.25,
+   123.4,
+   17.75
+  ],
+  "target": [
+   -179.6,
+   123.8,
+   17.1
+  ],
+  "lens": 45,
+  "note": "ענן (סבב 20.12 03:35): v156 – סדקי הגחלים לא סדירים (עיוות Voronoi, סדקים ראשיים ודקים, רעש מכבה), גוון אדום-כתום עמוק וקרום פחם (ממצא 38, מראה בלבד). TP23h עבר בעין כשיפור. מקורות: משנה שבת א,יא; תמיד א,א; מידות א,ו ופירוש המשניות לרמב\"ם."
+ }
+]
