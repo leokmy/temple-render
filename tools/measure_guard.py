@@ -895,7 +895,7 @@ _tg=bpy.data.objects.get('fire__moked_medura_lehavot_v65')
 if _tg is not None:
     t1,t2=bb('fire__moked_medura_lehavot_v65'); b1,b2=bb('fire__moked_medura_bed'); f1,f2=bb('fire__moked_medura_vol_v62')
     ok=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_tg.data.polygons)>=11*12*10; fails+=not ok
-    print(('PASS' if ok else 'FAIL'),'medura flame tongues: within the coal bed, height <= 0.9 (as v53/v62)',round(t2[2]-f1[2],3),'| Mishnah Shabbat 1,11 "medurat beit ha-moked"; Middot 1,7 (T-791)')
+    print(('PASS' if ok else 'FAIL'),'medura flame tongues: within the coal bed, height <= 0.9 (as v53/v62)',round(t2[2]-f1[2],3),'| Mishnah Shabbat 1,11 "medurat beit ha-moked"; Middot 1,6; Rambam Peirush HaMishnayot Middot 1,6, Tamid 3,3 (T-791)')
 # --- v66 (סוכן א, לילה לט): התאים כחלל בגוש הבית בצפון (T-818; M151, M150, M153–M155; M168 מידת מודל (תוקן מ-M166, T-832)) ---
 if bpy.data.objects.get('taim_tzafon_v66') is not None:
     _dg=bpy.context.evaluated_depsgraph_get(); _sc=bpy.context.scene; _B='bayit__m_ffffff_0.00_0.60_tex'
@@ -1370,5 +1370,5 @@ if _mv_num()>=153:
         _ok&=t2[2]-f1[2]<=0.9+1e-3 and b1[0]-0.05<=t1[0] and t2[0]<=b2[0]+0.05 and b1[1]-0.05<=t1[1] and t2[1]<=b2[1]+0.05 and len(_t2.data.polygons)>=30*18*8
         _ok&=_t2.data.materials[0].name=='moked_medura_tongue_v153' and any(n.type=='BSDF_TRANSPARENT' for n in _t2.data.materials[0].node_tree.nodes)
     fails+=not _ok
-    print(('PASS' if _ok else 'FAIL'),'v153 medura flame tongues: thin curling tongues within the coal bed, height <= 0.9, v65 tongues hidden and kept','| Mishnah Shabbat 1,11; Middot 1,7 (finding 38, look only)')
+    print(('PASS' if _ok else 'FAIL'),'v153 medura flame tongues: thin curling tongues within the coal bed, height <= 0.9, v65 tongues hidden and kept','| Mishnah Shabbat 1,11; Middot 1,6; Rambam Peirush HaMishnayot Middot 1,6, Tamid 3,3 (finding 38, look only)')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
