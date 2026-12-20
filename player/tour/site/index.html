@@ -195,6 +195,8 @@ function show(i){
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   seenMark(s);
   try{location.hash=s.id}catch(e){}
+  // כותרת הלשונית לפי התחנה: בסימנייה, בהיסטוריה ובקישור משותף רואים לאיזו תחנה הוא מוביל (ענן 20.12.2026 07:34)
+  document.title=s.title+' · סיור בבית המקדש השני';
   setTimeout(()=>preload(i),1500);
 }
 // מעבדת המידות (lab.js, מן הסיור התלת-ממדי) גם בדף הפנורמות – 19.12.2026: בתחנה שרואים בה מעלות או את הכבש,
