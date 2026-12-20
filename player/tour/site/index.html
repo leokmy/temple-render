@@ -171,7 +171,9 @@ function show(i){
    {const mm=desc.search(/\s(?:ענן|תחנה|סבב)\s+\d{1,2}\.\d{1,2}(?:\s+\d{1,2}:\d{2})?:/);if(mm>0){parts.unshift(...desc.slice(mm+1).split(/(?<=\.)\s+(?=(?:ענן|תחנה|סבב)\s+\d{1,2}\.\d)/));desc=desc.slice(0,mm)}}
    // "עדכון אחרון": הקטע האחרון ביומן התחנה מוצג גלוי מתחת לתיאור, כדי לראות מה השתנה בה בלי לפתוח את היומן (ענן 20.12.2026)
    // ענן 20.12.2026 06:34: בלי סוגריים טכניים (ריצה, visual_qa, shot_audit) ובלי "ענן" ושעה בפתיחה – רק התאריך ומה השתנה
-   const last=parts.length?parts[parts.length-1].replace(/\s*\([^)]*(?:ריצה|ריצות|visual_qa|shot_audit)[^)]*\)/g,'').replace(/^(?:ענן|תחנה|סבב)\s+(\d{1,2}\.\d{1,2})(?:\s+\d{1,2}:\d{2})?:\s*/,'$1 – '):'';
+   const last=parts.length?parts[parts.length-1].replace(/\s*\([^)]*(?:ריצה|ריצות|visual_qa|shot_audit)[^)]*\)/g,'').replace(/^(?:ענן|תחנה|סבב)\s+(\d{1,2}\.\d{1,2})(?:\s+\d{1,2}:\d{2})?:\s*/,'$1 – ')
+     // ענן 20.12.2026 23:35: בלי "רענון על v177 בחשיפה 0 –" – לצופה רק מה שרואים בתמונה (הגרסה כבר כתובה בשורת הדגם)
+     .replace(/רענון על v\d+[a-z]?(?:\s+בחשיפה\s+[\d.]+)?\s*[–-]\s*/,''):'';
    $('n').innerHTML=esc(desc)+(last?'<p class="lastup"><b>עדכון אחרון:</b> '+esc(last)+'</p>':'')+(parts.length?'<details class="wlog"><summary>יומן העבודה על התחנה ('+parts.length+')</summary><ul>'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')}
   {let bk='';$('src').innerHTML=(s.sources||[]).map(x=>{const r=srcLinks(x,bk);bk=r.bk;return '<li>'+r.h+'</li>'}).join('')||'<li>—</li>'}
   labShow(s);
