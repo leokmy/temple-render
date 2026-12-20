@@ -2362,7 +2362,7 @@
   {
    "id": "TP23",
    "station": "lishkat_hamedura",
-   "shot": "TP23r_lishkat_hamedura",
+   "shot": "TP23s_lishkat_hamedura",
    "title": "לשכת המדורה בבית המוקד",
    "loc": [
     -176.2,
@@ -2384,8 +2384,8 @@
     "פירוש המשניות לרמב\"ם מידות א,ו; תמיד ג,ג"
    ],
    "status": "passed",
-   "file": "pano_TP23_lishkat_hamedura_v167.jpg",
-   "model": "v167",
+   "file": "pano_TP23_lishkat_hamedura_v168.jpg",
+   "model": "v168",
    "time": "בלילה, לאור המדורה",
    "neighbours": [
     {
