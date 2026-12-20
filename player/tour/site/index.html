@@ -245,6 +245,8 @@ const aprog=()=>{const e=$('aprog');e.classList.remove('on');if(autoT){void e.of
 const autoStop=()=>{if(!autoT)return;clearInterval(autoT);autoT=null;$('aprog').classList.remove('on');autoB.textContent='▶ סיור אוטומטי';autoB.setAttribute('aria-pressed','false')};
 const autoNext=()=>{for(let j=1;j<=S.length;j++){const k=(cur+j)%S.length;if(S[k].img){show(k);idle=-1e9;return}}};
 autoB.addEventListener('click',()=>{if(autoT){autoStop();return}autoNext();autoT=setInterval(()=>{autoNext();aprog()},15000);aprog();autoB.textContent='❚❚ עצירת הסיור';autoB.setAttribute('aria-pressed','true')});
+// ענן 20.12.2026 21:35: כשעוברים ללשונית אחרת או מכבים את מסך הטלפון – הסיור האוטומטי נעצר, כדי לחזור לאותה תחנה ולא לקפוץ קדימה בלי לראות
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoStop()});
 view.addEventListener('pointerdown',autoStop);view.addEventListener('wheel',autoStop,{passive:true});
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' '&&!/^[aAש]$/.test(e.key))autoStop()});
 // שורת העזרה מסתירה את תחתית הפנורמה: נעלמת אחרי הגרירה או הקירוב הראשונים (או אחרי 20 שניות), ומקש ? מחזיר אותה
