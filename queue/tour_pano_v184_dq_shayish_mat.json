@@ -1,0 +1,87 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP30b_achorei_beit_hakaporet",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -214.5,
+   12.0,
+   19.2
+  ],
+  "target": [
+   -214.5,
+   80.0,
+   22.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "sun": {
+   "az": -35,
+   "el": 60
+  },
+  "model_min": "v184",
+  "station": "achorei_beit_hakaporet",
+  "note": "ענן (סבב 21.12 07:35): TP30 על v184 – אותו מקום, כיוון ותאורה; ממצא TP30: כותל הבית המערבי מכחיל כזכוכית – החומר bayit_marble_white מט (חספוס 0.18→0.45, ציפוי 0.25→0.05), מראה בלבד. מקור התחנה: מידות ה,א; ד,ז; רמב\"ם בית הבחירה ה,יב.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP07k_bein_haulam_lamizbeach",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -92.0,
+   45.0,
+   19.2
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v184",
+  "station": "bein_haulam",
+  "note": "ענן (סבב 21.12 07:35): TP07 על v184 – אותו מקום, כיוון ותאורה כמו TP07j; לבדוק את שיש האולם אחרי v184 (מט), וציפוי הזהב בחזית נשאר.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ }
+]
