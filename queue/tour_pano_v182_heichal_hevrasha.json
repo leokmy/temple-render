@@ -1,0 +1,55 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP10k_heichal_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -151.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -170.0,
+   45.0,
+   25.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 1.0,
+   "out": 1.0
+  },
+  "scene_time": "sunset",
+  "interior": true,
+  "exposure": 0.0,
+  "lamps_state": "7of7",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v182",
+  "station": "heichal",
+  "note": "ענן (סבב 21.12.2026 04:35): רענון TP10 על v182 – ממצא 55 (פסי הברשה כסיבי עץ בזהב ההיכל): ההברשה בחספוס ×0.12 (היה ×0.30) ובקנה 6 (היה 2.5), החספוס הממוצע כמו קודם. המצלמה, הכיוון והתאורה כמו TP10j. מקור: מידות ד,א; רמב\"ם בית הבחירה ד,ז",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ }
+]
