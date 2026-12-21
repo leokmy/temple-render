@@ -1,0 +1,87 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP30c_achorei_beit_hakaporet",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -214.5,
+   12.0,
+   19.2
+  ],
+  "target": [
+   -214.5,
+   80.0,
+   22.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "sun": {
+   "az": -35,
+   "el": 60
+  },
+  "model_min": "v185",
+  "station": "achorei_beit_hakaporet",
+  "note": "ענן (סבב 21.12 08:35): TP30 על v185 – אותו מקום, כיוון ותאורה; ממצא TP30b: אובך כחלחל בראש הכותל המערבי (אין ערפל בעולם – החזר ספקולרי של השמים) – bayit_marble_white חספוס 0.45→0.7, ספקולר 0.5→0.25, מראה בלבד. מקור התחנה: מידות ה,א; ד,ז; רמב\"ם בית הבחירה ה,יב.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP07l_bein_haulam_lamizbeach",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -92.0,
+   45.0,
+   19.2
+  ],
+  "target": [
+   -130.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v185",
+  "station": "bein_haulam",
+  "note": "ענן (סבב 21.12 08:35): TP07 על v185 – אותו מקום, כיוון ותאורה כמו TP07k; לבדוק את שיש האולם אחרי v185 (מט יותר), וציפוי הזהב בחזית נשאר.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ }
+]

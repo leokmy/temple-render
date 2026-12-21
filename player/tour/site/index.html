@@ -265,7 +265,7 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' '&&!/^[aAש]$/.test
 {const hint=$('hint');let hT=setTimeout(()=>hint.classList.add('gone'),20000);
   const hide=()=>{clearTimeout(hT);hT=setTimeout(()=>hint.classList.add('gone'),1500)};
   view.addEventListener('pointerdown',hide);view.addEventListener('wheel',hide,{passive:true});
-  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='?'||e.key==='/'||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
+  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='?'||(e.key==='/'&&e.code!=='KeyQ')||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
 // חזרה למבט הראשי: הכיוון והקירוב שהתחנה נפתחת בהם
 // קירוב והרחקה בכפתורים (בטלפון בלי גלגלת, ולמי שצביטה קשה לו) (המקשים + ו-− כבר קיימים למטה)
 const zoom=d=>{fov=Math.max(35,Math.min(95,fov+d));poke()};
@@ -283,7 +283,7 @@ fsb.addEventListener('click',e=>{e.stopPropagation();(fsOn()?document.exitFullsc
 document.addEventListener('fullscreenchange',()=>{fsb.textContent=fsOn()?'✕ יציאה ממסך מלא':'⛶ מסך מלא';size()});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='m'||e.key==='M'||e.key==='צ'){mapZ=!mapZ;mapView()}if(e.key==='ArrowLeft')$('next').click();if(e.key==='PageUp'||e.key==='PageDown'){const L=S.map((x,k)=>x.img?k:-1).filter(k=>k>=0);if(L.length){e.preventDefault();autoStop();show(e.key==='PageUp'?L[0]:L[L.length-1])}}if(e.key==='ArrowRight')$('prev').click();if(e.key==='f'||e.key==='F'||e.key==='כ')fsb.click();if(e.key==='s'||e.key==='S'||e.key==='ד')$('snap').click();if((e.key==='a'||e.key==='A'||e.key==='ש')&&!e.ctrlKey&&!e.metaKey&&!e.altKey)autoB.click();if((e.key==='n'||e.key==='N'||e.key==='מ')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('unseen').disabled)$('unseen').click();
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();lat=Math.max(-85,Math.min(85,lat+(e.key==='ArrowUp'?5:-5)))}
-  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='q'||e.key==='Q'||e.key==='e'||e.key==='E'||e.key==='ק')){lon+=(e.key==='q'||e.key==='Q')?-15:15;poke();autoStop()} // סיבוב שמאלה וימינה במקלדת, 15° בכל לחיצה
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.code==='KeyQ'||e.code==='KeyE')){lon+=e.code==='KeyQ'?-15:15;poke();autoStop()} // סיבוב שמאלה וימינה במקלדת, 15° בכל לחיצה; ענן 21.12 08:35: לפי מקום המקש (e.code) ולא לפי האות – כך Q/E עובדים גם במקלדת עברית (שם Q הוא '/' ו-E הוא 'ק')
   if((e.key==='0'&&!tpBuf)||e.key==='Home')$('rst').click();if(e.key==='+'||e.key==='=')fov=Math.max(35,fov-5);if(e.key==='-'||e.key==='_')fov=Math.min(95,fov+5)});
 // קפיצה לתחנה לפי מספרה: מקלידים את המספר (למשל 2 ואז 3 – TP23). ספרה אחת וחצי שנייה של המתנה – TP01–TP09. 0 לבד – מבט ראשי.
 let tpBuf='',tpT=0;
