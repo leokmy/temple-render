@@ -42,6 +42,8 @@ def main():
     for s in d['stations']:
         e = {k: s.get(k) for k in ('id', 'title', 'note', 'sources', 'status', 'model', 'loc', 'yaw_deg', 'eye_height', 'time', 'pitch0')}
         e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
+        # ענן 21.12.2026 03:35: גרסאות קודמות של התחנה (טקסט בלבד – גרסת הדגם והסיבה להחלפה; בלי התמונות הישנות)
+        e['prev'] = [{k: x.get(k) for k in ('model', 'reason')} for x in s.get('superseded', []) if x.get('model')]
         if s['status'] == 'passed' and s.get('file'):
             # ענן 20.12.2026: השוט קודם – שם שנגזר מ-file (למשל TP23_lishkat_hamedura) עלול להתאים לפריים ישן
             # בענף frames אחר, ואז הדף מציג את התחנה הישנה במקום הרענון שעבר בעין.
