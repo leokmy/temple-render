@@ -96,7 +96,9 @@ def frame(a):
         if 'D' in q:
             c=(box((ok&door).astype(np.float32),12)*(ok&door))[...,None];D=D+c*bil(q['D'],u*q['D'].shape[1],v*q['D'].shape[0])
         ok&=~door&(lr>-1.5);l=np.clip(np.log((B+.004)/(m+.004)),-.8,.8);lm=l.mean(-1,keepdims=True);l=np.where(np.isin(I,GOLD)[...,None],lm*.5,lm*.6+l*.4);s=s*np.exp(qblur(l,ok&(sa[...,0]<.02),q['c'].get('r',9)))
-        f0=(box(ok.astype(np.float32),2)*ok)[...,None];cv=np.maximum(cv,f0);ww=f0*wt[...,None];num=num+ww*s;den=den+ww
+        f0=(box(ok.astype(np.float32),2)*ok)[...,None]
+        if i>236 and nm in('far','h96','w132','w160'):f0=np.where(np.isin(I,GOLD)[...,None],f0*(1-ss(236,248,i)),f0)   # בסוף: הקיר הזהוב רק מן התמונות הקרובות
+        cv=np.maximum(cv,f0);ww=f0*wt[...,None];num=num+ww*s;den=den+ww
     S=num/np.maximum(den,1e-9);RR=np.clip(np.log((S+.004)/(B+.004)),-.9,.9);wR=(np.asarray(cv)[...,0]>.05).astype(np.float32)*(~door)*(~bg);gd=np.isin(I,GOLD)
     R=np.where(gd[...,None],qfill(RR,wR*gd),qfill(RR,wR*(~gd))) if gd.any() and (~gd).any() else qfill(RR,wR);R=np.where(door[...,None],D,R)
     a=np.clip(cv*2-1,0,1);O=S*a+(1-a)*B*np.exp(R)
