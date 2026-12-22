@@ -117,22 +117,25 @@ def stone(name,P,cell=None,floor=False):
     if joint:q=bump(joint,P.get('jb',.05),q)
     L.new(q,b.inputs['Normal'])
 def fixes():
-    # פאות חופפות שנראו ככתמים שחורים: הזחה של מאית אמה, בעותק בלבד
-    o=bpy.data.objects['azara__m_e0a82a_0.90_0.24_'];M=o.matrix_world.copy();M.translation[2]+=.01;o.matrix_world=M
+    # כתמים שחורים נולדו ממשטחים כפולים, ששני חלקים חופפים בהם זה בזה. מסירים רק את הכפילות הנסתרת: פני הבניין הנראים לא זזים
     import bmesh
-    o=bpy.data.objects['nikanor__m_c2733e_0.80_0.35_'];bm=bmesh.new();bm.from_mesh(o.data);seen=set();i=0
-    ax=o.matrix_world.to_3x3().inverted()@Vector((1,0,0))
-    for v in bm.verts:
-        if v in seen:continue
-        st=[v];comp=[];seen.add(v)
-        while st:
-            q=st.pop();comp.append(q)
-            for e in q.link_edges:
-                w=e.other_vert(q)
-                if w not in seen:seen.add(w);st.append(w)
-        for q in comp:q.co+=ax*(.0004*i)
-        i+=1
-    bm.to_mesh(o.data);bm.free();print('nikanor parts',i)
+    def edit(name,f):
+        o=bpy.data.objects[name];M=o.matrix_world.copy();I=M.inverted();bm=bmesh.new();bm.from_mesh(o.data);f(bm,M,I);bm.to_mesh(o.data);bm.free()
+    near=lambda a,b:abs(a-b)<.002
+    def jambs(bm,M,I):      # ראשי המזוזות (33.5 עד 34) בלועים בתוך המשקוף
+        for v in bm.verts:
+            p=M@v.co
+            if near(p.z,34):p.z=33.5;v.co=I@p
+        dead=[f for f in bm.faces if all(near((M@v.co).z,33.5) for v in f.verts) and not any(near((M@v.co).y,y) for v in f.verts for y in (34,56)) and max((M@v.co).y for v in f.verts)-min((M@v.co).y for v in f.verts)<2]
+        print('jamb tops removed',len(dead));bmesh.ops.delete(bm,geom=dead,context='FACES')
+    edit('nikanor__m_c2733e_0.80_0.35_',jambs)
+    def cap(bm,M,I):        # שתי הפינות המזרחיות של כרכוב העזרה כפולות עם כרכוב כותל המזרח
+        k=0
+        for v in bm.verts:
+            p=M@v.co
+            if near(p.x,-27.4):p.x=-33.6;v.co=I@p;k+=1
+        print('cap verts',k)
+    edit('azara__m_e0a82a_0.90_0.24_',cap)
 def apply_base(P={}):
     gold(P);fixes()
     stone('har_ritzpa_v122',P,('v122',1),True);stone('limestone_warm',P,('v126',1),False);stone('v145_gazit_ezrot',P);stone('v144_gazit_lishkot',P);stone('limestone_ashlar',P,('v127',1));stone('city_bayit_v114',P)
