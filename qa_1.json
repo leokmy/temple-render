@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V192b_zahav_chazit_rachok.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 152.8,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 41.9,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
