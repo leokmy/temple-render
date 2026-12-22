@@ -54,15 +54,26 @@ cutters = [box('v190_top', -215, -103, -11, 101, Z_M, Z_TOP + 3),               
            box('v190_roof_bayit', -209 + P, -109 - P, 10 + P, 80 - P, ROOF, Z_M + 1),  # 2. הגג בתוך המעקה – גוף הבית
            box('v190_roof_ulam', -131 + P, -109 - P, -5 + P, 95 - P, ROOF, Z_M + 1)]   #    וכנפי האולם
 for c in cutters:
-    for t in (B, U): cut(t, c)
+    cut(B, c)
+# האולם נחתך 0.02 אמה עמוק יותר: גג האולם ב-111.98 וראש המעקה שלו ב-114.98, מתחת לפאות הבית. בגרסה הראשונה שני העצמים
+# נחתכו באותו גובה, והפאות החופפות ב-112 נראו כשטח שחור בגג הכנף הדרומית (V190b; לקח T-392: צל שנופל על פאה חופפת).
+# וגם חותכי הגג רחבים לאולם ב-0.02 לכל צד, כדי שפני המעקה הפנימיים של האולם יהיו בתוך המעקה של הבית ולא באותו מישור.
+for i, c in enumerate(cutters):
+    cx = sum(w.co.x for w in c.data.vertices) / 8; cy = sum(w.co.y for w in c.data.vertices) / 8
+    for v in c.data.vertices:
+        v.co.z -= 0.02
+        if i:
+            v.co.x += 0.02 if v.co.x > cx else -0.02
+            v.co.y += 0.02 if v.co.y > cy else -0.02
+    cut(U, c)
 for c in cutters:
     me = c.data; bpy.data.objects.remove(c); bpy.data.meshes.remove(me)
 
 # 2א. מעל חלל האולם (x -125..-114, y 0..90) לא היה בגוש אלא פאה דקה ב-116, בלי גוף מתחתיה (נמצא בבדיקה בעין, V190_gag_maake_chalul: חור שחור בגג).
-#     החיתוך הסיר את הפאה, ולכן נוסף לעצם האולם לוח גג אטום בשיש: z 110.25–111.98 (0.02 מתחת לגג שסביבו, כדי שלא יהיו פאות חופפות).
+#     החיתוך הסיר את הפאה, ולכן נוסף לעצם האולם לוח גג אטום בשיש: z 110.25–111.96 (מתחת לגג שסביבו, כדי שלא יהיו פאות חופפות).
 _mu = U.matrix_world.inverted()
 bmu = bmesh.new(); bmu.from_mesh(U.data)
-_x0, _x1, _y0, _y1, _z0, _z1 = -125.0, -114.0, -0.5, 90.5, 110.25, 111.98  # חצי אמה מתחת לגג השכן בשני הקצוות, בלי סדק
+_x0, _x1, _y0, _y1, _z0, _z1 = -125.0, -114.0, -0.5, 90.5, 110.25, 111.96  # חצי אמה מתחת לגג השכן בשני הקצוות, בלי סדק
 _v = [bmu.verts.new(_mu @ Vector((x, y, z))) for z in (_z0, _z1) for (x, y) in ((_x0, _y0), (_x1, _y0), (_x1, _y1), (_x0, _y1))]
 _mi = [m.name for m in U.data.materials].index('bayit_marble_white')
 _new = [bmu.faces.new(q) for q in ((_v[0], _v[3], _v[2], _v[1]), (_v[4], _v[5], _v[6], _v[7]), (_v[0], _v[1], _v[5], _v[4]),
@@ -122,7 +133,7 @@ old.name = 'archv_kale_orev_barzel_v189'; old.hide_render = True; old.hide_viewp
 old['archived'] = 'v190: הוחלף בלהב שבגוש הבית (bayit__m_ffffff_0.00_0.60_tex), על ראש מעקה חלול'
 mn, mx = wbb(B)
 assert abs(mx[2] - 116) < 1e-3 and abs(mn[2] - 16) < 1e-3, (mn, mx)
-mnu, mxu = wbb(U); assert abs(mxu[2] - 115) < 1e-3, mxu
+mnu, mxu = wbb(U); assert abs(mxu[2] - 114.98) < 1e-3, mxu
 sc['model_version'] = 'v190'
 bpy.ops.wm.save_mainfile(filepath=outp)
 print('saved v190', outp, 'bayit faces', len(B.data.polygons), 'ulam faces', len(U.data.polygons))
