@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V196_kotel_maaravi_habayit.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 32.0,
+  "clipped": 0.0,
+  "crushed": 0.1,
+  "std": 12.0,
+  "levels": 23,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חשוך מדי (32)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
