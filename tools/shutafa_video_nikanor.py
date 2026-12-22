@@ -92,6 +92,10 @@ def gold(P):
     x=n('ShaderNodeMix',data_type='RGBA');A,B=P.get('colA',(.97,.63,.20,1)),P.get('colB',(1,.70,.26,1));q=[i for i in x.inputs if i.type=='RGBA'];q[0].default_value=A;q[1].default_value=B
     L.new(m('ADD',m('MULTIPLY',r2,.6),m('MULTIPLY',big,.4)),x.inputs[0]);co=[o for o in x.outputs if o.type=='RGBA'][0]
     h=n('ShaderNodeVectorMath','SCALE');L.new(co,h.inputs[0]);L.new(rng(seam,0,1,.35,1),h.inputs['Scale']);L.new(h.outputs[0],b.inputs['Base Color'])
+    # ריקוע דק מפזר חלק מאור השמש לכל הכיוונים: כך הזהב נשאר בהיר גם מגבוה, כשההשתקפות עצמה רואה רצפה
+    if P.get('sheen',.14):
+        out=[k for k in N if k.type=='OUTPUT_MATERIAL'][0];g2=n('ShaderNodeBsdfAnisotropic');g2.inputs['Roughness'].default_value=P.get('sheenr',.55);g2.inputs['Color'].default_value=(1,.74,.24,1);L.new(no.outputs[0],g2.inputs['Normal'])
+        ms=n('ShaderNodeMixShader');ms.inputs[0].default_value=P.get('sheen',.14);L.new(b.outputs[0],ms.inputs[1]);L.new(g2.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],out.inputs['Surface'])
 def stone(name,P,cell=None,floor=False):
     mt=bpy.data.materials.get(name)
     if not mt:return
@@ -341,7 +345,7 @@ def lut():   # העין מסתגלת לצל: הרמה עדינה של הכהים
     x=np.arange(256)/255;y=x+1.3*x*(1-x)**5;return (np.clip(y,0,1)*255).round().astype('uint8')
 
 SHOTS={  # עומדות: מיקום, יעד אופקי, זווית עדשה, הזזת עדשה
- 'bayit':((130,-150,95),(-95,38),52,-.105),'shaar':((8,37,9.2),(-28,46),74,.2),'maalot':((-5,37,9.2),(-28,46),56,.02),'pnim':((-23.4,45,16.7),(-125,45),66,.27)}
+ 'bayit':((190,-185,58),(-112,34),40,.04),'shaar':((8,37,9.2),(-28,46),74,.2),'maalot':((-5,37,9.2),(-28,46),56,.02),'pnim':((-23.4,45,16.7),(-125,45),66,.27)}
 def shot(cam,k):
     a,t,f,sh=SHOTS[k];cam.location=a;cam.rotation_euler=Vector((t[0]-a[0],t[1]-a[1],0)).to_track_quat('-Z','Y').to_euler();cam.data.angle=math.radians(f);cam.data.shift_y=sh
 FRAMES=504
