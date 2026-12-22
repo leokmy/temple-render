@@ -186,6 +186,13 @@ def smoke():
 def smoke_soft():
     N=bpy.data.materials['smoke_maarachah_T104'].node_tree.nodes
     N['v59_base_density'].inputs[1].default_value=1.15;N['v60_billow_range'].inputs['To Min'].default_value=0;N['Map Range.003'].inputs['From Min'].default_value=.38;N['Map Range.003'].inputs['From Max'].default_value=.66;N['Map Range.003'].inputs['To Min'].default_value=0
+def flames():
+    # לשונות אש נפרדות במקום אובך אחיד. גובה הלהבה והנפח של המודל לא משתנים
+    N=bpy.data.materials['fire_volume_T104'].node_tree.nodes
+    for k,v in (('Math.009',26),('Math.026',160),('Math.007',.42)):
+        for i in N[k].inputs:
+            if not i.is_linked:i.default_value=v
+    N['Noise Texture'].inputs['Scale'].default_value=1.3;N['Mapping'].inputs['Scale'].default_value=(1.7,1.7,.45)
 def cedar():
     # ארז לפי מחקר החומרים: סיבים ופסים לאורך הקורה, גוון בסיס B99058
     src=bpy.data.materials['arez_klonsaot_v58']
@@ -220,6 +227,8 @@ def blue_sky():
     m=N.new('ShaderNodeMix');m.data_type='RGBA';q=[i for i in m.inputs if i.type=='RGBA'];L.new(N['Light Path'].outputs['Is Camera Ray'],m.inputs[0]);L.new(N['Sky Texture'].outputs[0],q[0]);L.new(h.outputs[0],q[1]);L.new([o for o in m.outputs if o.type=='RGBA'][0],a)
 def smoke_time(sec):   # עולה ישר מעלה, כשתי אמות וחצי בשנייה
     for nd,s in SMK:nd.inputs['Location'].default_value[2]=-2.5*sec*s
+    # להבות: עולות כארבע אמות בשנייה ומשנות צורה תוך כדי
+    N=bpy.data.materials['fire_volume_T104'].node_tree.nodes;t=N['Noise Texture'];t.noise_dimensions='4D';t.inputs['W'].default_value=1.4*sec;N['Mapping'].inputs['Location'].default_value[2]=-1.8*sec
 def apply2(P={}):
     st=steps_material();apply_base(P);stone('maalot15_even',P,('v127',1));steps_edge(*st);near_stone();sky();bronze();smoke()
     sc=bpy.context.scene;sc.view_settings.look='AgX - Medium High Contrast'
@@ -293,7 +302,7 @@ def azara_floor():
     for l in list(N['Image Texture.001'].outputs[0].links):L.new(r,l.to_socket)
     L.new(bump(noise(pos,5,7,.7),.008,b.inputs['Normal'].links[0].from_socket),b.inputs['Normal'])
 def close_up():
-    one_slab();azara_floor();cedar();aba();stairs_dark();blue_sky();smoke_soft();bpy.context.scene.cycles.max_bounces=8;bpy.context.scene.cycles.diffuse_bounces=6
+    one_slab();azara_floor();cedar();aba();stairs_dark();blue_sky();smoke_soft();flames();bpy.context.scene.cycles.max_bounces=8;bpy.context.scene.cycles.diffuse_bounces=6
     A=bpy.data.materials['altar_lime_plaster'].node_tree.nodes   # סיד: טיח ביד, קצת יותר חי מקרוב
     A['v102_sid_trowel_bump'].inputs['Strength'].default_value=.3;A['v102_sid_mid_r'].inputs['To Min'].default_value=.87;A['v102_sid_big_r'].inputs['To Min'].default_value=.80
     N=bpy.data.materials['corinthian_bronze'].node_tree.nodes
