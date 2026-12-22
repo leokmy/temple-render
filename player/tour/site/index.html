@@ -153,14 +153,16 @@ function frame(){
 // קישור לכל מקור בספריא: משנה (פרק,משנה), בבלי (דף,עמוד) ורמב"ם הלכות בית הבחירה (פרק,הלכה). "א,ג" בלי שם – הספר של המקור הקודם.
 const GV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100};
 const gem=t=>[...t].reduce((a,c)=>a+(GV[c]||0),0);
-const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'מנחות':['Mishnah_Menachot',13,'Menachot'],'שבת':['Mishnah_Shabbat',24,'Shabbat'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8],'שמות':['Exodus',40]};
+const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'מנחות':['Mishnah_Menachot',13,'Menachot'],'שבת':['Mishnah_Shabbat',24,'Shabbat'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8],'שמות':['Exodus',40],'אבות':['Pirkei_Avot',6],'רמב"ם מקואות':['Mishneh_Torah,_Immersion_Pools',11]};
 // ענן 21.12.2026: גם משנה שבת (שבת א,יא – מדורת בית המוקד) מקושרת לספריא
 // "פירוש המשניות לרמב"ם מידות א,ו; תמיד ג,ג" – כל קטע אחרי ';' מקושר לחוד, ופירוש המשניות נמשך לקטעים שאחריו
-function srcLinks(x,bk){const pm=/^\s*פירוש המשניות לרמב"ם\s+/;const rb=pm.test(x);let out=[];
-  for(const seg of x.replace(pm,'').split(/;\s*/)){const r=srcUrl(seg,bk);bk=r.bk;let u=r.u;if(u&&rb)u=u.replace('sefaria.org/Mishnah_','sefaria.org/Rambam_on_Mishnah_');
-    out.push(u&&(!rb||/Rambam_on/.test(u))?'<a href="'+u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(seg)+'</a>':esc(seg))}
-  if(rb)out[0]='פירוש המשניות לרמב"ם '+out[0];return{h:out.join('; '),bk}}
-function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|מידות|תמיד|פרה|ערכין|סוכה|יומא|מנחות|שבת|שמות)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
+// ענן 22.12.2026 22:35: גם פירושי המשנה – ברטנורא, תוספות יום טוב, ו"רמב"ם פירוש המשניות" – מקושרים לפירוש עצמו בספריא, ולא למשנה בלבד
+const CM=[[/^\s*(?:פירוש המשניות לרמב"ם|רמב"ם פירוש המשניות)\s+/,'Rambam_on_Mishnah_'],[/^\s*ברטנורא\s+/,'Bartenura_on_Mishnah_'],[/^\s*תוספות יום טוב\s+/,'Tosafot_Yom_Tov_on_Mishnah_']];
+function srcLinks(x,bk){const c=CM.find(([re])=>re.test(x));const pre=c?x.match(c[0])[0].trim():'';let out=[];
+  for(const seg of (c?x.replace(c[0],''):x).split(/;\s*/)){const r=srcUrl(seg,bk);bk=r.bk;let u=r.u;if(u&&c)u=u.replace('sefaria.org/Mishnah_','sefaria.org/'+c[1]);
+    out.push(u&&(!c||u.includes(c[1]))?'<a href="'+u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(seg)+'</a>':esc(seg))}
+  if(c)out[0]=esc(pre)+' '+out[0];return{h:out.join('; '),bk}}
+function srcUrl(x,prev){const m=x.match(/^\s*((?:רמב"ם בית הבחירה|רמב"ם מקואות|מידות|תמיד|פרה|ערכין|סוכה|יומא|מנחות|שבת|שמות|אבות)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
   if(!m)return{u:'',bk:prev};const bk=m[1]?m[1].trim():prev,b=BK[bk];if(!b)return{u:'',bk};
   const a=gem(m[2]),c=gem(m[3]);let path;
   if(b[2]&&a>b[1]&&(m[3]==='א'||m[3]==='ב'))return{u:'https://www.sefaria.org/'+b[2]+'.'+a+(m[3]==='א'?'a':'b')+'?lang=he',bk:prev}; // בבלי – לא קובע ספר למקור שאחריו
