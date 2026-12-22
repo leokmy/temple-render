@@ -332,7 +332,18 @@ MANUAL = {'3': 'אדריכלות – בלי עמודים ומגדלים חורג
 SEVR = {'OK': 0, 'INFO': 0, 'WARN': 1, 'BAD': 2}
 
 OCC = re.compile(r'^(smoke_column|fire__volume)')
+HIDDEN = set()
 def audit(sh):
+    """שדה "hide" של השוט (כמו render_frames): העצמים מוסתרים גם כאן – לקרניים, לכיסוי ולחדירות – ומוחזרים אחרי השוט."""
+    hid = [o for o in D.objects if sh.get('hide') and o.name.startswith(tuple(sh['hide'])) and not o.hide_render]
+    for o in hid: o.hide_render = True; o.hide_viewport = True
+    HIDDEN.clear(); HIDDEN.update(o.name for o in hid)
+    try: return _audit(sh)
+    finally:
+        for o in hid: o.hide_render = False; o.hide_viewport = False
+        HIDDEN.clear(); bpy.context.view_layer.update()
+
+def _audit(sh):
     cam = set_shot(sh); dgl = bpy.context.evaluated_depsgraph_get(); camw = cam.matrix_world.copy(); pos = camw.translation.copy()
     fr = [camw @ v for v in cam.data.view_frame(scene=sc)]   # tr, br, bl, tl
     tr, br, bl, tl = fr
@@ -429,13 +440,17 @@ def audit(sh):
         return True, size / (dist * fovw) * RW
     UV = [None]
     for pz in PEN + FIGPEN:
+        if pz['a'] in HIDDEN or pz['b'] in HIDDEN:     # מוסתר בשוט הזה (hide) – לא ברינדור; נרשם כמידע בלבד
+            if pz['a'] in visset or pz['b'] in visset:
+                C('13', 'חדירה: %s בתוך %s' % (pz['a'], pz['b']), 'INFO', '%.3f אמה; מוסתר בשוט (hide)' % pz['depth'], '< 0.02', 'T-171 סעיף 13; render_frames hide', [pz['a'], pz['b']])
+            continue
         if pz['a'] in visset or pz['b'] in visset:
             sn, px = seen_px(pz['at'], pz['depth'])
             lim = 0.25 if pz['a'] in FIG else 0.1     # דמות: כף רגל/שולי כתונת שנוגעים במדרגה עד רבע אמה מוסתרים בבגד – אזהרה בלבד
             st = 'INFO' if pz.get('design') else ('BAD' if sn and px >= 2 and pz['depth'] >= lim else ('WARN' if sn else 'INFO'))
             C('13', 'חדירה: %s בתוך %s' % (pz['a'], pz['b']), st, '%.3f אמה ב-%s; %s' % (pz['depth'], pz['at'], ('נראה, %.1f פיקסלים' % px) if sn else 'מחוץ לפריים או מוסתר'), '< 0.02',
               pz.get('design') or 'T-171 סעיף 13', [pz['a'], pz['b']], UV[0] if sn else None)
-    for fn in [n for n in vis if n in FLOOR]:
+    for fn in [n for n in vis if n in FLOOR and n not in HIDDEN]:
         fl = FLOOR[fn]; g = fl['gap']
         if g is None or -0.08 <= g <= 0.08: continue
         sn, px = seen_px(fl['at'], abs(g))
