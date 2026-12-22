@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V195_pnim_bachutz_tzafon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 136.2,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 38.0,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

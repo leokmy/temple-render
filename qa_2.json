@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V195c_pat_tzafon_bayit.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 135.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 18.3,
+  "levels": 43,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
