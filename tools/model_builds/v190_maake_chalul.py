@@ -58,6 +58,18 @@ for c in cutters:
 for c in cutters:
     me = c.data; bpy.data.objects.remove(c); bpy.data.meshes.remove(me)
 
+# 2א. מעל חלל האולם (x -125..-114, y 0..90) לא היה בגוש אלא פאה דקה ב-116, בלי גוף מתחתיה (נמצא בבדיקה בעין, V190_gag_maake_chalul: חור שחור בגג).
+#     החיתוך הסיר את הפאה, ולכן נוסף לעצם האולם לוח גג אטום בשיש: z 110.25–111.98 (0.02 מתחת לגג שסביבו, כדי שלא יהיו פאות חופפות).
+_mu = U.matrix_world.inverted()
+bmu = bmesh.new(); bmu.from_mesh(U.data)
+_x0, _x1, _y0, _y1, _z0, _z1 = -125.0, -114.0, -0.5, 90.5, 110.25, 111.98  # חצי אמה מתחת לגג השכן בשני הקצוות, בלי סדק
+_v = [bmu.verts.new(_mu @ Vector((x, y, z))) for z in (_z0, _z1) for (x, y) in ((_x0, _y0), (_x1, _y0), (_x1, _y1), (_x0, _y1))]
+_mi = [m.name for m in U.data.materials].index('bayit_marble_white')
+_new = [bmu.faces.new(q) for q in ((_v[0], _v[3], _v[2], _v[1]), (_v[4], _v[5], _v[6], _v[7]), (_v[0], _v[1], _v[5], _v[4]),
+                                   (_v[1], _v[2], _v[6], _v[5]), (_v[2], _v[3], _v[7], _v[6]), (_v[3], _v[0], _v[4], _v[7]))]
+for fc in _new: fc.material_index = _mi
+bmesh.ops.recalc_face_normals(bmu, faces=_new)
+bmu.to_mesh(bmu_me := U.data); bmu.free(); U.data.update()
 # 3. הלהב – חלק מגוש הבית
 E_IN, T = 0.02, 0.12
 segs = [((-109, -5), (-109, 95), (1, 0)), ((-109, 95), (-131, 95), (0, 1)), ((-131, 95), (-131, 80), (-1, 0)),
