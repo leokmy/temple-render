@@ -42,3 +42,26 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'vid-${{ matrix.shard }}', path: work/vid/*.jpg, retention-days: 14 }
+  collect:   # כמו בחוות הרינדור: מחזיר ענף frames/<מספר ההרצה>, כאן עם הסרטון ודוגמאות בלבד ולא עם כל הפריימים
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'vid-*', merge-multiple: true, path: fr }
+      - name: הרכבה
+        run: |
+          . shots/shutafa_video.env
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p out/check
+          ls fr/*.jpg | wc -l
+          ffmpeg -loglevel error -framerate $((24/STEP)) -pattern_type glob -i 'fr/*.jpg' -c:v libx264 -preset slow -crf 14 -maxrate 55M -bufsize 60M -pix_fmt yuv420p -color_range tv -vf 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709' -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart out/video.mp4
+          i=0; for f in fr/*.jpg; do [ $((i % (24/STEP))) = 0 ] && cp $f out/check/; i=$((i+1)); done
+          ls -la out out/check
+      - name: החזרה
+        run: |
+          cd out && git init -q -b out && git config user.name render-farm && git config user.email render-farm@users.noreply.github.com
+          git add -A && git commit -q -m "shutafa-video ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/frames/${{ github.run_id }}

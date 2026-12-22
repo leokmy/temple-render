@@ -155,14 +155,14 @@ def sky():
         if l.to_node!=mx:L.new(mx.outputs[0],l.to_socket)
     # בהשתקפות בלבד: שמיים רכים יותר (ניסיון, יחד עם גוון הזהב)
     bg=N['Background'];src=bg.inputs['Color'].links[0].from_socket
-    hs=N.new('ShaderNodeHueSaturation');L.new(src,hs.inputs['Color']);hs.inputs['Saturation'].default_value=.35
+    hs=N.new('ShaderNodeHueSaturation');L.new(src,hs.inputs['Color']);hs.inputs['Saturation'].default_value=.55
     m=N.new('ShaderNodeMix');m.data_type='RGBA';q=[i for i in m.inputs if i.type=='RGBA'];L.new(lp.outputs['Is Glossy Ray'],m.inputs[0]);L.new(src,q[0]);L.new(hs.outputs[0],q[1]);L.new([o for o in m.outputs if o.type=='RGBA'][0],bg.inputs['Color'])
 def bronze():
     nt=bpy.data.materials['corinthian_bronze'].node_tree;N,L,n,m,noise,rng,bump,vs=G(nt);b=N['Principled BSDF']
     pos=n('ShaderNodeNewGeometry').outputs['Position']
     ho=N['v93_honey'];L.new(rng(noise(pos,.8,4,.6),.3,.7,.3,.7),[i for i in ho.inputs if i.name=='Factor' and i.type=='VALUE'][0])
-    N['v93_rough'].inputs['To Min'].default_value=.20;N['v93_rough'].inputs['To Max'].default_value=.30
-    N['v93_brush_bump'].inputs['Strength'].default_value=.02
+    N['v93_rough'].inputs['To Min'].default_value=.16;N['v93_rough'].inputs['To Max'].default_value=.24
+    N['v93_brush_bump'].inputs['Strength'].default_value=.008
     old=b.inputs['Normal'].links[0].from_socket
     vo=n('ShaderNodeTexVoronoi');vo.feature='SMOOTH_F1';vo.inputs['Scale'].default_value=2.6;L.new(pos,vo.inputs['Vector'])
     q=bump(noise(pos,.5,2),.04,old);q=bump(vo.outputs['Distance'],.006,q);L.new(q,b.inputs['Normal'])
@@ -174,10 +174,41 @@ def smoke_time(sec):   # עולה ישר מעלה, כשתי אמות וחצי ב
     for nd,s in SMK:nd.inputs['Location'].default_value[2]=-2.5*sec*s
 def apply2(P={}):
     apply_base(P);near_stone();sky();bronze();smoke()
-    sc=bpy.context.scene;sc.view_settings.look='AgX - Base Contrast' if P.get('soft',1) else sc.view_settings.look
-def soft_patina():
+    sc=bpy.context.scene;sc.view_settings.look='AgX - Medium High Contrast'
+TILES=[(70,195),(210,195),(640,195),(290,408),(545,408),(70,625),(295,625),(525,625)]
+def one_slab():
+    # תמונת השיש מכילה חריצי ריצוף. כל אבן במודל מקבלת פנים של לוח אחד מתוכה, כמו v144-v148 בכותלי הגזית
+    for name,p in (('limestone_ashlar','v127'),('limestone_warm','v126'),('har_ritzpa_v122','v122')):
+        nt=bpy.data.materials[name].node_tree;N,L,n,m,noise,rng,bump,vs=G(nt)
+        u=m('FRACT',N[p+'_cx'].outputs[0]);v=m('FRACT',N[p+'_ry'].outputs[0])
+        w=n('ShaderNodeTexWhiteNoise');L.new(vs(N[p+'_cell'].outputs[0],(1.7,2.3,1.1)),w.inputs['Vector']);sc=n('ShaderNodeSeparateColor');L.new(w.outputs['Color'],sc.inputs[0])
+        r=n('ShaderNodeValToRGB');r.color_ramp.interpolation='CONSTANT'
+        for i,(x,y) in enumerate(TILES):
+            e=r.color_ramp.elements[i] if i<2 else r.color_ramp.elements.new(i/len(TILES))
+            e.position=i/len(TILES)
+        for e,(x,y) in zip(r.color_ramp.elements,TILES):e.color=(x/900,1-(y+198)/900,0,1)
+        L.new(sc.outputs[0],r.inputs[0]);o=n('ShaderNodeSeparateColor');L.new(r.outputs[0],o.inputs[0])
+        f=m('GREATER_THAN',sc.outputs[1],.5);u=m('ABSOLUTE',m('SUBTRACT',f,u))
+        c=n('ShaderNodeCombineXYZ');L.new(m('MULTIPLY_ADD',u,.22,o.outputs[0]),c.inputs[0]);L.new(m('MULTIPLY_ADD',v,.22,o.outputs[1]),c.inputs[1])
+        for t in N:
+            if t.type=='TEX_IMAGE' and t.image and 'marble_01' in t.image.name:t.projection='FLAT';L.new(c.outputs[0],t.inputs[0])
+def azara_floor():
+    # אותם חריצי ריצוף מיותרים ברצפת העזרה: הגוון הממוצע של תמונת השיש, עם גרעין ועננות של אבן; חלוקת הלוחות של המודל נשארת
+    nt=bpy.data.materials['azara_pavement_slabs'].node_tree;N,L,n,m,noise,rng,bump,vs=G(nt);b=N['Principled BSDF'];pos=n('ShaderNodeNewGeometry').outputs['Position']
+    f=m('MULTIPLY',rng(noise(pos,.8,8,.7),.28,.72,.86,1.12),rng(noise(pos,9,5,.7),.3,.7,.93,1.05));f=m('MULTIPLY',f,rng(noise(pos,26,2,.5),.24,.34,.7,1))
+    im=N['Image Texture'].image;px=np.empty(len(im.pixels),dtype=np.float32);im.pixels.foreach_get(px);px=px.reshape(-1,4)[:,:3].mean(0)
+    lin=[float(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in px]
+    c=n('ShaderNodeRGB');c.outputs[0].default_value=(*lin,1);h=n('ShaderNodeVectorMath','SCALE');L.new(c.outputs[0],h.inputs[0]);L.new(f,h.inputs['Scale'])
+    for l in list(N['Image Texture'].outputs[0].links):L.new(h.outputs[0],l.to_socket)
+    r=rng(noise(pos,1.5,6,.65),.3,.7,.35,.7)
+    for l in list(N['Image Texture.001'].outputs[0].links):L.new(r,l.to_socket)
+    L.new(bump(noise(pos,5,7,.7),.008,b.inputs['Normal'].links[0].from_socket),b.inputs['Normal'])
+def close_up():
+    one_slab();azara_floor()
+    A=bpy.data.materials['altar_lime_plaster'].node_tree.nodes   # סיד: טיח ביד, קצת יותר חי מקרוב
+    A['v102_sid_trowel_bump'].inputs['Strength'].default_value=.5;A['v102_sid_mid_r'].inputs['To Min'].default_value=.87;A['v102_sid_big_r'].inputs['To Min'].default_value=.80
     N=bpy.data.materials['corinthian_bronze'].node_tree.nodes
-    N['v93_low'].inputs['To Max'].default_value=.45;N['v93_patina_spots'].inputs['To Max'].default_value=.2
+    N['v93_low'].inputs['To Max'].default_value=.12;N['v93_patina_spots'].inputs['To Max'].default_value=.05
 
 NEAR=dict(jd=.6,ao=.8,gr=.018,jb=.02,j0=.006,j1=.026)
 def sm(t):return t*t*(3-2*t)
@@ -203,7 +234,7 @@ def frame(sc,cam,i,out,w,h,s):
 if __name__=='__main__':
     w,h,s,step,shard,shards=map(int,sys.argv[1:7]);out=sys.argv[7];os.makedirs(out,exist_ok=True)
     todo=list(range(0,FRAMES,step))[shard::shards]
-    sc,cam=load();apply2(NEAR);soft_patina();sc.cycles.use_adaptive_sampling=False;sc.render.use_persistent_data=True
+    sc,cam=load();apply2(NEAR);close_up();sc.cycles.use_adaptive_sampling=False;sc.render.use_persistent_data=True
     for i in todo:
         if os.path.exists(f'{out}/{i:04d}.jpg'):continue
         t0=time.time();frame(sc,cam,i,out,w,h,s);print('FRAME',i,round(time.time()-t0),flush=True)
