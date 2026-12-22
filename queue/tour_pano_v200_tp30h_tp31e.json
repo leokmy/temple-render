@@ -1,0 +1,87 @@
+[
+ {
+  "name": "TP30h_achorei_beit_hakaporet",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -214.5,
+   12.0,
+   19.2
+  ],
+  "target": [
+   -214.5,
+   80.0,
+   22.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "sun": {
+   "az": -35,
+   "el": 60
+  },
+  "model_min": "v200",
+  "station": "achorei_beit_hakaporet",
+  "note": "ענן (סבב 22.12 15:35): רענון על v200 – נדבכים מתחלפים, מרמרא לבן ושישא ירקרק (רש\"י סוכה נא,ב). אותו מקום, כיוון ותאורה. מראה בלבד.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  }
+ },
+ {
+  "name": "TP31e_tzfon_habayit_taim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -137.0,
+   100.0,
+   19.2
+  ],
+  "target": [
+   -185.0,
+   80.0,
+   28.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "sun": {
+   "az": -35,
+   "el": 60
+  },
+  "model_min": "v200",
+  "station": "tzfon_habayit_taim",
+  "note": "ענן (סבב 22.12 15:35): רענון על v200 – נדבכים מתחלפים, מרמרא לבן ושישא ירקרק (רש\"י סוכה נא,ב). אותו מקום, כיוון ותאורה. מראה בלבד.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ }
+]
