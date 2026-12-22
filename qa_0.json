@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V190b_gag_maake_chalul.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 151.7,
+  "clipped": 0.0,
+  "crushed": 0.83,
+  "std": 43.8,
+  "levels": 58,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
