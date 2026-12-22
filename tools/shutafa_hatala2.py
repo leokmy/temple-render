@@ -108,7 +108,8 @@ def frame(a):
         z=ss(240,252,i);good=(np.asarray(cv)[...,0]>.6);lB=np.log(B+.004);lS=np.log(S+.004)
         for nm_ in CONT:
             ob=np.isin(I,nm_[0])
-            hole=ob&(np.asarray(cv)[...,0]<.999)
+            hole=ob&(np.asarray(cv)[...,0]<.999)&((np.abs(X[...,1]-45)>12.5) if nm_[1] else True)   # הפס המוצל שמתחת לקורות נשאר כמו שהוא
+
             if not hole.any() or (ob&good).sum()<400:continue
             if nm_[1]:lY=lB.mean(-1,keepdims=True);new=np.exp(.6*(lY-qblur(lY,ob,6))+qfill(lS,good&ob))
             else:new=B*np.exp(qfill(np.clip(lS-lB,-.9,.9),good&ob))
