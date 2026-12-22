@@ -210,6 +210,20 @@ def test_rashi_on_tractate_is_bavli():
     assert r['status'] == 'אומת' and r['sefaria'] == 'Rashi_on_Yoma.54a', r
 
 
+def test_yachin_short_name():
+    # סבב הענן 22.12.2026 13:35 (ממצא חוזר של הבודק, v196–v197): "יכין מידות ד,א" הוא תפארת ישראל, לא המשנה
+    T = {'Mishnah_Middot': {'chapters': {str(i): ['x'] * 9 for i in range(1, 6)}, 'versions': [['X', 'CC0']]},
+         'Yachin_on_Mishnah_Middot': {'chapters': {'4': [['וההיכל כולו מצופה זהב']]}, 'versions': [['V', 'Public Domain']]}}
+    for ref in ('יכין מידות ד,א', 'יכין על מידות ד,א', 'יכין על מסכת מידות ד,א'):
+        r = v.verify('וההיכל כולו מצופה זהב', ref, T)
+        assert r['status'] == 'אומת' and r['sefaria'].startswith('Yachin_on_Mishnah_Middot'), (ref, r)
+    # לא הוקל: לשון שאינה ביכין אינה מאומתת
+    assert v.verify('דבר שאינו כתוב כלל', 'יכין מידות ד,א', T)['status'] != 'אומת'
+    # שם העמוד אינו שם פרשן
+    assert not v.COMMENT.search('העמודים יכין ובועז, מלכים א ז,כא')
+    assert v.COMMENT.search('בועז תמיד ג,ח')
+
+
 if __name__ == '__main__':
     n = 0
     for k, f in list(globals().items()):

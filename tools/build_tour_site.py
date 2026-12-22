@@ -70,7 +70,10 @@ def main():
             else:
                 miss.append(s['id'])
         st.append(e)
-    json.dump({'generated': d.get('generated'), 'stations': st}, open(os.path.join(out, 'stations.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    # ענן 22.12.2026 13:35: גרסת הדגם הנוכחית (models/VERSION) – הדף מראה אם תחנה רונדרה על גרסה קודמת
+    try: model_now = open(os.path.join(ROOT, 'models/VERSION'), encoding='utf-8').read().strip()
+    except OSError: model_now = ''
+    json.dump({'generated': d.get('generated'), 'model_now': model_now, 'stations': st}, open(os.path.join(out, 'stations.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     shutil.copy(os.path.join(ROOT, 'player/tour/site/index.html'), os.path.join(out, 'index.html'))
     # מעבדת המידות (19.12.2026): אותו lab.js של הסיור התלת-ממדי, ומאגר המידות שהמפרט מצטט
     shutil.copy(os.path.join(ROOT, 'player/tour/lab.js'), os.path.join(out, 'lab.js'))

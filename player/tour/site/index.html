@@ -173,7 +173,7 @@ function show(i){
   // ענן 21.12.2026 06:34: לאן פונה המבט הראשי (מן המקום אל נקודת המבט, לפי צירי הדגם: מזרח +x, צפון +y) – כדי לדעת מיד באיזה כיוון עומדים
   const vd=(()=>{const a=s.loc,b=s.target;if(!a||!b)return'';const dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)<0.5)return'';
     const W=['מזרחה','צפונה-מזרחה','צפונה','צפונה-מערבה','מערבה','דרומה-מערבה','דרומה','דרומה-מזרחה'];return 'המבט הראשי '+W[((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8]})();
-  $('m').textContent=(s.img?'דגם '+(s.model||''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(s.time?' · '+s.time:'')+(eh?' · '+eh:'')+(vd?' · '+vd:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
+  $('m').textContent=(s.img?'דגם '+(s.model||'')+(MODEL_NOW&&s.model&&s.model!==MODEL_NOW?' (הדגם כיום '+MODEL_NOW+')':''):'התחנה עדיין בעבודה (רינדור או תיקון)')+(s.time?' · '+s.time:'')+(eh?' · '+eh:'')+(vd?' · '+vd:'')+' · תחנה '+(i+1)+' מתוך '+S.length;
   // התיאור לצופה – החלק הראשון של ההערה; קטעי יומן העבודה (" | ענן …", ריצות, גרסאות) נאספים לפרק מקופל, כדי שהתיאור יהיה נקי
   {const parts=clean(s.note).split(/\s+\|\s+/).filter(Boolean);let desc=parts.shift()||'';
    // ענן 20.12.2026 22:35: קטע יומן שנדבק לתיאור בלי " | " ("ענן 17.12 13:34: …") עובר ליומן, כדי שהתיאור לצופה יישאר נקי
@@ -297,8 +297,9 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
   const go=()=>{const n=+tpBuf;tpBuf='';const k=S.findIndex(x=>+(String(x.id).match(/\d+/)||[0])[0]===n);
     if(k>=0){autoStop();show(k)}else{const c=$('cap');if(c)c.textContent='אין תחנה מספר '+n}};
   if(tpBuf.length>=2)go();else tpT=setTimeout(go,600)});
+let MODEL_NOW=''; // ענן 22.12.2026 13:35: גרסת הדגם הנוכחית, מ-stations.json
 fetch('stations.json').then(r=>r.json()).then(d=>{
-  S=d.stations;const ok=S.filter(s=>s.img).length;
+  S=d.stations;MODEL_NOW=d.model_now||'';const ok=S.filter(s=>s.img).length;
   // "חדש": התחנות שרונדרו על הגרסה האחרונה של הדגם – כדי לראות מיד מה השתנה מאז הביקור הקודם
   const mv=x=>+(String(x||'').match(/\d+/)||[0])[0],top=Math.max(0,...S.filter(s=>s.img).map(s=>mv(s.model)));
   $('strip').innerHTML=S.map((s,k)=>'<button class="st" role="listitem" data-k="'+k+'">'+(s.img?'<img loading="lazy" alt="" src="'+esc(s.img)+'">':'<div class="ph">בעבודה</div>')+(s.img&&mv(s.model)===top?'<b class="new" title="רונדרה על הגרסה האחרונה של הדגם">חדש · '+esc(s.model)+'</b>':'')+'<span>'+esc(s.id+' · '+s.title)+'</span></button>').join('');
