@@ -25,7 +25,7 @@ def load():
     cd=bpy.data.cameras.new('k');cam=bpy.data.objects.new('k',cd);sc.collection.objects.link(cam);sc.camera=cam
     cam.location=(140,45,90);p=math.radians(-20);cam.rotation_euler=Vector((-math.cos(p),0,math.sin(p))).to_track_quat('-Z','Y').to_euler()
     cd.angle=math.radians(90);cd.clip_start=.1;cd.clip_end=60000
-    sun(sc,-35,47);sc.view_settings.exposure=-4
+    sun(sc,-35,47);sc.view_settings.exposure=-4.2
     sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.use_denoising=True;sc.cycles.max_bounces=4;sc.cycles.transparent_max_bounces=24;sc.cycles.seed=7
     return sc,cam
 def sun(sc,az,el):
@@ -172,7 +172,7 @@ def smoke():
     SMK.extend([(mp,1.0),(N['v60_billow_map'],.3),(N['Mapping'],.12)])
 def smoke_soft():
     N=bpy.data.materials['smoke_maarachah_T104'].node_tree.nodes
-    N['v59_base_density'].inputs[1].default_value=1.0;N['v60_billow_range'].inputs['To Min'].default_value=0;N['Map Range.003'].inputs['From Min'].default_value=.38;N['Map Range.003'].inputs['From Max'].default_value=.66;N['Map Range.003'].inputs['To Min'].default_value=0
+    N['v59_base_density'].inputs[1].default_value=1.15;N['v60_billow_range'].inputs['To Min'].default_value=0;N['Map Range.003'].inputs['From Min'].default_value=.38;N['Map Range.003'].inputs['From Max'].default_value=.66;N['Map Range.003'].inputs['To Min'].default_value=0
 def smoke_time(sec):   # עולה ישר מעלה, כשתי אמות וחצי בשנייה
     for nd,s in SMK:nd.inputs['Location'].default_value[2]=-2.5*sec*s
 def apply2(P={}):
@@ -236,11 +236,11 @@ def azara_floor():
 def close_up():
     one_slab();azara_floor();smoke_soft();bpy.context.scene.cycles.max_bounces=8;bpy.context.scene.cycles.diffuse_bounces=6
     A=bpy.data.materials['altar_lime_plaster'].node_tree.nodes   # סיד: טיח ביד, קצת יותר חי מקרוב
-    A['v102_sid_trowel_bump'].inputs['Strength'].default_value=.5;A['v102_sid_mid_r'].inputs['To Min'].default_value=.87;A['v102_sid_big_r'].inputs['To Min'].default_value=.80
+    A['v102_sid_trowel_bump'].inputs['Strength'].default_value=.3;A['v102_sid_mid_r'].inputs['To Min'].default_value=.87;A['v102_sid_big_r'].inputs['To Min'].default_value=.80
     N=bpy.data.materials['corinthian_bronze'].node_tree.nodes
     N['v93_low'].inputs['To Max'].default_value=.12;N['v93_patina_spots'].inputs['To Max'].default_value=.05
 
-NEAR=dict(jd=.6,ao=.97,gr=.018,jb=.02,j0=.006,j1=.026)
+NEAR=dict(big=.075,tilt=.028,colA=(.95,.55,.13,1),colB=(1,.62,.18,1),jd=.6,ao=.97,gr=.018,jb=.02,j0=.006,j1=.026)
 def sm(t):return t*t*(3-2*t)
 def fl(x):return 6+7.5*min(1,max(0,(-15.8-x)/7.6))
 X=np.linspace(-6.5,-30,2351);EYE=np.array([sum(fl(x+d*.12) for d in range(-7,8))/15 for x in X])+3.2
