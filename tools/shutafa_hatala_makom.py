@@ -1,6 +1,6 @@
-import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import sys;
 from shutafa_mekor import *
-w,h=int(sys.argv[1]),int(sys.argv[2]);fr=[int(x) for x in sys.argv[3].split(',')];out=sys.argv[4]
+w,h=int(sys.argv[1]),int(sys.argv[2]);fr=[int(x) if x.isdigit() else x for x in sys.argv[3].split(',')];out=sys.argv[4]
 import shutafa_exr as exr
 def conv(p):
     e=exr.read(p+'.exr');g=lambda k:next(v for q,v in e.items() if q.endswith(k))
@@ -19,5 +19,8 @@ sc.render.use_persistent_data=True;r=sc.render;r.resolution_x=w;r.resolution_y=h
 r.image_settings.media_type='MULTI_LAYER_IMAGE';r.image_settings.file_format='OPEN_EXR_MULTILAYER';r.image_settings.color_depth='32';r.image_settings.exr_codec='NONE';r.image_settings.use_exr_interleave=True
 import json;json.dump(names,open(out+'/names.json','w'))
 for i in fr:
-    t0=time.time();cam_at(cam,i/FPS);bpy.context.view_layer.update();r.filepath=f'{out}/p{i:04d}.exr';bpy.ops.render.render(write_still=True)
-    M=np.array(cam.matrix_world.inverted());P=np.array(cam.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=w,y=h));np.save(f'{out}/c{i:04d}.npy',P@M);conv(f'{out}/p{i:04d}');print('POS',i,round(time.time()-t0,1),flush=True)
+    t0=time.time();
+    if i=='treads':cam.location=(-9,45,21);cam.rotation_euler=(Vector((-24.5,45,9.5))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.angle=math.radians(62);cam.data.shift_y=0;i='treads'
+    else:cam_at(cam,i/FPS);i=f'{i:04d}'
+    bpy.context.view_layer.update();r.filepath=f'{out}/p{i}.exr';bpy.ops.render.render(write_still=True)
+    M=np.array(cam.matrix_world.inverted());P=np.array(cam.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=w,y=h));np.save(f'{out}/c{i}.npy',P@M);conv(f'{out}/p{i}');print('POS',i,round(time.time()-t0,1),flush=True)
