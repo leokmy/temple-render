@@ -106,8 +106,8 @@ def stone(name,P,cell=None,floor=False):
     if cell:
         p,has=cell;u=N[p+'_cx'].outputs[0];v=N[p+'_ry'].outputs[0]
         c=n('ShaderNodeCombineXYZ');L.new(m('FLOOR',u),c.inputs[0]);L.new(m('FLOOR',v),c.inputs[1]);w=n('ShaderNodeTexWhiteNoise');L.new(c.outputs[0],w.inputs['Vector'])
-        f=m('MULTIPLY',f,rng(w.outputs[0],0,1,.84,1.12))
-        d=m('ADD',edge(m,u,v,2.25,2.25),m('MULTIPLY',m('SUBTRACT',noise(pos,2.5,3),.5),.05));joint=rng(d,P.get('j0',.012),P.get('j1',.045),0,1,True)
+        f=m('MULTIPLY',f,rng(w.outputs[0],0,1,P.get('v0',.84),P.get('v1',1.12)))
+        d=m('ADD',edge(m,u,v,2.25,2.25),m('MULTIPLY',m('SUBTRACT',noise(pos,2.5,3),.5),P.get('jw',.05)));joint=rng(d,P.get('j0',.012),P.get('j1',.045),0,1,True)
         f=m('MULTIPLY',f,rng(joint,0,1,P.get('jd',.45),1))
         f=m('MULTIPLY',f,rng(d,.03,.35,.90,1.0,True))
     ao=n('ShaderNodeAmbientOcclusion');ao.samples=4;ao.inputs['Distance'].default_value=3.0;f=m('MULTIPLY',f,rng(ao.outputs['AO'],.35,.95,P.get('ao',.62),1.04))
@@ -115,6 +115,15 @@ def stone(name,P,cell=None,floor=False):
     s=n('ShaderNodeVectorMath','SCALE');L.new(src,s.inputs[0]);L.new(f,s.inputs['Scale']);L.new(s.outputs[0],b.inputs['Base Color'])
     q=bump(noise(pos,3.5,8,.7),P.get('gr',.05),ns)
     if joint:q=bump(joint,P.get('jb',.05),q)
+    if P.get('touch'):
+        # תחושת מגע: סיתות עדין, גרגר גיר, ונטייה זעירה של כל אבן. הפינות חדות והאבן שלמה, בלי סדקים ובלי נקבים (רמב"ם בית הבחירה א,יד-טו)
+        big=noise(pos,1.3,3,.5);q=bump(big,.045,q)
+        tool=noise(vs(pos,(1,1,.55)),11,4,.6);q=bump(tool,.010,q)
+        gr=noise(pos,38,5,.7);q=bump(gr,.0035,q);q=bump(noise(pos,120,2,.6),.0008,q)
+        s2=n('ShaderNodeVectorMath','SCALE');L.new(b.inputs['Base Color'].links[0].from_socket,s2.inputs[0]);L.new(m('MULTIPLY',rng(tool,.3,.7,.93,1.05),rng(gr,.3,.7,.90,1.08)),s2.inputs['Scale']);L.new(s2.outputs[0],b.inputs['Base Color'])
+        if cell:
+            cn=n('ShaderNodeVectorMath','SUBTRACT');L.new(w.outputs['Color'],cn.inputs[0]);cn.inputs[1].default_value=(.5,.5,.5)
+            ad=n('ShaderNodeVectorMath','ADD');L.new(q,ad.inputs[0]);L.new(vs(cn.outputs[0],(.04,)*3),ad.inputs[1]);no=n('ShaderNodeVectorMath','NORMALIZE');L.new(ad.outputs[0],no.inputs[0]);q=no.outputs[0]
     L.new(q,b.inputs['Normal'])
 def fixes():
     # כתמים שחורים נולדו ממשטחים כפולים, ששני חלקים חופפים בהם זה בזה. מסירים רק את הכפילות הנסתרת: פני הבניין הנראים לא זזים
@@ -163,7 +172,8 @@ def sky():
 def bronze():
     nt=bpy.data.materials['corinthian_bronze'].node_tree;N,L,n,m,noise,rng,bump,vs=G(nt);b=N['Principled BSDF']
     pos=n('ShaderNodeNewGeometry').outputs['Position']
-    ho=N['v93_honey'];L.new(rng(noise(pos,.8,4,.6),.3,.7,.3,.7),[i for i in ho.inputs if i.name=='Factor' and i.type=='VALUE'][0])
+    ho=N['v93_honey'];c=[i for i in ho.inputs if i.type=='RGBA'];c[0].default_value=(.84,.63,.25,1);c[1].default_value=(.96,.76,.34,1)   # נחושת צהובה מבריקה (מידות ב,ג: שנחושתן מצהיב)
+    L.new(rng(noise(pos,.8,4,.6),.3,.7,.3,.7),[i for i in ho.inputs if i.name=='Factor' and i.type=='VALUE'][0])
     N['v93_rough'].inputs['To Min'].default_value=.16;N['v93_rough'].inputs['To Max'].default_value=.24
     N['v93_brush_bump'].inputs['Strength'].default_value=.008
     old=b.inputs['Normal'].links[0].from_socket
@@ -176,11 +186,56 @@ def smoke():
 def smoke_soft():
     N=bpy.data.materials['smoke_maarachah_T104'].node_tree.nodes
     N['v59_base_density'].inputs[1].default_value=1.15;N['v60_billow_range'].inputs['To Min'].default_value=0;N['Map Range.003'].inputs['From Min'].default_value=.38;N['Map Range.003'].inputs['From Max'].default_value=.66;N['Map Range.003'].inputs['To Min'].default_value=0
+def cedar():
+    # ארז לפי מחקר החומרים: סיבים ופסים לאורך הקורה, גוון בסיס B99058
+    src=bpy.data.materials['arez_klonsaot_v58']
+    for o in list(bpy.data.objects):
+        if o.type!='MESH':continue
+        for sl in o.material_slots:
+            if sl.material!=src:continue
+            ax=int(np.argmax(o.dimensions));nm=f'arez_sivim_{ax}';mt=bpy.data.materials.get(nm)
+            if not mt:
+                mt=src.copy();mt.name=nm;N,L,n,m,noise,rng,bump,vs=G(mt.node_tree);b=N['Principled BSDF'];pos=n('ShaderNodeNewGeometry').outputs['Position']
+                k=[9,9,9];k[ax]=.35;g=noise(vs(pos,k),1,6,.62);k2=[60,60,60];k2[ax]=2;f=noise(vs(pos,k2),1,3,.6)
+                r=n('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.32;r.color_ramp.elements[0].color=(.27,.13,.05,1);r.color_ramp.elements[1].position=.62;r.color_ramp.elements[1].color=(.56,.33,.13,1);L.new(g,r.inputs[0])
+                h=n('ShaderNodeVectorMath','SCALE');L.new(r.outputs[0],h.inputs[0]);L.new(rng(f,.3,.7,.8,1.1),h.inputs['Scale']);L.new(h.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.5;L.new(bump(f,.004,bump(g,.01)),b.inputs['Normal'])
+            sl.material=mt
+def aba():
+    # תשובות אבא מ-22.12.2026, על עותק בלבד: פסי זהב דקים בין לוחות שיש לבן מבריק בעזרה; שורות ירוקות בקירות הבית; רצפת ההיכל שיש זהבהב
+    nt=bpy.data.materials['azara_pavement_slabs'].node_tree;N,L=nt.nodes,nt.links;b=N['Principled BSDF']
+    N['Mix.001'].inputs[7].default_value=(1,.62,.18,1);L.new(N['Math.002'].outputs[0],b.inputs['Metallic']);N['Mix.002'].inputs[3].default_value=.2
+    N['Hue/Saturation/Value'].inputs['Saturation'].default_value=.14;N['Hue/Saturation/Value'].inputs['Value'].default_value=1.45
+    N['Map Range.001'].inputs['To Min'].default_value=.10;N['Map Range.001'].inputs['To Max'].default_value=.24
+    N,L,n,m,noise,rng,bump,vs=G(bpy.data.materials['bayit_marble_white'].node_tree);b=N['Principled BSDF'];pos=n('ShaderNodeNewGeometry').outputs['Position']
+    x=n('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY');q=[i for i in x.inputs if i.type=='RGBA'];v=n('ShaderNodeValToRGB');v.color_ramp.elements[0].position=.36;v.color_ramp.elements[0].color=(.27,.43,.41,1);v.color_ramp.elements[1].position=.66;v.color_ramp.elements[1].color=(.58,.72,.69,1)
+    w=n('ShaderNodeTexNoise');L.new(vs(pos,(1,1,2.2)),w.inputs['Vector']);w.inputs['Scale'].default_value=.55;w.inputs['Detail'].default_value=9;w.inputs['Distortion'].default_value=1.8;L.new(w.outputs[0],v.inputs[0])
+    top=m('LESS_THAN',N['Math.002'].outputs[0],.5);L.new(m('MULTIPLY',N['Math.007'].outputs[0],top),x.inputs[0]);L.new(b.inputs['Base Color'].links[0].from_socket,q[0]);L.new(v.outputs[0],q[1]);L.new([o for o in x.outputs if o.type=='RGBA'][0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.38
+    o=bpy.data.objects['heichal__m_ffffff_0.00_0.70_tex'];mt=bpy.data.materials['azara_pavement_slabs'].copy();mt.name='heichal_shayish_zahavhav';N=mt.node_tree.nodes
+    N['Mix'].inputs[7].default_value=(1,.80,.48,1);o.material_slots[0].material=mt
+def blue_sky():
+    # יום בהיר אחרי גשם: פחות אובך, תכלת עמוקה, עננים לבנים. מיקום השמש לא משתנה
+    t=bpy.context.scene.world.node_tree;N,L=t.nodes,t.links;N['Sky Texture'].aerosol_density=.3
+    # מה שהמצלמה רואה בלבד; האור על הבניין נשאר של שמיים פיזיקליים
+    mx=N['Mix'];a=[i for i in mx.inputs if i.type=='RGBA'][0];h=N.new('ShaderNodeHueSaturation');L.new(N['Sky Texture'].outputs[0],h.inputs['Color']);h.inputs['Hue'].default_value=.505;h.inputs['Saturation'].default_value=1.0;h.inputs['Value'].default_value=1.55
+    m=N.new('ShaderNodeMix');m.data_type='RGBA';q=[i for i in m.inputs if i.type=='RGBA'];L.new(N['Light Path'].outputs['Is Camera Ray'],m.inputs[0]);L.new(N['Sky Texture'].outputs[0],q[0]);L.new(h.outputs[0],q[1]);L.new([o for o in m.outputs if o.type=='RGBA'][0],a)
 def smoke_time(sec):   # עולה ישר מעלה, כשתי אמות וחצי בשנייה
     for nd,s in SMK:nd.inputs['Location'].default_value[2]=-2.5*sec*s
 def apply2(P={}):
     st=steps_material();apply_base(P);stone('maalot15_even',P,('v127',1));steps_edge(*st);near_stone();sky();bronze();smoke()
     sc=bpy.context.scene;sc.view_settings.look='AgX - Medium High Contrast'
+def stairs_dark():
+    # מדרגות שבנויות כתיבות זו בתוך זו: הדפנות חופפות, וקרני האור נתקעות ביניהן ויוצא כתם שחור. קרן שפוגעת במרחק אפסי עוברת הלאה. שום אבן לא זזה
+    new={}
+    for o in bpy.data.objects:
+        if o.type!='MESH' or not o.name.startswith('g-'):continue
+        for sl in o.material_slots:
+            a=sl.material
+            if not a or not a.use_nodes:continue
+            if a.name not in new:
+                c=a.copy();N,L,n,m,*_=G(c.node_tree);out=[x for x in N if x.type=='OUTPUT_MATERIAL'][0];l=n('ShaderNodeLightPath');mx=n('ShaderNodeMixShader')
+                L.new(m('MULTIPLY',m('LESS_THAN',l.outputs['Ray Length'],.0015),m('SUBTRACT',1,l.outputs['Is Camera Ray'])),mx.inputs[0]);L.new(out.inputs[0].links[0].from_socket,mx.inputs[1]);L.new(n('ShaderNodeBsdfTransparent').outputs[0],mx.inputs[2]);L.new(mx.outputs[0],out.inputs[0]);new[a.name]=c
+            sl.link='OBJECT';sl.material=new[a.name]
+    bpy.context.scene.cycles.transparent_max_bounces=64
 def steps_material():
     # חמש עשרה המעלות: עותק של חומר האבן, שבו כל מעלה היא שורת אבנים משלה סביב ציר השער. לפני כן שורות הכותל (2.25 אמה) חצו כמה מעלות
     mt=bpy.data.materials['limestone_ashlar'].copy();mt.name='maalot15_even'
@@ -199,16 +254,17 @@ def steps_material():
         for l in list(old.outputs[0].links):
             if l.to_node.name.startswith('v127'):L.new(mix,l.to_socket)
         old.name=name+'_kotel';mx.name=name
+    L.new(N['v127_col'].outputs[0],N['v127_cell'].inputs[0]);L.new(k,N['v127_cell'].inputs[2])   # גוון אחד לכל אבן: קודם הגוון התחלף באמצע אבן במקום שהקשת פונה 45 מעלות
     return mt,m('MULTIPLY',m('MINIMUM',fz,t),m('SUBTRACT',1,land)),(dx,dy)
 def steps_edge(mt,e,d):
-    # קצה מעוגל ושחוק מעט: אור בלבד, בלי שינוי צורה
-    N,L,n,m,noise,rng,bump,vs=G(mt.node_tree);b=N['Principled BSDF'];w=rng(m('ADD',e,m('MULTIPLY',m('SUBTRACT',noise(n('ShaderNodeNewGeometry').outputs['Position'],3,4),.5),.08)),.90,1,0,1,True)
+    # קצה חד שתופס קו אור דק, בלי שחיקה ובלי שינוי צורה
+    N,L,n,m,noise,rng,bump,vs=G(mt.node_tree);b=N['Principled BSDF'];w=rng(e,.955,.99,0,1,True)
     c=n('ShaderNodeCombineXYZ');L.new(d[0],c.inputs[0]);L.new(d[1],c.inputs[1]);nr=n('ShaderNodeVectorMath','NORMALIZE');L.new(c.outputs[0],nr.inputs[0])
     up=n('ShaderNodeVectorMath','ADD');L.new(nr.outputs[0],up.inputs[0]);up.inputs[1].default_value=(0,0,1)
     sc=n('ShaderNodeVectorMath','SCALE');L.new(up.outputs[0],sc.inputs[0]);L.new(m('MULTIPLY',w,.7),sc.inputs['Scale'])
     ad=n('ShaderNodeVectorMath','ADD');L.new(b.inputs['Normal'].links[0].from_socket,ad.inputs[0]);L.new(sc.outputs[0],ad.inputs[1]);no=n('ShaderNodeVectorMath','NORMALIZE');L.new(ad.outputs[0],no.inputs[0]);L.new(no.outputs[0],b.inputs['Normal'])
-    s=n('ShaderNodeVectorMath','SCALE');L.new(b.inputs['Base Color'].links[0].from_socket,s.inputs[0]);L.new(rng(w,0,1,1,1.12),s.inputs['Scale']);L.new(s.outputs[0],b.inputs['Base Color'])
-TILES=[(70,195),(210,195),(640,195),(290,408),(545,408),(70,625),(295,625),(525,625)]
+    s=n('ShaderNodeVectorMath','SCALE');L.new(b.inputs['Base Color'].links[0].from_socket,s.inputs[0]);L.new(rng(w,0,1,1,1.05),s.inputs['Scale']);L.new(s.outputs[0],b.inputs['Base Color'])
+TILES=[(30,3),(110,3),(320,3),(395,3),(425,195),(290,415),(340,415),(60,200)]   # רק חלקים נקיים מסדקים
 def one_slab():
     # תמונת השיש מכילה חריצי ריצוף. כל אבן במודל מקבלת פנים של לוח אחד מתוכה, כמו v144-v148 בכותלי הגזית
     for name,p in (('limestone_ashlar','v127'),('maalot15_even','v127'),('limestone_warm','v126'),('har_ritzpa_v122','v122')):
@@ -219,10 +275,10 @@ def one_slab():
         for i,(x,y) in enumerate(TILES):
             e=r.color_ramp.elements[i] if i<2 else r.color_ramp.elements.new(i/len(TILES))
             e.position=i/len(TILES)
-        for e,(x,y) in zip(r.color_ramp.elements,TILES):e.color=(x/900,1-(y+198)/900,0,1)
+        for e,(x,y) in zip(r.color_ramp.elements,TILES):e.color=(x/900,1-(y+178)/900,0,1)
         L.new(sc.outputs[0],r.inputs[0]);o=n('ShaderNodeSeparateColor');L.new(r.outputs[0],o.inputs[0])
         f=m('GREATER_THAN',sc.outputs[1],.5);u=m('ABSOLUTE',m('SUBTRACT',f,u))
-        c=n('ShaderNodeCombineXYZ');L.new(m('MULTIPLY_ADD',u,.22,o.outputs[0]),c.inputs[0]);L.new(m('MULTIPLY_ADD',v,.22,o.outputs[1]),c.inputs[1])
+        c=n('ShaderNodeCombineXYZ');L.new(m('MULTIPLY_ADD',u,.196,o.outputs[0]),c.inputs[0]);L.new(m('MULTIPLY_ADD',v,.196,o.outputs[1]),c.inputs[1])
         for t in N:
             if t.type=='TEX_IMAGE' and t.image and 'marble_01' in t.image.name:t.projection='FLAT';L.new(c.outputs[0],t.inputs[0])
 def azara_floor():
@@ -237,36 +293,64 @@ def azara_floor():
     for l in list(N['Image Texture.001'].outputs[0].links):L.new(r,l.to_socket)
     L.new(bump(noise(pos,5,7,.7),.008,b.inputs['Normal'].links[0].from_socket),b.inputs['Normal'])
 def close_up():
-    one_slab();azara_floor();smoke_soft();bpy.context.scene.cycles.max_bounces=8;bpy.context.scene.cycles.diffuse_bounces=6
+    one_slab();azara_floor();cedar();aba();stairs_dark();blue_sky();smoke_soft();bpy.context.scene.cycles.max_bounces=8;bpy.context.scene.cycles.diffuse_bounces=6
     A=bpy.data.materials['altar_lime_plaster'].node_tree.nodes   # סיד: טיח ביד, קצת יותר חי מקרוב
     A['v102_sid_trowel_bump'].inputs['Strength'].default_value=.3;A['v102_sid_mid_r'].inputs['To Min'].default_value=.87;A['v102_sid_big_r'].inputs['To Min'].default_value=.80
     N=bpy.data.materials['corinthian_bronze'].node_tree.nodes
     N['v93_low'].inputs['To Max'].default_value=.12;N['v93_patina_spots'].inputs['To Max'].default_value=.05
 
-NEAR=dict(big=.075,tilt=.028,colA=(.95,.55,.13,1),colB=(1,.62,.18,1),jd=.6,ao=.97,gr=.018,jb=.02,j0=.006,j1=.026)
+NEAR=dict(touch=1,v0=.92,v1=1.06,jw=.012,big=.075,tilt=.028,colA=(.95,.55,.13,1),colB=(1,.62,.18,1),jd=.6,ao=.97,gr=.018,jb=.02,j0=.006,j1=.026)
 def sm(t):return t*t*(3-2*t)
 def fl(x):return 6+7.5*min(1,max(0,(-15.8-x)/7.6))
-X=np.linspace(-6.5,-30,2351);EYE=np.array([sum(fl(x+d*.12) for d in range(-7,8))/15 for x in X])+3.2
-ARC=np.concatenate([[0],np.cumsum(np.hypot(np.diff(X),np.diff([fl(x) for x in X])))]);ARC/=ARC[-1]
-def path(t):
-    # מהירות הליכה קבועה לאורך הדרך, ולכן איטית יותר על המעלות; גובה עין 3.2 אמות
-    e=.12;u=(t*t/(2*e) if t<=e else 1-e-(1-t)**2/(2*e) if t>=1-e else t-e/2)/(1-e)
-    x=float(np.interp(u,ARC,X));return x,45.0,float(np.interp(-x,-X,EYE))
+AIR,WALK=7.5,13.5          # שניות: מעוף מעל עזרת הנשים, ואחריו הליכה
+X=np.linspace(-2,-30,2801);EYE=np.array([sum(fl(x+d*.12) for d in range(-7,8))/15 for x in X])+3.2
+ARC=np.concatenate([[0],np.cumsum(np.hypot(np.diff(X),np.diff([fl(x) for x in X])))]);LEN=ARC[-1]
+END=2.0;V=LEN/(WALK-END/2)   # קצב הליכה קבוע באמות לשנייה, ועצירה רכה בסוף
+def path(sec):
+    if sec<AIR:              # עקומה חלקה שמסתיימת בדיוק בקצב ההליכה
+        u=sec/AIR;h=(2*u**3-3*u**2+1,u**3-2*u**2+u,-2*u**3+3*u**2,u**3-u**2)
+        P0,P1,V0,V1=np.array([100,8,36.]),np.array([-2,45,9.2]),np.array([-5,1,0.])*AIR,np.array([-V,0,0])*AIR
+        return tuple(h[0]*P0+h[1]*V0+h[2]*P1+h[3]*V1)
+    q=sec-AIR;l=V*q if q<=WALK-END else LEN-V*(WALK-q)**2/(2*END)
+    x=float(np.interp(l,ARC,X));w=min(1,q/1.5)*min(1,(WALK-q)/1.5)   # תנועת גוף עדינה של הולך: כסנטימטר וחצי
+    return x,45+.02*w*math.sin(math.pi*1.8*q),float(np.interp(-x,-X,EYE))+.03*w*math.sin(2*math.pi*1.8*q)
 def setcam(cam,t):
-    # מצלמה מאוזנת עם הזזת עדשה כלפי מעלה, כדי שקירות ישרים ייראו ישרים
-    cam.location=path(t);cam.rotation_euler=Vector((-1,0,0)).to_track_quat('-Z','Y').to_euler();cam.data.angle=math.radians(78);cam.data.shift_y=.15+.025*sm(t)
+    # מצלמה מאוזנת עם הזזת עדשה, כדי שקירות ישרים ייראו ישרים. המבט אל השער, ובסוף ישר מערבה
+    sec=t*(AIR+WALK);x,y,z=path(sec);k=sm(min(1,sec/AIR));cam.location=(x,y,z)
+    d=Vector((-28-x,(45-y),0)) if sec<AIR else Vector((-1,0,0));cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
+    f=math.radians(44+34*k);cam.data.angle=f;zt=27+(16.2-27)*k
+    end=.165+.03*sm(max(0,min(1,(sec-AIR)/WALK)));cam.data.shift_y=(zt-z)/d.length/(2*math.tan(f/2)) if sec<AIR else end
+def phone(a):
+    # גימור כמו בצילום טלפון: הרמת צללים, ניגוד עדין, צבע חי מעט וחידוד דק
+    a=lut()[a];im=Image.fromarray(a);from PIL import ImageFilter
+    f=np.asarray(im).astype(np.float32)/255;f=f+.10*(f-.5)*4*f*(1-f)*1.6
+    g=f.mean(2,keepdims=True);sat=f.max(2,keepdims=True)-f.min(2,keepdims=True);f=g+(f-g)*(1.10+.12*(1-sat))
+    # סנוור עדין סביב הזהב הבוהק בלבד. אין טשטוש: התמונה עצמה נשארת חדה
+    hot=(np.clip((f[...,0]-.90)/.10,0,1)*(np.clip((f[...,0]-f[...,2]-.10)/.15,0,1)))[...,None]*f;h=Image.fromarray((hot.clip(0,1)*255).astype('uint8'));W,H=h.size;h=h.resize((max(1,W//8),max(1,H//8)));g=sum(np.asarray(h.filter(ImageFilter.GaussianBlur(W/8*r)).resize((W,H),3)).astype(np.float32)/255*k for r,k in((.004,.10),(.02,.10)));f=1-(1-f.clip(0,1))*(1-g)
+    return Image.fromarray((f.clip(0,1)*255+.5).astype('uint8')).filter(ImageFilter.UnsharpMask(1.2,60,2))
 def lut():   # העין מסתגלת לצל: הרמה עדינה של הכהים בלבד
     x=np.arange(256)/255;y=x+1.3*x*(1-x)**5;return (np.clip(y,0,1)*255).round().astype('uint8')
 
-FRAMES=288
+SHOTS={  # עומדות: מיקום, יעד אופקי, זווית עדשה, הזזת עדשה
+ 'bayit':((130,-150,95),(-95,38),52,-.105),'shaar':((8,37,9.2),(-28,46),74,.2),'maalot':((-5,37,9.2),(-28,46),56,.02),'pnim':((-23.4,45,16.7),(-125,45),66,.27)}
+def shot(cam,k):
+    a,t,f,sh=SHOTS[k];cam.location=a;cam.rotation_euler=Vector((t[0]-a[0],t[1]-a[1],0)).to_track_quat('-Z','Y').to_euler();cam.data.angle=math.radians(f);cam.data.shift_y=sh
+FRAMES=504
 def frame(sc,cam,i,out,w,h,s):
     t=i/(FRAMES-1);setcam(cam,t);smoke_time(i/24);sc.cycles.seed=7+i
     p=f'{out}/{i:04d}.png';render(sc,p,w,h,s)
-    Image.fromarray(lut()[np.asarray(Image.open(p).convert('RGB'))]).save(f'{out}/{i:04d}.jpg',quality=97,subsampling=0);os.remove(p)
+    phone(np.asarray(Image.open(p).convert('RGB'))).save(f'{out}/{i:04d}.jpg',quality=97,subsampling=0);os.remove(p)
+def strip(sc,cam,name,i,n,w,h,s,out):
+    # תמונה עומדת בפסים אופקיים, עם חפיפה של 32 שורות לתפירה
+    shot(cam,name);smoke_time(5);p=f'{out}/{name}_{i:02d}.png';render(sc,p,w,h,s,(0,1,max(0,i/n-32/h),min(1,(i+1)/n+32/h)))
+    Image.open(p).convert('RGB').save(p[:-3]+'jpg',quality=98,subsampling=0);os.remove(p)
 if __name__=='__main__':
     w,h,s,step,shard,shards=map(int,sys.argv[1:7]);out=sys.argv[7];os.makedirs(out,exist_ok=True)
     todo=list(range(0,FRAMES,step))[shard::shards]
+    stills=os.environ.get('STILLS','').split()
     sc,cam=load();apply2(NEAR);close_up();sc.cycles.use_adaptive_sampling=False;sc.render.use_persistent_data=True
+    if stills:
+        n=shards//len(stills);t0=time.time();strip(sc,cam,stills[shard//n],shard%n,n,w,h,s,out);print('FRAME',shard,round(time.time()-t0),flush=True);todo=[]
     for i in todo:
         if os.path.exists(f'{out}/{i:04d}.jpg'):continue
         t0=time.time();frame(sc,cam,i,out,w,h,s);print('FRAME',i,round(time.time()-t0),flush=True)
