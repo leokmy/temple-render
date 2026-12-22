@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V193_karkov_tzafon_ulam.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 137.4,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 28.8,
+  "levels": 51,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]

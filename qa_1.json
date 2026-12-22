@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V193b_karkov_darom_ulam.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 171.4,
+  "clipped": 0.0,
+  "crushed": 0.01,
+  "std": 36.3,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
