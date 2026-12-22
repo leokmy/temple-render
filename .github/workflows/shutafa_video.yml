@@ -37,7 +37,7 @@ jobs:
       - name: רינדור
         run: |
           . shots/shutafa_video.env
-          export STILLS; WORK=work python3 tools/shutafa_video_nikanor.py $W $H $S $STEP ${{ matrix.shard }} $SHARDS work/vid 2>&1 | grep -E '^FRAME|Error|line'
+          export STILLS; WORK=work python3 tools/${SCRIPT:-shutafa_video_nikanor.py} $W $H $S $STEP ${{ matrix.shard }} $SHARDS work/vid 2>&1 | grep -E '^FRAME|Error|line'
           ls work/vid/*.jpg
       - uses: actions/upload-artifact@v4
         if: always()
