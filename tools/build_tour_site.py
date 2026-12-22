@@ -41,6 +41,8 @@ def main():
     st, miss = [], []
     for s in d['stations']:
         e = {k: s.get(k) for k in ('id', 'title', 'note', 'sources', 'status', 'model', 'loc', 'target', 'yaw_deg', 'eye_height', 'time', 'pitch0')}
+        # ענן 22.12.2026 23:35: מחלוקות ודעות – פרק מקופל בדף, כדי שהתיאור יתאר את מה שרואים
+        e['machlokot'] = [{k: m.get(k) for k in ('topic', 'model', 'text')} for m in s.get('machlokot', [])]
         e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
         # ענן 21.12.2026 03:35: גרסאות קודמות של התחנה (טקסט בלבד – גרסת הדגם והסיבה להחלפה; בלי התמונות הישנות)
         e['prev'] = [{k: x.get(k) for k in ('model', 'reason')} for x in s.get('superseded', []) if x.get('model')]
