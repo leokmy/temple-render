@@ -208,6 +208,8 @@ function show(i){
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   seenMark(s);
   try{location.hash=s.id}catch(e){}
+  // התחנה האחרונה נשמרת בדפדפן: בביקור הבא בלי תחנה בכתובת (בארטיפקט הכתובת אינה נשמרת) חוזרים אליה (ענן 22.12.2026 08:35)
+  try{localStorage.setItem('tour_last_v1',s.id)}catch(e){}
   // כותרת הלשונית לפי התחנה: בסימנייה, בהיסטוריה ובקישור משותף רואים לאיזו תחנה הוא מוביל (ענן 20.12.2026 07:34)
   document.title=s.title+' · סיור בבית המקדש השני';
   // קורא מסך: תיאור הפנורמה לפי התחנה, ולא רק "פנורמה" (ענן 21.12.2026 05:35)
@@ -306,7 +308,8 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   {const j=$('jump');j.innerHTML=S.map((s,k)=>'<option value="'+k+'">'+esc(s.id.replace('TP','')+' · '+s.title+(s.img?'':' (בעבודה)'))+'</option>').join('');j.addEventListener('change',()=>{autoStop();show(+j.value)})}
   mapBuild();
   $('leg').textContent=ok+' מתוך '+S.length+' תחנות מוכנות · עודכן '+(d.generated||'')+' · כל תחנה עוברת בדיקה בעין מול המקורות לפני שהיא נכנסת.';{const sp=document.createElement('span');sp.id='seenN';$('leg').appendChild(sp)}seenDraw();
-  const h=location.hash.slice(1),k=S.findIndex(s=>s.id===h);show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
+  const h=location.hash.slice(1);let k=S.findIndex(s=>s.id===h);if(!h){let l='';try{l=localStorage.getItem('tour_last_v1')||''}catch(e){}k=S.findIndex(s=>s.id===l&&s.img)}
+  show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
   // כפתורי "אחורה" ו"קדימה" בדפדפן: חוזרים בין התחנות שבוקרו (כל תחנה כותבת את שמה בכתובת)
   addEventListener('hashchange',()=>{const j=S.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur){autoStop();show(j)}});
 }).catch(()=>{$('wait').textContent='שגיאה בטעינת התחנות'});
