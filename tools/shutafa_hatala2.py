@@ -42,6 +42,8 @@ def init():
         q=dict(X=X,I=I,e=e,P=P,S=lin(Image.open(c['still']).convert('RGB')),M=lin(Image.open(c['model']).convert('RGB')),c=c);prep(q,c);K[c['name']]=q
         if c.get('bg'):bgprep(q)
 TALE=idx('tale_tamid')
+AZ=[];LOW=idx('bayit__','ezratKohanim__','mitbach__')
+CONT=[(GOLD,1)]+[([k],0) for k in idx('mizbeach','bayit__','ulam__m_ffffff','duchan','azara__','sikra','chut','kevesh')]
 STONE=[k+1 for k,n in enumerate(NM) if n.startswith(('maalot15__','nikanor__','azara__m_ffffff','en__','har__','hbwall','metzoraim','chel_','chel__'))]
 def prep(q,c):
     for grp,off,st,r in ((STONE,CFG['stone'],.8,45),(idx('bayit__','heichalDoor__','ulam__m_ffffff'),c.get('shayish',[.24,.18,.0]),.9,30),(idx('mizbeach'),[-.04,-.06,-.07],.9,45),(idx('duchan'),[.05,.03,0],.9,30),([k for k in idx('malterah_') if 'nadbach' not in NM[k-1]],[-.15,-.32,-.45],.9,12)):   # אותו גוון בכל התמונות, ביחס לאור של המודל
@@ -97,16 +99,26 @@ def frame(a):
             c=(box((ok&door).astype(np.float32),12)*(ok&door))[...,None];D=D+c*bil(q['D'],u*q['D'].shape[1],v*q['D'].shape[0])
         ok&=~door&(lr>-1.5);l=np.clip(np.log((B+.004)/(m+.004)),-.8,.8);lm=l.mean(-1,keepdims=True);l=np.where(np.isin(I,GOLD)[...,None],lm*.5,lm*.6+l*.4);s=s*np.exp(qblur(l,ok&(sa[...,0]<.02),q['c'].get('r',9)))
         f0=(box(ok.astype(np.float32),2)*ok)[...,None]
-        if i>236 and nm in('far','h96','w132','w160'):f0=np.where(np.isin(I,GOLD)[...,None],f0*(1-ss(236,248,i)),f0)   # בסוף: הקיר הזהוב רק מן התמונות הקרובות
+        if i>236 and nm in('far','h96','w132','w160'):f0=np.where(np.isin(I,GOLD+LOW)[...,None]&(np.isin(I,GOLD)|(X[...,2]<30))[...,None],f0*(1-ss(236,248,i)),f0)   # בסוף: הקיר הזהוב רק מן התמונות הקרובות
         cv=np.maximum(cv,f0);ww=f0*wt[...,None];num=num+ww*s;den=den+ww
     S=num/np.maximum(den,1e-9);RR=np.clip(np.log((S+.004)/(B+.004)),-.9,.9);wR=(np.asarray(cv)[...,0]>.05).astype(np.float32)*(~door)*(~bg);gd=np.isin(I,GOLD)
     R=np.where(gd[...,None],qfill(RR,wR*gd),qfill(RR,wR*(~gd))) if gd.any() and (~gd).any() else qfill(RR,wR);R=np.where(door[...,None],D,R)
-    a=np.clip(cv*2-1,0,1);O=S*a+(1-a)*B*np.exp(R)
+    FB=B*np.exp(R)
+    if i>=240:   # מעבר לשולי התמונה האחרונה: ממשיכים את גוון השכן, כל עצם לעצמו
+        z=ss(240,252,i);good=(np.asarray(cv)[...,0]>.6);lB=np.log(B+.004);lS=np.log(S+.004)
+        for nm_ in CONT:
+            ob=np.isin(I,nm_[0])
+            hole=ob&(np.asarray(cv)[...,0]<.999)
+            if not hole.any() or (ob&good).sum()<400:continue
+            if nm_[1]:lY=lB.mean(-1,keepdims=True);new=np.exp(.6*(lY-qblur(lY,ob,6))+qfill(lS,good&ob))
+            else:new=B*np.exp(qfill(np.clip(lS-lB,-.9,.9),good&ob))
+            FB=np.where(hole[...,None],FB*(1-z)+new*z,FB)
+    a=np.clip(cv*2-1,0,1);O=S*a+(1-a)*FB
     if bg.any():
         cl=(bg&(I==0)&(box(sa[...,0],6)<.004)).astype(np.float32);n_,d_=blur(B,cl,14);Bs=np.where(((cl>0)|(I!=0))[...,None],B,n_/np.maximum(d_,1e-4));f=(~bg).astype(np.float32);x_,y_=O*f[...,None],f[...,None];x_=box(x_,2);y_=box(y_,2);O=np.where(bg[...,None],x_/np.maximum(y_,1e-4),O);q=next(q for q in K.values() if 'F' in q);k=box(f,1)[...,None];k=np.clip((k-.5)*1.5+.5,0,1);O=O*k+(1-k)*background(q,Bs,P)
     tl=np.isin(I,TALE)   # הטלה שבטבעות: לא מציגים דמויות
     if tl.any():
-        m_=(box(tl.astype(np.float32),2)>0);n_,d_=blur(O,(~m_).astype(np.float32),4);O=np.where(m_[...,None],n_/np.maximum(d_,1e-4),O)
+        m_=(box(tl.astype(np.float32),2)>0);n_,d_=blur(O,(~m_&np.isin(I,idx('bayit__','ulam__m_ffffff')+AZ)).astype(np.float32),16);O=np.where(m_[...,None],n_/np.maximum(d_,1e-4),O)
     O=over(O,sm,sa);O=O;Image.fromarray(enc(O)).save(f'{out}/{i:04d}.png');return i,float((np.asarray(cv)>0).mean())
 if __name__=='__main__':
     out=sys.argv[2];a=sys.argv[3];fr=list(range(*map(int,a.split(':')))) if ':' in a else [int(x) for x in a.split(',')];os.makedirs(out,exist_ok=True)
