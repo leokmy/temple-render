@@ -153,13 +153,14 @@ function frame(){
 // קישור לכל מקור בספריא: משנה (פרק,משנה), בבלי (דף,עמוד) ורמב"ם הלכות בית הבחירה (פרק,הלכה). "א,ג" בלי שם – הספר של המקור הקודם.
 const GV={'א':1,'ב':2,'ג':3,'ד':4,'ה':5,'ו':6,'ז':7,'ח':8,'ט':9,'י':10,'כ':20,'ל':30,'מ':40,'נ':50,'ס':60,'ע':70,'פ':80,'צ':90,'ק':100};
 const gem=t=>[...t].reduce((a,c)=>a+(GV[c]||0),0);
-const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'מנחות':['Mishnah_Menachot',13,'Menachot'],'שבת':['Mishnah_Shabbat',24,'Shabbat'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8],'שמות':['Exodus',40],'אבות':['Pirkei_Avot',6],'רמב"ם מקואות':['Mishneh_Torah,_Immersion_Pools',11],'רמב"ם ביאת המקדש':['Mishneh_Torah,_Admission_into_the_Sanctuary',9]};
+const BK={'מידות':['Mishnah_Middot',5],'תמיד':['Mishnah_Tamid',7],'פרה':['Mishnah_Parah',12],'ערכין':['Mishnah_Arakhin',9],'סוכה':['Mishnah_Sukkah',5,'Sukkah'],'יומא':['Mishnah_Yoma',8,'Yoma'],'מנחות':['Mishnah_Menachot',13,'Menachot'],'שבת':['Mishnah_Shabbat',24,'Shabbat'],'רמב"ם בית הבחירה':['Mishneh_Torah,_The_Chosen_Temple',8],'רמב"ם עבודה זרה':['Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations',12],'שמות':['Exodus',40],'אבות':['Pirkei_Avot',6],'רמב"ם מקואות':['Mishneh_Torah,_Immersion_Pools',11],'רמב"ם ביאת המקדש':['Mishneh_Torah,_Admission_into_the_Sanctuary',9]};
 // ענן 21.12.2026: גם משנה שבת (שבת א,יא – מדורת בית המוקד) מקושרת לספריא
 // "פירוש המשניות לרמב"ם מידות א,ו; תמיד ג,ג" – כל קטע אחרי ';' מקושר לחוד, ופירוש המשניות נמשך לקטעים שאחריו
 // ענן 22.12.2026 22:35: גם פירושי המשנה – ברטנורא, תוספות יום טוב, ו"רמב"ם פירוש המשניות" – מקושרים לפירוש עצמו בספריא, ולא למשנה בלבד
+// ענן 23.12.2026 04:34: גם "רמב"ם עבודה זרה" (וראב"ד עליו) – Foreign_Worship_and_Customs_of_the_Nations
 // ענן 23.12.2026 02:35: גם נושאי הכלים על הרמב"ם (כסף משנה, ראב"ד, מהר"י קורקוס), רש"י על הבבלי, "משנה יומא", ורמב"ם ביאת המקדש
 const CM=[[/^\s*(?:פירוש המשניות לרמב"ם|רמב"ם פירוש המשניות)\s+/,'Rambam_on_Mishnah_'],[/^\s*ברטנורא\s+/,'Bartenura_on_Mishnah_'],[/^\s*תוספות יום טוב\s+/,'Tosafot_Yom_Tov_on_Mishnah_'],
-  [/^\s*כסף משנה\s+/,'Kessef_Mishneh_on_','r'],[/^\s*(?:השגות הראב"ד|ראב"ד)\s+/,'Hasagot_HaRaavad_on_','r'],[/^\s*מהר"י קורקוס\s+/,'Commentary_of_Mahari_Kurkus_and_Radbaz_on_','r'],[/^\s*רש"י\s+/,'Rashi_on_','b']];
+  [/^\s*כסף משנה\s+/,'Kessef_Mishneh_on_','r'],[/^\s*(?:השגות הראב"ד|ראב"ד)\s+/,'Hasagot_HaRaavad_on_','r'],[/^\s*(?:מהר"י קורקוס|רדב"ז)\s+/,'Commentary_of_Mahari_Kurkus_and_Radbaz_on_','r'],[/^\s*רש"י\s+/,'Rashi_on_','b']];
 function cmUrl(c,seg,bk){if(!c)return srcUrl(seg,bk);
   if(c[2]==='r'){const r=srcUrl(/^\s*רמב"ם/.test(seg)?seg:'רמב"ם '+seg,bk);return{u:r.u.includes('sefaria.org/Mishneh_Torah,_')?r.u.replace('sefaria.org/','sefaria.org/'+c[1]):'',bk:r.bk}}
   const r=srcUrl(seg,bk);
@@ -169,7 +170,7 @@ function srcLinks(x,bk){const c=CM.find(([re])=>re.test(x));const pre=c?x.match(
   for(const seg of (c?x.replace(c[0],''):x).split(/;\s*/)){const r=cmUrl(c,seg,bk);bk=r.bk;const u=r.u;
     out.push(u?'<a href="'+u+'" target="_blank" rel="noopener" title="פתיחת המקור בספריא">'+esc(seg)+'</a>':esc(seg))}
   if(c)out[0]=esc(pre)+' '+out[0];return{h:out.join('; '),bk}}
-function srcUrl(x,prev){x=x.replace(/^\s*משנה\s+(?=[א-ת])/,'');const m=x.match(/^\s*((?:רמב"ם בית הבחירה|רמב"ם מקואות|רמב"ם ביאת המקדש|מידות|תמיד|פרה|ערכין|סוכה|יומא|מנחות|שבת|שמות|אבות)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
+function srcUrl(x,prev){x=x.replace(/^\s*משנה\s+(?=[א-ת])/,'');const m=x.match(/^\s*((?:רמב"ם בית הבחירה|רמב"ם עבודה זרה|רמב"ם מקואות|רמב"ם ביאת המקדש|מידות|תמיד|פרה|ערכין|סוכה|יומא|מנחות|שבת|שמות|אבות)\s+)?([א-ת]{1,3}),([א-ת]{1,3})/);
   if(!m)return{u:'',bk:prev};const bk=m[1]?m[1].trim():prev,b=BK[bk];if(!b)return{u:'',bk};
   const a=gem(m[2]),c=gem(m[3]);let path;
   if(b[2]&&a>b[1]&&(m[3]==='א'||m[3]==='ב'))return{u:'https://www.sefaria.org/'+b[2]+'.'+a+(m[3]==='א'?'a':'b')+'?lang=he',bk:prev}; // בבלי – לא קובע ספר למקור שאחריו
