@@ -339,7 +339,7 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   document.querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k)));
   document.querySelectorAll('.st').forEach(b=>{const m=document.createElement('b');m.className='seen';m.textContent='✓ ביקרתם';m.hidden=true;b.appendChild(m)});
   // קפיצה ישירה לתחנה לפי שמה, בלי לגלול ברצועה (נוח בטלפון)
-  {const j=$('jump');j.innerHTML=S.map((s,k)=>'<option value="'+k+'">'+esc(s.id.replace('TP','')+' · '+s.title+(s.img?'':' (בעבודה)')+((s.machlokot||[]).length?' ⚖':''))+'</option>').join('');j.addEventListener('change',()=>{autoStop();show(+j.value)})}
+  {const j=$('jump');j.innerHTML=S.map((s,k)=>'<option value="'+k+'">'+esc(s.id.replace('TP','')+' · '+s.title+(s.img?'':' (בעבודה)')+((s.machlokot||[]).length?' ⚖':'')+(s.img&&MODEL_NOW&&s.model===MODEL_NOW?' ✓':''))+'</option>').join('');j.title='⚖ – יש בתחנה מחלוקות · ✓ – רונדרה על הדגם העדכני'+(MODEL_NOW?' '+MODEL_NOW:'');/* ענן 23.12.2026 23:34: סימון ✓ ברשימת הקפיצה לתחנות שעל הדגם העדכני */j.addEventListener('change',()=>{autoStop();show(+j.value)})}
   mapBuild();
   $('leg').textContent=ok+' מתוך '+S.length+' תחנות מוכנות'+(MODEL_NOW?' ('+S.filter(s=>s.img&&s.model===MODEL_NOW).length+' על הדגם העדכני '+MODEL_NOW+')':'')/* ענן 23.12.2026 21:34: כמה תחנות כבר רונדרו על הדגם הנוכחי */+' · עודכן '+(d.generated||'')+' · כל תחנה עוברת בדיקה בעין מול המקורות לפני שהיא נכנסת.';{const sp=document.createElement('span');sp.id='seenN';$('leg').appendChild(sp)}seenDraw();
   /* ענן 23.12.2026 22:35: "עודכנו לאחרונה" – שלוש התחנות שרונדרו על הגרסאות החדשות ביותר, בלחיצה אחת */
