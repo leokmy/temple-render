@@ -1,0 +1,169 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP05i_rosh_hakevesh",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -71.0,
+   19.0,
+   28.0
+  ],
+  "target": [
+   -71.0,
+   45.0,
+   24.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v211",
+  "station": "rosh_hamizbeach",
+  "note": "ענן (סבב 23.12 23:34): רענון של TP05h (v149) על v211 באותו מקום, כיוון ושמש. מאז v149 השתנו במראה בלבד חומרים בעזרה (בהם זהב החזית, שולי המעלות ודלתות ניקנור, v150–v211). measure_guard 451/451. מקורות התחנה ללא שינוי.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ },
+ {
+  "name": "TP13i_mekom_hakiyor",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -90.0,
+   -6.0,
+   19.2
+  ],
+  "target": [
+   -100.0,
+   11.0,
+   18.5
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v211",
+  "station": "kiyor",
+  "note": "ענן (סבב 23.12 23:34): רענון של TP13h (v149) על v211 באותו מקום, כיוון ושמש. מאז v149 השתנו במראה בלבד חומרים בעזרה (בהם זהב החזית, שולי המעלות ודלתות ניקנור, v150–v211). measure_guard 451/451. מקורות התחנה ללא שינוי.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "part__m_f4f1ea",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ },
+ {
+  "name": "TP08f_beit_hamitbachayim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -70.0,
+   96.0,
+   19.2
+  ],
+  "target": [
+   -70.0,
+   60.0,
+   16.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v211",
+  "station": "beit_hamitbachayim",
+  "note": "ענן (סבב 23.12 23:34): רענון של TP08e (v149) על v211 באותו מקום, כיוון ושמש. מאז v149 השתנו במראה בלבד חומרים בעזרה (בהם זהב החזית, שולי המעלות ודלתות ניקנור, v150–v211). measure_guard 451/451. מקורות התחנה ללא שינוי.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ },
+ {
+  "name": "TP21i_gag_lishkat_hamadichin",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -46.0,
+   -19.0,
+   35.7
+  ],
+  "target": [
+   -85.0,
+   40.0,
+   24.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v211",
+  "station": "beit_haparva",
+  "note": "ענן (סבב 23.12 23:34): רענון של TP21h (v149) על v211 באותו מקום, כיוון ושמש. מאז v149 השתנו במראה בלבד חומרים בעזרה (בהם זהב החזית, שולי המעלות ודלתות ניקנור, v150–v211). measure_guard 451/451. מקורות התחנה ללא שינוי.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "part__m_f4f1ea",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  }
+ }
+]
