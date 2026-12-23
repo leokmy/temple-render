@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "24.12.2026 00:55 (ענן)",
+ "generated": "24.12.2026 02:15 (ענן)",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -416,7 +416,7 @@
   {
    "id": "TP17",
    "station": "chulda",
-   "shot": "TP17i_shaarei_chulda",
+   "shot": "TP17j_shaarei_chulda",
    "title": "שערי חולדה – דרום הר הבית",
    "loc": [
     -10.0,
@@ -438,8 +438,8 @@
     "רמב\"ם בית הבחירה ה,ט"
    ],
    "status": "passed",
-   "file": "pano_TP17i_shaarei_chulda_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP17j_shaarei_chulda_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP16",
@@ -504,6 +504,12 @@
      "file": "pano_TP17g_shaarei_chulda_v124.jpg",
      "model": "v124",
      "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
+    },
+    {
+     "shot": "TP17i_shaarei_chulda",
+     "file": "pano_TP17i_shaarei_chulda_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -511,7 +517,7 @@
   {
    "id": "TP16",
    "station": "soreg",
-   "shot": "TP16j_soreg_vehachel",
+   "shot": "TP16k_soreg_vehachel",
    "title": "הסורג והחיל מול שער המים",
    "loc": [
     -65.0,
@@ -544,8 +550,8 @@
     "פירוש המשניות לרמב\"ם מידות א,ה"
    ],
    "status": "passed",
-   "file": "pano_TP16j_soreg_vehachel_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP16k_soreg_vehachel_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP06",
@@ -651,6 +657,12 @@
      "file": "pano_TP16i_soreg_vehachel_v147.jpg",
      "model": "v147",
      "reason": "ענן 18.12 14:05: רענון על v149 באותו מקום, כיוון ושמש – סיתות דק בפני האבן (ממצא 51; ריצה 50288742678), עבר בעין"
+    },
+    {
+     "shot": "TP16j_soreg_vehachel",
+     "file": "pano_TP16j_soreg_vehachel_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר",
@@ -2295,7 +2307,7 @@
   {
    "id": "TP15",
    "station": "lishkat_hagazit",
-   "shot": "TP15h_lishkat_hagazit",
+   "shot": "TP15i_lishkat_hagazit",
    "title": "לשכת הגזית",
    "loc": [
     -100.0,
@@ -2319,8 +2331,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP15h_lishkat_hagazit_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP15i_lishkat_hagazit_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP08",
@@ -2418,6 +2430,12 @@
      "file": "pano_TP15g_lishkat_hagazit_v147.jpg",
      "model": "v147",
      "reason": "ענן 18.12 14:05: רענון על v149 באותו מקום, כיוון ושמש – סיתות דק בפני האבן (ממצא 51; ריצה 50288742678), עבר בעין"
+    },
+    {
+     "shot": "TP15h_lishkat_hagazit",
+     "file": "pano_TP15h_lishkat_hagazit_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר",
@@ -2442,7 +2460,7 @@
   {
    "id": "TP19",
    "station": "tzafon",
-   "shot": "TP19j_tzafon_har_habayit",
+   "shot": "TP19k_tzafon_har_habayit",
    "title": "צפון הר הבית – לשכת הגזית ושערי הצפון",
    "loc": [
     -95.0,
@@ -2467,8 +2485,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP19j_tzafon_har_habayit_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP19k_tzafon_har_habayit_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP15",
@@ -2569,6 +2587,12 @@
      "file": "pano_TP19i_tzafon_har_habayit_v147.jpg",
      "model": "v147",
      "reason": "ענן 18.12 14:05: רענון על v149 באותו מקום, כיוון ושמש – סיתות דק בפני האבן (ממצא 51; ריצה 50288742678), עבר בעין"
+    },
+    {
+     "shot": "TP19j_tzafon_har_habayit",
+     "file": "pano_TP19j_tzafon_har_habayit_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר",
