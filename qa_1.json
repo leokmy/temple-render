@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V207n_nikanor_N_mimaarav.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 148.2,
+  "clipped": 3.82,
+  "crushed": 0.0,
+  "std": 50.3,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שרופים 3.8%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
