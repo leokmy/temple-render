@@ -11,7 +11,7 @@
   {
    "id": "TP11",
    "station": "overview",
-   "shot": "TP11m_mabat_al",
+   "shot": "TP11n_mabat_al",
    "title": "מבט על – פתיחת הסיור",
    "loc": [
     140.0,
@@ -31,8 +31,8 @@
     "מידות ב,א"
    ],
    "status": "passed",
-   "file": "pano_TP11m_mabat_al_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP11n_mabat_al_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP01",
@@ -89,6 +89,12 @@
      "file": "pano_TP11k_mabat_al_v124.jpg",
      "model": "v124",
      "reason": "ענן 17.12 12:35: רענון על v131 באותו מקום, כיוון ושמש (ריצה 50034034092), עבר בעין"
+    },
+    {
+     "shot": "TP11m_mabat_al",
+     "file": "pano_TP11m_mabat_al_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -96,7 +102,7 @@
   {
    "id": "TP20",
    "station": "har_hazeitim",
-   "shot": "TP20o_har_hazeitim",
+   "shot": "TP20p_har_hazeitim",
    "title": "הר הזיתים – מבט אל שער שושן והבית",
    "loc": [
     1000.0,
@@ -118,8 +124,8 @@
     "פרה ג,ו"
    ],
    "status": "passed",
-   "file": "pano_TP20o_har_hazeitim_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP20p_har_hazeitim_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP01",
@@ -183,6 +189,12 @@
      "file": "pano_TP20m_har_hazeitim_v130.jpg",
      "model": "v130",
      "reason": "ענן 17.12 12:35: v131 – פחות פאות ליבה כהות בין האשכולות (ריצה 50034034092), עבר בעין"
+    },
+    {
+     "shot": "TP20o_har_hazeitim",
+     "file": "pano_TP20o_har_hazeitim_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -190,7 +202,7 @@
   {
    "id": "TP22",
    "station": "shaar_hamizrach",
-   "shot": "TP22e_shaar_hamizrach",
+   "shot": "TP22f_shaar_hamizrach",
    "title": "השער המזרחי – שער שושן",
    "loc": [
     205.0,
@@ -211,8 +223,8 @@
     "מידות ב,ד"
    ],
    "status": "passed",
-   "file": "pano_TP22e_shaar_hamizrach_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP22f_shaar_hamizrach_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP20",
@@ -278,6 +290,12 @@
      "file": "pano_TP22c_shaar_hamizrach_v126.jpg",
      "model": "v126",
      "reason": "ענן 17.12 06:35: רינדור על v127 באותו מקום, כיוון ושמש – גוון לכל אבן בחומר limestone_ashlar (כותל הר הבית, הסטיו, בתי השערים), תוף אחד בגוון אחד בעמודי הסטיו (ממצא 31; ריצה 49977811065), עבר בעין"
+    },
+    {
+     "shot": "TP22e_shaar_hamizrach",
+     "file": "pano_TP22e_shaar_hamizrach_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -285,7 +303,7 @@
   {
    "id": "TP01",
    "station": "har_habayit",
-   "shot": "TP01n_har_habayit_darom",
+   "shot": "TP01o_har_habayit_darom",
    "title": "הר הבית מדרום",
    "loc": [
     60.0,
@@ -307,8 +325,8 @@
     "רמב\"ם בית הבחירה א,ח"
    ],
    "status": "passed",
-   "file": "pano_TP01n_har_habayit_darom_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP01o_har_habayit_darom_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP11",
@@ -409,6 +427,12 @@
      "file": "pano_TP01m_har_habayit_darom_v147.jpg",
      "model": "v147",
      "reason": "ענן 18.12 14:05: רענון על v149 באותו מקום, כיוון ושמש – סיתות דק בפני האבן (ממצא 51; ריצה 50288742678), עבר בעין"
+    },
+    {
+     "shot": "TP01n_har_habayit_darom",
+     "file": "pano_TP01n_har_habayit_darom_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר"
@@ -841,7 +865,7 @@
   {
    "id": "TP18",
    "station": "gizuztra",
-   "shot": "TP18h_gizuztra",
+   "shot": "TP18i_gizuztra",
    "title": "הגזוזטרא בעזרת הנשים",
    "loc": [
     60.0,
@@ -872,8 +896,8 @@
     "רדב\"ז בית הבחירה א,ט"
    ],
    "status": "passed",
-   "file": "pano_TP18h_gizuztra_v149.jpg",
-   "model": "v149",
+   "file": "pano_TP18i_gizuztra_v211.jpg",
+   "model": "v211",
    "neighbours": [
     {
      "id": "TP02",
@@ -968,6 +992,12 @@
      "file": "pano_TP18g_gizuztra_v147.jpg",
      "model": "v147",
      "reason": "ענן 18.12 14:05: רענון על v149 באותו מקום, כיוון ושמש – סיתות דק בפני האבן (ממצא 51; ריצה 50288742678), עבר בעין"
+    },
+    {
+     "shot": "TP18h_gizuztra",
+     "file": "pano_TP18h_gizuztra_v149.jpg",
+     "model": "v149",
+     "reason": "ענן 24.12 01:34: רענון על v211 באותו מקום, כיוון ושמש"
     }
    ],
    "time": "כ-10:00 בבוקר",
