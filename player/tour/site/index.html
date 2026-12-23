@@ -80,6 +80,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 .srcn{font-weight:400;font-size:.85em;opacity:.75}#srccp{margin-top:6px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:10px;padding:4px 10px;font:600 13px Assistant,sans-serif;cursor:pointer;min-height:32px}#srccp:hover,#srccp:focus-visible{outline:2px solid #c9a227}#srccpm{margin-inline-start:8px;font-size:13px}
 /* ענן 22.12 04:35: מבט נקי (מקש H) – מסתיר את הכפתורים והכיתובים שעל הפנורמה */
 #view.nk>*:not(canvas):not(#wait):not(#nkx){display:none!important}#nkx{display:none;position:absolute;top:8px;inset-inline-start:8px;z-index:9;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;opacity:.6}#view.nk #nkx{display:block}
+.legend .rc{background:none;border:0;border-bottom:1px dotted currentColor;color:inherit;font:inherit;padding:0 1px;cursor:pointer}.legend .rc:hover,.legend .rc:focus-visible{color:#e8c66a}
 </style>
 </head>
 <body>
@@ -341,6 +342,8 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   {const j=$('jump');j.innerHTML=S.map((s,k)=>'<option value="'+k+'">'+esc(s.id.replace('TP','')+' · '+s.title+(s.img?'':' (בעבודה)')+((s.machlokot||[]).length?' ⚖':''))+'</option>').join('');j.addEventListener('change',()=>{autoStop();show(+j.value)})}
   mapBuild();
   $('leg').textContent=ok+' מתוך '+S.length+' תחנות מוכנות'+(MODEL_NOW?' ('+S.filter(s=>s.img&&s.model===MODEL_NOW).length+' על הדגם העדכני '+MODEL_NOW+')':'')/* ענן 23.12.2026 21:34: כמה תחנות כבר רונדרו על הדגם הנוכחי */+' · עודכן '+(d.generated||'')+' · כל תחנה עוברת בדיקה בעין מול המקורות לפני שהיא נכנסת.';{const sp=document.createElement('span');sp.id='seenN';$('leg').appendChild(sp)}seenDraw();
+  /* ענן 23.12.2026 22:35: "עודכנו לאחרונה" – שלוש התחנות שרונדרו על הגרסאות החדשות ביותר, בלחיצה אחת */
+  {const R=S.map((s,k)=>({s,k})).filter(o=>o.s.img).sort((a,b)=>mv(b.s.model)-mv(a.s.model)).slice(0,3);if(R.length){const p=document.createElement('span');p.id='recent';p.append(' · עודכנו לאחרונה: ');R.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.className='rc';b.textContent=o.s.id+' '+o.s.title.split(' – ')[0];b.title='דגם '+(o.s.model||'');b.addEventListener('click',()=>{autoStop();show(o.k)});if(j)p.append(' · ');p.appendChild(b)});$('leg').appendChild(p)}}
   const h=location.hash.slice(1);let k=S.findIndex(s=>s.id===h);if(!h){let l='';try{l=localStorage.getItem('tour_last_v1')||''}catch(e){}k=S.findIndex(s=>s.id===l&&s.img)}
   show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
   // כפתורי "אחורה" ו"קדימה" בדפדפן: חוזרים בין התחנות שבוקרו (כל תחנה כותבת את שמה בכתובת)
