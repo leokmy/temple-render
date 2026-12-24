@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V234b_gizrim_darom_shkia.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 53.0,
+  "clipped": 0.0,
+  "crushed": 2.09,
+  "std": 32.0,
+  "levels": 42,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
