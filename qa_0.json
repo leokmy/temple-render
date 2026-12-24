@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V212a_tapuach_efer.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 175.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 45.7,
+  "levels": 53,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
