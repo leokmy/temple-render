@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V215a_tapuach_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 167.1,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 46.9,
+  "levels": 48,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
