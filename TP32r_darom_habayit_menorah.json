@@ -1,0 +1,151 @@
+{
+ "shot": "TP32r_darom_habayit",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    1252.9,
+    475.4,
+    1253.1,
+    475.9
+   ],
+   "bbox_full": [
+    1252.9,
+    475.4,
+    1253.1,
+    475.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    1253.6,
+    475.6,
+    1253.8,
+    476.0
+   ],
+   "bbox_full": [
+    1253.6,
+    475.6,
+    1253.8,
+    476.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    1254.3,
+    475.7,
+    1254.5,
+    476.2
+   ],
+   "bbox_full": [
+    1254.3,
+    475.7,
+    1254.5,
+    476.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    1254.3,
+    475.8,
+    1254.5,
+    476.3
+   ],
+   "bbox_full": [
+    1254.3,
+    475.8,
+    1254.5,
+    476.3
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    1255.2,
+    475.9,
+    1255.4,
+    476.4
+   ],
+   "bbox_full": [
+    1255.2,
+    475.9,
+    1255.4,
+    476.4
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    1255.9,
+    476.1,
+    1256.1,
+    476.5
+   ],
+   "bbox_full": [
+    1255.9,
+    476.1,
+    1256.1,
+    476.5
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    1256.5,
+    476.2,
+    1256.8,
+    476.7
+   ],
+   "bbox_full": [
+    1256.5,
+    476.2,
+    1256.8,
+    476.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
