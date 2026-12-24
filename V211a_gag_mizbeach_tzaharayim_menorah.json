@@ -1,0 +1,151 @@
+{
+ "shot": "V211a_gag_mizbeach_tzaharayim",
+ "w": 1280,
+ "h": 720,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    721.7,
+    166.3,
+    722.0,
+    167.2
+   ],
+   "bbox_full": [
+    721.7,
+    166.3,
+    722.0,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    724.7,
+    166.3,
+    725.1,
+    167.2
+   ],
+   "bbox_full": [
+    724.7,
+    166.3,
+    725.1,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    727.7,
+    166.3,
+    728.1,
+    167.2
+   ],
+   "bbox_full": [
+    727.7,
+    166.3,
+    728.1,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    729.6,
+    166.3,
+    730.0,
+    167.2
+   ],
+   "bbox_full": [
+    729.6,
+    166.3,
+    730.0,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    731.8,
+    166.3,
+    732.1,
+    167.2
+   ],
+   "bbox_full": [
+    731.8,
+    166.3,
+    732.1,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    734.8,
+    166.3,
+    735.2,
+    167.2
+   ],
+   "bbox_full": [
+    734.8,
+    166.3,
+    735.2,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    737.8,
+    166.3,
+    738.2,
+    167.2
+   ],
+   "bbox_full": [
+    737.8,
+    166.3,
+    738.2,
+    167.2
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
