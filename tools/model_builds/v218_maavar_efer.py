@@ -7,8 +7,8 @@
 # התיקון (בתוך altar_lime_plaster, אחרי v212_wear_mix, רק על פני הגג – אותו מסנן z ונורמל של v212):
 #   (א) רצועת מעבר: אפר בגוון שולי התפוח, כמעט מלא בשולי הערמה (רדיוס הבסיס R0, נמדד מן התיבה), דועך עד R0+1.1 אמה;
 #       השפה החיצונה משוננת ברעש, כדי שלא תיראה טבעת.
-#   (ב) פירורי פחם דקים ומפוזרים עד R0+1.8 – אפר ופחם שנשרו מן הערמה ("תפוח היה באמצע המזבח" – תמיד ב,ב;
-#       "והוא צובר את הגחלים... ונותן על התפוח" – תמיד א,ד; ב,ב).
+#   (ב) פירורי פחם דקים ומפוזרים עד R0+1.8 – אפר ופחם שנשרו מן הערמה ("החלו מעלין באפר על גבי התפוח. ותפוח היה
+#       באמצע המזבח" – תמיד ב,ב; הלשון אומתה מול data/texts/Mishnah_Tamid.json).
 #   הלובן של שאר הגג נשאר ("ומלבנים אותן פעמים בשנה" – מידות ג,ד).
 # שימוש: <python עם bpy 5.3.0> tools/model_builds/v218_maavar_efer.py work/model.blend [--test] [--ring 0.9] [--crumbs 0.8] [--out X.blend]
 import bpy, sys, os
@@ -86,7 +86,7 @@ c2 = node('ShaderNodeMix', 'v218_crumb_mix', X0 + 400, prev.location.y, data_typ
 L.new(sk(c1.outputs, 'Result'), sk(c2.inputs, 'A')); L.new(crumbf, sk(c2.inputs, 'Factor'))
 sk(c2.inputs, 'B').default_value = (0.06, 0.055, 0.05, 1)    # פחם
 L.new(sk(c2.outputs, 'Result'), p.inputs['Base Color'])
-m['v218'] = 'מעבר אפר צמוד לתפוח %.2f (רדיוס %.2f–%.2f) ופירורי פחם %.2f עד %.2f; מראה בלבד (תמיד א,ד; ב,ב; מידות ג,ד)' % (RING, R0, R0 + 1.1, CRUMBS, R0 + 1.8)
+m['v218'] = 'מעבר אפר צמוד לתפוח %.2f (רדיוס %.2f–%.2f) ופירורי פחם %.2f עד %.2f; מראה בלבד (תמיד ב,ב; מידות ג,ד)' % (RING, R0, R0 + 1.1, CRUMBS, R0 + 1.8)
 if not test:
     sc['model_version'] = 'v218'
     sc['v218_note'] = 'altar_lime_plaster: ash transition ring hugging the tapuach base (jagged edge) and fine charcoal crumbs on the altar top. Look only.'
