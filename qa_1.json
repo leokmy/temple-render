@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V224a_gizrim_maarav.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 89.7,
+  "clipped": 0.0,
+  "crushed": 0.23,
+  "std": 55.2,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
