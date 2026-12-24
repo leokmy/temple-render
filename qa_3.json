@@ -1,0 +1,31 @@
+[
+ {
+  "file": "TP10r_heichal_bifnim.jpg",
+  "size": [
+   2048,
+   1024
+  ],
+  "brightness": 67.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 29.0,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "menorah": {
+   "n_model": 7,
+   "lamps_state": "7of7",
+   "in_frame": 7,
+   "visible": 7,
+   "lit": 7,
+   "full": 0,
+   "dim": 0,
+   "fail": [],
+   "warn": [],
+   "summary": "מנורה: 7/7 דולקים (7 בפריים, 7 גלויים; מלאים 0, עמומים 0; lamps_state=7of7)"
+  },
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
