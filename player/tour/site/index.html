@@ -221,7 +221,9 @@ function show(i){
   poke();
   if(!s.img){mat.map=null;mat.color.set(0x111111);mat.needsUpdate=true;$('wait').textContent='התחנה הזו עדיין בעבודה';return}
   $('wait').textContent='טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
-  const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent='';R.domElement.style.opacity='1'};
+  const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent='';R.domElement.style.opacity='1';
+    // ענן 24.12.2026 02:34: אחרי שהתחנה נטענה, טוענים ברקע את התחנה הבאה, כדי שלחיצה על "הבא" (ובסיור האוטומטי) תציג אותה מיד
+    {const nx=S[(i+1)%S.length];if(nx&&nx.img&&!cache[nx.img])loader.load(nx.img,t2=>{t2.encoding=THREE.sRGBEncoding;cache[nx.img]=t2},undefined,()=>{})}};
   if(cache[s.img])done(cache[s.img]);else loader.load(s.img,t=>{t.encoding=THREE.sRGBEncoding;cache[s.img]=t;done(t)},undefined,()=>{if(cur!==i)return;R.domElement.style.opacity='1';$('wait').textContent='התמונה לא נטענה – נסו שוב'});
   // שורת 'אפשר ללכת מכאן אל': התחנות השכנות כרשימת כפתורים (בטלפון קשה לפעמים למצוא את התווית בתוך הפנורמה)
   {const box=$('nb');box.textContent='';const L=(s.neighbours||[]).map(n=>S.findIndex(x=>x.id===n.id)).filter(k=>k>=0);
