@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V234a_gizrim_midarom_lemaala.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 88.6,
+  "clipped": 0.0,
+  "crushed": 0.56,
+  "std": 55.8,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
