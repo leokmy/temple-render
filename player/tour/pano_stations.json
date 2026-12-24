@@ -1,7 +1,7 @@
 {
  "_doc": "ראה PANO_STATIONS.md",
  "version": 1,
- "generated": "24.12.2026 11:05 (ענן)",
+ "generated": "24.12.2026 23:55 (ענן)",
  "pano": {
   "w": 2048,
   "h": 1024,
@@ -1580,7 +1580,7 @@
   {
    "id": "TP06",
    "station": "kevesh",
-   "shot": "TP06zb_kevesh_darom",
+   "shot": "TP06zc_kevesh_darom",
    "title": "רגלי הכבש מדרום",
    "loc": [
     -90.0,
@@ -1605,8 +1605,8 @@
     "רמב\"ם בית הבחירה ב,טו"
    ],
    "status": "passed",
-   "file": "pano_TP06_kevesh_darom_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP06_kevesh_darom_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP13",
@@ -1664,6 +1664,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP06zb_kevesh_darom",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP06d_kevesh_darom",
      "model": "v231",
@@ -1774,7 +1779,7 @@
   {
    "id": "TP05",
    "station": "rosh_hamizbeach",
-   "shot": "TP05z_rosh_hakevesh",
+   "shot": "TP05za_rosh_hakevesh",
    "title": "ראש הכבש",
    "loc": [
     -71.0,
@@ -1800,8 +1805,8 @@
     "רמב\"ם בית הבחירה ב,ו"
    ],
    "status": "passed",
-   "file": "pano_TP05z_rosh_hakevesh_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP05_rosh_hakevesh_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP12",
@@ -1886,6 +1891,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP05z_rosh_hakevesh",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP05y_rosh_hakevesh",
      "model": "v231",
@@ -1978,7 +1988,7 @@
   {
    "id": "TP13",
    "station": "kiyor",
-   "shot": "TP13z_mekom_hakiyor",
+   "shot": "TP13za_mekom_hakiyor",
    "title": "מקום הכיור",
    "loc": [
     -90.0,
@@ -2011,8 +2021,8 @@
     "פירוש המשניות לרמב\"ם תמיד ג,ח"
    ],
    "status": "passed",
-   "file": "pano_TP13z_mekom_hakiyor_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP13_mekom_hakiyor_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP06",
@@ -2077,6 +2087,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP13z_mekom_hakiyor",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP13y_mekom_hakiyor",
      "model": "v231",
@@ -2176,7 +2191,7 @@
   {
    "id": "TP21",
    "station": "beit_haparva",
-   "shot": "TP21z_gag_lishkat_hamadichin",
+   "shot": "TP21za_gag_lishkat_hamadichin",
    "title": "על גג לשכת המדיחין",
    "loc": [
     -46.0,
@@ -2197,8 +2212,8 @@
     "רמב\"ם בית הבחירה ה,יז (\"שבדרום לשכת המלח. לשכת הפרוה. לשכת המדיחין\")"
    ],
    "status": "passed",
-   "file": "pano_TP21z_gag_lishkat_hamadichin_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP21_gag_lishkat_hamadichin_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP12",
@@ -2250,6 +2265,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP21z_gag_lishkat_hamadichin",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP21y_gag_lishkat_hamadichin",
      "model": "v231",
@@ -2337,7 +2357,7 @@
   {
    "id": "TP08",
    "station": "beit_hamitbachayim",
-   "shot": "TP08w_beit_hamitbachayim",
+   "shot": "TP08x_beit_hamitbachayim",
    "title": "בית המטבחיים",
    "loc": [
     -70.0,
@@ -2358,8 +2378,8 @@
     "מידות ה,ב"
    ],
    "status": "passed",
-   "file": "pano_TP08w_beit_hamitbachayim_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP08x_beit_hamitbachayim_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP15",
@@ -2399,6 +2419,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP08w_beit_hamitbachayim",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP08v_beit_hamitbachayim",
      "model": "v231",
@@ -2491,7 +2516,7 @@
   {
    "id": "TP07",
    "station": "bein_haulam",
-   "shot": "TP07zb_bein_haulam_lamizbeach",
+   "shot": "TP07zc_bein_haulam_lamizbeach",
    "title": "בין האולם ולמזבח",
    "loc": [
     -92.0,
@@ -2520,8 +2545,8 @@
     "מהר\"י קורקוס בית הבחירה ו,ד"
    ],
    "status": "passed",
-   "file": "pano_TP07_bein_haulam_lamizbeach_v232.jpg",
-   "model": "v232",
+   "file": "pano_TP07_bein_haulam_lamizbeach_v233.jpg",
+   "model": "v233",
    "neighbours": [
     {
      "id": "TP09",
@@ -2624,6 +2649,11 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP07zb_bein_haulam_lamizbeach",
+     "model": "v232",
+     "reason": "ענן 24.12 23:34: רענון על v233 – הלהט בסדקי הגזרים שונה מגזר לגזר ובכתמים, לא כדוגמה חוזרת (ממצא 74; מראה בלבד; תמיד ב,ד; רמב\"ם תמידין ומוספין ב,ז)"
+    },
     {
      "shot": "TP07d_bein_haulam_lamizbeach",
      "model": "v231",
