@@ -239,7 +239,7 @@ function show(i){
   lon=180;lat=s.pitch0!=null?+s.pitch0:s.eye_height===null?-20:0; // pitch0: זווית פתיחה לתחנה שהעיקר בה נמוך (המדורה ב-TP23)
   poke();
   if(!s.img){mat.map=null;mat.color.set(0x111111);mat.needsUpdate=true;$('wait').textContent='התחנה הזו עדיין בעבודה';return}
-  $('wait').textContent='טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
+  /* ענן 25.12.2026 13:35: בזמן הטעינה כתוב לאיזו תחנה עוברים, ולא רק "טוען…" */$('wait').textContent=s.title?'טוען: '+s.title+'…':'טוען…';if(!cache[s.img])R.domElement.style.opacity='0.3';
   const done=t=>{if(cur!==i)return;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;$('wait').textContent='';R.domElement.style.opacity='1';
     // ענן 24.12.2026 02:34: אחרי שהתחנה נטענה, טוענים ברקע את התחנה הבאה, כדי שלחיצה על "הבא" (ובסיור האוטומטי) תציג אותה מיד
     {const nx=S[(i+1)%S.length];if(nx&&nx.img&&!cache[nx.img])loader.load(nx.img,t2=>{t2.encoding=THREE.sRGBEncoding;cache[nx.img]=t2},undefined,()=>{})}};
