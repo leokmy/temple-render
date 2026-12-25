@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V238a_gizrim_darom.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 126.8,
+  "clipped": 0.0,
+  "crushed": 0.14,
+  "std": 68.9,
+  "levels": 59,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
