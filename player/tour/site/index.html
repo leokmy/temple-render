@@ -382,6 +382,9 @@ fetch('stations.json').then(r=>r.json()).then(d=>{
   {const R=S.map((s,k)=>({s,k})).filter(o=>o.s.img).sort((a,b)=>(lt(b.s)-lt(a.s))||(mv(b.s.model)-mv(a.s.model))).slice(0,3);if(R.length){const p=document.createElement('span');p.id='recent';p.append(' · עודכנו לאחרונה: ');R.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.className='rc';b.textContent=o.s.id+' '+o.s.title.split(' – ')[0];b.title='דגם '+(o.s.model||'');b.addEventListener('click',()=>{autoStop();show(o.k)});if(j)p.append(' · ');p.appendChild(b)});$('leg').appendChild(p)}}
   const h=location.hash.slice(1);let k=S.findIndex(s=>s.id===h);if(!h){let l='';try{l=localStorage.getItem('tour_last_v1')||''}catch(e){}k=S.findIndex(s=>s.id===l&&s.img)}
   show(k>=0?k:Math.max(0,S.findIndex(s=>s.img)));size();frame();
+  /* ענן 25.12.2026 12:35: גם כיוון המבט וההגדלה נשמרים בדפדפן. כשחוזרים אל הסיור (בלי תחנה בכתובת, כמו בארטיפקט), רואים את אותה תחנה מאותה נקודת מבט, ולא רק מן הפתיחה שלה */
+  {const VK='tour_view_v1';if(!h){try{const v=JSON.parse(localStorage.getItem(VK)||'null');if(v&&S[cur]&&v.id===S[cur].id&&isFinite(v.lon)&&isFinite(v.lat)&&isFinite(v.fov)){lon=+v.lon;lat=Math.max(-85,Math.min(85,+v.lat));fov=Math.max(35,Math.min(95,+v.fov))}}catch(e){}}
+   let lv='';setInterval(()=>{if(!S[cur])return;const t=JSON.stringify({id:S[cur].id,lon:Math.round(lon*10)/10,lat:Math.round(lat*10)/10,fov:Math.round(fov)});if(t!==lv){lv=t;try{localStorage.setItem(VK,t)}catch(e){}}},1500)}
   // כפתורי "אחורה" ו"קדימה" בדפדפן: חוזרים בין התחנות שבוקרו (כל תחנה כותבת את שמה בכתובת)
   addEventListener('hashchange',()=>{const j=S.findIndex(s=>s.id===location.hash.slice(1));if(j>=0&&j!==cur){autoStop();show(j)}});
 }).catch(()=>{$('wait').textContent='שגיאה בטעינת התחנות'});
