@@ -1379,4 +1379,13 @@ if bpy.data.objects.get('moked_rovdin_darom_maarav_v247') is not None:
     _sl=[o for o in bpy.data.objects if o.type=='MESH' and not o.hide_render and o.name.startswith(('yashen_','kisui_rosh_yashen_')) and -182<bb(o.name)[0][0]<-158 and bb(o.name)[0][1]<112.5 and bb(o.name)[1][1]>103.5 and bb(o.name)[0][2]>15.9]
     _ok&=not _sl; fails+=not _ok
     print(('PASS' if _ok else 'FAIL'),'beit hamoked: wicket to the azara open from inside (ray hits the door leaf), no sleeper/sitter in the kodesh half',(_h[4].name if _h[0] else None),[o.name for o in _sl],'| Tamid 1,3; Middot 1,7; Rambam BH 8,11; 7,6 (no sitting in the azara)')
+# --- v247b (checker re-check): the wicket is clear also below the rovad top (z 17), and no figure of any kind (not only sleepers) in the kodesh half of beit hamoked ---
+if bpy.data.objects.get('moked_rovdin_darom_maarav_v247') is not None:
+    _sc=bpy.context.scene; _dg=bpy.context.evaluated_depsgraph_get()
+    _h=_sc.ray_cast(_dg,Vector((-170.0,108.0,17.0)),Vector((0,-1,0)))
+    _ok=bool(_h[0]) and _h[4].name=='moked_door_azara'
+    _fig=('yashen_','kisui_','kohen_','levi_','yisrael_','body_','migbaat_','ketonet_','avnet_','hair_','eye_')
+    _sl=[o for o in bpy.data.objects if o.type=='MESH' and not o.hide_render and o.name.startswith(_fig) and -182<bb(o.name)[0][0]<-158 and bb(o.name)[0][1]<112.5 and bb(o.name)[1][1]>103.5 and bb(o.name)[0][2]>15.9]
+    _ok&=not _sl; fails+=not _ok
+    print(('PASS' if _ok else 'FAIL'),'beit hamoked: wicket clear at z 17 too, no figure in the kodesh half',(_h[4].name if _h[0] else None),[o.name for o in _sl][:5],'| Tamid 1,3; Rambam BH 8,11; 7,6')
 print('RESULT','PASS' if fails==0 else 'FAIL %d'%fails); sys.exit(1 if fails else 0)
