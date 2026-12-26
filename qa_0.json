@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V249a_delet_pishpash_etz.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 72.8,
+  "clipped": 0.0,
+  "crushed": 0.72,
+  "std": 30.1,
+  "levels": 32,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
