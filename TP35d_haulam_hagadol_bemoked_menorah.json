@@ -1,0 +1,151 @@
+{
+ "shot": "TP35d_haulam_hagadol_bemoked",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    345.3,
+    490.6,
+    345.4,
+    490.9
+   ],
+   "bbox_full": [
+    345.3,
+    490.6,
+    345.4,
+    490.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    345.3,
+    490.6,
+    345.4,
+    490.9
+   ],
+   "bbox_full": [
+    345.3,
+    490.6,
+    345.4,
+    490.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    345.2,
+    490.5,
+    345.4,
+    490.8
+   ],
+   "bbox_full": [
+    345.2,
+    490.5,
+    345.4,
+    490.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    345.5,
+    490.5,
+    345.7,
+    490.8
+   ],
+   "bbox_full": [
+    345.5,
+    490.5,
+    345.7,
+    490.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    345.2,
+    490.4,
+    345.3,
+    490.7
+   ],
+   "bbox_full": [
+    345.2,
+    490.4,
+    345.3,
+    490.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    345.1,
+    490.4,
+    345.2,
+    490.7
+   ],
+   "bbox_full": [
+    345.1,
+    490.4,
+    345.2,
+    490.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    345.1,
+    490.3,
+    345.2,
+    490.6
+   ],
+   "bbox_full": [
+    345.1,
+    490.3,
+    345.2,
+    490.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
