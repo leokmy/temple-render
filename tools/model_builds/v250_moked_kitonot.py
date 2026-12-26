@@ -2,7 +2,8 @@
 # ממצא 88: שתי הלשכות שבחלק הדרומי (שבקודש) של בית המוקד – לשכת טלה קרבן (מערבית-דרומית) ולשכת לחם הפנים (דרומית-מזרחית) –
 #   נראו בפנורמה TP35 כשני גושי אבן אטומים בתוך האולם, ולא "כקיטונות פתוחות לטרקלין" (מידות א,ו).
 #   הסיבה: ב-v38 נבנו כתיבות מלאות (6 פאות); אחרי שהחלק הדרומי נחלל ב-v246 הן עומדות בתוך האולם כגושים.
-#   התיקון: חלל פנימי לכל לשכה ופתח פתוח אל האולם בקיר הצפוני שלה (אל הטרקלין).
+#   התיקון: חלל פנימי לכל לשכה ופתח פתוח אל האולם, בקיר הפונה אל אמצע החלק הדרומי (הלשכות פתוחות זו מול זו, משני צדי הטרקלין).
+#   בנייה שנייה: בבנייה הראשונה הפתח היה בקיר הצפוני, ובפריים V250a לא נראה כלל – הוא מוסתר מאחורי קצות הפתח שבקו כותל העזרה.
 #   הגבולות החיצוניים של שתי הלשכות לא השתנו (assert), ולכן גם בדיקות measure_guard (v38: הלשכה בזווית שלה) לא השתנו.
 #   הנחות מודל, חזותיות בלבד (אין להן מקור, ואינן מידה של הדגם): עובי הקיר הפנימי חצי אמה; תקרת החלל 24 (7.5 אמות מעל הרצפה);
 #   פתח ברוחב 2 אמות ובגובה 4 אמות (כמעבר הפשפש, v39), בלי דלת, כלשון "פתוחות".
@@ -25,14 +26,14 @@ col = bpy.data.collections.get('archive_v249') or bpy.data.collections.new('arch
 if col.name not in sc.collection.children: sc.collection.children.link(col)
 
 FLOOR, CEIL = 16.5, 24.0
-# (name, expected bbox, cavity (min,max), doorway (min,max))
+# (name, expected bbox, cavity (min,max), doorway (min,max), direction from the hall centre to the chamber in x)
 K = [
     ('moked_lishka_tlaim', ((-182.25, 103.25, 16.0), (-176.0, 108.5, 43.0)),
      ((-181.1, 104.4, FLOOR - 0.1), (-176.5, 108.0, CEIL)),
-     ((-179.75, 107.9, FLOOR - 0.1), (-177.75, 108.6, FLOOR + 4.0))),
+     ((-176.6, 105.25, FLOOR - 0.1), (-175.9, 107.25, FLOOR + 4.0)), -1),
     ('moked_lishka_lechem', ((-164.0, 103.25, 16.0), (-157.75, 108.5, 43.0)),
      ((-163.5, 104.4, FLOOR - 0.1), (-158.9, 108.0, CEIL)),
-     ((-162.25, 107.9, FLOOR - 0.1), (-160.25, 108.6, FLOOR + 4.0))),
+     ((-164.1, 105.25, FLOOR - 0.1), (-163.4, 107.25, FLOOR + 4.0)), 1),
 ]
 def cutter(a, b):
     me = bpy.data.meshes.new('v250_cut'); bm = bmesh.new()
@@ -42,7 +43,7 @@ def cutter(a, b):
     bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new('v250_cut', me); sc.collection.objects.link(ob); return ob
 
-for name, bb_exp, cav, door in K:
+for name, bb_exp, cav, door, sx in K:
     o = bpy.data.objects[name]
     assert bbox(o) == bb_exp, (name, bbox(o))
     assert len(o.data.polygons) == 6, (name, len(o.data.polygons))
@@ -57,26 +58,27 @@ for name, bb_exp, cav, door in K:
         bpy.ops.object.modifier_apply(modifier=md.name)
     for c in cuts: bpy.data.objects.remove(c, do_unlink=True)
     assert bbox(o) == bb_exp, (name, 'bbox changed', bbox(o))
-    o['v250'] = 'ממצא 88: קיטון פתוח לטרקלין (מידות א,ו) – חלל ופתח 2x4 בקיר הצפוני; עובי קיר 0.5 ותקרה 24 – הנחת מודל חזותית. הגבולות לא השתנו.'
+    o['v250'] = 'ממצא 88: קיטון פתוח לטרקלין (מידות א,ו) – חלל ופתח 2x4 בקיר הפונה אל אמצע האולם; עובי קיר 0.5 ותקרה 24 – הנחת מודל חזותית. הגבולות לא השתנו.'
     o['version'] = 'v250'
 
 bpy.context.view_layer.update()
 dg = bpy.context.evaluated_depsgraph_get()
-for name, bb_exp, cav, door in K:
-    cx = (door[0][0] + door[1][0]) / 2
-    # from the hall, through the doorway, one sees the back (south) wall of the house, not the chamber block
-    h = sc.ray_cast(dg, V((cx, 110.0, 18.0)), V((0, -1, 0)))
-    assert h[0] and h[4].name == 'moked__m_ffffff_0.00_0.90_tex' and abs(h[1].y - 104.5) < 0.02, (name, h[0] and h[4].name, h[0] and tuple(h[1]))
-    # beside the doorway the chamber's north wall still stands at y 108.5
-    h = sc.ray_cast(dg, V((cx + 1.6 if cx < -170 else cx - 1.6, 110.0, 18.0)), V((0, -1, 0)))
-    assert h[0] and h[4].name == name and abs(h[1].y - 108.5) < 0.02, (name, 'wall', h[0] and h[4].name, h[0] and tuple(h[1]))
+for name, bb_exp, cav, door, sx in K:
+    cy = (door[0][1] + door[1][1]) / 2; face = -176.0 if sx < 0 else -164.0; back = -181.0 if sx < 0 else -159.0
+    ix = (cav[0][0] + cav[1][0]) / 2
+    # from the middle of the hall, through the doorway, one sees the far wall of the house (inside the chamber), not the block
+    h = sc.ray_cast(dg, V((-170.0, cy, 18.0)), V((sx, 0, 0)))
+    assert h[0] and h[4].name == 'moked__m_ffffff_0.00_0.90_tex' and abs(h[1].x - back) < 0.02, (name, h[0] and h[4].name, h[0] and tuple(h[1]))
+    # beside the doorway the chamber's inner wall still stands
+    h = sc.ray_cast(dg, V((-170.0, 104.9, 18.0)), V((sx, 0, 0)))
+    assert h[0] and h[4].name == name and abs(h[1].x - face) < 0.02, (name, 'wall', h[0] and h[4].name, h[0] and tuple(h[1]))
     # inside: floor is the house floor (16.5), ceiling of the chamber at 24
-    h = sc.ray_cast(dg, V((cx, 106.0, 20.0)), V((0, 0, -1)))
+    h = sc.ray_cast(dg, V((ix, cy, 20.0)), V((0, 0, -1)))
     assert h[0] and abs(h[1].z - FLOOR) < 0.02 and h[2].z > 0.9, (name, 'floor', h[0] and h[4].name, h[0] and tuple(h[1]))
-    h = sc.ray_cast(dg, V((cx, 106.0, 20.0)), V((0, 0, 1)))
+    h = sc.ray_cast(dg, V((ix, cy, 20.0)), V((0, 0, 1)))
     assert h[0] and h[4].name == name and abs(h[1].z - CEIL) < 0.02 and h[2].z < -0.9, (name, 'ceil', h[0] and h[4].name, h[0] and tuple(h[1]))
     # door lintel at 20.5
-    h = sc.ray_cast(dg, V((cx, 108.25, 17.0)), V((0, 0, 1)))
+    h = sc.ray_cast(dg, V((face + 0.25 * sx, cy, 17.0)), V((0, 0, 1)))
     assert h[0] and h[4].name == name and abs(h[1].z - (FLOOR + 4.0)) < 0.02, (name, 'lintel', h[0] and h[4].name, h[0] and tuple(h[1]))
 # the wicket and its door are untouched
 h = sc.ray_cast(dg, V((-170, 108.0, 17.5)), V((0, -1, 0)))
