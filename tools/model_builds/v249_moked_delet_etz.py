@@ -4,6 +4,7 @@
 #     התיקון: חומר חדש milat_wood_delet_v249, פרוצדורלי, לארבע הדלתות בלבד (שתי דלתות בית המוקד ושתי דלתות לשכת הגזית):
 #     לוחות אנכיים ברוחב חצי אמה עם חריץ כהה ביניהם, סיבים לאורך הלוח (רעש מתוח בציר z), גוון שונה מעט לכל לוח, ובליטה (bump) מן החריצים והסיבים.
 #     רוחב הלוח הוא עניין חזותי בלבד (אין לו מקור ואינו מידה של הדגם). milat_wood עצמו לא השתנה (משמש גם לקורות malterah).
+# (3) הפס השחור בבסיס הדלת (V249a, הערת הבודק 4): ברצפת המעבר נראתה הפאה התחתונה של גוף הבית (נורמל כלפי מטה, ב-16) – נמחקת, ורצפת העזרה נראית.
 # (2) הערת הבודק על v248 (data/checker_2026-12-26_v248_pishpash.md, הערה 1): פאה בשטח אפס על y=103.5 בתוך רוחב הפשפש
 #     (x ‎-171..-169, z 16..16) – נמחקת. הרשת הקודמת נשמרת ב-archive_v248.
 # שימוש: <python עם bpy 5.3.0> tools/model_builds/v249_moked_delet_etz.py work/model.blend [--test] [--out X.blend]
@@ -33,9 +34,20 @@ for fc in bm.faces:
     if m[0] > -171 - E and M[0] < -169 + E and abs(m[1] - 103.5) < E and abs(M[1] - 103.5) < E and fc.calc_area() < 1e-6:
         zero.append(fc)
 assert len(zero) == 1, len(zero)
+# (3) the black band at the foot of the door (V249a, checker note 4): inside the passage the visible floor at 16 was the underside of the
+#     wall body (normal down, coplanar with the azara floor) – rendered black. It is removed, so the azara floor (z 16) shows.
+#     Elsewhere this face lies under the house floor (16.5) and is never seen; the v248 mesh is kept in archive_v248.
+under = []
+for fc in bm.faces:
+    vs = [v.co for v in fc.verts]
+    m = [min(v[i] for v in vs) for i in range(3)]; M = [max(v[i] for v in vs) for i in range(3)]
+    if fc.normal.z < -0.9 and abs(m[2] - 16) < E and abs(M[2] - 16) < E and m[0] < -171 + E and M[0] > -169 - E and m[1] < 103.5 + E and M[1] > 104.5 - E:  # covers the passage footprint (in v248: one face x -176.37..-158, y 103.5..112.5, hidden elsewhere under the house floor 16.5)
+        under.append(fc)
+assert len(under) >= 1, len(under)
 nf0 = len(bm.faces)
-bmesh.ops.delete(bm, geom=zero, context='FACES_ONLY')
-assert len(bm.faces) == nf0 - 1
+bmesh.ops.delete(bm, geom=zero + under, context='FACES_ONLY')
+assert len(bm.faces) == nf0 - 1 - len(under)
+print('removed underside faces', len(under))
 bm.normal_update(); bm.to_mesh(me); bm.free(); me.update()
 assert bbox(o) == bb0
 
@@ -113,8 +125,9 @@ h = sc.ray_cast(dg, V((-170, 108.0, 17.5)), V((0, -1, 0)))
 assert h[0] and h[4].name == 'moked_door_azara', (h[0] and h[4].name, h[0] and tuple(h[1]))
 h = sc.ray_cast(dg, V((-170, 104.0, 16.05)), V((0, 0, 1)))
 assert h[0] and abs(h[1].z - 20) < 0.02, (h[0] and h[4].name, h[0] and tuple(h[1]))
-h = sc.ray_cast(dg, V((-170, 104.0, 19)), V((0, 0, -1)))
-assert h[0] and abs(h[1].z - 16) < 0.02, (h[0] and h[4].name, h[0] and tuple(h[1]))
+for xx, yy in ((-170, 104.0), (-170.8, 103.6), (-169.2, 104.4)):
+    h = sc.ray_cast(dg, V((xx, yy, 19)), V((0, 0, -1)))
+    assert h[0] and abs(h[1].z - 16) < 0.02 and h[2].z > 0.9, (xx, yy, h[0] and h[4].name, h[0] and tuple(h[1]), h[0] and tuple(h[2]))
 if not test:
     sc['model_version'] = 'v249'
     sc['v249_note'] = 'appearance only: procedural vertical-plank wood (milat_wood_delet_v249) on the 4 doors of beit hamoked and lishkat hagazit (finding 87); zero-area face behind the azara wicket removed. No measure changed.'
