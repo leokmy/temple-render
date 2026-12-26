@@ -1,0 +1,151 @@
+{
+ "shot": "TP35f_bayit_gadol_mi_tzafon",
+ "w": 2048,
+ "h": 1024,
+ "lamps_state": null,
+ "n_model": 7,
+ "dim": [],
+ "flames": [
+  {
+   "ner": 1,
+   "bbox": [
+    936.4,
+    490.7,
+    936.5,
+    491.0
+   ],
+   "bbox_full": [
+    936.4,
+    490.7,
+    936.5,
+    491.0
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 2,
+   "bbox": [
+    936.3,
+    490.6,
+    936.4,
+    490.9
+   ],
+   "bbox_full": [
+    936.3,
+    490.6,
+    936.4,
+    490.9
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 3,
+   "bbox": [
+    936.3,
+    490.5,
+    936.4,
+    490.8
+   ],
+   "bbox_full": [
+    936.3,
+    490.5,
+    936.4,
+    490.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 4,
+   "bbox": [
+    936.5,
+    490.5,
+    936.7,
+    490.8
+   ],
+   "bbox_full": [
+    936.5,
+    490.5,
+    936.7,
+    490.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 5,
+   "bbox": [
+    936.2,
+    490.5,
+    936.3,
+    490.8
+   ],
+   "bbox_full": [
+    936.2,
+    490.5,
+    936.3,
+    490.8
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 6,
+   "bbox": [
+    936.1,
+    490.4,
+    936.2,
+    490.7
+   ],
+   "bbox_full": [
+    936.1,
+    490.4,
+    936.2,
+    490.7
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  },
+  {
+   "ner": 7,
+   "bbox": [
+    936.0,
+    490.3,
+    936.1,
+    490.6
+   ],
+   "bbox_full": [
+    936.0,
+    490.3,
+    936.1,
+    490.6
+   ],
+   "dim": false,
+   "in_frame": true,
+   "visible": false,
+   "hidden": false,
+   "scale": 1.0
+  }
+ ],
+ "source": "רמב\"ם בית הבחירה ג,ז; יומא לג,א; תמיד ג,ט; ו,א"
+}
