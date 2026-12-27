@@ -4614,7 +4614,7 @@
   {
    "id": "TP35",
    "station": "bayit_gadol_bemoked",
-   "shot": "TP35o_bayit_gadol_kippa",
+   "shot": "TP35p_bayit_gadol_mishkim",
    "title": "הבית הגדול בבית המוקד",
    "loc": [
     -167.0,
@@ -4644,8 +4644,8 @@
    ],
    "time": "בלילה, לאור המדורה",
    "status": "passed",
-   "file": "pano_TP35o_bayit_gadol_kippa_v251.jpg",
-   "model": "v251",
+   "file": "pano_TP35p_bayit_gadol_mishkim_v252.jpg",
+   "model": "v252",
    "neighbours": [
     {
      "id": "TP23",
@@ -4668,6 +4668,12 @@
    ],
    "yaw_deg": 191.3,
    "superseded": [
+    {
+     "shot": "TP35o_bayit_gadol_kippa",
+     "file": "pano_TP35o_bayit_gadol_kippa_v251.jpg",
+     "model": "v251",
+     "reason": "ענן 27.12 04:34: רענון על v252 באותו מקום וכיוון – מישקים ושוליים מסותתים בתחתית קורת כותל העזרה (ממצא 91)"
+    },
     {
      "shot": "TP35l_bayit_gadol_mi_tzafon",
      "file": "pano_TP35l_bayit_gadol_mi_tzafon_v250.jpg",
