@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V270a_onkaliyot_darom.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 90.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 50.5,
+  "levels": 53,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
