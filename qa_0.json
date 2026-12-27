@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V250b_kitonot_petach_tlaim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 84.6,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 29.1,
+  "levels": 38,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
