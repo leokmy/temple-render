@@ -95,6 +95,7 @@ aside h3{margin:0 0 8px;font-size:17px;color:var(--gold)}aside ul{margin:0;paddi
 .mcrel{opacity:.7;font-size:.9em}
 /* ענן 25.12.2026 09:35: הדפסת התחנה (כפתור "🖨 הדפסה" או Ctrl+P) – המבט הנוכחי, שם התחנה, ההסבר והמקורות, בלי כפתורים, מפה ופס תחנות */
 @media print{body,header,header h1{background:#fff!important;color:#000!important}header p,#view>*:not(canvas),.tsz,.nb,.labx,.mkil,.nav,.gloss,#srccp,#srccpm,#srcp,#map,#mapz,#strip,#leg,aside h3~*:not(#src){display:none!important}#view{height:auto!important;break-inside:avoid}#view canvas{width:100%!important;height:auto!important}#info,aside{color:#000!important;background:none!important}#src a{color:#000!important}*{box-shadow:none!important;text-shadow:none!important}}
+.seenR{font:inherit;font-size:.85em;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:0 .3em;opacity:.8}.seenR:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -287,7 +288,9 @@ function tzSet(v){tz=Math.min(1.6,Math.max(0.85,Math.round(v*100)/100));document
 document.getElementById('tzd').addEventListener('click',()=>tzSet(tz-0.15));document.getElementById('tzu').addEventListener('click',()=>tzSet(tz+0.15));tzSet(tz);
 const SEEN_K='tour_seen_v1';let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_K)||'[]'))}catch(e){}
 function seenDraw(){{const u=$('unseen');if(u&&S.length){const left=S.filter(s=>s.img&&!seen.has(s.id)).length;u.disabled=!left;u.textContent=left?'➜ תחנה שלא ביקרתם ('+left+')':'✓ ביקרתם בכל התחנות'}{const mk=$('mkn');if(mk&&S.length){const n=S.filter(s=>s.img&&(s.machlokot||[]).length).length;mk.hidden=!n;{const mi=$('mki');if(mi)mi.hidden=!n}mk.textContent='⚖ מחלוקת הבאה ('+n+' תחנות)'}}}document.querySelectorAll('.st').forEach(b=>{const s=S[+b.dataset.k];const m=b.querySelector('.seen');if(m)m.hidden=!(s&&seen.has(s.id))});
-  const e=$('seenN');if(e){const ok=S.filter(s=>s.img),n=ok.filter(s=>seen.has(s.id)).length;e.textContent=n?' · ביקרתם ב-'+n+' מתוך '+ok.length+' התחנות המוכנות':''}}
+  const e=$('seenN');if(e){const ok=S.filter(s=>s.img),n=ok.filter(s=>seen.has(s.id)).length;e.textContent=n?' · ביקרתם ב-'+n+' מתוך '+ok.length+' התחנות המוכנות ':'';if(n){const r=document.createElement('button');r.type='button';r.id='seenR';r.className='seenR';r.textContent='⟲ להתחיל מחדש';r.title='מחיקת סימוני הביקור (✓) מכל התחנות, כדי לעבור על הסיור שוב מן ההתחלה. נשמר רק בדפדפן הזה';r.addEventListener('click',seenReset);e.appendChild(r)}}}
+/* ענן 27.12.2026 11:35: איפוס סימוני הביקור */
+function seenReset(){if(!confirm('למחוק את סימוני הביקור מכל התחנות?'))return;seen=new Set();try{localStorage.removeItem(SEEN_K)}catch(e){}seenDraw()}
 function seenMark(s){if(!s.img||seen.has(s.id))return;seen.add(s.id);try{localStorage.setItem(SEEN_K,JSON.stringify([...seen]))}catch(e){}seenDraw()}
 // טעינה מוקדמת ברקע: התחנה הבאה, הקודמת והשכנות – כדי שהמעבר יהיה מיידי
 function preload(i){if(cur!==i)return;const ids=new Set([(i+1)%S.length,(i-1+S.length)%S.length]);
