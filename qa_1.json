@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V257b_tapuach_tzafon.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 170.7,
+  "clipped": 0.0,
+  "crushed": 0.03,
+  "std": 41.5,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
