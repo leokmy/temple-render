@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V265a_shitin_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 87.2,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 6.7,
+  "levels": 23,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
