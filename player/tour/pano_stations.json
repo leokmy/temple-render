@@ -4614,7 +4614,7 @@
   {
    "id": "TP35",
    "station": "bayit_gadol_bemoked",
-   "shot": "TP35l_bayit_gadol_mi_tzafon",
+   "shot": "TP35o_bayit_gadol_kippa",
    "title": "הבית הגדול בבית המוקד",
    "loc": [
     -167.0,
@@ -4644,8 +4644,8 @@
    ],
    "time": "בלילה, לאור המדורה",
    "status": "passed",
-   "file": "pano_TP35l_bayit_gadol_mi_tzafon_v250.jpg",
-   "model": "v250",
+   "file": "pano_TP35o_bayit_gadol_kippa_v251.jpg",
+   "model": "v251",
    "neighbours": [
     {
      "id": "TP23",
@@ -4669,6 +4669,12 @@
    "yaw_deg": 191.3,
    "superseded": [
     {
+     "shot": "TP35l_bayit_gadol_mi_tzafon",
+     "file": "pano_TP35l_bayit_gadol_mi_tzafon_v250.jpg",
+     "model": "v250",
+     "reason": "ענן 27.12 03:35: רענון על v251 באותו מקום וכיוון – פתח עגול בתקרה אל חלל הכיפה (\"בית המוקד כפה\", תמיד א,א; ממצא 89)"
+    },
+    {
      "shot": "TP35i_bayit_gadol_mi_tzafon",
      "file": "pano_TP35i_bayit_gadol_mi_tzafon_v249.jpg",
      "model": "v249",
@@ -4679,7 +4685,7 @@
   {
    "id": "TP36",
    "station": "bayit_gadol_chelek_dromi",
-   "shot": "TP35m_bayit_gadol_chelek_dromi",
+   "shot": "TP35n_chelek_dromi_kippa",
    "title": "בית המוקד – החלק שבקודש, בין שתי הלשכות",
    "loc": [
     -170.0,
@@ -4704,8 +4710,8 @@
    ],
    "time": "בלילה, לאור המדורה",
    "status": "passed",
-   "file": "pano_TP36_bayit_gadol_chelek_dromi_v250.jpg",
-   "model": "v250",
+   "file": "pano_TP36_bayit_gadol_chelek_dromi_v251.jpg",
+   "model": "v251",
    "neighbours": [
     {
      "id": "TP35",
@@ -4717,7 +4723,15 @@
      "v": 0.5
     }
    ],
-   "yaw_deg": 180.0
+   "yaw_deg": 180.0,
+   "superseded": [
+    {
+     "shot": "TP35m_bayit_gadol_chelek_dromi",
+     "file": "pano_TP36_bayit_gadol_chelek_dromi_v250.jpg",
+     "model": "v250",
+     "reason": "ענן 27.12 03:35: רענון על v251 באותו מקום וכיוון – פתח עגול בתקרה אל חלל הכיפה (\"בית המוקד כפה\", תמיד א,א; ממצא 89)"
+    }
+   ]
   }
  ]
 }
