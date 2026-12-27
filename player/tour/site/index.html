@@ -261,6 +261,8 @@ function show(i){
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   seenMark(s);
   try{location.hash=s.id}catch(e){}
+  /* ענן 27.12.2026 06:36: כפתורי 'אחורה' ו'קדימה' של הדפדפן, או קישור #TP.. שהודבק באותה לשונית, עוברים לתחנה שבכתובת */
+  if(!window.__hashNav){window.__hashNav=1;addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));const k=S.findIndex(x=>x.id===h);if(k>=0&&k!==cur&&S[k].img){if(typeof autoStop==='function')autoStop();show(k)}})}
   // התחנה האחרונה נשמרת בדפדפן: בביקור הבא בלי תחנה בכתובת (בארטיפקט הכתובת אינה נשמרת) חוזרים אליה (ענן 22.12.2026 08:35)
   try{localStorage.setItem('tour_last_v1',s.id)}catch(e){}
   // כותרת הלשונית לפי התחנה: בסימנייה, בהיסטוריה ובקישור משותף רואים לאיזו תחנה הוא מוביל (ענן 20.12.2026 07:34)
