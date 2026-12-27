@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V266b_yesod_mimizrach.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 91.0,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 7.8,
+  "levels": 24,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
