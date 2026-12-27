@@ -1,0 +1,29 @@
+[
+ {
+  "_render": {"w": 1280, "h": 720, "s": 64},
+  "name": "V271a_shulchan_shayish_ulam",
+  "loc": [-121.2, 35.0, 24.4],
+  "target": [-124.4, 37.6, 23.2],
+  "lens": 30,
+  "model_min": "v271",
+  "scene_time": "morning",
+  "interior": true,
+  "note": "תמונת בדיקה, לא תחנת סיור. ענן (סבב 28.12 00:35): שולחן השיש שבאולם (מנחות יא,ז; שקלים ו,ד) בחומר shayish_shulchan_ulam_v271 (עותק marble_tavla_moked_v264) במקום Principled לבן אחיד. מראה בלבד. לבדוק בעין: שיש חם עם עורקים דקים, לא לבן כנייר; אין ורוד (מרקם חסר); אין אדום, אין דמויות.",
+  "hide": ["avnet_","avuka_","body_","eye_","hair_","ketonet_","kisui_","kohen_","levi_","migbaat_","yashen_","yisrael_"],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות"
+ },
+ {
+  "name": "V271b_shnei_shulchanot_ulam",
+  "loc": [-115.8, 45.0, 25.4],
+  "target": [-124.4, 45.0, 23.4],
+  "lens": 16,
+  "model_min": "v271",
+  "scene_time": "morning",
+  "interior": true,
+  "note": "תמונת בדיקה, לא תחנת סיור. ענן (סבב 28.12 00:35): \"שני שלחנות היו באולם מבפנים על פתח הבית, אחד של שיש ואחד של זהב\" (מנחות יא,ז). במבט מערבה אל פתח ההיכל: שולחן השיש משמאל (דרום), שולחן הזהב מימין (צפון). לבדוק: שני השולחנות שלמים בפריים, השיש בגוון אבן והזהב מתכתי; אין אדום, אין דמויות.",
+  "hide": ["avnet_","avuka_","body_","eye_","hair_","ketonet_","kisui_","kohen_","levi_","migbaat_","yashen_","yisrael_"],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות"
+ }
+]
