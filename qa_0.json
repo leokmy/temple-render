@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V272a_shulchan_zahav_ulam.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 214.5,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 30.7,
+  "levels": 47,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "חלבי/חשוף ביתר (214)"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
