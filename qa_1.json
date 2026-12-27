@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V264b_tavla_mimaarav.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 115.9,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 13.2,
+  "levels": 32,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
