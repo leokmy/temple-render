@@ -4614,7 +4614,7 @@
   {
    "id": "TP35",
    "station": "bayit_gadol_bemoked",
-   "shot": "TP35p_bayit_gadol_mishkim",
+   "shot": "TP35q_bayit_gadol_kippa_or",
    "title": "הבית הגדול בבית המוקד",
    "loc": [
     -167.0,
@@ -4644,8 +4644,8 @@
    ],
    "time": "בלילה, לאור המדורה",
    "status": "passed",
-   "file": "pano_TP35p_bayit_gadol_mishkim_v252.jpg",
-   "model": "v252",
+   "file": "pano_TP35q_bayit_gadol_kippa_or_v253.jpg",
+   "model": "v253",
    "neighbours": [
     {
      "id": "TP23",
@@ -4668,6 +4668,12 @@
    ],
    "yaw_deg": 191.3,
    "superseded": [
+    {
+     "shot": "TP35p_bayit_gadol_mishkim",
+     "file": "pano_TP35p_bayit_gadol_mishkim_v252.jpg",
+     "model": "v252",
+     "reason": "ענן 27.12 05:34: רענון על v253 באותו מקום וכיוון – אור מילוי חלש בבסיס הכיפה, שנראית כקמרון ולא כחצי עיגול שחור (ממצא 90 חלק א)"
+    },
     {
      "shot": "TP35o_bayit_gadol_kippa",
      "file": "pano_TP35o_bayit_gadol_kippa_v251.jpg",
