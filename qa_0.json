@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V257a_gechalim_mizbeach.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 76.5,
+  "clipped": 0.0,
+  "crushed": 4.24,
+  "std": 58.8,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 4.2%"
+  ],
+  "ok": true
+ }
+]
