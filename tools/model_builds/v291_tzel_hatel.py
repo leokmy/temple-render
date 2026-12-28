@@ -64,6 +64,7 @@ assert bsdf.inputs['Alpha'].links[0].from_node.name == 'v291_alpha_out'
 
 # (2) אפר כהה מעט
 ramp = N['v286_ash_ramp'].color_ramp.elements
+assert len(ramp) == 2, len(ramp)  # הערת הבודק 4: הכהיה לפי ערוץ האדום, בסולם של שתי נקודות
 for e, g in ((ramp[0], ASH0), (ramp[-1], ASH1)):
     old = e.color[:]
     k = g / old[0]
