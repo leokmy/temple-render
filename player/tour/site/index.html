@@ -341,7 +341,8 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
 view.addEventListener('pointerdown',autoStop);view.addEventListener('wheel',autoStop,{passive:true});
 addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' '&&!/^[aAש]$/.test(e.key))autoStop()});
 // שורת העזרה מסתירה את תחתית הפנורמה: נעלמת אחרי הגרירה או הקירוב הראשונים (או אחרי 20 שניות), ומקש ? מחזיר אותה
-{const hint=$('hint');let hT=setTimeout(()=>hint.classList.add('gone'),20000);
+/* ענן 28.12.2026 12:35: בטלפון (מגע בלבד) רשימת המקשים כיסתה חצי מן הפנורמה בפתיחה, והמקשים אינם בשימוש שם – במקומה שורה קצרה על מגע, והיא נעלמת אחרי 8 שניות */
+{const hint=$('hint'),touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;if(touch&&hint){hint.textContent='גרירה: הסתכלות · צביטה: קירוב · הקשה כפולה: התמקדות בנקודה · ⬆/⬇ בצד: מעלה ומטה'}let hT=setTimeout(()=>hint.classList.add('gone'),touch?8000:20000);
   const hide=()=>{clearTimeout(hT);hT=setTimeout(()=>hint.classList.add('gone'),1500)};
   view.addEventListener('pointerdown',hide);view.addEventListener('wheel',hide,{passive:true});
   addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='?'||(e.key==='/'&&e.code!=='KeyQ')||e.key==='.'){clearTimeout(hT);hint.classList.toggle('gone')}})}
