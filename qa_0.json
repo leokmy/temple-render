@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V273a_shulchan_shayish_kevesh_even.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 85.3,
+  "clipped": 0.0,
+  "crushed": 0.0,
+  "std": 10.9,
+  "levels": 33,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
