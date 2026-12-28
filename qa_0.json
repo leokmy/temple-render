@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V276a_mishkav_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 117.7,
+  "clipped": 0.0,
+  "crushed": 0.47,
+  "std": 72.6,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
