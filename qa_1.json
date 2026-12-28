@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V280b_mishkav_tzad.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 124.8,
+  "clipped": 0.0,
+  "crushed": 0.51,
+  "std": 81.8,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
