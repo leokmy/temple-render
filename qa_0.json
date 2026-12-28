@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V291c_tzel_shemesh_nemucha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 98.2,
+  "clipped": 0.0,
+  "crushed": 6.47,
+  "std": 71.8,
+  "levels": 48,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 6.5%"
+  ],
+  "ok": true
+ }
+]
