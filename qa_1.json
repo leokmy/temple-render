@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V286b_mishkav_tzad.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 129.1,
+  "clipped": 0.0,
+  "crushed": 0.43,
+  "std": 81.9,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
