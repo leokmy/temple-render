@@ -1,0 +1,89 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP34b_gag_mizbeach_tzafon_mizrach",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -57.0,
+   44.0,
+   28.0
+  ],
+  "target": [
+   -80.0,
+   38.0,
+   27.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v310",
+  "station": "gag_mizbeach",
+  "note": "ענן (סבב 29.12 13:35): רענון TP34 (גג המזבח) על v310 באותו מקום ושמש, עם אור ממלא world_scale 2.0 (ממצא 136: בשוט V310ka ירדו הכהים בעץ הקדמי 50%→11.6%). לבדוק בעין שהשמיים בפנורמה לא נשרפים. v310: להט נקטע בסדקים וחריכה בצד התחתון של עצי הקיום (מראה בלבד). מקורות: תמיד א,ד; ב,ב; ב,ג–ה; רמב\"ם תמידין ומוספין ב,ד–ה, יב–יג; יומא ד,ו; מה,א.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  },
+  "world_scale": 2.0
+ },
+ {
+  "name": "TP34b_gag_mizbeach_tzafon_mizrach_ws1_5",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -57.0,
+   44.0,
+   28.0
+  ],
+  "target": [
+   -80.0,
+   38.0,
+   27.0
+  ],
+  "lens": 18,
+  "scene_time": "noon",
+  "model_min": "v310",
+  "station": "gag_mizbeach",
+  "note": "ענן (סבב 29.12 13:35): נוסח השוואה ל-TP34 על v310 עם world_scale 1.5 – אם ב-2.0 השמיים נשרפים בפנורמה. אותם מקורות.",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)",
+  "sun": {
+   "az": -35,
+   "el": 47
+  },
+  "world_scale": 1.5
+ }
+]
