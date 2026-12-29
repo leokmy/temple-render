@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V310ka_kiyum_tzohorayim_ws2_0.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 72.3,
+  "clipped": 0.0,
+  "crushed": 0.18,
+  "std": 49.2,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
