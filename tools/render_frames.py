@@ -11,6 +11,8 @@
 #   רשימה – רק לעצמים בקידומות האלה (עצם-מעטפת של חלל, כמו heichal, נסגר כולו במכסה – לא לכלול אותו).
 #   שדה רשות "hide": ["prefix",...] – מוסתרים לרינדור השוט הזה בלבד (מוחזרים אחריו).
 #   שדה רשות "world_scale": 0.25 (T-933, לילה מד) – מכפיל את אור השמיים לשוט הזה בלבד (לילה אמיתי – אור המערכה מקור יחיד).
+#   שדה רשות "world_scale_camera": 1.0 (ענן 29.12.2026, ממצא 139) – עם world_scale: המכפיל לקרני המצלמה בלבד (Light Path ‏Is Camera Ray).
+#   כך world_scale משמש אור ממלא לצד המוצל, והשמיים שבתמונה נשארים בעוצמתם (בפנורמה world_scale 2.0 הלבין את השמיים). בלי השדה – כמו קודם.
 #   שדה רשות "show": ["prefix",...] (v51) – עצמים מוסתרים (hide_render) מוצגים לשוט הזה בלבד, למשל המשתחווים yisrael_hisht_.
 #   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
 #   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
@@ -423,6 +425,14 @@ for sh in mine:
             ws_node.inputs['Factor'].default_value = 1.0; k = float(sh['world_scale'])
             _si = {x.identifier: x for x in ws_node.inputs}; _so = {x.identifier: x for x in ws_node.outputs}
             _si['B_Color'].default_value = (k, k, k, 1.0)
+            if sh.get('world_scale_camera') is not None:   # ממצא 139: אור ממלא שאינו נראה במצלמה
+                kc = float(sh['world_scale_camera'])
+                lp = wnt.nodes.new('ShaderNodeLightPath'); mx = wnt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
+                _mi = {x.identifier: x for x in mx.inputs}; _mo = {x.identifier: x for x in mx.outputs}
+                _mi['A_Color'].default_value = (k, k, k, 1.0); _mi['B_Color'].default_value = (kc, kc, kc, 1.0)
+                wnt.links.new(lp.outputs['Is Camera Ray'], _mi['Factor_Float']); wnt.links.new(_mo['Result_Color'], _si['B_Color'])
+                ws_node['extra'] = lp.name + '|' + mx.name
+                print('world_scale_camera %s %.3f' % (sh['name'], kc), flush=True)
             wnt.links.new(src, _si['A_Color']); wnt.links.new(_so['Result_Color'], bgn.inputs['Color'])
             ws_node['src'] = src.node.name + '|' + src.identifier
             print('world_scale %s %.3f' % (sh['name'], k), flush=True)
@@ -561,6 +571,8 @@ for sh in mine:
     if ws_node is not None:                   # T-933: החזרת העולם
         wnt = sc.world.node_tree; bgn = next(n for n in wnt.nodes if n.type == 'BACKGROUND')
         nm, ident = ws_node['src'].split('|'); src = next(o for o in wnt.nodes[nm].outputs if o.identifier == ident)
+        for _xn in (ws_node.get('extra') or '').split('|'):
+            if _xn and _xn in wnt.nodes: wnt.nodes.remove(wnt.nodes[_xn])
         wnt.nodes.remove(ws_node); wnt.links.new(src, bgn.inputs['Color'])
     for o, _mb in placed: o.matrix_basis = _mb
     for e in temp_figs: bpy.data.objects.remove(e, do_unlink=True)
