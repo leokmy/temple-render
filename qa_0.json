@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V300a_chatach_shemesh_nemucha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 96.6,
+  "clipped": 0.0,
+  "crushed": 7.72,
+  "std": 73.7,
+  "levels": 48,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 7.7%"
+  ],
+  "ok": true
+ }
+]

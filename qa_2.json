@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V300k_kiyum_chatach.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 48.7,
+  "clipped": 0.0,
+  "crushed": 15.1,
+  "std": 41.3,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [
+   "פיקסלים שחורים 15.1%"
+  ],
+  "warn": [],
+  "ok": false
+ }
+]
