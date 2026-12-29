@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V306n_kiyum_tzohorayim_shemesh_mul.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 107.5,
+  "clipped": 0.0,
+  "crushed": 0.16,
+  "std": 64.2,
+  "levels": 56,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
