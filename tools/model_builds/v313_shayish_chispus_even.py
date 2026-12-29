@@ -10,7 +10,7 @@
 #       [--r-min, --r-max], ועליו רעש דק (Noise 40, ±0.04) – אבן מלוטשת יותר ליד אבן מחוספסת יותר.
 #   (ב) Coat Weight 0.05 → --coat (ברירת מחדל 0); Specular IOR Level 0.25 → --spec (0.2).
 #   ציפוי הזהב בחזית האולם בחומר אחר, ואינו משתנה (assert: Metallic 0 בחומר הזה).
-#   מקורות: סוכה נא,ב ("באבני שישא כוחלא ומרמרא"; רש"י: "שהאבנים משונים במראיהן זו מזו"). ערכי החספוס – הנחת מודל.
+#   מקורות: אבן מסותתת – רמב"ם בית הבחירה א,ח ("ומסתתין אותן מבחוץ"); לשוני בין האבנים – סוכה נא,ב ("באבני שישא כוחלא ומרמרא"; רש"י: "שהאבנים משונים במראיהן זו מזו"). ערכי החספוס – הנחת מודל.
 import bpy, sys
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 f = args[0]; test = '--test' in args
@@ -40,7 +40,9 @@ L.new(nz.outputs['Fac'], fine.inputs['Value'])
 add = N.new('ShaderNodeMath'); add.name = 'v313_chispus'; add.operation = 'ADD'; add.use_clamp = True
 L.new(mr.outputs['Result'], add.inputs[0]); L.new(fine.outputs['Result'], add.inputs[1])
 L.new(add.outputs[0], pb.inputs['Roughness'])
-# (ב)
+# (ב) – הערכים הקודמים (v184: Coat 0.05; v185: Spec 0.25); הערת בודק v313
+assert abs(pb.inputs['Coat Weight'].default_value - 0.05) < 1e-4 or test, pb.inputs['Coat Weight'].default_value
+assert abs(pb.inputs['Specular IOR Level'].default_value - 0.25) < 1e-4 or test
 pb.inputs['Coat Weight'].default_value = COAT
 pb.inputs['Specular IOR Level'].default_value = SPEC
 assert [tuple(round(c, 5) for c in v.co) for v in ob.data.vertices] == co0
