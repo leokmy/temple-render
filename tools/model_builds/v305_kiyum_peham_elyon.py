@@ -70,7 +70,7 @@ assert all(x.is_linked for x in (sep.inputs[0], rz.inputs['Value'], rn.inputs['V
 # ברק הקליפה: בשמש מול המצלמה הצד העליון נראה בזווית חדה, ושם האפור בא בעיקר מן ה-Sheen (0.08, v303) ומן ה-Specular
 # של הקליפה (0.5). A/B: בלעדיהם העליון 124→113 וחום יותר. אבל Sheen 0.03 הכפיל את השחורים בצהריים (V304k 5.6%→11.8%,
 # חוזר ל-136) – לכן ה-Sheen נשאר 0.08 (ברירת המחדל) ורק ברק הקליפה יורד ל-0.25. נבחר (640x360/16): V304n עליון 129→118,
-# V304m 109→99, V304k שחורים 5.6%→6.5%. בחתך (cap=1) הברק נשאר 0.08 כמו ב-v299: −0.12·1+0.2.
+# V304m 109→99, V304k שחורים 5.6%→6.5%. בחתך (cap=1) הברק נשאר 0.08 כמו ב-v299: −0.17·1+0.25 (באופן כללי: (0.08−SP)·cap+SP).
 bs = N['Principled BSDF']; sp = N['v299_spec']
 assert sp.operation == 'MULTIPLY_ADD' and abs(sp.inputs[1].default_value + 0.42) < 1e-3 and abs(sp.inputs[2].default_value - 0.5) < 1e-3
 assert abs(bs.inputs['Sheen Weight'].default_value - 0.08) < 1e-3
