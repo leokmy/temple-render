@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V299c_chatach_shemesh_gvoha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 119.2,
+  "clipped": 0.0,
+  "crushed": 1.34,
+  "std": 90.8,
+  "levels": 57,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
