@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V301k_kiyum_klipa.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 57.2,
+  "clipped": 0.0,
+  "crushed": 4.32,
+  "std": 35.9,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 4.3%"
+  ],
+  "ok": true
+ }
+]
