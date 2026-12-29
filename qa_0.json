@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V314ka_kiyum_sedakim_katzot.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 72.2,
+  "clipped": 0.0,
+  "crushed": 0.15,
+  "std": 49.1,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
