@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V317ka_kiyum_katze.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 72.4,
+  "clipped": 0.0,
+  "crushed": 0.12,
+  "std": 49.2,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
