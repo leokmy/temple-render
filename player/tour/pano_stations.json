@@ -2051,7 +2051,7 @@
   {
    "id": "TP34",
    "station": "gag_mizbeach",
-   "shot": "TP34h_gag_mizbeach_v313",
+   "shot": "TP34i_gag_mizbeach_v314",
    "title": "על גג המזבח – מצפון-מזרח למערכה",
    "loc": [
     -57.0,
@@ -2078,8 +2078,8 @@
    ],
    "time": "כ-10:00 בבוקר",
    "status": "passed",
-   "file": "pano_TP34h_gag_mizbeach_v313_v313.jpg",
-   "model": "v313",
+   "file": "pano_TP34i_gag_mizbeach_v314_v314.jpg",
+   "model": "v314",
    "neighbours": [
     {
      "id": "TP05",
@@ -2119,6 +2119,12 @@
     }
    ],
    "superseded": [
+    {
+     "shot": "TP34h_gag_mizbeach_v313",
+     "file": "pano_TP34h_gag_mizbeach_v313_v313.jpg",
+     "model": "v313",
+     "reason": "ענן 29.12 22:35: רענון על v314 באותו מקום, כיוון ושמש (ריצה 52610145882, visual_qa עבר) – עצי הקיום: רשת סדקים נקטעת, וסדקים רדיאליים וטבעות אפר בקצה (ממצא 138); עבר בעין"
+    },
     {
      "shot": "TP34b_gag_mizbeach_tzafon_mizrach_ws1_5_c1",
      "file": "pano_TP34b_gag_mizbeach_tzafon_mizrach_ws1_5_c1_v310.jpg",
