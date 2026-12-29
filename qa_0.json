@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V310k_kiyum_tzohorayim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 51.6,
+  "clipped": 0.0,
+  "crushed": 1.15,
+  "std": 38.8,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
