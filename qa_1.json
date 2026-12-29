@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V305m_kiyum_shemesh_nemucha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 103.6,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 50.9,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
