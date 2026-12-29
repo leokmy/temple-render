@@ -13,6 +13,8 @@
 #   שדה רשות "world_scale": 0.25 (T-933, לילה מד) – מכפיל את אור השמיים לשוט הזה בלבד (לילה אמיתי – אור המערכה מקור יחיד).
 #   שדה רשות "world_scale_camera": 1.0 (ענן 29.12.2026, ממצא 139) – עם world_scale: המכפיל לקרני המצלמה בלבד (Light Path ‏Is Camera Ray).
 #   כך world_scale משמש אור ממלא לצד המוצל, והשמיים שבתמונה נשארים בעוצמתם (בפנורמה world_scale 2.0 הלבין את השמיים). בלי השדה – כמו קודם.
+#   שדה רשות "world_scale_glossy": 1.0 (ענן 29.12.2026, ממצא 142) – עם world_scale: המכפיל לקרני ההשתקפות (Is Glossy Ray) בלבד,
+#   כך שהאור הממלא אינו מגדיל את בהק השמים בציפוי הזהב ובמתכת. בלי השדה – כמו קודם.
 #   שדה רשות "show": ["prefix",...] (v51) – עצמים מוסתרים (hide_render) מוצגים לשוט הזה בלבד, למשל המשתחווים yisrael_hisht_.
 #   שדות רשות "clip_start" (ברירת מחדל 0.1) ו-"ortho_scale" (מצלמה אורתוגרפית).
 #   שדה רשות "exposure" (ברירת מחדל: ‎-4 נעול; S09 ‎-2.5; FIRE ‎-3 – ממצא T-093).
@@ -425,14 +427,26 @@ for sh in mine:
             ws_node.inputs['Factor'].default_value = 1.0; k = float(sh['world_scale'])
             _si = {x.identifier: x for x in ws_node.inputs}; _so = {x.identifier: x for x in ws_node.outputs}
             _si['B_Color'].default_value = (k, k, k, 1.0)
+            _extra = []; _kout = None              # _kout: שקע שמוציא את המכפיל (None – קבוע k)
+            if sh.get('world_scale_glossy') is not None:   # ממצא 142: השתקפות השמים במתכת (הזהב) בלי אור ממלא
+                kg = float(sh['world_scale_glossy'])
+                lpg = wnt.nodes.new('ShaderNodeLightPath'); mg = wnt.nodes.new('ShaderNodeMix'); mg.data_type = 'RGBA'; mg.blend_type = 'MIX'
+                _gi = {x.identifier: x for x in mg.inputs}; _go = {x.identifier: x for x in mg.outputs}
+                _gi['A_Color'].default_value = (k, k, k, 1.0); _gi['B_Color'].default_value = (kg, kg, kg, 1.0)
+                wnt.links.new(lpg.outputs['Is Glossy Ray'], _gi['Factor_Float']); _kout = _go['Result_Color']
+                _extra += [lpg.name, mg.name]
+                print('world_scale_glossy %s %.3f' % (sh['name'], kg), flush=True)
             if sh.get('world_scale_camera') is not None:   # ממצא 139: אור ממלא שאינו נראה במצלמה
-                kc = float(sh['world_scale_camera'])
+                _kcm = float(sh['world_scale_camera'])   # לא kc: זה שם אובייקט המצלמה (שוט שני בשארד נפל)
                 lp = wnt.nodes.new('ShaderNodeLightPath'); mx = wnt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MIX'
                 _mi = {x.identifier: x for x in mx.inputs}; _mo = {x.identifier: x for x in mx.outputs}
-                _mi['A_Color'].default_value = (k, k, k, 1.0); _mi['B_Color'].default_value = (kc, kc, kc, 1.0)
-                wnt.links.new(lp.outputs['Is Camera Ray'], _mi['Factor_Float']); wnt.links.new(_mo['Result_Color'], _si['B_Color'])
-                ws_node['extra'] = lp.name + '|' + mx.name
-                print('world_scale_camera %s %.3f' % (sh['name'], kc), flush=True)
+                _mi['A_Color'].default_value = (k, k, k, 1.0); _mi['B_Color'].default_value = (_kcm, _kcm, _kcm, 1.0)
+                if _kout is not None: wnt.links.new(_kout, _mi['A_Color'])
+                wnt.links.new(lp.outputs['Is Camera Ray'], _mi['Factor_Float']); _kout = _mo['Result_Color']
+                _extra += [lp.name, mx.name]
+                print('world_scale_camera %s %.3f' % (sh['name'], _kcm), flush=True)
+            if _kout is not None:
+                wnt.links.new(_kout, _si['B_Color']); ws_node['extra'] = '|'.join(_extra)
             wnt.links.new(src, _si['A_Color']); wnt.links.new(_so['Result_Color'], bgn.inputs['Color'])
             ws_node['src'] = src.node.name + '|' + src.identifier
             print('world_scale %s %.3f' % (sh['name'], k), flush=True)
