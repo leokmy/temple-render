@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V308k_kiyum_tzohorayim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 51.0,
+  "clipped": 0.0,
+  "crushed": 1.86,
+  "std": 39.3,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
