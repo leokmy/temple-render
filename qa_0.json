@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V302k_kiyum_tzohorayim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 52.5,
+  "clipped": 0.0,
+  "crushed": 3.75,
+  "std": 38.4,
+  "levels": 46,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שחורים 3.8%"
+  ],
+  "ok": true
+ }
+]

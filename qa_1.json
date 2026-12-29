@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V302m_kiyum_shemesh_nemucha.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 99.5,
+  "clipped": 0.0,
+  "crushed": 0.2,
+  "std": 54.1,
+  "levels": 54,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
