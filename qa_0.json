@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V320ka_kiyum_lo_chishurim.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 75.5,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 47.9,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
