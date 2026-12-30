@@ -1,0 +1,21 @@
+[
+ {
+  "file": "V336a_amud_ashan.jpg",
+  "size": [
+   2048,
+   1024
+  ],
+  "brightness": 149.4,
+  "clipped": 1.86,
+  "crushed": 0.03,
+  "std": 44.1,
+  "levels": 64,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [
+   "מעט פיקסלים שרופים 1.9%"
+  ],
+  "ok": true
+ }
+]
