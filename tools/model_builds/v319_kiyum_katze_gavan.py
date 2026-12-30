@@ -15,6 +15,7 @@ import bpy, sys
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 f = args[0]; test = '--test' in args
 outp = args[args.index('--out') + 1] if '--out' in args else f
+assert not (test and '--out' not in args), '--test דורש --out (כדי לא לדרוס את הקלט)'
 def arg(n, d): return float(args[args.index(n) + 1]) if n in args else d
 VAL = arg('--val', 0.14); HUE = arg('--hue', 0.012); SAT = arg('--sat', 0.10); ASH = arg('--ash', 0.30)
 assert 0.0 < VAL <= 0.25 and 0.0 <= HUE <= 0.03 and 0.0 <= SAT <= 0.2 and 0.0 <= ASH <= 0.5
