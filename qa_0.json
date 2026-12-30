@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V323ka_kiyum_maga.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.0,
+  "clipped": 0.0,
+  "crushed": 0.07,
+  "std": 48.8,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
