@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V326a_tachat_gezarim_karov.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 107.8,
+  "clipped": 0.0,
+  "crushed": 1.06,
+  "std": 66.9,
+  "levels": 54,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
