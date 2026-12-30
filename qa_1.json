@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V330b_shulei_efer_tzad.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 120.7,
+  "clipped": 0.0,
+  "crushed": 1.79,
+  "std": 84.6,
+  "levels": 55,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
