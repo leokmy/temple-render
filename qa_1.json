@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V324kb_kiyum_akumim_lemaala.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 89.6,
+  "clipped": 0.0,
+  "crushed": 0.22,
+  "std": 55.2,
+  "levels": 40,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
