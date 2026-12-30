@@ -463,5 +463,13 @@ b.addEventListener('click',e=>{e.stopPropagation();tg(L.hidden)});
 document.addEventListener('click',e=>{if(!L.hidden&&!L.contains(e.target)&&e.target!==b)tg(false)});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='?'){e.preventDefault();tg(L.hidden)}else if(e.key==='Escape'&&!L.hidden){tg(false)}})})();
 </script>
+<script>/* ענן 30.12.2026 08:35: ביומן הדגם הארוך ("הכול", חיפוש, יום) – כשגוללים בתוך היומן הרחק מראשו מופיע בפינתו כפתור צף "↑ לראש יומן הדגם", שמחזיר אל הכותרת, החיפוש והסינונים בלי גלילה ארוכה */
+(()=>{const L=document.getElementById('mcl');if(!L)return;const b=document.createElement('button');b.type='button';b.id='mcTop';b.hidden=true;b.textContent='↑ לראש יומן הדגם';b.title='חזרה לראש יומן הדגם – החיפוש והסינונים';b.setAttribute('aria-label','חזרה לראש יומן הדגם');
+b.style.cssText='position:fixed;z-index:50;background:#2b2417;color:#f3d58a;border:1px solid #8a7d5c;border-radius:16px;padding:4px 12px;font:600 14px Assistant,sans-serif;box-shadow:0 2px 8px #0008;cursor:pointer';
+document.body.appendChild(b);let q=false;const up=()=>{q=false;const r=L.getBoundingClientRect();if(L.hidden||L.scrollTop<200||r.bottom<40||r.top>innerHeight-40){b.hidden=true;return}b.hidden=false;b.style.top=Math.round(Math.min(r.bottom,innerHeight)-b.offsetHeight-10)+'px';b.style.left=Math.round(r.left+10)+'px'};const ask=()=>{if(!q){q=true;requestAnimationFrame(up)}};
+L.addEventListener('scroll',ask,{passive:true});addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);if(window.MutationObserver)new MutationObserver(ask).observe(L,{attributes:true,attributeFilter:['hidden'],childList:true});
+b.addEventListener('click',e=>{e.stopPropagation();L.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const f=L.querySelector('input,button');if(f)try{f.focus({preventScroll:true})}catch(_){}});
+b.addEventListener('pointerdown',e=>e.stopPropagation())})();
+</script>
 </body>
 </html>
