@@ -1,0 +1,19 @@
+[
+ {
+  "file": "V319ka_kiyum_katze_gavan.jpg",
+  "size": [
+   1280,
+   720
+  ],
+  "brightness": 74.8,
+  "clipped": 0.0,
+  "crushed": 0.08,
+  "std": 48.5,
+  "levels": 52,
+  "black_corners": [],
+  "red_sat": 0.0,
+  "fail": [],
+  "warn": [],
+  "ok": true
+ }
+]
