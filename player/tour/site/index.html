@@ -26,7 +26,7 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 .poi .pt{display:none;white-space:normal;font-weight:400;font-size:12.5px;line-height:1.45;margin-top:4px}
 .seenR .pdir{opacity:.7;font-size:.88em}
 .poi .pt i{display:block;font-style:normal;color:#f3c969;margin-top:2px}
-.poi.open{background:rgba(20,16,10,.9);z-index:3}.poi.open .pt{display:block}
+.poi .pt .pnx{display:block;margin-top:6px;color:#f3c969;font-weight:600;text-decoration:underline;text-underline-offset:3px}.poi.open{background:rgba(20,16,10,.9);z-index:3}.poi.open .pt{display:block}
 .poi:focus-visible{outline:2px solid #f3c969}
 body.nopoi .poi{display:none!important}
 #wait{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;pointer-events:none}
@@ -271,11 +271,12 @@ function show(i){
     {const a=s.loc,b=S[k].loc;if(a&&b){const d=Math.hypot(b[0]-a[0],b[1]-a[1]);const r=d<20?Math.round(d):d<200?Math.round(d/5)*5:Math.round(d/10)*10;const q=document.createElement('small');q.textContent=' · '+r+' אמה';el.appendChild(q);el.title+=' – כ-'+r+' אמה מכאן'}} // מרחק אופקי לתחנה השכנה, באמות הדגם
     el.addEventListener('click',e=>{e.stopPropagation();show(k)});view.appendChild(el);hs.push({el,p:dir(n.u,n.v)})}
   // ענן 30.12.2026 17:35: תוויות מקום (pois) – מה רואים מן התחנה, עם מקור; לחיצה פותחת ונסגרת
-  for(const q of s.pois||[]){if(q.u==null||q.v==null)continue;const el=document.createElement('button');el.type='button';el.className='poi';el.setAttribute('aria-expanded','false');
+  {const NP=(s.pois||[]).filter(q=>q.u!=null&&q.v!=null).length;let pj=0;
+  for(const q of s.pois||[]){if(q.u==null||q.v==null)continue;const pi=pj++;const el=document.createElement('button');el.type='button';el.className='poi';el.setAttribute('aria-expanded','false');
     const b=document.createElement('span');b.textContent=q.label;el.appendChild(b);
-    if(q.text){const t=document.createElement('span');t.className='pt';t.textContent=q.text;if(q.src){const r=document.createElement('i');r.textContent=q.src;t.appendChild(r)}el.appendChild(t);el.title=q.label+' – לחצו להסבר'}
-    const o={el,p:dir(q.u,q.v)};el.addEventListener('click',e=>{e.stopPropagation();const op=!el.classList.contains('open');view.querySelectorAll('.poi.open').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(op){el.classList.add('open');el.setAttribute('aria-expanded','true')}hs.forEach(h=>{if(h.el.classList.contains('poi')){h.w=0}})});
-    view.appendChild(el);hs.push(o)}
+    if(q.text){const t=document.createElement('span');t.className='pt';t.textContent=q.text;if(q.src){const r=document.createElement('i');r.textContent=q.src;t.appendChild(r)}/* ענן 31.12.2026 06:34: בתווית הפתוחה – "התווית הבאה" עם מונה (גם בטלפון, שאין בו מקש T) */if(NP>1){const nx=document.createElement('span');nx.className='pnx';nx.textContent='התווית הבאה ← ('+(pi+1)+'/'+NP+')';nx.title='מעבר לתווית המקום הבאה בתחנה (מקש T)';t.appendChild(nx)}el.appendChild(t);el.title=q.label+' – לחצו להסבר'}
+    const o={el,p:dir(q.u,q.v)};el.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest&&e.target.closest('.pnx')){const B=[...document.querySelectorAll('#n .poil .seenR')];if(B.length)B[(pi+1)%B.length].click();return}const op=!el.classList.contains('open');view.querySelectorAll('.poi.open').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(op){el.classList.add('open');el.setAttribute('aria-expanded','true')}hs.forEach(h=>{if(h.el.classList.contains('poi')){h.w=0}})});
+    view.appendChild(el);hs.push(o)}}
   /* ענן 31.12.2026 02:35: "מה רואים מכאן" – רשימת תוויות המקום בהסבר; לחיצה מפנה את המבט אל התווית ופותחת את ההסבר שלה (lon=u·360, lat=90−v·180, כמו dir) */
   {const P=(s.pois||[]).filter(q=>q.u!=null&&q.v!=null);if(P.length&&$('n')){const w=document.createElement('p');w.className='poil';const h=document.createElement('b');h.textContent='מה רואים מכאן: ';w.appendChild(h);
     P.forEach((q,j)=>{const b=document.createElement('button');b.type='button';b.className='seenR';b.textContent=q.label;b.title='להפנות את המבט אל '+q.label+' ולפתוח את ההסבר';/* ענן 31.12.2026 05:34: כיוון התווית מן התחנה לפי מצפן (כמו dirShow: yaw_deg+u·360−180) */if(s.yaw_deg!=null){const br=((s.yaw_deg+q.u*360-180)%360+360)%360,dn=DIRS[Math.round(br/45)%8],m=document.createElement('small');m.className='pdir';m.textContent=' ('+dn+')';b.appendChild(m);b.title+=' – ב'+dn+' מכאן'}
