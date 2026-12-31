@@ -44,7 +44,7 @@ def main():
         # ענן 22.12.2026 23:35: מחלוקות ודעות – פרק מקופל בדף, כדי שהתיאור יתאר את מה שרואים
         e['machlokot'] = [{k: m.get(k) for k in ('topic', 'model', 'text')} for m in s.get('machlokot', [])]
         # ענן 30.12.2026 17:35: תוויות מקום בתוך הפנורמה (u/v כמו בשכנים), עם הסבר קצר ומקור
-        e['pois'] = [{k: q.get(k) for k in ('label', 'u', 'v', 'text', 'src')} for q in s.get('pois', [])]
+        e['pois'] = [{k: q.get(k) for k in ('label', 'u', 'v', 'text', 'src', 'world')} for q in s.get('pois', [])]
         e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
         # ענן 21.12.2026 03:35: גרסאות קודמות של התחנה (טקסט בלבד – גרסת הדגם והסיבה להחלפה; בלי התמונות הישנות)
         e['prev'] = [{k: x.get(k) for k in ('model', 'reason')} for x in s.get('superseded', []) if x.get('model')]
