@@ -28,6 +28,15 @@ def frames_index():
     return idx
 
 
+# ענן 31.12.2026 22:35: אימות הציטוטים בתוויות (אם הכלי או הטקסטים חסרים – הדף נבנה בלי הסימון)
+try:
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import poi_quote_check as pqc
+    QTEXTS = pqc.vq.load_texts(os.path.join(ROOT, 'data/texts')) or None
+except Exception:
+    pqc, QTEXTS = None, None
+
+
 def main():
     out = sys.argv[1]
     local = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == '--local']
@@ -45,6 +54,13 @@ def main():
         e['machlokot'] = [{k: m.get(k) for k in ('topic', 'model', 'text')} for m in s.get('machlokot', [])]
         # ענן 30.12.2026 17:35: תוויות מקום בתוך הפנורמה (u/v כמו בשכנים), עם הסבר קצר ומקור
         e['pois'] = [{k: q.get(k) for k in ('label', 'u', 'v', 'text', 'src', 'world')} for q in s.get('pois', [])]
+        # ענן 31.12.2026 22:35: לכל תווית – כמה ציטוטים יש בה וכמה מהם אומתו מול data/texts (tools/poi_quote_check.py)
+        if QTEXTS is not None:
+            for q, e2 in zip(s.get('pois', []), e['pois']):
+                qs = pqc.quotes(q.get('text'))
+                if qs:
+                    srcs = pqc.split_src(q.get('src'))
+                    e2['qv'] = {'n': len(qs), 'ok': sum(pqc.check_quote(x, srcs, QTEXTS)['status'] in pqc.OK for x in qs)}
         e['neighbours'] = [{k: n.get(k) for k in ('id', 'u', 'v', 'distance')} for n in s.get('neighbours', [])]
         # ענן 21.12.2026 03:35: גרסאות קודמות של התחנה (טקסט בלבד – גרסת הדגם והסיבה להחלפה; בלי התמונות הישנות)
         e['prev'] = [{k: x.get(k) for k in ('model', 'reason')} for x in s.get('superseded', []) if x.get('model')]
