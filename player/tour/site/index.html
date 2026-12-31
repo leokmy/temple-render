@@ -24,6 +24,7 @@ header h1{font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#cdb98f;font-si
 .poi{position:absolute;transform:translate(-50%,-50%);border:1px solid #fffc;background:rgba(20,16,10,.72);color:#fff;border-radius:14px;padding:3px 10px 3px 8px;font:500 13px Assistant,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 1px 6px #0007;max-width:min(320px,80vw)}
 .poi::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f3c969;margin-inline-end:6px;vertical-align:middle}
 .poi .pt{display:none;white-space:normal;font-weight:400;font-size:12.5px;line-height:1.45;margin-top:4px}
+.seenR .pdir{opacity:.7;font-size:.88em}
 .poi .pt i{display:block;font-style:normal;color:#f3c969;margin-top:2px}
 .poi.open{background:rgba(20,16,10,.9);z-index:3}.poi.open .pt{display:block}
 .poi:focus-visible{outline:2px solid #f3c969}
@@ -277,7 +278,7 @@ function show(i){
     view.appendChild(el);hs.push(o)}
   /* ענן 31.12.2026 02:35: "מה רואים מכאן" – רשימת תוויות המקום בהסבר; לחיצה מפנה את המבט אל התווית ופותחת את ההסבר שלה (lon=u·360, lat=90−v·180, כמו dir) */
   {const P=(s.pois||[]).filter(q=>q.u!=null&&q.v!=null);if(P.length&&$('n')){const w=document.createElement('p');w.className='poil';const h=document.createElement('b');h.textContent='מה רואים מכאן: ';w.appendChild(h);
-    P.forEach((q,j)=>{const b=document.createElement('button');b.type='button';b.className='seenR';b.textContent=q.label;b.title='להפנות את המבט אל '+q.label+' ולפתוח את ההסבר';
+    P.forEach((q,j)=>{const b=document.createElement('button');b.type='button';b.className='seenR';b.textContent=q.label;b.title='להפנות את המבט אל '+q.label+' ולפתוח את ההסבר';/* ענן 31.12.2026 05:34: כיוון התווית מן התחנה לפי מצפן (כמו dirShow: yaw_deg+u·360−180) */if(s.yaw_deg!=null){const br=((s.yaw_deg+q.u*360-180)%360+360)%360,dn=DIRS[Math.round(br/45)%8],m=document.createElement('small');m.className='pdir';m.textContent=' ('+dn+')';b.appendChild(m);b.title+=' – ב'+dn+' מכאן'}
       b.addEventListener('click',()=>{if(typeof autoStop==='function')autoStop();lon=q.u*360;lat=90-q.v*180;poke();const t=hs.filter(x=>x.el.classList.contains('poi'))[j];if(t&&!t.el.classList.contains('open'))t.el.click();view.scrollIntoView({block:'nearest',behavior:'smooth'})});
       w.appendChild(b);if(j<P.length-1)w.appendChild(document.createTextNode(' · '))});$('n').appendChild(w)}}
   seenMark(s);
