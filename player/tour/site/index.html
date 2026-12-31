@@ -281,7 +281,8 @@ function show(i){
   {const P=(s.pois||[]).filter(q=>q.u!=null&&q.v!=null);if(P.length&&$('n')){const w=document.createElement('p');w.className='poil';const h=document.createElement('b');h.textContent='מה רואים מכאן: ';w.appendChild(h);
     P.forEach((q,j)=>{const b=document.createElement('button');b.type='button';b.className='seenR';b.textContent=q.label;b.title='להפנות את המבט אל '+q.label+' ולפתוח את ההסבר';/* ענן 31.12.2026 05:34: כיוון התווית מן התחנה לפי מצפן (כמו dirShow: yaw_deg+u·360−180) */if(s.yaw_deg!=null){const br=((s.yaw_deg+q.u*360-180)%360+360)%360,dn=DIRS[Math.round(br/45)%8],m=document.createElement('small');m.className='pdir';m.textContent=' ('+dn+')';b.appendChild(m);b.title+=' – ב'+dn+' מכאן'}
       b.addEventListener('click',()=>{if(typeof autoStop==='function')autoStop();lon=q.u*360;lat=90-q.v*180;poke();const t=hs.filter(x=>x.el.classList.contains('poi'))[j];if(t&&!t.el.classList.contains('open'))t.el.click();view.scrollIntoView({block:'nearest',behavior:'smooth'})});
-      w.appendChild(b);if(j<P.length-1)w.appendChild(document.createTextNode(' · '))});$('n').appendChild(w)}}
+      w.appendChild(b);if(j<P.length-1)w.appendChild(document.createTextNode(' · '))});$('n').appendChild(w);
+    /* ענן 31.12.2026 08:35: מתחת לרשימה – כל המקורות שהתוויות בתחנה נשענות עליהם, בלי כפילות (מפוצלים לפי ";") */const SR=[...new Set(P.flatMap(q=>{let bk='';return String(q.src||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{if(/^[א-ת"']{1,4},[א-ת"']{1,4}$/.test(x)&&bk)return bk+' '+x;const i=x.lastIndexOf(' ');bk=i>0?x.slice(0,i):'';return x})}))];/* "מידות ב,ה; ב,ו" – הפרק השני מקבל את שם הספר */if(SR.length){const sp=document.createElement('p');sp.className='poil srcn';sp.textContent='מקורות התוויות: '+SR.join(' · ');$('n').appendChild(sp)}}}
   seenMark(s);
   try{location.hash=s.id}catch(e){}
   /* ענן 27.12.2026 06:36: כפתורי 'אחורה' ו'קדימה' של הדפדפן, או קישור #TP.. שהודבק באותה לשונית, עוברים לתחנה שבכתובת */
