@@ -1,0 +1,103 @@
+[
+ {
+  "_render": {
+   "w": 2048,
+   "h": 1024,
+   "s": 64
+  },
+  "name": "TP09s_ulam_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -114.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -140.0,
+   45.0,
+   30.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 1.0,
+   "out": 1.0
+  },
+  "scene_time": "morning",
+  "interior": true,
+  "exposure": -3.0,
+  "lamps_state": "found2",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v336",
+  "station": "ulam",
+  "note": "ענן (סבב 31.12 05:34): רענון של TP09r (v211) על v336 באותו מקום, כיוון, תאורה וחשיפה. מאז v211 השתנו במראה בלבד המערכה, הגזרים, האש ועמוד העשן על המזבח (v212–v336) – בפנים לא צפוי שינוי ניכר; הרענון מיישר את כל הסיור על גרסה אחת. לבדוק בעין: זהב, נרות, פתחים, אין דמויות. שום מידה לא שונתה. מקורות התחנה ללא שינוי: מידות ג,ז–ח; ד,ז; תמיד ג,ז; מנחות יא,ז.",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ },
+ {
+  "name": "TP10s_heichal_bifnim",
+  "pano": true,
+  "pano_w": 2048,
+  "loc": [
+   -151.0,
+   45.0,
+   25.2
+  ],
+  "target": [
+   -170.0,
+   45.0,
+   25.0
+  ],
+  "lens": 18,
+  "doors": {
+   "in": 1.0,
+   "out": 1.0
+  },
+  "scene_time": "sunset",
+  "interior": true,
+  "exposure": 0.0,
+  "lamps_state": "7of7",
+  "hide": [
+   "avnet_",
+   "avuka_",
+   "body_",
+   "eye_",
+   "hair_",
+   "ketonet_",
+   "kisui_",
+   "kohen_",
+   "kohen_01_ulam_front",
+   "kohen_02_ulam_front_entering",
+   "kohen_03_ulam_front",
+   "kohen_04_ulam_steps",
+   "kohen_05_ulam_steps",
+   "levi_",
+   "migbaat_",
+   "yashen_",
+   "yisrael_"
+  ],
+  "expect_figures": 0,
+  "model_min": "v336",
+  "station": "heichal",
+  "note": "ענן (סבב 31.12 05:34): רענון של TP10r (v211) על v336 באותו מקום, כיוון, תאורה וחשיפה. מאז v211 השתנו במראה בלבד המערכה, הגזרים, האש ועמוד העשן על המזבח (v212–v336) – בפנים לא צפוי שינוי ניכר; הרענון מיישר את כל הסיור על גרסה אחת. לבדוק בעין: זהב, נרות, פתחים, אין דמויות. שום מידה לא שונתה. מקורות התחנה ללא שינוי: מידות ד,א; ד,ז; רמב\"ם בית הבחירה ג,יב; ד,ז.",
+  "tour_no_figures": "סיור פוטוריאליסטי, שלב א: בלי דמויות (הדמויות הנוכחיות נראות כבובות ומפילות את תחושת המציאות; מסלול נפרד לשיפורן)"
+ }
+]
